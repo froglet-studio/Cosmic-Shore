@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, Wood Floats, He Said to Do Not Even Stand Under It (2026-12-27, `claude/forest-cells-117`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{armbands,treexray,interview,deckchairs,quivertree,groundsels,talipotpalm,hankytree,spanishmoss,joshuatrees,silversword,manchineel}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Wood Floats, He Said: low over the water, in and out of the rubber rings, once round the light, and up over the heron, and no running.
+- [ ] Is This Your Owl, Madam: along the belt, in at the arch and through the wood, and out, once round the light.
+- [ ] Where Do You See Yourself in Five Hundred Years: along the desk, past every one of them, down the long carpet, under the chair, and once round the light.
+- [ ] They Have Not Taken Their Snow Off: along the beach, over the towels, in and out of the deck chairs, under the parasols, and once round the light.
+- [ ] It Has Got Rid of an Arm: up the trunk, left or right, and left or right, and left or right, once round the light, and out through one of the stars.
+- [ ] Summer Every Day and Winter Every Night: up the slope, in and out of the coats, over the cabbages, and once round the light.
+- [ ] It Saved It All Up and Did It on a Tuesday: in under the leaves, up along the trunk and round the light, and then up through the flowers, round and round, and out of the top.
+- [ ] There Was One, and They Had Built a House Out of It: in through the handkerchiefs, up one side and down the other, once round the light, and wave.
+- [ ] It Is Not Spanish and It Is Not Moss: up the avenue with the beards on both sides, brush them, they do not mind, and once round the light.
+- [ ] They Are All Pointing Somewhere Else: in under the arms, whichever way that one says, and round the next, and once round the light.
+- [ ] It Is Only Going to Do This Once: in over the swords, and right round the tower, and up it, from one daisy to the next.
+- [ ] Do Not Even Stand Under It: in under the boughs.
+
 ## 🔴 Twelve forests, He Is Only Putting Them Back to Look Both Ways, and Then Wait a Few Years (2026-12-27, `claude/forest-cells-116`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{leafblower,vineswing,canopywalk,toadstools,sleepwalker,birdwatchers,yogawood,musicalstumps,treeherding,redcarpet,mrhenderson,saplingschool}.py`.
