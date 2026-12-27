@@ -65,6 +65,29 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Eighteen more caves, from It Was the Chair to That Is the Tower, Behind the Thumb (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **It Was the Chair**: what made the noise, and does anybody believe him?
+2. **Hold Still, I Have Nearly Got It**: what is in the thumb, and who has come to get it out?
+3. **I Will Just Have One of Yours**: whose plate is it, and who said that they were not hungry?
+4. **She Is Being Very Quiet Indeed**: who is coming in, and what makes the noise?
+5. **It Is Brightening Up Over There**: what is the core, and where are the people?
+6. **The Window Is Wide Open**: what is the core, and how could it get out?
+7. **Have You Got Me**: who is holding the saddle?
+8. **That Is Not Mum**: whose coat has he got hold of?
+9. **You Two Must Know Each Other**: what has he forgotten, and who is waiting to be told?
+10. **It Is the Masher, It Has Stood Up**: what has stood up, and what will not open?
+11. **It Has Gone One Penny Over**: where does the hand stop, and where did he want it to?
+12. **Nobody Is Going to Tell Janet**: who waters it, and what is the matter with the plant?
+13. **None of These Is the Lid**: what is the core, and does any lid fit?
+14. **He Has Been on That Rug All Day**: who has made the dent, and who says that he has not?
+15. **If She Does It Slowly It Will Be Quieter**: what is the core, and who can hear it?
+16. **He Is Only Resting It**: whose eyelid is it, and what holds it up?
+17. **It Is Only the Test**: what is ringing, and does anybody look up?
+18. **That Is the Tower, Behind the Thumb**: what is in front of the tower?
+
 ### 🔴 Twenty more caves, from Keys, Money, Glasses to One of Them Has Come Down (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and

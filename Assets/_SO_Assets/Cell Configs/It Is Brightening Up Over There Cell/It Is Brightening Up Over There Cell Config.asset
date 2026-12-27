@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Brightening Up Over There Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Brightening Up Over There
+  Description: The core is the pork pie. It has come a hundred and four miles. It is only spitting, says Dad. Nobody can see him. They have all got under the one rug, with their backs to it, and they are having a lovely time. There is a view. It says so on a board. You can see four counties from here, and the sea, and a wet cow. There are thirty families along the wall and every one of them has got a man in it who is pointing. He has found a bit of blue. It is about as big as a pair of trousers. They all look at it, with their mouths full, and it shuts. The crisps have gone soft, and somebody's hat is in the next field, and the lemonade is getting fuller. Shall we go and sit in the car, says Mum. They will not. They have paid for the car park, and it is brightening up, look, over there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 31e64ef62f035f46cf84104a51594e47, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9c2f363a8a4ec154fedea44389e845af, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6dff6b84cc42ee569ee68f42002c411d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 109238200
+    RestlessExitVolume: 109235000
+    FrenzyEnterVolume: 109292600
+    FrenzyExitVolume: 109283000
