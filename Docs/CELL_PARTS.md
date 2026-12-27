@@ -1075,6 +1075,8 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
   motes, they were dressed in one sitting with four twins left to fix: the table shows a repeat that a cell at a time hides.
 - **Look for the weather everybody wears.** On 2026-12-27 eight plain motes (Snowflake, Drop, Feather, Petal, Ash, Leaf, Splinter, Grain) drifted in 1,095 cells. Keep the plain mote as the
   weather and pair it with the one thing the cell's story has in it: a boat yard's drops carry anchors, a stone forest's sand carries ammonites. The pair costs one draw call.
+- **A flat mote leans.** A mote faces the crystal with its top up, so a flat one hangs level and a pilot flying level sees its edge: petals, coins and stars all read as
+  the same dash. `FLAT` (50 degrees) and `WINGED` (30) in `parts/shards.py` lean them over; add a new flat drawing to one of them. Found on 2026-12-27 by cropping pictures from the game.
 - **A mote is a speck from more than a few hundred units off (judged by eye in pictures from the game).** Named shapes (swallows, paper cranes, kites: `parts/flotsam.py`) read as themselves only near by, and from its side: the ones straight ahead show the pilot their narrow end. So the common mote sets the
   weather of the cell, and the rare one is a reward for flying close. Give it one wide flat outline (wings, a pan, a kite); a thin or lumpy shape stays a speck.
 - **A mote can be a known thing.** Quavers, paper planes and shells were read at once in the game, at a few units long; a

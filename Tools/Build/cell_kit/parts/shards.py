@@ -769,6 +769,21 @@ SHARDS = {"Splinter": splinter, "Leaf": leaf, "Samara": samara, "Pappus": pappus
           "Skyrocket": skyrocket, "Pencil": pencil, "Mouse": mouse, "Bat": bat,
           "Peg": peg, "Nail": nail, "Fishhook": fishhook, "Shoe": shoe, "Cork": cork, "Arrow": arrow, "Quill": quill, "Popcorn": popcorn, "Clover": clover, "Rose": rose, "Shuttlecock": shuttlecock, "Carrot": carrot, "Lantern": lantern, "Firefly": firefly, "Ticket": ticket, **TR.MOTES, **CU.MOTES, **FL.MOTES, **WA.MOTES}
 
+# A mote faces the crystal with its top up, so a flat one hangs level and a pilot flying level sees only its edge.
+# These are drawn leaning over: a flat thing by 50 degrees, a thing with wings by 30, as if it were turning.
+FLAT = """Daisy Kite Ticket Envelope Saw Clover Jigsaw Petal Scallop Holly Book Gingerbread Crescent Leaf Coin Toast Shield Cog Quill Tooth Scroll Paw
+Feather Spoon Shovel Satellite Antibody Sprig Mitten Corpuscle Heart Button Lifebelt Specs Fork Iceskate Skillet Thunderbolt Ladder Suitcase Samara
+Sock Doughnut Magnet Ammonite Sword Ash Pip Spanner Star Sherd Barley Scissors Axe Note Violin Fishbone""".split()
+WINGED = "Swallow Bat Moth Manta Owl Butterfly Gull Dragonfly".split()
+
+
+def leaning(draw, angle):
+    c, s = math.cos(angle), math.sin(angle)
+    return lambda: draw() @ np.array([[c, s, 0.0], [-s, c, 0.0], [0.0, 0.0, 1.0]])
+
+
+SHARDS.update({n: leaning(SHARDS[n], math.radians(a)) for names, a in ((FLAT, 50), (WINGED, 30)) for n in names})
+
 
 def mesh(name):
     return SHARDS[name]() * SIZE / FAR
