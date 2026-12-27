@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, He Is Always Like That to You Are Not a Hedge, Dear (2026-12-27, `claude/forest-cells-131`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{hickory,blackthorn,honeytree,tipipoles,eggspoonrace,treechoir,teawood,punchwood,tandemwood,lonecypress,pleachedlimes,treebarre}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Is Always Like That: up close, right round the light, in behind the loose bits, and do not tidy it.
+- [ ] It Comes Out in the Coldest Week There Is: in through the gaps, right round the light, and keep your elbows in, and put your coat back on.
+- [ ] You Must Not Say the Word for Bees: down with the sparks, right round the light, and mind your language.
+- [ ] It Grew Up Wanting to Hold Something: in at the front, right round the light, and out of the hole at the top with the smoke.
+- [ ] He Has Got His Thumb on It: alongside, right round the light, past the thumb, and do not breathe on anybody.
+- [ ] Basses, That Is a Leaf, It Is Not a Crotchet: along the rows, right round the light, and stand at the back with the oaks.
+- [ ] Nobody Has Told the One at the End: along the table, right round the light, and out through the steam, and take a sandwich.
+- [ ] That Is the Way to Do It: round the booth, right round the light, over all of their heads, and shout.
+- [ ] He Says That He Is Pedalling: along beside them, right round the light, from the bell to the back light, and look at his feet.
+- [ ] He Does Have Somebody Who Comes in on Thursdays: in low over the water, right round the light, under the shelves and round to the back, where the wire is, and say hello to Keith.
+- [ ] They Have Been Told to Hold Hands: along underneath, right round the light, between the legs, and out past the one with the hair.
+- [ ] You Are Not a Hedge, Dear: along the rail, right round the light, and turn your feet out.
+
 ## 🔴 Twelve forests, It Did Say That It Was Only Popping Down to It Was the Sea When They Tied Up (2026-12-27, `claude/forest-cells-130`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{mesquiteroot,sassafras,pawpaw,treecourt,quartetwood,treedolls,weightlifter,picketwood,windphone,snowballwood,oilpalm,tamarisk}.py`.
