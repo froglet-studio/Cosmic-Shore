@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**That Bit Is Fragile, It Has Got Birds In, Do Not Everybody Come to This Side, Wish You Were Here, Where Is the Tin Opener, I Believe It Has Stopped, Sit Up Straight and Think of Snow, It Was Not in That One Either** (2026-12-25), six cells:
+
+- **That Bit Is Fragile, It Has Got Birds In**: The world is being taken away by removal men, up a ramp and into a lorry. They have done the hills, the lake is in tea chests and the woods are rolled up in a blanket. One of them is carrying a waterfall and wishes he had gone first. There is a lady who is going to sit on the last hill until it is time.
+- **Do Not Everybody Come to This Side**: A town with only one street, and it is a rope. Every house has a pole sticking out at the sides, with the washing on one end and the coal on the other, and they walk with one foot in front of the other. The church is on a unicycle. There is a net underneath, but it has a hole in it.
+- **Wish You Were Here, Where Is the Tin Opener**: A picture on a postcard, standing up, and you can go round the back. On the front it is very sunny and there is one donkey. On the back it is all white, with letters as high as houses, and somebody lives in the loop of the O. The queen on the stamp is not allowed to turn round.
+- **I Believe It Has Stopped**: It rained for so long that the whole town has joined its umbrellas up. They have sewn the edges, and there is one big roof now with a handle coming down through the middle of every house. It runs off at the side and that is a very good waterfall. There is one hole. Everybody has come to look at the blue.
+- **Sit Up Straight and Think of Snow**: A class of small hills, sitting in rows, being taught to be mountains by an Alp with chalk. They put up their trees when they know the answer. The one at the back is a slag heap and is just as good. The volcano is not allowed to sit near the window.
+- **It Was Not in That One Either**: Every hill here has drawers in it, and somebody has been looking for something. There is winter in one, all the string in another, and a man and a woman with their feet in the spoons. The shepherd has lost a whole flock among the socks. The big hill has a drawer that goes right through.
+
 **You Are Not Supposed to Be Round Here, Sit on the Lid, Everybody, It Is Our Turn to Have the Morning, Shut That, There Is a Draught, Keep the Receipt, He Is Home, You Can Hear the Curtains** (2026-12-25), six cells:
 
 - **You Are Not Supposed to Be Round Here**: From the front it is a very nice view, with hills and a castle and a sun. From round the back it is planks and props, and arrows that say which way is up. The cows are flat too, all but one, and she is embarrassed. The crew are having their lunch behind the mountain, and somebody has left a ladder.

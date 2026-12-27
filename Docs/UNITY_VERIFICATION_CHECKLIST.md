@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 That Bit Is Fragile, It Has Got Birds In, Do Not Everybody Come to This Side, Wish You Were Here, Where Is the Tin Opener, I Believe It Has Stopped, Sit Up Straight and Think of Snow, It Was Not in That One Either (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "That Bit Is Fragile, It Has Got Birds In, Do Not Everybody Come to This Side, Wish You Were Here, Where Is the Tin Opener, I Believe It Has Stopped, Sit Up Straight and Think of Snow, It Was Not in That One Either". Never run in Unity. Toy Box, Cell Selector.
+
+1. **That Bit Is Fragile, It Has Got Birds In**: Fly along over the men, up the ramp, and through the lorry between the things that are roped down.
+2. **Do Not Everybody Come to This Side**: Fly along underneath, where the lamps hang, then up between two houses and along over the parasols.
+3. **Wish You Were Here, Where Is the Tin Opener**: Fly over the sands, round the edge of the card, and along between the lines of the writing.
+4. **I Believe It Has Stopped**: Fly along the streets between the handles, up through the hole, and round the edge behind the water.
+5. **Sit Up Straight and Think of Snow**: Fly along between the rows, up over the desks, and round the head of the one with the chalk.
+6. **It Was Not in That One Either**: Fly along the path between the hills, over the open drawers, and right through the bottom of the big one.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 You Are Not Supposed to Be Round Here, Sit on the Lid, Everybody, It Is Our Turn to Have the Morning, Shut That, There Is a Draught, Keep the Receipt, He Is Home, You Can Hear the Curtains (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "You Are Not Supposed to Be Round Here, Sit on the Lid, Everybody, It Is Our Turn to Have the Morning, Shut That, There Is a Draught, Keep the Receipt, He Is Home, You Can Hear the Curtains". Never run in Unity. Toy Box, Cell Selector.
