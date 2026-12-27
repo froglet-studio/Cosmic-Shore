@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**School Is on the Third Floor, He Built It to Upset Everybody, It Is Not Going Anywhere, It Is a Bar, The Rest of Them Is Still in the Water, It Has Only Come for a Look Round, It Has Been Fresh Since November** (2026-12-25), six cells:
+
+- **School Is on the Third Floor**: A town in the snow that is all in one long building nine floors high, between a mountain and a harbour, with a church and a mayor on the roof.
+- **He Built It to Upset Everybody**: A wood full of stone monsters, with a face you can walk into, a giant pulling another giant apart, an elephant with a castle on his back, a dragon with two lions and a house that was built leaning over.
+- **It Is Not Going Anywhere, It Is a Bar**: Three tall hotels standing side by side with one very long ship across the top of all three, and a swimming pool along one side of it with no edge.
+- **The Rest of Them Is Still in the Water**: Two steel horses' heads as tall as ten floors, one looking down and one with its head thrown back, on each side of a canal lock with barges going through.
+- **It Has Only Come for a Look Round**: A spider made of wood and steel, as big as a town hall, walking down the high street with twelve drivers sitting in it, a crane behind it and everybody out to see.
+- **It Has Been Fresh Since November**: A fish market at fifty below that goes all the way round the world, with the fish standing on their tails in buckets, milk in round slabs and everybody's breath hanging over the street.
+
 **It Is on Everybody's House Now, Drop It in the Hat, Every Half an Hour, All Day, Room Four Is the Nest, They Only Stopped There for a Rest, Left a Bit, Said Somebody Outside** (2026-12-25), six cells:
 
 - **It Is on Everybody's House Now**: A slate mountain cut into nine steps above a lake, with purple cliffs, tips of broken slate, and little railways straight down the slopes where the full wagons pull the empty ones up.

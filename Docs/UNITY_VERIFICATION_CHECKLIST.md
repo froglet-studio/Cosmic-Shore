@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 School Is on the Third Floor, He Built It to Upset Everybody, It Is Not Going Anywhere, It Is a Bar, The Rest of Them Is Still in the Water, It Has Only Come for a Look Round, It Has Been Fresh Since November (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "School Is on the Third Floor, He Built It to Upset Everybody, It Is Not Going Anywhere, It Is a Bar, The Rest of Them Is Still in the Water, It Has Only Come for a Look Round, It Has Been Fresh Since November". Never run in Unity. Toy Box, Cell Selector.
+
+1. **School Is on the Third Floor**: Fly down a corridor from end to end, over the roof, and out across the harbour.
+2. **He Built It to Upset Everybody**: Fly in at the mouth over the tongue and round the table, then from monster to monster.
+3. **It Is Not Going Anywhere, It Is a Bar**: Go along the water on the roof and off the end, then back between the towers underneath.
+4. **The Rest of Them Is Still in the Water**: Fly up inside a neck and out between the plates, then down between the two of them along the canal.
+5. **It Has Only Come for a Look Round**: Fly under it between the legs, then up over its back and along the crowd.
+6. **It Has Been Fresh Since November**: Fly along the stalls low between the fish, or over the top through the fog.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is on Everybody's House Now, Drop It in the Hat, Every Half an Hour, All Day, Room Four Is the Nest, They Only Stopped There for a Rest, Left a Bit, Said Somebody Outside (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is on Everybody's House Now, Drop It in the Hat, Every Half an Hour, All Day, Room Four Is the Nest, They Only Stopped There for a Rest, Left a Bit, Said Somebody Outside". Never run in Unity. Toy Box, Cell Selector.
