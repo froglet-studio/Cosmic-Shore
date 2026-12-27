@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is So Cross That She Goes Up to the Top F Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is So Cross That She Goes Up to the Top F
+  Description: There was a prince and a snake was after him, and three ladies killed it, and he had fainted. And when he woke up there was a man there, and he was covered in feathers, and he catches birds, and he said that he had done it. So they put a padlock on his mouth. And then it thundered and she came. She is the queen of the night and she stands on the moon, and she has got all of the stars behind her in rows. And she wants her daughter back. And they gave the prince a flute and they gave the bird man some bells, and if you play the bells everybody has to dance, even if they came to tie you up. And in the second half she is really angry. And she goes right up to the top and she does it four times, and it goes ha ha ha ha ha ha ha ha ha, like a bird that is going to kill you. And the bird man does not want to be good or clever. He just wants a wife. And he gets one, and she has got feathers as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 524b1035ae979ec5ba0da23dffe2d37b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 15c60c8c544d4d3fcee2eb505bec554d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fcd5226be62c80a301f75828659acb2a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3bb872eb309307f076529fbbe2ee01f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 29408200
+    RestlessExitVolume: 29405000
+    FrenzyEnterVolume: 29454600
+    FrenzyExitVolume: 29445000

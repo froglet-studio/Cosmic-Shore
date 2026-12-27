@@ -39,3 +39,10 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **Anything flat that floats must lean** (from the cell parts, PR 3953). Each floating piece turns to face the crystal with its top up, so flat petals,
   coins and stars hung level and a pilot flying level saw only a dash. Lean the drawing 30 to 50 degrees. To check any small thing cheaply, crop a fifth of
   a picture from the game and enlarge it.
+- **A thing with wings is never drawn head on.** Amelia Earhart's aeroplane was a dot with a line through it until the whole of it was banked and turned
+  a third of the way round. The same goes for a bow, a sword and a fan.
+- **Cut the front out of a pit.** Dante's nine circles read from the first camera because a third of every ring is missing on that side; from above the
+  same rings are whole. A funnel, a theatre and a well want the same cut. Let each ring's own colour run down on to the wall under it, or the wall wins.
+- **Two people in one are split down the middle, a team to each side.** Mulan is half soldier and half daughter, and the seam runs through the core.
+- **A big person's head goes above 480 only if what matters is lower down.** The Mountain King's face is cut off by the first camera, and it is his nose, his
+  arms and his feet that say who he is.
