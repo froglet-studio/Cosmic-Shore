@@ -770,20 +770,49 @@ SHARDS = {"Splinter": splinter, "Leaf": leaf, "Samara": samara, "Pappus": pappus
           "Skyrocket": skyrocket, "Pencil": pencil, "Mouse": mouse, "Bat": bat,
           "Peg": peg, "Nail": nail, "Fishhook": fishhook, "Shoe": shoe, "Cork": cork, "Arrow": arrow, "Quill": quill, "Popcorn": popcorn, "Clover": clover, "Rose": rose, "Shuttlecock": shuttlecock, "Carrot": carrot, "Lantern": lantern, "Firefly": firefly, "Ticket": ticket, **TR.MOTES, **CU.MOTES, **FL.MOTES, **WA.MOTES, **SU.MOTES}
 
-# A mote faces the crystal with its top up, so a flat one hangs level and a pilot flying level sees only its edge.
-# These are drawn leaning over: a flat thing by 50 degrees, a thing with wings by 30, as if it were turning.
-FLAT = """Daisy Kite Ticket Envelope Saw Clover Jigsaw Petal Scallop Holly Book Gingerbread Crescent Leaf Coin Toast Shield Cog Quill Tooth Scroll Paw
-Feather Spoon Shovel Satellite Antibody Sprig Mitten Corpuscle Heart Button Lifebelt Specs Fork Iceskate Skillet Thunderbolt Ladder Suitcase Samara
-Sock Doughnut Magnet Ammonite Sword Ash Pip Spanner Star Sherd Barley Scissors Axe Note Violin Fishbone""".split()
-WINGED = "Swallow Bat Moth Manta Owl Butterfly Gull Dragonfly".split()
+# A mote faces the crystal, and so does the pilot. Drawn front along +z and left alone, a fish shows its tail and a coin its
+# edge, so each is posed for somebody looking past it at the core (`cell_parts.py`'s own look is from the side: do not judge there).
+# Stood on end and turned a little, like a sign: whatever has a top.
+STAND = """Star Button Coin Sprig Toadcap Umbrella Envelope Balloon Paw Scallop Gingerbread Mitten Pawn Cherries Amphora Candle Seahorse Pumpkin Snowman Ghost
+Froglet Cog Antibody Corpuscle Skyrocket Pencil Peg Cork Clover Rose Lantern Ticket Lifebelt Bowler Crown Spanner Mallet Match Ammonite Barley Toast Apple
+Heart Thunderbolt Specs Bottle Sandglass Fork Book Suitcase Doughnut Icecream Strawberry Pinecone Scissors Reel Sword Shield Scroll Flask Cactus Ladder Peapod Tulip
+Holly Kite Rocket Satellite Wineglass Skillet Axe Shovel Jigsaw Violin Skull Parachute Daisy Pear Cupcake Saw Paintbrush Drum Crescent Astronaut Key Spoon Sock Bucket
+Trilobite Ladybird Beetle Spider Crab Gecko Lobster Emmet Hatchling Scorpion Diatom Jelly Rod Chilli Nest Lilypad""".split()
+# The same, the other way up: these were drawn point first or mouth first.
+TOPPLE = "Teacup Bulb Carrot Icicle Bauble Handbell Nail Screw Anchor Acorn Eggshell Tooth Phage Shuttlecock Fishhook Shoe Magnet Bolt Drop Note Quill Welly".split()
+# Turned to show its side: whatever goes along the ground, or through water.
+ABEAM = """Minnow Krill Tadpole Duckling Mouse Snail Caterpillar Locomotive Telescope Papercrane Shark Octopus Squid Penguin Viper Hedgehog Rabbit Sledge Broomstick
+Boat Arrow Bone Copepod Banana Bugle Comet Cheese Whelk Chair""".split()
+# On edge and turned: drawn lying flat, but known from the side.
+EDGE = "Fishbone Iceskate".split()
+# Climbing and turned, so that both wings are seen: whatever flies.
+SOAR = "Swallow Bat Moth Manta Owl Butterfly Gull Dragonfly Bee Fly Firefly Dart".split()
+# Come down any way it likes: whatever was blown off something.
+FALL = "Leaf Petal Feather Samara Ash Splinter Sherd Needles Shaving Pip Barb Helix".split()
 
 
-def leaning(draw, angle):
-    c, s = math.cos(angle), math.sin(angle)
-    return lambda: draw() @ np.array([[c, s, 0.0], [-s, c, 0.0], [0.0, 0.0, 1.0]])
+def pitched(s, degrees):
+    """The front lifted by this many degrees; 90 stands it on end."""
+    c, n = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+    return s @ np.array([[1.0, 0, 0], [0, c, -n], [0, n, c]])
 
 
-SHARDS.update({n: leaning(SHARDS[n], math.radians(a)) for names, a in ((FLAT, 50), (WINGED, 30)) for n in names})
+def rolled(s, degrees):
+    """Leaning over sideways, as a flat thing hangs crooked."""
+    c, n = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+    return s @ np.array([[c, n, 0], [-n, c, 0], [0, 0, 1.0]])
+
+
+POSES = {"stand": lambda s: SU.facing(s), "topple": lambda s: SU.abeam(pitched(s, -90), TURN / 12), "abeam": lambda s: SU.abeam(s), "edge": lambda s: SU.abeam(rolled(s, -90)),
+         "soar": lambda s: rolled(SU.abeam(pitched(s, 52), TURN / 14), 12), "fall": lambda s: rolled(SU.abeam(pitched(s, 68), TURN / 12), 38)}
+
+
+def posed(draw, how):
+    return lambda: POSES[how](draw())
+
+
+SHARDS.update({n: posed(SHARDS[n], how) for how, names in (("stand", STAND), ("topple", TOPPLE), ("abeam", ABEAM), ("edge", EDGE), ("soar", SOAR), ("fall", FALL)) for n in names})
+assert len(STAND + TOPPLE + ABEAM + EDGE + SOAR + FALL) == len(set(STAND + TOPPLE + ABEAM + EDGE + SOAR + FALL)), "a mote is posed twice"
 
 
 def mesh(name):

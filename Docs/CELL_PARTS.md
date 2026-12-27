@@ -1207,8 +1207,10 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 - **A mote is a silhouette, and it shows its side.** One outline of about twenty points, cut out and stood up (`side`, `flat` and `clipped` in `parts/sundries.py`, 4 n - 4 triangles for n points),
   says elephant sooner than a body built of boxes at the same cost. A mote faces the crystal and so does the pilot, so an animal left alone shows its tail: `abeam` turns it to show its side, and
   `facing` hangs a flat thing up like a sign. 2026-12-27.
-- **A flat mote leans.** A mote faces the crystal with its top up, so a flat one hangs level and a pilot flying level sees its edge: petals, coins and stars all read as
-  the same dash. `FLAT` (50 degrees) and `WINGED` (30) in `parts/shards.py` lean them over; add a new flat drawing to one of them. Found on 2026-12-27 by cropping pictures from the game.
+- **Every mote is posed for a pilot looking at the core.** A mote faces the crystal, and so, most of the time, does whoever is flying. Drawn front along +z and left like that, a fish shows its tail, a
+  coin its edge and a candle its foot: seen that way, hardly one of the first 198 could be named. `parts/shards.py` now poses them all from six lists: `STAND` (on end, like a sign), `TOPPLE` (the same,
+  the other way up), `ABEAM` (its side), `EDGE` (drawn flat, known from the side), `SOAR` (climbing, both wings seen) and `FALL` (blown off something). Keep drawing front along +z, add the name to
+  one of the lists, and look at it from BEHIND, 20 degrees off, before you call it done. 2026-12-27.
 - **A mote is a speck from more than a few hundred units off (judged by eye in pictures from the game).** Named shapes (swallows, paper cranes, kites: `parts/flotsam.py`) read as themselves only near by, and from its side: the ones straight ahead show the pilot their narrow end. So the common mote sets the
   weather of the cell, and the rare one is a reward for flying close. Give it one wide flat outline (wings, a pan, a kite); a thin or lumpy shape stays a speck.
 - **A mote can be a known thing.** Quavers, paper planes and shells were read at once in the game, at a few units long; a
