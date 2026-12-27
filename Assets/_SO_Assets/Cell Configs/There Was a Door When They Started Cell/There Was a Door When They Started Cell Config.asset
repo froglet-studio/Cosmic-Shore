@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Door When They Started Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Door When They Started
+  Description: The core is a football. They were only looking for that. It had gone down the back. And they moved one, and there was a sort of a gap, and Hattie went in, and then she said, it goes on. That was a week last Monday. There is a high street now. There is a hospital, for bears. You go up the red ladder to get to the bank, and there is a mayor, it is Hattie's brother, he is six, they had a vote and he cried. Nobody can work out how it has got so big. They go home for their tea and they come back in the morning, and there is another floor. There is a staircase that nobody made. And it is because of Mr Allday. He is seventy one. He comes in with the fork lift, when they have gone, and he looks at the hole, and he puts another two dozen on, and he leaves a bit of a space in the middle. He has told his wife that it is for the air. He goes in and has a look round, last thing, with a torch, on his hands and knees. He has got a library ticket. And tonight there is a notice on the town hall, in crayon. It says that the lady at the post office has gone back to school, and would Mr Allday like it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a162edcf5b8152c05dcd36c956b2305e, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c53b0e5fe19f67a32864d8e8f11d9033, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bbf18d8d4010f264c3ae344a66705029, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 361272200
+    RestlessExitVolume: 361269000
+    FrenzyEnterVolume: 361326600
+    FrenzyExitVolume: 361317000
