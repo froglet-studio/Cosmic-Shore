@@ -98,7 +98,16 @@ namespace CosmicShore.Gameplay
             // handler. The immediate call covers the already-signed-in case;
             // HandleSignedInEvent is idempotent (guarded by _initialized).
             if (authenticationDataVariable != null)
+            {
                 authenticationDataVariable.Value.OnSignedIn.OnRaised += HandleSignedInEvent;
+                // Sign-out had no listener anywhere (no inspector wiring, no code). When the session
+                // expired (a 31-minute editor freeze on 2026-12-24, E-cbee731a01 / E-d8dcb12dd5) the
+                // Friends SDK cleaned itself up on the emptied access token while this component and
+                // the facade still read "initialized": every presence push and refresh then threw
+                // "Friends Service is not initialized", and the next sign-in was refused by the
+                // _initialized guard, so friends stayed dead until the game restarted.
+                authenticationDataVariable.Value.OnSignedOut.OnRaised += HandleSignedOutEvent;
+            }
             if (IsAuthSignedIn())
                 HandleSignedInEvent();
         }
@@ -106,7 +115,10 @@ namespace CosmicShore.Gameplay
         void OnDestroy()
         {
             if (authenticationDataVariable != null)
+            {
                 authenticationDataVariable.Value.OnSignedIn.OnRaised -= HandleSignedInEvent;
+                authenticationDataVariable.Value.OnSignedOut.OnRaised -= HandleSignedOutEvent;
+            }
             UnityEngine.SceneManagement.SceneManager.sceneLoaded -= HandleSceneLoaded;
             UnwirePartySubscriptions();
             ApplicationLifecycleManager.OnAppQuitRequested -= HandleAppQuitRequested;

@@ -375,6 +375,35 @@ Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (aft
 72. **He Only Knows Three of Them**: is the boy's face clear between the strings?
 73. **It Has Been Following Us Since Crewe**: does the moon read as out of breath?
 
+## 🔴 Bug hunt 2026-12-27 (`claude/ys-bughunt-1227-1b9607`, in `Ys-work`, Yash) — COMPILED WITH UNITY'S COMPILER OUTSIDE THE EDITOR AND BY AMOEBIUS (0 ERRORS), NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Open the project on `Ys-work`: the Console shows no red compile error after the import (the first open after the `bleeding-edge` merge `5fe14386b6` imports about 87,000 changed files).
+- [ ] Test Runner, EditMode, `PartyInviteSystemTests`: all pass, the two new ones included (`FriendsInitializer_ListensForSignOut_FromStartToDestroy`, `FriendsServiceFacade_SignOutBeforeTheServiceWasWired_ResetsAndDoesNotThrow`).
+- [ ] Friends after an expired sign-in (`629dfe2893`): Play, reach the menu signed in, open the friends list. No "Friends Service is not initialized" error in a normal session. The expiry itself takes a long pause to reach by hand (Bidipta's was a 31 minute freeze); if one happens, the list works again after the next sign-in, with no restart.
+- [ ] Ecology (`71dade76a1`): fly any cell with creatures for a few minutes and kill some limbs. No "Index was outside the bounds of the array" from `Fauna.RearmourBody`, no "Quaternion To Matrix conversion failed" from `SnowChanger`; a dying limb leaves its shard, and the shards look as they did.
+
+## 🔴 Dolphin: Switchback I3 rung, The Bends AI reads silence, Drift Charge text (`claude/ys-dolphin-1227-98674d`, 2026-12-27, Yash)
+
+Checked outside Unity: the Amoebius player build compiles the game's scripts with these changes (0 errors);
+`switchback_sim_harness/run.sh tests` 157 passed; the offline simulator before and after on the
+same 12 courses (I1, I2, I4 identical; I3 126.1 s against 116.5 Medium, 109.8 against 99.8 Legendary);
+`author_bends_assets.py --check` OK; `element_ability_table.py Dolphin` 4/4 abilities, 4/4 scaling, 4/4 level 5 gates.
+Not checked: the Unity editor, `unity_refcompile` (it does not run on Windows), the EditMode tests in Unity.
+
+1. EditMode tests: `SwitchbackBlastRunTests`, `SwitchbackCourseTests`, `SwitchbackBlastPlannerTests`,
+   `SwitchbackSpeedOverBreakingTests` pass.
+2. Arcade > Switchback, Dolphin, I3, default AI, seed RANDOM: every second corner is a hairpin you drift through (as at
+   I2), the leg fields are denser than I2's with a narrower clear line through them, and the frame rate is near I2's.
+   I3 lays up to 3,800 prisms (3,000 before) and keeps up to 460 colliders near a pilot (370 before): if I3 is not
+   playable on this PC, say so and it comes back out.
+3. Switchback I1, I2 and I4: unchanged.
+4. Arcade > Scarab Rally, I3: unchanged (it keeps the I3 field of before).
+5. Arcade > The Bends, Dolphin, I2, with AI rivals. Bend an AI (its element flowers drop): for about 5 s that AI does
+   not swing its nose at pilots when it drifts onto a crystal. And an AI near two rivals aims at the one just bent.
+   Select MinigameBends' controller: Ai Aim Silenced Focus reads 2.
+6. Hangar or Configure, Dolphin, Time: the Drift Charge text says a full bank takes 2.6 s at rest and 1.3 s at level 10.
+   In flight at Time 0, hold the drift from an empty boost meter: it fills in about 2.6 s.
+
 ## 🔴 Nuclei with working parts (`claude/cell-parts-5`, 2026-12-25, Garrett) — FILMED IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 - [ ] Toy Box, Cell Selector: The Smallest Motor (wheels in mesh, turning), Clockwork (rings swinging inside rings), the windmills cell (a turbine), Puzzle Ball (inner balls rolling), Honesty (the inner ribbon of a peel winding).
@@ -1164,6 +1193,33 @@ inspector; the species should appear in its place and the shapeshifter be drawn 
    PC High. Frame Debugger or F7 console: the camera colour target is HDR (B10G11R11), not RGBA8.
 3. The same build on a weak laptop GPU: note any fps drop against the previous build (HDR doubles colour bandwidth).
 4. Desktop on Low: HDR still off (unchanged).
+
+---
+
+### 🔴 The Manta on PC: the mouse schemes get Yawstery and Soar, and Time speeds the trigger turn (`claude/ys-manta-1227-4febc7`, 2026-12-27, Yash) — COMPILED IN AMOEBIUS (live compile of the game's own source), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT FLOWN
+
+**What landed.** Two fixes in `MantaAnalogTurnBoostExecutor` (the per-frame trigger turn and Soar every device but
+touch uses) and one wire on `Manta.prefab`:
+- The executor named only the pad and the keyboard, while `R_VesselActionHandler.OverridesFor` also sends DualMouse and
+  MouseKeyboard to the gamepad overrides, where the Manta binds nothing else. A mouse-flown Manta had no Yawstery and no
+  Soar. It now runs on every device but touch.
+- Time's turn dial (`YawsteryActionSO.turnRateMultiplier`, x1 at rest to x1.5 at Time 10, the Time card's "whips the flat
+  turns round faster") was read only by the touch turn. The executor has a new `yawsteryTuning` field, wired on the prefab
+  to `YawsteryAction-Right.asset`, and multiplies its 60 degrees a second by that dial. An AI Manta turns through the same
+  line, so its Yawstery pivot also tightens with Time.
+
+1. Run EditMode `MantaAutopilotDriveTests` (four new: `TriggerYaw_AtRest_IsTheAuthoredRate`,
+   `TriggerYaw_FollowsTheTimeDial_AndNeverReverses`, `MantaPrefab_WiresTheTriggerTurnToTheYawsteryDial`,
+   `EveryTriggerDevice_ReachesTheTriggerTurn`), then `RedlineCourseTests` and `TrailSpeedShapeTests` (unchanged, they read
+   the same prefab).
+2. Open `Manta.prefab`: the `MantaAnalogTurnBoostExecutor` shows **Yawstery Tuning = YawsteryAction-Right**.
+3. Redline I1 (Time at rest), keyboard: hold Right Shift alone for a full circle and time it. Expected about 6 s
+   (60 degrees a second).
+4. Redline I2 or higher (the hull starts at Time 5): the same circle. Expected about 4.8 s (75 degrees a second), and both
+   Shifts together Soar.
+5. Only with two mice and `MouseFlightConfigSO.DualMouseRawInput` on (off by default), Redline I2: the right button of
+   each mouse is its trigger; one turns the Manta and both together Soar. Before this change neither did anything.
+6. Phone or touch: Yawstery and Soar unchanged (the touch path is not touched).
 
 ---
 

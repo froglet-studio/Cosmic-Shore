@@ -797,6 +797,28 @@ namespace CosmicShore.Gameplay
         public float FeedProgress01 => config != null && config.PrismsPerFeedLevel > 0
             ? Mathf.Clamp01(_feedBanked / (float)config.PrismsPerFeedLevel) : 0f;
 
+        /// <summary>How near a placed hole is to leaving its stone, 0..1: what the fullest hole (up, or still fading) has fed
+        /// on against <see cref="StoatSlingConfigSO.StoneMinSwallowed"/>; 0 with no hole or the stone off.</summary>
+        public float StoneProgress01
+        {
+            get
+            {
+                if (config == null || !config.StoneEnabled) return 0f;
+                int most = -1;
+                for (int i = 0; i < 2; i++)
+                    if (_swing[i].Up) most = Mathf.Max(most, _swing[i].Swallowed);
+                for (int k = 0; k < _fading.Count; k++) most = Mathf.Max(most, _fading[k].Swallowed);
+                if (most < 0) return 0f;
+                int needed = config.StoneMinSwallowed;
+                return needed <= 0 ? 1f : Mathf.Clamp01(most / (float)needed);
+            }
+        }
+
+        /// <summary>The HUD's Mass gauge: the feed toward the next petal while the feed is on
+        /// (<see cref="StoatSlingConfigSO.PrismsPerFeedLevel"/> above 0); with the feed off (shipped since 2026-12-19) how
+        /// near a hole is to leaving its stone, so the card never sits on a meter nothing fills (vessel rule 15).</summary>
+        public float MassGauge01 => config != null && config.PrismsPerFeedLevel > 0 ? FeedProgress01 : StoneProgress01;
+
         /// <summary>
         /// The stone (Yash, 2026-12-10, <c>Docs/Stoat/MASS_PLAN.md</c>): a hole that fed on at least
         /// <see cref="StoatSlingConfigSO.StoneMinSwallowed"/> prisms leaves ONE shielded prism of its owner's domain where it
