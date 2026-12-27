@@ -5858,6 +5858,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 8032d8acc1df291fb90352253f56a17c, type: 2}
     - {fileID: 11400000, guid: 9203b2489ad3e55b2a7c4de2ae0f254d, type: 2}
     - {fileID: 11400000, guid: e436f07752979fb77c3ca5dfc7da88eb, type: 2}
+  - Name: Chromosome
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3cd3b4d740623230b98fe6a96a6c369f, type: 2}
+    - {fileID: 11400000, guid: 98b2d8b37e08e7e4c1b527cbfd4b3a1a, type: 2}
+    - {fileID: 11400000, guid: acbc098180e3b464c32717804478a12e, type: 2}
+    - {fileID: 11400000, guid: 631b426dd373819afa6f915768901f43, type: 2}
+  - Name: CutShell
+    ElementConfigs:
+    - {fileID: 11400000, guid: 735694c39caf9a954afd3b73f450fb25, type: 2}
+    - {fileID: 11400000, guid: c2070edf25bdde3023a43a91f424ab00, type: 2}
+    - {fileID: 11400000, guid: 8f7e610a1a1871d4578c9cc938090f70, type: 2}
+    - {fileID: 11400000, guid: 128ceaa69d9d10862d12a233659427b4, type: 2}
+  - Name: RobberStar
+    ElementConfigs:
+    - {fileID: 11400000, guid: ced85b6bd58be723a78b81199f3ae62b, type: 2}
+    - {fileID: 11400000, guid: 3c0ce12e2263be9623a636e663873c51, type: 2}
+    - {fileID: 11400000, guid: d55a40d07caa0e7a4e2cc5b0cfe0892a, type: 2}
+    - {fileID: 11400000, guid: 0c2ddaffcf7eeb73d7f34be328d28081, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7843,6 +7861,12 @@ MonoBehaviour:
     Description: "Everything leans towards it, a little. So do you. Each element is its own plant."
   - Species: LighthouseStar
     Description: "It has kept perfect time since before there was anybody to be late. Each element is its own plant."
+  - Species: Chromosome
+    Description: "Instructions, folded very small. Each element is its own plant."
+  - Species: CutShell
+    Description: "It moved out of every room but one. Each element is its own plant."
+  - Species: RobberStar
+    Description: "The small one is eating. It has been for some time. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
