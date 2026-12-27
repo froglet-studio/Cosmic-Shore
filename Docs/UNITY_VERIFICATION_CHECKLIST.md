@@ -5562,6 +5562,16 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 ArcherShot, OrcaFloe, SnakeStamp, BoxingHares, LockedStags, BatMoth (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LockedStags**: do the two sets of antlers read as locked, or as one arch? Fly through between them.
+2. **BatMoth**: from below, is the moth seen before the bat?
+3. **ArcherShot**: a string of drops, or a fishing line?
+4. **OrcaFloe**: from the side of the floe, is the pale patch behind the eye seen?
+5. **BoxingHares, SnakeStamp**: thin legs carry the whole figure. Hit one low down: does the rest stand or fall in a way that makes sense?
+
 ## 🔴 AnglerLure, SailStrike, EagleCatch, BearHoney, ChimpStem, KoiRound (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

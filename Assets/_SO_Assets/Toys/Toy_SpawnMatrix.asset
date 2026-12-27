@@ -22709,6 +22709,90 @@ MonoBehaviour:
     - shelf: EagleCatchFlora
       config: EagleCatch Flora Time
       id: 4c3ecc54369f9f845a0d97234c310c30
+  - Name: BoxingHares
+    configs:
+    - shelf: BoxingHaresFlora
+      config: BoxingHares Flora Charge
+      id: f10667b71b066ce21375843b88103df1
+    - shelf: BoxingHaresFlora
+      config: BoxingHares Flora Mass
+      id: ade3aaf44a74bb95a8cd7dfff4244011
+    - shelf: BoxingHaresFlora
+      config: BoxingHares Flora Space
+      id: 7f47791472e2c78cff926ed4d5178ce8
+    - shelf: BoxingHaresFlora
+      config: BoxingHares Flora Time
+      id: 07c5482b64d0a5bff1023b512f50d219
+  - Name: LockedStags
+    configs:
+    - shelf: LockedStagsFlora
+      config: LockedStags Flora Charge
+      id: 4b805f84785e4cafbd046258bd524a0c
+    - shelf: LockedStagsFlora
+      config: LockedStags Flora Mass
+      id: 80016fbd479bd9219d361753e699adbf
+    - shelf: LockedStagsFlora
+      config: LockedStags Flora Space
+      id: 94de42480f328267fd3e1d7ccf066449
+    - shelf: LockedStagsFlora
+      config: LockedStags Flora Time
+      id: 4ebf7de38a296d456c60b33ddf5db3ef
+  - Name: BatMoth
+    configs:
+    - shelf: BatMothFlora
+      config: BatMoth Flora Charge
+      id: bf149cd5824a236815d6ea983e371188
+    - shelf: BatMothFlora
+      config: BatMoth Flora Mass
+      id: b278b61461f5964f1b6b070dd7ab3fab
+    - shelf: BatMothFlora
+      config: BatMoth Flora Space
+      id: 87a89d8eb4e6d95a4e4b92ed5c2c6753
+    - shelf: BatMothFlora
+      config: BatMoth Flora Time
+      id: 699b10f4bc2cf5f4458f23cfdca633bb
+  - Name: ArcherShot
+    configs:
+    - shelf: ArcherShotFlora
+      config: ArcherShot Flora Charge
+      id: bfbd41c122a2abc9294008339a7bc788
+    - shelf: ArcherShotFlora
+      config: ArcherShot Flora Mass
+      id: 9e590fe2558efbac7a09df5a818605ca
+    - shelf: ArcherShotFlora
+      config: ArcherShot Flora Space
+      id: a3e8820c59bc8dd877fd6e0626b4fb2a
+    - shelf: ArcherShotFlora
+      config: ArcherShot Flora Time
+      id: 57942352d4c4156118bb96bfc783c519
+  - Name: OrcaFloe
+    configs:
+    - shelf: OrcaFloeFlora
+      config: OrcaFloe Flora Charge
+      id: 0fa55bc86b59345173d02cbef8ae0678
+    - shelf: OrcaFloeFlora
+      config: OrcaFloe Flora Mass
+      id: fd98cb59c2ab1bbd1215fff9ae017de2
+    - shelf: OrcaFloeFlora
+      config: OrcaFloe Flora Space
+      id: ae211dabb905a86791f96de900f9c96d
+    - shelf: OrcaFloeFlora
+      config: OrcaFloe Flora Time
+      id: 01ed115974dd80e76c603eced750e8f9
+  - Name: SnakeStamp
+    configs:
+    - shelf: SnakeStampFlora
+      config: SnakeStamp Flora Charge
+      id: ddbc9288daa5c91bc422ce0a088b9ffb
+    - shelf: SnakeStampFlora
+      config: SnakeStamp Flora Mass
+      id: f2aaf296bf116d19a427b1f3996bdc41
+    - shelf: SnakeStampFlora
+      config: SnakeStamp Flora Space
+      id: af5f311b22c6e105311799b6c44eb6be
+    - shelf: SnakeStampFlora
+      config: SnakeStamp Flora Time
+      id: a525cea234af7272d9076d458d23421d
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -26012,6 +26096,18 @@ MonoBehaviour:
     Description: "Which one, though. Each element is its own plant."
   - Species: EagleCatch
     Description: "It never got its head wet. Each element is its own plant."
+  - Species: BoxingHares
+    Description: "She has said no. Each element is its own plant."
+  - Species: LockedStags
+    Description: "Nobody ever wins twice. Each element is its own plant."
+  - Species: BatMoth
+    Description: "It heard that. Each element is its own plant."
+  - Species: ArcherShot
+    Description: "It allows for the bend in the light. Each element is its own plant."
+  - Species: OrcaFloe
+    Description: "Only looking. Each element is its own plant."
+  - Species: SnakeStamp
+    Description: "Five times its own weight. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

@@ -968,6 +968,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **One act beats one posture.** An eagle bent over its chick was a stork, then a robin. The same bird lifting a fish off rings of water was a fishing raptor to both judges.
 * **Rings of tiles wind into a snail.** Small discs built in rows read as spirals and shells. Give a lily pad one solid middle tile and straight wedges round it.
 * **Keep the sword out of the crystal's room.** Whatever crosses the heart is cleared away without a word: move the whole scene until the one telling part is clear of it.
+* **Two of the same, face to face, with the thing between them.** Hares boxing, stags with locked antlers, a bat over a moth: every one named at first sight by both judges. The pose of the pair says the species.
+* **A whale needs its fin and its slant.** Standing straight up it was a tower. Tipped over with the tall fin on its back it was an orca.
+* **A flying part must be joined by something that belongs there**: drops, dust, scales, bubbles. The tie is part of the story and holds the plant together.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
