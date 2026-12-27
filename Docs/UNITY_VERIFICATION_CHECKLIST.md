@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Next Train Is After the Wind, Women, Children, and the Dinner Service, It Took Us Eleven Years to Get It Up There, It Is a Penny to Stand and Get Wet, Three Times Round on the Bull, The Judges Come on Thursday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Next Train Is After the Wind, Women, Children, and the Dinner Service, It Took Us Eleven Years to Get It Up There, It Is a Penny to Stand and Get Wet, Three Times Round on the Bull, The Judges Come on Thursday". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Next Train Is After the Wind**: Go in at the open end of the station and over the dune under the roof, then out along the train to the nine people digging.
+2. **Women, Children, and the Dinner Service**: Go down past the bow with the plates that missed, along the table that is laid on the bottom, and up again by the octopus.
+3. **It Took Us Eleven Years to Get It Up There**: Follow the last tyre down the hill, then fly through the row of enormous ones that the children stood up at the bottom.
+4. **It Is a Penny to Stand and Get Wet**: Drop in through the hole in the roof with the rain, go over the crowd and round behind the king, then out along a gallery.
+5. **Three Times Round on the Bull**: Fly in at one of the four gates and down the street under the glass, turn over the bull, and climb up into the dome.
+6. **The Judges Come on Thursday**: Follow the road up past the judges and between the balconies to the church, and look for number eleven.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Shut on Windy Days, Everybody Sits Down and Then He Turns the Tap, South, in Every Direction, They Are Still Doing His Ear, If You Are Late You Hit Somebody's Hammer, Everybody Wants to Come Down It Last (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Shut on Windy Days, Everybody Sits Down and Then He Turns the Tap, South, in Every Direction, They Are Still Doing His Ear, If You Are Late You Hit Somebody's Hammer, Everybody Wants to Come Down It Last". Never run in Unity. Toy Box, Cell Selector.

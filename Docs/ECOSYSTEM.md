@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Next Train Is After the Wind, Women, Children, and the Dinner Service, It Took Us Eleven Years to Get It Up There, It Is a Penny to Stand and Get Wet, Three Times Round on the Bull, The Judges Come on Thursday** (2026-12-25), six cells:
+
+- **The Next Train Is After the Wind**: A little railway station in a desert that the sand has come into, with dunes in the waiting room and a train buried up to its windows.
+- **Women, Children, and the Dinner Service**: A treasure ship sinking so slowly that they are passing nine hundred gold plates along the deck and into the boats.
+- **It Took Us Eleven Years to Get It Up There**: A hill made of forty million old tyres, with two people on the top having their photograph taken while the last one rolls away.
+- **It Is a Penny to Stand and Get Wet**: A round theatre of oak and straw with three galleries and no roof in the middle, in the rain, while nine people holding branches pretend to be a forest.
+- **Three Times Round on the Bull**: Two shopping streets with a glass roof that cross under a dome, and a bull made of little stones in the floor that people spin on for luck.
+- **The Judges Come on Thursday**: A village round the top of a mountain with red flowers on every balcony but one, and three judges on the way up with a book.
+
 **It Is Shut on Windy Days, Everybody Sits Down and Then He Turns the Tap, South, in Every Direction, They Are Still Doing His Ear, If You Are Late You Hit Somebody's Hammer, Everybody Wants to Come Down It Last** (2026-12-25), six cells:
 
 - **It Is Shut on Windy Days**: A flower made of polished steel, as high as a six floor house, opening its petals over a pond in a city park with one petal late.
