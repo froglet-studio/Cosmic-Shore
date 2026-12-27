@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Whose Turn Is It to Get Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: Whose Turn Is It to Get Up
+  Description: The core is the teapot, and it is empty. Everybody knows. It was poured out at ten to eight, and the last drop made a noise. Since then nobody has moved. There are twenty of them on the settees, right round the room, and they are all watching a programme about weirs. Whoever stirs first has got to do it. There is a man who has been a cushion since nine o'clock. He is very good. His leg has gone, and he has let it go. Somebody has said, I would love a cup of tea, to the ceiling, and it just went round the room and came back. The dog wants to go out. The dog can want. Aunt Peg did it on Tuesday, and she did it on Wednesday, and she has had them write that down. Here comes the end of the weirs. Oh, look. Oh, you are up. Well, as you are up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d380962abed5baf262560dc08f0686b4, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 07d321911473353c3bf8596554e857a7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c9fd4d869fbe2766a57c0dedc85ebbf3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 100163200
+    RestlessExitVolume: 100160000
+    FrenzyEnterVolume: 100221600
+    FrenzyExitVolume: 100212000

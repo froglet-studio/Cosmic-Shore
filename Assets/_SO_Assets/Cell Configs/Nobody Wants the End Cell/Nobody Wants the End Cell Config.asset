@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Wants the End Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Wants the End
+  Description: The core is the end of the loaf. It has got a hard side and a soft side, and nobody has ever looked at the soft one. It was the first to go in the bag. Every morning a hand comes in, and it feels its way along, and it stops, and it goes round. It has seen them all off. There was a very nice one on Tuesday that went to be toast. It said that it would write. The hand is coming in again now. They all sit up. They have shuffled along, and they have pushed the end in front, and it has brushed its crumbs off. Not today. The hand has gone round. Somebody has to hold the bag shut. It does not mind, and it says so quite often. On Friday there is only the one thing left in there, and a boy comes in who has not had his breakfast, and he says, oh good, the crusty bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 435fee683185892a3591d2f12cfc88b3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fafee34b90e5c5de295f493be18b855a, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 16108e1ae8af6feed5ac05741992d885, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 919982b9235644bd1fa7623cd177ad42, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 17700
+    FrenzyExit: 17100
+    RestlessEnterVolume: 169602200
+    RestlessExitVolume: 169599000
+    FrenzyEnterVolume: 169657600
+    FrenzyExitVolume: 169648000
