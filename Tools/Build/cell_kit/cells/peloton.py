@@ -207,7 +207,7 @@ SHOTS = {
     "under": by(1.72, -40, 90, 2.4, 20, 120, 100),
     "arch": by(5.95, 30, 190, 6.65, 0, 190, 96),
 }
-PARTS = {"nucleus": "Velodrome", "membrane": "Rails", "cytoplasm": ("Horology", "streams"), "sky": "Streetlamps"}
+PARTS = {"nucleus": "Velodrome", "membrane": "Rails", "cytoplasm": ("Horology", "streams"), "sky": "Leavingtown"}
 FLORA = [
     {"species": "Lupin", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},
     {"species": "Barley", "element": "Mass", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.7},
