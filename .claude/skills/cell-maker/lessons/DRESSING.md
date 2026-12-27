@@ -21,7 +21,7 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **After dressing a batch, ask who else wears it.** Parts that suit one subject suit its neighbours: 252 cells had the same core, wall and sky as another one. `cell_parts.py twins` lists them (it comes with PR 3748). Change the sky and one more part.
 - **A thick wall hides a sky with a thing in it.** Behind Columns or Tracery nobody sees the lamp in the sky: give such a sky a wall of small hanging things (Mobiles, Moons, Suits, Lampions).
 - **Dress from measured numbers** (the cell parts thread). `cell_parts.py covered <key>` says how much of the core the subject hides. A core
-  with a name and a face of its own pays only where less than about 45% is covered; deeper in, take a plain one. After a batch is dressed run
+  with a name and a face of its own pays only where less than about 35% is covered (their latest count); deeper in, take a plain one. After a batch is dressed run
   `cell_parts.py twins`, which lists cells wearing the same set. Behind a thick wall a sky with a thing in it is wasted.
 - **A generic wall is a wall nobody chose** (the cell parts thread): ask what would hang on the walls of this place before taking strata or ripples.
 - **One near thing in the sky** (a world, an eclipse) beats a pattern: it gives the pilot a direction and leaves the rest dark for the prisms.
@@ -44,8 +44,8 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A flat picture (a card, a page, a sign) faces the main camera.** Four cards stood round a table looking at its middle: from the front, two were posts.
 - **A nucleus that is one named thing with its company going round it is the strongest there is** (from the cell parts
   work: a beehive and its bees, a finishing post and the horses, a maypole and its dancers). It only shows where the
-  cell leaves its middle open: run `cell_parts.py covered <key>` first. Under about 55 per cent hidden, it carries the
-  cell; above that, spend nothing on it. `Docs/CELL_PARTS.md` says what each part suits.
+  cell leaves its middle open: run `cell_parts.py covered <key>` first. Under about 35 per cent hidden, it carries the
+  cell; above 65, spend nothing on it. `Docs/CELL_PARTS.md` says what each part suits.
 - **A thin thing may stand right in front of the core.** The sword over the chair (`nothungryanymore`) is laid against
   the bright core from top to bottom, and it reads from any distance. A wide thing in the same place hides the core and
   itself.
@@ -68,3 +68,4 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   people in it: it says where we are before one prism is read. It wants a black or a one-line sky. Solid walls (Columns) fall on top of the subject.
 - **A nucleus may be the very thing the story is about.** The gypsum rose is the diamond on Maupassant's necklace, cotton reels are inside Madame Defarge's
   ball of wool, the beating heart is under the floor. Ask first what the core IS, and only then look for a part.
+- **Motes in a layout new to them need `cell_parts.py write` once more** after PARTS is set, or the game has no file for that pair. A mote's +z points at the crystal, so a pilot flying in sees it end on: draw the side view, and judge it from the side.

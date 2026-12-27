@@ -48,3 +48,7 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A horse is read from its head in profile** (`heisonlystandingforoneseat`, `hehadonlyleantoverabit`). From the front, or with the neck curling back over the body, it was a snail and then an elephant.
   Neck straight up, muzzle two and a half times as long as the head is wide and pointing away from the body, tall ears, a row of mane in another team down the back of the neck. The body stays thinner than feels right, or it is a bear.
 - **A flat black shape with the core in a hole through it** reads at once (`hehadtriedwithsoap`, a shadow being sewn on). Cut the outline first; no round body is needed.
+- **Ears and an eye turn a curved tube into an animal** (`itwashisownideatosayit`, a fox with its jaws round the core). Two jaws and a row of teeth were only an arch.
+  Stand the ears in front of the skull's skin, not on top of it: a skull 200 thick swallows everything within 200 of its middle line. Give the eye a team of its own with a pale ring round it; a pale eye with a dark middle vanishes.
+- **One long body as an arch over the core, head hanging at one end** (`thenyouhadbetterbethebridge`), shows a whole giant in the first view: feet at the left, hands at the right, small people walking along the back, water under the core.
+- **Ladies in a row read by one thing each** (`sheaskedthemtothewedding`): one foot, one lip, one thumb, each as big as a person, and no bodies at all.

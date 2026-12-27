@@ -54,7 +54,7 @@ A cell has a core, wall, motes and sky of its own (`PARTS`, `Docs/CELL_PARTS.md`
 
 **Dress it to be seen** (what the cell-parts thread learned dressing 630 cells):
 
-- **Ask how much of the core shows** before choosing one: `cell_parts.py covered <key>`. Under 40% covered, take a rare core that fits the subject. Over 65%, a new core is wasted; think about the wall, the sky and the motes.
+- **Ask how much of the core shows** before choosing one: `cell_parts.py covered <key>`. Under 35% covered, take a rare core that fits the subject: it will be read. From there to 65%, take a bold plain one. Over 65%, a new core is wasted; think about the wall, the sky and the motes.
 - **Walls.** Made things take the thin dark ones (Rails, Telegraph, PaperChains, Rigging, Score, Tracery, Trellis), wild things take Fronds, Brambles or Geese. A wall drawn in lines needs lines 6 to 10 wide. A wall of small solid shapes needs a black sky.
 - **Never put a sky made of lines (Currents, Marbling) behind a wall made of lines** (Strata, Contours, Swirl, Filings, Labyrinths, Orbits, Score, Ripples). The two tangle.
 - **Skies.** One feature, at under half strength. A sky with a thing in it (Elder, Colony) needs a thin wall you can see through: Colony suits microbes, Elder one great creature. A closed-in cell shows no sky, so spend nothing there.
