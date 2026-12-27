@@ -236,14 +236,33 @@ Its note stands: about 237/s is trail alone; the Tollway numbers above that are 
 for the AI (`TollwayController.TickAISwitchPlacement`), not the ability cycle; Wrecking Ball books no VD. The genome
 (ability timing, aggressiveness, throttle) has not moved either game.
 
+**Shipped baseline, flown later the same day (2026-12-27).** With `DOTNET_GCHeapHardLimitPercent=5A
+DOTNET_GCConserveMemory=7 DOTNET_gcConcurrent=0` exported (found by the Bullrush session), the player reaches the menu
+at 0.5 s sim (about 228 s wall the first time) with no failed match. One process a match, `REGATTA_JUDGE_WORKERS=1`,
+3 to 5 minutes of wall time each. Shipped AI only, Scarab against Scarab, seed 1, 200 s, every match ran to the limit:
+
+| Shipped AI, seed 1: VC + VD per second, seat 1 / seat 2 | I1 | I2 | I3 | I4 |
+|---|---|---|---|---|
+| Tollway | 290.8 / 290.6 | 290.3 / 290.5 | 291.8 / 291.6 | 291.0 / 290.2 |
+| Wrecking Ball | 290.3 / 291.0 | 293.8 / 290.2 | 297.3 / 292.5 | 296.9 / 296.9 |
+| Tollway VD in the match (VC is about 58,000 a seat) | 40 / 0 | 10 / 20 | 0 / 30 | 20 / 0 |
+| Wrecking Ball VD in the match (VC 58,000 to 59,400 a seat) | 0 / 70 | 20 / 20 | 20 / 10 | 0 / 149 |
+| Ability presses, Tollway (Wrecking Ball: 0 on every seat) | 3 / 3 | 3 / 3 | 3 / 2 | 3 / 2 |
+
+Read: both games are trail only on the books at every rung (VD at most 149 of about 59,000), and the eight matches
+sit within 2.4% of each other. Tollway is flat at 290 to 292 on I1 to I4; the earlier confirm's 1,205 to 1,381 at I2
+to I4 did not appear on this seed. One seed, so there is no seed-to-seed swing measured here. No candidate was
+evaluated and no confirm was run: this is the baseline only, and nothing is written to the AI.
+
 **Not done**
-- No baseline, no search, no confirm on this machine. Elemental loop step 3 for Scarab Mass and Scarab Space is not
+- No search and no confirm (the baseline above is one seed, shipped AI only). Elemental loop step 3 for Scarab Mass and Scarab Space is not
   marked `built`.
-- To continue on a machine with more memory than one player needs (over 16 GB; the player held 10.6 GB and ran out):
-  `export DOTNET_ROOT=$HOME/.dotnet10 PATH=$HOME/.dotnet10:$PATH REGATTA_JUDGE_BIN=/tmp/judge-bin REGATTA_JUDGE_WORKERS=1`
+- To continue (about 4 minutes a match on this machine, so a 4 x 6 search on two seeds and two rungs is about 13 hours):
+  `export DOTNET_ROOT=$HOME/.dotnet10 PATH=$HOME/.dotnet10:$PATH REGATTA_JUDGE_BIN=/tmp/judge-bin REGATTA_JUDGE_WORKERS=1 DOTNET_GCHeapHardLimitPercent=5A DOTNET_GCConserveMemory=7 DOTNET_gcConcurrent=0`
   then `python3 Tools/Compute/evaluators/massspace_ai_search.py run --hull Scarab --out /tmp/scarab-ms --gens 4 --pop 6 --seeds 1,2 --intensities 1,2 --workers 1`
   and `... confirm --hull Scarab --out /tmp/scarab-ms --seeds 101,102 --intensities 1,2,3,4 --workers 1`. Start from an
-  empty `--out`: there is no `evals.jsonl` worth resuming (this session's only record was a baseline with no rates).
+  empty `--out`: the baseline above was flown one game a process by a scratch driver, not into `evals.jsonl`. Two seeds
+  in one process ran out of memory for the Bullrush session, so check `--seeds 1,2` flies before a long run.
 - `brood_judge.judge` gives a process `150 + seeds x (limit + 120)` seconds; where the menu takes longer than that to
   load, every evaluation is killed and recorded as a baseline with no rates, which the search then divides by. That
   needs a fix in the tool (a longer allowance, and a refusal to search on an empty baseline) before the next run.
