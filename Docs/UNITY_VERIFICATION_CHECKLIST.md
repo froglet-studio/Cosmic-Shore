@@ -4910,6 +4910,15 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 PowerHouse, MaybeHere, LightWave, WiseTooth (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. PowerHouse: a mitochondrion cut open; the folds should read as one skin, not as loose bars
+2. MaybeHere: an electron orbital; the crystal hangs between the two lobes, inside the ring
+3. LightWave: two waves at right angles on one line; fly along the line, under the crests
+4. WiseTooth: fly into the hollow from the open side and down a root
+
 ## 🔴 RibCage, HandBones, Bacterium, WideAwake (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

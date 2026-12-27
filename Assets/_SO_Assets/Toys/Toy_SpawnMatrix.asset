@@ -6086,6 +6086,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 11864da2461bbcef8d0de40d923f0420, type: 2}
     - {fileID: 11400000, guid: 3b5ab6fb8dd9cf8d27544d39169f9a7f, type: 2}
     - {fileID: 11400000, guid: 234ed74bbe147e6def05ddeecf9f0280, type: 2}
+  - Name: PowerHouse
+    ElementConfigs:
+    - {fileID: 11400000, guid: 059d1b3fd7c74cb16e767bf2a294816d, type: 2}
+    - {fileID: 11400000, guid: 3d813d22b6447a87fe3536803ba999a1, type: 2}
+    - {fileID: 11400000, guid: 91a1359ccd60d5eebe240bea6d9e12b4, type: 2}
+    - {fileID: 11400000, guid: 98c04b768dff23cf2d9e9c798d20b1ae, type: 2}
+  - Name: MaybeHere
+    ElementConfigs:
+    - {fileID: 11400000, guid: 811ea5d8d803fcddefc8036f376f439c, type: 2}
+    - {fileID: 11400000, guid: aca06c6c394fed7249f0a263ba2b26a7, type: 2}
+    - {fileID: 11400000, guid: 9fbd3c701daaa1b72956be4a1066e68d, type: 2}
+    - {fileID: 11400000, guid: 17d4bd0179739845e6f9d7d9fae3cef5, type: 2}
+  - Name: LightWave
+    ElementConfigs:
+    - {fileID: 11400000, guid: c609303cd30984df69e9eb528d918511, type: 2}
+    - {fileID: 11400000, guid: d5158841d14659cbe4ac09c3700dc005, type: 2}
+    - {fileID: 11400000, guid: 176e8c8ec5d6774f57473bd596c92ff6, type: 2}
+    - {fileID: 11400000, guid: d79e215b1971935699b5f5184b91b1de, type: 2}
+  - Name: WiseTooth
+    ElementConfigs:
+    - {fileID: 11400000, guid: fe49f030b12d719495bece63ae00e15d, type: 2}
+    - {fileID: 11400000, guid: 9c105d97709055f4f82c0da0d60b1dc2, type: 2}
+    - {fileID: 11400000, guid: 5253feee20c4caa8e27334b0a0f86e4c, type: 2}
+    - {fileID: 11400000, guid: e867ef63ba09a0e0d8b45df20fd66478, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8147,6 +8171,14 @@ MonoBehaviour:
     Description: "It was here before anyone, and it is not planning to leave. Each element is its own plant."
   - Species: WideAwake
     Description: "Found in a bean, and responsible for most of this. Each element is its own plant."
+  - Species: PowerHouse
+    Description: "The powerhouse of the cell. You knew that. It is the one thing everybody knows. Each element is its own plant."
+  - Species: MaybeHere
+    Description: "It is somewhere in here. Asking makes it worse. Each element is its own plant."
+  - Species: LightWave
+    Description: "Eight minutes from the sun, and it hasn't slowed down once. Each element is its own plant."
+  - Species: WiseTooth
+    Description: "Late, sideways, and certain it is needed. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
