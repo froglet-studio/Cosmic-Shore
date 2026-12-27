@@ -17531,6 +17531,21 @@ And ten more, from a bat on a crossbar to a bear cub in a jar:
 
 They ask for a goal, a witness box, an early aeroplane with a basket, coffee, a motorway camera, cars that can be squashed, an organ, a bowling lane, a pipeline, and a very large jar.
 
+And ten more, from a goat who was mayor to a penguin going over a wall:
+
+- **He Ran on a Platform of Cans**: a billy goat drinking from a bottle, with the core as the medal on its mayor's chain.
+- **You Can Go In and Get It If You Like**: six bull sharks going round the core in the lake of a golf course.
+- **He Has Not Hit Anything He Did Not Mean To**: a dog leaning out of a van that is going round and round the core.
+- **She Would Like to See Its Licence**: an eagle with its wings up and a drone in its feet, and the core is the drone's middle.
+- **The Cat Is Not Speaking to Anybody**: a young fur seal lying along the back of a sofa, the core on the cushions, and a cat.
+- **He Has Gone Straight Past My Stop**: the front of a bus with a monkey driving, and the core in the middle of the wheel.
+- **They Are All Watching the Wrong End**: a dog stood over the core in front of an orchestra that is following its tail.
+- **She Just Kept Going Till There Was a Bit of Grass**: a cow swimming, seen from underneath, with her legs either side of the core.
+- **They Have Left the Lettuce**: three baboons emptying the boot of a car, and the core in with the shopping.
+- **It Was Six Foot Six, That Wall**: a penguin getting over an aquarium wall, and the core is the light looking for it.
+
+They ask for a mayor's chain, a golf course, a van, a drone, a sofa, a bus, a concert hall, a car with its boot open, and a wall.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

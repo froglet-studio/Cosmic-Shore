@@ -4250,6 +4250,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 He Ran on a Platform of Cans, You Can Go In and Get It If You Like, He Has Not Hit Anything He Did Not Mean To, She Would Like to See Its Licence, The Cat Is Not Speaking to Anybody, He Has Gone Straight Past My Stop, They Are All Watching the Wrong End, She Just Kept Going Till There Was a Bit of Grass, They Have Left the Lettuce, It Was Six Foot Six, That Wall (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **He Ran on a Platform of Cans**: does it read as a goat with a bottle, and does the ring read as a chain?
+2. **You Can Go In and Get It If You Like**: do they read as sharks going round?
+3. **He Has Not Hit Anything He Did Not Mean To**: do you see the van, and does it read as a dog in it?
+4. **She Would Like to See Its Licence**: does it read as an eagle, and do you see the drone?
+5. **The Cat Is Not Speaking to Anybody**: does it read as a seal on a sofa, and do you find the cat?
+6. **He Has Gone Straight Past My Stop**: does it read as a monkey driving a bus?
+7. **They Are All Watching the Wrong End**: does the tail look as if it is wagging, and do the players read as people?
+8. **She Just Kept Going Till There Was a Bit of Grass**: does it read as a cow from underneath, and do you see its head?
+9. **They Have Left the Lettuce**: do they read as baboons, and does the car read as a car?
+10. **It Was Six Foot Six, That Wall**: does it read as a penguin, and do you see the keepers?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 They Have Had to Stop the Match, It Has Been Asked to Leave Out the Language, People Had Been Saying It for Years, She Only Had the One Cup, It Would Like to Pay by Post, He Has Had a Lie Down on the Red One, It Is the Low Note That Gets It, Nobody Told Her About the Shoes, There Is Nothing There, but It Smells Lovely, It Was for the Cheese Puffs (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
