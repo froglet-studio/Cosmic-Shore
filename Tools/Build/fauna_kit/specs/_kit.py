@@ -48,6 +48,17 @@ def domed(a, c, wide, high, droop=0.9, vane=0.0, reach=1e9):
     return P
 
 
+def aloft(a, body=9.0, bank=0.45, ease=0.35):
+    """P(r, z) for a flyer of N = 2 drawn from above, wings to left and right, that BANKS: past `body` a point is lifted
+    square to the plane by a slope `bank` that eases off towards the tips, one wing up and the other down. Both wings up
+    in a V would give the body an up (law L6). Without a bank the bird is a sheet of paper from the side and from ahead."""
+    def P(r, z):
+        d = max(0.0, r - body)
+        up = bank * d * (1.0 - ease * min(1.0, d / 60.0))
+        return [round(r * math.cos(a) - up * math.sin(a), 6), round(r * math.sin(a) + up * math.cos(a), 6), round(z, 6)]
+    return P
+
+
 def across(P, a, c, p, q):
     """A band over a domed back: from point p on one edge to q on the other, over the middle line z = c on the way. Drawn
     straight from edge to edge it would cut through the body and look flat from the side."""

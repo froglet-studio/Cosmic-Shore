@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Bucephala
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 610103ee8d1ff3cbedf0dcff6f4dc86b, type: 2}
+  - {fileID: 11400000, guid: 9a63d3a006a40a79ffa22def24332d54, type: 2}
+  - {fileID: 11400000, guid: aad54c94c0aab51cc35cb3cab70f661a, type: 2}
+  - {fileID: 11400000, guid: d2c66a9e779fc8b26ca7dadc3b107d82, type: 2}
+  floras: []
