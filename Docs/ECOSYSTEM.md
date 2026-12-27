@@ -17546,6 +17546,21 @@ And ten more, from a goat who was mayor to a penguin going over a wall:
 
 They ask for a mayor's chain, a golf course, a van, a drone, a sofa, a bus, a concert hall, a car with its boot open, and a wall.
 
+And ten more, from a bear in a hot tub to two llamas on the run:
+
+- **It Has Put the Bubbles On**: a bear in a hot tub with both arms along the edge and its feet up, and the core in there with it.
+- **They Had Been Told Not to Say That One**: five grey parrots on a hoop round the core, all of them saying it.
+- **She Went and Got a Policeman**: a goose and a policeman each side of a balloon, which is the core, and a gosling tied up in the string.
+- **He Has Only Done the One Side**: a moose with its antlers across the top and its tongue down, licking a car, with the core on the bonnet.
+- **It Had Been Saving Itself for the Last Mile**: a duck running straight at you with the core for its tummy, and a runner on each side.
+- **Let Go of My Dog**: a kangaroo with a dog under its arm and a man in a hat with his fists up, and the core between them.
+- **Have a Look First**: looking straight down a toilet with a python coming up round the inside, and the core at the bottom.
+- **They Have Been Behind Her Since the Shops**: a car with a great many bees behind it, and the core in the middle of the bees.
+- **She Was the Only One Who Didn't Put Weight On**: a cat strapped in the front of a rocket with a paw each side of the core.
+- **The White One Is Going Down Elm Street**: a black llama and a white one running round the core, and men after them with ropes.
+
+They ask for a hot tub, a hoop to perch on, a balloon, a car with salt on it, a marathon, a man in a hat, a bathroom, a car with a boot, a rocket, and a town with ropes in it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

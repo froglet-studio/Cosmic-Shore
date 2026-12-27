@@ -4250,6 +4250,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Put the Bubbles On, They Had Been Told Not to Say That One, She Went and Got a Policeman, He Has Only Done the One Side, It Had Been Saving Itself for the Last Mile, Let Go of My Dog, Have a Look First, They Have Been Behind Her Since the Shops, She Was the Only One Who Didn't Put Weight On, The White One Is Going Down Elm Street (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Put the Bubbles On**: does it read as a bear in a tub, and do you see its feet?
+2. **They Had Been Told Not to Say That One**: do they read as parrots, and do the purple bits read as noise?
+3. **She Went and Got a Policeman**: does it read as a goose and a policeman, and do you find the gosling?
+4. **He Has Only Done the One Side**: does it read as a moose, and does the tongue read as a tongue?
+5. **It Had Been Saving Itself for the Last Mile**: does it read as a duck running, or only as a ring?
+6. **Let Go of My Dog**: can you tell the kangaroo, the dog and the man apart?
+7. **Have a Look First**: does it read as a toilet, and is the snake a nice surprise?
+8. **They Have Been Behind Her Since the Shops**: do they read as bees, and do you see the car?
+9. **She Was the Only One Who Didn't Put Weight On**: does it read as a cat in a rocket?
+10. **The White One Is Going Down Elm Street**: do you see both llamas, the dark one as well?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 He Ran on a Platform of Cans, You Can Go In and Get It If You Like, He Has Not Hit Anything He Did Not Mean To, She Would Like to See Its Licence, The Cat Is Not Speaking to Anybody, He Has Gone Straight Past My Stop, They Are All Watching the Wrong End, She Just Kept Going Till There Was a Bit of Grass, They Have Left the Lettuce, It Was Six Foot Six, That Wall (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
