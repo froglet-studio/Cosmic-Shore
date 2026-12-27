@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Promised Not to Take It Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Promised Not to Take It Off
+  Description: He heard a tapping noise in the hedge, and it was a very small man, and he was doing a shoe. And you must not look away. So he got hold of him and he did not look away, and he said, where is it. And the little man said, where is what. And he said, you know what. And the little man said, there are bees behind you. And he said, no there are not. So he had to show him. And it was in a field, and the field was all yellow flowers, taller than your middle, and there were about a million of them and it was the same flower. And the little man said, it is under that one. And he had not got a spade. And he thought, I will never find it again. So he took his garter off, and it was a red one. And he tied it on the flower, and he pulled it tight. And he said, promise me that you will not take that off. And the little man said, I promise. And he said, say it again. And he said, I give you my word that I will not lay a finger on it, and can I go now, I have got a shoe to do. And he let him go. And he ran all of the way home, and he got the spade, and he ran all of the way back. And it was still there. Nobody had touched it. And there was one on the next flower. And there was one on the one after that. They were red, and they were very nicely tied. And he had not told him a lie.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8798ed6df6f3b5113e0736f29f3b5f54, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 0bc8c43fb4687e8dc269674b27e3715f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d336c6b6e6f9af97bd5cc12eb0cfbd04, type: 3}
+  Sky: {fileID: 2100000, guid: 7989283c7acc96e7d9981d2717a813dc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: db661560e5c9014a9e249aba2491b5b2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0a98e57b1620e21bd304f9cc26944607, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 20772200
+    RestlessExitVolume: 20769000
+    FrenzyEnterVolume: 20818600
+    FrenzyExitVolume: 20809000

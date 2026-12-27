@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Did Say Sorry When They Came Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Did Say Sorry When They Came Back
+  Description: They were all going to a war and they stopped on an island for a minute. And he trod on a snake. And it was only a little one. But it did not get better, and it went green, and it smelt so bad. And he shouted all night. And nobody could say their prayers. And they had a meeting on the boat, and it was a very small boat. And they said, he is asleep, let us just go. And they left him a blanket and a bit of food. And when he woke up he could see the sails. And he had not got anybody. He had got a cave with two doors, and he had got a bow, and it was a special one, it used to be a very strong man's and it never missed. So he had birds for his tea. And he used to have to crawl to get them. And it was ten years. And they had not won the war yet. And they asked somebody who knew about things, and he said, you will never win it without that bow. And they all went a bit quiet. And one of them said, well, who is going to ask him. And they sent a nice boy that he had not met. And he was so pleased to see somebody that he told him everything, and he said, hold this for me while I have a sleep. And he gave it to him. And the boy stood there and he held it. And there was a man behind a rock who was going, come on. And the boy said, I feel sick. And it was not the foot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5911a1deaf80f2a46b8ddc658a925ea5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ff3c93b689969cfb53eeb2d56ea668ac, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 001dac1216e4607e70b1721c527a85f2, type: 3}
+  Sky: {fileID: 2100000, guid: ecbc37def528ff5cfa1135133eab301c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 86a89fdb6535cb295f4f786995e947b1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c0955592c6629d2fde9cab2799e8fdd8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 41494200
+    RestlessExitVolume: 41491000
+    FrenzyEnterVolume: 41540600
+    FrenzyExitVolume: 41531000
