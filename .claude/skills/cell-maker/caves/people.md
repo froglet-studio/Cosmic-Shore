@@ -99,3 +99,13 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **A singer** is closed lashes, two red cheeks and a very round mouth. **Tears** are three pale rods side by side that run round the face and end in a splash.
 - **Old armour** is pale with patches of gold for the rust. In cyan it does not read.
 - **One person at every door**, always the same one, tells a joke without a word (Everybody Turned Out for the Meeting).
+
+## Coats, crowds and hoods (2026-12-27, batches 358 to 371)
+
+- **A shadow** is a flat violet shape as wide as the road that bends up on a wall and shows its head and hat there.
+- **Umbrellas from behind**, in rows and four colours, are a crowd in the rain.
+- **Shop dummies** are coats of rings with a plain pale ball for a head: no face at all, and the pose does the work.
+- **A head under a hood** (a dryer) needs 65 units between its middle and the rim.
+- **A pirate** is a wide hat that is higher in the middle, a patch, a beard of seven tapered rods and a hook. **A Viking** is a beard of three plaits, wide horns, wide shoulders and a cup that is far too small.
+- **Somebody who waves**: one arm out and up with an open glove, the other hand holding the thing, close to the body.
+- A hat or hair that starts at the edge of the head is eaten by the head: start it at 1.25 times the head's radius.

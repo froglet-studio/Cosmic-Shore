@@ -138,3 +138,16 @@ The way in is at z 1120. At depth z the screen shows 1.44 times the distance (11
 - **A row seen from behind** puts you on their side of the table, and makes the core the one who is looked at (He Is Here About the Night Job).
 
 After three or four animal faces in a row, change the use of the core: a water tank, a dish cover, a bar of soap, a stove, or an animal from the side with the core as its belly, where a wave between two colours shows how full it is.
+
+## Rooms, rows and the odd one out (2026-12-27, batches 358 to 371)
+
+- **A place beats a face** when it has walls that you know from the inside and that run away from you: the top deck of a bus, an empty lock, a corridor, a hall.
+- **One of these is not like the others.** A long row of the same thing (coats, sitters, dancers, jars) in which one is something else is a joke that the player finds alone. Give the odd one a colour that nothing else has, with nothing of that colour behind it. In a row that runs away from you it takes the front seat, because a wide sitter hides the second. In a row across the view the second place is good.
+- **A school photograph.** A crowd that should all be seen goes ACROSS the view, not down it: five or six at z 200 to 480 and x 400 to 860 on each side of the core, each turned to you. In two files down the sides the first pair hides the rest.
+- **Every face turned to the door.** An audience that should look at the front looks at the player instead. Give each head its own direction to the way in.
+- **Take the other side** of a scene that everybody knows: the bowling alley from behind the pins.
+- **Two people in front** stand at z 610 to 650, heads at y -170 to -270, x 300 to 350 to either side. Nearer than z 700 you look down on their hats, and one helmet can hide an elephant.
+- **A small important thing** (a wasp) goes against the dark, never in front of the core, and at 1.6 times its size.
+- **One thing in its own colour**, near, from the top of the screen to the bottom (a rope), is found at once and can carry the title.
+- **Footprints** up the middle of a carpet lead the eye from you to the thing.
+- **Flat things one behind another** on ropes (clouds, a sun, waves) give more depth than any wall.

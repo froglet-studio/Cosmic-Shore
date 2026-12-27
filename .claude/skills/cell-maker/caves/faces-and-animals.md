@@ -178,3 +178,11 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **Hen**: lay the comb and the tail before the body, or the body eats them.
 - **Eyes behind glasses** are placed by eye line: scale the place of the eye by the ratio of the two distances from the way in. A pupil moved to one side says that he cannot turn his head.
 - **A face that is a landscape**: rock in broad courses, pine woods for eyebrows and beard, small lit houses to give the size.
+
+## Dogs, cats and long beasts (2026-12-27, batches 358 to 371)
+
+- **Dog**: a muzzle with a nose at its end, a tongue, ears by its sort (hanging, folded, pompoms), two straight front legs, a collar. **Cat**: ears, whiskers, stripes, and sitting up to face you; curled up it is a lump.
+- **Cow from behind**: one ball, two square patches, a tail in a long curve, a gold udder, two legs, and her name on a board.
+- **Moth, standing**: big eyes, feathery feelers, wings folded down the sides in four plates that get wider. Nine of them with one bag each made the warmest crowd of the batch.
+- **A long beast round the room** is rings along a line of about fifteen points that starts beside you, goes round behind the core and shows its tail on the other side. The head looks ACROSS the view, never at the way in, or its snout fills the picture. Feet stand 112 out from the middle of the body, or the body hides them.
+- **A bird from the side** must bank, or its wings are two lines.

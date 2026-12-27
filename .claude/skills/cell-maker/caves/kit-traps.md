@@ -23,3 +23,9 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - A new key may be in use already: `ls` it in `cell_kit/cells` before drawing, or the pictures you look at are of another cell.
 - When one team is thinned hard, look for the team that is short, not for the one that is thinned. Give the short one a band of the big thing, or make its big surfaces thicker (tent canvas 34 instead of 14).
 - Each picture is 1 to 2 MB and a container has a fixed allowance: a full disk cuts files short without an error in the file. Delete old flight pictures after a merge.
+
+- A plate's size is (across, thick, along). With the wrong order a wall turns into slats, and neighbours crush each other.
+- A cloth that is carried (veil, sheet, carpet) is one smooth slope of plates laid FIRST. Folds down its length make the plates cut into each other, and two thirds of them go.
+- A filled disc made of rings eats itself: use one square plate inside a ring.
+- Figures in front of a table hide it: stand them at x 320 and start the table at x 600.
+- A name can score as free in the search and still be taken: grep for the exact words in `cell_kit/cells` as well.

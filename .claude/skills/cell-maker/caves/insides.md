@@ -209,3 +209,16 @@ every seam (They Had to Use What There Was).
 - **A thunder cloud** is shelves with the drops sorted by size. A jagged bolt is one plate to a piece, with every second piece 19 further out, because pieces that touch at the corners cut each other away.
 - **A shop** is two walls of shelves with three kinds of goods, a floor in squares, and one large still head.
 - **A tuba** is three nested U loops, the largest nearly 1,000 out, with the bell in front of them.
+
+## Rooms that run away from you (2026-12-27, batches 358 to 371)
+
+- **Top deck of a bus**: curved roof boards in stripes with gaps, two rails of straps, pairs of chequered seat backs, side posts, a gold frame round the core.
+- **Bottom of a lock**: two walls of long stones at x 742 from z 660 to the back and up to y 670, a ladder on one and a chain on the other, water with rings, and small people who look down over the edge to give the height.
+- **Corridor**: doors 262 apart on both sides with a frame, two panels and a light between, a cornice line and a few beams overhead. 1,300 prisms are enough.
+- **Hall**: five pairs of crossed roof beams, two rods from the wall tops that meet and pass over the core.
+- **Tent**: two slopes in wide stripes that meet over the core, side walls in the same stripes, a gold pole at each corner. It fills the top half of the picture for 200 prisms.
+- **Shop**: the long unbroken line of each shelf makes small things read as a shop. Shelf boards go in the exact gap between one lid and the next jar. Paint the wall behind in ONE pale colour, and every lamp or jar in front of it can be read.
+- **Wall of boxes**: a body, a lid 8 longer than the body and a label 58 in front, five colours by a rule, one in twenty left out.
+- **Wall of clocks**: a square plate for each dial, a ring for the case, two hands; four sorts of case.
+- **Stage**: two bundles of upright curtain strips at x 690 and out, a curve of footlights at z 690, boards that run away.
+- **Looking out of a cabin**: a frame with round corners at z 610 (735 by 440), a rail, and woolly hats from behind along the bottom.
