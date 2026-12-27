@@ -26,7 +26,7 @@ void main(){
 
         // Colours go up as the GPU receives them (Material.GetShaderColor): the plain ones
         // linearised, the [HDR] ones as stored. Vectors are never converted.
-        static readonly string[] VectorProps = { "_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection", "_CanvasDirection", "_DrapeDirection", "_SeaDirection", "_CloudDirection", "_WheelDirection" };
+        static readonly string[] VectorProps = { "_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection", "_CanvasDirection", "_DrapeDirection", "_SeaDirection", "_CloudDirection", "_WheelDirection", "_GlobeDirection", "_GlobeLight", "_GlobePole" };
         static readonly string[] ColorProps =
         {
             "_DeepColor", "_AmbientColor", "_GalacticColor", "_GalacticEmission", "_NebulaColor1", "_NebulaColor2",
@@ -48,6 +48,7 @@ void main(){
             "_CanvasStrength", "_CanvasCount", "_CanvasReach", "_DrapeStrength", "_DrapeCount", "_DrapeOpen",
             "_ShelfStrength", "_ShelfCount", "_ShelfRise", "_ShelfTop", "_ShelfJars", "_ShelfSeed", "_ArchStrength", "_ArchCount", "_ArchRise", "_ArchTiers", "_ArchHeight", "_ArchMirror",
             "_SeaStrength", "_SeaHeight", "_SeaRise", "_SeaScale", "_SeaGlint",
+            "_GlobeStrength", "_GlobeSize", "_GlobeBands", "_GlobeStone", "_GlobeWarm", "_GlobeRing", "_GlobeCrown",
             "_CloudStrength", "_CloudHeight", "_CloudRise", "_CloudScale", "_CloudGlow", "_WheelStrength", "_WheelCount", "_WheelSize", "_WheelFace", "_WheelSeed", "_GrassStrength", "_GrassCount",
             "_GrassRise", "_GrassHeight", "_GrassLean", "_GrassBloom", "_GrassSeed",
         };

@@ -495,6 +495,10 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Thunderhead | towers of cloud lit from behind | storms, hail, lightning |
 | Movement | great toothed wheels, turning slowly | clockwork, engines, mills |
 | Clockface | clocks that do not agree | waiting, being late, anything done by the minute |
+| Giantrise | a banded giant and its rings, close enough to count them | stations, probes, the first people to look up |
+| Nearmoon | a moon near enough to see the holes in it | night woods, tides, moths, launderettes |
+| Eclipse | a black disc with the sun behind it | the few minutes when everybody looks up |
+| Lowpass | the ground of a moon going by underneath | landers, orbits, anything that left home |
 
 **The last fourteen are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
 (`HyperSeaSkybox.shader`, 2026-12-26). Each is one `_...Strength` number, 0 in the shared sky, so nothing else in the game changed:
@@ -511,6 +515,8 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **Rows make a room.** Shelves (`_Shelf...`), arches (`_Arch...`) and the sea (`_Sea...`), 2026-12-26: one shape drawn small and many
   times, in rows that bend round the cell, reads at once and leaves the middle to the world. A few warm ones among the many (a gilt
   spine, a jar alight) do more than making them all brighter. A thick wall (Columns, Masonry, Tracery) hides all of it.
+- **One near thing beats a pattern in a sky.** A single world (`_Globe...`) filling a third of the view gives the pilot a direction to fly by and leaves the rest of
+  the sky dark for the prisms. Keep its day side dimmer than the prisms' faces: 0.6 for one that fills half the sky, 0.8 for one that does not.
 - **Scale tells you how big you are.** Grass (`_Grass...`) higher than the cell makes a beetle of the pilot; cloud tops (`_Cloud...`)
   below the horizon make a bird of them; a wheel (`_Wheel...`) wider than the view puts them inside the watch, 2026-12-26.
 - **A generic wall is a wall nobody chose.** Ask what would hang on the walls of this place (washing, ladders, fiddles, horseshoes) and draw that

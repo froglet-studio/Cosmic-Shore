@@ -257,6 +257,16 @@ SKIES = {
     "Movement": {**ALONE, "_WheelStrength": 1.0, "_WheelCount": 9.0, "_WheelSize": 0.85, "_WheelSeed": 3.0, "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
     # half a dozen clocks, and none of them agree
     "Clockface": {**ALONE, "_WheelStrength": 1.0, "_WheelCount": 7.0, "_WheelSize": 0.62, "_WheelFace": 1.0, "_WheelSeed": 28.0, "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # ---- one near world ----
+    # a giant with its rings, close enough to count them
+    "Giantrise": {**ALONE, "_GlobeStrength": 0.8, "_GlobeSize": 0.46, "_GlobeRing": 1.0, "_GlobeWarm": 0.18, "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # a moon near enough to see the holes in it, half of it in the dark
+    "Nearmoon": {**ALONE, "_GlobeStrength": 0.8, "_GlobeSize": 0.55, "_GlobeStone": 1.0, "_GlobeWarm": 0.12, "_GlobeLight": (0.75, 0.35, 0.10), "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # the two minutes when the moon is exactly in the way
+    "Eclipse": {**ALONE, "_GlobeStrength": 1.0, "_GlobeSize": 0.24, "_GlobeStone": 1.0, "_GlobeCrown": 0.8, "_GlobeLight": (-0.60, 0.15, 0.70), "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # going over the top of a moon, low down
+    "Lowpass": {**ALONE, "_GlobeStrength": 0.6, "_GlobeSize": 1.22, "_GlobeStone": 1.0, "_GlobeWarm": 0.07, "_GlobeDirection": (-0.25, -0.92, 0.30), "_GlobePole": (0.75, 0.60, 0.25), "_GlobeLight": (-0.80, 0.12, 0.55),
+                "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
 }
 
 

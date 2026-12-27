@@ -69,7 +69,7 @@ Shader "CosmicShore/HyperSeaSkybox"
         _AtmosphereHeight ("Atmosphere Height Bias", Range(-1, 1)) = -0.3
         _AtmosphereFalloff ("Atmosphere Falloff", Range(0.5, 8)) = 2.5
 
-        // Seventeen things only a cell's own sky lights (Docs/CELL_PARTS.md). Each is off at a strength of 0, and then costs one test.
+        // Eighteen things only a cell's own sky lights (Docs/CELL_PARTS.md). Each is off at a strength of 0, and then costs one test.
         // They draw in colours the sky already has, so a colour set repaints them with the rest.
         [Header(Curtains)]
         _CurtainStrength ("Curtain Strength", Range(0, 3)) = 0
@@ -185,6 +185,18 @@ Shader "CosmicShore/HyperSeaSkybox"
         _GrassLean ("Grass Lean", Range(0, 1.4)) = 1.2
         _GrassBloom ("Share In Flower", Range(0, 1)) = 0
         _GrassSeed ("Grass Seed", Range(0, 50)) = 1
+
+        [Header(A World)]
+        _GlobeDirection ("World Direction", Vector) = (-0.6, 0.15, 0.7, 0)
+        _GlobeLight ("Lit From", Vector) = (0.6, 0.4, -0.4, 0)
+        _GlobePole ("World Pole", Vector) = (0.35, 0.9, 0.25, 0)
+        _GlobeStrength ("World Strength", Range(0, 3)) = 0
+        _GlobeSize ("World Size (radians)", Range(0.05, 1.5)) = 0.45
+        _GlobeBands ("Bands Of A Giant", Range(4, 60)) = 17
+        _GlobeStone ("A Moon (0 is a banded giant)", Range(0, 1)) = 0
+        _GlobeWarm ("Warm Light On Its Day Side", Range(0, 1)) = 0.12
+        _GlobeRing ("Rings", Range(0, 1)) = 0
+        _GlobeCrown ("Sun Behind It", Range(0, 2)) = 0
 
         [Header(Rings Of Light)]
         _HaloDirection ("Rings Centre Direction", Vector) = (0.4, 0.5, 0.75, 0)
@@ -361,6 +373,16 @@ Shader "CosmicShore/HyperSeaSkybox"
     float _GrassSeed;
     float4 _CloudDirection;
     float4 _WheelDirection;
+    float _GlobeStrength;
+    float _GlobeSize;
+    float _GlobeBands;
+    float _GlobeStone;
+    float _GlobeWarm;
+    float _GlobeRing;
+    float _GlobeCrown;
+    float4 _GlobeDirection;
+    float4 _GlobeLight;
+    float4 _GlobePole;
 
     half _DriftSpeed;
 
@@ -1632,6 +1654,94 @@ Shader "CosmicShore/HyperSeaSkybox"
     }
 
     // ================================================================
+    // A WORLD
+    // One near world: a banded giant with or without its rings, a moon with its craters, or a dark disc with the sun behind it.
+    // rgb is its light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    half4 computeGlobe(float3 dir)
+    {
+        if (_GlobeStrength < 0.001) return half4(0.0, 0.0, 0.0, 1.0);
+        float3 at = normalize(_GlobeDirection.xyz);
+        float toward = dot(dir, at);
+        if (toward <= 0.0) return half4(0.0, 0.0, 0.0, 1.0);
+        float3 lamp = normalize(_GlobeLight.xyz);
+        float3 pole = normalize(_GlobePole.xyz);
+        float reach = sin(_GlobeSize);
+        // Across the disc, 1 at its limb
+        float3 flatly = (dir - toward * at) / reach;
+        float r = length(flatly);
+        float fine = 0.0012 / reach;
+        float disc = 1.0 - smoothstep(1.0 - fine, 1.0 + fine, r);
+        float cool = 0.0;
+        float warm = 0.0;
+        if (disc > 0.0)
+        {
+            float3 n = flatly - at * sqrt(max(1.0 - r * r, 0.0));
+            float day = smoothstep(-0.06, 0.55, dot(n, lamp));
+            float face = 0.0;
+            if (_GlobeStone < 0.5)
+            {
+                float h = dot(n, pole);
+                float stir = valueNoise(n * 3.1 + 7.0) - 0.5;
+                float curl = valueNoise(float3(n.x * 5.0, h * 21.0, n.z * 5.0) + 3.0) - 0.5;
+                face = 0.5 + 0.5 * sin(h * _GlobeBands + 1.6 * stir + 1.9 * curl);
+                face *= 0.72 + 0.28 * sin(h * _GlobeBands * 2.7 + 2.0 * curl);
+            }
+            else
+            {
+                face = 0.42 + 0.58 * smoothstep(0.42, 0.62, valueNoise(n * 2.3 + 11.0) * 0.7 + valueNoise(n * 6.1 + 5.0) * 0.3);
+                face *= 0.80 + 0.20 * valueNoise(n * 26.0 + 9.0);
+                // Its craters, each lit on the side that faces the sun
+                for (float k = 0.0; k < 40.0; k += 1.0)
+                {
+                    float y = 1.0 - (k + 0.5) / 20.0;
+                    float roll = k * 0.7548777;
+                    roll -= floor(roll);
+                    float wide = 0.07 + 0.26 * roll * roll * roll;
+                    float3 off = n - float3(sqrt(1.0 - y * y) * cos(k * 2.3999632), y, sqrt(1.0 - y * y) * sin(k * 2.3999632));
+                    float away = length(off) / wide;
+                    if (away > 1.5) continue;
+                    float lean = dot(off, lamp) / max(away * wide, 1e-4);
+                    float rim = exp(-(away - 0.92) * (away - 0.92) / 0.0169);
+                    face *= (1.0 - 0.45 * (1.0 - smoothstep(0.60, 0.95, away))) * (1.0 + rim * (0.30 + 1.3 * lean * (2.0 * smoothstep(0.75, 1.0, away) - 1.0)));
+                }
+            }
+            float limb = exp(-(1.0 - min(r, 1.0)) * 26.0);
+            cool = disc * (face * day * 0.42 + 0.012 + limb * (0.10 + 0.50 * day));
+            warm = disc * face * day * day * _GlobeWarm;
+        }
+        float hidden = disc;
+        // Its rings, in the plane of its equator
+        if (_GlobeRing > 0.001)
+        {
+            float tilt = dot(at, pole);
+            tilt = abs(tilt) > 0.02 ? tilt : 0.02;
+            float beyond = dot(flatly, pole) / tilt;
+            float3 q = flatly - at * beyond;
+            float w = length(q);
+            float gap = 0.55 + 0.45 * sin(w * 31.0) * sin(w * 13.0 + 1.0);
+            float ring = smoothstep(1.32, 1.36, w) * (1.0 - smoothstep(2.28, 2.34, w)) * (1.0 - exp(-(w - 1.93) * (w - 1.93) / 0.001225)) * (0.30 + 0.70 * gap);
+            float along = dot(q, lamp);
+            float shade = along < 0.0 ? smoothstep(0.92, 1.04, length(q - along * lamp)) : 1.0;
+            ring *= (beyond > 0.0 ? 1.0 : 1.0 - disc) * _GlobeRing;
+            cool = cool * (1.0 - 0.85 * ring) + ring * (0.05 + 0.40 * shade);
+            warm = warm * (1.0 - 0.85 * ring) + ring * shade * 0.35 * _GlobeWarm;
+            hidden = 1.0 - (1.0 - hidden) * (1.0 - 0.80 * ring);
+        }
+        // The sun behind it
+        if (_GlobeCrown > 0.001)
+        {
+            float outside = max(r - 1.0, 0.0);
+            float3 way = flatly / max(r, 1e-4);
+            float ray = valueNoise(way * 3.3 + 4.0) * 0.6 + valueNoise(way * 11.0 + 8.0) * 0.4;
+            float crown = (1.0 - disc) * (0.55 * exp(-outside * 9.0) + 0.50 * exp(-outside / (0.10 + 1.5 * ray * ray * ray)) * ray);
+            warm += _GlobeCrown * (crown + exp(-(r - 1.0) * (r - 1.0) / 0.000144) * 0.8);
+        }
+        return half4((_CellOverlayColor.rgb * cool + _CoreColor.rgb * warm) * _GlobeStrength, 1.0 - hidden * saturate(_GlobeStrength));
+    }
+
+    // ================================================================
     // SHARED FRAGMENT
     // ================================================================
 
@@ -1678,8 +1788,10 @@ Shader "CosmicShore/HyperSeaSkybox"
         half4 sisters = computeSisters(dir);
         color = color * sisters.w + sisters.rgb;
 
-        // 13. Rings of light, the far hills, then clouds, the sea, the rooftops, the trunks, the rock, arches, shelves, wheels, tall grass, a tent and a stage's curtains, each before the last - only in a cell's own sky
+        // 13. Rings of light, one near world, the far hills, then clouds, the sea, the rooftops, the trunks, the rock, arches, shelves, wheels, tall grass, a tent and a stage's curtains, each before the last - only in a cell's own sky
         color += computeHalos(dir);
+        half4 globe = computeGlobe(dir);
+        color = color * globe.w + globe.rgb;
         half4 ridges = computeRidges(dir);
         color = color * ridges.w + ridges.rgb;
         half4 clouds = computeClouds(dir);

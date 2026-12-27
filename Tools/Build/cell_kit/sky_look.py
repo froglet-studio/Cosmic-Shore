@@ -19,7 +19,7 @@ MAT = "Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat"
 # [HDR] in the shader: the material holds light. Every other colour is held as sRGB and Unity makes light of it.
 HDR = {"_GalacticEmission", "_NebulaColor1", "_NebulaColor2", "_NebulaColor3", "_CoreColor", "_CoreHaloColor",
        "_AndromedaDiskColor", "_AndromedaNucleusColor"}
-VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection", "_CanvasDirection", "_DrapeDirection", "_SeaDirection", "_CloudDirection", "_WheelDirection"}
+VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection", "_CanvasDirection", "_DrapeDirection", "_SeaDirection", "_CloudDirection", "_WheelDirection", "_GlobeDirection", "_GlobeLight", "_GlobePole"}
 
 
 def numbers(name=None):
@@ -635,12 +635,80 @@ def _grass(m, d):
     return light, show
 
 
+def _globe(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_GlobeStrength"] < 0.001:
+        return light, show
+    at, lamp, pole = unit(m["_GlobeDirection"]), unit(m["_GlobeLight"]), unit(m["_GlobePole"])
+    reach = np.sin(m["_GlobeSize"])
+    on = np.flatnonzero(d @ at > 0)
+    e = d[on]
+    flat = (e - (e @ at)[:, None] * at) / reach                 # across the disc, 1 at its limb
+    r = np.linalg.norm(flat, axis=1)
+    fine = 0.0012 / reach
+    disc = 1 - step(1 - fine, 1 + fine, r)
+    n = flat - at * np.sqrt(np.maximum(1 - r * r, 0))[:, None]  # the way its surface looks
+    day = step(-0.06, 0.55, n @ lamp)
+    # the bands of a giant, or the plains and pits of a moon
+    h = n @ pole
+    stir = noise(n * 3.1 + 7) - 0.5
+    curl = noise(np.stack([n[:, 0] * 5, h * 21, n[:, 2] * 5], -1) + 3) - 0.5
+    band = 0.5 + 0.5 * np.sin(h * m["_GlobeBands"] + 1.6 * stir + 1.9 * curl)
+    band = band * (0.72 + 0.28 * np.sin(h * m["_GlobeBands"] * 2.7 + 2.0 * curl))
+    plain = step(0.42, 0.62, noise(n * 2.3 + 11) * 0.7 + noise(n * 6.1 + 5) * 0.3)
+    grit = noise(n * 26.0 + 9)
+    stone = (0.42 + 0.58 * plain) * (0.80 + 0.20 * grit)
+    if m["_GlobeStone"] > 0.001:
+        for k in range(40):                                     # its craters, each lit on the side that faces the sun
+            y, roll = 1 - (k + 0.5) / 20, k * 0.7548777 % 1.0
+            c = np.array([np.sqrt(1 - y * y) * np.cos(k * 2.3999632), y, np.sqrt(1 - y * y) * np.sin(k * 2.3999632)])
+            wide = 0.07 + 0.26 * roll * roll * roll
+            off = n - c
+            a = np.linalg.norm(off, axis=1) / wide
+            lean = off @ lamp / np.maximum(a * wide, 1e-4)
+            rim = np.exp(-((a - 0.92) / 0.13) ** 2)
+            stone = stone * (1 - 0.45 * (1 - step(0.60, 0.95, a))) * (1 + rim * (0.30 + 1.3 * lean * (2 * step(0.75, 1.0, a) - 1)))
+    face = band + (stone - band) * m["_GlobeStone"]
+    limb = np.exp(-(1 - np.minimum(r, 1)) * 26)
+    cool = disc * (face * day * 0.42 + 0.012 + limb * (0.10 + 0.50 * day))
+    warm = disc * face * day * day * m["_GlobeWarm"]
+    hidden = disc.copy()
+    # its rings lie in the plane of its equator
+    if m["_GlobeRing"] > 0.001:
+        tilt = at @ pole
+        tilt = tilt if abs(tilt) > 0.02 else 0.02
+        depth = (flat @ pole) / tilt                            # how far beyond the globe's middle the plane is met
+        q = flat - at * depth[:, None]
+        w = np.linalg.norm(q, axis=1)
+        gap = 0.55 + 0.45 * np.sin(w * 31.0) * np.sin(w * 13.0 + 1.0)
+        ring = step(1.32, 1.36, w) * (1 - step(2.28, 2.34, w)) * (1 - np.exp(-((w - 1.93) / 0.035) ** 2)) * (0.30 + 0.70 * gap)
+        front = np.where(depth > 0, 1.0, 1 - disc)
+        along = q @ lamp
+        shade = 1 - (along < 0) * (1 - step(0.92, 1.04, np.linalg.norm(q - along[:, None] * lamp, axis=1)))
+        ring = ring * front * m["_GlobeRing"]
+        cool = cool * (1 - 0.85 * ring) + ring * (0.05 + 0.40 * shade)
+        warm = warm * (1 - 0.85 * ring) + ring * shade * 0.35 * m["_GlobeWarm"]
+        hidden = 1 - (1 - hidden) * (1 - 0.80 * ring)
+    # a sun behind it: the corona
+    if m["_GlobeCrown"] > 0.001:
+        out = np.maximum(r - 1, 0)
+        way = flat / np.maximum(r, 1e-4)[:, None]
+        ray = noise(way * 3.3 + 4) * 0.6 + noise(way * 11.0 + 8) * 0.4
+        crown = (1 - disc) * (0.55 * np.exp(-out * 9) + 0.50 * np.exp(-out / (0.10 + 1.5 * ray * ray * ray)) * ray)
+        warm = warm + m["_GlobeCrown"] * (crown + np.exp(-((r - 1.0) / 0.012) ** 2) * 0.8)
+    s = m["_GlobeStrength"]
+    light[on] = s * (cool[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"])
+    show[on] = 1 - hidden * min(s, 1.0)
+    return light, show
+
+
 def _over(m, d, soft):
     """The soft part of the sky at the directions `d`, with all that is drawn finely laid in it."""
     back, dust, front = soft
     light, show = _sisters(m, d)
     sky = ((back + _stars(m, d)) * dust + front + _net(m, d) + _currents(m, d)) * show[:, None] + light + _halos(m, d)
-    for before in (_ridges, _clouds, _sea, _town, _trunks, _rock, _arches, _shelf, _wheels, _grass, _canvas, _drapes):
+    for before in (_globe, _ridges, _clouds, _sea, _town, _trunks, _rock, _arches, _shelf, _wheels, _grass, _canvas, _drapes):
         light, show = before(m, d)
         sky = sky * show[:, None] + light
     return sky
