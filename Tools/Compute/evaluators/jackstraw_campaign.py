@@ -117,8 +117,9 @@ def main():
     if a.only:
         plan = [p for p in plan if p[0] in a.only.split(",")]
     t0 = time.time()
-    for pass_seeds in (seeds[:1], seeds[1:]):  # every candidate's first seed before anyone's later seeds
-        for name, genes in plan:
+    # The shipped level on every seed first (its swing is the bar), then every candidate's first seed, then the rest.
+    for pass_plan, pass_seeds in ((plan[:1], seeds), (plan, seeds[:1]), (plan, seeds[1:])):
+        for name, genes in pass_plan:
             for seed in pass_seeds:
                 rows = read(a.log)
                 have = {(r["name"], r["seed"]): r for r in rows}
