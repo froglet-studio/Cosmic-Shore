@@ -197,6 +197,17 @@ Mean 0.50, composite (mean + half the worst rung) 0.687. A match is 3 to 6 strik
 by 0.125: one seed cannot rank candidates, and a search needs several seeds or longer matches. No match reached its
 target in 120 s (the I2 target is 9).
 
+**Seed 2 and the first candidate (same day, 120 s, one match a rung), strikes a seat a minute:**
+
+| Genes | Seed | I1 | I2 | I3 | I4 | mean | composite | petals a seat a minute |
+|---|---|---|---|---|---|---|---|---|
+| shipped Legendary | 1 | 0.37 | 0.50 | 0.37 | 0.75 | 0.50 | 0.687 | 0.22 |
+| shipped Legendary | 2 | 0.50 | 0.50 | 0.62 | 0.62 | 0.56 | 0.812 | 0.28 |
+| `aiRunOutDistance` 80 (was 200) | 1 | 0.84 | 0.875 | 0.75 | 1.50 | 0.99 | 1.366 | 0.59 |
+
+The shipped composite swung 0.125 between the two seeds; the shorter run-out is 0.55-0.68 above both, on every rung.
+It is ONE candidate on ONE seed and is not confirmed on fresh seeds, so nothing is written. Candidates flown: 1.
+
 **To continue** (with the three `DOTNET_` variables above on a 16 GB machine, one worker; or more workers on a bigger one):
 
     export DOTNET_ROOT=$HOME/.dotnet10 PATH=$HOME/.dotnet10:$PATH REGATTA_JUDGE_BIN=/tmp/judge-bin REGATTA_JUDGE_WORKERS=<RAM GB / 11, rounded down>
