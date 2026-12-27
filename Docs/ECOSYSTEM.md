@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Do the Corners Properly, Most of Them Say Please Help, It Was Bent When We Got Here, Nobody Mentions It on Sundays, You Cannot Get to March from Here, Yours Always Has Wet Feet** (2026-12-25), six cells:
+
+- **Do the Corners Properly**: Forty people on each side of a giant's bed, putting on a sheet as big as a field while a crane brings the pillows.
+- **Most of Them Say Please Help**: A post office inside one enormous glass bottle, where the messages that come in on the tide are read and put into nine heaps.
+- **It Was Bent When We Got Here**: The north pole, red and white all the way down, being pulled straight by people on ropes and tightened with a very large spanner.
+- **Nobody Mentions It on Sundays**: A small town with a church and a river on the back of something enormous that has been asleep round the world for nine hundred years.
+- **You Cannot Get to March from Here**: Twelve houses in a ring round the whole world, one for each month, with the weather of that month indoors.
+- **Yours Always Has Wet Feet**: A street round a puddle, and the same street hanging upside down underneath it, with everybody joined on to themselves at the shoes.
+
 **Going Up, Mind the Whale, They Have Asked It to Wait Until Four, It Will Have Shrunk a Bit, Do Not Shake the One from Scotland, It Gets into the Corners, Children Must Be Held** (2026-12-25), six cells:
 
 - **Going Up, Mind the Whale**: A lift that goes from the mud at the bottom of the sea up through the fish, the waves, the gulls and the clouds to the stars, with a door on every floor.

@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Do the Corners Properly, Most of Them Say Please Help, It Was Bent When We Got Here, Nobody Mentions It on Sundays, You Cannot Get to March from Here, Yours Always Has Wet Feet (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do the Corners Properly, Most of Them Say Please Help, It Was Bent When We Got Here, Nobody Mentions It on Sundays, You Cannot Get to March from Here, Yours Always Has Wet Feet". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do the Corners Properly**: Fly in at the foot under the sheet while it is still up in the air, and out over the headboard past the crane.
+2. **Most of Them Say Please Help**: Fly up the chute with the other bottles, in at the neck, and all the way down the inside between the heaps.
+3. **It Was Bent When We Got Here**: Fly round and round it up to the knob on the top, then down one of the ropes to the bears.
+4. **Nobody Mentions It on Sundays**: Fly low along its back between the houses, over its head, and round the front to look it in the eye.
+5. **You Cannot Get to March from Here**: Fly in at any door and go straight through all of the kitchens, from the snow to the sun to the bonfire and back to the snow.
+6. **Yours Always Has Wet Feet**: Fly along the top street, dive through the puddle past the boy in the boots, and along the same street again.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Going Up, Mind the Whale, They Have Asked It to Wait Until Four, It Will Have Shrunk a Bit, Do Not Shake the One from Scotland, It Gets into the Corners, Children Must Be Held (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Going Up, Mind the Whale, They Have Asked It to Wait Until Four, It Will Have Shrunk a Bit, Do Not Shake the One from Scotland, It Gets into the Corners, Children Must Be Held". Never run in Unity. Toy Box, Cell Selector.
