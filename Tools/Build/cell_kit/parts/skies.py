@@ -317,6 +317,36 @@ SKIES.update({
     "Hollowtree": {**ALONE, "_PipeStrength": 1.0, "_PipeRings": 0.3, "_PipeStaves": 34.0, "_PipeTwist": 0.5, "_PipeRough": 1.5, "_PipeSeams": 0.6, "_PipeLong": 4.0, "_PipeWarm": 0.25, "_PipeDirection": (-0.1, 1.0, 0.15), "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
 })
 
+# ---- a country, told by what stands along its edge ----
+OUT = {**ALONE, "_StandStrength": 1.0, "_StarBaseProb": 0.06, "_StarBrightness": 1.1}
+SKIES.update({
+    # flat-topped trees and nothing else for a hundred miles
+    "Savanna": {**OUT, "_StandKind": 0.0, "_StandCount": 9.0, "_StandTall": 0.42, "_StandWarm": 0.9},
+    # palms round some water that may be there
+    "Oasis": {**OUT, "_StandKind": 1.0, "_StandCount": 13.0, "_StandTall": 0.5, "_StandFull": 0.8},
+    # everybody with their hands up
+    "Saguaro": {**OUT, "_StandKind": 2.0, "_StandCount": 12.0, "_StandTall": 0.36, "_StandWarm": 0.6},
+    # one line of them, all the way round and back to the first
+    "Pylons": {**OUT, "_StandKind": 3.0, "_StandCount": 8.0, "_StandTall": 0.62, "_StandEven": 1.0, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFar": 0.0},
+    # mills on flat land, one or two with somebody up late
+    "Windmills": {**OUT, "_StandKind": 4.0, "_StandCount": 7.0, "_StandTall": 0.55, "_StandLamps": 0.8},
+    # the cranes of a port at night
+    "Dockside": {**OUT, "_StandKind": 5.0, "_StandCount": 8.0, "_StandTall": 0.55, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandWarm": 0.3},
+    # big wheels, all lit
+    "Bigwheel": {**OUT, "_StandKind": 6.0, "_StandCount": 4.0, "_StandTall": 0.95, "_StandLamps": 0.9, "_StandWarm": 0.3, "_StandFull": 1.0},
+    # stones put up on a plain, and nobody left who can say why
+    "Trilithons": {**OUT, "_StandKind": 7.0, "_StandCount": 11.0, "_StandTall": 0.34, "_StandWarm": 0.9, "_StandFull": 0.8},
+    # a fleet under sail, on the moon's side of the sea
+    "Tallships": {**OUT, "_StandKind": 8.0, "_StandCount": 6.0, "_StandTall": 0.62, "_StandWarm": 0.4, "_StandFull": 0.6, "_StandLamps": 0.8, "_StandGround": 0.0,
+                  "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.8, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    # an old city of onion domes
+    "Domes": {**OUT, "_StandKind": 9.0, "_StandCount": 10.0, "_StandTall": 0.55, "_StandLamps": 0.8, "_StandFull": 1.0, "_StandWarm": 0.8},
+    # dishes, all listening
+    "Listeners": {**OUT, "_StandKind": 10.0, "_StandCount": 7.0, "_StandTall": 0.5, "_StandLamps": 0.5, "_StandWarm": 0.2, "_StandEven": 0.3},
+    # balloons going up before it is light, each lit by its own fire
+    "Balloons": {**OUT, "_StandKind": 11.0, "_StandCount": 7.0, "_StandTall": 0.95, "_StandLamps": 0.9, "_StandWarm": 0.9, "_StandFull": 1.0},
+})
+
 
 def material(text, name, sky):
     """The shared sky's .mat with this sky's numbers in it."""

@@ -143,6 +143,20 @@ uniform float _GrassBloom;
 uniform float _GrassSeed;
 uniform vec4 _CloudDirection;
 uniform vec4 _WheelDirection;
+uniform float _StandStrength;
+uniform float _StandHeight;
+uniform float _StandKind;
+uniform float _StandCount;
+uniform float _StandTall;
+uniform float _StandFar;
+uniform float _StandEven;
+uniform float _StandFull;
+uniform float _StandGlow;
+uniform float _StandWarm;
+uniform float _StandGround;
+uniform float _StandLamps;
+uniform float _StandSeed;
+uniform vec4 _StandDirection;
 uniform float _PipeStrength;
 uniform float _PipeRings;
 uniform float _PipeStaves;
@@ -1643,6 +1657,279 @@ uniform float _DriftSpeed;
     }
 
     // ================================================================
+    // THINGS STANDING ALONG THE HORIZON
+    // One kind of thing, over and over, far ones and near ones, dark against the light behind them: trees, cactuses, pylons, mills, cranes,
+    // wheels, stones, ships, domes, dishes, balloons. rgb is the light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    // How far a point is from the line between two others
+    float standLine(float x, float y, float ax, float ay, float bx, float by)
+    {
+        float ux = bx - ax;
+        float uy = by - ay;
+        float t = sat(((x - ax) * ux + (y - ay) * uy) / max(ux * ux + uy * uy, 1e-6));
+        float px = x - ax - ux * t;
+        float py = y - ay - uy * t;
+        return sqrt(px * px + py * py);
+    }
+
+    // How far outside an oval a point is, near enough
+    float standOval(float x, float y, float w, float h)
+    {
+        float q = sqrt((x / w) * (x / w) + (y / h) * (y / h));
+        float gx = x / w / w;
+        float gy = y / h / h;
+        return (q - 1.0) * q / max(sqrt(gx * gx + gy * gy), 1e-3);
+    }
+
+    // x: how far outside one standing thing a point is, the thing being one tall. y: its lamps. a and b make each one differ.
+    vec3 standShape(float kind, float x, float y, float a, float b)
+    {
+        float s = abs(x);
+        float d = 9.0;
+        float lamp = 0.0;
+        if (kind < 0.5)
+        {
+            // A tree with a flat top
+            float lean = (a - 0.5) * 0.24;
+            d = min(standOval(x - lean, y - 0.80, 0.46, y > 0.80 ? 0.13 : 0.045), standOval(x - lean * 2.0 - 0.10, y - 0.90, 0.25, y > 0.90 ? 0.10 : 0.04));
+            d += 0.011 * sin(x * 47.0 + a * 40.0) * sin(y * 31.0 + b * 30.0);
+            d = min(d, standLine(x, y, 0.0, 0.0, lean * 0.4, 0.42) - 0.030);
+            d = min(d, standLine(x, y, lean * 0.4, 0.42, lean - 0.32, 0.82) - 0.014);
+            d = min(d, standLine(x, y, lean * 0.4, 0.42, lean + 0.28, 0.82) - 0.014);
+            d = min(d, standLine(x, y, lean * 0.4, 0.42, lean + 0.02, 0.82) - 0.012);
+        }
+        else if (kind < 1.5)
+        {
+            // A palm. Each leaf hangs over at its end
+            float lean = (a - 0.5) * 0.7;
+            d = max(abs(x - lean * y * y) - 0.022 - 0.012 * (1.0 - y), max(y - 0.80, -y));
+            float px = x - lean * 0.64;
+            float py = y - 0.80;
+            float r = sqrt(px * px + py * py);
+            float turn = atan(px, py + r * r * 1.6 + 1e-6) * 11.0 / 6.2831853 + b;
+            float leaf = abs(turn - floor(turn + 0.5)) / 11.0 * 6.2831853 * r - 0.035 * max(1.0 - (r / 0.36) * (r / 0.36), 0.0);
+            d = min(d, max(leaf, r - 0.36));
+        }
+        else if (kind < 2.5)
+        {
+            // A cactus with its arms up
+            float ya = 0.28 + 0.22 * a;
+            float yb = 0.30 + 0.24 * b;
+            d = standLine(x, y, 0.0, 0.0, 0.0, 0.94) - 0.062;
+            d = min(d, min(standLine(x, y, 0.0, ya, -0.20, ya), standLine(x, y, -0.20, ya, -0.20, ya + 0.20 + 0.22 * b)) - 0.042);
+            if (b > 0.3) d = min(d, min(standLine(x, y, 0.0, yb, 0.19, yb), standLine(x, y, 0.19, yb, 0.19, yb + 0.16 + 0.24 * a)) - 0.040);
+        }
+        else if (kind < 3.5)
+        {
+            // A pylon, laced between its legs
+            float wide = 0.13 * (1.0 - y) * (1.0 - y) + 0.022;
+            float v = y * 9.0 * (0.6 + 0.4 * y);
+            float zig = abs(v - floor(v) - 0.5) * 2.0;
+            d = max(min(abs(s - wide), abs(s - wide * zig) * 0.55) - 0.006, max(y - 1.0, -y));
+            d = min(d, min(standLine(s, y, 0.0, 0.62, 0.20, 0.62), standLine(s, y, 0.0, 0.67, 0.20, 0.62)) - 0.006);
+            d = min(d, min(standLine(s, y, 0.0, 0.76, 0.25, 0.76), standLine(s, y, 0.0, 0.81, 0.25, 0.76)) - 0.006);
+            d = min(d, min(standLine(s, y, 0.0, 0.90, 0.17, 0.90), standLine(s, y, 0.0, 0.95, 0.17, 0.90)) - 0.006);
+            lamp = exp(-sqrt(x * x + (y - 1.01) * (y - 1.01)) / 0.012);
+        }
+        else if (kind < 4.5)
+        {
+            // A windmill
+            float q = y - 0.62;
+            d = min(max(s - 0.13 + 0.07 * y, max(q, -y)), sqrt(x * x + q * q) - 0.085);
+            float t = (a - 0.5) * 1.5;
+            float px = x * cos(t) - q * sin(t);
+            float py = x * sin(t) + q * cos(t);
+            float along = max(abs(px), abs(py));
+            float off = abs(px) > abs(py) ? (px > 0.0 ? py : -py) : (py > 0.0 ? -px : px);
+            float slat = along * 18.0;
+            float grid = min(abs(off - 0.035), abs(slat - floor(slat) - 0.5) / 18.0);
+            float sail = max(max(max(abs(off - 0.035) - 0.035, along - 0.42), 0.09 - along), 0.008 - grid);
+            d = min(d, min(sail, max(abs(off) - 0.008, along - 0.43)));
+            lamp = b > 0.4 ? exp(-max(max(s / 0.026, abs(y - 0.27) / 0.034) - 1.0, 0.0) * 3.0) : 0.0;
+        }
+        else if (kind < 5.5)
+        {
+            // A crane on a quay
+            if (a <= 0.5) x = -x;
+            float tip = 0.56 + 0.30 * b;
+            float drop = 0.16 + 0.3 * a;
+            d = max(min(abs(x + 0.10), abs(x - 0.10)) - 0.011, max(y - 0.56, -y));
+            d = min(d, min(standLine(x, y, -0.10, 0.30, 0.10, 0.30), standLine(x, y, -0.10, 0.02, 0.10, 0.30)) - 0.007);
+            d = min(d, standLine(x, y, -0.26, 0.56, 0.12, 0.56) - 0.020);
+            d = min(d, standLine(x, y, 0.10, 0.57, 0.52, tip) - 0.011);
+            d = min(d, standLine(x, y, -0.02, 0.56, 0.02, 0.96) - 0.010);
+            d = min(d, min(standLine(x, y, 0.02, 0.96, 0.50, tip), standLine(x, y, 0.02, 0.96, -0.24, 0.57)) - 0.004);
+            d = min(d, min(standLine(x, y, 0.42, tip - 0.05, 0.42, drop) - 0.003, max(abs(x - 0.42) - 0.050, abs(y - drop) - 0.026)));
+            lamp = exp(-min(sqrt((x - 0.52) * (x - 0.52) + (y - tip) * (y - tip)), sqrt((x + 0.02) * (x + 0.02) + (y - 0.50) * (y - 0.50))) / 0.013);
+        }
+        else if (kind < 6.5)
+        {
+            // A big wheel
+            float q = y - 0.54;
+            float r = sqrt(x * x + q * q);
+            float t = atan(x, q + 1e-6) / 6.2831853 * 16.0 + a;
+            float f = abs(t - floor(t + 0.5)) / 16.0 * 6.2831853;
+            d = min(min(abs(r - 0.42), abs(r - 0.37)) - 0.006, max(f * r - 0.0035, r - 0.42));
+            d = min(d, min(standLine(s, y, 0.0, 0.54, 0.20, 0.0) - 0.013, r - 0.030));
+            float car = sqrt(f * f * 0.1764 + (r - 0.445) * (r - 0.445));
+            d = min(d, car - 0.026);
+            float g = (t * 3.0 - floor(t * 3.0 + 0.5)) / 48.0 * 6.2831853 * 0.395;
+            lamp = exp(-sqrt(g * g + (r - 0.395) * (r - 0.395)) / 0.009) + 0.5 * exp(-max(car - 0.018, 0.0) / 0.007);
+        }
+        else if (kind < 7.5)
+        {
+            // Two stones and the one across them, or one stone by itself
+            d = max(abs(s - 0.21 - 0.03 * a * (1.0 - y)) - 0.085 - 0.02 * (1.0 - y), max(y - 0.80, -y));
+            d = b > 0.35 ? min(d, max(s - 0.36, abs(y - 0.885) - 0.075)) : max(d, (a > 0.5 ? x : -x) - 0.05);
+            d += 0.012 * sin(x * 21.0 + a * 30.0) * sin(y * 15.0 + b * 20.0);
+        }
+        else if (kind < 8.5)
+        {
+            // A ship under sail
+            if (a <= 0.5) x = -x;
+            d = max(abs(y - 0.055 - 0.10 * x * x) - 0.050, abs(x) - 0.40 - 0.5 * (y - 0.05));
+            d = min(d, standLine(x, y, 0.40, 0.12, 0.62, 0.22) - 0.006);
+            for (float c = -1.0; c < 1.5; c += 1.0)
+            {
+                float mast = c < -0.5 ? -0.25 : (c < 0.5 ? 0.02 : 0.26);
+                float tall = c < -0.5 ? 0.78 : (c < 0.5 ? 1.0 : 0.84);
+                d = min(d, standLine(x, y, mast, 0.08, mast, tall) - 0.006);
+                for (float e = 0.0; e < 2.5; e += 1.0)
+                {
+                    float low = (e < 0.5 ? 0.16 : (e < 1.5 ? 0.45 : 0.69)) * tall;
+                    float high = (e < 0.5 ? 0.42 : (e < 1.5 ? 0.66 : 0.86)) * tall;
+                    float w = (e < 0.5 ? 0.125 : (e < 1.5 ? 0.105 : 0.080)) * tall;
+                    float t = sat((y - low) / (high - low));
+                    d = min(d, max(abs(x - mast - 0.045 * sin(t * 3.14159)) - w * (1.0 - 0.18 * t), abs(y - 0.5 * (low + high)) - 0.5 * (high - low)));
+                }
+            }
+            d = min(d, min(standLine(x, y, 0.27, 0.80, 0.60, 0.21), standLine(x, y, 0.27, 0.56, 0.50, 0.17)) - 0.003);
+            lamp = exp(-sqrt((x + 0.40) * (x + 0.40) + (y - 0.16) * (y - 0.16)) / 0.012);
+        }
+        else if (kind < 9.5)
+        {
+            // An onion dome, its tower and the house it stands on
+            float w = 0.10 + 0.05 * a;
+            float t = sat((y - 0.57) / 0.30);
+            d = min(max(s - w, max(y - 0.56, -y)), max(s - w - 0.03, abs(y - 0.56) - 0.014));
+            d = min(d, max(s - w * (0.78 + 3.3 * t * (1.0 - t) * (1.0 - t)) * sqrt(max(1.0 - pow(max(t, 1e-6), 1.6), 0.0)), max(y - 0.87, 0.57 - y)));
+            d = min(d, standLine(x, y, 0.0, 0.84, 0.0, 1.0) - 0.005);
+            d = min(d, max(s - 0.30 - 0.12 * b, max(y - 0.20 - 0.12 * b, -y)));
+            lamp = exp(-max(max(s / 0.022, abs(y - 0.45) / 0.045) - 1.0, 0.0) * 3.0);
+        }
+        else if (kind < 10.5)
+        {
+            // A dish that listens
+            d = min(standLine(s, y, 0.0, 0.50, 0.20, 0.0) - 0.012, standLine(s, y, 0.0, 0.18, 0.13, 0.18) - 0.008);
+            float t = 0.5 + 0.5 * a;
+            float px = x * cos(t) - (y - 0.54) * sin(t);
+            float py = x * sin(t) + (y - 0.54) * cos(t);
+            float p = abs(px);
+            d = min(d, max(abs(py - px * px + 0.02) - 0.022 * (1.2 - 2.4 * p), p - 0.42));
+            d = min(d, standLine(p, py, 0.26, 0.06, 0.0, 0.40) - 0.005);
+            d = min(d, sqrt(px * px + (py - 0.40) * (py - 0.40)) - 0.022);
+            lamp = exp(-sqrt(px * px + (py - 0.43) * (py - 0.43)) / 0.010);
+        }
+        else
+        {
+            // A balloon, some way up, lit from inside
+            y -= 0.95 * b;
+            float q = y - 0.30;
+            float wide = 0.6 * 0.150 * sqrt(max(1.0 - (q / 0.21) * (q / 0.21), 0.0)) + 0.4 * max(0.150 + q * 0.62, 0.0);
+            float gore = 1.0;
+            d = max(s - wide, -q - 0.19);
+            if (q > 0.0)
+            {
+                wide = 0.150;
+                d = sqrt(x * x + q * q) - 0.150;
+                gore = 0.150 / sqrt(max(0.0225 - q * q, 1e-4));
+            }
+            float seam = abs(sin(x / max(wide, 0.02) * gore * 5.0));
+            lamp = (d < 0.0 ? (0.10 + 0.55 * exp(-max(q + 0.20, 0.0) / 0.11)) * (0.45 + 0.55 * min(seam * 1.5, 1.0)) : 0.0) + exp(-sqrt(x * x + (y - 0.105) * (y - 0.105)) / 0.012);
+            d = min(d, min(max(s - 0.024, abs(y - 0.055) - 0.020), max(abs(s - 0.022) - 0.002, abs(y - 0.095) - 0.024)));
+        }
+        return vec3(d, lamp, 0.0);
+    }
+
+    vec4 computeStand(vec3 dir)
+    {
+        if (_StandStrength < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+        float ground = max(sqrt(dir.x * dir.x + dir.z * dir.z), 1e-3);
+        float up = dir.y / ground - _StandHeight;
+        float toward = (dir.x * _StandDirection.x + dir.z * _StandDirection.z) / ground / max(sqrt(_StandDirection.x * _StandDirection.x + _StandDirection.z * _StandDirection.z), 1e-4);
+        // The light they all stand against
+        float behind = max(toward * 0.5 + 0.5, 0.0);
+        behind = 0.30 + 0.70 * behind * behind * behind;
+        float glow = _StandGlow * behind * exp(-max(up, 0.0) / 0.20 - max(-up, 0.0) / 0.03) * 0.62;
+        float cool = glow * 0.55;
+        float warm = glow * _StandWarm * exp(-max(up, 0.0) / 0.08);
+        float lamps = 0.0;
+        float show = 1.0;
+        float kind = floor(_StandKind + 0.5);
+        float loose = 1.0 - _StandEven;
+        // Nothing is taller than this, so most of the sky stops here
+        if (up > 0.0 && up < _StandTall * 1.6)
+        {
+            float turn = atan(dir.x, dir.z + 1e-6) / 6.2831853 + 0.5;
+            // Far ones, then near ones in front of them
+            for (float near = _StandFar < 0.01 ? 1.0 : 0.0; near < 1.5; near += 1.0)
+            {
+                float many = floor(_StandCount * (near > 0.5 ? 1.0 : 1.9) + 0.5);
+                float u = turn * many + 0.37 * near;
+                float spot = floor(u);
+                float at = spot - many * floor(spot / many);
+                float r1 = hash31(vec3(at, near * 7.0 + _StandSeed, 1.0));
+                float r2 = hash31(vec3(at, near * 7.0 + _StandSeed, 2.0));
+                float r3 = hash31(vec3(at, near * 7.0 + _StandSeed, 3.0));
+                float tall = _StandTall * (near > 0.5 ? 1.0 : 0.42) * (1.0 - 0.5 * loose * r1);
+                float wide = 6.2831853 / many;
+                float x = (u - spot - 0.5 - 0.35 * loose * (r2 - 0.5)) * wide / tall;
+                float y = up / tall;
+                vec3 it = standShape(kind, x, y, r2, r3);
+                float away = it.x * tall;
+                float lamp = it.y;
+                if (_StandEven < 0.99 && r3 >= 0.93 - 0.35 * loose * (1.0 - _StandFull))
+                {
+                    away = 9.0;
+                    lamp = 0.0;
+                }
+                if (kind > 2.5 && kind < 3.5)
+                {
+                    // The wires from each pylon to the next
+                    float t = abs(u - spot - 0.5);
+                    for (float w = 0.0; w < 2.5; w += 1.0)
+                    {
+                        float arm = (w < 0.5 ? 0.20 : (w < 1.5 ? 0.25 : 0.17)) * tall / wide;
+                        float hang = sat((t - arm) / (0.5 - arm));
+                        if (t >= arm) away = min(away, abs(y - (0.62 + 0.14 * w) + 0.20 * hang * (2.0 - hang)) * tall * 0.9 - 0.0002);
+                    }
+                }
+                float body = 1.0 - smoothstep(-0.0010, 0.0016, away);
+                float edge = exp(-abs(away) / 0.0035) * (0.05 + 0.40 * behind * _StandGlow) * (0.55 + 0.45 * near);
+                float keep = 1.0 - body * (0.65 + 0.35 * near);
+                cool = cool * keep + edge;
+                warm = warm * keep + edge * _StandWarm * 0.6;
+                lamps = lamps * (1.0 - body) + lamp * (0.45 + 0.55 * near) * (0.55 + 0.45 * r1);
+                show *= keep;
+            }
+        }
+        if (up < 0.0 && _StandGround > 0.001)
+        {
+            // The ground they stand on
+            float down = max(-up, 1e-3);
+            float fade = exp(-down * 2.2);
+            float rough = (valueNoise(vec3(dir.x / ground / down * 1.6, dir.z / ground / down * 1.6, _StandSeed)) - 0.5) * exp(-0.035 / down);
+            float lit = (0.022 + 0.17 * behind * _StandGlow * fade * fade) * (1.0 + 1.3 * rough);
+            cool = mix(cool, lit, _StandGround);
+            warm = mix(warm, lit * _StandWarm * 0.8 * fade, _StandGround);
+            show = 1.0 - _StandGround;
+        }
+        warm += _StandLamps * lamps;
+        return vec4((_CellOverlayColor.rgb * cool + _CoreColor.rgb * warm) * _StandStrength, 1.0 + (show - 1.0) * sat(_StandStrength));
+    }
+
+    // ================================================================
     // SHARED FRAGMENT
     // ================================================================
 
@@ -1709,6 +1996,8 @@ uniform float _DriftSpeed;
         color = color * panes.w + panes.rgb;
         vec4 pipe = computePipe(dir);
         color = color * pipe.w + pipe.rgb;
+        vec4 stand = computeStand(dir);
+        color = color * stand.w + stand.rgb;
         vec4 arches = computeArches(dir);
         color = color * arches.w + arches.rgb;
         vec4 shelves = computeShelves(dir);
