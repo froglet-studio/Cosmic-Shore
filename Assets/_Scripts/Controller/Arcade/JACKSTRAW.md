@@ -158,11 +158,11 @@ No offline race model exists for this mode, so `/compute-scout` cannot teach it 
 (`Docs/AI_SYSTEM/AI_PLAN.md`), this is the Thresher's Charge arcade game, where its charge genome would train
 (`charge-arcade`); nothing has been trained here.
 
-## AI (step 3), 2026-12-27: the judge, the search and a one-seed shipped baseline; NOTHING is trained yet
+## AI (step 3), 2026-12-27: the judge, the search and a three-seed shipped baseline; one candidate did not confirm; NOTHING is written
 
 Elemental loop step 3 for the Thresher's Charge (AI plan step `charge-arcade`), in Yash's session
 (`claude/ai-train-jackstraw-1227`). Mode settings only: no Thresher file is read or changed, and
-`JackstrawSettings.asset` is unchanged. **Only the shipped baseline was scored (four matches, one seed); nothing was written.**
+`JackstrawSettings.asset` is unchanged. **The shipped baseline was scored on three seeds and one candidate flown; it did not confirm, so nothing was written.**
 
 **The judge.** Amoebius headless, the race judge's strike-duel combat path (`RaceJudge` takes `"mode": "Jackstraw"`),
 four Thresher AIs 2v2 (Jade against Ruby), every seat the mode's own hunter at one AI level, card start levels.
@@ -206,7 +206,19 @@ target in 120 s (the I2 target is 9).
 | `aiRunOutDistance` 80 (was 200) | 1 | 0.84 | 0.875 | 0.75 | 1.50 | 0.99 | 1.366 | 0.59 |
 
 The shipped composite swung 0.125 between the two seeds; the shorter run-out is 0.55-0.68 above both, on every rung.
-It is ONE candidate on ONE seed and is not confirmed on fresh seeds, so nothing is written. Candidates flown: 1.
+Candidates flown: 1.
+
+**The confirm on a fresh seed (3) did not hold, so nothing is written:**
+
+| Genes | Seed | I1 | I2 | I3 | I4 | mean | composite |
+|---|---|---|---|---|---|---|---|
+| `aiRunOutDistance` 80 | 3 | 0.12 | 0.75 | 0.50 | 0.62 | 0.50 | 0.562 |
+| shipped Legendary (negative control) | 3 | 0.25 | 0.75 | 0.25 | 0.87 | 0.53 | 0.656 |
+
+On seed 3 the candidate is below the shipped ladder, so its seed-1 lead was the luck of one seed. Over its two seeds it
+means 0.74 against the shipped 0.53 over three, with a rung moving by as much as 0.72 between seeds: one 120 s match a
+rung (2 to 8 strikes in all) cannot tell them apart. A real search here needs longer matches (300 s or to the target)
+and three or more seeds a candidate. 20 matches were scored in all (12 shipped, 8 the candidate).
 
 **To continue** (with the three `DOTNET_` variables above on a 16 GB machine, one worker; or more workers on a bigger one):
 
@@ -222,8 +234,7 @@ The sweep is 28 candidates (the first is the shipped Legendary itself), four mat
 
 **Not done:**
 
-- The shipped baseline on a second seed and on Easy, Medium and Hard; the search; the fresh-seed confirm and its
-  negative control.
+- The shipped baseline on Easy, Medium and Hard; the search beyond one candidate (the one flown did not confirm).
 - Nothing written to `JackstrawSettings.asset`; the ladder in "AI: the hunter" above is still the untrained one.
 - `Docs/ElementalLoop/loop.json` is not touched: Thresher Charge step 3 stays where it was.
 - Not flown in Unity.
