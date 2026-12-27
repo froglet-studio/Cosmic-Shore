@@ -26,3 +26,10 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A generic wall is a wall nobody chose** (the cell parts thread): ask what would hang on the walls of this place before taking strata or ripples.
 - **One near thing in the sky** (a world, an eclipse) beats a pattern: it gives the pilot a direction and leaves the rest dark for the prisms.
 - **The sky says how big you are.** Grass over your head makes a beetle of you; cloud tops below make you a bird.
+- **Ask "where is this?" and let the answer choose the sky** (the cell parts thread). A bakery wants a street, a lullaby a bedroom. `cell_parts.py list`
+  counts who wears each one: past about 60 wearers take a rarer one (Dawn, Hearth and Hush are far past it).
+- **Let the count of hidden sky decide how much to care.** `cell_parts.py covered <key>` also prints how much sky the prisms hide. Under 50% the sky IS the
+  place, so spend the thought there; over 80% leave it alone.
+- **A room is a frame for another sky.** A room with windows (Bedroom, Chapel, Glasshouse, Office) gives a household subject its place at once: the candle
+  clock came alive in the Chapel and the rocking horse in the Bedroom. Never put a Casements or Columns wall in front of one.
+- **Run `cell_parts.py twins` after every merge of bleeding-edge**, not only after a batch: the other threads dress cells at the same time.

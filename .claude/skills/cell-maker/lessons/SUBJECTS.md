@@ -73,3 +73,6 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 Most cells need three or four rounds. Show the person the pictures, not a description.
 - **How much is left** (2026-12-27, about 3,500 cells). Of 30 toys, fairground stalls and street jobs with no plain-word hit in the cell files, 14 were free; the search by the
   whole story found the rest. What nobody had: old instruments, small boats, signals, jobs with one tool. Write six at a time and search before drawing any.
+- **Nursery rhymes and tales are a rich vein with the picture already made.** Everybody knows what the shoe, the tub and the pie look like, so the cell can
+  put the core inside the one great object and set the people round it small. Ask what the rhyme gets wrong or leaves out, and let the child say that.
+  Search each one first: about half were free in December 2026.
