@@ -175,7 +175,10 @@ def run(handler_src, label, dotnet, quiet=False, tests=True):
     packs = os.path.join(dotnet, "packs/Microsoft.NETCore.App.Ref/*/ref/")
     refdir = (sorted(glob.glob(packs + "net8.0")) or
               sorted(glob.glob(packs + "net*"), key=lambda d: [int(n) for n in re.findall(r"\d+", os.path.basename(d))]))[-1]
-    version = sorted(os.listdir(os.path.join(dotnet, "shared/Microsoft.NETCore.App")))[-1]
+    # The newest runtime by number, never by text: "8.0.33" sorts after "10.0.16" as text, and an exe compiled
+    # against ref/net10.0 cannot start on a .NET 8 runtime.
+    version = sorted(os.listdir(os.path.join(dotnet, "shared/Microsoft.NETCore.App")),
+                     key=lambda v: [int(n) for n in re.findall(r"\d+", v)])[-1]
     sources = [os.path.join(HERE, "Stubs.cs"), os.path.join(HERE, "Driver.cs")] + \
               [os.path.join(out, n) for n in ("Handler.cs", "Router.cs", "Fleet.cs")] + \
               [os.path.join(ROOT, f) for f in REAL_FILES + (SHIPPED_TESTS if tests else [])]
