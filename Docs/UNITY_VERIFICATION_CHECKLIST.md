@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is on Everybody's House Now, Drop It in the Hat, Every Half an Hour, All Day, Room Four Is the Nest, They Only Stopped There for a Rest, Left a Bit, Said Somebody Outside (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is on Everybody's House Now, Drop It in the Hat, Every Half an Hour, All Day, Room Four Is the Nest, They Only Stopped There for a Rest, Left a Bit, Said Somebody Outside". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is on Everybody's House Now**: Climb the inclines from step to step to the top, then drop to the boats on the lake.
+2. **Drop It in the Hat**: Fly in at the side behind the pipes with the card, and out past the ladies.
+3. **Every Half an Hour, All Day**: Skim up the steps over the rows of beans to the farmhouse on the top.
+4. **Room Four Is the Nest**: Go from room to room among the trunks, over and under the rope bridges.
+5. **They Only Stopped There for a Rest**: Fly up the river between the cliffs, round the rock and under the veranda.
+6. **Left a Bit, Said Somebody Outside**: Go in under the edge of the roof and through the legs, then up round the outside.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 He Did Ask the Council First, The Front Door Was Here This Morning, Has Anybody Got a Smaller Pair, It Joined In Towards the End, Second Gear, and Do Not Look at the Flowers, Pull It Again (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Did Ask the Council First, The Front Door Was Here This Morning, Has Anybody Got a Smaller Pair, It Joined In Towards the End, Second Gear, and Do Not Look at the Flowers, Pull It Again". Never run in Unity. Toy Box, Cell Selector.

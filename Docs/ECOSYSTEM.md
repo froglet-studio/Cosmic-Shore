@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is on Everybody's House Now, Drop It in the Hat, Every Half an Hour, All Day, Room Four Is the Nest, They Only Stopped There for a Rest, Left a Bit, Said Somebody Outside** (2026-12-25), six cells:
+
+- **It Is on Everybody's House Now**: A slate mountain cut into nine steps above a lake, with purple cliffs, tips of broken slate, and little railways straight down the slopes where the full wagons pull the empty ones up.
+- **Drop It in the Hat**: A fairground street organ as big as a house in a cobbled square, with pipes, drums, five wooden ladies with bells, a long folded card full of holes going in at one end, a man at the wheel and a horse with his dinner on.
+- **Every Half an Hour, All Day**: A coffee farm on a hill in steps, with the beans spread out to dry in yellow, red and black yards, people with rakes turning them over, and clouds coming.
+- **Room Four Is the Nest**: A hotel hung in nine pine trees beside a river, with a mirror box, a nest, a cone, a ball and a cabin for rooms, and rope bridges from one to the next.
+- **They Only Stopped There for a Rest**: One small wooden house on one rock in the middle of a river that goes all the way round the world at the bottom of a gorge.
+- **Left a Bit, Said Somebody Outside**: The whole round grass roof of a big hut being carried across a village by everybody who fits under it, with an old lady outside telling them where to go.
+
 **He Did Ask the Council First, The Front Door Was Here This Morning, Has Anybody Got a Smaller Pair, It Joined In Towards the End, Second Gear, and Do Not Look at the Flowers, Pull It Again** (2026-12-25), six cells:
 
 - **He Did Ask the Council First**: An island that one man tied together out of bottles that other people had thrown away, with a house of three floors, a beach, mangroves and a washing machine that is worked by the waves.
