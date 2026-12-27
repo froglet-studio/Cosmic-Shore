@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Was Only Meant to Be a Short Stop, The Sign Did Say, Ghosts Cannot Do Corners, He Had to Be Sent in Two Halves, They Would Only Catch Cold, Somebody Has Wished for a Pony Again** (2026-12-25), six cells:
+
+- **It Was Only Meant to Be a Short Stop**: The steepest street in town just after the back of a lorry came open at the top of it, with a wave of oranges going down the steps to the harbour and people catching them.
+- **The Sign Did Say**: A road across the sand with the sea coming in over it from both sides, a car in the middle with its owner sitting on the roof, and a lifeboat on its way.
+- **Ghosts Cannot Do Corners**: A red bridge across a lily pond that turns a corner every few steps, with a teahouse at the end of it and ghosts standing in the water where they went straight on.
+- **He Had to Be Sent in Two Halves**: The stone head of a king as high as a church on a raft in a wide river, forty rowing boats pulling it, and the other half of him coming along behind with his arms crossed.
+- **They Would Only Catch Cold**: A long avenue in a garden in autumn, with statues down both sides, about half of them already shut up in small wooden houses for the winter.
+- **Somebody Has Wished for a Pony Again**: A palace front with a great fountain built on to it and the water turned off, a floor covered with coins, and two people sweeping them up.
+
 **The Ball Is in the Sea Again, The One with Fewer People Gets Taken to Bits, She Talks All the Way Through It, They Are Too Red, Leave Them Out, He Went Up There for Some Peace, Two Lemons, and Mind My Washing** (2026-12-25), six cells:
 
 - **The Ball Is in the Sea Again**: A football pitch made of planks and barrels, floating beside a village on legs, with two teams of boys and a ball that has just gone over the side.

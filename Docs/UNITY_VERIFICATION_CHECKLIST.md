@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Was Only Meant to Be a Short Stop, The Sign Did Say, Ghosts Cannot Do Corners, He Had to Be Sent in Two Halves, They Would Only Catch Cold, Somebody Has Wished for a Pony Again (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was Only Meant to Be a Short Stop, The Sign Did Say, Ghosts Cannot Do Corners, He Had to Be Sent in Two Halves, They Would Only Catch Cold, Somebody Has Wished for a Pony Again". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was Only Meant to Be a Short Stop**: Come down the steps with the oranges, between the houses, and out over the boats.
+2. **The Sign Did Say**: Follow the road between the poles from one shore to the island, over the car.
+3. **Ghosts Cannot Do Corners**: Follow the bridge round every corner to the teahouse, or go straight on and meet the ghosts.
+4. **He Had to Be Sent in Two Halves**: Go up the river over the boats to his face, round behind his ears and on to the other half.
+5. **They Would Only Catch Cold**: Go down the avenue between the statues and the boxes, past the gardener with the wheelbarrow.
+6. **Somebody Has Wished for a Pony Again**: Go over the coins between the two sea horses, up the rocks and past the god in his niche.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 The Ball Is in the Sea Again, The One with Fewer People Gets Taken to Bits, She Talks All the Way Through It, They Are Too Red, Leave Them Out, He Went Up There for Some Peace, Two Lemons, and Mind My Washing (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Ball Is in the Sea Again, The One with Fewer People Gets Taken to Bits, She Talks All the Way Through It, They Are Too Red, Leave Them Out, He Went Up There for Some Peace, Two Lemons, and Mind My Washing". Never run in Unity. Toy Box, Cell Selector.
