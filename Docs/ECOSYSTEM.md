@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Driver Had to Decide Quite Quickly, He Has Not Been Down Since Breakfast, All Eleven of Them at Once, in Different Keys, You Can Smell It Before You Can See It, We Have Told It to Go and Do It Next Door, There Are Four Miles of Beds and One Lamp** (2026-12-25), six cells:
+
+- **The Driver Had to Decide Quite Quickly**: A red bus with two floors in the middle of the air, jumping the gap in a great bridge that has started to open with a ship waiting underneath.
+- **He Has Not Been Down Since Breakfast**: Palm trees as tall as towers with two ropes tied from each top to the next, and men walking along them from pot to pot.
+- **All Eleven of Them at Once, in Different Keys**: Eleven ice cream vans nose to tail on the one road round a beach, each with a cone as big as a tree on its roof and its own tune going up, and all the children standing still.
+- **You Can Smell It Before You Can See It**: A queen's boat coming up a river with a gold stern, purple sails and silver oars, the whole town along the banks, and a general left alone on his chair in the market.
+- **We Have Told It to Go and Do It Next Door**: A hill of vines with sixteen iron trumpets as tall as houses, all firing rings of smoke up at one black cloud full of ice.
+- **There Are Four Miles of Beds and One Lamp**: One long room full of beds that goes right round the world, at night, with somebody walking down the middle with a lamp.
+
 **He Has Changed His Mind About the Buttons, It Is Twice Round the Church for an Egg, Nobody Else Is Up Except the Cat, The Train Will Wait, but Not for Sugar, It Is Not Your Heart, It Is Next Door's Drum, It Has Been in the Family Since the Corner** (2026-12-25), six cells:
 
 - **He Has Changed His Mind About the Buttons**: A giant who has come down to be measured for a wedding suit stands with his arms out while forty-one tailors go up and down him on ladders, with one sleeve finished and the other only pinned.

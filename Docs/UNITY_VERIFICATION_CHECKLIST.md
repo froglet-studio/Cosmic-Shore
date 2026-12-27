@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Driver Had to Decide Quite Quickly, He Has Not Been Down Since Breakfast, All Eleven of Them at Once, in Different Keys, You Can Smell It Before You Can See It, We Have Told It to Go and Do It Next Door, There Are Four Miles of Beds and One Lamp (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Driver Had to Decide Quite Quickly, He Has Not Been Down Since Breakfast, All Eleven of Them at Once, in Different Keys, You Can Smell It Before You Can See It, We Have Told It to Go and Do It Next Door, There Are Four Miles of Beds and One Lamp". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Driver Had to Decide Quite Quickly**: Fly under the bus and up through the gap, then along the high walkway between the towers.
+2. **He Has Not Been Down Since Breakfast**: Go along a rope from top to top, then drop down between the trunks.
+3. **All Eleven of Them at Once, in Different Keys**: Follow the queue of vans over the cones, and come back along the sand.
+4. **You Can Smell It Before You Can See It**: Come in over the bow, between the sails, and down to the gold tent at the back.
+5. **We Have Told It to Go and Do It Next Door**: Climb from a trumpet through its smoke rings to the hail under the cloud.
+6. **There Are Four Miles of Beds and One Lamp**: Go round the whole ward between the beds until you see the light on the ceiling.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 He Has Changed His Mind About the Buttons, It Is Twice Round the Church for an Egg, Nobody Else Is Up Except the Cat, The Train Will Wait, but Not for Sugar, It Is Not Your Heart, It Is Next Door's Drum, It Has Been in the Family Since the Corner (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Has Changed His Mind About the Buttons, It Is Twice Round the Church for an Egg, Nobody Else Is Up Except the Cat, The Train Will Wait, but Not for Sugar, It Is Not Your Heart, It Is Next Door's Drum, It Has Been in the Family Since the Corner". Never run in Unity. Toy Box, Cell Selector.
