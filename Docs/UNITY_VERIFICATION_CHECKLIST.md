@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Hold Still, It Is Only Your Vest, After You, No, I Was Early, Mine Is Nearly Full, Mind Your Head on the Red, Rather Wider, If You Can, You Can See All Our Washing (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Hold Still, It Is Only Your Vest, After You, No, I Was Early, Mine Is Nearly Full, Mind Your Head on the Red, Rather Wider, If You Can, You Can See All Our Washing". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hold Still, It Is Only Your Vest**: Fly up the steeple beside the long ladder, and once round the cloud.
+2. **After You, No, I Was Early**: Fly along the sand between the two of them, with a wave leaning over you on each side.
+3. **Mine Is Nearly Full**: Fly up under the sky to the hole, and down again with the stars into the biggest pan.
+4. **Mind Your Head on the Red**: Fly down the street underneath it, with the hats going by over your head.
+5. **Rather Wider, If You Can**: Fly in between the teeth, along the tongue to the bad one, and out again.
+6. **You Can See All Our Washing**: Fly down the high street under the washing, and up through what is left of the wind.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Done on This Side, Next Stop, It Is Coming, It Is Their Day Off, It Is Nearly June, It Has Gone All Over the Hills, It Only Wants Its Ears Doing (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Done on This Side, Next Stop, It Is Coming, It Is Their Day Off, It Is Nearly June, It Has Gone All Over the Hills, It Only Wants Its Ears Doing". Never run in Unity. Toy Box, Cell Selector.

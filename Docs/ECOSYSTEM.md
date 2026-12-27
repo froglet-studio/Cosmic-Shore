@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Hold Still, It Is Only Your Vest, After You, No, I Was Early, Mine Is Nearly Full, Mind Your Head on the Red, Rather Wider, If You Can, You Can See All Our Washing** (2026-12-25), six cells:
+
+- **Hold Still, It Is Only Your Vest**: A cloud has caught itself on the steeple. It was not looking. It is hanging there by its vest, going round, and it has begun to let go a little bit on the wedding. The fire brigade has come with the long ladder. Hold still, they say. The verger has got it by the ankles.
+- **After You, No, I Was Early**: Two tides have come in at the same time, one from each side. There is only the one beach. They have stopped nose to nose with nine feet of sand between them, and a man on it in a deck chair. After you, says the left one. No, it says, I was early. The man has not turned over his page.
+- **Mine Is Nearly Full**: The sky has got a drip. It comes through by the Plough and it is stars. Everybody is out in their nightshirts holding up a pan. They go tink. Mine is nearly full, says the baker, and holds it to his ear. There is a man on the roof with a finger in it, and he cannot reach his hot drink.
+- **Mind Your Head on the Red**: The rainbow has been put up too low this time. It comes down the middle of the high street at the height of a hat. Everybody has to duck. The bus has lost its top deck to the violet. A man with a tape measure is saying that it was right on the drawing. The tall family have gone home.
+- **Rather Wider, If You Can**: The moon has got a bad tooth, round at the back. It has been put in the chair and tipped, and it has a bib on. Rather wider, if you can, says the dentist, who has gone in with a lamp and a rope round the middle. The stars are in the waiting room, reading about boats.
+- **You Can See All Our Washing**: The wind turned the whole town round in the night. All of the backs are at the front now. You can see everybody's washing, and their bins, and Mr Tully in the bath with his hat on. The mayor is going down the high street behind a curtain. It goes back on Thursday if it is windy.
+
 **It Is Done on This Side, Next Stop, It Is Coming, It Is Their Day Off, It Is Nearly June, It Has Gone All Over the Hills, It Only Wants Its Ears Doing** (2026-12-25), six cells:
 
 - **It Is Done on This Side**: The lake is done on this side. They have got a long thing under the edge of it and they are going to turn it over. All the skaters have been told to go up at the same time and come down when it does. There is a man with butter. Somebody's dog has gone right up over the trees.
