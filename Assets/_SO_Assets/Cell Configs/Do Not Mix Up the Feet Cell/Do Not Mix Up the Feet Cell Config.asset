@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Mix Up the Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Mix Up the Feet
+  Description: There are nine thousand bits of glass in it, and it has not been touched since it was made. Now somebody has a feeling that things are going to get loud. So there are ladders up the inside, right to the top, and at the top there is a man with a little knife bending back the lead. Every piece goes into a basket, and down, and along the church from hand to hand, and into a box of sawdust with a number on it. Half of the window is sky already, and there is a pigeon sitting in it. There are eleven saints. All of the feet look the same, and somebody has just dropped the list.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 603069c8c63775a2cce37a69fd70eb3b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c5adea3a51842c148104ced606de0ac3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 75746200
+    RestlessExitVolume: 75743000
+    FrenzyEnterVolume: 75793600
+    FrenzyExitVolume: 75784000

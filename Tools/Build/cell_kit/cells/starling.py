@@ -16,7 +16,7 @@ KEY = "starling"
 SEED = 1297
 NAME = "It Prefers It Like That"
 DESCRIPTION = "He was in a shop in Vienna and somebody was whistling his tune, and it was a bird. He had only finished it that spring and hardly anybody had heard it. It had got one note sharp and held on to another a bit too long. He wrote that down in his book, next to the price, and he wrote, that was beautiful. It lived in his house for three years. When it died he had everybody round in their best clothes, and they sang, and he read out a poem. He didn't do that for a lot of people."
-PARTS = {"nucleus": "MusicBox", "membrane": "Roots", "cytoplasm": ("Feather", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Piedpiper", "membrane": "Symphony", "cytoplasm": ("Feather", "even"), "sky": "Wildflowers"}
 ORIGIN = {
     "maker": "a living starling learning a tune",
     "today": "a creature that sings back what it hears",

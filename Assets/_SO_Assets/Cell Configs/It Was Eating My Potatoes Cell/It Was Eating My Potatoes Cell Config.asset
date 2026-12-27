@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Eating My Potatoes Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Eating My Potatoes
+  Description: This is all true. The core is the potato. The pig was British and the potatoes were American, and nobody could say whose island it was, because the map had a line on it that went through the middle of the channel, and there are two channels. The pig got into the patch and ate some, and it had been told, and the man who had dug the patch was cross. He offered ten dollars. The other man said a hundred. He said, it was eating my potatoes, and the answer to that was, it is up to you to keep your potatoes out of my pig. So the Americans sent sixty-six soldiers. The British sent three warships. By August there were four hundred and sixty-one men with fourteen cannons, facing five ships with seventy guns and more than two thousand men. The admiral was told to land and push them off. He said that he would not start a war over a squabble about a pig. Then they waited to hear what to do. It took twelve years. They went to each other's birthdays, and they had races.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d78b68567262c4a611ad650dffd74770, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec65b06330ff33210ea18df457ec2782, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 75978b1ae14d31d9c02fa72e29ad3313, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5e2ca9b187e3d3d0ebf45359c50b22cc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 19174200
+    RestlessExitVolume: 19171000
+    FrenzyEnterVolume: 19229600
+    FrenzyExitVolume: 19220000

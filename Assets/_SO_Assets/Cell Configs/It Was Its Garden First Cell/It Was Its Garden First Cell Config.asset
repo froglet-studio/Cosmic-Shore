@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Its Garden First Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Its Garden First
+  Description: You've dug for ten minutes and you've gone in to look for a hat. It's on the spade before the door has shut. It's got the reddest front in the county and legs like two bits of wire, and it's looking into the hole that you've made with its head on one side, very much as a builder does. It thinks you're a pig. It isn't being rude. There used to be big pigs in the woods that turned the ground over, and robins went about behind them, and now there's you. There's a worm. It has had it. If another robin comes over the wall there'll be a fight and somebody may be killed, but it doesn't mind you at all, you're slow, and you do get the worms up. It's singing. That means get off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 07b9260e7786501ec424ef84a47a5868, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 443dda1f82f480f76831ef2547b39d72, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f1732a5928263679649b56fc8fa37d5a, type: 3}
+  Sky: {fileID: 2100000, guid: b63b9c5a4537a7f782b76eda57a1bf91, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4f64278dcb229f8993a0b66173edbada, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 45be6a72006883a041af5b35400ea18f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 15000
+    FrenzyExit: 14400
+    RestlessEnterVolume: 14198200
+    RestlessExitVolume: 14195000
+    FrenzyEnterVolume: 14246600
+    FrenzyExitVolume: 14237000

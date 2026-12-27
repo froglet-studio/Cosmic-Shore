@@ -31,71 +31,6 @@ def blade(foot, tip, half, bend, side, thick=0.014, n=6, shape=lambda t: math.si
     return lens(out, half, thick)
 
 
-def clutch():
-    """A clutch of eggs standing point inward in a ring nest of their own, speckled, no two quite alike in size."""
-    rng, out = np.random.default_rng(601), []
-    prof = [(0.03, 0.0), (0.085, 0.045), (0.135, 0.12), (0.155, 0.20), (0.145, 0.28), (0.10, 0.345), (0.035, 0.375)]
-    for n in M.relaxed(17, 601, rounds=40, jitter=0.0):
-        k, F = rng.uniform(0.86, 1.04), seat(n, rng.uniform(0, 6))
-        egg = [lathe(prof, 12)]
-        for _ in range(9):                                      # its speckles, raised
-            i, a = rng.integers(2, 6), rng.uniform(0, 6.28)
-            r, z = prof[i]
-            p = np.array([r * math.cos(a), r * math.sin(a), z])
-            egg.append(outward(M.spike(p * [0.9, 0.9, 1], p * [1.10, 1.10, 1], rng.uniform(0.014, 0.03), 5)))
-        out.append(M.place(M.join(*egg) * k, F, n * (0.965 - 0.375 * k)))
-    return M.join(*out)
-
-
-def moon():
-    """A small moon you can see through: the rims of its craters, large and small, and the ridges between them."""
-    rng, out, spots = np.random.default_rng(603), [], []
-    for r in [0.44, 0.36, 0.30] + [0.23] * 5 + [0.16] * 10 + [0.10] * 22:
-        for _ in range(400):
-            n = W.unit(rng.normal(size=3))
-            if all(math.acos(np.clip(n @ m, -1, 1)) > (r + q) * 1.12 for m, q in spots):
-                spots.append((n, r))
-                break
-    for n, r in spots:
-        t = np.arange(int(12 + 40 * r)) * 2 * math.pi / int(12 + 40 * r)
-        wob = 1 + 0.05 * np.sin(3 * t + rng.uniform(0, 6)) + 0.04 * np.sin(5 * t + rng.uniform(0, 6))
-        put = lambda k, z, w, h: M.place(M.tube(wrap(np.column_stack([r * k * wob * np.cos(t), r * k * wob * np.sin(t), 0 * t + z]), 0.90), w, h, up=Z, closed=True), seat(n))
-        out.append(put(1.0, 0.045, 0.06 * r + 0.018, 0.10))
-        if r > 0.2:
-            out.append(put(0.72, -0.01, 0.022, 0.03))
-            out.append(M.place(M.place(outward(M.spike((0, 0, -0.03), (0, 0, 0.09), 0.17 * r, 6)), None, (0, 0, 0.90)), seat(n)))
-    for i, (n, r) in enumerate(spots):
-        for j, (m, q) in enumerate(spots[:i]):
-            a = math.acos(np.clip(n @ m, -1, 1))
-            if a < (r + q) + 0.20:
-                s = np.linspace(r, a - q, 3)
-                side = W.unit(m - n * (n @ m))
-                out.append(M.tube([(n * math.cos(x) + side * math.sin(x)) * 0.90 for x in s], 0.026, 0.05, up=n))
-    return M.join(*out)
-
-
-def coral():
-    """Staghorn coral growing outward from the middle, every branch forking and ending in a pale cup."""
-    rng, out = np.random.default_rng(605), []
-    tips = [(n * 0.26, n, 0.052) for n in TWELVE]
-    out += [M.tube([n * 0.17, n * 0.27], 0.12, sides=5) for n in TWELVE]
-    for step in range(4):
-        new = []
-        for p, d, w in tips:
-            for k in range(2 if step != 2 else (1 if rng.random() < 0.45 else 2)):
-                if len(new) > 118:
-                    break
-                e = W.unit(d + 0.62 * rng.normal(size=3) * (0.9 if k else 0.45) + 0.35 * W.unit(p))
-                q = p + e * rng.uniform(0.15, 0.225)
-                if np.linalg.norm(q) > 0.93 or any(np.linalg.norm(q - t[0]) < 0.115 for t in new):
-                    continue
-                out.append(M.tube([p, (p + q) / 2 + rng.normal(size=3) * 0.012, q], w * 1.25, sides=5, taper=lambda t: 1 - 0.25 * t))
-                new.append((q, e, w * 0.86))
-        tips = new
-    out += [M.place(lathe([(0.55 * w, -0.012), (0.95 * w, 0.03), (0.6 * w, 0.028), (0.2 * w, 0.008)], 6), W.frame(d), p) for p, d, w in tips]
-    return M.join(*out)
-
-
 def bones():
     """Long bones crossed and a spine wound round them: what is left when something large has finished."""
     rng, out = np.random.default_rng(607), []
@@ -344,6 +279,6 @@ def caps():
     return M.join(*out)
 
 
-WILD = {"Clutch": clutch, "Moon": moon, "Coral": coral, "Bones": bones, "Web": web, "Scallops": scallops, "Tuft": tuft, "Acorns": acorns, "Plumes": plumes, "Cactus": cactus,
+WILD = {"Bones": bones, "Web": web, "Scallops": scallops, "Tuft": tuft, "Acorns": acorns, "Plumes": plumes, "Cactus": cactus,
         "Jaws": jaws, "Molecule": molecule, "Caps": caps}
 WORKING_WILD = {"Jellies": jellies}

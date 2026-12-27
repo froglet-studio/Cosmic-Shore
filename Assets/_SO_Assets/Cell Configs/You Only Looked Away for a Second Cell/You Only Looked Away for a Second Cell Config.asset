@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Only Looked Away for a Second Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Only Looked Away for a Second
+  Description: You were told. There's a sign. You'd walked all the way along to the end for them and you'd sat down on the wall with the paper open and they were too hot. There wasn't a gull anywhere. There was one on a lamp-post looking the other way, whistling. It came from behind, they do, it came over your shoulder with its feet down and it's six foot across and it's got the lot. If you look at them they don't. Somebody did a study, with a bag of chips and a stopwatch, and they take longer if you're staring at them. So you've got to eat your chips and never look at your chips. There's thirty others behind it now. It's dropped most of them in the harbour. It never shares. It's laughing, you can hear it all along the front.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d287e8eb5df9c7ddab57939f88713522, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1829c0a4e7f5d1f2a89fc2b581776d41, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1572d1265f919846661f0ae059f87578, type: 3}
+  Sky: {fileID: 2100000, guid: 3a3eda96430e3c4cdb88fd478a5fad87, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 33a4b26ff0d1bc56563c370e7dccf455, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9515761d0514434f3e9b36701d4bdb92, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 19860200
+    RestlessExitVolume: 19857000
+    FrenzyEnterVolume: 19909600
+    FrenzyExitVolume: 19900000

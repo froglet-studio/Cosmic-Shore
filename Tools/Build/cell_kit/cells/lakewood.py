@@ -214,10 +214,10 @@ SHOTS = {
     "above": {"pos": P(200, 880, 640).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(260, -440, 960).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Suds", "membrane": "Kelp", "cytoplasm": ("Needles", "layers"), "sky": "Trench"}
+PARTS = {"nucleus": "Suds", "membrane": "Cranesover", "cytoplasm": ("Needles", "layers"), "sky": "Trench"}
 FLORA = [
     {"species": "Bladderwrack", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
-    {"species": "Fiddlehead", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.55},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Otter", "Time"), ("Dragonfly", "Space"), ("Swallow", "Mass"), ("Firefly", "Charge"), ("Owl", "Space"), ("Fox", "Time"))]

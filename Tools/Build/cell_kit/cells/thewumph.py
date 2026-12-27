@@ -163,7 +163,7 @@ SHOTS = {
     "sugar": eye([560, -160, -880], [240, -470, -200], 104),
     "standing": eye([-560, 820, -760], [-130, 720, -300], 90),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Hares", "cytoplasm": ("Snowflake", "streams"), "sky": "Frost"}
+PARTS = {"nucleus": "Peaks", "membrane": "Hares", "cytoplasm": ("Snowflake", "streams"), "sky": "Frost"}
 FLORA = [
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

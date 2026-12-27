@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Rings When Nobody Is Near Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Rings When Nobody Is Near
+  Description: It has not worked properly since before most people round here were born, and nobody has ever worked out why it does this. The core is the light in the phone box, and on this particular evening the phone is ringing. The fox has been sitting there since the first ring, with his head on one side, waiting to see if it will stop. It will not stop. It will ring on and on and on for hours in the middle of the night if there is truly nobody there at all, except a fox, who apparently does not count, and a sheep, who has been meaning to answer it. The man from the phone company came once, in nineteen seventy four, and stood exactly where the fox is sitting, and it did not ring the entire time he was there. He wrote on his form that there was nothing wrong with it, and he drove home, and it rang the moment his tail lights went over the hill.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 6a9e16d4edf319b2d884d40eec3b7eca, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 162303dd8da43281752bbbef181e892e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1723834521434a5810c87ff922b0a65a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 66728200
+    RestlessExitVolume: 66725000
+    FrenzyEnterVolume: 66780600
+    FrenzyExitVolume: 66771000

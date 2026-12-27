@@ -355,7 +355,7 @@ SHOTS = {
     "under": look(at(FRONT - 2.0, 0.23, 500), at(FRONT - 2.5, 0.0, 560), 104, at(FRONT - 2.2)),
     "far": look(at(FRONT - 2.4, 0.7, 1130), at(FRONT - 2.3, 0.0, 560), 104, at(FRONT - 2.3)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Geese", "cytoplasm": ("Petal", "streams"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Luggage", "membrane": "Geese", "cytoplasm": ("Fare", "streams"), "sky": "Longviaduct"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been in There a While Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been in There a While
+  Description: The core is a mint. It was wrapped when it went in, and it was definitely white, and nobody can say with any confidence what it is now. Most of the pocket has stuck to it. There is lint in here the size of sheep, and there is a key that does not fit anything, a comb with four teeth left, and a coin with a hole worn through the middle, from him turning it over and over whenever he is waiting for a bus. There is also somebody who fell in on Friday, and she would like it known that she has already tried shouting. The moth says that she will get used to it. The moth has got the lease. And now it has gone dark at the top, and here come four fingers and a thumb, feeling about for something to suck, and all three of them are looking at the mint.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 501f1042a4acc8c0b105b08b930c25fc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ae88ea1095281d4ed542cc7cf920193b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 52201200
+    RestlessExitVolume: 52198000
+    FrenzyEnterVolume: 52252600
+    FrenzyExitVolume: 52243000

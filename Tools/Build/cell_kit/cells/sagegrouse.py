@@ -16,7 +16,7 @@ KEY = "sagegrouse"
 SEED = 1209
 NAME = "That Noise Is His Chest"
 DESCRIPTION = "He has swallowed a great deal of air, and now he is letting it out through two bags in the front of his coat, and it goes plop. He has put on a white fur collar for it and stood every feather in his tail on end. There are twenty others out here doing the same thing in the dark before breakfast. The two ladies have seen him and they are discussing somebody else. Go in between the bags, round the core, up under his chin, over his head and out between two feathers of the tail."
-PARTS = {"nucleus": "Plumes", "membrane": "Plumage", "cytoplasm": ("Grain", "layers"), "sky": "Dawn"}
+PARTS = {"nucleus": "Waltz", "membrane": "Plumage", "cytoplasm": ("Sweethearts", "layers"), "sky": "Longgrass"}
 ORIGIN = {
     "maker": "a living sage grouse on his own patch of the plain",
     "today": "a creature calls with its throat",

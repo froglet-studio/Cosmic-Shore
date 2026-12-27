@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Held On by One Hair Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Held On by One Hair
+  Description: It is a boulder, as big as a house, and it is on the edge of another boulder, and it is hanging over. You would think that it had been going to fall off about ten minutes ago. It has been about to do that for something like two and a half thousand years. They say that a hermit had one hair that the Buddha had given him, and he kept it in his own hair, and he asked the king for a rock that was the same shape as his head. The king found one at the bottom of the sea. They put it up here, and put the hair in it, and that is what keeps it on. The boat that they brought it in turned to stone, and it is still there. People walk up through the night to see it, and they bring gold leaf, a square about as big as a stamp, and they rub it on with a thumb. So it is gold all over, and it is slowly getting bigger. There have been earthquakes. The core is the rock. You can put a string under it, and pull it backwards and forwards, and see it come out at the other side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 26ee06706aa04ca5828f20ef85b8d1af, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2ef47e4ac07be0a2ca2f3c7f12606b4a, type: 3}
+  Sky: {fileID: 2100000, guid: 12e78b35e47d2436d4e885fedb3f3c14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 63d9561e74d3cacec4c66c15ad5bbd1b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1b791653ca62694d2c350b0d01c627a1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 67501200
+    RestlessExitVolume: 67498000
+    FrenzyEnterVolume: 67561600
+    FrenzyExitVolume: 67552000

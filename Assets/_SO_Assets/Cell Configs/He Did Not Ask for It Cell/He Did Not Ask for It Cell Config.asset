@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Not Ask for It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Not Ask for It
+  Description: Once a year they go up the mountain and catch the wildest goat there is. They wash him, and give him a crown, and a girl from the school who is queen says that he is king, and they put him right at the top of a tower in the middle of the square, where everybody can see him. He has cabbages. Nobody may tell him what to do. There is dancing, and all the pubs stay open until three in the morning. After three days they take the crown off and he goes home. Go up the tower, all three floors, and bow, and then go round the square.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: adcd491f2a1a200036d0665e45a08d89, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2b777c05f597ae73cb7fee0b057b14b4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9d977dd6e1e0e904b4ae5d98280e987e, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a4c1f8f36b43a69f57b1391da36d33cd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c5bde447eebd90eb8db272c6be9be7a8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 49457200
+    RestlessExitVolume: 49454000
+    FrenzyEnterVolume: 49504600
+    FrenzyExitVolume: 49495000

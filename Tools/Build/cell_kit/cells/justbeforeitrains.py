@@ -119,7 +119,7 @@ SHOTS = {
     "parachute": eye([-420, -760, -860], [120, -640, 0], 98),
     "side": eye([1040, 60, -420], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Constellation", "cytoplasm": ("Rain", "layers"), "sky": "Raindrop"}
+PARTS = {"nucleus": "Showers", "membrane": "Marshdawn", "cytoplasm": ("Rain", "layers"), "sky": "Thunderhead"}
 FLORA = [
     {"species": "Coccolith", "element": "Space", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.6},
     {"species": "Banksia", "element": "Time", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

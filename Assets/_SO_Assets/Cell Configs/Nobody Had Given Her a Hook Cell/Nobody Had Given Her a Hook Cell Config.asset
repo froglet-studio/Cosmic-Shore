@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Had Given Her a Hook Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Had Given Her a Hook
+  Description: There were two bits of wire on the table, a hooked one and a straight one, and there was a small bucket with some meat in it down a tube. It was to see which one she'd pick. Then the other crow flew off with the hooked one. So she had a go with the straight one. It doesn't work, a straight one. She stopped, and she took it over to where some sticky tape was, and jammed the end in, and pulled, and it came out bent, and she went back and got the bucket. It was a Tuesday. Nobody'd ever shown her wire, it doesn't grow where she's from. They wrote it down and looked at each other. They did it again and she did it again, nine times out of ten, and once she just picked up the whole tube and shook it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 42bbd212958efb65347413dc921aa089, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cb5b8e0463a20bb0a54f92cb98ccd7a1, type: 3}
+  Sky: {fileID: 2100000, guid: e6f3eb43a9bacddc2c0ceea29bbe844b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bbb28b9fb0fe0ffe45516353b1cfe94a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3b09c9e83aec423fe7965d9d7f0b8ae0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 9679200
+    RestlessExitVolume: 9676000
+    FrenzyEnterVolume: 9727600
+    FrenzyExitVolume: 9718000

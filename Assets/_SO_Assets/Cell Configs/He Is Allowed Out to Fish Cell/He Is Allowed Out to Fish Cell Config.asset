@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Allowed Out to Fish Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Allowed Out to Fish
+  Description: The King of Norway sent the King of England a present, and it was white, and it walked down the gangplank and looked at everybody. They called it a pale bear. Nobody had seen one. The king wrote to the sheriffs of London and told them to pay fourpence a day for its food, and the sheriffs worked out what that came to in a year and were not pleased. So the king wrote again. He told them to buy a muzzle and a chain, and one good long strong rope, and let the bear go and catch its own. So most mornings it walked out of the gate of the Tower and down the steps and into the Thames, with a man holding on to the other end, and everybody in London came to look. The bear did not mind London at all. It thought that the water was a bit warm. The core is the bear, and it is mostly breakfast.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b17f2727b194682deb57058876fb2195, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 416b1717264ef6d1d7bbb752faedf954, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c2376d16e762980cef53ea04e0d5c77, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4dcb21e438bfda9c71da3305b42c3800, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3fa513cbddc84d2fd48387664c137c97, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 74812200
+    RestlessExitVolume: 74809000
+    FrenzyEnterVolume: 74863600
+    FrenzyExitVolume: 74854000

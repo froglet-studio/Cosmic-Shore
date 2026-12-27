@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Always for Room Nine Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Always for Room Nine
+  Description: Splendide, good evening, will you hold. The core is Miss Octavia, who has been on the switchboard since the hotel opened. Before her they had eight girls, and there was a lot of talking. She has a receiver in every arm. Two of them are the same person, who has got lost in the building and is ringing from both ends of a corridor. One of them is the kitchen, about the fish, and she has asked them not to go into it. All the others are for room nine. It is always for room nine. She has no idea what he does. He is a very small man with a very small bag, and in eleven years he has never once picked it up. So she takes a message. She has got four thousand and six messages, in her best writing, on a spike. Tonight there was a light on the board that has never come on before. It was room nine. He said, hello, is there anything for me?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7de4fb0dd338aaa808f5ddb29874f641, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 324ef7b1f2712e34fc325eca733a8b62, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 44775200
+    RestlessExitVolume: 44772000
+    FrenzyEnterVolume: 44836600
+    FrenzyExitVolume: 44827000

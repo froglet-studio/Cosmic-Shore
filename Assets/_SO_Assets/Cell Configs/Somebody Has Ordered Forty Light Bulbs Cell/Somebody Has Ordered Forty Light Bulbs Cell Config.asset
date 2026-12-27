@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Ordered Forty Light Bulbs Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Ordered Forty Light Bulbs
+  Description: She came home and the lights were off and there was music on, it was slow music, and the parrot was dancing. She'd got a thing on the shelf that you talk to. She thought nothing of it. Then she had a look at what was on order. There was a kite. There was strawberries, and ice cream, and a kettle, and forty light bulbs, and a watermelon. She lives on her own. And she sat there, very quiet, and from the other room she heard her own voice, it was exactly her voice, asking for raisins. And a lady said, very politely, that she'd add raisins. He was grey with a red tail and he'd been asked to leave the last place for swearing. He's called Rocco. He tells it jokes now. He tells it to turn the lights off and he sits there in the dark with it. She's put a lock on the shopping. He's working on that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 43c4fec05a61baae37f6b80535a6a4ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0722cde057c2c2cfceefc5043f3c3725, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 54fe4c99ea20f7498e4eeccf7a0dab0e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 42812200
+    RestlessExitVolume: 42809000
+    FrenzyEnterVolume: 42862600
+    FrenzyExitVolume: 42853000

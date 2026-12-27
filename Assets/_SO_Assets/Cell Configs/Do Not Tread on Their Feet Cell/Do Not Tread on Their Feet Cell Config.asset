@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Tread on Their Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Tread on Their Feet
+  Description: They have had a long year with all that standing up. The blanket is made of fields and it has got rivers sewn along it, and it takes three hundred people to pull it up as far as their necks. The big one in the middle snores, and that is what the wind is. The small one on the end has kicked it off twice already. Somebody has to go along at the end with a lamp and count them. Fly up the valley between two of them and over the pillows.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4207bc415ad5c6aec97bb12812bee62, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c64cc19214ec9bb25d2a81d33654c65b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6ed3a0a4c7d3afe7cdadcd42558d5ccc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 51842200
+    RestlessExitVolume: 51839000
+    FrenzyEnterVolume: 51888600
+    FrenzyExitVolume: 51879000

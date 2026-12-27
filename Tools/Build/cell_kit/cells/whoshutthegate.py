@@ -362,7 +362,7 @@ SHOTS = {
     "sheep": eye(at(-0.36, 2.72) * 860, at(-0.75, 2.05) * 570, AXIS, 92),
     "gate": eye(at(0.10, 0.75) * 640, GATE * 1100, AXIS, 96),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Feather", "clumps"), "sky": "Foothills"}
+PARTS = {"nucleus": "Bells", "cytoplasm": ("Migration", "clumps"), "sky": "Foothills"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

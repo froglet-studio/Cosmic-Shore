@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The First Act Did Not Last Very Long Cell Config
+  m_EditorClassIdentifier:
+  CellName: The First Act Did Not Last Very Long
+  Description: There are four of them and they live right up in the roof, and there is a poet and a painter and a man who plays tunes and one who thinks. And it is Christmas Eve and there is ice in the jug. And they were going to burn a chair. And then the poet said, no, burn my play. So they put the first bit in, and they all sat round, and they clapped. And then it was the second bit. And they said that it was very good but it did not last. And the man came for the rent, and they gave him some wine and he forgot. And they all went to the cafe and the poet said, I have got to finish something. And somebody knocked, and it was the girl from downstairs, and her candle had gone out. And then she dropped her key. And then his candle went out too, and he had blown on it. And they were both on the floor in the dark feeling about. And he found it and he put it in his pocket and he did not say. And then he found her hand. And he said, it is freezing, let me warm it up. And she makes flowers, only they do not smell of anything. And she had a cough. And when she came back she had got no gloves, and one of them sold her earrings for a muff, and the one who thinks sold his coat. He said goodbye to it. He sang to it. And her hands got warm. And they were all being so quiet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 109f659c2fc85a6e922dddf8aaaa7990, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7cb950d3d842a86a876b7f89355e6f85, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: b6d82873616cf3d9052231c5722c9073, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bccf62557f81a620ef588ac303534576, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8b2af642503f044d60097a8412b83321, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 47065200
+    RestlessExitVolume: 47062000
+    FrenzyEnterVolume: 47111600
+    FrenzyExitVolume: 47102000

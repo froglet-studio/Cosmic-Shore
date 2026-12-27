@@ -16,7 +16,7 @@ KEY = "atlasmoth"
 SEED = 1220
 NAME = "There Is a Snake on Each Corner"
 DESCRIPTION = "It has the biggest wings of anybody and it has only just been given them. They came out folded up as small as a handkerchief, and it has been hanging here pumping them up since four in the morning, and they are nearly dry. On the corner of each one there is a snake's head, with an eye and a mouth, and when it is worried it drops to the ground and lets the snakes writhe. Come in between the curtains, round the core, out through one of the little windows, along the edge to see the snake properly, and up to the empty cocoon."
-PARTS = {"nucleus": "Bud", "membrane": "Fronds", "cytoplasm": ("Pappus", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Bud", "membrane": "Cuckooclock", "cytoplasm": ("Nibbling", "even"), "sky": "Wildflowers"}
 ORIGIN = {
     "maker": "a living atlas moth in a forest at dawn",
     "today": "a creature looks like what it is",

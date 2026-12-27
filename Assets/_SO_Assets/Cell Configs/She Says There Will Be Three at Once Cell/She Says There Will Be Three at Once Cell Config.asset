@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Says There Will Be Three at Once Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Says There Will Be Three at Once
+  Description: There are three people in the queue who have walked on the moon, and she is in front of them. The core is the earth, which is just coming up. She has got a string bag with a cauliflower in it, and a hat with a pin, and she has been here since twenty past. It is the number nine that you want. The nineteen only goes round the back. The commander has got a very large watch on the outside of his sleeve, and he has looked at it four times, and she has told him that it does not help. It is quite true that you can see it coming for a long way up here. There is a light on the hill that might be it. She has got her money ready in her glove. They had been told that there was nobody up here at all, and they had a speech ready about that. She said that it was very nice, dear, and was he sure that he was in the right queue.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1662f9cec6eedac439c54998952dcf7d, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 87381571f33613cdcbec3ca4706509f2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 45462d6d789bbf68aaedae7b6fb401ab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 86495200
+    RestlessExitVolume: 86492000
+    FrenzyEnterVolume: 86549600
+    FrenzyExitVolume: 86540000

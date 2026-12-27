@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Do This Bit Backwards Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Do This Bit Backwards
+  Description: They can hardly walk. On land they shove themselves along on their fronts, like somebody looking for a contact lens. But they've come up here, over the edge of the island, where the wind hits the cliff and has to go up, and one of them has stopped in the air. Then it goes backwards. It goes backwards in a circle, over the top of the other one, and lets its tail hang down and swing across, two long white feathers, longer than all the rest of it, and just touches. And the other one drops underneath and does the same. They might keep it up for half an hour. Nobody else can do it. They are making a good deal of noise about it, to be fair.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e14a0931a4ded76b4926811d92e7d636, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0020cea02a6ce0cf3d2b9e268c8cbbe8, type: 3}
+  Sky: {fileID: 2100000, guid: 699c0a50054e82f58daa16c1dd31419b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 73186c618daa42cbc47e10dc32bce96b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3a90eed7ef5addc482b2d374d29136ac, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 15202200
+    RestlessExitVolume: 15199000
+    FrenzyEnterVolume: 15251600
+    FrenzyExitVolume: 15242000

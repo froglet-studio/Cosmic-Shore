@@ -289,7 +289,7 @@ SHOTS = {
     "coffin": eye(at(0.20, 3.72) * 580, at(0.08, 3.95) * 930, UP, 100),
     "out": eye(at(0.04, 5.0) * 640, at(0.0, 5.35) * 1086, UP, 108),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Columns", "cytoplasm": ("Horology", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Gaslights", "cytoplasm": ("Horology", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.2},

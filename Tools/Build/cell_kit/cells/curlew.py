@@ -16,7 +16,7 @@ KEY = "curlew"
 SEED = 1262
 NAME = "The Last Inch Opens by Itself"
 DESCRIPTION = "The tide has gone out and left the table laid, and everything on it is under the cloth. So it has brought a bill longer than its own legs, bent the way the burrows are bent, and the last inch opens by itself in the dark. It does this by feel and it does not look down. The noise it makes afterwards has made people pull over in their cars."
-PARTS = {"nucleus": "Suds", "membrane": "Geese", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Suds", "membrane": "Marshdawn", "cytoplasm": ("Drop", "even"), "sky": "Stillwater"}
 ORIGIN = {
     "maker": "a living curlew on a shore at low tide",
     "today": "a creature that feeds at the edge of the water",

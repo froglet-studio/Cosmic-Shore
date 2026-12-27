@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Brought Its Own Snorkel Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Brought Its Own Snorkel
+  Description: There's a man in a boat and he sees a sort of a pipe, going along. It's going along quite nicely, it's got a bit of a wake. And it breathes out. So he puts his mask on and he has a look, and there's an elephant on the end of it. There's all of it. It's enormous, and it's doing a little run, it's running along on nothing, its feet are going round and round, and it's got its eyes shut. It's as light as anything. It's never been light. It's four tons and it's bobbing. There's some small fish come to live under it. And they used to do it all the time, there, he'd carry timber from one island to the next, and then the timber stopped, and he was the last one who still went in. He was sixty-something. He'd come down the beach in the morning and go in up to his ears. Nobody told him to. He'd got a man who swam with him, and they'd come out at the other end and stand there and drip.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 29010f552b45c5dae27bfae55c4f7528, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c3265cc3da78c62bda8dee20a1e9f62d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 14500
+    FrenzyExit: 13900
+    RestlessEnterVolume: 29216200
+    RestlessExitVolume: 29213000
+    FrenzyEnterVolume: 29265600
+    FrenzyExitVolume: 29256000

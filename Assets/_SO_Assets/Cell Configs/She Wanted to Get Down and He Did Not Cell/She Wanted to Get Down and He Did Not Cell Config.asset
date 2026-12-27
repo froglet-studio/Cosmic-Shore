@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Wanted to Get Down and He Did Not Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Wanted to Get Down and He Did Not
+  Description: It is a boat, and it is hanging up. There is one of you at that end and one of you at this end, and you have both got a rope with a fluffy bit on. You pull yours and then you go up. And then they pull theirs, and they go up, and you look down and there they are, right underneath you, with their mouth open. And then you are underneath them. There is a bit at the top where it stops. It is only a tiny stop. Your tummy keeps on going. My gran and grandad went on one, before they were my gran and grandad. She wanted to get down and he did not, and so she stopped pulling. And it does not work with one. You can pull as hard as you like. And it went lower, and it went lower, and then it was only just rocking. And he said, all right then. That is what he says that he said. She says he asked her something.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d78b68567262c4a611ad650dffd74770, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b1bd56871b173e20a5ddd816fb5e837f, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 97c6a5055e69225492a541628c772b79, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 73517e23f05c370c274acd63781dec0e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 50652200
+    RestlessExitVolume: 50649000
+    FrenzyEnterVolume: 50699600
+    FrenzyExitVolume: 50690000

@@ -200,7 +200,7 @@ SHOTS = {
     "the doves": {"pos": P(360, -250, -1020).tolist(), "target": P(0, 0, 0).tolist(), "fov": 120},
     "below": {"pos": P(110, -560, 960).tolist(), "target": P(0, 0, 0).tolist(), "fov": 118},
 }
-PARTS = {"nucleus": "Posy", "membrane": "Lace", "cytoplasm": ("Feather", "layers"), "sky": "Gauze"}
+PARTS = {"nucleus": "Posy", "membrane": "Lace", "cytoplasm": ("Feather", "layers"), "sky": "Wildflowers"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

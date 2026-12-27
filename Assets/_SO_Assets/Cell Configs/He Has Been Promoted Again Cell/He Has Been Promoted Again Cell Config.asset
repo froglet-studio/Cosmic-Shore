@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Promoted Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Promoted Again
+  Description: Whenever the soldiers come to the city they go to the zoo, and they stand in a long line in their best uniforms, and a penguin walks past and looks at them. He is a colonel. He started at the bottom, like anybody. He takes his time over it, and he stops at the ones with dirty buttons. He has been a sergeant and a knight and now there is a band. The other penguins have come to the edge of the pool to see. Go down the line behind him, between the boots and the drums, and stand up straight.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fa6c6921a1504aababc688ad89a5db0e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2b777c05f597ae73cb7fee0b057b14b4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9d977dd6e1e0e904b4ae5d98280e987e, type: 3}
+  Sky: {fileID: 2100000, guid: 033b00fa33c202254c71baf326e997d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 034b70b0ed428bc972410c4fe540618e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a966d8b81426af4ed81cee9013040a8c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 52578200
+    RestlessExitVolume: 52575000
+    FrenzyEnterVolume: 52625600
+    FrenzyExitVolume: 52616000

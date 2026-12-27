@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do You Mind Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do You Mind
+  Description: It was in the middle of something. It'd got one leg up, right up, like somebody playing a cello, and it was doing the far end of itself, and then you came in. So it's stopped. It hasn't put the leg down. It's looking at you with its tongue still out, about a quarter of an inch, it's forgotten about that. This could go on for some time. They spend half of the day on it, when they're awake, and it isn't about being clean all the time. If it falls off something, it washes. If it's been made to look silly then it sits down there and then and does a shoulder. The tongue's got hooks on it, tiny ones, like a brush. You go out again. You wait. You can hear it start.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fefbd29e419f452866a4269374464d7b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee1e671a8784ca21b0fa21c65d9842c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 71d9c9103c16634a2850151c43a0e26b, type: 3}
+  Sky: {fileID: 2100000, guid: 16f17e6695e3e536b927054edea68f44, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: df5a644a6a375295b084c524064a1b2e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c23d5bd738cd9c1b7f11e789a7460068, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 21579200
+    RestlessExitVolume: 21576000
+    FrenzyEnterVolume: 21628600
+    FrenzyExitVolume: 21619000

@@ -187,7 +187,7 @@ SHOTS = {
     "lady": eye([260, -620, -960], [-120, -680, -640], 80),
     "side": eye([1020, 200, -540], [0, -100, 0], 108),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Clockwork", "cytoplasm": ("Sprig", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Clocks", "membrane": "Clockwork", "cytoplasm": ("Sprig", "hourglass"), "sky": "Movement"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

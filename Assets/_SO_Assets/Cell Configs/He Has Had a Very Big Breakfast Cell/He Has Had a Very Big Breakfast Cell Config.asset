@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Had a Very Big Breakfast Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Had a Very Big Breakfast
+  Description: It is his birthday, and whatever he weighs, they give it away. First it is gold, and then they do it again with silk, and then with butter, and rice, and nuts. He has had two breakfasts and he is wearing all of his jewels. Everybody in the yard is a good deal poorer than he is, and they are all looking at the pointer. Somebody has just put a grape on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59e3d066979f38e321b1496c585ede2b, type: 3}
+  Sky: {fileID: 2100000, guid: 0781795002ca59c11523af5e64a0d283, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c5af7768c36f45efd1b916db734990dc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 950e0da7c3f583c5248d5626cdad35a8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 63290200
+    RestlessExitVolume: 63287000
+    FrenzyEnterVolume: 63336600
+    FrenzyExitVolume: 63327000

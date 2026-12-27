@@ -16,7 +16,7 @@ KEY = "planthopper"
 SEED = 1218
 NAME = "It Came with Gears"
 DESCRIPTION = "It is three millimetres long and it jumps so fast that its brain cannot tell both legs to go at the same moment, so instead there is a gear on each one, and the teeth fit, and when one leg goes the other has to. Nobody knew that anything alive had gears until 2013. It throws them away when it grows up, and nobody knows why it does that either. Come in under the chin, go round the core, down between the two wheels where the teeth meet, and out past the sparks on its tail."
-PARTS = {"nucleus": "Windings", "membrane": "Fronds", "cytoplasm": ("Pappus", "even"), "sky": "River"}
+PARTS = {"nucleus": "Gears", "membrane": "Factory", "cytoplasm": ("Pappus", "even"), "sky": "Glasshouse"}
 ORIGIN = {
     "maker": "a living planthopper on an ivy leaf",
     "today": "a creature has muscles",

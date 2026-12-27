@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Only Asked to Hold Them for a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Only Asked to Hold Them for a Minute
+  Description: She said, could you just hold these for me, love, and she has gone to see a man about some change. The core is the hedgehog. He has got nineteen balloons. He has never been trusted with anything before, and he is very honoured, and he has not breathed since ten past two. The whole fair has stopped to look. The organ has stopped. The man on the coconuts is standing there with a coconut. A mother has put both hands over her little boy's ears. There were twenty balloons to begin with. That was a yellow one, and it was at the very start, when he looked up to say thank you. He has five thousand spines, and he has told all of them to lie down, and most of them are trying. There is a bit of a wind getting up. There is also a wasp. Everybody is thinking the same thing and nobody is going to say it. He can feel a sneeze, a long way off, like a train.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0713423573afbb45fc2c582b0cb6a1bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec65b06330ff33210ea18df457ec2782, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 614daebfb7fc523749247a9fd99a64e1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e509159076b001fc2b1a9af042c89f4f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 24700
+    FrenzyExit: 24100
+    RestlessEnterVolume: 64134200
+    RestlessExitVolume: 64131000
+    FrenzyEnterVolume: 64188600
+    FrenzyExitVolume: 64179000

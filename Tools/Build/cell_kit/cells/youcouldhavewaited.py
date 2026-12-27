@@ -1,0 +1,293 @@
+"""It is a log and there is one person on it too many.
+"""
+import math
+
+import numpy as np
+
+import land
+import room
+import things as T
+import world as W
+
+KEY = "youcouldhavewaited"
+SEED = 3117
+NAME = "Neither of Them Would Go Back"
+DESCRIPTION = "It was only a log. It went over the river and there was room for one. And he got on it at that end and there was a man who got on it at the other end, and he was seven foot tall. And he said, go back. And the other one said, no, you go back. And there was nobody else there at all! Either of them could have just stood on the grass for a bit. So he cut a big stick, and they had a fight in the middle, bang, bang, and it was the big one who won. And he was in the river, with all his arrows floating off. And he laughed. That is the bit I like. He stood up and he had weed on him and he said, who are you? And the man said that he was called John Little. And they thought that was so funny that they turned it round. And that is how he got his best friend. And he might not have been real, there were lots of people who said that they were him. But the bows were. There was a big ship that sank and they got it up again, and there were bows on it, and there were the men. And you could tell which ones. They had been pulling it since they were seven, and their bones had grown to it. One of their arms was thicker, and the shoulder was not joined up like yours is. So they were still doing it. It was five hundred years, and you could see that they were still good at it."
+SUBJECT = "Robin Hood and Little John fighting with staves on a log bridge, longbow, Mary Rose archers' skeletons"
+ORIGIN = {
+    "maker": "a tree that fell over, exactly there",
+    "today": "they have been on it for an hour",
+    "needs": "one of them to say sorry, after you",
+}
+WOOD, BIG, HOOD = W.TEAMS
+UP = np.array([0.0, 1.0, 0.0])
+
+
+def fits(c, near=462, far=1128):
+    return near < np.linalg.norm(c) < far
+
+
+def man(w, c, u, f, dom, k=1.0, arms=((0.3, 0.2), (0.3, 0.2)), stride=0.0, hat=None, part="man"):
+    """Somebody. c is where the feet are, u is up, f is the way they face; k is how big. An arm is (forward, up)."""
+    u = W.unit(u)
+    f = W.unit(f - u * (f @ u))
+    s = np.cross(u, f)
+    h = lambda x, y, z=0.0: c + (f * x + u * y + s * z) * k
+    w.part = part
+    T.limb(w, [h(0, 68), h(2, 102), h(0, 142)], 27 * k, dom, 20 * k)
+    for q in W.fibonacci(18):
+        w.plate(h(4, 182) + q * 28 * k, q, W.tangent_pair(q)[0], (20 * k, 10 * k, 20 * k), W.BLUE if q @ f > 0.15 else dom)
+    for i, e in enumerate((-1, 1)):
+        go = stride * e
+        T.limb(w, [h(0, 58, 11 * e), h(16 * go + 6 * abs(go), 32, 12 * e), h(34 * go, 5 + 16 * max(0.0, -go), 12 * e)], 12 * k, W.BLUE, 18 * k)
+        x, y = arms[i]
+        T.limb(w, [h(0, 134, 30 * e), h(26 * x, 134 + 34 * y - 16, 42 * e), h(66 * x, 134 + 66 * y, 44 * e)], 10 * k, dom, 18 * k)
+    if hat is not None:
+        for m in range(3):
+            w.plate(h(-2, 222 + 19 * m), f, u, ((34 - 11 * m) * k, (34 - 11 * m) * k, 17 * k), hat if m != 1 else W.BLUE)
+
+
+def beast(w, c, u, f, dom, k=1.0, legs=84, neck=(62, 74), ears=34, nose=40, tail=((-20, -10), (-26, -58)), horns=None, trim=None, part="beast", head_turn=0.0):
+    """Something on four legs. c is the ground under its middle; neck is how far on and how far up its head is from its shoulders."""
+    u = W.unit(u)
+    f = W.unit(f - u * (f @ u))
+    s = np.cross(u, f)
+    h = lambda x, y, z=0.0: c + (f * x + u * y + s * z) * k
+    trim = W.BLUE if trim is None else trim
+    top = legs + 34
+    w.part = part
+    T.limb(w, [h(-84, top), h(-30, top - 6), h(26, top - 4), h(72, top + 6)], 36 * k, dom, 23 * k)
+    a = (72 + neck[0], top + neck[1])
+    T.limb(w, [h(76, top + 14), h((76 + a[0]) / 2 + 4, (top + a[1]) / 2 + 6), h(a[0] - 8, a[1] - 14)], 23 * k, dom, 20 * k)
+    g = W.unit(f * math.cos(head_turn) + s * math.sin(head_turn))
+    t = np.cross(u, g)
+    o = h(*a)
+    for q in W.fibonacci(30):
+        w.plate(o + (g * (q @ X) * 38 + u * (q @ UP) * 31 + t * (q @ Z) * 28) * k, g * (q @ X) + u * (q @ UP) + t * (q @ Z), W.tangent_pair(g * (q @ X) + u * (q @ UP) + t * (q @ Z))[0], (18 * k, 10 * k, 18 * k), dom)
+    T.limb(w, [o + (g * 30 - u * 7) * k, o + (g * (30 + nose * 0.6) - u * 15) * k, o + (g * (30 + nose) - u * 20) * k], 17 * k, trim, 17 * k)
+    for e in (-1, 1):
+        w.plate(o + (g * 26 + t * 25 * e + u * 10) * k, g * 0.5 + t * e, u, (11 * k, 11 * k, 11 * k), trim)
+        m = max(1, round(ears / 22))
+        for i in range(m):
+            w.plate(o + (-g * 10 + t * (17 + 5 * i) * e + u * (34 + 22 * i)) * k, g, u + 0.25 * t * e, ((19 - 6 * i / m) * k, 10 * k, 21 * k), dom if i < m - 1 or m == 1 else trim)
+        if horns is not None:
+            for i in range(5):
+                b = 0.45 * i
+                w.plate(o + (-g * (6 + 44 * math.sin(b)) + t * 12 * e + u * (34 + 40 * (1 - math.cos(b)) + 22 * math.sin(b))) * k, t, u * math.cos(b) - g * math.sin(b), ((14 - 2 * i) * k, 12 * k, 19 * k), horns)
+        for x, bend in ((-74, -13), (62, 5)):
+            T.limb(w, [h(x, legs + 14, 21 * e), h(x + bend, legs * 0.5, 23 * e), h(x, 5, 23 * e)], 11 * k, dom, 18 * k)
+            w.plate(h(x + 4, 1, 23 * e), u, f, (17 * k, 10 * k, 24 * k), trim)
+    b = (-96, top + 6)
+    p = [h(*b)] + [h(b[0] + x, b[1] + y) for x, y in tail]
+    T.limb(w, p, 9 * k, dom, 17 * k)
+
+
+X, Z = np.array([1.0, 0, 0]), np.array([0, 0, 1.0])
+
+
+def fill(w, p, n, al, size, dom, part, near=455.0, far=1155.0):
+    if fits(p, near, far):
+        w.part = part
+        w.plate(p, n, al, size, dom)
+
+
+def ring(w, c, ax, r, n, size, dom, part, tilt=0.0, skip=None):
+    """A ring of plates that look outwards. size is (how thick, how tall)."""
+    x, y = W.tangent_pair(ax)
+    for i in range(n):
+        g = math.tau * (i + 0.5) / n
+        if skip is not None and skip(g):
+            continue
+        o = x * math.cos(g) + y * math.sin(g)
+        fill(w, c + o * r, o + ax * tilt, ax - o * tilt, (math.tau * r / n * 0.88, size[0], size[1]), dom[i % len(dom)] if isinstance(dom, tuple) else dom, part)
+
+
+def tube(w, pts, radii, dom, part, n=12, step=46.0, bands=None):
+    """A thick thing with a bend in it. bands says what colour it is, by how far along."""
+    P = [np.array(p, float) for p in pts]
+    q = []
+    for i in range(len(P) - 1):
+        a, b, c, d = P[max(0, i - 1)], P[i], P[i + 1], P[min(len(P) - 1, i + 2)]
+        for t in np.linspace(0, 1, 12, endpoint=False):
+            q.append((0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3), i + t))
+    q.append((P[-1], len(P) - 1.0))
+    L = [0.0]
+    for (a, _), (b, _) in zip(q, q[1:]):
+        L.append(L[-1] + np.linalg.norm(b - a))
+    m = max(1, round(L[-1] / step))
+    for k in range(m):
+        s = L[-1] * (k + 0.5) / m
+        i = min(len(q) - 2, int(np.searchsorted(L, s)) - 1)
+        i = max(0, i)
+        f = (s - L[i]) / max(1e-6, L[i + 1] - L[i])
+        p = q[i][0] * (1 - f) + q[i + 1][0] * f
+        u = q[i][1] * (1 - f) + q[i + 1][1] * f
+        ax = W.unit(q[i + 1][0] - q[i][0])
+        r = float(np.interp(u, range(len(radii)), radii))
+        x = W.unit(np.cross(ax, np.array([0.35, 0.1, -0.93])))
+        y = np.cross(ax, x)
+        for e in range(n):
+            g = math.tau * (e + 0.5 * (k % 2)) / n
+            o = x * math.cos(g) + y * math.sin(g)
+            fill(w, p + o * r, o, ax, (math.tau * r / n * 0.88, 16, L[-1] / m * 0.88), dom if bands is None else bands(u, g), part, 448.0, 1150.0)
+
+
+def sit(w, c, f, dom, k, arms, part, face=True):
+    """Somebody sitting down, legs over the edge. c is the seat."""
+    f = W.unit(np.array(f, float))
+    s = np.cross(UP, f)
+    w.part = part
+    T.limb(w, [c + UP * 12 * k, c + UP * 46 * k, c + UP * 84 * k], 27 * k, dom, 20 * k)
+    for j, e in enumerate((-1, 1)):
+        T.limb(w, [c + s * 15 * k * e + UP * 12 * k, c + (s * 17 * e + f * 58) * k + UP * 12 * k, c + (s * 18 * e + f * 66) * k - UP * 52 * k], 13 * k, dom, 19 * k)
+        x, y = arms[j]
+        T.limb(w, [c + (s * 30 * e + UP * 78) * k, c + (s * 44 * e + f * 26 * x + UP * (62 + 34 * y)) * k, c + (s * 44 * e + f * 66 * x + UP * (76 + 66 * y)) * k], 10 * k, dom, 18 * k)
+    hd = c + UP * 124 * k + f * 3 * k
+    for q in W.fibonacci(34):
+        w.plate(hd + q * 29 * k, q, W.tangent_pair(q)[0], (17 * k, 11, 17 * k), W.BLUE if q @ f > 0.2 else dom)
+    for e in (-1, 1):
+        w.plate(hd + (f * 31 + s * 11 * e + UP * 5) * k + f * 6, f, s, (9 * k, 11, 9 * k), dom)
+    return hd
+
+
+def build(w):
+    P = lambda a, b, c: np.array([a, b, c], float)
+
+    def ball(c, R, dom, part, s=42, th=13, col=None, keep=None):
+        R = np.array(R if hasattr(R, "__len__") else (R, R, R), float)
+        for q in W.fibonacci(max(8, int(12.6 * (R.mean() / s) ** 2))):
+            if keep is None or keep(q):
+                fill(w, c + q * R, q / R, W.tangent_pair(W.unit(q / R))[0], (s * 0.94, th, s * 0.94), col(q) if col else dom, part, 446, 1130)
+
+    def rod(a, b, size, dom, part, step=44, band=0):
+        a, b = np.array(a, float), np.array(b, float)
+        L = np.linalg.norm(b - a)
+        d = (b - a) / L
+        k = max(1, round(L / step))
+        n = Z if abs(d[2]) < 0.8 else UP
+        for i in range(k):
+            fill(w, a + d * L * (i + 0.5) / k, n, d, (size, size, L / k * 0.92), W.BLUE if band and i % band == band - 1 else dom, part, 446, 1130)
+
+    def disc(c, n, R, dom, part, s=46, th=11, col=None):
+        n = W.unit(np.array(n, float))
+        a, b = W.tangent_pair(n)
+        m = max(1, round(R / s))
+        for h in range(m + 1):
+            rr = R * h / m
+            k = max(1, round(math.tau * rr / s))
+            for i in range(k):
+                v = a * math.cos(math.tau * i / k) + b * math.sin(math.tau * i / k)
+                fill(w, c + v * rr, n, np.cross(n, v) if h else a, (s * 0.92, th, math.tau * rr / k * 0.92 if h else s), col(h / m) if col else dom, part, 446, 1130)
+    for i in range(36):                                                      # it is a log
+        x = -950 + 54 * i
+        y = -500 + 18 * math.sin(i * 0.3)
+        r = 86 + 9 * math.sin(i * 1.3)
+        for k in range(11):
+            a = math.tau * (k + 0.5 * (i % 2)) / 11
+            v = P(0, math.sin(a), math.cos(a))
+            fill(w, P(x, y, -300) + v * r, v, X, (math.tau * r / 11 * 0.93, 7, 51), W.BLUE if (k * 3 + i) % 4 == 0 else WOOD, "a log", 446, 1130)
+    for e in (-1, 1):
+        for m in range(3):
+            disc(P(e * 962, -500, -300), X, 84, W.BLUE, "a log", 30, 10, lambda t: WOOD if int(t * 3.1) % 2 else W.BLUE) if m == 0 else None
+    def staff(a, b, part):
+        rod(a, b, 34, W.BLUE, part, 46)
+        for t in (0.12, 0.88):
+            q = a + (b - a) * t
+            fill(w, q, Z, b - a, (46, 46, 40), WOOD, part, 446, 1130)
+    lj, rh = P(520, -408, -330), P(-520, -408, -330)                         # he was seven foot tall
+    man(w, lj, UP, P(-1, 0, -0.35), BIG, 3.7, ((0.75, 0.80), (0.85, 0.45)), 0.55, part="the big one")
+    man(w, rh, UP, P(1, 0, -0.35), HOOD, 2.9, ((0.75, 0.95), (0.85, 0.45)), 0.55, part="he had a hat on")
+    staff(P(-330, -100, -560), P(270, 640, -520), "two sticks")              # bang, bang
+    staff(P(370, -120, -600), P(-240, 640, -480), "two sticks")
+    for i in range(10):
+        a = math.tau * i / 10
+        for h in range(3):
+            v = P(math.cos(a), math.sin(a), 0)
+            fill(w, P(16, 318, -590) + v * (74 + 42 * h), -Z, v, (22 - 6 * h, 14, 36), HOOD if i % 2 else BIG, "bang", 446, 1130)
+    hd = lj + UP * 3.7 * 184
+    f = W.unit(P(-1, 0, -0.35)); s = np.cross(UP, f)
+    for m in range(5):
+        for i in range(-3, 4):
+            fill(w, hd + f * (100 - 9 * abs(i) - 8 * m) + s * 26 * i - UP * (36 + 30 * m), f, UP, (24, 13, 34), BIG if (i + m) % 3 else W.BLUE, "the big one", 446, 1130)
+    for q in W.fibonacci(44):
+        if q[1] > 0.1 or q @ f < -0.3:
+            fill(w, hd + q * 116, q, W.tangent_pair(q)[0], (44, 13, 44), WOOD, "the big one", 446, 1130)
+    for m in range(5):
+        r = 104 + 24 * m
+        for i in range(14):
+            a = math.tau * i / 14
+            v = P(math.cos(a), 0, math.sin(a))
+            fill(w, lj + UP * (300 - 42 * m) + v * r, v, UP, (math.tau * r / 14 * 0.9, 12, 40), W.BLUE if m == 0 else BIG, "the big one", 446, 1130)
+    hd = rh + UP * 2.9 * 184                                                 # and he had weed on him
+    f = W.unit(P(1, 0, -0.35)); s = np.cross(UP, f)
+    for i in range(13):
+        a = math.tau * i / 13
+        v = f * math.cos(a) + s * math.sin(a)
+        fill(w, hd + UP * 52 + v * 88, v + UP * 0.5, np.cross(UP, v), (36, 13, 44), W.BLUE if i % 4 == 0 else HOOD, "his hat", 446, 1130)
+        fill(w, hd + UP * 88 + v * 52, v + UP, np.cross(UP, v), (44, 13, 26), HOOD, "his hat", 446, 1130)
+    for i in range(6):
+        fill(w, hd + f * (90 + 28 * i) + UP * (58 - 5 * i), UP, f, (56 - 8 * i, 13, 27), HOOD, "his hat", 446, 1130)
+        fill(w, hd - f * (40 + 30 * i) + UP * (110 + 26 * i - 2 * i * i) + s * 40, s, f - UP * 0.6, (30 - 3 * i, 9, 36), BIG, "his hat", 446, 1130)
+    for m in range(5):
+        r = 84 + 17 * m
+        for i in range(12):
+            a = math.tau * i / 12
+            v = P(math.cos(a), 0, math.sin(a))
+            fill(w, rh + UP * (245 - 34 * m) + v * r, v, UP, (math.tau * r / 12 * 0.9, 12, 33), W.BLUE if m == 0 else HOOD, "his hat", 446, 1130)
+    q0, qd = rh - f * 130 + UP * 380, W.unit(-f * 0.4 + UP)                  # with all of his arrows
+    for i in range(6):
+        fill(w, q0 + qd * (32 * i - 60), s, qd, (56, 56, 30), WOOD if i % 5 else W.BLUE, "his arrows", 446, 1130)
+    for k in range(5):
+        for i in range(3):
+            fill(w, q0 + qd * (134 + 32 * i) + s * (16 * k - 32) + f * 12 * (k % 2), s, qd, (9 if i == 0 else 24, 9, 30), W.BLUE if i == 0 else (HOOD if k % 2 else BIG), "his arrows", 446, 1130)
+    for i in range(17):                                                      # his bow
+        a = -1.25 + 2.5 * i / 16
+        fill(w, rh - f * (210 + 120 * math.cos(a)) + UP * (330 + 300 * math.sin(a)) + s * 40, s, UP * math.cos(a) + f * math.sin(a) * 0.4, (25, 25, 42), WOOD, "his bow", 446, 1130)
+    for i in range(-16, 17):                                                 # it went over the river
+        for j in range(-10, 13):
+            x, z = 60 * i, 62 * j - 100
+            y = -800 + 34 * math.sin(z / 90 + 0.6 * math.sin(x / 200)) + (150 * max(0, (abs(x) - 560) / 300) ** 1.2)
+            bank = abs(x) > 600
+            q = P(x, y, z)
+            if np.linalg.norm(q) < 1095:
+                fill(w, q, UP + Z * (0 if bank else 0.35 * math.cos(z / 90)), X, (56, 12, 58), (WOOD if (i + 2 * j) % 4 == 0 else W.BLUE) if bank else (W.BLUE if y > -790 or (i * j) % 3 == 0 else BIG), "the river", 446, 1130)
+    for k in range(6):                                                       # floating off
+        c = P(-240 + 110 * k, -752, -480 - 60 * (k % 3))
+        d = W.unit(P(1, 0, 0.5 * math.sin(k * 2)))
+        for i in range(5):
+            fill(w, c + d * 32 * i, UP, d, (9 if i < 4 else 30, 9, 30), W.BLUE if i < 4 else HOOD, "his arrows", 446, 1130)
+    for e in (-1, 1):                                                        # and there was nobody else there at all
+        for k in range(3):
+            c = P(e * (770 - 90 * k), -660, 180 + 200 * k)
+            H = 21
+            for i in range(H):
+                q = c + UP * 56 * i + X * e * 10 * math.sin(i * 0.4)
+                if np.linalg.norm(q) < 1080:
+                    fill(w, q, Z, UP, (66 - 2 * i, 66 - 2 * i, 53), WOOD if i % 3 == 0 else W.BLUE, "the wood", 446, 1130)
+            o = c + UP * 1080
+            o = o * min(1, 940 / np.linalg.norm(o))
+            ball(o, (180, 120, 170), WOOD, "the wood", 52, 7, lambda q: W.BLUE if q[1] < -0.45 else WOOD)
+    for i, d in enumerate(W.fibonacci(28)):
+        w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
+    land.first(w, "bang", "two sticks", "his hat", "his arrows", "his bow", "the big one", "he had a hat on", "limb", "a log", "the wood", "the river")
+    room.open_starts(w)
+
+
+def eye(p, q, fov=92, up=UP):
+    return {"pos": np.asarray(p, float).round(1).tolist(), "target": np.asarray(q, float).round(1).tolist(), "fov": fov, "up": np.asarray(up, float).round(4).tolist()}
+
+
+SHOTS = {
+    "whole": eye([-20, 60, -1168], [0, -20, 0], 124),
+    "bang": eye([0, 260, -1168], [0, 180, -500], 92),
+    "him": eye([-860, 40, -820], [-440, -60, -300], 92),
+    "above": eye([360, 900, -620], [0, -160, -160], 104),
+}
+PARTS = {"nucleus": "Antlers", "membrane": "Autumn", "cytoplasm": ("Dart", "even"), "sky": "Twilight"}
+FLORA = [
+    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
+    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+]
+FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
+    ("Swift", "Space", 4), ("Beetle", "Time", 4), ("Hare", "Time", 2))]
+HIVES = []

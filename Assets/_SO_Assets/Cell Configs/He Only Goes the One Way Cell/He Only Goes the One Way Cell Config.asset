@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Goes the One Way Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Goes the One Way
+  Description: It is dark and there is a river, and there is a man, and you have to give him a penny. That is why they put one in your mouth. So that you do not lose it. And if you have not got one, then he does not shout at you, he just does not let you on, and you have to walk up and down at the side for a hundred years. And there are loads of them. They all hold out their hands. And he has got a beard and he has got a horrible old coat with a knot in it, and he pushes it with a pole, and he puts all of the pennies in a bag. And I do not know what he spends it on. And on the other side there is a dog, and it has got three heads, and it is very pleased when you come. It is only if you go back. And a man got past it once because he played it some music, and a lady did because she had a cake. And my grandad had a lot of change in his pocket always. It was for the car park. And I went to look in his coat and it was still in there, and I said, is that enough, and my mum said, yes. That is plenty.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dfebb76e595543f95c47d5dee022024f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 06a8ac0ac1ebc3757336d4facbb2bb72, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50142923368591f9c2effd90fe88e44e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ff14171f1432a508c00c7a74d469f592, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 62733200
+    RestlessExitVolume: 62730000
+    FrenzyEnterVolume: 62779600
+    FrenzyExitVolume: 62770000

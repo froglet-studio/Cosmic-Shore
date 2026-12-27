@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Been to the Hothouse on a Sunday Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Been to the Hothouse on a Sunday
+  Description: He worked at the gate of the city, and he looked in people's carts and charged them for what was in them. On Sundays he painted. He told everybody that he had been to Mexico in the army and that he had learned the jungle there, and it was not true, he had played in the band. What he had been to was the hothouse in the botanical garden. He said that when he went in there and saw the strange plants, he thought that he was in a dream. So he went home and made them bigger. He did the leaves one at a time, from the top down, and there are more than fifty different greens. He got the animals out of a book from a department store. If he thought that a tiger was too frightening, he had to go and open the window. People came to the exhibitions to laugh at them. He cut out what the newspapers said and stuck it in an album, and he played the violin for his visitors, and he was not at all worried. A young man called Pablo bought one in a junk shop for five francs, because the canvas was still good, and he kept it for the rest of his life. The core is the moon. He always put one in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1be42e65437840fb848fd86b476c9bea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 50fe9a5e91d2c3fcdc87e177f55106d6, type: 3}
+  Sky: {fileID: 2100000, guid: 47248dca0b00edf2000b788e75633f9e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 52738fcbc6a70f6cff72453fd76d55b4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4fb678b6fd422aeb850f9795e2bf8d73, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 58020200
+    RestlessExitVolume: 58017000
+    FrenzyEnterVolume: 58088600
+    FrenzyExitVolume: 58079000

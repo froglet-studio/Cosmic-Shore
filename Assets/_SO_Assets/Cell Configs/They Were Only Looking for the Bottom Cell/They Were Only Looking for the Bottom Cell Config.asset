@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Only Looking for the Bottom Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Only Looking for the Bottom
+  Description: There was a ship in the Weddell Sea, dragging a camera along behind it half a mile down, to see what the bottom was like. They saw a nest. It was a ring of small stones, with a fish sitting on it, a see-through one, with no colour in its blood. Then they saw another one. Somebody went to get a cup of tea, and came back, and it was still going on. They went on all night. They were as regular as a tea tray, a yard across, every one with a fish in it minding seventeen hundred eggs. It went on for a hundred and fifty miles. There are sixty million. The seals had known about it all along, that's why they always went there. Nobody had thought of asking what for.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 378f2a3075bc4a1fa260499bcacf6897, type: 3}
+  Sky: {fileID: 2100000, guid: 4c3c3cb57c46b8548bf283ca17bbc44e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c60b449c1ee7842724d43675a8ece9b4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9f31f6cc8b292fc1418cf5afecfdc738, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 13200
+    FrenzyExit: 12600
+    RestlessEnterVolume: 24789200
+    RestlessExitVolume: 24786000
+    FrenzyEnterVolume: 24838600
+    FrenzyExitVolume: 24829000

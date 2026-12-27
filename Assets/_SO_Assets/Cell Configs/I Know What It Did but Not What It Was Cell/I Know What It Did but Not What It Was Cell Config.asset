@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Know What It Did but Not What It Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Know What It Did but Not What It Was
+  Description: It has got jaws that bite and claws that catch, and eyes that are on fire, and it burbles. And I do not know what burbling is but I know that I would not like it. And his dad said to be careful of it, and so he went straight out and looked for it. And he had a sword, and it was a vorpal one. And nobody knows what that is! The man who made it up said that he did not know either. Somebody wrote to him and asked. And he had a rest by a tree, and he was having a think, and that is when it came. And it goes snicker-snack. And he left it there, and he went home with just the head. And his dad was so pleased that he said callooh. And the first bit is the same as the last bit, it is all of the toves going round and round on the grass. So it was teatime when it started and it is still teatime. And you can tell what is happening all the way. My brother is only four and he got under the table. And we had to do nouns, and I said that it is good for that. You do not have to know what it is and you can still tell that it is one. And two of them got out. He made up chortle and he made up galumph, and people use them, my nan says chortle. And they are in the dictionary next to the real ones. And I made one up and it is snobble. And I am waiting.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6a42a160ef90e3303f7511022de0f1f6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c85a20478945a95b735df65d0497267e, type: 3}
+  Sky: {fileID: 2100000, guid: c476947d9f6a02603b8cb26a3843845e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c1c5be760c72d682081de35a5ec02c50, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 540fd77d2ad9bdb36222e91fa0d322e7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 32253200
+    RestlessExitVolume: 32250000
+    FrenzyEnterVolume: 32299600
+    FrenzyExitVolume: 32290000

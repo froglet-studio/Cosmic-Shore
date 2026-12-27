@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Does That About Four in the Morning Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Does That About Four in the Morning
+  Description: The core is the bearing. The axle comes down through the roof and it goes out through the floor, and everything that you know about is on the outside, going round. It is not a difficult job. It wants a drop of oil at the top and a drop at the bottom, and you wipe it down after. There are nine of them, on three shifts, and there has always been somebody. It does squeak. It is only the once, at about four in the morning, and if you have ever lain awake you will have heard it, and thought that it was the gate. They do not talk about what happens if they stop. Somebody did drop a spanner in it, in 1752, and it lost eleven days. They have got the spanner on the wall, with a ribbon on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f873cf13e83f2779f5e91ddc442c62c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aaf8a3f9424b84fddd8ad58a58347072, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4e8da3b5848b98f12c1b3620e60e23fb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 200543200
+    RestlessExitVolume: 200540000
+    FrenzyEnterVolume: 200597600
+    FrenzyExitVolume: 200588000

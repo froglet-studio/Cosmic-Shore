@@ -16,7 +16,7 @@ KEY = "skink"
 SEED = 1286
 NAME = "It Has Not Got Anything Else"
 DESCRIPTION = "It can't run, with those legs. It doesn't bite very hard and there's no poison in it. It is a fat brown sausage lying about in the sun, and everybody is hungry. But it's got a tongue, and the tongue is the brightest blue that there is, and nothing you eat is ever that colour. So when you get close it opens its mouth as wide as it can and goes bleh. And you stop, and you think about it, and by then it's under the shed."
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Bubbles", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Druse", "membrane": "Deeptime", "cytoplasm": ("Bubbles", "even"), "sky": "Overgrown"}
 ORIGIN = {
     "maker": "a living skink on warm ground",
     "today": "a creature whose only defence is to be rude",

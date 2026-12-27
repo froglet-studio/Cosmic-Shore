@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: His Hair Has to Touch the Grass Cell Config
+  m_EditorClassIdentifier:
+  CellName: His Hair Has to Touch the Grass
+  Description: They build the tower every year out of branches, with no nails in it, on a hill, and it takes them five weeks. Everybody chooses their own vines, and an old man looks at them to see that they are not too dry and not too long. The little boys go off the bottom and the best one goes off the top. Then the ground has been dug over so that it is soft, and if his hair just brushes it there will be good yams this year. Everybody is down there singing and stamping. Go up the inside of the tower, stand on the top plank, and come down beside him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df59abaf5c2c934f50ca6f5a9e0680c5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: e5a0455b67a4931d025b0b45690a5dd8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2089566144ad674627404a14abb225b7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4344ab8d7a73ea967dc9a7caa6d89ffb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 54183200
+    RestlessExitVolume: 54180000
+    FrenzyEnterVolume: 54230600
+    FrenzyExitVolume: 54221000

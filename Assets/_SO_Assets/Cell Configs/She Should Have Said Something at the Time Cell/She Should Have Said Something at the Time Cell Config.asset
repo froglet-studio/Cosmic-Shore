@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Should Have Said Something at the Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Should Have Said Something at the Time
+  Description: She thought that she should have been rich. And her husband got them asked to a party, and he had thought that she would be pleased. And she cried, because she had got nothing to put on. So he gave her all of the money that he had saved up to get a gun. And then she had not got any jewels. And he said, wear some flowers, it is winter. And then he said, you have got a rich friend. So she went, and her friend got the box out, and there was one in black satin, all diamonds. And she said, only that. And at the party everybody wanted to know who she was. And she danced until four in the morning. And they had to walk to get a cab, and it was a horrible one. And she got home and she looked in the mirror, and it was not there. And he went back the whole way on his feet. And they found one just the same in a shop, and it was thirty-six thousand francs. And they borrowed it off everybody. And they put it in the box and they never said. And they moved up into the roof, and she did the floors, and she carried the water up. And it took them ten years. And then she saw her friend in the park, and she told her. And her friend said, oh, you poor thing. Mine was only glass.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9ef1c5ef9305ec681ca177cb0e39c9fc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 249d725e1cfd07e29287a4877105fcb3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 43212200
+    RestlessExitVolume: 43209000
+    FrenzyEnterVolume: 43258600
+    FrenzyExitVolume: 43249000

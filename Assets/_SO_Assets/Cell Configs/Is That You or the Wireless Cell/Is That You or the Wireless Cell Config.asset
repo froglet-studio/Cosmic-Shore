@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is That You or the Wireless Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is That You or the Wireless
+  Description: There's six feet of ice, and under that it's green, and they're down there making a noise like a spaceship. It goes chirp, and then it goes peeow, and there's one that starts at the top and falls all the way to the bottom like somebody dropping a planet. The people who live in the hut upstairs lie in bed and listen to it coming through the floor. A band borrowed some of it once. He's got one hole, and it's his, he's scraped it open with his front teeth every day since May, and when his teeth are gone that'll be that. He's telling somebody. She's half a mile off and it might be next door. She's thought about it, and gone wheep. He's so pleased that he's upside down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 32fee3a6848bba047ef0aebab580ad0b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3cab1aaf42f93e48752f764dcc63e921, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 506ab1b3bd6fd3d74e92bdbf6ea2a2e5, type: 3}
+  Sky: {fileID: 2100000, guid: 4c3c3cb57c46b8548bf283ca17bbc44e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4930676aa2182c937ac315394b2fdb16, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9f3d95948b8c946a502d2a22b385df58, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 14200
+    FrenzyExit: 13600
+    RestlessEnterVolume: 44051200
+    RestlessExitVolume: 44048000
+    FrenzyEnterVolume: 44099600
+    FrenzyExitVolume: 44090000

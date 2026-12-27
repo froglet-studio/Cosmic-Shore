@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Nine of Them on the Rock Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Nine of Them on the Rock
+  Description: She lived in a lighthouse. It was on a rock and there was not anything else on the rock. And she was twenty two, and she did the lamp when it was her turn. And it was a horrible night, and at about a quarter to five she looked out of her window, and there was a ship, and it was in two halves, and only one of the halves was there. And when it got a bit lighter there was something on the big rock, and it was moving. It was people. And the lifeboat could not come. So her dad said, it takes three men to row that boat, and I have got none. And she had already got her coat on. They had to go the long way round, and it was nearly a mile. And he jumped out on to the rock, and she had to hold the boat there all by herself, with the oars, and it wanted to go everywhere. And they got five the first time and the rest of them the second. And then everybody wanted a bit of her hair. She had to stop, or she would not have had any. And somebody wanted her to be in a circus. And she said, no thank you, I have got the lamp to do.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 81a1e79d758360cfcb7b05c8f4758f4c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c4cae0db92803dbd443f8468d760c318, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2fbff873b2037da7c2c6f7be2597de60, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 46291200
+    RestlessExitVolume: 46288000
+    FrenzyEnterVolume: 46337600
+    FrenzyExitVolume: 46328000

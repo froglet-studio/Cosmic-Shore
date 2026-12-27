@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Please Do Not Look at His Hands Cell Config
+  m_EditorClassIdentifier:
+  CellName: Please Do Not Look at His Hands
+  Description: The core is his head. It was somebody's idea of a job, and they said that it would only be until they had found somebody. He has got nine of them up. He has been doing it since before there was any audience, and he does not drop them, and he does not count, because he did once, and got as far as seven. The small blue one he is careful with. It is wet, and there is a noise comes off it. For eleven thousand years he has had an itch behind his left knee. On Tuesdays a mouse comes, with a stick, and sees to it. She has never asked for anything. That is the only reason that any of this is still going up and coming down, and it is not in any of the books.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e1c1e444757fd1bc6142a24d80da92b0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fb47b19a23aca15d7ae64bbc4543d306, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a953a600b96a09cb786a87aab86d858e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: caa05ced9809a0b3ce06797af899ee05, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 59515200
+    RestlessExitVolume: 59512000
+    FrenzyEnterVolume: 59566600
+    FrenzyExitVolume: 59557000

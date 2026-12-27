@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nothing Has Come Over Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nothing Has Come Over Yet
+  Description: Enormous white balls standing in the snow at the top of the world, each with something inside going round and round and looking north. They were put there in case anything came over. Nothing has come over for sixty years, apart from geese, and once it was the moon, and everybody got out of bed. There is a tunnel between them so that you do not have to put your coat on. One of them has a table tennis table.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 741ebc0170bd4d10d17faed0f4207330, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 524b1035ae979ec5ba0da23dffe2d37b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 0e7b54a7138dfc10f23fa71bb6bbdc68, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6fa6af0153d4b84c433cdbb456cf6a98, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dbb172a16c452b79850005fde9ec7b26, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 38838200
+    RestlessExitVolume: 38835000
+    FrenzyEnterVolume: 38885600
+    FrenzyExitVolume: 38876000

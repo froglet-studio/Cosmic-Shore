@@ -247,7 +247,7 @@ SHOTS = {
     "anchor": eye(_a * 830 + line(_a, 2 * 1.7) * 390, _a * 850, _a, 80),
     "helmet": eye(_h * 640 + line(_h, 3 * 2.3) * 270 - line(_h, 3 * 2.3 + 1.57) * 130, _h * 590, _h, 78),
 }
-PARTS = {"nucleus": "Basalt", "cytoplasm": ("Roost", "layers"), "sky": "Murk"}
+PARTS = {"nucleus": "Basalt", "cytoplasm": ("Roost", "layers"), "sky": "Portholes"}
 FLORA = [
     {"species": "TubeWorm", "element": "Charge", "count": 8, "cap": 11, "sites": W.BED, "scale": 1.0},
     {"species": "StarMoss", "element": "Mass", "count": 8, "cap": 11, "sites": W.LEDGE, "scale": 1.3},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Tells It to One in Every Three Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Tells It to One in Every Three
+  Description: There was going to be a wedding and he was nearly in. He could hear the music. And there was an old man on the wall and he had got hold of his sleeve, and he said, there was a ship. And he could not get off him, he had one of those eyes. And they had gone down to where it is all ice, and it was green, and it was as high as the mast and it was growling. And a bird came, a big white one. And it had biscuits. And it used to come when they called it, and the ice split and there was a wind, and it came for nine nights and it sat on the ropes. And he shot it. And they said, why did you? And he never said why. And I thought that there was going to be a why and I looked back for it. And then the wind stopped. And they were there for days and days and it was like a picture of a ship. And there was water everywhere, and you can not drink it. And they hung it on him so that he would remember. And everybody died, two hundred, and he could not. And there were things in the water that he did not like, all slimy. And then he was looking at them one night, and they had got lights in them, blue and green, and he said, oh, they are nice. He did not do it on purpose. And it fell off. And the man never went to the wedding. And I think that he did it to somebody else, the next day, at a bus stop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed65fe447e5787153c44bc8b8399350d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8a129b1f5a2a2da19f8e8ac5efa22c0c, type: 3}
+  Sky: {fileID: 2100000, guid: 81a1e79d758360cfcb7b05c8f4758f4c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 91da8522ad24a7274731527c90e6e7be, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 01ada7d4e0dd8133a6bcb50a159d88e5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 44990200
+    RestlessExitVolume: 44987000
+    FrenzyEnterVolume: 45037600
+    FrenzyExitVolume: 45028000

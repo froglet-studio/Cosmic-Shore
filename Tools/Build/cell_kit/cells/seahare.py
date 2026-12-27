@@ -16,7 +16,7 @@ KEY = "seahare"
 SEED = 1240
 NAME = "It Went the Other Way"
 DESCRIPTION = "It is a slug the size of a rabbit with two tall ears that it smells with. It eats red weed, and keeps the red. When something large takes an interest it lets all of it go at once, a thick purple cloud that smells exactly like dinner, and while the large thing is busy eating the smell it walks off. It is not quick. It doesn't have to be. Come in at the ears, along its back between the two frills, into the cloud where it comes out, and right over the top of the core from one puff to the next, until you come to the weed that it was all made of."
-PARTS = {"nucleus": "Suds", "membrane": "Cilia", "cytoplasm": ("Bubbles", "streams"), "sky": "Shallows"}
+PARTS = {"nucleus": "Hareandtortoise", "membrane": "Galleon", "cytoplasm": ("Bubbles", "streams"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living sea hare in a bed of weed",
     "today": "a creature runs away and takes everything with it",
