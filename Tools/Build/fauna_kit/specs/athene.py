@@ -51,15 +51,22 @@ limbs, membranes, prisms = [], [], []
 
 for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    out = rib(f"Upper{k}", None, [P(0.3, 1.8), P(6.0, 6.4), P(16.0, 8.6), P(26.0, 7.0), P(33.0, 0.0), P(34.0, -9.0), P(31.0, -16.0), P(36.0, -24.0), P(39.0, -36.0), P(36.0, -48.0), P(26.0, -58.0)], (1.9, 1.5), 3.8, sway=BOB)
-    inn = rib(f"Lower{k}", None, [P(0.4, -1.8), P(1.0, -7.0), P(4.0, -13.0), P(8.0, -17.0), P(5.0, -26.0), P(5.0, -38.0), P(9.0, -49.0), P(17.0, -56.0), P(26.0, -58.0)], (1.8, 1.4), 3.8, sway=BOB)
+    turn = [math.pi - q * math.pi / 5 for q in range(11)]
+    hood = [P(16.8 + 16.0 * math.cos(u), -3.6 + 13.4 * math.sin(u)) for u in turn]
+    face = [P(16.8 + x, -3.8 + z) for x, z in ((-12.2, 0.4), (-10.4, 6.0), (-5.6, 7.4), (0.0, 1.6), (5.6, 7.4), (10.4, 6.0), (12.2, 0.4), (9.4, -6.0), (3.4, -9.4), (-3.4, -9.4), (-9.4, -6.0))]          # a dark face, and the frown that comes down between the eyes
+    ruff = rib(f"Ruff{k}", "Core", [near(core, P(0.0, -3.0))] + hood, (1.9, 1.7), 2.6, sway=BOB)
+    mask = rib(f"Mask{k}", f"Ruff{k}", [near(ruff, hood[0])] + face + face[:1], (1.7, 1.5), 2.2, sway=BOB)
+    limbs += [ruff, mask]
+    membranes.append(K.web(ruff, mask, 3, every=2.6))
+    out = rib(f"Upper{k}", f"Ruff{k}", [near(ruff, P(31.0, -11.0)), P(35.0, -19.0), P(38.6, -30.0), P(38.6, -41.0), P(34.0, -52.0), P(26.0, -58.0)], (1.9, 1.5), 3.4, sway=BOB)
+    inn = rib(f"Lower{k}", f"Ruff{k}", [near(ruff, P(3.0, -10.0)), P(3.6, -20.0), P(4.0, -31.0), P(7.0, -43.0), P(14.0, -53.0), P(26.0, -58.0)], (1.8, 1.4), 3.4, sway=BOB)
     limbs += [out, inn]
-    membranes.append(K.web(out, inn, 3, every=2.6))
-    for j, r in enumerate((9.6, 23.4)):          # the eyes, and in each a pupil
-        limbs.append(ring(f"Lamp{k}_{j}", inn if j == 0 else out, r, -3.4, 5.6, a, (1.3, 1.3)))
-        limbs.append(ring(f"Iris{k}_{j}", limbs[-1], r, -3.4, 2.6, a, (1.2, 1.2)))
-    limbs.append(shape(f"Brow{k}", inn, [P(2.0, 4.6), P(9.0, 4.4), P(16.4, -0.6), P(24.0, 4.4), P(32.0, 4.0), P(24.0, 1.6), P(16.4, -4.4), P(9.0, 1.6)], (1.4, 1.3), 2.4))          # the frown
-    limbs.append(shape(f"Tongs{k}", inn, [P(14.0, -6.4), P(16.5, -5.0), P(19.0, -6.4), P(16.5, -13.0)], (1.4, 1.2), 1.8))
+    membranes.append(K.web(out, inn, 3, every=2.8))
+    for j, r in enumerate((10.4, 23.2)):          # the eyes: a bright ring, a dark pupil
+        limbs.append(ring(f"Lamp{k}_{j}", mask, r, -3.6, 4.6, a, (1.6, 1.6)))
+        limbs.append(ring(f"Iris{k}_{j}", limbs[-1], r, -3.6, 1.9, a, (1.4, 1.4)))
+        membranes.append(K.web(limbs[-2], limbs[-1], 2, every=2.0))
+    limbs.append(shape(f"Tongs{k}", mask, [P(14.8, -4.0), P(16.8, -2.6), P(18.8, -4.0), P(16.8, -11.6)], (1.5, 1.3), 1.8))
     for j, z in enumerate((-22.0, -29.0, -36.0, -43.0)):          # the bars of the breast
         limbs.append(rib(f"Bar{k}_{j}", f"Lower{k}", [near(inn, P(6.0, z)), P(13.0, z - 3.0), P(20.0, z), P(27.0, z - 3.0), P(31.0, z)], (1.5, 1.3), 3.6))
     limbs.append(shape(f"Sail{k}", out, [P(31.6, -17.0), P(38.0, -25.0), P(42.0, -38.0), P(39.0, -54.0), P(35.0, -44.0), P(33.0, -30.0)], (1.4, 1.2), 3.0))
@@ -69,13 +76,12 @@ for k, a in enumerate(K.angles(N)):
     membranes.append(K.web(top, low, 3, every=3.0))
     for j, r in enumerate((15.0, 27.0)):          # long bare legs, and toes
         limbs.append(shape(f"Stride{k}_{j}", inn, [P(r - 3.0, -54.0), P(r - 1.6, -70.0), P(r - 5.6, -77.6), P(r, -75.6), P(r + 5.6, -77.6), P(r + 1.6, -70.0), P(r + 3.0, -55.0)], (1.4, 1.2), 2.6))
-    prisms += K.plates(out, (0.45, 0.55, 0.65, 0.75, 0.86), (0.6, 2.0, 4.4)) + K.plates(top, (0.72,), (0.6, 2.0, 4.6))
+    prisms += K.plates(out, (0.12, 0.29, 0.46, 0.63, 0.80), (0.6, 2.0, 4.4)) + K.plates(top, (0.72,), (0.6, 2.0, 4.6))
 for k in range(N):
-    for part in [f"Brow{k}", f"Tongs{k}", f"Sail{k}", f"Stride{k}_0", f"Stride{k}_1"] + [f"{w}{k}_{j}" for w in ("Lamp", "Iris") for j in range(2)]:
+    for part in [f"Tongs{k}", f"Sail{k}", f"Stride{k}_0", f"Stride{k}_1"]:
         K.fill(part, limbs, membranes, prisms)
 for k in range(N):
     K.round_out(membranes, [f"WebUpper{k}Lower{k}", f"WebMound{k}MoundIn{k}"], 0.75)
-    K.round_out(membranes, [f"Web{w}{k}_{j}{w}{k}_{j}In" for w in ("Lamp", "Iris") for j in range(2)], 0)          # a disc on the face
 prisms.append(K.sting(tail, -LONG - 16.4, 5.0))
 SKIN = [f"{w}{{k}}_{j}" for w in ("Lamp", "Iris") for j in range(2)] + [f"Bar{{k}}_{j}" for j in range(4)] + ["Sail{k}"]
 FORMS = {

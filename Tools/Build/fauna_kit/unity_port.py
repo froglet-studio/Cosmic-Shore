@@ -677,8 +677,9 @@ def verify(key, spec, made, mesh, out):
     V, T = mesh
     counts = [mesh_counts(text) for path, text in out.items() if path.startswith("Assets/_Models/Fauna/") and path.endswith(".asset")]
     nv, nt = sum(c[0] for c in counts), sum(c[1] for c in counts)
-    if nt != len(T) * 2 or nv < len(V) or any(c[2] != (FIELD_STRIDE if turn_field_of(spec, made) else STRIDE) for c in counts):
-        problems.append(f"the mesh assets read back {nv} vertices and {nt} triangles; the spec makes {len(V)} (or more, at the cuts) and {len(T) * 2}")
+    drawn = len({i for tri in T for i in tri})          # a point inside an eye's socket belongs to no face, and is not written
+    if nt != len(T) * 2 or nv < drawn or any(c[2] != (FIELD_STRIDE if turn_field_of(spec, made) else STRIDE) for c in counts):
+        problems.append(f"the mesh assets read back {nv} vertices and {nt} triangles; the spec draws {drawn} (or more, at the cuts) and {len(T) * 2}")
     pf = out[f"Assets/_Prefabs/FloraAndFauna/{sp}.prefab"]
     # every guid the prefab names has exactly one owner: a .meta in the repo, or one this run writes
     owners = dict(PR.guid_index())

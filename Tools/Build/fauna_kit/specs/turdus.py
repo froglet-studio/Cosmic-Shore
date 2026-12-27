@@ -57,7 +57,7 @@ for k, a in enumerate(K.angles(N)):
     back = rib(f"Upper{k}", f"Worm{k}", [P(24.0, 0.8), P(29.0, 3.4), P(33.0, 9.4), P(39.6, 11.6), P(46.0, 8.4), P(50.0, 1.0), P(56.0, -9.0), P(62.0, -22.0), P(66.0, -35.0), P(74.0, -56.0), P(80.0, -72.0)], (1.9, 1.5), 3.0)
     belly = rib(f"Lower{k}", f"WormIn{k}", [P(24.0, -2.0), P(29.6, -1.4), P(33.0, -3.4), P(33.0, -10.0), P(29.4, -20.0), P(30.6, -32.0), P(38.0, -42.0), P(49.0, -46.0), P(58.0, -46.0), P(66.0, -58.0), P(74.0, -75.0)], (1.8, 1.4), 3.0)
     limbs += [back, belly]
-    membranes.append(K.web(back, belly, 3, every=2.6))
+    membranes.append(K.web(back, belly, 3, every=3.4))
     limbs.append(rib(f"Fan{k}", f"Upper{k}", [P(80.0, -72.0), P(78.0, -76.0), P(74.0, -75.0)], (1.3, 1.3), 2.6))
     ring = [P(36.6 + 1.6 * math.cos(t * math.pi / 3), 5.0 + 1.6 * math.sin(t * math.pi / 3)) for t in range(7)]
     limbs.append(rib(f"Lamp{k}", f"Upper{k}", [near(back, ring[1])] + ring[1:] + ring[1:2], (1.0, 1.0), 1.4))

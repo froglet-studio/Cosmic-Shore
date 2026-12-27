@@ -55,10 +55,10 @@ for k, a in enumerate(K.angles(N)):
     back = rib(f"Upper{k}", None, [P(0.5, 1.8), P(4.4, -2.0), P(6.0, -12.0), P(9.4, -18.0), P(14.0, -13.0), P(17.0, -3.0), P(22.0, 4.4), P(29.0, 5.4), P(35.0, 1.0), P(42.0, 3.0), P(55.0, 7.0), P(68.0, 3.0), P(78.0, -7.0), P(83.0, -20.0), P(82.0, -36.0)], (2.0, 1.6), 3.8)
     belly = rib(f"Lower{k}", None, [P(0.3, -1.8), P(0.5, -14.0), P(3.0, -24.0), P(9.4, -29.0), P(16.0, -25.0), P(21.0, -21.0), P(27.0, -24.0), P(35.0, -29.0), P(45.0, -35.0), P(58.0, -37.0), P(70.0, -36.0), P(82.0, -36.0)], (1.9, 1.5), 3.8)
     limbs += [back, belly]
-    membranes.append(K.web(back, belly, 3, every=2.8))
+    membranes.append(K.web(back, belly, 3, every=4.0))
     for j, (one, two) in enumerate((((5.6, -8.0), (0.5, -9.0)), ((6.4, -13.0), (0.8, -15.0)), ((8.0, -17.0), (3.0, -23.0)), ((11.0, -17.0), (10.0, -28.6)), ((14.6, -11.0), (17.0, -24.0)))):          # the rings of the trunk
         limbs.append(rib(f"Ring{k}_{j}", f"Upper{k}", [near(back, P(*one)), near(belly, P(*two))], (1.3, 1.2), 3.0))
-    limbs.append(ring(f"Lamp{k}", back, 22.6, -6.4, 1.7, a, (1.3, 1.3)))
+    limbs.append(ring(f"Lamp{k}", back, 21.6, -4.4, 2.4, a, (1.5, 1.5)))
     limbs.append(shape(f"Flap{k}", back, [P(29.0, 0.6), P(36.0, 1.6), P(43.0, -4.0), P(43.4, -13.0), P(38.0, -24.0), P(33.0, -19.0), P(29.0, -10.0)], (1.6, 1.3), 2.8, sway=FLAP))          # a small ear
     K.splay(limbs[-1], a, 7.0)
     limbs.append(shape(f"Tooth{k}", belly, [P(23.6, -20.0), P(17.0, -30.0), P(8.0, -35.6), P(2.6, -34.0), P(10.0, -32.0), P(17.0, -25.6), P(20.0, -21.0)], (1.5, 1.0), 2.8))

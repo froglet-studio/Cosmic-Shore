@@ -55,8 +55,11 @@ for k, a in enumerate(K.angles(N)):
     side = rib(f"Side{k}", "Core", [near(core, P(0.0, -28.0)), P(8.0, -30.0), P(15.0, -37.0), P(17.0, -48.0), P(16.0, -62.0), P(12.0, -72.0), P(0.6, -78.0)], (1.9, 1.5), 4.0)
     limbs += [cap, side]
     limbs.append(shape(f"Ear{k}", cap, [P(18.4, -4.0), P(24.0, 2.4), P(32.0, 0.4), P(33.0, -8.4), P(27.0, -13.6), P(20.6, -11.0)], (1.4, 1.2), 2.2))
-    limbs.append(ring(f"Lamp{k}", cap, 8.6, -9.4, 4.2, a, (1.3, 1.3)))
-    limbs.append(ring(f"Iris{k}", limbs[-1], 8.6, -9.4, 1.9, a, (1.2, 1.2)))
+    mask = rib(f"Mask{k}", None, [P(0.4, -1.9), P(5.0, -3.2), P(12.0, -3.6), P(16.0, -8.6), P(15.4, -14.4), P(11.0, -17.6), P(5.0, -18.6), P(0.6, -20.0)], (1.6, 1.4), 2.2, sway=BOB)          # the bare dark face
+    limbs.append(mask)
+    limbs.append(ring(f"Lamp{k}", mask, 8.8, -9.8, 4.2, a, (1.6, 1.6)))
+    limbs.append(ring(f"Iris{k}", limbs[-1], 8.8, -9.8, 1.7, a, (1.4, 1.4)))
+    membranes += [K.web(cap, mask, 3, every=2.6), K.web(limbs[-2], limbs[-1], 2, every=2.0)]
     limbs.append(rib(f"Nose{k}", "Core", [near(core, P(0.0, -14.0)), P(3.0, -17.4), P(2.6, -20.0), P(0.5, -20.6)], (1.2, 1.1), 1.4))
     limbs.append(shape(f"Tash{k}", core, [P(0.6, -19.0), P(5.0, -16.6), P(13.0, -15.4), P(23.0, -17.4), P(33.0, -24.0), P(41.0, -35.0), P(45.0, -49.0), P(38.0, -41.0), P(29.0, -33.6), P(18.0, -28.6), P(8.0, -26.0), P(0.6, -23.4)], (1.7, 1.4), 3.0, sway=BOB))
     bough = rib(f"Bough{k}", "Core", [near(core, P(0.0, -80.0)), P(14.0, -79.0), P(30.0, -77.0), P(46.0, -77.6), P(62.0, -73.0)], (1.8, 1.3), 4.2)
@@ -73,12 +76,12 @@ for k, a in enumerate(K.angles(N)):
     for j, (r, z) in enumerate(((50.0, -76.0), (60.0, -73.4))):          # leaves
         limbs.append(shape(f"Leaf{k}_{j}", bough, [P(r, z), P(r + 1.0, z + 8.0), P(r + 8.0, z + 15.0), P(r + 8.0, z + 6.0)], (1.2, 1.0), 2.4))
     prisms += K.plates(K.find(limbs, f"Tash{k}"), (0.27, 0.35, 0.43), (0.6, 2.0, 4.4)) + K.plates(under, (0.55, 0.78), (0.6, 2.0, 4.4)) + K.plates(side, (0.55,), (0.6, 2.0, 4.4))
-membranes += [K.web("Cap0", "Cap1", 5, every=3.4), K.web("Side0", "Side1", 5, every=4.0)]
+membranes += [K.web("Side0", "Side1", 5, every=4.0)]
 for k in range(N):
-    for part in (f"Ear{k}", f"Lamp{k}", f"Iris{k}", f"Tash{k}", f"Reach{k}", f"Stride{k}", f"Leaf{k}_0", f"Leaf{k}_1"):
+    for part in (f"Ear{k}", f"Tash{k}", f"Reach{k}", f"Stride{k}", f"Leaf{k}_0", f"Leaf{k}_1"):
         K.fill(part, limbs, membranes, prisms)
-K.round_out(membranes, ["WebCap0Cap1", "WebSide0Side1"], 0.8)
-K.round_out(membranes, [f"Web{w}{k}{w}{k}In" for w in ("Ear", "Lamp", "Iris") for k in range(N)] + [f"WebLeaf{k}_{j}Leaf{k}_{j}In" for k in range(N) for j in range(2)], 0)
+K.round_out(membranes, ["WebSide0Side1"], 0.8)
+K.round_out(membranes, [f"Web{w}{k}{w}{k}In" for w in ("Ear",) for k in range(N)] + [f"WebLeaf{k}_{j}Leaf{k}_{j}In" for k in range(N) for j in range(2)], 0)
 prisms.append(K.sting(tail, -LONG - 16.4, 5.0))
 SKIN = ["Lamp{k}", "Iris{k}", "Ear{k}", "Nose{k}", "Hair{k}_0", "Hair{k}_1", "Hair{k}_2", "Leaf{k}_0", "Leaf{k}_1"]
 FORMS = {

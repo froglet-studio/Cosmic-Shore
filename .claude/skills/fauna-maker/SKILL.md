@@ -947,6 +947,12 @@ for the game's own lace on the spindle shader; it is not ported and is not meant
 
 **Six drawn solid from the start** (2026-12-27: `gypaetus`, `heteroconger`, `antennarius`, `bipes`, `heterocephalus`, `amphioctopus`; both judges named each one
 from the `--in-game` picture, in two drafts at most):
+- **An eye is a HOLE with a light in it** (2026-12-27; photographed in Amoebius). A bright eye drawn on a bright, solid head
+  cannot be seen in the game: the rounded head swallows the flat ring. The builder now cuts a round hole through the head at
+  every limb named `Lamp...` and leaves a small light in it (`Tools/Build/fauna_kit/sockets.py`), so draw the eye as a closed
+  ring (`Lamp{k}`, about 1.4 to 3 units in radius, at least 1.9 radii clear of the head's rim) and lie it on the head. An owl or
+  a monkey, known by its face, is better with a dark mask and bright ringed eyes: put the ring in a gap of the web instead.
+  `"sockets": False` in SPEC turns it off. Judge eyes in a photograph of the game, never in the kit's line drawing.
 - **A face from the front is DARK inside a bright ring** (2026-12-27; snow monkeys in a hot spring, named to the species and the
   place by both judges). Solid eyes on a solid head cannot be seen: the first try was a blob. Draw the fur as one closed loop, the
   bare face as a second closed loop inside it (same number of points, both starting on the same side), and web the two into a ring.

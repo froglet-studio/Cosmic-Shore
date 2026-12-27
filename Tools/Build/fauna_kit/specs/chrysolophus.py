@@ -56,8 +56,8 @@ for k, a in enumerate(K.angles(N)):
     back = rib(f"Upper{k}", None, [P(0.3, 0.3), P(2.6, 0.2), P(4.0, 0.9), P(7.4, 1.6), P(9.0, 4.6), P(13.0, 6.2), P(18.0, 4.0), P(21.0, -2.0), P(24.0, -12.0), P(31.0, -21.0), P(40.0, -27.0), P(48.0, -32.0)], (1.9, 1.5), 3.0)
     belly = rib(f"Lower{k}", None, [P(0.3, -0.3), P(2.6, -0.4), P(4.0, -2.2), P(7.8, -1.6), P(10.6, -4.6), P(12.0, -10.0), P(9.0, -18.0), P(7.0, -28.0), P(11.0, -38.0), P(21.0, -44.0), P(34.0, -42.0), P(47.0, -37.0)], (1.9, 1.5), 3.0)
     limbs += [back, belly]
-    membranes.append(K.web(back, belly, 3, every=3.2))
-    limbs.append(ring(f"Lamp{k}", back, 11.4, 1.0, 1.2, a, (1.4, 1.4)))
+    membranes.append(K.web(back, belly, 3, every=4.4))
+    limbs.append(ring(f"Lamp{k}", back, 11.4, 1.2, 1.7, a, (1.4, 1.4)))
     limbs.append(shape(f"Crest{k}", back, [P(8.4, 4.8), P(13.0, 9.6), P(21.0, 11.0), P(30.0, 7.0), P(35.0, 1.0), P(28.0, 2.0), P(22.0, 2.6), P(17.0, 4.6)], (1.5, 1.2), 2.4))          # silk, laid back
     # the cape: a fan from behind the eye over the neck, barred
     cape = shape(f"Cape{k}", back, [P(13.0, -3.0), P(20.0, 1.0), P(29.0, -4.0), P(35.0, -13.0), P(33.0, -21.0), P(26.0, -25.0), P(17.0, -23.0), P(12.0, -14.0)], (1.6, 1.3), 2.6)
@@ -81,7 +81,7 @@ for k, a in enumerate(K.angles(N)):
         for e, s in enumerate((s0, s1)):
             (r0, z0), (r1, z1) = on(UP, s), on(DN, s)
             limbs.append(rib(f"Bar{k}_{j}_{e}", f"Train{k}", [near(up, P(r0, z0)), P((r0 + r1) / 2 + 1.6, (z0 + z1) / 2 - 0.6), P(r1, z1)], (1.6, 1.4), 2.6, sway=TRAIL))
-        membranes.append(K.web(f"Bar{k}_{j}_0", f"Bar{k}_{j}_1", 3, every=2.6))
+        membranes.append(K.web(f"Bar{k}_{j}_0", f"Bar{k}_{j}_1", 2, every=3.8))
     limbs.append(shape(f"Stride{k}_0", belly, [P(20.0, -40.0), P(21.0, -47.0), P(24.0, -53.0), P(21.4, -62.0), P(20.2, -70.4), P(15.0, -73.0), P(9.6, -75.6), P(17.0, -75.0), P(22.0, -73.4), P(29.0, -75.6), P(22.8, -70.4), P(23.6, -62.0), P(27.4, -53.0), P(31.0, -47.0), P(33.0, -40.0)], (1.6, 1.3), 2.8))
     K.splay(limbs[-1], a, 4.0)
     limbs.append(shape(f"Stride{k}_1", belly, [P(16.0, -38.0), P(12.0, -45.0), P(9.6, -50.6), P(12.6, -58.0), P(8.6, -61.6), P(5.0, -67.0), P(10.6, -64.0), P(15.6, -65.6), P(15.0, -58.0), P(12.8, -51.0), P(18.0, -47.0), P(24.0, -41.0)], (1.6, 1.3), 2.8))          # one foot up
