@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have Got to Finish in the Middle Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have Got to Finish in the Middle
+  Description: There are thirty-two of them and there is one hole. You jump over somebody, and then they are out. That is all it is. You can do it on your own, that is what it is for, it is for when nobody will play. At the start there are far too many of them, and then for a bit it goes very well, and then there are four, and they are all in different corners and they can not reach each other. That is what always happens. You are supposed to have one left. And it is supposed to be in the middle, where the hole was. My grandad can do it. He does it without looking and he does not say anything, he just puts the last one in and goes and puts the kettle on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 21b1fc6b709b2d5ab7b5aa4d566e6041, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 20dd291c2c9baf828c980dc314bc0071, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 55055200
+    RestlessExitVolume: 55052000
+    FrenzyEnterVolume: 55102600
+    FrenzyExitVolume: 55093000
