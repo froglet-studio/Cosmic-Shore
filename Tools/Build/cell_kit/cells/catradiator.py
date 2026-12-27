@@ -17,7 +17,7 @@ SEED = 1523
 NAME = "It Knew Before You Did"
 DESCRIPTION = "It's the first cold day and somebody's put the heating on. There was a clank. And before the clank had finished there was a cat on the radiator. You don't know where it was. It hasn't been seen since Thursday. It's flat, it's poured itself along the top with two legs down one side and two legs down the other, and its chin's over the end, and its tail goes down the back where the socks are. It's got lines across its stomach. If you touched it you'd burn your hand. The radiator goes tick, tick, and there's a gurgle that starts upstairs and comes all the way down the wall, and it goes under the cat, and the cat opens one eye. It says it's had that looked at. In April somebody will turn it off, and it'll stay up there for two days, giving you every chance to apologise."
 SUBJECT = "A cat lying on a hot radiator."
-PARTS = {"nucleus": "Radiolarian", "membrane": "Hauntedhouse", "cytoplasm": ("Spark", "even"), "sky": "Catwatch"}
+PARTS = {"nucleus": "Sphinx", "membrane": "Hauntedhouse", "cytoplasm": ("Spark", "even"), "sky": "Catwatch"}
 ORIGIN = {
     "maker": "living cats, and the heating on",
     "today": "somebody who has been let down before",

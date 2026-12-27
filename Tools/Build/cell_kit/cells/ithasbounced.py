@@ -170,7 +170,7 @@ SHOTS = {
     "ship": eye([-1080, 260, -420], [-560, 420, 0], 100),
     "round": eye([700, 700, 840], [420, 0, 0], 106),
 }
-PARTS = {"nucleus": "Pumice", "membrane": "Orbits", "cytoplasm": ("Meteors", "streams"), "sky": "Lowpass"}
+PARTS = {"nucleus": "Countdown", "membrane": "Orbits", "cytoplasm": ("Meteors", "streams"), "sky": "Lowpass"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

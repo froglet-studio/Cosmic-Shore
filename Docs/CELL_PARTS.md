@@ -267,6 +267,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Sewingmachine | a sewing machine and one endless hem | cloth, thread, tailors |
 | Puppetshow | a puppet booth, a crocodile and the front two rows | theatres, children, seasides, pretending |
 | Volcano | a volcano, and people who came to look | lava, craters, islands, holidays |
+| Helterskelter | a helter-skelter, and the queue for a mat | spirals, shells, fairs, towers |
+| Typewriter | a typewriter half way down the page, and the post flying | letters, stories, paper, offices |
+| Rockinghorse | a rocking horse with a rider, and eleven small ones | horses, nurseries, toys |
+| Jackinthebox | a jack-in-the-box, out, and everybody jumping | springs, surprises, things that burst open |
+| Sphinx | a sphinx, three pyramids and a camel train | deserts, dunes, ruins, cats |
+| Peacock | a peacock with his tail up, and hens walking past | feathers, birds, fans, showing off |
+| Mousetrap | a mousetrap, and mice carrying off the cheese | mice, traps, barns, kitchens |
+| Countdown | a rocket on its pad with the count at three | space, moons, launches, planets |
+| Bandstand | a bandstand with the band in, and couples waltzing | music, parks, songs, dancing |
+| Stargazers | an observatory with its telescope out, and the queue | stars, night, eyes, lenses |
+| Trampoline | five people on one trampoline, and a queue with a dog in it | jumping, frogs, nets, springs |
+| Seesaw | an elephant on a seesaw, and every mouse there is | balance, elephants, weight |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |

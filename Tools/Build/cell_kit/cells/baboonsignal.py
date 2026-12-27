@@ -17,7 +17,7 @@ SEED = 1505
 NAME = "He Never Once Got One Wrong"
 DESCRIPTION = "The signalman had lost his legs, and he'd bought a baboon at the market, because he saw it leading an oxcart. That's how it began. It pushed him to work. It learnt to do the pump, and it did the garden, and then one day a train whistled four times and it got up and pulled the lever. It was the right lever. It'd been listening. So it did that for nine years. A lady on a train looked out and saw who it was and she wrote to the railway, and they sent a man down to put a stop to it, and he tried it out, he whistled this and he whistled that, quicker and quicker, and it looked at him, and it looked down the line to see, and it got all of them. They gave it a number. It got twenty cents a day and half a bottle of beer on Saturdays. His name was Jack."
 SUBJECT = "Jack the baboon, who worked railway signals for a disabled signalman at Uitenhage."
-PARTS = {"nucleus": "Windings", "membrane": "Geese", "cytoplasm": ("Spark", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Seesaw", "membrane": "Geese", "cytoplasm": ("Spark", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "living baboons, and a line with trains on it",
     "today": "somebody who was listening",
