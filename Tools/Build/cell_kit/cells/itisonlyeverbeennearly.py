@@ -195,7 +195,7 @@ SHOTS = {
     "argue": eye([420, -60, -900], [190, 160, -440], 84),
     "side": eye([-1020, 260, -600], [0, 0, -200], 104),
 }
-PARTS = {"nucleus": "Toolbox", "membrane": "Pendulums", "cytoplasm": ("Note", "even"), "sky": "Curtainup"}
+PARTS = {"nucleus": "Piggybank", "membrane": "Pendulums", "cytoplasm": ("Note", "even"), "sky": "Curtainup"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

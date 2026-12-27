@@ -235,7 +235,7 @@ SHOTS = {
     "traveller": eye([760, -480, -1080], [160, -420, -150], 88),
     "behind": eye([260, 240, 1240], [0, -100, 0], 98),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Ripples", "cytoplasm": ("Grain", "even"), "sky": "Sundown"}
+PARTS = {"nucleus": "Stegosaurus", "membrane": "Ripples", "cytoplasm": ("Grain", "even"), "sky": "Sundown"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

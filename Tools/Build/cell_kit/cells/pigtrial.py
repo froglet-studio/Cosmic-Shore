@@ -17,7 +17,7 @@ SEED = 1314
 NAME = "The Piglets Were Let Off"
 DESCRIPTION = "It was all done properly. There was a judge, and witnesses, and somebody to write it down, and the pig was kept in the prison beforehand, at the same rate per day as everybody else. She was asked if she had anything to say. It went against her. The six piglets had been there as well, and nobody could say that they hadn't, but it was held that they were very young, and their mother had set them a bad example. So they were let off. This was in France, in 1457. It is all still written down."
 SUBJECT = "A sow and her six piglets on trial in a court of law, the medieval animal trial of Savigny, France, 1457."
-PARTS = {"nucleus": "Stairwell", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Piggybank", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Leadlight"}
 ORIGIN = {
     "maker": "a living sow and her piglets, and somebody who takes things too seriously",
     "today": "a creature that can be blamed for something",

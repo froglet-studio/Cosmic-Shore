@@ -120,7 +120,7 @@ SHOTS = {
     "roof": eye([260, -120, -900], [-60, 900, 160], 104),
     "wings": eye([760, -900, -340], [-160, -560, 100], 104),
 }
-PARTS = {"nucleus": "Kusudama", "membrane": "Kites", "cytoplasm": ("Envelope", "even"), "sky": "Smoke"}
+PARTS = {"nucleus": "Shoptill", "membrane": "Kites", "cytoplasm": ("Envelope", "even"), "sky": "Smoke"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Acacia", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.5},

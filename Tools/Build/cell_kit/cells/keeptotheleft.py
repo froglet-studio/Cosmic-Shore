@@ -281,7 +281,7 @@ SHOTS = {
     "hole": eye([420, 760, -900], [0, -360, 0], 100),
     "cave": eye([260, 420, -1120], [-560, 220, -180], 88),
 }
-PARTS = {"nucleus": "Splash", "membrane": "Swirl", "cytoplasm": ("Gull", "even"), "sky": "Overhang"}
+PARTS = {"nucleus": "Brassdiver", "membrane": "Swirl", "cytoplasm": ("Gull", "even"), "sky": "Overhang"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

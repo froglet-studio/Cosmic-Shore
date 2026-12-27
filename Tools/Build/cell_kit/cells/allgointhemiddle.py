@@ -117,7 +117,7 @@ SHOTS = {
     "leaves": eye([-760, -420, -640], [220, -430, 200], 96),
     "heap": eye([640, -720, 420], [-60, -330, 0], 92),
 }
-PARTS = {"nucleus": "Storm", "membrane": "Mobiles", "cytoplasm": ("Teacup", "even"), "sky": "Harbour"}
+PARTS = {"nucleus": "Stegosaurus", "membrane": "Mobiles", "cytoplasm": ("Teacup", "even"), "sky": "Harbour"}
 FLORA = [
     {"species": "WaterHyacinth", "element": "Mass", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.6},
     {"species": "Lotus", "element": "Time", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.55},

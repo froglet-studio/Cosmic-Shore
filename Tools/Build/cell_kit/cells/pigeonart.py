@@ -17,7 +17,7 @@ SEED = 1638
 NAME = "It Is Not One of His Best"
 DESCRIPTION = "There was a man at a university, he'd got eight pigeons, and he'd got some slides. He showed them pictures. If it was a Picasso they could peck it and they'd get some seed, and if it was a Monet they didn't get anything. So that was all right, they got that, it took about three weeks. But then he put up one they'd never seen. And they knew. They looked at it, and they had it, straight off, Picasso. And he put up a Braque, and they said, well, that's a Picasso, more or less. And he put up a Renoir. He turned the Monets upside down and they couldn't do it, and he turned the Picassos upside down and they could. He got a prize for it. And there's people go round a gallery with a thing in their ear, and they don't know. They look at the label. And there's two of them got in on a Tuesday through the skylight, and they were stood in front of the lilies with their heads on one side, and then they both did a bit of a step back."
 SUBJECT = "Two living pigeons looking at a framed painting in a gallery, telling Monet from Picasso."
-PARTS = {"nucleus": "Moire", "membrane": "Postroom", "cytoplasm": ("Feather", "even"), "sky": "Gauze"}
+PARTS = {"nucleus": "Gondolier", "membrane": "Postroom", "cytoplasm": ("Feather", "even"), "sky": "Gauze"}
 ORIGIN = {
     "maker": "living pigeons, and somebody with a projector",
     "today": "a man at a university, and eight of them",

@@ -17,7 +17,7 @@ SEED = 1585
 NAME = "The Ground Has Gone Soft"
 DESCRIPTION = "They were only going to the bins. And there was this round thing on the lawn, and one of them walked across it, and it moved. It stopped. It looked at it. It put a foot down hard, and the ground came up and hit it, and it went right up in the air with its legs all over the place, and it came down and it did it again. Well. So now there's three of them. You've got one on its back in the middle and it can't get up, because the other two keep landing. They bite it. They've never known a thing like it. The ground's always been the same up to now. And their mother's sat on the edge with a chicken bone, looking at the house. There's a light on upstairs. There's a lady at the window in her nightie, she's been there half an hour, she's got cold feet. She hasn't told anybody. It'd be on at breakfast, wouldn't it. She's left them the net open."
 SUBJECT = "Fox cubs bouncing on a children's trampoline in a garden at night, vixen watching."
-PARTS = {"nucleus": "Suds", "membrane": "Geese", "cytoplasm": ("Star", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Barrelorgan", "membrane": "Geese", "cytoplasm": ("Star", "even"), "sky": "Moonrise"}
 ORIGIN = {
     "maker": "living foxes, and somebody's children's trampoline",
     "today": "somebody who was only going to the bins",

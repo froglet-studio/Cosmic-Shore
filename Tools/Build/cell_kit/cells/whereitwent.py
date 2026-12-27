@@ -137,7 +137,7 @@ SHOTS = {
     "pin": eye([-460, -360, -1000], [0, -560, -320], 92),
     "above": eye([-300, 1080, 360], [0, 0, 0], 104),
 }
-PARTS = {"nucleus": "Storm", "membrane": "Contours", "cytoplasm": ("Pencil", "layers"), "sky": "Pencil"}
+PARTS = {"nucleus": "Stegosaurus", "membrane": "Contours", "cytoplasm": ("Pencil", "layers"), "sky": "Pencil"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

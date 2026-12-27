@@ -194,7 +194,7 @@ SHOTS = {
     "hand": eye([-330, 820, -700], [60, 420, 0], 100),
     "road": eye([640, -560, -760], [-60, -300, 0], 112),
 }
-PARTS = {"nucleus": "Tumblers", "membrane": "Pendulums", "cytoplasm": ("Coin", "even"), "sky": "Parting"}
+PARTS = {"nucleus": "Stegosaurus", "membrane": "Pendulums", "cytoplasm": ("Coin", "even"), "sky": "Parting"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

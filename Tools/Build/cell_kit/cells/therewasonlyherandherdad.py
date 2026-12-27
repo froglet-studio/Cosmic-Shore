@@ -221,7 +221,7 @@ SHOTS = {
     "rock": eye([240, 760, -760], [520, 380, 300], 84),
     "under": eye([420, -760, -760], [0, -160, 0], 92),
 }
-PARTS = {"nucleus": "Lamp", "membrane": "Buoys", "cytoplasm": ("Drop", "streams"), "sky": "Heavysea"}
+PARTS = {"nucleus": "Mermaidrock", "membrane": "Buoys", "cytoplasm": ("Drop", "streams"), "sky": "Heavysea"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

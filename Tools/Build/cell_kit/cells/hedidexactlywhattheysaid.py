@@ -236,7 +236,7 @@ SHOTS = {
     "owl": eye([-1010, 700, -640], [-300, 420, 0], 84),
     "donkey": eye([-360, -440, -1260], [-260, -520, -200], 82),
 }
-PARTS = {"nucleus": "Masks", "membrane": "Zellige", "cytoplasm": ("Gingerbread", "even"), "sky": "Rooftops"}
+PARTS = {"nucleus": "Mermaidrock", "membrane": "Zellige", "cytoplasm": ("Gingerbread", "even"), "sky": "Rooftops"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

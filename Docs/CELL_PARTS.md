@@ -375,6 +375,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Triceratops | a horned dinosaur among her ferns | ferns, horns, shields, very long ago |
 | Chameleon | a chameleon on a branch, with one fly to go | colour, forests, eyes, spirals |
 | Barberschair | somebody half way through a haircut | hair, scissors, mirrors, hedges |
+| Brassdiver | a diver in a brass helmet, and the fish who have come to look | deep water, wells, wrecks, drains |
+| Bagpiper | a piper in his kilt, among the sheep and thistles | hills, wind, wool, noise |
+| Steamroller | a steamroller doing the road to the coast | roads, works, anything flat or heavy |
+| Falseteeth | a set of clockwork teeth that has got out of the glass | faces, bites, mouths |
+| Stegosaurus | a stegosaurus, her young, and the ferns | old plants, deserts, very long times |
+| Mermaidrock | a mermaid on her rock with a comb and a mirror | seas, shores, pools, mirrors |
+| Harpist | somebody playing a harp to rows of chairs and one cat | music, strings, still evenings |
+| Piggybank | a piggy bank with a coin half way in | money, savings, jars, secrets |
+| Gondolier | a gondola with two in it and one who sings | canals, courting, cities, masks |
+| Campervan | a camper van with its roof up, and the tents | holidays, deserts, roads, woods |
+| Barrelorgan | a barrel organ, a man to turn it, and a monkey | streets, dancing, tricks, clockwork |
+| Shoptill | an old shop till with the drawer open, and the shoppers | shops, sums, queues, keys |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |

@@ -201,7 +201,7 @@ SHOTS = {
     "under": eye([-620, -300, -900], [0, -120, 0], 108),
     "sail": eye([-1040, 260, -240], [0, 160, 0], 108),
 }
-PARTS = {"nucleus": "Sails", "membrane": "Submarinecut", "cytoplasm": ("Drop", "streams"), "sky": "Shallows"}
+PARTS = {"nucleus": "Gondolier", "membrane": "Submarinecut", "cytoplasm": ("Drop", "streams"), "sky": "Shallows"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "WaterHyacinth", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.6},

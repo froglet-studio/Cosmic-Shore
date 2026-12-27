@@ -196,7 +196,7 @@ SHOTS = {
     "globe": eye([200, -260, -1010], [500, -460, -400], 84),
     "side": eye([-1080, 60, -420], [0, -120, 0], 108),
 }
-PARTS = {"nucleus": "Moire", "membrane": "Contours", "cytoplasm": ("Boat", "layers"), "sky": "Beacon"}
+PARTS = {"nucleus": "Steamroller", "membrane": "Contours", "cytoplasm": ("Boat", "layers"), "sky": "Beacon"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
