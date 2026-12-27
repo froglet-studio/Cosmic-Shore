@@ -100,3 +100,9 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   teams than the bars. Nine wavy ones at even steps were a tangle (`itwasthepatternthatdidit`).
 - **Things that stand on a road round the core** need another team than the wall behind them, not only than the road
   (`hehadgotridofthebitaboutthetea`).
+- **One great object bent or opened round the core** reads at once, because its own shape is the frame: an ear, an open trunk, a cage,
+  two boots with a man asleep across the tops, a wooden leg bent at the knee (`shewasverygoodaboutit`). Close the gap at each joint, or it is three pieces.
+- **A machine seen from the side** can use the core as the hub of its largest wheel (`theothershadstoppedforarest`). Put the rest above and
+  to the sides, and nothing of the machine in front.
+- **Nobody stands in front of a low wall.** A row of people before a hedge or a tomb hid both. Stand one person on top of it, or at its end
+  (`theyhadforgottenaboutthetop`).
