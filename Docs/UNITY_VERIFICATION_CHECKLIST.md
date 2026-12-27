@@ -44958,3 +44958,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **He Asked Him Where He Had Been and He Said in Your Mouth**: does it read as a mouth?
 31. **They Had All Gone Down to See Where the Beer Was**: can you find the axe?
 32. **Everybody Had a Go and It Only Worked for Him**: does it read as a harp?
+
+## 🔴 Thirty-two more small worlds: true stories, novels, plays and old tales (2026-12-27, `claude/small-worlds-56`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Had Told the Monk That It Was an Angel Coming**: does it read as a roof with a hole in it?
+2. **He Had Asked Them to Make It Round So That It Would Pop Up**: does it read as a ship being lifted?
+3. **He Could Not See a Thing and He Always Knew**: does it read as a jug?
+4. **The Doctor Had Paid for It and He Was Still Too Heavy**: does it read as a balloon?
+5. **That Was the Third One and She Was Still Doing the Tea**: can you find the toothbrush?
+6. **She Shut Her Eyes and Then She Went to See What It Was**: does it read as somebody in a fur hood?
+7. **He Went and Tried the Handle and Then He Had a Sit Down**: can you find him?
+8. **She Did It a Few Pages at a Time So That It Would Catch**: does it read as a stove?
+9. **He Had Started on His Dinner and Then on His Fingers**: can you find Hunger?
+10. **They Said Not Until You Have Stopped the War**: does it read as water being tipped?
+11. **He Had Got Them On and He Could Not Get Them to Stop**: does it read as a slipper?
+12. **That Was Number Nine and They Sent for a Bigger Doctor**: do the rabbits read as rabbits?
+13. **They Passed It Round in a Box and It Did Not Come Back**: can you find the bear in the hat?
+14. **It Was Not Trotting and They Could Not Get Any Nearer**: does it read as a horse from the front?
+15. **He Said Bang When He Did It and It Went in the Wall**: can you find the map of Africa?
+16. **She Was a Hen by Then and She Had Got Him in the End**: can you count the animals in the chase?
+17. **There Was Only the One Shoe and It Had Come Back Up**: does the shoe read as a shoe?
+18. **He Leaned Out to Get the Moon and He Nearly Had It**: does it read as somebody hugging the moon?
+19. **It Was Only One Glass and It Had Cost Her a Kingdom**: does it read as a cup?
+20. **The Tin Said It Would Go on Anything So He Did the Bath**: does it read as a bath with somebody in it?
+21. **You Do Not Often See One of Those in a Vest**: can you see that it is wearing something?
+22. **It Was in the Fish and He Had Only Got Rid of It on Monday**: does it read as a fish and not as an eye?
+23. **He Did His Shoulders Like That but He Could Not Get Up**: does it read as a frog?
+24. **He Said That It Was Only a Matter of Keeping On at It**: can you find the giants?
+25. **He Said Hello Old Girl and He Did Not Feel at All Well**: can you find the beak from the front?
+26. **You Have Got to Do His Thinking First and Then His Legs**: can you find the key?
+27. **She Said That He Knew All about Up There and Not His Feet**: can you find him at the bottom?
+28. **He Had Just Never Got Round to Putting It Down**: does the core read as his face?
+29. **She Had Gone All That Way and Nobody Bought a Paper**: does it read as an aeroplane?
+30. **She Said That She Had Lost Her Way on the Moor**: does it read as two hands holding on?
+31. **A Lovely Idea but He Had Not Thought About When to Stop**: do the petals read as petals?
+32. **Go Round It Three Times and Not the Way a Clock Does**: does it read as a hill with a door in it?
