@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Is a Herb, and You Can Sleep in It to He Could See It From the Bed (2026-12-27, `claude/forest-cells-118`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{ombu,jacaranda,calabashtree,woodscycad,rowanwitches,palmsbelow,bunya,frangipani,movedtheroad,wollemi,breadfruit,starrynight}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Is a Herb, and You Can Sleep in It: up over the foot and in between the boughs, there are seven, and round the light.
+- [ ] One Landed on My Head, So That Is That: round the road with it coming down on you.
+- [ ] Third One Along Is Not a Gourd: in under the boughs and down the row, and round the light.
+- [ ] He Has Kept Her a Chair: in between his leaves and round the light, and out past the cones, and pull the chair out a bit.
+- [ ] They Have Been Round Twice Already: in underneath, you are not one, are you, it would have said.
+- [ ] There Was Only One Thing It Could Be: down between the trunks, under the leaves, and round the light.
+- [ ] The Council Has Put Up a Sign: in between the boughs and once round the light, and do not hang about underneath.
+- [ ] There Is Nothing in There, It Just Smells Nice: in between the fingers, once round the light, and put your nose in one.
+- [ ] It Would Have Been Quicker to Go Through It: along the road as fast as you like, and round, and when you get to the tree you slow down.
+- [ ] They Will Not Tell You Where It Is: down between the walls, and in and out of the trunks, and round the light.
+- [ ] He Gave Their Water to the Plants: along the deck between the masts, and round the light, and out with the pots.
+- [ ] He Could See It From the Bed: in with the curls, and round the stars, they are all going, and up beside the tree.
+
 ## 🔴 Twelve forests, Wood Floats, He Said to Do Not Even Stand Under It (2026-12-27, `claude/forest-cells-117`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{armbands,treexray,interview,deckchairs,quivertree,groundsels,talipotpalm,hankytree,spanishmoss,joshuatrees,silversword,manchineel}.py`.
