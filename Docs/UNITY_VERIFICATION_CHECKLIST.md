@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Mind the Steam, It Had Its Funnel Down, It Is Thinner Than It Was, Do Not Clap Between the Showers, From the Top, and This Time Together, They Do Better in the Afternoon (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mind the Steam, It Had Its Funnel Down, It Is Thinner Than It Was, Do Not Clap Between the Showers, From the Top, and This Time Together, They Do Better in the Afternoon". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Mind the Steam**: Go in under the lid while he has got it up, once round the sun, and out past the spoon.
+2. **It Had Its Funnel Down**: Follow the river underneath all six of them, and do not stop to listen.
+3. **It Is Thinner Than It Was**: Fly between the moon and the big mirror, up over the comb, and look at the back.
+4. **Do Not Clap Between the Showers**: Go in between the strings, all the way along from the long ones to the short ones.
+5. **From the Top, and This Time Together**: Fly down inside one of them while it is breathing in, and come out over the piano.
+6. **They Do Better in the Afternoon**: Start in the morning by the sun and fly down the rows until they are taller than you.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Put Your Finger There, It Wants a Bit More Tail, It Will Not Go over the Knuckle, Whoa, He Says, to a Road, It Goes Flat in the Afternoon, It Would Rather Stand (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Put Your Finger There, It Wants a Bit More Tail, It Will Not Go over the Knuckle, Whoa, He Says, to a Road, It Goes Flat in the Afternoon, It Would Rather Stand". Never run in Unity. Toy Box, Cell Selector.

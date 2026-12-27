@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Mind the Steam, It Had Its Funnel Down, It Is Thinner Than It Was, Do Not Clap Between the Showers, From the Top, and This Time Together, They Do Better in the Afternoon** (2026-12-25), six cells:
+
+- **Mind the Steam**: He takes the lid off at about six. Mind the steam. It has been on since last night, very low, and there is a sun in it that has just gone soft. He puts a bit more cloud in and has a taste.
+- **It Had Its Funnel Down**: They saw it come through at ten past four. It had its funnel down, says the middle one. All of the other bridges have leaned over. The boat has gone very quiet and it is trying to look like a log.
+- **It Is Thinner Than It Was**: It says that it has always been like that at the back. He has got the mirror up behind to show it. It is thinner than it was. He has combed some of the dark over from the other side and he is going to say nothing.
+- **Do Not Clap Between the Showers**: It comes over at about three and it does the whole valley, top to bottom. The hill is turning over for it. Do not clap between the showers. There is a man at the back who thinks that it has finished.
+- **From the Top, and This Time Together**: They only know the one note, and it is not the same one. From the top, and this time together. The lighthouse is doing the piano. Eleven ships have turned round and gone home.
+- **They Do Better in the Afternoon**: He puts them in at about ten, when they are small. They do better in the afternoon. By six they are right over the wall and next door has complained. You have to get them in before it is dark or you can not find them.
+
 **Put Your Finger There, It Wants a Bit More Tail, It Will Not Go over the Knuckle, Whoa, He Says, to a Road, It Goes Flat in the Afternoon, It Would Rather Stand** (2026-12-25), six cells:
 
 - **Put Your Finger There**: It is a present. They are doing the last bit of string. Put your finger there, says somebody. You can hear trams in it. It says on the label that it is not to be shaken.
