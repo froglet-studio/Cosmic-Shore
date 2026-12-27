@@ -18236,6 +18236,21 @@ And ten more, from a reindeer kept awake by its own antlers to a python in a gra
 
 They ask for a road in Finland in the dark, a forest in India, a hot bath at a zoo in winter, a kitchen the day before a show, a bit of shade in Thailand, a mountain in Italy in the spring, a mountain with no road, a barn with yoga in it, a hospital for sloths, and a front room in Queensland.
 
+And ten more, from a cow wearing a ladder to an emu in a lawn sprinkler:
+
+- **It Went In All Right So It Will Come Out All Right**: a cow standing over the core with its head through a ladder, and a farmer on each end of it.
+- **He Got Up Once and It Counted Everybody**: looking down on a baby elephant asleep round the core on a striped mattress, and its keeper in pyjamas round the other side.
+- **The Other Half of the Window Is Open**: a bluebottle on a window seen from the other side of the glass, with the core for its belly.
+- **It Has Been Locking Itself Back In Again After**: an orangutan looking out through the loop of a padlock with a bit of wire in one hand, and the core in the lock.
+- **They Hold On So That They Are Both Still There**: looking down on two sea otters asleep on their backs, one each side of the core, holding hands over the top of it.
+- **They Thought It Looked Cold and It Has a Coat On**: a baby bison in the back of a car with its seat belt on across the core, and a tourist on each side.
+- **It Is a White One, Underneath, It Says**: an owl on a mantelpiece with its wings half out, the core for the fire, and foot marks of soot across the carpet.
+- **A Major Thought of It and He Wrote to Everybody**: three hedgehogs going up a curved plank round the core, with the bars of a cattle grid overhead.
+- **It Has Done the Stairs and It Wanted the Next Bit**: a goat standing on the arm of a crane, the core in a sling under it, and a man holding out a biscuit.
+- **It Is Not Theirs and They Have Left It On for It**: an emu on its back round the core with its legs in the air, and a sprinkler going over the top.
+
+They ask for a farmyard, a stable in Kenya at night, a window on a sunny day, a door at a zoo, some water with seaweed in it, a park in America, a front room on a Sunday night, a pit under a road in Shropshire, a building site in the dinner hour, and a lawn on a very hot day.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

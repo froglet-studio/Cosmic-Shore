@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Went In All Right So It Will Come Out All Right, He Got Up Once and It Counted Everybody, The Other Half of the Window Is Open, It Has Been Locking Itself Back In Again After, They Hold On So That They Are Both Still There, They Thought It Looked Cold and It Has a Coat On, It Is a White One, Underneath, It Says, A Major Thought of It and He Wrote to Everybody, It Has Done the Stairs and It Wanted the Next Bit, It Is Not Theirs and They Have Left It On for It (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Went In All Right So It Will Come Out All Right**: does it read as a cow, and do you see that the ladder is round its neck?
+2. **He Got Up Once and It Counted Everybody**: does it read as an elephant, and do you see the keeper?
+3. **The Other Half of the Window Is Open**: does it read as a fly, and do you see its eyes?
+4. **It Has Been Locking Itself Back In Again After**: does it read as an orangutan, and do you see the padlock?
+5. **They Hold On So That They Are Both Still There**: does it read as two otters, and do you see that they are holding hands?
+6. **They Thought It Looked Cold and It Has a Coat On**: does it read as a young bison, and do you see the seat belt?
+7. **It Is a White One, Underneath, It Says**: does it read as an owl, and do you see the fireplace?
+8. **A Major Thought of It and He Wrote to Everybody**: do they read as hedgehogs, and do you see that they are going up a plank?
+9. **It Has Done the Stairs and It Wanted the Next Bit**: does it read as a goat, and do you see that it is on a crane?
+10. **It Is Not Theirs and They Have Left It On for It**: does it read as an emu, and do you see that its legs are in the air?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Cannot Get to Sleep for Its Own Head, It Has Not Chewed It, It Is Just Minding It, They Get In in November and That Is That Till March, Do Not Do the Back, It Likes to Do Its Own Back, It Wants to Know What You Think About the Leaves, They Are Not Heavy, They Are Just All Talking at Once, It Will Wake Up There and It Will Not Know How, Breathe In, and Do Not Move, It Has Got Comfortable, It Weighs the Same as a Loaf, Not Counting the Bear, He Said It Was Flat and He Did Not Say What Was (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
