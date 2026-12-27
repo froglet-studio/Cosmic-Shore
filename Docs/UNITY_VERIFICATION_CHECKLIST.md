@@ -70,8 +70,8 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 `podhunt_search.py` and the `--difficulty` option of `podhunt_judge.py` are new; `PodHuntSettings.asset` is unchanged.
 Headless (Amoebius) only the shipped baseline flew: Legendary, I1-I4, seed 1, 120 s, 0.125-0.875 blasts a seat a
 minute, no petals taken, no winner (PODHUNT.md, "AI (step 3)"). No candidate was scored.
-- [ ] In Unity: Pod Hunt, Orcas 2v2 with AI seats at Legendary, I1 and I4: the AI helms hunt and score (the shipped
-      ladder has never been measured).
+- [ ] In Unity: Pod Hunt, Orcas 2v2 with AI seats at Legendary, I1 and I4: the AI helms hunt and score (headless they
+      scored under one blast a seat a minute and took no petals).
 
 ### 🔴 Five vessels on PC: the hand flight the per-vessel sections leave out (`Ys-work`, 2026-12-27, Yash) — NOT FLOWN
 
