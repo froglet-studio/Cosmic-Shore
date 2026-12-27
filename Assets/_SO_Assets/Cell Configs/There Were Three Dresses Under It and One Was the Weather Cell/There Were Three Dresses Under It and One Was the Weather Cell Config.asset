@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Three Dresses Under It and One Was the Weather Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Three Dresses Under It and One Was the Weather
+  Description: It was a special donkey, and it did not do what the other ones do, it did gold. So nobody would ever hurt it. And there was a king, and he had gone a bit wrong, and he wanted to marry somebody that he should not. And she did not want to. And her fairy godmother said, ask him for things. So she said, I want a dress that is the colour of the weather. And he got one. And she said, I want a dress that is the colour of the moon. And he got one. And she said, I want one that is like the sun. And you could not look at it. And her godmother said, ask him for the donkey, he will never do that. And there was a knock on the door, and it was the skin. So she put it on, and she put the head over her head, and she went out of the back. And she got a job, and it was pigs. And she was so mucky that nobody looked. And on Sundays she locked the door, and she put on the weather. And a prince had an eye at the keyhole. And he went home, and he went to bed, and he said that he wanted a cake, and he wanted her to make it. And there was a ring in it, and he nearly swallowed it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 02c6e521461acd15da2247839ae0587f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d78b68567262c4a611ad650dffd74770, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 00182bbb453326619aa47b42d7c8f80a, type: 3}
+  Sky: {fileID: 2100000, guid: b63b9c5a4537a7f782b76eda57a1bf91, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e9b3b8c84e505c7bb93302f295cc863d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cd30f559a632244a39b283b2f2ee909e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 43073200
+    RestlessExitVolume: 43070000
+    FrenzyEnterVolume: 43119600
+    FrenzyExitVolume: 43110000

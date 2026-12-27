@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Got the Slippers and They Had Got the Spoons Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Got the Slippers and They Had Got the Spoons
+  Description: There were two big ships, and they were going to go over the top, where it is all ice. And they were very comfy. They had got a library with a thousand books, and they had got an organ that did fifty tunes, and they had got china plates and a monkey. And they got stuck. And they waited a year. And then they waited another year. And the tins were not very nice. And they thought that they had better walk. So they got a boat, and they put it on a sledge, and it was as heavy as a cart horse. And they put in what they thought that they would need. And they put in some silk hankies, and some scented soap, and some slippers. And they put in a bit of lead for the curtains, and a book about a vicar. And they put in all of the silver spoons, and the forks, and they had all got people's initials on. And they put in a lot of chocolate. And off they went. And it was the wrong way round, it was pointing back at the ship. And somebody found it, and it was years after. And there was nobody pulling it. And there were two of them still in it, and they were sitting up, and one of them had got his furs on. And there was still some tea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: a9354e6d13b960714b930b13403d34b3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 74647577a872cc6ccc37007ff535cbb7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dc5ea609a20d4a65851b204b3a8ad277, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 28516200
+    RestlessExitVolume: 28513000
+    FrenzyEnterVolume: 28563600
+    FrenzyExitVolume: 28554000

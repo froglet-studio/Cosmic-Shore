@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Boy Told Him When There Was a Step Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Boy Told Him When There Was a Step
+  Description: He was so big that he could walk along the bottom of the sea, and his head stuck out. And he had been very rude at a party, and there had been a lot of wine, and somebody had put his eyes out for him. And he did not know where anything was. And he walked, and his feet got wet, and then he heard some hammering. So he went to that. And it was where they did the iron for the gods, and there were all sparks. And there was a boy who worked there, and he was having his sandwiches. And he picked the boy up, and he put him on his shoulders. And he said, which way is the morning. And the boy pointed, and then he remembered, and he said, that way. And they went right over the mountains, and they went right over the sea. And the boy said, left a bit. And he said, mind the island. And they went on until there was not any more world to go on, and it was still dark. And they stood there. And it was quite cold. And then the sun came up, and it was close, and it went all over his face. And he said, oh. And he said, you are only little.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13576aa3603b3465161c540189ede60c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 81a1e79d758360cfcb7b05c8f4758f4c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c7fd259d5adece01550af1b255101728, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e9db029c0e52b8844f0db3a28c57cc9e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 17563200
+    RestlessExitVolume: 17560000
+    FrenzyEnterVolume: 17609600
+    FrenzyExitVolume: 17600000

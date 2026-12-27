@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Come Two Thousand Miles and He Got Up on the Bed Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Come Two Thousand Miles and He Got Up on the Bed
+  Description: They went on their holidays, and it was a very long way, and he came as well. And he sat on the top of the luggage. And they stopped for some petrol, and there were three other dogs, and they ran at him, and he ran off round the corner. And they looked and they looked. And they put it in the paper. And they had to go home without him. And it was August. And he had a think. And he went all round in a big circle first, to see which way it smelled right. And then he went. And he went over the flat bit, and that took weeks. And he swam across the rivers. And there was ice on one. And he stayed with some people, and they were nice, and he had his dinner, and then he looked at the door. And he went over the mountains, and it was the middle of winter, and nobody goes over them in the winter. And it was February. And the little girl was walking along the road with her friend. And there was a dog. And he was so thin, and he had not got any toenails left, and you could see the bones in his feet. And she said, oh, look. It is Bobbie. And he jumped right up, and he made a noise like somebody crying. And he went up the stairs, and her dad was in bed, he worked nights. And he got on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd937528b686c54b41b0e8882c8d015a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2656d314f41ccb1dc4b27b8201e4218, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0864ebc00b6f645d3b08e2bc07047365, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f83bec660fc76c439f9191b64f5117d6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 52910200
+    RestlessExitVolume: 52907000
+    FrenzyEnterVolume: 52956600
+    FrenzyExitVolume: 52947000

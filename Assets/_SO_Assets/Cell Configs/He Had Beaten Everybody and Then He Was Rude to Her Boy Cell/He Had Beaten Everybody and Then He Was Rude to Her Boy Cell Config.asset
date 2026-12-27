@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Beaten Everybody and Then He Was Rude to Her Boy Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Beaten Everybody and Then He Was Rude to Her Boy
+  Description: He was the best general that there was, everybody said so. And he had got elephants. And he had a fight with the Romans, and he won, but nearly all of his men got killed. And somebody said well done. And he said, if I do that again I will have to go home on my own. And he did do it again. And he had a big toe that could make you better. And he went off and he had some more wars, he could not stop. And he got to this town, and it was the middle of the night, and somebody had left the gate open for him. But the elephant did not fit. So they had to take the tower off its back, and then they had to put it on again. And everybody woke up. And the streets were ever so narrow. And another elephant lay down in the gate. And one was looking for its rider, and it would not go until it had found him. And nobody could go forwards and nobody could go back. And a boy gave him a poke with a spear, and it did not even hurt. And he turned round to get him. And all of the ladies were up on the roofs, watching. And one of them was his mum. And she got hold of a tile, and she used both hands.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 109f659c2fc85a6e922dddf8aaaa7990, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b5ce1fc6216232c0ce9990599b26d43b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 42e27ea86ac2972e4e56c28c4c7a3fab, type: 3}
+  Sky: {fileID: 2100000, guid: 44e12caf6a37434f084d17d205df5ab3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3f55f4c64a7574dd6511740fc8eccd40, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1e19eb4c7c0f61c4b92871db1b699bdc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 46613200
+    RestlessExitVolume: 46610000
+    FrenzyEnterVolume: 46659600
+    FrenzyExitVolume: 46650000

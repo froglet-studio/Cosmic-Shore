@@ -96,3 +96,5 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   (`bands(u / (len(P) - 1), e)`), and look for the great limb's own colour in the first picture before you judge its shape.
 - **A smooth skin beats a ragged one.** Lola Montez's skirts were loose tiles until each plate lay along the line from its tier's waist
   to its hem, with its face at right angles to that line; after that the same plates were cloth.
+- **What evening out can and cannot do.** The kit thins the heavy teams to a fifth of what they weigh and no further, so a team that weighs more than five times the lightest one fails.
+  Make the lightest team heavier first (more plates, or thicker ones), then thin the heavy one, and recolour last. A wall, a floor or a road usually is the heavy one: 9 to 13 thick is enough.

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Pulled the Rope and He Jumped On and Held Its Arms Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Pulled the Rope and He Jumped On and Held Its Arms
+  Description: He wanted one for his museum, and he did not want any holes in it. And so you could not shoot it. And they had a rope and a hook, and there was something on the hook, and in the night there was a big noise, and in the morning the rope was tight. And there were seven of them pulling, and they did not want to. And they said, can we just shoot it. And he said, no. And he had the mast off the canoe, and he was going to push it down its throat. And it came up out of the river, and it was ten feet and a half, and it looked at him. And he looked at it. And he put the mast down, and he jumped, and he turned round in the air, and he landed on its back, the right way round. And he got hold of its front legs and he twisted them up behind, and he used them for reins. And it was cross. And it was hitting the sand with its tail. And they pulled him forty yards up the beach, him and it. And somebody asked him how he had stayed on, and he said that he used to go hunting with Lord Darlington. And he always went about with no shoes on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cfe3e8273b11c99c8f65ef5270699c48, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e94f3af70c2541f8606651bb9251a9ed, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cef110b6175347d8638d44e947914d65, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 60c5097bc2fe81b5b21dbf18ec5181e0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c4c61a070248e6dba12ccb1021c5f670, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 27600200
+    RestlessExitVolume: 27597000
+    FrenzyEnterVolume: 27647600
+    FrenzyExitVolume: 27638000

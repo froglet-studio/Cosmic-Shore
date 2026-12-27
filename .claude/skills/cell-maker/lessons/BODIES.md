@@ -48,3 +48,17 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A horse is read from its head in profile** (`heisonlystandingforoneseat`, `hehadonlyleantoverabit`). From the front, or with the neck curling back over the body, it was a snail and then an elephant.
   Neck straight up, muzzle two and a half times as long as the head is wide and pointing away from the body, tall ears, a row of mane in another team down the back of the neck. The body stays thinner than feels right, or it is a bear.
 - **A flat black shape with the core in a hole through it** reads at once (`hehadtriedwithsoap`, a shadow being sewn on). Cut the outline first; no round body is needed.
+- **Ears and an eye turn a curved tube into an animal** (`itwashisownideatosayit`, a fox with its jaws round the core). Two jaws and a row of teeth were only an arch.
+  Stand the ears in front of the skull's skin, not on top of it: a skull 200 thick swallows everything within 200 of its middle line. Give the eye a team of its own with a pale ring round it; a pale eye with a dark middle vanishes.
+- **One long body as an arch over the core, head hanging at one end** (`thenyouhadbetterbethebridge`), shows a whole giant in the first view: feet at the left, hands at the right, small people walking along the back, water under the core.
+- **Ladies in a row read by one thing each** (`sheaskedthemtothewedding`): one foot, one lip, one thumb, each as big as a person, and no bodies at all.
+- **The core as a face under a load** (`itwasalittlebitmoreeachday`, a man with a bull on his shoulders). Pale eyes 450 in front of the middle, a beard below, a wreath above,
+  then shoulders under the core and the load as an arch over it, its legs hanging down where the hands hold them. All of it is in the first view.
+- **A round person is a hollow ball with jointed arms** (`hisworkshadrundown`, `ithadhadhalfoftheladder`). One arm up and one down says who it is before the face does; the head may be small, a hat brim makes up for it.
+- **An animal that stands over the core** reads better than one beside it: the back along the top at about 600, four legs
+  down at x of plus and minus 500, the head turned back to look (`theywereinabasketandtheywerecold`). A long animal
+  across the front below the core does it too (`shehadthesamefaceasthepicture`).
+- **A pair facing each other over the core**, like the two beasts on a coat of arms, is read at once and leaves the core
+  clear (`theyhadalllearneditatparties`). Give the coat of each a second team so that the legs do not melt into it.
+- **A ring of faces**: one team for every skin and one other for all the hair, heads of 110 or more, arms low. With mixed
+  colours or heads of 90 they turned to lumps (`hehadonlygoneforthewater`).
