@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Wake Him Up until We Have Finished, The Back Legs Cannot See Anything, Do Not Look Up for Your Own One, She Has Forgotten the Word, And It Was the Mouse That Did It, Please Do Not Sit on the Lamp** (2026-12-25), six cells:
+
+- **Nobody Wake Him Up until We Have Finished**: A man as long as a street is asleep on a beach in a purple coat, tied down with string by very small people with ladders.
+- **The Back Legs Cannot See Anything**: A lion made of cloth with two people inside it, jumping from one tall iron pole to the next in the middle of a crowd.
+- **Do Not Look Up for Your Own One**: A town square with eight people in it, who have just thrown eight enormous flags up past the third floor windows.
+- **She Has Forgotten the Word**: A small iron pot on a stove has boiled over and will not stop, and the porridge has gone out of the door and all the way down the street.
+- **And It Was the Mouse That Did It**: A turnip as big as a church, and a line of people and animals all pulling on it that goes right over the hill.
+- **Please Do Not Sit on the Lamp**: A whole house standing on its roof in a field, with its own garden on the top of it and people walking about inside on the ceilings.
+
 **The Next Street Is Six Floors Up, They Do Not Agree about Ten, The Policeman Got the Most, The Last Five Are Under the Snow, He Is Standing Exactly Where the Window Is, It Is a Great Deal Bigger Up Close** (2026-12-25), six cells:
 
 - **The Next Street Is Six Floors Up**: An iron tower as fancy as a wedding cake stands at the foot of a cliff with two lifts inside it and a bridge in the air to the street at the top.
