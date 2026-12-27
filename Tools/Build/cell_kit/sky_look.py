@@ -19,7 +19,7 @@ MAT = "Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat"
 # [HDR] in the shader: the material holds light. Every other colour is held as sRGB and Unity makes light of it.
 HDR = {"_GalacticEmission", "_NebulaColor1", "_NebulaColor2", "_NebulaColor3", "_CoreColor", "_CoreHaloColor",
        "_AndromedaDiskColor", "_AndromedaNucleusColor"}
-VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection", "_CanvasDirection", "_DrapeDirection", "_SeaDirection", "_CloudDirection", "_WheelDirection", "_GlobeDirection", "_GlobeLight", "_GlobePole"}
+VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection", "_CanvasDirection", "_DrapeDirection", "_SeaDirection", "_CloudDirection", "_WheelDirection", "_PipeDirection", "_GlobeDirection", "_GlobeLight", "_GlobePole"}
 
 
 def numbers(name=None):
@@ -789,12 +789,64 @@ def _panes(m, d):
     return s * (cool[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"]), 1 + (seen - 1) * min(s, 1.0)
 
 
+def _pipe(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_PipeStrength"] < 0.001:
+        return light, show
+    axis = unit(m["_PipeDirection"])
+    side = unit(np.cross(axis, (0.0, 1.0, 0.0) if abs(axis[1]) < 0.9 else (1.0, 0.0, 0.0)))
+    rise = np.cross(side, axis)
+    c = d @ axis
+    s = np.sqrt(np.maximum(1 - c * c, 1e-6))
+    z = c / s                                                   # how far along the wall is, in its own radii
+    px, py = d @ side / s, d @ rise / s                         # where round the wall
+    # water lying in the bottom of it shows the roof again
+    wet = (py < -m["_PipeWater"]) * (m["_PipeWater"] < 0.999) * 1.0
+    # the same line of sight, met by the water before the wall
+    zw = z * m["_PipeWater"] / np.maximum(-py, 1e-3)
+    xw = px * m["_PipeWater"] / np.maximum(-py, 1e-3)
+    ripple = noise(np.stack([xw * 5, zw * 2.2, np.zeros(len(d)) + 3], -1)) - 0.5
+    py = np.where(wet > 0, -2 * m["_PipeWater"] - py + 0.10 * ripple, py)
+    turn = np.arctan2(px, py + 1e-6) / 6.2831853 + 0.5
+    many = np.floor(m["_PipeStaves"] + 0.5)
+    v = z * m["_PipeRings"]
+    row = np.floor(v)
+    odd = row - 2 * np.floor(row * 0.5)
+    u = turn * many + 0.5 * m["_PipeBond"] * odd + m["_PipeTwist"] * z
+    u = u - many * np.floor(u / many)
+    stave = np.floor(u)
+    near = 1 / (1 + z * z)                                      # an angle on the wall shrinks so with distance
+    keep = np.exp(-np.abs(z) * m["_PipeRings"] * 0.10)
+    along = np.abs(v - np.floor(v + 0.5)) / m["_PipeRings"] * near
+    around = np.abs(u - np.floor(u + 0.5)) / many * 6.2831853 * s
+    seam = np.exp(-along / 0.0022) * keep + 0.8 * np.exp(-around / 0.0022) * (0.25 + 0.75 * np.exp(-np.abs(z) * 0.25)) * (many > 1.5)
+    tone = hash31(np.stack([stave, row, np.zeros(len(d)) + 5], -1))
+    tone = 0.5 + (tone - 0.5) * keep
+    swell = 0.5 + 0.5 * np.cos((v - np.floor(v + 0.5)) * 6.2831853)     # between two ribs
+    swell = 1 + m["_PipeRibs"] * ((1 - swell) ** 2 * 1.6 - 0.8) * keep
+    rough = noise(np.stack([px * 3.0, py * 3.0, z * 1.6], -1)) * 0.6 + noise(np.stack([px * 9.0, py * 9.0, z * 4.5], -1)) * 0.4
+    rough = 1 + m["_PipeRough"] * (rough - 0.5) * 2.4 * np.exp(-np.abs(z) * 0.10)
+    # the light that comes in at its ends
+    far, back = np.exp(-np.maximum(m["_PipeLong"] - z, 0) * 4.5 / m["_PipeLong"]), np.exp(-np.maximum(m["_PipeLong"] + z, 0) * 4.5 / m["_PipeLong"])
+    glow = 0.020 + 0.022 * np.exp(-z * z * 0.6)
+    wall = (glow * (0.2 + 1.6 * tone) + (0.26 * far + 0.12 * back) * (0.6 + 0.8 * tone)) * swell * np.maximum(rough, 0) + 0.34 * m["_PipeSeams"] * seam * (0.35 + far + 0.5 * np.exp(-z * z * 0.25))
+    warm = m["_PipeWarm"] * (0.34 * far * far * np.maximum(rough, 0) * swell * (0.6 + 0.8 * tone) + 0.10 * np.exp(-np.maximum(m["_PipeLong"] - z, 0) * 0.16) * seam * m["_PipeSeams"])
+    dim = 1 - wet * (0.45 + 0.25 * np.exp(-np.abs(zw)))
+    line = np.exp(-np.abs(d @ rise / s + m["_PipeWater"]) / 0.006) * (m["_PipeWater"] < 0.999)
+    wall = wall * dim + 0.30 * line * (0.3 + 0.7 * near) + wet * step(0.10, 0.34, ripple) * (0.03 + 0.30 * far)
+    warm = warm * dim
+    out = step(m["_PipeLong"] - 0.15, m["_PipeLong"] + 0.15, np.abs(z))
+    st = m["_PipeStrength"]
+    return st * (1 - out)[:, None] * (wall[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"]), 1 + (out - 1) * min(st, 1.0)
+
+
 def _over(m, d, soft):
     """The soft part of the sky at the directions `d`, with all that is drawn finely laid in it."""
     back, dust, front = soft
     light, show = _sisters(m, d)
     sky = ((back + _stars(m, d)) * dust + front + _net(m, d) + _currents(m, d)) * show[:, None] + light + _halos(m, d)
-    for before in (_globe, _ridges, _clouds, _sea, _town, _trunks, _rock, _panes, _arches, _shelf, _wheels, _grass, _canvas, _drapes):
+    for before in (_globe, _ridges, _clouds, _sea, _town, _trunks, _rock, _panes, _pipe, _arches, _shelf, _wheels, _grass, _canvas, _drapes):
         light, show = before(m, d)
         sky = sky * show[:, None] + light
     return sky

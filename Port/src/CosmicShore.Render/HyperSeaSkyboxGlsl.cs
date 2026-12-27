@@ -143,6 +143,18 @@ uniform float _GrassBloom;
 uniform float _GrassSeed;
 uniform vec4 _CloudDirection;
 uniform vec4 _WheelDirection;
+uniform float _PipeStrength;
+uniform float _PipeRings;
+uniform float _PipeStaves;
+uniform float _PipeBond;
+uniform float _PipeTwist;
+uniform float _PipeRibs;
+uniform float _PipeRough;
+uniform float _PipeSeams;
+uniform float _PipeLong;
+uniform float _PipeWarm;
+uniform float _PipeWater;
+uniform vec4 _PipeDirection;
 uniform float _PaneStrength;
 uniform float _PaneCount;
 uniform float _PaneRise;
@@ -1577,6 +1589,60 @@ uniform float _DriftSpeed;
     }
 
     // ================================================================
+    // THE INSIDE OF A PIPE
+    // A round passage seen from its middle: brick, staves, rings, ribs or bare earth, dry or with water lying in it, straight or rifled.
+    // The far sky shows at both ends. rgb is its light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    vec4 computePipe(vec3 dir)
+    {
+        if (_PipeStrength < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+        vec3 axis = normalize(_PipeDirection.xyz);
+        vec3 beside = normalize(cross(axis, abs(axis.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+        vec3 over = cross(beside, axis);
+        float c = dot(dir, axis);
+        float s = sqrt(max(1.0 - c * c, 1e-6));
+        // How far along the wall is, in the pipe's own radii, and where round it
+        float z = c / s;
+        float px = dot(dir, beside) / s;
+        float py = dot(dir, over) / s;
+        // Water lying in the bottom shows the roof again
+        float wet = py < -_PipeWater && _PipeWater < 0.999 ? 1.0 : 0.0;
+        float brim = _PipeWater < 0.999 ? exp(-abs(py + _PipeWater) / 0.006) : 0.0;
+        float down = _PipeWater / max(-py, 1e-3);
+        float ripple = wet > 0.5 ? valueNoise(vec3(px * down * 5.0, z * down * 2.2, 3.0)) - 0.5 : 0.0;
+        if (wet > 0.5) py = -2.0 * _PipeWater - py + 0.10 * ripple;
+        float many = floor(_PipeStaves + 0.5);
+        float v = z * _PipeRings;
+        float row = floor(v);
+        float u = (atan(px, py + 1e-6) / 6.2831853 + 0.5) * many + 0.5 * _PipeBond * (row - 2.0 * floor(row * 0.5)) + _PipeTwist * z;
+        u -= many * floor(u / many);
+        // An angle on the wall shrinks so with distance
+        float close = 1.0 / (1.0 + z * z);
+        float keep = exp(-abs(z) * _PipeRings * 0.10);
+        float ring = abs(v - floor(v + 0.5)) / _PipeRings * close;
+        float stave = abs(u - floor(u + 0.5)) / many * 6.2831853 * s;
+        float seam = exp(-ring / 0.0022) * keep + (many > 1.5 ? 0.8 * exp(-stave / 0.0022) * (0.25 + 0.75 * exp(-abs(z) * 0.25)) : 0.0);
+        float tone = 0.5 + (hash31(vec3(floor(u), row, 5.0)) - 0.5) * keep;
+        float swell = 0.5 - 0.5 * cos((v - floor(v + 0.5)) * 6.2831853);
+        swell = 1.0 + _PipeRibs * (swell * swell * 1.6 - 0.8) * keep;
+        float rough = valueNoise(vec3(px * 3.0, py * 3.0, z * 1.6)) * 0.6 + valueNoise(vec3(px * 9.0, py * 9.0, z * 4.5)) * 0.4;
+        rough = max(1.0 + _PipeRough * (rough - 0.5) * 2.4 * exp(-abs(z) * 0.10), 0.0);
+        // The light that comes in at its two ends
+        float far = exp(-max(_PipeLong - z, 0.0) * 4.5 / _PipeLong);
+        float back = exp(-max(_PipeLong + z, 0.0) * 4.5 / _PipeLong);
+        float glow = 0.020 + 0.022 * exp(-z * z * 0.6);
+        float cool = (glow * (0.2 + 1.6 * tone) + (0.26 * far + 0.12 * back) * (0.6 + 0.8 * tone)) * swell * rough
+                   + 0.34 * _PipeSeams * seam * (0.35 + far + 0.5 * exp(-z * z * 0.25));
+        float warm = _PipeWarm * (0.34 * far * far * rough * swell * (0.6 + 0.8 * tone) + 0.10 * exp(-max(_PipeLong - z, 0.0) * 0.16) * seam * _PipeSeams);
+        float dim = 1.0 - wet * (0.45 + 0.25 * exp(-abs(z * down)));
+        cool = cool * dim + 0.30 * brim * (0.3 + 0.7 * close) + wet * smoothstep(0.10, 0.34, ripple) * (0.03 + 0.30 * far);
+        warm *= dim;
+        float open = smoothstep(_PipeLong - 0.15, _PipeLong + 0.15, abs(z));
+        return vec4((_CellOverlayColor.rgb * cool + _CoreColor.rgb * warm) * (_PipeStrength * (1.0 - open)), 1.0 + (open - 1.0) * sat(_PipeStrength));
+    }
+
+    // ================================================================
     // SHARED FRAGMENT
     // ================================================================
 
@@ -1641,6 +1707,8 @@ uniform float _DriftSpeed;
         color = color * rock.w + rock.rgb;
         vec4 panes = computePanes(dir);
         color = color * panes.w + panes.rgb;
+        vec4 pipe = computePipe(dir);
+        color = color * pipe.w + pipe.rgb;
         vec4 arches = computeArches(dir);
         color = color * arches.w + arches.rgb;
         vec4 shelves = computeShelves(dir);

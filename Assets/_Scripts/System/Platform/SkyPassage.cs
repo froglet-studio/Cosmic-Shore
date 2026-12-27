@@ -67,6 +67,7 @@ namespace CosmicShore.Core
             new("_SeaStrength", new[] { "_SeaHeight", "_SeaRise", "_SeaScale", "_SeaGlint" }, "_SeaDirection"),
             new("_CloudStrength", new[] { "_CloudHeight", "_CloudRise", "_CloudScale", "_CloudGlow" }, "_CloudDirection"),
             new("_WheelStrength", new[] { "_WheelCount", "_WheelSize", "_WheelFace", "_WheelSeed" }, "_WheelDirection"),
+            new("_PipeStrength", new[] { "_PipeRings", "_PipeStaves", "_PipeBond", "_PipeTwist", "_PipeRibs", "_PipeRough", "_PipeSeams", "_PipeLong", "_PipeWarm", "_PipeWater" }, "_PipeDirection"),
             new("_PaneStrength", new[] { "_PaneCount", "_PaneRise", "_PaneHeight", "_PaneWidth", "_PaneTall", "_PaneTiers", "_PaneShape", "_PaneBars", "_PanePaper", "_PaneCloth", "_PaneRoof" }),
             new("_GlobeStrength", new[] { "_GlobeSize", "_GlobeBands", "_GlobeStone", "_GlobeWarm", "_GlobeRing", "_GlobeCrown" }, "_GlobeDirection"),
             new("_GrassStrength", new[] { "_GrassCount", "_GrassRise", "_GrassHeight", "_GrassLean", "_GrassBloom", "_GrassSeed" }),

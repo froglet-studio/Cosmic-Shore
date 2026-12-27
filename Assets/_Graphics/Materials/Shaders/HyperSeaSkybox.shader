@@ -69,7 +69,7 @@ Shader "CosmicShore/HyperSeaSkybox"
         _AtmosphereHeight ("Atmosphere Height Bias", Range(-1, 1)) = -0.3
         _AtmosphereFalloff ("Atmosphere Falloff", Range(0.5, 8)) = 2.5
 
-        // Nineteen things only a cell's own sky lights (Docs/CELL_PARTS.md). Each is off at a strength of 0, and then costs one test.
+        // Twenty things only a cell's own sky lights (Docs/CELL_PARTS.md). Each is off at a strength of 0, and then costs one test.
         // They draw in colours the sky already has, so a colour set repaints them with the rest.
         [Header(Curtains)]
         _CurtainStrength ("Curtain Strength", Range(0, 3)) = 0
@@ -211,6 +211,20 @@ Shader "CosmicShore/HyperSeaSkybox"
         _PanePaper ("Wallpaper", Range(0, 1)) = 1
         _PaneCloth ("Curtains", Range(0, 1)) = 0
         _PaneRoof ("Ceiling (0 is open to the sky)", Range(0, 1)) = 1
+
+        [Header(The Inside Of A Pipe)]
+        _PipeDirection ("Pipe Runs Toward", Vector) = (-0.6, 0.1, 0.7, 0)
+        _PipeStrength ("Pipe Strength", Range(0, 3)) = 0
+        _PipeRings ("Rings To A Radius", Range(0.1, 8)) = 2.5
+        _PipeStaves ("Staves Round", Range(1, 40)) = 16
+        _PipeBond ("Laid Like Brick", Range(0, 1)) = 0
+        _PipeTwist ("Rifling", Range(-4, 4)) = 0
+        _PipeRibs ("Ribs", Range(0, 1)) = 0
+        _PipeRough ("Rough", Range(0, 2)) = 0.4
+        _PipeSeams ("Seams", Range(0, 2)) = 1
+        _PipeLong ("Length (in its radii)", Range(1.5, 20)) = 7
+        _PipeWarm ("Warm Light At The Far End", Range(0, 1)) = 0
+        _PipeWater ("Water Level Below The Middle (1 is dry)", Range(0.1, 1)) = 1
 
         [Header(Rings Of Light)]
         _HaloDirection ("Rings Centre Direction", Vector) = (0.4, 0.5, 0.75, 0)
@@ -387,6 +401,18 @@ Shader "CosmicShore/HyperSeaSkybox"
     float _GrassSeed;
     float4 _CloudDirection;
     float4 _WheelDirection;
+    float _PipeStrength;
+    float _PipeRings;
+    float _PipeStaves;
+    float _PipeBond;
+    float _PipeTwist;
+    float _PipeRibs;
+    float _PipeRough;
+    float _PipeSeams;
+    float _PipeLong;
+    float _PipeWarm;
+    float _PipeWater;
+    float4 _PipeDirection;
     float _PaneStrength;
     float _PaneCount;
     float _PaneRise;
@@ -1851,6 +1877,60 @@ Shader "CosmicShore/HyperSeaSkybox"
     }
 
     // ================================================================
+    // THE INSIDE OF A PIPE
+    // A round passage seen from its middle: brick, staves, rings, ribs or bare earth, dry or with water lying in it, straight or rifled.
+    // The far sky shows at both ends. rgb is its light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    half4 computePipe(float3 dir)
+    {
+        if (_PipeStrength < 0.001) return half4(0.0, 0.0, 0.0, 1.0);
+        float3 axis = normalize(_PipeDirection.xyz);
+        float3 beside = normalize(cross(axis, abs(axis.y) < 0.9 ? float3(0.0, 1.0, 0.0) : float3(1.0, 0.0, 0.0)));
+        float3 over = cross(beside, axis);
+        float c = dot(dir, axis);
+        float s = sqrt(max(1.0 - c * c, 1e-6));
+        // How far along the wall is, in the pipe's own radii, and where round it
+        float z = c / s;
+        float px = dot(dir, beside) / s;
+        float py = dot(dir, over) / s;
+        // Water lying in the bottom shows the roof again
+        float wet = py < -_PipeWater && _PipeWater < 0.999 ? 1.0 : 0.0;
+        float brim = _PipeWater < 0.999 ? exp(-abs(py + _PipeWater) / 0.006) : 0.0;
+        float down = _PipeWater / max(-py, 1e-3);
+        float ripple = wet > 0.5 ? valueNoise(float3(px * down * 5.0, z * down * 2.2, 3.0)) - 0.5 : 0.0;
+        if (wet > 0.5) py = -2.0 * _PipeWater - py + 0.10 * ripple;
+        float many = floor(_PipeStaves + 0.5);
+        float v = z * _PipeRings;
+        float row = floor(v);
+        float u = (atan2(px, py + 1e-6) / 6.2831853 + 0.5) * many + 0.5 * _PipeBond * (row - 2.0 * floor(row * 0.5)) + _PipeTwist * z;
+        u -= many * floor(u / many);
+        // An angle on the wall shrinks so with distance
+        float close = 1.0 / (1.0 + z * z);
+        float keep = exp(-abs(z) * _PipeRings * 0.10);
+        float ring = abs(v - floor(v + 0.5)) / _PipeRings * close;
+        float stave = abs(u - floor(u + 0.5)) / many * 6.2831853 * s;
+        float seam = exp(-ring / 0.0022) * keep + (many > 1.5 ? 0.8 * exp(-stave / 0.0022) * (0.25 + 0.75 * exp(-abs(z) * 0.25)) : 0.0);
+        float tone = 0.5 + (hash31(float3(floor(u), row, 5.0)) - 0.5) * keep;
+        float swell = 0.5 - 0.5 * cos((v - floor(v + 0.5)) * 6.2831853);
+        swell = 1.0 + _PipeRibs * (swell * swell * 1.6 - 0.8) * keep;
+        float rough = valueNoise(float3(px * 3.0, py * 3.0, z * 1.6)) * 0.6 + valueNoise(float3(px * 9.0, py * 9.0, z * 4.5)) * 0.4;
+        rough = max(1.0 + _PipeRough * (rough - 0.5) * 2.4 * exp(-abs(z) * 0.10), 0.0);
+        // The light that comes in at its two ends
+        float far = exp(-max(_PipeLong - z, 0.0) * 4.5 / _PipeLong);
+        float back = exp(-max(_PipeLong + z, 0.0) * 4.5 / _PipeLong);
+        float glow = 0.020 + 0.022 * exp(-z * z * 0.6);
+        float cool = (glow * (0.2 + 1.6 * tone) + (0.26 * far + 0.12 * back) * (0.6 + 0.8 * tone)) * swell * rough
+                   + 0.34 * _PipeSeams * seam * (0.35 + far + 0.5 * exp(-z * z * 0.25));
+        float warm = _PipeWarm * (0.34 * far * far * rough * swell * (0.6 + 0.8 * tone) + 0.10 * exp(-max(_PipeLong - z, 0.0) * 0.16) * seam * _PipeSeams);
+        float dim = 1.0 - wet * (0.45 + 0.25 * exp(-abs(z * down)));
+        cool = cool * dim + 0.30 * brim * (0.3 + 0.7 * close) + wet * smoothstep(0.10, 0.34, ripple) * (0.03 + 0.30 * far);
+        warm *= dim;
+        float open = smoothstep(_PipeLong - 0.15, _PipeLong + 0.15, abs(z));
+        return half4((_CellOverlayColor.rgb * cool + _CoreColor.rgb * warm) * (_PipeStrength * (1.0 - open)), 1.0 + (open - 1.0) * saturate(_PipeStrength));
+    }
+
+    // ================================================================
     // SHARED FRAGMENT
     // ================================================================
 
@@ -1897,7 +1977,7 @@ Shader "CosmicShore/HyperSeaSkybox"
         half4 sisters = computeSisters(dir);
         color = color * sisters.w + sisters.rgb;
 
-        // 13. Rings of light, one near world, the far hills, then clouds, the sea, the rooftops, the trunks, the rock, a room's windows, arches, shelves, wheels, tall grass, a tent and a stage's curtains, each before the last - only in a cell's own sky
+        // 13. Rings of light, one near world, the far hills, then clouds, the sea, the rooftops, the trunks, the rock, a room's windows, a pipe, arches, shelves, wheels, tall grass, a tent and a stage's curtains, each before the last - only in a cell's own sky
         color += computeHalos(dir);
         half4 globe = computeGlobe(dir);
         color = color * globe.w + globe.rgb;
@@ -1915,6 +1995,8 @@ Shader "CosmicShore/HyperSeaSkybox"
         color = color * rock.w + rock.rgb;
         half4 panes = computePanes(dir);
         color = color * panes.w + panes.rgb;
+        half4 pipe = computePipe(dir);
+        color = color * pipe.w + pipe.rgb;
         half4 arches = computeArches(dir);
         color = color * arches.w + arches.rgb;
         half4 shelves = computeShelves(dir);

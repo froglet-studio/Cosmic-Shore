@@ -297,6 +297,26 @@ SKIES.update({
     "Lanternroom": {**SKIES["Heavysea"], "_PaneStrength": 1.0, "_PaneCount": 14.0, "_PaneRise": 1.6, "_PaneWidth": 0.94, "_PaneTall": 0.94, "_PaneBars": 2.0, "_PanePaper": 0.0, "_PaneHeight": -0.45},
 })
 
+# ---- inside something round, and the way out of it ----
+SKIES.update({
+    # a brick drain with a foot of water in it
+    "Culvert": {**ALONE, "_PipeStrength": 1.0, "_PipeRings": 3.5, "_PipeStaves": 26.0, "_PipeBond": 1.0, "_PipeWater": 0.55, "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # the inside of a barrel with the end knocked out
+    "Barrel": {**ALONE, "_PipeStrength": 1.0, "_PipeRings": 0.45, "_PipeStaves": 22.0, "_PipeRough": 0.7, "_PipeLong": 3.0, "_PipeWarm": 0.35, "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # on the way down
+    "Gullet": {**ALONE, "_PipeStrength": 1.0, "_PipeRings": 1.6, "_PipeStaves": 1.0, "_PipeRibs": 0.9, "_PipeRough": 0.9, "_PipeSeams": 0.0, "_PipeLong": 9.0, "_PipeWarm": 0.7},
+    # a hole that somebody dug with their feet
+    "Burrow": {**ALONE, "_PipeStrength": 1.0, "_PipeRings": 0.7, "_PipeStaves": 1.0, "_PipeRibs": 0.2, "_PipeRough": 1.6, "_PipeSeams": 0.0, "_PipeLong": 5.0, "_PipeWarm": 0.2, "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # iron rings bolted together, and a light coming
+    "Tube": {**ALONE, "_PipeStrength": 1.0, "_PipeRings": 1.6, "_PipeStaves": 8.0, "_PipeRibs": 0.5, "_PipeRough": 0.15, "_PipeLong": 14.0, "_PipeWarm": 0.9},
+    # looking out along a gun
+    "Rifling": {**ALONE, "_PipeStrength": 1.0, "_PipeRings": 0.2, "_PipeStaves": 9.0, "_PipeTwist": 1.6, "_PipeRough": 0.3, "_PipeLong": 12.0, "_PipeWarm": 0.3},
+    # a brick shaft with a round piece of night at the top
+    "Wellshaft": {**ALONE, "_PipeStrength": 1.0, "_PipeRings": 4.0, "_PipeStaves": 20.0, "_PipeBond": 1.0, "_PipeRough": 0.6, "_PipeLong": 4.5, "_PipeDirection": (0.12, 1.0, 0.08), "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # a hollow tree
+    "Hollowtree": {**ALONE, "_PipeStrength": 1.0, "_PipeRings": 0.3, "_PipeStaves": 34.0, "_PipeTwist": 0.5, "_PipeRough": 1.5, "_PipeSeams": 0.6, "_PipeLong": 4.0, "_PipeWarm": 0.25, "_PipeDirection": (-0.1, 1.0, 0.15), "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+})
+
 
 def material(text, name, sky):
     """The shared sky's .mat with this sky's numbers in it."""

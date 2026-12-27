@@ -389,7 +389,7 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Bloodstream | plasma and red cells | Drop, one in 2 a Corpuscle |
 | Fireworks | sparks and rockets | Spark, one in 5 a Skyrocket |
 | Schoolroom | shavings and pencils | Shaving, one in 4 a Pencil |
-| Pantry | crumbs and mice | Grain, one in 5 a Mouse |
+| Crumbs | crumbs and mice | Grain, one in 5 a Mouse |
 | Roost | splinters and bats | Splinter, one in 4 a Bat |
 | Linen | petals and clothes pegs | Petal, one in 4 a Peg |
 | Joinery | shavings and nails | Shaving, one in 3 a Nail |
@@ -509,6 +509,14 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Attic | round windows and old paper | puppets, paints, dolls, things put away |
 | Winterroom | mountains, from indoors | huts, kitchens, workshops |
 | Lanternroom | glass all round, over a bad sea | lighthouses, signal boxes, gales |
+| Culvert | a round brick drain with water lying in it | sewers, cisterns, plug holes |
+| Barrel | staves, and the end knocked out | casks, tubs, saunas |
+| Gullet | ribbed walls going down to a light | throats, veins, windpipes, ears |
+| Burrow | bare earth, a way out at each end | warrens, setts, tunnels dug by hand |
+| Tube | bolted iron rings, and a light coming | railways, boring machines, wind tunnels, tubas |
+| Rifling | grooves turning as they go | cannon, corkscrews, taps, trumpets |
+| Wellshaft | a brick shaft, the night at the top | wells, silos, mines, anything at the bottom |
+| Hollowtree | the inside of an old tree | hollow logs, woodpiles, nests in trunks |
 
 **The last fourteen are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
 (`HyperSeaSkybox.shader`, 2026-12-26). Each is one `_...Strength` number, 0 in the shared sky, so nothing else in the game changed:
@@ -530,6 +538,9 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A room is a frame for another sky.** The windows (`_Pane...`: square, arched or round, curtained or bare, up to six storeys) are clear, so any far sky
   stands behind them: the sea, a wood, a town, mountains, a moon. Two parts that were each worn out make a new place together. Never wear the
   Casements or Columns walls in front of one, and set a moon low, or a curtain hides it, 2026-12-27.
+- **A pipe gives a sky two ends.** The passage (`_Pipe...`) has real depth: rings crowd together toward a small round piece of far sky, so a pilot always
+  knows which way is out. One part makes brick, staves, iron, flesh, earth, a gun and a hollow tree, by how it is ringed, ribbed and roughened;
+  stood upright it is a well, 2026-12-27.
 - **Scale tells you how big you are.** Grass (`_Grass...`) higher than the cell makes a beetle of the pilot; cloud tops (`_Cloud...`)
   below the horizon make a bird of them; a wheel (`_Wheel...`) wider than the view puts them inside the watch, 2026-12-26.
 - **A generic wall is a wall nobody chose.** Ask what would hang on the walls of this place (washing, ladders, fiddles, horseshoes) and draw that
