@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Moved a Bit in the Spring, From the Top, and This Time Run, It Has Got to Go Where the River Is Blue, Nobody Has Been Cold Since April, How Much Do You Need, and Is It for the Sea, Mind the Wet Paint, and the Whale** (2026-12-25), six cells:
+
+- **It Moved a Bit in the Spring**: A traffic jam that has gone on so long that it is a town. There are beans on the roofs of the buses, a school in a lorry, a chimney on the blue car and a washing line between every pair of lamps. Nobody remembers where it was going. At the very front there is somebody looking for some keys, and the road ahead is empty.
+- **From the Top, and This Time Run**: A town where the end of the world is practised every Thursday. The comet is made of boxes, eleven people let it down from the church on a rope, and everybody runs about. Somebody on a stepladder with a horn says it was not frightened enough. Afterwards there is tea. High up behind it all there is a second light, a small one, and nobody has asked who is holding that.
+- **It Has Got to Go Where the River Is Blue**: A map on a table as big as a field, and the country that has to be made to match it. The pen is as long as a street and takes a crowd to move. A sneeze is a lake, the fold down the middle is a ridge that nobody can plough, and where a cat walked over the paper there are five hills.
+- **Nobody Has Been Cold Since April**: The world is a jumper, and it has been worn a great deal. There are three holes in it and you can see the core through them. A very large aunt is darning the first in the wrong colour. One end has come loose, and a cat has it, and it is going round the back. The villages are among the bobbles.
+- **How Much Do You Need, and Is It for the Sea**: A yard where the horizon is kept in rolls and cut to length. The hilly sort is being unrolled along the floor, with the huts still on it, and the rest stand on end like a wood. On the side of the world there is an end of a mountain going cheap, but it has a train on it.
+- **Mind the Wet Paint, and the Whale**: The sea has been let out so that the bottom can be painted, and it is always the same blue. A line of painters goes right across the world with rollers. The boats have all sat down on their sides, the fish are waiting in buckets, and the whale has been given a chair.
+
 **This Way Up, It Will Not Say Where It Lives, Leave Some for the Seagulls, Mind the Top One, It Creaks, That One Has Been Here Since Tuesday, Could You Pass That Up, Please** (2026-12-25), six cells:
 
 - **This Way Up**: A desert with nothing under it but a floor. The dunes hang down from the sky, ridge after ridge, and the pyramids hang from the dunes. Thirteen camels go along underneath and look at their feet. Every post has an arrow on it, and the sun has been put down the well to keep it safe.

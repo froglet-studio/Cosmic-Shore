@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Moved a Bit in the Spring, From the Top, and This Time Run, It Has Got to Go Where the River Is Blue, Nobody Has Been Cold Since April, How Much Do You Need, and Is It for the Sea, Mind the Wet Paint, and the Whale (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Moved a Bit in the Spring, From the Top, and This Time Run, It Has Got to Go Where the River Is Blue, Nobody Has Been Cold Since April, How Much Do You Need, and Is It for the Sea, Mind the Wet Paint, and the Whale". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Moved a Bit in the Spring**: Fly over the roofs from the back to the front, under the washing, and then on along the empty road.
+2. **From the Top, and This Time Run**: Fly down the rope, round the comet, and along the street with everybody running.
+3. **It Has Got to Go Where the River Is Blue**: Fly past the pen and between the cat and the ink, then over the edge of the table and round to the country underneath.
+4. **Nobody Has Been Cold Since April**: Fly in at one elbow, along between the wool and the core, and out at another.
+5. **How Much Do You Need, and Is It for the Sea**: Fly along the strip that is being cut, in among the rolls, then over the brass ruler to the mountain.
+6. **Mind the Wet Paint, and the Whale**: Fly down from the harbour wall, along the line of painters, and out over the sand under the boats.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 This Way Up, It Will Not Say Where It Lives, Leave Some for the Seagulls, Mind the Top One, It Creaks, That One Has Been Here Since Tuesday, Could You Pass That Up, Please (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "This Way Up, It Will Not Say Where It Lives, Leave Some for the Seagulls, Mind the Top One, It Creaks, That One Has Been Here Since Tuesday, Could You Pass That Up, Please". Never run in Unity. Toy Box, Cell Selector.
