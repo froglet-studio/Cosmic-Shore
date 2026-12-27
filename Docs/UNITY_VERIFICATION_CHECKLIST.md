@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 All of It Is In Here Somewhere, It Used Our One, The Next Train Is Above You, Those Are Somebody's Feet, You Can Feel It in Your Teeth, It Has Got to the Good Bit (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "All of It Is In Here Somewhere, It Used Our One, The Next Train Is Above You, Those Are Somebody's Feet, You Can Feel It in Your Teeth, It Has Got to the Good Bit". Never run in Unity. Toy Box, Cell Selector.
+
+1. **All of It Is In Here Somewhere**: Round between the folds, past the owls in the order they are going to happen, and leave the string alone.
+2. **It Used Our One**: Along the ring road the way it goes now, quietly, and slow down for the eggs.
+3. **The Next Train Is Above You**: Follow any line and you will be back by teatime, and wave when you go over.
+4. **Those Are Somebody's Feet**: Under the ice, following the scratches, and mind the chandelier, it is on the way up.
+5. **You Can Feel It in Your Teeth**: Out from the dent ring by ring and round to the back, and do not ask him anything.
+6. **It Has Got to the Good Bit**: Round and up with the pages in the order it reads them, and keep your voice down.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Up a Bit From the Doorstep, It Is Only Another Four Hundred, Whose Is the Red One, There Is a Gap by the Bins, It Goes Up Here, He Went Up for a Thursday (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Up a Bit From the Doorstep, It Is Only Another Four Hundred, Whose Is the Red One, There Is a Gap by the Bins, It Goes Up Here, He Went Up for a Thursday". Never run in Unity. Toy Box, Cell Selector.

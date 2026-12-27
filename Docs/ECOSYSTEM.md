@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**All of It Is In Here Somewhere, It Used Our One, The Next Train Is Above You, Those Are Somebody's Feet, You Can Feel It in Your Teeth, It Has Got to the Good Bit** (2026-12-25), six cells:
+
+- **All of It Is In Here Somewhere**: There are the branches, all folded, with the leaves in packets. There are nine hundred years of owls. Nobody has got the instructions. It is only waiting for a wet Thursday.
+- **It Used Our One**: It came for the ring road first. It has bent the bypass round nicely and put the high street in the bottom to be soft. There are three eggs. Everybody is being very quiet, and getting to work the long way.
+- **The Next Train Is Above You**: The line was laid in a hurry and it was laid on the inside. The station clock is on the floor of the sky. You can wave to yourself. The buffet trolley only gets loose once a day.
+- **Those Are Somebody's Feet**: Up there they are going round and round, and down here you dance to where the scratches go. The chandelier grows up out of the floor. When somebody falls over the whole band stops.
+- **You Can Feel It in Your Teeth**: It goes round and round in rings. Somebody hit it to see. The dust is standing up in patterns. The man with the stick has put it behind his back.
+- **It Has Got to the Good Bit**: It has been standing in the same field since Monday. All the pages go round and it reads them as they come by. The librarian is in the middle, where it is quiet, stamping things.
+
 **It Is Up a Bit From the Doorstep, It Is Only Another Four Hundred, Whose Is the Red One, There Is a Gap by the Bins, It Goes Up Here, He Went Up for a Thursday** (2026-12-25), six cells:
 
 - **It Is Up a Bit From the Doorstep**: They built it when the clouds were low and then the clouds went up. The front doors are at the bottom. You go home with a rope. Everybody downstairs has learned to walk with an umbrella up.
