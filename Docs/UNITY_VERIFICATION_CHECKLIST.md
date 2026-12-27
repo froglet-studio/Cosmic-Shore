@@ -68,10 +68,8 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 ### 🔴 Pod Hunt AI search (`claude/ai-train-podhunt-1227`, 2026-12-27, Yash) — NOT FLOWN, NOTHING TUNED
 
 `podhunt_search.py` and the `--difficulty` option of `podhunt_judge.py` are new; `PodHuntSettings.asset` is unchanged.
-Two headless matches were started (shipped ladder, Legendary, I1 and I2, seed 1) and neither reached the match: the
-Amoebius player ran out of memory or stalled loading `Menu_Main` on a 16 GB machine (PODHUNT.md, "AI (step 3)").
-- [ ] On a 32 GB machine, fly the baseline with the commands in PODHUNT.md and check that a match row shows blasts,
-      petals and a time to win.
+Headless (Amoebius) only the shipped baseline flew: Legendary, I1-I4, seed 1, 120 s, 0.125-0.875 blasts a seat a
+minute, no petals taken, no winner (PODHUNT.md, "AI (step 3)"). No candidate was scored.
 - [ ] In Unity: Pod Hunt, Orcas 2v2 with AI seats at Legendary, I1 and I4: the AI helms hunt and score (the shipped
       ladder has never been measured).
 

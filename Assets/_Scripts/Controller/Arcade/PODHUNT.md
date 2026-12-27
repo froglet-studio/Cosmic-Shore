@@ -45,12 +45,12 @@ human weighted by `aiHumanFocus`), swung 35 degrees to one side, at the rung's `
 under `aiRefuelBelowMissiles` it flies to the nearest omni crystal instead. Its ladders key on the seat's AI
 difficulty, never the intensity.
 
-## AI (step 3), 2026-12-27: the search is built, no match was flown
+## AI (step 3), 2026-12-27: the search is built, the shipped baseline is measured, nothing is tuned
 
 Elemental loop step 3 for the Orca's Charge (AI plan step `charge-arcade`), in Yash's session, on a hard clock
 (about 40 minutes). Mode settings only: no Orca file is read or changed by the search. **Nothing was written into
-`PodHuntSettings.asset`: the shipped ladder stands, untested.** No match finished, so there is no shipped-against-winner
-table, and step 3 is not marked `built`.
+`PodHuntSettings.asset`: the shipped ladder stands.** Only the shipped baseline was flown (one seed), no candidate, so
+there is no shipped-against-winner table, and step 3 is not marked `built`.
 
 **The judge.** Amoebius headless, the race judge's combat path (`"mode": "PodHunt"`), four Orcas 2v2 (Jade against
 Ruby), every seat the mode's own helm at one AI level. `podhunt_judge.py` now passes the AI level (`--difficulty`,
@@ -62,7 +62,22 @@ logs petals taken a seat a minute (SILENCE.md section 6) and the time to win. A 
 `aiShelfLoopRadius` and `aiShelfLoopPoints` are scalars; `aiHumanFocus` is left alone. `{}` is the shipped asset. Every
 match is appended to the log as it lands.
 
-**What ran** (a 4-core, 16 GB cloud machine, one player process at a time, engine built from this branch):
+**The shipped baseline** (Legendary, Orcas 2v2, seed 1, 120 s matches, one process a match, with
+`DOTNET_GCHeapHardLimitPercent=5A DOTNET_GCConserveMemory=7 DOTNET_gcConcurrent=0`, the settings a sibling session
+found; no out-of-memory, menu at about 175 s wall, 258-319 s wall a match):
+
+| Rung | Outcome | Blasts by seat (Jade, Ruby, Jade, Ruby) | Blasts a seat a minute | Petals a seat a minute |
+|---|---|---|---|---|
+| I1 | no winner in 120 s | 0, 0, 0, 1 | 0.125 | 0 |
+| I2 | no winner in 120 s | 1, 4, 1, 1 | 0.875 | 0 |
+| I3 | no winner in 120 s | 0, 3, 0, 1 | 0.5 | 0 |
+| I4 | no winner in 120 s | 0, 0, 1, 0 | 0.125 | 0 |
+
+Fitness 0.469 (mean 0.406 + half the worst rung 0.125). At these rates a domain needs far longer than 120 s to reach
+the target of 15, so no time to win is measured, and the AI helms take no petals at all. One seed: the seed-to-seed
+swing is not known.
+
+**The first three runs, before those settings** (a 4-core, 16 GB cloud machine, one player process at a time, engine built from this branch):
 
 | Run | Rung | Seed | Result | Wall |
 |---|---|---|---|---|
@@ -72,7 +87,7 @@ match is appended to the log as it lands.
 
 A longer process limit alone does not fix it on 16 GB: the third run had the time and still ran out of memory.
 
-Matches flown to an end: **0**. Candidates scored: **0**. The player builds in under a minute; it is the menu load that
+None of these three reached the match. The player builds in under a minute; it is the menu load that
 does not fit this machine (the process alone takes 10.6 GB of the 16 GB, with no swap).
 
 **The likely cause, measured by the parent session, not here:** on today's `Ys-work` the menu load parses the whole
@@ -91,6 +106,7 @@ that load is cut, give the process time with `--limit 600` (1,440 s a process).
 
 ```
 export DOTNET_ROOT=$HOME/.dotnet10 PATH=$HOME/.dotnet10:$PATH REGATTA_JUDGE_BIN=/tmp/judge-bin REGATTA_JUDGE_WORKERS=1
+export DOTNET_GCHeapHardLimitPercent=5A DOTNET_GCConserveMemory=7 DOTNET_gcConcurrent=0
 echo '[{}, {"aiScanRange": 2000}, {"aiStandoff": 120}, {"aiScanRange": 2000, "aiStandoff": 120}]' > c.json
 python3 Tools/Compute/evaluators/podhunt_search.py --candidates c.json --log s.jsonl --seeds 1,2 --limit 600
 python3 Tools/Compute/evaluators/podhunt_search.py --walk 12 --log s.jsonl --seeds 1,2 --limit 600
@@ -99,10 +115,9 @@ python3 Tools/Compute/evaluators/podhunt_search.py --report s.jsonl
 
 **Not done**
 
-- The baseline (shipped ladder, Legendary, I1-I4), the search, the confirm on fresh seeds and the negative control:
-  none ran to a result.
-- `podhunt_search.py` has not scored a finished match: its match rows, fitness and report were exercised only on
-  "no-result" rows. Read the first real row before trusting the table.
+- The search, the confirm on fresh seeds and the negative control: not run. The baseline is one seed.
+- No match ran to a winner, so the time to win is not measured (fly `--limit 600` or more for that).
+- The walk (`--walk`) has not been run.
 - Whether the levels order Easy < Medium < Hard < Legendary is not measured.
 - The out-of-memory failure in `SceneInstantiator` on `Menu_Main` is not diagnosed (one run threw it, the next did not
   and stalled instead).
