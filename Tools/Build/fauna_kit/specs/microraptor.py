@@ -74,6 +74,9 @@ for k in range(N):          # solid, or it is under a pixel wide in the game (vi
         K.fill(outline, limbs, membranes, prisms)
 prisms.append(K.sting(tail, -LONG - 56.6, 4.8))
 SKIN = ["Lamp{k}", "Hook{k}_0", "Hook{k}_1"] + [f"ForeQuill{{k}}_{j}" for j in range(6)] + [f"HindQuill{{k}}_{j}" for j in range(4)]
+
+K.stout_all(["Fore#", "Hind#"], limbs, membranes, N, (1.8, 1.2), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "four wings is two more than you were ready for.", grow=[("stream", "Fore{k}", 0.97, (0.5, 0.0, -1.0), 24.0)]),
     "Charge": K.form(limbs, N, "it lands on things. That is the whole plan.", grow=[("blade", "Side{k}", 0.4, (1.0, 0.0, -0.3), 5.0)], thorns=["Fore{k}"], bare=SKIN),

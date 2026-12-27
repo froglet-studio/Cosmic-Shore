@@ -51,6 +51,7 @@ prisms += K.plates(tail, (0.07, 0.25, 0.43, 0.61, 0.79), (2.4, 2.4, 4.4))
 needle = K.grown("Needle", "Tail", [[0, 0, -66.0], [0, 0, -69.0], [0, 0, -73.0]], girth=(0.4, 0.15), design="whip", sway={"dir": [1, 0, 0], "amp": 2.6, "waves": 0.2})
 prisms.append(K.sting(needle, -72.0, 6.5))
 
+K.stout_all(["Arm#", "Limb#"], limbs, membranes, N, (2.0, 1.3), every=8.0, light=True)          # wide enough to see in the game
 
 FORMS = {
     "Time": K.form(limbs, N, "the sand runner: ribbons off its hind legs.",

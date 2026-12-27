@@ -67,6 +67,9 @@ for k in range(N):          # solid, or it is under a pixel wide in the game (vi
         K.fill(outline, limbs, membranes, prisms)
 prisms.append(K.sting(tail, -LONG - 59.6, 5.0))
 SKIN = ["Lamp{k}"] + [f"Band{{k}}_{j}" for j in range(5)]
+
+K.stout_all(["Snout#", "Side#"], limbs, membranes, N, (1.8, 1.2), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "one sideways flick, and the fish is already gone.", grow=[("stream", "Hind{k}", 0.45, (0.5, 0.0, -1.0), 30.0)]),
     "Charge": K.form(limbs, N, "every tooth of a very long comb.", grow=[("blade", "Side{k}", 0.4, (1.0, 0.0, -0.3), 6.0)], thorns=["Fore{k}"], bare=SKIN),

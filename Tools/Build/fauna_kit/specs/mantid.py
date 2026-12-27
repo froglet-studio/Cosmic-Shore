@@ -56,6 +56,9 @@ prisms += K.plates(core, (0.16, 0.30, 0.54, 0.70, 0.86), (0.7, 3.4, 5.4))
 prisms.append(K.sting(pith, -LONG - 14.6, 6.0))
 SPINES = [f"Spine{{k}}_{j}" for j in range(5)]
 K.stout_all(["Stride#_#", "Knife#"], limbs, membranes, N, (1.8, 1.2), every=6.0)          # wide enough to see in the game
+
+K.stout_all(["Fold#", "Feeler#"], limbs, membranes, N, (1.8, 1.2), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "already struck: ribbons where the wings were.", grow=[("stream", "Case{k}", 0.96, (0.7, 0.0, -1.0), 40.0)]),
     "Charge": K.form(limbs, N, "all edge.", grow=[("blade", "Case{k}", 0.3, (1.0, 0.2, -0.4), 24.0)], thorns=["Stride{k}_1"], bare=["Feeler{k}", "Seam{k}", "Keel{k}", "Stride{k}_0"] + SPINES),

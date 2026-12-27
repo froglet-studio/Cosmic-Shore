@@ -76,6 +76,9 @@ for k, a in enumerate(K.angles(N)):
 membranes += [K.web("Side0", "Side1", 2), K.web("Cap0", "Cap1", 2)]
 prisms.append(K.sting(tail, -LONG - 83.6, 5.0))
 SKIN = ["Lamp{k}"] + [f"Flag{{k}}_{j}" for j in range(16)]
+
+K.stout_all(["Streamer#"], limbs, membranes, N, (1.8, 1.2), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "the bird has landed. The streamers have not.", grow=[("stream", "Sail{k}", 0.8, (0.5, 0.0, -1.0), 12.0)]),
     "Charge": K.form(limbs, N, "a small bird with two long whips.", grow=[("blade", "Side{k}", 0.4, (1.0, 0.0, -0.3), 4.0)], thorns=["Sail{k}"], bare=SKIN),

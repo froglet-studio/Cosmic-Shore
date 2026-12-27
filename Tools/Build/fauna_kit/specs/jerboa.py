@@ -51,6 +51,9 @@ membranes += [K.web("Cheek0", "Cheek1", 6), K.web("Keel0", "Flank0", 3), K.web("
 prisms += K.plates(tail, (0.32, 0.64), (0.5, 1.5, 4.0))
 prisms.append(K.sting(tip, -109.6, 5.0))
 K.stout_all(["Shin#", "Thigh#"], limbs, membranes, N, (1.2, 1.0), every=6.0)          # wide enough to see in the game
+
+K.stout_all(["Sole#", "Toe#"], limbs, membranes, N, (1.8, 1.2), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "the long leap: ribbons off its hind feet.", grow=[("stream", "Sole{k}", 0.96, (0.7, -0.2, -1.0), 38.0)]),
     "Charge": K.form(limbs, N, "a kick with a blade in it.", grow=[("blade", "Thigh{k}", 0.96, (0.9, 0.2, 0.7), 32.0)], thorns=["Lobe{k}"]),

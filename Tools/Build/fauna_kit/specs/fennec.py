@@ -47,6 +47,9 @@ membranes += [K.web("Side0", "Keel0", 3), K.web("Keel0", "Side1", 3), K.web("Sid
 prisms += K.plates(core, (0.26, 0.46, 0.66, 0.86), (0.7, 3.4, 5.0))
 prisms.append(K.sting(pith, -LONG - 49.6, 6.0))
 TUFTS = [f"Tuft{{k}}_{j}" for j in range(4)]
+
+K.stout_all(["Stride#_#"], limbs, membranes, N, (2.2, 1.4), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "mid-bound: a ribbon off each ear.", grow=[("stream", "Dish{k}", 0.96, (0.8, 0.0, -0.8), 40.0)]),
     "Charge": K.form(limbs, N, "every hair up.", grow=[("blade", "Side{k}", 0.6, (1.0, 0.2, -0.3), 22.0)], thorns=["Brush{k}"], bare=["Keel{k}"] + TUFTS),

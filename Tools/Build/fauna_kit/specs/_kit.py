@@ -218,9 +218,10 @@ def fill(name, limbs, membranes, prisms=(), across=3, every=2.6):
     return whole, other
 
 
-def stout(names, limbs, membranes, a, wide=(5.0, 3.2), every=3.4):
+def stout(names, limbs, membranes, a, wide=(5.0, 3.2), every=3.4, light=False):
     """Give legs that are drawn as one line some width: each gets a twin beside it, `wide` away at the top and at the foot,
-    in the plane the animal is drawn in (`a`: its angle), and a web between. The leg itself does not move, nor what sits on it."""
+    in the plane the animal is drawn in (`a`: its angle), and a web between. The leg itself does not move, nor what sits on it.
+    `light` makes the twin a bare edge, without barbs and with half the points: for a body near the vertex limit."""
     out = polar(1.0, a + math.pi / 2, 0.0)
     for name in names:
         leg = find(limbs, name)
@@ -232,11 +233,13 @@ def stout(names, limbs, membranes, a, wide=(5.0, 3.2), every=3.4):
             w = wide[0] + (wide[1] - wide[0]) * i / (len(path) - 1)
             twin.append([round(path[i][c] + d[c] / size * w, 6) for c in range(3)])
         other = dict(leg, name=name + "In", parent=name, path=twin, to=list(twin[-1]), filled=True)
+        if light:
+            other.update(barbs=False, section=2, step=round((leg.get("step") or 2.4) * 1.8, 3))
         limbs.insert(next(i for i, s in enumerate(limbs) if s is leg) + 1, other)
         membranes.append(web(leg, other, 2, every=every))
 
 
-def stout_all(families, limbs, membranes, n, wide=(1.4, 1.0), every=5.0):
+def stout_all(families, limbs, membranes, n, wide=(1.4, 1.0), every=5.0, light=False):
     """`stout` for every limb of a family, each in its own half of the body: "Stilt#_#" is all the stilts. A limb that is one
     bare line is under a pixel wide in the game, so a spider was a dot without legs. No limb and no prism moves."""
     for family in families:
@@ -244,7 +247,7 @@ def stout_all(families, limbs, membranes, n, wide=(1.4, 1.0), every=5.0):
         if not names or len(names) % n:
             raise ValueError(f"{family}: {len(names)} limbs do not share out over {n} halves")
         for i, name in enumerate(names):
-            stout([name], limbs, membranes, angles(n)[i * n // len(names)], wide, every)
+            stout([name], limbs, membranes, angles(n)[i * n // len(names)], wide, every, light)
             find(limbs, name + "In")["shell"] = True      # the strip is part of its limb: it must not count as a limb the attack whips
 
 
