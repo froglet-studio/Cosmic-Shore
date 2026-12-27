@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 We Do Not Do Refunds on Moons, Has Anybody Got the Key, It Is One of the Small Ones Again, We Had a Bungalow Yesterday, I Should Like to Take One Out, Please, It Has Only Just Got to the Bucket (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "We Do Not Do Refunds on Moons, Has Anybody Got the Key, It Is One of the Small Ones Again, We Had a Bungalow Yesterday, I Should Like to Take One Out, Please, It Has Only Just Got to the Bucket". Never run in Unity. Toy Box, Cell Selector.
+
+1. **We Do Not Do Refunds on Moons**: Down one aisle and up the next, from the thin ones to the fat ones and back to the thin ones, which takes about a month.
+2. **Has Anybody Got the Key**: Get in between two turns of the spring and follow the water in. It gets tighter, and then there is a key.
+3. **It Is One of the Small Ones Again**: Up through the hatch, along between the rafters and the bulbs, and down again through any hole that has not got a star in it.
+4. **We Had a Bungalow Yesterday**: In at the cut, along the holes, and do try not to lean on anything, it is still rising.
+5. **I Should Like to Take One Out, Please**: Once round the drawers and look into the open ones. They are all warm, and you are allowed to stop.
+6. **It Has Only Just Got to the Bucket**: Go outwards with everything else, a little faster than the bucket, and give way to the door.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Can Somebody Hold This While I Tie My Lace, That Is Not Us, That Is the Rain, Not Yet, You Will Not Need the Shoes, It Has Been About to Since March, That Was Never Yours (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Can Somebody Hold This While I Tie My Lace, That Is Not Us, That Is the Rain, Not Yet, You Will Not Need the Shoes, It Has Been About to Since March, That Was Never Yours". Never run in Unity. Toy Box, Cell Selector.

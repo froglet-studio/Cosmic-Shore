@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**We Do Not Do Refunds on Moons, Has Anybody Got the Key, It Is One of the Small Ones Again, We Had a Bungalow Yesterday, I Should Like to Take One Out, Please, It Has Only Just Got to the Bucket** (2026-12-25), six cells:
+
+- **We Do Not Do Refunds on Moons**: They are all in tissue paper with the date on. We do not do refunds on moons, says the storeman, but he will look at a chip.
+- **Has Anybody Got the Key**: The waves go up in jerks and stop to think. Has anybody got the key, says the captain, and forty people look in forty pockets.
+- **It Is One of the Small Ones Again**: There is a ladder and nine thousand sockets. It is one of the small ones again, he says, and it is always the one over Hull.
+- **We Had a Bungalow Yesterday**: Everybody has gone up two floors since breakfast. We had a bungalow yesterday, says the woman on the balcony, and holds on to the cat.
+- **I Should Like to Take One Out, Please**: There are nine thousand drawers and each of them is warm. I should like to take one out, please, she says, and it is a Tuesday by the river.
+- **It Has Only Just Got to the Bucket**: It is only a shed, but it is taking its time. After you, no, after you, say two halves of a door, and a bucket goes by.
+
 **Can Somebody Hold This While I Tie My Lace, That Is Not Us, That Is the Rain, Not Yet, You Will Not Need the Shoes, It Has Been About to Since March, That Was Never Yours** (2026-12-25), six cells:
 
 - **Can Somebody Hold This While I Tie My Lace**: It is only a slow walk but it is every day. Can somebody hold this while I tie my lace, she says, and it was dusk for a week.
