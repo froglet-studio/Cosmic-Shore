@@ -240,3 +240,8 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **A rose window** is the front of the ball: twelve spokes and twelve small rings on the ball itself in gold, glass between them in three colours, and a dark back so that the lamp does not wash it out.
 - **A tap**: a brass ball, a cross handle on a stem, a spout of five rings that comes forward and turns down, and water in rings to the floor. Write COLD on it.
 - **A square of houses** behind the core belongs on a circle of 850, starting at y -500. At 925 and -520 the first floor is already outside the cell and the whole street goes missing without a word.
+
+- **A staircase that goes anywhere**: 15 treads from 600 to 1006 out along any direction, each 7.5 lower along its own up, two rails with four posts, and a doorway with a light in it at the end.
+- **A windmill** is nine rings that get smaller, a cap, and four lattice sails of two long rods with short bars. The sails carry it; make them 300 long.
+- **A pipe that winds round the room** is three plates (floor and two sides) at each of 250 steps, with a ball riding in it at every sixth, bigger as it goes up.
+- **Ships that lean**: a hull of nine ribs of nine planks, a deck, and masts with furled sails. Two ropes to the roof show that they are aground.

@@ -200,3 +200,13 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **The world seen in a drop is upside down.** A small bright window at the top and a row of faces the other way up under it say water at once.
 - **Two of the same thing, one of them the wrong way up** (two rabbits with one plan each) is read without any words.
 - **Read the finished file of a near double, not its score.** A mine for the sky's blue scored 0.26 against one about lapis, with another joke, and still had the same lump of blue in the same dark mine. It was taken out.
+
+## Twenty-one more, nearly all places (2026-12-27, batches 434 to 447)
+
+- **Places, not faces, are the best form so far.** The core is a THING at the heart (a plug, a millstone, the moon, a signpost, a drop, a balanced stone) in one plain team with one or two bold marks on it. Nobody in the cell needs a face.
+- **One big gesture, all the way round.** Some forty flights of stairs, each with its own way up (Every Way Was Down); a ledge of children hand in hand round the stone (There Is One More Than There Was); a scaffold round the moon. If the first picture can be said in one sentence, it reads.
+- **People are seen from behind.** One big one at x 340, z 725, size 1.5, looking at the core, shows where to look. Twenty small ones at size 0.6 to 0.85 show how big it is.
+- **The front pair**: a person on one side and one object that explains the joke on the other (a clock, a brass ring, a hat stand, a deck chair).
+- **Too much of one thing is noise.** The hats on pegs were 15,277 prisms and a carpet. Half as many, a third bigger, and one team to a row, read as hats.
+- **Search again on the FINISHED files, and read each near one in full.** Three of twenty-four were doubles that the search on the first idea had let through (scores 0.17, 0.31 and 0.32), one of them the best picture of the batch. Search with the setting's own nouns (worm, tunnel, page) before drawing.
+- **An ending can be a double when the cell is not.** Change what is under the hatch, and keep the cell.

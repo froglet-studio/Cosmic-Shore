@@ -135,3 +135,7 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **A glove as a person**: a flat oval body of ten rows, four fingers of five rings each, 77 apart at the root, and a thumb. Closer than that and the fingers run together into a lump.
 - **Knitting as crossed stitches on the ball loses four in five** where they touch. A plain smooth skin with two coloured bands and a ribbed cuff reads as wool from any distance.
 - **A half shaved face**: soap as pale rings turned every way on one side, short bristles on the other, and a line down the middle. A frame of 655 by 740 round the head says mirror.
+
+- **`walker`** (a small person from the feet up, copy it from `cells/moondock.py`): legs, a coat of four rings, a head, a hat of two rings and two arms. Right from every side. Turn the way it faces to the core.
+- **Hand in hand**: join the shoulders of neighbours by a rod of three points that sags 30 in the middle, in the coat's team. Children are a coat of four rings, a big head and a bobble.
+- **People at every angle** (on stairs that have their own way up): build each from its own up and side, never from the world's.

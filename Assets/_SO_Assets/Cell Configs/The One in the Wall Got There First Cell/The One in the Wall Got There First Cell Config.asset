@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The One in the Wall Got There First Cell Config
+  m_EditorClassIdentifier:
+  CellName: The One in the Wall Got There First
+  Description: The core is the biggest piece that anybody has ever found, and you can see everybody in it. It runs through the rock in sheets, and they follow it. The only trouble is that somebody is always coming the other way. You swing, and he swings. He is left handed. They say good morning to him, because he says it to them. You get used to it. But on Friday the old foreman put his pick through the last inch, and the glass was not there any more, and a hand came out. So he shook it. It was very cold and quite polite. They have been thinking about it since. The other lot have got the same lamps and the same sandwiches, and they have dug from the other side just as far. Nobody is sure now which of them has been going home for his tea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd7e6a632292ef0bfb3897660a128ae5, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: deede0d6fcd1fd4697edfbdb578768b2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b072b0368b527703df3075017c654c2a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 117742200
+    RestlessExitVolume: 117739000
+    FrenzyEnterVolume: 117801600
+    FrenzyExitVolume: 117792000
