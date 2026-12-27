@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Would Come Out for Dinner but He Had It in There Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Would Come Out for Dinner but He Had It in There
+  Description: He went on his holidays, and it was hot, and he got in the sea. And he thought, oh, this is much better. And when he came home he was a lord, and he had a house, and it was miles from the sea, and he walked there. And he had a hut on the sand. And he stayed in until he could not feel his legs, and somebody had to go in and get him. And so he built one at home, and it was glass on the top, and the sun came in and it warmed it up. And he was in it all day. And he had got a beard, and it went down to his waist, and in the water it went everywhere. And he had his dinner in there, and it was roast veal, and it floated a bit. And people came to see him, and he was a very good talker, and they had to sit on the side. And he did not like doctors. And he did not like fires, so there was not one, and he did not like bread. And there was a little boy who walked behind him with a dry pair of trousers. And he liked everybody to have a drink of water, and if he saw you having one then he gave you a coin, and there was a man in the village who was having one every time he went past. And everybody else drank wine and got in a carriage. And he was eighty eight.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9b10c2ab6346476d59c453b736463a76, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 3a3eda96430e3c4cdb88fd478a5fad87, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a91cf3b2f57abcc1d40e5b74ac25bbb4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1ae84d71690caa04552ba8114de58516, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 71074200
+    RestlessExitVolume: 71071000
+    FrenzyEnterVolume: 71121600
+    FrenzyExitVolume: 71112000
