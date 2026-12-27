@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, There Are a Hundred and Fifty Pegs and He Is on This One to One Brush Is for the Chimney and One Is for Your Teeth (2026-12-27, `claude/forest-cells-153`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{karriwood,rimuwood,mopanewood,lodgepolewood,chiveswood,deadnettlewood,corndollywood,poinsettiawood,salwood,parasolpinewood,boabjailwood,bistortwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] There Are a Hundred and Fifty Pegs and He Is on This One: up the pegs, round and round, and say something kind on the way by.
+- [ ] The Two Fat Parrots Are Waiting for the Tree to Say When: in through the curtain, go round behind it, and be as quiet as you can.
+- [ ] It Is Too Hot for the Tree So the Tree Has Closed: in between the wings, shut or open, and round by the elephants, and it may be four.
+- [ ] She Said Not Until It Is Warm and She Has Meant It: in at a scale while it is open, and come out with the seeds.
+- [ ] The Snail Is Open for Haircuts but You Do Have to Wait: up between the pipes, round under the hats, and say that you are just looking.
+- [ ] It Looks Like a Nettle and It Would Like to Say Something: up from ring to ring, and look in at the mouths, and wait until the bee has backed out.
+- [ ] They Have Put the Spirit of the Corn on a Nail in the Hall: round inside of the plait, up to the loop, and out by the bow.
+- [ ] It Has Been Given a Drink by Everyone and It Is Drowning: in along a red leaf, once round the buttons, and if you have got a jug, keep it.
+- [ ] He Has Swept Up Every One of the Flowers but the Next: in through the ropes, round from cup to cup, and try not to knock one off.
+- [ ] The Umbrella Has No Cloth in It but It Was Kindly Meant: from wheel to wheel, in under the ribs and up through the middle, and mind the drips.
+- [ ] The Tree Was the Jail and It Let Them All Out at the Back: in at the back, once round the inside, and if you see him you have not seen it.
+- [ ] One Brush Is for the Chimney and One Is for Your Teeth: between the brushes, all along the rows, and keep your mouth shut.
+
 ## 🔴 Twelve forests, They Drove for Two Hours and They Have Got Eleven Berries to He Sent Her Some Flowers and They Are All Called William (2026-12-27, `claude/forest-cells-152`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{bilberrywood,nightshadewood,knapweedwood,oldmansbeardwood,tansywood,duckboardwood,revolvingwood,horseradishwood,valerianwood,azaleawood,bogbeanwood,sweetwilliamwood}.py`.
