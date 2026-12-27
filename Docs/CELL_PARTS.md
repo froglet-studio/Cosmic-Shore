@@ -473,6 +473,18 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Minecarts | full tubs and tired miners, on the way out | travels | mines, quarries, crystals |
 | Danse | skeletons, dancing | travels | bones, graves, dancing |
 | Orchestra | the whole orchestra in a row | still | music, halls, instruments |
+| Sleddogs | a sled, five dogs, and somebody holding on | travels round in 200 s | snow, dogs, the north |
+| Monkeyvines | monkeys going along a creeper hand over hand | travels round in 240 s | jungles, vines, figs |
+| Dinosaurs | dinosaurs on the way somewhere, the small one late | travels round in 320 s | ferns, fossils, very old things |
+| Circusparade | the circus coming in by the high street | travels round in 320 s | circuses, fairs, elephants |
+| Witches | witches on a clear night, two with cats | travels round in 220 s | the moon, midnight, bats, cats |
+| Biggerfish | six fish, each about to be eaten, and a net | travels round in 260 s | jaws, fish, being eaten |
+| Trafficjam | a traffic jam: a bus, hay, a piano on a lorry | travels round in 480 s | roads, cars, towns |
+| Cranesover | cranes going over the reeds | travels round in 260 s | lakes, reeds, birds |
+| Wagontrain | covered wagons and oxen | travels round in 480 s | deserts, plains, ropes |
+| Penguinslide | penguins sliding down to the sea | travels round in 280 s | ice, slopes, seals |
+| Chaseindoors | the cheese, the mouse, the cat, the dog and a broom | travels round in 160 s | kitchens, houses, cats and mice |
+| Shipanddolphins | a ship under full sail, and dolphins | travels round in 320 s | ships, harbours, the open sea |
 | Beanstalk | a beanstalk with somebody half way up it | still | gardens, climbing plants, tall things |
 | Fathoms | the sea from the top to the bottom | still | deep water, divers, whales |
 | Downbelow | one small house and everything under it | still | soil, caves, fossils |
