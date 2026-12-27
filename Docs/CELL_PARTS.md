@@ -1094,6 +1094,18 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Eggtimers | hourglasses, all of them running | time, sand, waiting, very old things |
 | Robots | robots waiting for the next instruction | machines, circuits, toys, cogs |
 | Curlytails | seahorses holding on | reefs, seagrass, small fish |
+| Giraffes | giraffes, who saw you some time ago | giraffes, acacias, dry country, anything tall |
+| Callboxes | telephone boxes, some with somebody in | telephones, voices, towns, waiting |
+| Nighttrain | steam trains going home | railways, tunnels, journeys, coal |
+| Tentacles | long arms out of the sea | octopuses, squid, wrecks, deep water |
+| Spooks | ghosts, not very frightening | ghosts, empty houses, lost things |
+| Cupcakes | cakes with a cherry on each | cakes, kitchens, parties, sugar |
+| Divers | divers on the ends of long pipes | sea beds, wrecks, pearls, pipes |
+| Yarnballs | balls of wool with the needles in | wool, knitting, sheep, spiders, thread |
+| Tallclocks | tall clocks, no two agreeing | clocks, waiting, old houses, cogs |
+| Umbrellas | people waiting in the rain | rain, queues, towns, weather |
+| Cowherd | cows, thinking about it | cows, milk, grass, farms |
+| Cygnets | swans on their own water | swans, ponds, rivers, eggs |
 | Blackboard | sums and drawings in chalk | puzzles, physics, chance |
 | Blueprint | a drawing office's sheet | inventions, bridges, machines, anything about to be built |
 | Circuitboard | tracks, pads and chips | computers, tape, telephones, rules that run by themselves |
@@ -1126,7 +1138,7 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A pipe gives a sky two ends.** The passage (`_Pipe...`) has real depth: rings crowd together toward a small round piece of far sky, so a pilot always
   knows which way is out. One part makes brick, staves, iron, flesh, earth, a gun and a hollow tree, by how it is ringed, ribbed and roughened;
   stood upright it is a well, 2026-12-27.
-- **A row along the horizon names the country.** Seventy-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
+- **A row along the horizon names the country.** Eighty-six outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
   a far one. An outline is read at once, from any distance, through prisms and a line wall, and says where the cell is without taking room from it. The best
   value of anything in the sky so far. To draw another, add its shape to `standShape` as distances to a few lines and ovals: ten lines, no new number,
   2026-12-27. Things a pilot could hold (a teapot, a chessman, a candle) read as well as trees do, and make the pilot small. Write a comparison and never `step()`:

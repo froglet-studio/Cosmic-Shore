@@ -156,7 +156,7 @@ SHOTS = {
     "listener": eye([460, 40, -1060], [720, -200, -360], 84),
     "garden": eye([-760, 260, -820], [180, -420, 200], 104),
 }
-PARTS = {"nucleus": "Snakecharmer", "membrane": "Knotwork", "cytoplasm": ("Petal", "even"), "sky": "Foothills"}
+PARTS = {"nucleus": "Snakecharmer", "membrane": "Knotwork", "cytoplasm": ("Petal", "even"), "sky": "Yarnballs"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

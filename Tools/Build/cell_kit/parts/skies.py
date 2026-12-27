@@ -455,6 +455,20 @@ SKIES.update({
     "Eggtimers": {**OUT, "_StandKind": 71.0, "_StandCount": 10.0, "_StandTall": 0.66, "_StandWarm": 0.9, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Robots": {**OUT, "_StandKind": 72.0, "_StandCount": 11.0, "_StandTall": 0.62, "_StandWarm": 0.2, "_StandLamps": 1.1, "_StandFull": 0.9},
     "Curlytails": {**OUT, "_StandKind": 73.0, "_StandCount": 10.0, "_StandTall": 0.62, "_StandWarm": 0.3, "_StandLamps": 0.9, "_StandFull": 0.9, "_StarBrightness": 0.3},
+    "Giraffes": {**OUT, "_StandKind": 74.0, "_StandCount": 9, "_StandTall": 0.72, "_StandWarm": 0.9, "_StandLamps": 0.8, "_StandFull": 0.9},
+    "Callboxes": {**OUT, "_StandKind": 75.0, "_StandCount": 9, "_StandTall": 0.56, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Nighttrain": {**OUT, "_StandKind": 76.0, "_StandCount": 7, "_StandTall": 0.42, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandEven": 0.9},
+    "Tentacles": {**OUT, "_StandKind": 77.0, "_StandCount": 8, "_StandTall": 0.66, "_StandWarm": 0.2, "_StandLamps": 0.8, "_StandFull": 0.9, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Spooks": {**OUT, "_StandKind": 78.0, "_StandCount": 9, "_StandTall": 0.54, "_StandWarm": 0.1, "_StandLamps": 1.0, "_StandFull": 0.9, "_StandGlow": 0.5},
+    "Cupcakes": {**OUT, "_StandKind": 79.0, "_StandCount": 9, "_StandTall": 0.54, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Divers": {**OUT, "_StandKind": 80.0, "_StandCount": 9, "_StandTall": 0.62, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Yarnballs": {**OUT, "_StandKind": 81.0, "_StandCount": 8, "_StandTall": 0.54, "_StandWarm": 0.8, "_StandLamps": 0.8, "_StandFull": 0.9},
+    "Tallclocks": {**OUT, "_StandKind": 82.0, "_StandCount": 11, "_StandTall": 0.70, "_StandWarm": 0.9, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Umbrellas": {**OUT, "_StandKind": 83.0, "_StandCount": 11, "_StandTall": 0.60, "_StandWarm": 0.3, "_StandLamps": 0.9, "_StandFull": 0.9},
+    "Cowherd": {**OUT, "_StandKind": 84.0, "_StandCount": 8, "_StandTall": 0.46, "_StandWarm": 0.8, "_StandLamps": 0.8, "_StandFull": 0.9},
+    "Cygnets": {**OUT, "_StandKind": 85.0, "_StandCount": 7, "_StandTall": 0.50, "_StandWarm": 0.3, "_StandLamps": 0.8, "_StandFull": 0.8, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
 })
 
 

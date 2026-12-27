@@ -17,7 +17,7 @@ SEED = 1504
 NAME = "She Only Wanted a Go"
 DESCRIPTION = "The gate was open. There's a park, it's got a slide, it's got a thing you go round on, and in the morning there was a cow in the swing. It's one of the ones for babies, with the holes for your legs. She's got it on her like a skirt. Nobody knows how. You can see how she'd get her head in, you can see her thinking, that's odd, and going on walking, but that doesn't get you off the ground. She's quite calm. She's going very slightly. There's a little boy with his mother and he's waiting for his turn. He isn't surprised, he's three, he thinks that's who it's for today. Then there's the fire engine, and eight men, and a big pair of cutters, and somebody holding her tail. When she's down she stands there. Then she goes round and has a look at the slide."
 SUBJECT = "A cow stuck in a garden swing or tyre swing."
-PARTS = {"nucleus": "Swings", "membrane": "Funfair", "cytoplasm": ("Milking", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Swings", "membrane": "Funfair", "cytoplasm": ("Milking", "even"), "sky": "Cowherd"}
 ORIGIN = {
     "maker": "living cows, and a park with the gate left open",
     "today": "somebody who's never been on one",

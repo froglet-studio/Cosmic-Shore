@@ -1747,6 +1747,175 @@ def _standing(kind, x, y, a, b):
         d = np.minimum(d, _reach(p, y, 0.110, 0, 0.110 + 0.040 * np.sin(y * 9), 0.330) - 0.012)
         lamp = 0.8 * np.exp(-np.maximum(np.sqrt((p - 0.075) * (p - 0.075) + (y - 0.815) * (y - 0.815)) - 0.013, 0) / 0.006) + 0.40 * np.exp(-np.abs(((y * 17 + 1.2 * p) - np.floor(y * 17 + 1.2 * p)) - 0.5) / 0.090) * _past(_oval(p + 0.010, y - 0.480, 0.100, 0.200), 0)
         return d, lamp
+    if kind == 74:                                              # a giraffe, who saw you some time ago
+        p = np.where(b < 0.5, x, -x)
+        d = _oval(p + 0.060, y - 0.470 - 0.250 * p, 0.180, 0.085)
+        d = np.minimum(d, np.minimum(_reach(p, y, 0.075, 0.440, 0.085, 0.010), _reach(p, y, 0.115, 0.450, 0.150, 0.010)) - 0.018)
+        d = np.minimum(d, np.minimum(_reach(p, y, -0.180, 0.400, -0.200, 0.010), _reach(p, y, -0.205, 0.410, -0.255, 0.010)) - 0.018)
+        d = np.minimum(d, _reach(p, y, 0.080, 0.490, 0.230, 0.880) - 0.070 + 0.105 * np.maximum(y - 0.490, 0))
+        d = np.minimum(d, _reach(p, y, 0.225, 0.900, 0.335, 0.855) - 0.036 + 0.110 * np.maximum(p - 0.225, 0))
+        d = np.minimum(d, np.minimum(_reach(p, y, 0.215, 0.920, 0.205, 0.985), _reach(p, y, 0.240, 0.920, 0.245, 0.985)) - 0.010)
+        d = np.minimum(d, _reach(p, y, 0.200, 0.910, 0.135, 0.930) - 0.013)
+        d = np.minimum(d, _reach(p, y, -0.235, 0.440, -0.275, 0.270) - 0.010)
+        lamp = 0.8 * np.exp(-np.maximum(_reach(p, y, 0.255, 0.905, 0.255, 0.905) - 0.007, 0) / 0.006) + 0.24 * _past(0.30, np.sin(p * 62 + 2 * np.sin(y * 23)) * np.sin(y * 54 + 2 * np.sin(p * 31))) * _past(0.012, -d) * _past(0.380, y)
+        return d, lamp
+    if kind == 75:                                              # a telephone box, and it is ringing
+        s = np.abs(x)
+        d = np.maximum(s - 0.190, np.abs(y - 0.420) - 0.420)
+        d = np.minimum(d, np.maximum(s - 0.215, np.abs(y - 0.025) - 0.025))
+        d = np.minimum(d, np.maximum(s - 0.210, np.abs(y - 0.850) - 0.022))
+        d = np.minimum(d, np.maximum(_oval(x, y - 0.870, 0.190, 0.100), 0.860 - y))
+        q = (y - 0.110) / 0.080
+        q = q - np.floor(q)
+        t = x / 0.095 + 0.5
+        t = t - np.floor(t)
+        lamp = 0.62 * _past(0.110, y) * _past(y, 0.750) * _past(s, 0.142) * _past(0.10, q) * _past(0.10, t) + 0.95 * _past(np.abs(y - 0.798), 0.016) * _past(s, 0.130)
+        lamp = lamp * (0.45 + 0.55 * _past(0.25, a)) * (1 - 0.75 * _past(0.55, b) * _past(_reach(x, y, 0.010, 0.520, 0.010, 0.520), 0.060)) * (1 - 0.75 * _past(0.55, b) * _past(np.maximum(np.abs(x - 0.010) - 0.070, np.abs(y - 0.290) - 0.180), 0))
+        return d, lamp
+    if kind == 76:                                              # a steam train, on its way home
+        d = np.maximum(np.maximum(x - 0.420, -0.300 - x), np.abs(y - 0.390) - 0.125)
+        d = np.minimum(d, np.maximum(np.abs(x + 0.370) - 0.130, np.abs(y - 0.440) - 0.230))
+        d = np.minimum(d, np.maximum(np.abs(x + 0.370) - 0.165, np.abs(y - 0.690) - 0.022))
+        d = np.minimum(d, np.maximum(np.abs(x - 0.320) - 0.036 - 0.10 * np.maximum(y - 0.620, 0), np.abs(y - 0.600) - 0.110))
+        d = np.minimum(d, np.maximum(_oval(x - 0.080, y - 0.510, 0.070, 0.090), 0.500 - y))
+        d = np.minimum(d, np.maximum(_oval(x + 0.120, y - 0.510, 0.050, 0.060), 0.500 - y))
+        d = np.minimum(d, np.maximum(np.maximum(x - 0.500, -0.520 - x), np.abs(y - 0.225) - 0.030))
+        d = np.minimum(d, _reach(x, y, 0.500, 0.200, 0.590, 0.050) - 0.020)
+        d = np.minimum(d, np.minimum(_reach(x, y, -0.360, 0.130, -0.360, 0.130), _reach(x, y, -0.110, 0.130, -0.110, 0.130)) - 0.125)
+        d = np.minimum(d, np.minimum(_reach(x, y, 0.140, 0.130, 0.140, 0.130) - 0.125, np.minimum(_reach(x, y, 0.340, 0.075, 0.340, 0.075), _reach(x, y, 0.470, 0.075, 0.470, 0.075)) - 0.070))
+        q = 0.012 * np.sin(x * 41 + a * 9) + 0.012 * np.sin(y * 47)
+        d = np.minimum(d, np.minimum(_reach(x, y, 0.250, 0.800, 0.250, 0.800) - 0.050, np.minimum(_reach(x, y, 0.120, 0.860, 0.120, 0.860) - 0.072, _reach(x, y, -0.060, 0.910, -0.060, 0.910) - 0.090)) + q)
+        lamp = 0.9 * _past(np.abs(x + 0.370), 0.070) * _past(np.abs(y - 0.570), 0.060) + 1.1 * np.exp(-np.maximum(_reach(x, y, 0.440, 0.440, 0.440, 0.440) - 0.022, 0) / 0.014) + 0.5 * np.exp(-np.maximum(_reach(x, y, -0.240, 0.240, -0.500, 0.240) - 0.006, 0) / 0.010)
+        lamp = lamp + 0.35 * np.exp(-np.abs(np.minimum(_reach(x, y, -0.360, 0.130, -0.360, 0.130), np.minimum(_reach(x, y, -0.110, 0.130, -0.110, 0.130), _reach(x, y, 0.140, 0.130, 0.140, 0.130))) - 0.085) / 0.005)
+        return d, lamp
+    if kind == 77:                                              # arms, and nobody has seen the rest
+        p = np.where(b < 0.5, x, -x)
+        d = _reach(p, y, 0.020, -0.050, -0.060, 0.300) - 0.088 + 0.070 * np.maximum(y, 0)
+        d = np.minimum(d, _reach(p, y, -0.060, 0.300, 0.010, 0.620) - 0.066 + 0.060 * np.maximum(y - 0.300, 0))
+        d = np.minimum(d, _reach(p, y, 0.010, 0.620, 0.120, 0.840) - 0.046 + 0.050 * np.maximum(y - 0.620, 0))
+        d = np.minimum(d, np.minimum(_reach(p, y, 0.120, 0.840, 0.240, 0.890) - 0.034, _reach(p, y, 0.240, 0.890, 0.330, 0.810) - 0.030))
+        d = np.minimum(d, np.minimum(_reach(p, y, 0.330, 0.810, 0.310, 0.700) - 0.026, _reach(p, y, 0.310, 0.700, 0.220, 0.690) - 0.021))
+        d = np.minimum(d, _reach(p, y, 0.220, 0.690, 0.205, 0.760) - 0.016)
+        d = np.minimum(d, np.minimum(_reach(p, y, -0.330, -0.050, -0.360, 0.200) - 0.052, _reach(p, y, -0.360, 0.200, -0.290, 0.400) - 0.036))
+        d = np.minimum(d, np.minimum(_reach(p, y, -0.290, 0.400, -0.360, 0.510) - 0.026, _reach(p, y, -0.360, 0.510, -0.430, 0.450) - 0.018))
+        q = y * 15
+        q = q - np.floor(q) - 0.5
+        t = np.minimum(_reach(p, y, 0.055, 0, -0.018, 0.300), np.minimum(_reach(p, y, -0.018, 0.300, 0.045, 0.600), _reach(p, y, 0.045, 0.600, 0.145, 0.805)))
+        lamp = 0.75 * np.exp(-np.maximum(np.sqrt(t * t + q * q / 225) - 0.011, 0) / 0.005)
+        return d, lamp
+    if kind == 78:                                              # a ghost, not very frightening
+        t = 0.030 * np.sin(y * 8 + a * 6)
+        d = _oval(x - t, y - 0.700, 0.215, 0.250)
+        d = np.minimum(d, np.maximum(np.maximum(np.abs(x - t) - 0.213 - 0.090 * (0.700 - y), y - 0.700), 0.120 + 0.045 * np.sin(x * 33 + b * 6) - y))
+        d = np.minimum(d, _reach(np.abs(x - t), y, 0.180, 0.560, 0.330, 0.660) - 0.044)
+        q = np.abs(x - t)
+        lamp = 0.95 * np.exp(-np.maximum(_oval(q - 0.075, y - 0.760, 0.030, 0.048), 0) / 0.006) + 0.7 * np.exp(-np.maximum(_oval(x - t, y - 0.630, 0.032, 0.038 * a + 0.014), 0) / 0.006) + 0.16 * _past(0, -d) * _past(0.150, y)
+        return d, lamp
+    if kind == 79:                                              # a cake with a cherry on it
+        s = np.abs(x)
+        d = np.maximum(s - 0.200 - 0.240 * y, np.abs(y - 0.190) - 0.190)
+        d = np.minimum(d, _oval(x, y - 0.430, 0.330, 0.105))
+        d = np.minimum(d, _oval(x - 0.010, y - 0.570, 0.255, 0.100))
+        d = np.minimum(d, _oval(x + 0.010, y - 0.695, 0.170, 0.090))
+        d = np.minimum(d, _oval(x, y - 0.790, 0.085, 0.070))
+        d = np.minimum(d, np.minimum(_reach(x, y, 0, 0.880, 0, 0.880) - 0.060, _reach(x, y, 0.010, 0.930, 0.060, 1.010) - 0.007))
+        q = x / (0.200 + 0.240 * y) * 4.5
+        q = q - np.floor(q) - 0.5
+        lamp = 0.40 * _past(np.abs(q), 0.20) * _past(y, 0.325) * _past(0.012, y) * _past(s, 0.190 + 0.240 * y) + 1 * _past(_reach(x, y, 0, 0.880, 0, 0.880), 0.050)
+        q = np.sin(x * 47 + a * 40) * np.sin(y * 53 + b * 40)
+        lamp = lamp + 0.55 * _past(0.86, q) * _past(0.012, -d) * _past(0.390, y) * _past(y, 0.780)
+        return d, lamp
+    if kind == 80:                                              # a diver, on the end of a long pipe
+        s = np.abs(x)
+        d = _reach(x, y, 0, 0.830, 0, 0.830) - 0.128
+        d = np.minimum(d, np.maximum(_oval(x, y - 0.660, 0.205, 0.075), 0.640 - y))
+        d = np.minimum(d, np.maximum(s - 0.150, np.abs(y - 0.500) - 0.160))
+        d = np.minimum(d, np.minimum(_reach(s, y, 0.160, 0.620, 0.260, 0.470), _reach(s, y, 0.260, 0.470, 0.270, 0.330)) - 0.042)
+        d = np.minimum(d, _reach(s, y, 0.272, 0.300, 0.272, 0.300) - 0.046)
+        d = np.minimum(d, _reach(s, y, 0.085, 0.350, 0.110, 0.080) - 0.060)
+        d = np.minimum(d, np.maximum(np.maximum(s - 0.215, 0.040 - s), np.abs(y - 0.035) - 0.035))
+        d = np.minimum(d, np.maximum(np.abs(x - 0.110 - 0.040 * np.sin(y * 7)) - 0.012 + 0.018 * np.maximum(y - 0.880, 0), 0.880 - y))
+        q = _reach(x, y, 0, 0.820, 0, 0.820)
+        lamp = 0.8 * np.exp(-np.abs(q - 0.072) / 0.006) + 0.55 * _past(q, 0.058) + 0.6 * np.exp(-np.maximum(_reach(s, y, 0.108, 0.850, 0.108, 0.850) - 0.010, 0) / 0.006) + 0.45 * np.exp(-np.abs(y - 0.655) / 0.005) * _past(s, 0.180) + 0.4 * _past(np.abs(y - 0.470), 0.020) * _past(s, 0.150)
+        return d, lamp
+    if kind == 81:                                              # a ball of wool with its needles in it
+        p = np.where(b < 0.5, x, -x)
+        d = _reach(p, y, 0, 0.330, 0, 0.330) - 0.330
+        d = np.minimum(d, np.minimum(_reach(p, y, -0.120, 0.300, 0.330, 0.930), _reach(p, y, 0.120, 0.300, -0.250, 0.980)) - 0.013)
+        d = np.minimum(d, np.minimum(_reach(p, y, 0.330, 0.930, 0.330, 0.930), _reach(p, y, -0.250, 0.980, -0.250, 0.980)) - 0.030)
+        d = np.minimum(d, np.maximum(np.abs(y - 0.022 - 0.014 * np.sin(p * 21)) - 0.010, np.maximum(p - 0.700, -p)))
+        q = _reach(p, y, -0.420, 0.760, -0.420, 0.760)
+        t = _reach(p, y, 0.560, 0.560, 0.560, 0.560)
+        u = _reach(p, y, 0.060, -0.420, 0.060, -0.420)
+        v = _past(u, 0.640) * _past(0.500, t)
+        q = (v * u + (1 - v) * (_past(t, 0.500) * t + _past(0.500, t) * q)) * 24
+        q = q - np.floor(q) - 0.5
+        lamp = 0.62 * np.exp(-np.abs(q) / 0.13) * _past(0.012, 0.330 - _reach(p, y, 0, 0.330, 0, 0.330))
+        return d, lamp
+    if kind == 82:                                              # a tall clock, ten minutes slow
+        s = np.abs(x)
+        d = np.maximum(s - 0.185, np.abs(y - 0.110) - 0.110)
+        d = np.minimum(d, np.maximum(s - 0.205, np.abs(y - 0.020) - 0.020))
+        d = np.minimum(d, np.maximum(s - 0.125, np.abs(y - 0.420) - 0.220))
+        d = np.minimum(d, np.maximum(s - 0.170, np.abs(y - 0.760) - 0.130))
+        d = np.minimum(d, np.maximum(s - 0.195, np.abs(y - 0.630) - 0.016))
+        d = np.minimum(d, np.maximum(s - 0.195, np.abs(y - 0.892) - 0.016))
+        d = np.minimum(d, np.maximum(y - 0.990 + 0.40 * np.abs(s - 0.090), np.maximum(s - 0.185, 0.890 - y)))
+        d = np.minimum(d, _reach(x, y, 0, 0.965, 0, 0.965) - 0.028)
+        q = _reach(x, y, 0, 0.765, 0, 0.765)
+        t = a * 6.2831853
+        lamp = 0.62 * _past(q, 0.108) * (1 - _past(_reach(x, y, 0, 0.765, 0.085 * np.sin(t), 0.765 + 0.085 * np.cos(t)), 0.009)) * (1 - _past(_reach(x, y, 0, 0.765, 0.055 * np.sin(t * 0.083), 0.765 + 0.055 * np.cos(t * 0.083)), 0.011))
+        u = 0.050 * (2 * b - 1)
+        lamp = lamp + 0.45 * np.exp(-np.abs(np.maximum(s - 0.085, np.abs(y - 0.420) - 0.170)) / 0.005) + 0.85 * np.exp(-np.maximum(_reach(x, y, u, 0.330, u, 0.330) - 0.034, 0) / 0.006) + 0.5 * np.exp(-np.maximum(_reach(x, y, 0, 0.590, u, 0.330) - 0.003, 0) / 0.004)
+        return d, lamp
+    if kind == 83:                                              # somebody waiting in the rain, with an umbrella
+        p = np.where(b < 0.5, x, -x)
+        d = np.maximum(_oval(p - 0.040, y - 0.745, 0.350, 0.225), 0.745 + 0.030 * np.abs(np.sin((p - 0.040) * 13.5)) - y)
+        d = np.minimum(d, _reach(p, y, 0.040, 0.960, 0.040, 1.000) - 0.008)
+        d = np.minimum(d, _reach(p, y, 0.040, 0.900, 0.090, 0.420) - 0.009)
+        d = np.minimum(d, _oval(p + 0.055, y - 0.665, 0.058, 0.070))
+        d = np.minimum(d, np.maximum(np.abs(p + 0.055) - 0.085 - 0.170 * (0.590 - y), np.abs(y - 0.375) - 0.215))
+        d = np.minimum(d, np.minimum(_reach(p, y, 0.010, 0.540, 0.070, 0.430), _reach(p, y, 0.070, 0.430, 0.090, 0.470)) - 0.030)
+        d = np.minimum(d, np.minimum(_reach(p, y, -0.100, 0.200, -0.105, 0.030), _reach(p, y, -0.010, 0.200, -0.005, 0.030)) - 0.027)
+        d = np.minimum(d, np.minimum(_reach(p, y, -0.105, 0.020, -0.060, 0.018), _reach(p, y, -0.005, 0.020, 0.045, 0.018)) - 0.020)
+        q = p * 23 + y * 3 + a * 7
+        t = np.sin(np.floor(q) * 12.9898 + a * 78) * 43.7
+        t = y * 2.6 + t
+        t = t - np.floor(t)
+        q = q - np.floor(q) - 0.5
+        lamp = 0.34 * np.exp(-np.abs(q) / 0.050) * _past(t, 0.20) * _past(np.abs(p), 0.470) * _past(y, 1.05) * _past(0.02, d) * (1 - _past(y, 0.760) * _past(np.abs(p - 0.040), 0.350))
+        lamp = lamp + 0.30 * np.exp(-np.abs(_oval(p - 0.040, y - 0.745, 0.140, 0.205)) / 0.006) * _past(0.775, y)
+        return d, lamp
+    if kind == 84:                                              # a cow, thinking about it
+        p = np.where(b < 0.5, x, -x)
+        d = np.maximum(_oval(p + 0.030, y - 0.500, 0.370, 0.255), y - 0.690)
+        d = np.minimum(d, np.maximum(np.maximum(p - 0.270, -0.330 - p), np.abs(y - 0.570) - 0.120))
+        d = np.minimum(d, np.minimum(_reach(p, y, 0.200, 0.420, 0.200, 0.020), _reach(p, y, 0.120, 0.400, 0.110, 0.020)) - 0.034)
+        d = np.minimum(d, np.minimum(_reach(p, y, -0.290, 0.450, -0.300, 0.020), _reach(p, y, -0.210, 0.400, -0.200, 0.020)) - 0.034)
+        d = np.minimum(d, _reach(p, y, 0.250, 0.590, 0.350, 0.690) - 0.105)
+        d = np.minimum(d, _reach(p, y, 0.370, 0.750, 0.480, 0.600) - 0.078 + 0.120 * np.maximum(p - 0.370, 0))
+        d = np.minimum(d, np.minimum(_reach(p, y, 0.380, 0.820, 0.430, 0.850), _reach(p, y, 0.430, 0.850, 0.420, 0.920)) - 0.013)
+        d = np.minimum(d, _reach(p, y, 0.320, 0.790, 0.230, 0.800) - 0.026)
+        d = np.minimum(d, _oval(p + 0.120, y - 0.310, 0.075, 0.060))
+        d = np.minimum(d, np.minimum(_reach(p, y, -0.350, 0.660, -0.400, 0.380) - 0.011, _reach(p, y, -0.402, 0.350, -0.402, 0.350) - 0.026))
+        q = _oval(p + 0.180 - 0.200 * a, y - 0.600, 0.120, 0.085) + 0.018 * np.sin(p * 33) + 0.014 * np.sin(y * 47)
+        t = _oval(p - 0.170 - 0.060 * b, y - 0.540, 0.085, 0.100) + 0.018 * np.sin(p * 41 + 2)
+        lamp = 0.34 * _past(np.minimum(q, t), 0) * _past(0.008, -d) + 0.8 * np.exp(-np.maximum(_reach(p, y, 0.395, 0.770, 0.395, 0.770) - 0.009, 0) / 0.006)
+        return d, lamp
+    if kind == 85:                                              # a swan, on her own water
+        p = np.where(b < 0.5, x, -x)
+        d = np.maximum(_oval(p + 0.080, y - 0.170, 0.370, 0.210), -y)
+        d = np.minimum(d, _reach(p, y, -0.330, 0.240, -0.500, 0.360) - 0.050 - 0.200 * np.minimum(p + 0.330, 0))
+        d = np.minimum(d, np.maximum(_oval(p + 0.130 + 0.500 * (y - 0.400), y - 0.400, 0.250, 0.170), 0.012 * np.sin(p * 55) + 0.180 - y))
+        d = np.minimum(d, _reach(p, y, 0.190, 0.190, 0.310, 0.400) - 0.070 + 0.080 * np.maximum(y - 0.190, 0))
+        d = np.minimum(d, np.minimum(_reach(p, y, 0.310, 0.400, 0.260, 0.600) - 0.048, _reach(p, y, 0.260, 0.600, 0.200, 0.760) - 0.042))
+        d = np.minimum(d, np.minimum(_reach(p, y, 0.200, 0.760, 0.220, 0.880) - 0.038, _reach(p, y, 0.220, 0.880, 0.300, 0.920) - 0.038))
+        d = np.minimum(d, _oval(p - 0.315, y - 0.910, 0.070, 0.050))
+        d = np.minimum(d, _reach(p, y, 0.360, 0.895, 0.450, 0.850) - 0.024 + 0.120 * np.maximum(p - 0.360, 0))
+        q = (p + 0.500 * (y - 0.400)) * 16
+        q = q - np.floor(q) - 0.5
+        lamp = 0.8 * np.exp(-np.maximum(_reach(p, y, 0.335, 0.920, 0.335, 0.920) - 0.008, 0) / 0.006) + 0.32 * np.exp(-np.abs(q) / 0.12) * _past(_oval(p + 0.130 + 0.500 * (y - 0.400), y - 0.400, 0.220, 0.140), 0) + 0.5 * np.exp(-np.maximum(_reach(p, y, 0.370, 0.890, 0.440, 0.852) - 0.010, 0) / 0.005)
+        return d, lamp
     # a balloon, some way up
     y = y - 0.95 * b
     q = y - 0.30
