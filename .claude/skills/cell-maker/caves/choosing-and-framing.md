@@ -164,3 +164,14 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **A race that comes at you**: six side by side like a school photograph, each hopping to its own height.
 - **Statues** are pale from head to foot with only the thing in their hands coloured. A bright chequered floor or dome hides everything in front of it: use pale and cyan, or wide stripes.
 - **Who stands low in front is seen from above**: turn the whole head up (face along f + 0.52 up) and put the cap BEHIND the top of the head.
+
+## Two sides of one thing, and things that wait (2026-12-27, batches 384 to 395)
+
+- **A wall seen edge on** to the camera, with a different floor on each side of it, says there are two rooms at once; something that goes through it lies across the front from the one to the other.
+- **A core in two halves**, one pale and one in a colour, with a single pair of hands or a single face across the join, says two people at one table, or two rooms, before anybody is even drawn.
+- **Somebody small on a tall stand, alone, in the middle of the front**, their head against the plain middle of the core: this is the hero, found before anybody else is even looked for.
+- **A crowd that must all be the same** (wax, statues, guests) is ten or twelve plain figures in a double ring round the walls; the one who is different stands a little apart from the ring, at the front, in two bright colours, holding something up.
+- **Two boards, or two of anything that disagree**, placed left and right in the two colours, are read before any face: put them where the first look lands.
+- **Ask who the cell is about, and make THEM the core.** Six of these were first drawn with the scene on the core (a stage, a bowl, a coat, a punch bowl, a hill) and the hero as a small figure in front, and all six were dull. Drawn again with the doll, the fish, the mint and the snowman AS the core, and the clock and the phone box standing right round it, they were among the best of the batch.
+- **A frame round the core** (a phone box, a window) can leave the core bare: it becomes the lamp inside. Bars and corners in two colours, or the bars vanish.
+- **Whoever does not belong** in a room full of people wants to be made of the same stuff as the core (stone, snow, wax) standing beside somebody who plainly is not.

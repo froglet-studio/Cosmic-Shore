@@ -65,6 +65,35 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Twenty-four more caves, from They Would Like to See It in Water to It Only Rings When Nobody Is Near (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **They Would Like to See It in Water**: which one has the bucket?
+2. **He Has Never Hit Anybody**: what has he stopped for?
+3. **She Has Papered Over the Cat**: can you find the cat?
+4. **Whoever Gets There Second Pays**: who took the cream slice?
+5. **One of Them Is Holding His Breath**: which one is holding his breath?
+6. **She Has Kissed Eleven of Them So Far**: which of them is the toad?
+7. **The One on the End Is a Walrus**: which of them is she looking at?
+8. **I Would Not Hear of It**: who has brought a piano?
+9. **Half a Pound of the Fluffy Sort**: what is in the jar?
+10. **They Have Let Her Do the Dangerous Bit**: who cannot look?
+11. **The Other Half Is in the Kitchen**: which end gets the carrot?
+12. **They Rise at Four**: who has pulled the cloth back over his head?
+13. **He Only Wants the Left One**: what do the two captains not know?
+14. **It Is Their Tea Break**: who is leading the charge?
+15. **She Has Got a Cold**: is she really still ill?
+16. **He Eats the Stock**: who else has come about the job?
+17. **One of Them Has Just Sneezed**: which one is breathing?
+18. **The End Is at Half Past Four**: what does the lady in the middle do about it?
+19. **The Small One Does All the Talking**: whose hand is in whose jacket?
+20. **He Lives in the Eleven**: which number is missing, and who has left the door open?
+21. **He Is Not Allowed In the Big Tank Any More**: what does the note on the bowl say, and which fish in the big tank is Kevin?
+22. **It Has Been in There a While**: what is the core, and what is coming in at the top?
+23. **He Did Not Know That He Would Melt**: can you see that he is a snowman, and that he is running?
+24. **It Only Rings When Nobody Is Near**: can you read the sign from the gate, and find the two red tail lights?
+
 ### 🔴 Twenty-four more caves, from You Can Tell Who Is Cheating to Somebody Has Fallen Asleep on the Low Note (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and

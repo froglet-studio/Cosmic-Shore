@@ -193,3 +193,15 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **Shark**: a profile. The snout goes across the view, a cone of nine rings, two rows of pale teeth, one eye and a fin behind; from the front it is a ball.
 - **Duck**: a round head, a bill of three plates that get wider, a body of four rows of twelve plates, three wing plates a side; body, head and bill each in a colour of their own.
 - **A beast curled round the core** goes BEHIND it: from the head in front on one side, round the back, to a thin tail in front on the other. Across the front it hides everybody. The head is half turned to the side, so that snout, horn and ear are outline, at 1.36 times life.
+
+## Faces on a ball, and animals at the front (2026-12-27, batches 384 to 395)
+
+- **A sleeping face on a plain pale ball** needs no more than two shut eyes (nine short plates each, with a few lashes) and a smile (a row of about thirteen), in the ball's own shape: it is the friendliest core there is, and costs almost nothing.
+- **A face on something close, low and small** (a loaf, a doll) must be drawn from its own place looking straight at the camera's true position, or it slides round the edge and cannot be read; on a gold surface its lines are PALE, never violet, or they vanish.
+- **An elephant that stands like a person**: a round head, a trunk in one thick tapering line of several points (the line tells its mood), fans of plates for ears with an inner row in a second colour, and a round body, each a flat colour.
+- **A walrus** is a gold muzzle of two balls under the eyes, pale whiskers out to the sides and two pale tusks; give the muzzle a colour that nothing else on the animal has.
+- **A frog** is a wide flat head of three ovals, two raised balls on top for eyes with a bright ring round each, and a mouth line of small plates that runs the whole width of the front.
+- **Features on a pale ball** want the bright cyan or the orange; violet on the pale blue cannot be read from the gate. The same goes for letters and numbers.
+- **A fox** is a round gold head with tall ears, white cheeks swept back and down, and a long nose of four rings that turn pale half way; the white tip on the tail finishes it. **A sheep** is a dark face with ears out level, in a heap of pale plates each turned its own way.
+- **A fish tail held in a beak or a hand** must hang DOWN and stay smaller than the animal's own eyes, or the eye reads it as part of the face.
+- **Penguins, or any birds in a uniform**, stand SIDE BY SIDE, never one behind another, or the queue reads as one animal.

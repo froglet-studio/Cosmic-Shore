@@ -117,3 +117,9 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **Hair and curls** sit at 1.7 times the radius of the head. A cardigan, ruff or scarf goes outside the body, inner edge 20 beyond it, and before the body in the file.
 - **Eyes shut and both arms up** in front of everybody is a conductor.
 - **People up in the air**, each tilted another way with arms and legs out, explain a bouncy castle; a row of boots in pairs along the bottom does the rest.
+
+## Two who share something (2026-12-27, batches 384 to 395)
+
+- **Two people who mirror each other** left and right, in the two bright colours, with the one thing they share lying on a cushion or a stool between them, need no words at all to explain what they have in common.
+- **Two in front, and everybody else small and far back** is the picture that works most often: heads at y -150 to -220, x 350 to either side, z 640, about 1.3 times the usual size, with a hat or a hair that tells you who they are from its outline alone.
+- **Somebody who is puppet to something bigger** wants the sleeve drawn all the way: out from behind the core, round the side, and up under the back of the jacket, in a stripe that nothing else in the cell has.

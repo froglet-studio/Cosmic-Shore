@@ -231,3 +231,10 @@ every seam (They Had to Use What There Was).
 - **Under the water**: the top of the water is a sheet of plates at y 470 with every fifth left out; swimmers hang 120 to 170 BELOW it, or the sheet eats them.
 - **Book shelves** are gold boards with books 16 to 30 wide and 78 to 126 high in four colours: they run away better than bricks.
 - **A flood** is broad plates that tilt with a wave, every fifth pale; things that float stand in it at the waist.
+
+## Works, tanks and pockets (2026-12-27, batches 384 to 395)
+
+- **A clock face on the ball** keeps its numbers within about 0.55 of a radian of the middle and its rim at 0.84: the camera cannot see round the ball past about 1.0, so anything nearer the edge is squashed flat. Whatever leans out of a small door goes well clear of the numbers, and the wheels stand round the outside of the ball, against the dark.
+- **A fish bowl** is thin ribs and three thick rings, open between, never a skin of plates. Put the FISH on the core, as big as the ball, and the big tank behind him on the far wall: a fish drawn small inside a bowl could not be found at all.
+- **The inside of a coat pocket** is known by the things in it, not by its cloth. A plain striped ball of cloth said nothing; a huge mint with its wrapper twisted at both ends, stuck with fluff and a ticket, and four fingers coming in at the top, said it at once.
+- **Paper behind which an animal is caught** is the pattern of the wallpaper itself, pushed forward in the animal's outline, in one flat colour: a smooth bulge that keeps the wallpaper's own pattern across it cannot be seen.

@@ -223,3 +223,13 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **Organ pipes**: a row of rings each, tallest in the middle, gold and pale by turns, one ring in the third colour for the mouths.
 - **Letters** are gold on pale boards. Violet on gold or on pale cannot be read.
 - **A bouncy castle**: fat rings, 37 high and 30 thick, two to a stripe.
+
+## Towers, rings and bowls (2026-12-27, batches 384 to 395)
+
+- **A round tower of boxes** (shoes, post, anything stacked) is fourteen rows of about twenty four boxes laid like bricks, each pushed out by a random little amount, in five colours, with one small label a different colour on every box: rich to look at and cheap to make.
+- **A ring of fire** is an iron ring with about fifty tongues of three plates leaning up and outward by turns, two colours, with nothing solid inside so whatever flies through it can be seen.
+- **A glass bowl or tank that is empty air** wants bands of two colours like a beach ball round it, never one solid colour, or the eye gives up on it; whatever floats in it only belongs near the open top.
+- **An oven** is a brick dome with a flat dark mouth cut in the front, a ring of stones in two colours round the mouth, and a handful of tongues of fire on a ledge just inside.
+- **A clock with two halves of a colour** and one pair of hands over the join is the cheapest way to say that a clock has two sides to it, a kitchen side and a dining room side, a day side and a night side.
+- **A bridge in mid air** is a single row of planks across the whole view with a little sag, two thin ropes, a ledge at each end where the queue stands, cliffs both sides and nothing at all between them and the river far below.
+- **A dodgem car** is an oval of bumper plates, two body ovals, two lamps, a wheel and a pole up to a net overhead with sparks where the pole touches it; seven of them round a ring, each driver in a different hat, is the whole ride.
