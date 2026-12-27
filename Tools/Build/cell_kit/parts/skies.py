@@ -239,7 +239,83 @@ SKIES = {
                  "_CoreDirection": (-0.60, 0.30, 0.70), "_GalacticWidth": 0.14, "_GalacticBrightness": 0.02, "_GalacticNormal": (0.0, 0.9191, -0.3939), "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
     # great swells, and torn cloud over them
     "Heavysea": {**ALONE, "_SeaStrength": 1.0, "_SeaHeight": -0.05, "_SeaRise": 0.30, "_SeaScale": 0.8, "_SeaGlint": 0.6, "_SeaDirection": (-0.60, 0.0, 0.70), "_NebulaStrength": 0.35, "_NebulaScale": 1.2},
+    # ---- small animals, fliers and machines ----
+    # down in the long grass, with the moon coming through it
+    "Longgrass": {**ALONE, "_GrassStrength": 1.0, "_GrassCount": 46.0, "_GrassRise": 1.0, "_GrassHeight": -0.55, "_GrassLean": 1.2, "_CoreBrightness": 0.7, "_CoreSize": 0.004, "_CoreHaloSize": 0.10,
+               "_CoreDirection": (-0.60, 0.30, 0.70), "_GalacticWidth": 0.14, "_GalacticBrightness": 0.02, "_GalacticNormal": (0.0, 0.9191, -0.3939), "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # the same, in flower
+    "Wildflowers": {**ALONE, "_GrassStrength": 1.0, "_GrassCount": 30.0, "_GrassRise": 0.75, "_GrassHeight": -0.5, "_GrassLean": 0.8, "_GrassBloom": 0.45, "_GrassSeed": 5.0, "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # straight stems far over your head, a mist at the foot of them
+    "Rushes": {**ALONE, "_GrassStrength": 1.0, "_GrassCount": 62.0, "_GrassRise": 2.2, "_GrassHeight": -0.7, "_GrassLean": 0.5, "_GrassSeed": 9.0, "_AtmosphereStrength": 0.10, "_AtmosphereHeight": -0.2, "_AtmosphereFalloff": 4.0,
+               "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # over the top of the cloud on a clear night
+    "Cloudtops": {**ALONE, "_CloudStrength": 1.0, "_CloudHeight": -0.25, "_CloudRise": 0.22, "_CloudScale": 3.2, "_CloudGlow": 0.35, "_CloudDirection": (-0.60, 0.30, 0.70), "_CoreBrightness": 0.7, "_CoreSize": 0.004,
+                  "_CoreHaloSize": 0.10, "_CoreDirection": (-0.60, 0.30, 0.70), "_GalacticWidth": 0.14, "_GalacticBrightness": 0.02, "_GalacticNormal": (0.0, 0.9191, -0.3939), "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # towers of cloud with a light somewhere behind them
+    "Thunderhead": {**ALONE, "_CloudStrength": 1.0, "_CloudHeight": -0.25, "_CloudRise": 0.85, "_CloudScale": 1.9, "_CloudGlow": 0.8, "_CloudDirection": (-0.60, 0.10, 0.70), "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # inside the works of a watch
+    "Movement": {**ALONE, "_WheelStrength": 1.0, "_WheelCount": 9.0, "_WheelSize": 0.85, "_WheelSeed": 3.0, "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # half a dozen clocks, and none of them agree
+    "Clockface": {**ALONE, "_WheelStrength": 1.0, "_WheelCount": 7.0, "_WheelSize": 0.62, "_WheelFace": 1.0, "_WheelSeed": 28.0, "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # ---- one near world ----
+    # a giant with its rings, close enough to count them
+    "Giantrise": {**ALONE, "_GlobeStrength": 0.8, "_GlobeSize": 0.46, "_GlobeRing": 1.0, "_GlobeWarm": 0.18, "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # a moon near enough to see the holes in it, half of it in the dark
+    "Nearmoon": {**ALONE, "_GlobeStrength": 0.8, "_GlobeSize": 0.55, "_GlobeStone": 1.0, "_GlobeWarm": 0.12, "_GlobeLight": (0.75, 0.35, 0.10), "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # the two minutes when the moon is exactly in the way
+    "Eclipse": {**ALONE, "_GlobeStrength": 1.0, "_GlobeSize": 0.24, "_GlobeStone": 1.0, "_GlobeCrown": 0.8, "_GlobeLight": (-0.60, 0.15, 0.70), "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # going over the top of a moon, low down
+    "Lowpass": {**ALONE, "_GlobeStrength": 0.6, "_GlobeSize": 1.22, "_GlobeStone": 1.0, "_GlobeWarm": 0.07, "_GlobeDirection": (-0.25, -0.92, 0.30), "_GlobePole": (0.75, 0.60, 0.25), "_GlobeLight": (-0.80, 0.12, 0.55),
+                "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
 }
+
+# ---- a room with windows, and something outside them ----
+SKIES.update({
+    # lying awake with the curtains not quite shut
+    "Bedroom": {**ALONE, "_PaneStrength": 1.0, "_PaneCloth": 1.0, "_GlobeStrength": 0.8, "_GlobeSize": 0.15, "_GlobeStone": 1.0, "_GlobeWarm": 0.10, "_GlobeLight": (0.75, 0.35, 0.10), "_GlobeDirection": (-0.383, 0.02, 0.924),
+                "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # the front room of a house by the sea
+    "Seaside": {**ALONE, "_PaneStrength": 1.0, "_PaneCount": 6.0, "_PaneWidth": 0.62, "_PaneRise": 1.1, "_PaneBars": 3.0, "_PaneCloth": 1.0, "_SeaStrength": 1.0, "_SeaHeight": -0.12, "_SeaScale": 3.2, "_SeaGlint": 0.6, "_SeaDirection": (0.0, 0.0, 1.0),
+                "_CoreBrightness": 0.7, "_CoreSize": 0.004, "_CoreHaloSize": 0.10, "_CoreDirection": (0.0, 0.30, 1.0), "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # tall windows and nobody in the pews
+    "Chapel": {**ALONE, "_PaneStrength": 1.0, "_PaneCount": 12.0, "_PaneShape": 1.0, "_PaneRise": 1.7, "_PaneWidth": 0.46, "_PaneTall": 0.86, "_PaneBars": 3.0, "_PanePaper": 0.0, "_PaneHeight": -0.2,
+               "_ShaftStrength": 0.40, "_ShaftScale": 5.0, "_ShaftFalloff": 1.6, "_ShaftDirection": (0.25, 1.0, -0.15), "_StarBaseProb": 0.02, "_StarBrightness": 0.6},
+    # two rows of round windows, under water
+    "Portholes": {**SKIES["Murk"], "_PaneStrength": 1.0, "_PaneCount": 12.0, "_PaneShape": 2.0, "_PaneRise": 0.62, "_PaneTiers": 2.0, "_PaneWidth": 0.62, "_PaneTall": 0.72, "_PaneBars": 1.0, "_PanePaper": 0.0, "_PaneHeight": -0.45},
+    # a glasshouse in a wood
+    "Glasshouse": {**SKIES["Woodland"], "_PaneStrength": 1.0, "_PaneCount": 16.0, "_PaneRise": 0.75, "_PaneTiers": 4.0, "_PaneWidth": 0.94, "_PaneTall": 0.95, "_PanePaper": 0.0, "_PaneHeight": -0.4, "_PaneRoof": 0.0},
+    # the same glass with nobody to cut anything back
+    "Overgrown": {**SKIES["Rushes"], "_PaneStrength": 1.0, "_PaneCount": 14.0, "_PaneRise": 1.5, "_PaneTiers": 2.0, "_PaneShape": 1.0, "_PaneWidth": 0.90, "_PaneTall": 0.95, "_PaneBars": 3.0, "_PanePaper": 0.0, "_PaneHeight": -0.4, "_PaneRoof": 0.0,
+                  "_GrassCount": 40.0, "_GrassRise": 1.1, "_GrassBloom": 0.12},
+    # the ninth floor, after everybody has gone home
+    "Office": {**SKIES["Downtown"], "_PaneStrength": 1.0, "_PaneCount": 10.0, "_PaneRise": 0.8, "_PaneTiers": 2.0, "_PaneBars": 1.0, "_PaneWidth": 0.88, "_PanePaper": 0.0, "_PaneHeight": -0.35},
+    # round windows under the roof, and old paper
+    "Attic": {**ALONE, "_PaneStrength": 1.0, "_PaneCount": 5.0, "_PaneShape": 2.0, "_PaneRise": 0.8, "_PaneWidth": 0.42, "_PaneHeight": -0.2, "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # mountains, from indoors
+    "Winterroom": {**SKIES["Sierra"], "_PaneStrength": 1.0, "_PaneCount": 9.0, "_PaneBars": 3.0, "_PaneWidth": 0.6, "_PaneHeight": -0.2},
+    # the top of a lighthouse in bad weather
+    "Lanternroom": {**SKIES["Heavysea"], "_PaneStrength": 1.0, "_PaneCount": 14.0, "_PaneRise": 1.6, "_PaneWidth": 0.94, "_PaneTall": 0.94, "_PaneBars": 2.0, "_PanePaper": 0.0, "_PaneHeight": -0.45},
+})
+
+# ---- inside something round, and the way out of it ----
+SKIES.update({
+    # a brick drain with a foot of water in it
+    "Culvert": {**ALONE, "_PipeStrength": 1.0, "_PipeRings": 3.5, "_PipeStaves": 26.0, "_PipeBond": 1.0, "_PipeWater": 0.55, "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # the inside of a barrel with the end knocked out
+    "Barrel": {**ALONE, "_PipeStrength": 1.0, "_PipeRings": 0.45, "_PipeStaves": 22.0, "_PipeRough": 0.7, "_PipeLong": 3.0, "_PipeWarm": 0.35, "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # on the way down
+    "Gullet": {**ALONE, "_PipeStrength": 1.0, "_PipeRings": 1.6, "_PipeStaves": 1.0, "_PipeRibs": 0.9, "_PipeRough": 0.9, "_PipeSeams": 0.0, "_PipeLong": 9.0, "_PipeWarm": 0.7},
+    # a hole that somebody dug with their feet
+    "Burrow": {**ALONE, "_PipeStrength": 1.0, "_PipeRings": 0.7, "_PipeStaves": 1.0, "_PipeRibs": 0.2, "_PipeRough": 1.6, "_PipeSeams": 0.0, "_PipeLong": 5.0, "_PipeWarm": 0.2, "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # iron rings bolted together, and a light coming
+    "Tube": {**ALONE, "_PipeStrength": 1.0, "_PipeRings": 1.6, "_PipeStaves": 8.0, "_PipeRibs": 0.5, "_PipeRough": 0.15, "_PipeLong": 14.0, "_PipeWarm": 0.9},
+    # looking out along a gun
+    "Rifling": {**ALONE, "_PipeStrength": 1.0, "_PipeRings": 0.2, "_PipeStaves": 9.0, "_PipeTwist": 1.6, "_PipeRough": 0.3, "_PipeLong": 12.0, "_PipeWarm": 0.3},
+    # a brick shaft with a round piece of night at the top
+    "Wellshaft": {**ALONE, "_PipeStrength": 1.0, "_PipeRings": 4.0, "_PipeStaves": 20.0, "_PipeBond": 1.0, "_PipeRough": 0.6, "_PipeLong": 4.5, "_PipeDirection": (0.12, 1.0, 0.08), "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # a hollow tree
+    "Hollowtree": {**ALONE, "_PipeStrength": 1.0, "_PipeRings": 0.3, "_PipeStaves": 34.0, "_PipeTwist": 0.5, "_PipeRough": 1.5, "_PipeSeams": 0.6, "_PipeLong": 4.0, "_PipeWarm": 0.25, "_PipeDirection": (-0.1, 1.0, 0.15), "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+})
 
 
 def material(text, name, sky):
