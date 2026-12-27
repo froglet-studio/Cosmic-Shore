@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Get Three Visitors and One of Them Is a Thumb Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Get Three Visitors and One of Them Is a Thumb
+  Description: The core is the thumb. It comes on a Thursday. Miss Nettle is a flea, and she has got a nice little place, it is round, it is all swirly, and she has put up shelves. You do have to screw everything down. There is a bit of quiet, and then in it comes, and it is warm, and there is a swing. And then it goes. And it is the floor and it is the ceiling and it is the floor, and all the cups go round, and there is an enormous bang, and then it is a tunnel. It is ten times a night. It was not a good thumb. It had not hit anything since February, she could hear them being kind about it. She could hear it go in the gutter. So she thought, well. She put on her flat shoes. And when it was going round she ran up the one side, just the one side, as hard as she could go. And there was a bang like she had never heard. All ten. The whole place went up. He did it again and she did it again, she was sick in a cup. They had their names put on a shield. And everybody wants to know how he does it. He tells them that it is all in the thumb. And then when they have gone he puts the ball by his ear. And he says, same time on Thursday?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b325688c3a0939e0bfabb09ceeb4a25, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3453dd1d724ecb7422a94a2a0734c4ca, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 15cf324cdc583eac7ce2490921419556, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 114979200
+    RestlessExitVolume: 114976000
+    FrenzyEnterVolume: 115040600
+    FrenzyExitVolume: 115031000
