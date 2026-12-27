@@ -47,6 +47,9 @@ for k in range(N):
     prisms += K.plates(K.find(limbs, f"Stride{k}_1"), (0.62,), (0.6, 2.2, 4.0))
 prisms.append(K.sting(pith, -LONG - 57.6, 6.0))
 RATTLE = [f"Quill{{k}}_{j}" for j in range(0, QUILLS, 2)]
+
+K.stout_all(["Stride#_#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "bolting: ribbons where quills were.", grow=[("stream", "Stride{k}_1", 0.96, (0.8, 0.0, -0.8), 38.0)]),
     "Charge": K.form(limbs, N, "do not.", grow=[("blade", "Face{k}", 0.3, (1.0, 0.2, 0.0), 14.0)], thorns=["Quill{k}_5"], bare=["Keel{k}", "Lobe{k}"] + RATTLE),

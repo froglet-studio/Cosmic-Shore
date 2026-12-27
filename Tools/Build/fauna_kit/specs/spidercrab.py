@@ -65,6 +65,9 @@ for k in range(N):          # solid, or it is under a pixel wide in the game (vi
         K.fill(outline, limbs, membranes, prisms)
 prisms.append(K.sting(tail, -LONG - 35.6, 5.0))
 SKIN = ["Lamp{k}"] + [f"Thorn{{k}}_{j}" for j in range(4)] + [f"Lump{{k}}_{j}" for j in range(3)] + [f"Stilt{{k}}_{j}Hook" for j in range(4)]
+
+K.stout_all(["Reach#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "ten long steps, one after another, and it has moved a little.", grow=[("stream", "Reach{k}", 0.6, (0.5, 0.0, -1.0), 14.0)]),
     "Charge": K.form(limbs, N, "thorns on a thing with this much reach.", grow=[("blade", "Shell{k}", 0.6, (1.0, 0.0, -0.3), 5.0)], thorns=["Reach{k}"], bare=SKIN),

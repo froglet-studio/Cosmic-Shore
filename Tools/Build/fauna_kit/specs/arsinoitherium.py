@@ -62,6 +62,9 @@ for k, a in enumerate(K.angles(N)):
             limbs.append(rib(f"Stride{k}_{i}_{q}", f"Hind{k}", [K.along(low, t)[0], V(r0 + 3.0 + 4.0 * up, 10.0 * up, -28.0), V(r0 + 4.0 * up, 11.0 * up, -43.0), V(r0 + 4.0 * up, 11.0 * up, -58.0), V(r0 + 7.0 + 4.0 * up, 11.0 * up, -60.0)], (8.0, 6.0), 7.0, sway=WALK))          # a pillar
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}"] + [f"{w}{{k}}_{i}" for w in ("Mask",) for i in range(2)]
+
+K.stout_all(["Stride#_#_#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "lower them.", grow=[("stream", "Crest{k}_0", 0.6, (0.5, 0.0, -1.0), 6.0)]),
     "Charge": K.form(limbs, N, "no rhinoceros.", grow=[("blade", "Stride{k}_0_1", 0.6, (1.0, 0.0, -0.3), 5.0)], thorns=["Stride{k}_1_1"], bare=SKIN),

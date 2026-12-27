@@ -55,6 +55,9 @@ prisms += K.plates(pith, (0.28, 0.45, 0.62, 0.79), (0.7, 5.0, 5.4))
 prisms.append(K.sting(barb, MID - BALL - 13.6, 6.0))
 TEETH = [f"Tooth{{k}}_{j}" for j in range(3)]
 BELTS = ["Band{k}", "Banda{k}", "Bandb{k}"]
+
+K.stout_all(["Stride#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "downhill: ribbons off the cases.", grow=[("stream", "Case{k}", 0.5, (1.0, 0.0, -0.4), 40.0)]),
     "Charge": K.form(limbs, N, "the ball is lit.", grow=[("blade", "Case{k}", 0.4, (1.0, 0.2, 0.2), 22.0)], thorns=["Digger{k}"], bare=["Seam{k}", "Dome{k}"] + TEETH + BELTS),

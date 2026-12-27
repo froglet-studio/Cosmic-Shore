@@ -70,6 +70,9 @@ for k in range(N):          # solid, or it is under a pixel wide in the game (vi
 membranes.append(K.web(f"Case0", f"Case1", 4, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Hem{k}", "Yolk{k}", "Dome{k}_0", "Dome{k}_1", "Pup{k}", "Lamp{k}", "Pod{k}", "Oar{k}", "OarHem{k}"]
+
+K.stout_all(["Hind#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "round and round the weed, until it holds.", grow=[("stream", "Hind{k}", 0.95, (0.5, 0.0, -1.0), 8.0)]),
     "Charge": K.form(limbs, N, "stop swimming. Hold your breath.", grow=[("blade", "Case{k}", 0.5, (1.0, 0.0, -0.3), 7.0)], thorns=["Fore{k}"], bare=SKIN),

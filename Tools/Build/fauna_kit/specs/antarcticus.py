@@ -72,6 +72,9 @@ for k in range(N):
     K.fill(f"Neck{k}", limbs, membranes, prisms)
 prisms.append(K.sting(tail, -LONG - 16.4, 5.0))
 SKIN = ["Lamp{k}", "Cheek{k}"]
+
+K.stout_all(["Side#", "Pad#", "Fore#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "it nods off, and on.", grow=[("stream", "Side{k}", 0.50, (1.0, 0.0, -0.3), 18.0)]),
     "Charge": K.form(limbs, N, "a peck, wide awake.", grow=[("blade", "Side{k}", 0.40, (1.0, 0.3, 0.4), 10.0)], thorns=["Pad{k}"], bare=SKIN),

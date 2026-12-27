@@ -64,6 +64,9 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Mask{k}_{i}", f"Fore{k}", [K.along(top, 0.97)[0], V(46.0, 4.0 * up, -78.0), V(37.0, 7.0 * up, -80.0)], (2.6, 0.8), 4.0))          # a prong of the tail
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}"] + [f"Crest{{k}}_{q}" for q in range(8)] + [f"{w}{{k}}_{i}" for w in ("Barb", "Fringe", "Mask") for i in range(2)]
+
+K.stout_all(["Mask#_#", "Fringe#_#"], limbs, membranes, N, (1.8, 1.2), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "flick, and gone.", grow=[("stream", "Stride{k}_0_4", 0.6, (0.5, 0.0, -1.0), 6.0)]),
     "Charge": K.form(limbs, N, "everybody eats it.", grow=[("blade", "Stride{k}_0_1", 0.4, (1.0, 0.0, -0.3), 5.0)], thorns=["Stride{k}_0_4"], bare=SKIN),

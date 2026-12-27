@@ -49,6 +49,9 @@ for k in range(N):          # solid, or it is under a pixel wide in the game (vi
     for outline in (f"Fore{k}", f"Haunch{k}", f"Shin{k}", f"Lobe{k}",):
         K.fill(outline, limbs, membranes, prisms)
 prisms.append(K.sting(tip, -LONG - 46.4, 5.0))
+
+K.stout_all(["Pad#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "the bound that goes on: ribbons off its hips.", grow=[("stream", "Haunch{k}", 0.50, (0.6, 0.0, -1.0), 24.0)]),
     "Charge": K.form(limbs, N, "the kick: a hooked spur on each haunch.", grow=[("blade", "Haunch{k}", 0.40, (0.9, 0.0, -0.8), 10.0)], thorns=["Haunch{k}"], bare=["Side{k}", "Mask{k}", "Lobe{k}"]),

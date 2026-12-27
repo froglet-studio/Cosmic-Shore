@@ -1719,7 +1719,7 @@ Transform:
   m_GameObject: {fileID: 441037097556056571}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.291801, y: 62.181951, z: -3.594511}
+  m_LocalPosition: {x: -2.996326, y: 59.698059, z: -3.604492}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1752,7 +1752,7 @@ Transform:
   m_GameObject: {fileID: 926800121766115895}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.566925, y: -21.818049, z: -4.594511}
+  m_LocalPosition: {x: 7.8624, y: -24.301941, z: -4.604492}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1840,7 +1840,7 @@ Transform:
   m_GameObject: {fileID: 9233768275176434}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.566925, y: 21.818049, z: 4.594511}
+  m_LocalPosition: {x: -7.8624, y: 24.301941, z: 4.604492}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1873,7 +1873,7 @@ Transform:
   m_GameObject: {fileID: 161801763403922888}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.194702, y: 65.172091, z: -4.053981}
+  m_LocalPosition: {x: -2.187034, y: 62.800954, z: -3.514578}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1906,7 +1906,7 @@ Transform:
   m_GameObject: {fileID: 792053786475168807}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.184799, y: -18.827909, z: -0.053981}
+  m_LocalPosition: {x: 11.192467, y: -21.199046, z: 0.485422}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1994,7 +1994,7 @@ Transform:
   m_GameObject: {fileID: 163482253252424442}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.184799, y: 18.827909, z: 0.053981}
+  m_LocalPosition: {x: -11.192467, y: 21.199046, z: -0.485422}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2181,7 +2181,7 @@ Transform:
   m_GameObject: {fileID: 143782216890993335}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.861852, y: -0.525743, z: 20.852208}
+  m_LocalPosition: {x: 9.448155, y: -1.341638, z: 20.212709}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2214,7 +2214,7 @@ Transform:
   m_GameObject: {fileID: 1135895245610300954}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.461852, y: -18.525743, z: -11.147792}
+  m_LocalPosition: {x: 1.048155, y: -19.341638, z: -11.787291}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2302,7 +2302,7 @@ Transform:
   m_GameObject: {fileID: 538154944243826764}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.461852, y: 18.525743, z: 11.147792}
+  m_LocalPosition: {x: -1.048155, y: 19.341638, z: 11.787291}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2544,7 +2544,7 @@ MonoBehaviour:
   - {fileID: 163016199591301221}
   - {fileID: 708126418100469037}
   bankRoot: {fileID: 9092437090346515695}
-  reach: 83.151
+  reach: 83.044
   lagSeconds: 0.126
   maxLag: 0.32
   springHz: 1.95
@@ -2557,95 +2557,95 @@ MonoBehaviour:
   maxBankDegrees: 38
   turnFields: {fileID: 4900000, guid: 49cd3bc9b6c8f2641993deeb4d044723, type: 3}
   turnField: 0
-  turnLength: 194.7764
+  turnLength: 194.7462
   turnCentre: {x: 0, y: 0, z: -52.325469}
   turnSmoothing: 0.1
   riderTurnBasis:
-  - 0.003143
-  - -0.199887
-  - -0.340247
-  - -0.248785
-  - 0.183351
-  - 0.045489
-  - 0.003421
-  - -0.120575
-  - 0.005136
-  - -0.200196
-  - -0.356553
-  - -0.258166
-  - 0.183631
-  - 0.027365
-  - 0.032933
-  - -0.121719
-  - 0.008691
-  - -0.198604
-  - -0.372035
-  - -0.263083
-  - 0.180623
-  - 0.006559
-  - 0.06264
-  - -0.121547
-  - 0.014657
-  - -0.193434
-  - -0.363438
-  - -0.208698
-  - 0.134986
-  - -0.043368
-  - 0.100933
-  - -0.095468
-  - 0.023793
-  - -0.187639
-  - -0.329871
-  - -0.207143
-  - 0.173175
-  - 0.05349
-  - -0.019344
-  - -0.10437
-  - -0.024705
-  - -0.167066
-  - -0.372356
-  - -0.173042
-  - 0.178685
-  - 0.078545
-  - -0.047606
-  - -0.077476
-  - -0.028961
-  - -0.162258
-  - -0.397514
-  - -0.152196
-  - 0.157754
-  - 0.076141
-  - -0.058315
-  - -0.063655
-  - -0.032415
-  - -0.154841
-  - -0.425341
-  - -0.125813
-  - 0.134572
-  - 0.071275
-  - -0.068417
-  - -0.050972
-  - -0.02152
-  - -0.150975
-  - -0.435176
-  - -0.041335
-  - 0.070478
-  - 0.047591
-  - -0.078567
-  - -0.024865
-  - 0.012667
-  - -0.174189
-  - -0.342389
-  - -0.183961
-  - 0.180813
-  - 0.062263
-  - -0.026539
+  - 0.013017
+  - -0.200063
+  - -0.370384
+  - -0.242292
+  - 0.163486
+  - 0.032433
+  - 0.020464
+  - -0.109417
+  - 0.005698
+  - -0.200184
+  - -0.358403
+  - -0.257755
+  - 0.182422
+  - 0.026571
+  - 0.034008
+  - -0.121003
+  - 0.007343
+  - -0.198763
+  - -0.36444
+  - -0.264859
+  - 0.185655
+  - 0.00949
+  - 0.058602
+  - -0.124398
+  - 0.014562
+  - -0.192824
+  - -0.362028
+  - -0.204334
+  - 0.13165
+  - -0.045743
+  - 0.102034
+  - -0.093239
+  - 0.023811
+  - -0.187636
+  - -0.329845
+  - -0.20713
+  - 0.173178
+  - 0.053487
+  - -0.01935
+  - -0.104373
+  - -0.015217
+  - -0.167604
+  - -0.405014
+  - -0.166321
+  - 0.157119
+  - 0.064876
+  - -0.034601
+  - -0.071723
+  - -0.028392
+  - -0.162315
+  - -0.399606
+  - -0.151767
+  - 0.156376
+  - 0.075297
+  - -0.057549
+  - -0.06336
+  - -0.034053
+  - -0.154466
+  - -0.416319
+  - -0.127238
+  - 0.140637
+  - 0.074434
+  - -0.071192
+  - -0.051295
+  - -0.020518
+  - -0.151175
+  - -0.434112
+  - -0.037057
+  - 0.066765
+  - 0.045914
+  - -0.078211
+  - -0.023746
+  - 0.012684
+  - -0.174184
+  - -0.342364
+  - -0.183944
+  - 0.180817
+  - 0.062262
+  - -0.026546
   - -0.091686
-  - -0.584859
-  - -0.318401
-  - -0.42106
-  - -0.113183
-  - 0.060084
-  - -0.133454
-  - 0.066116
-  - 0.139812
+  - -0.584937
+  - -0.318412
+  - -0.421034
+  - -0.113148
+  - 0.060073
+  - -0.133492
+  - 0.066135
+  - 0.139856

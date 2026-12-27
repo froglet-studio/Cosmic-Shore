@@ -75,6 +75,9 @@ for k in range(N):          # solid, or it is under a pixel wide in the game (vi
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 K.stout_all(["Claw#_#"], limbs, membranes, N, (1.8, 1.2), every=6.0)          # wide enough to see in the game
 SKIN = ["Lamp{k}", "LampIn{k}"] + [f"{w}{{k}}_{q}" for w in ("Bar", "BarIn") for q in range(3)] + [f"{w}{{k}}_{i}" for w in ("Hand", "ClawIn", "Wisp", "Fan") for i in range(2)]
+
+K.stout_all(["Wisp#_#"], limbs, membranes, N, (1.8, 1.2), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "dusk.", grow=[("stream", "Thumb{k}_0", 0.6, (0.5, 0.0, -1.0), 5.0)]),
     "Charge": K.form(limbs, N, "stand in the door.", grow=[("blade", "Claw{k}_0", 0.6, (1.0, 0.0, -0.3), 5.0)], thorns=["Claw{k}_1"], bare=SKIN),

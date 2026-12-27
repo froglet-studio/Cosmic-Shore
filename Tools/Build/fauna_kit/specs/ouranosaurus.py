@@ -62,6 +62,9 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Stride{k}_{i}", f"Hind{k}", [K.along(low, 0.63)[0], V(97.0 + 5.0 * up, 9.0 * up, -26.0), V(95.0 + 5.0 * up, 10.0 * up, -44.0), V(97.0 + 5.0 * up, 10.0 * up, -61.0), V(104.0 + 5.0 * up, 10.0 * up, -64.0)], (5.0, 2.8), 6.0, sway=WALK))          # a thinner front one
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}"] + [f"{w}{{k}}_{i}" for w in ("Stride",) for i in range(2)]
+
+K.stout_all(["Stride#_#", "Prop#_#"], limbs, membranes, N, (1.8, 1.2), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "turn to the sun.", grow=[("stream", "Crest{k}", 0.5, (0.5, 0.0, -1.0), 8.0)]),
     "Charge": K.form(limbs, N, "a spike for a thumb.", grow=[("blade", "Stride{k}_0", 0.6, (1.0, 0.0, -0.3), 5.0)], thorns=["Stride{k}_1"], bare=SKIN),

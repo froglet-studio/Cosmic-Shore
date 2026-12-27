@@ -64,6 +64,9 @@ for k in range(N):          # solid, or it is under a pixel wide in the game (vi
         K.fill(outline, limbs, membranes, prisms)
 prisms.append(K.sting(tail, -LONG - 6.0, 5.0))
 SKIN = ["Side{k}", "Hind{k}", "Mask{k}", "Lobe{k}", "Inner{k}", "Lamp{k}", "Patch{k}", "Nib{k}", "Yoke{k}", "Bar{k}", "Dusk{k}_0", "Dusk{k}_1", "Tuft{k}"]
+
+K.stout_all(["Side#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "rolling down the hill, for no reason.", grow=[("stream", "Side{k}", 0.66, (0.9, 0.0, -0.9), 20.0)]),
     "Charge": K.form(limbs, N, "that was its bamboo.", grow=[("blade", "Side{k}", 0.56, (1.0, 0.0, -0.3), 7.0)], thorns=["Fore{k}"], bare=SKIN),

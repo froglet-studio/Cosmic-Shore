@@ -72,6 +72,9 @@ for k in range(N):          # solid, or it is under a pixel wide in the game (vi
     membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Rim{k}", "Mask{k}"] + [f"Star{{k}}_{q}" for q in range(3)] + [f"{w}{{k}}_{q}_{v}" for w in ("Ray", "RayIn") for q in range(3) for v in range(2)]
+
+K.stout_all(["Stride#_#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "people walk round.", grow=[("stream", "Stride{k}_0", 0.4, (0.5, 0.0, -1.0), 5.0)]),
     "Charge": K.form(limbs, N, "the rank of chief.", grow=[("blade", "Stride{k}_1", 0.4, (1.0, 0.0, -0.3), 5.0)], thorns=["Stride{k}_0"], bare=SKIN),

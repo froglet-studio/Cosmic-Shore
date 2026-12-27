@@ -53,6 +53,9 @@ for k, a in enumerate(K.angles(N)):
 membranes += [K.web("Shell0", "Shell1", 4), K.web("Hood0", "Hood1", 2)]
 prisms.append(K.sting(tail, -LONG - 11.6, 5.0))
 SKIN = ["Iris{k}"] + [f"Room{{k}}_{j}" for j in range(8)] + ["Arm{k}_0"]
+
+K.stout_all(["Arm#_#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "a spear that is backing away.", grow=[("stream", "Arm{k}_4", 0.9, (0.5, 0.0, -1.0), 24.0)]),
     "Charge": K.form(limbs, N, "a spear that is not.", grow=[("blade", "Shell{k}", 0.4, (1.0, 0.0, -0.3), 6.0)], thorns=["Arm{k}_3"], bare=SKIN),

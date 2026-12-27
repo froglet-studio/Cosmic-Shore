@@ -83,6 +83,9 @@ for k in range(N):          # solid, or it is under a pixel wide in the game (vi
         K.fill(outline, limbs, membranes, prisms, across=2, every=9.0)
 prisms.append(K.sting(tail, -LONG - 43.6, 4.8))
 SKIN = ["Lamp{k}"] + [f"Whisker{{k}}_{j}" for j in range(3)] + [f"Bar{{k}}_{j}" for j in range(4)]
+
+K.stout_all(["Fore#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "it is early. It is always early.", grow=[("stream", "Shaft{k}", 0.9, (0.5, 0.0, -1.0), 22.0)]),
     "Charge": K.form(limbs, N, "three birds, and two of them are lies.", grow=[("blade", "Side{k}", 0.35, (1.0, 0.0, -0.3), 5.0)], thorns=["Fore{k}"], bare=SKIN),

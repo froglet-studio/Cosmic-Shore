@@ -73,6 +73,9 @@ for k, a in enumerate(K.angles(N)):
 membranes += [K.web("Side0", "Side1", 2)]
 prisms.append(K.sting(tail, -LONG - 23.6, 5.0))
 SKIN = ["Horn{k}", "Lamp{k}", "Line{k}", "Palm{k}", "Thumb{k}", "Hair{k}_0", "Hair{k}_1"]
+
+K.stout_all(["Fore#", "Stride#_#", "Horn#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "up, and out, and back.", grow=[("stream", "Claw{k}", 0.95, (0.5, 0.0, -1.0), 12.0)]),
     "Charge": K.form(limbs, N, "it cannot eat with it. That was never what it was for.", grow=[("blade", "Claw{k}", 0.95, (1.0, 0.0, -0.3), 7.0)], thorns=["Fang{k}"], bare=SKIN),

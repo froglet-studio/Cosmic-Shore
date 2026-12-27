@@ -68,6 +68,9 @@ for k, a in enumerate(K.angles(N)):
             prisms += K.plates(finger, (0.60,), (0.5, 1.7, 4.4))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}", "Crest{k}"] + [f"{w}{{k}}_{i}" for w in ("Hem", "Claw", "ClawB") for i in range(2)]
+
+K.stout_all(["Stride#_#", "Prop#_#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "vault, like a pole jumper.", grow=[("stream", "Stride{k}_0", 0.7, (0.5, 0.0, -1.0), 8.0)]),
     "Charge": K.form(limbs, N, "stoop.", grow=[("blade", "Prop{k}_0", 0.7, (1.0, 0.0, -0.3), 6.0)], thorns=["Sail{k}_0"], bare=SKIN),
