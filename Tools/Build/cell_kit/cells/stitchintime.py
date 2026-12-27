@@ -324,7 +324,7 @@ SHOTS = {
     "cushion": front(CUSHIONS[0], 0.0, 690, 360, 590, 0),
     "zip": eye(ZIPS[0][0] * 720, ZIPS[0][0] * 1110, line(ZIPS[0][0], 0.0), 84),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Button", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bells", "cytoplasm": ("Button", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 1.2},
     {"species": "StarMoss", "element": "Charge", "count": 7, "cap": 10, "sites": W.BED, "scale": 1.3},

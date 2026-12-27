@@ -46,7 +46,7 @@ plants and creatures the game has for it, and what it lacks. Take one, or add on
 - **One line to fly.** What the subject gives a vessel: a loop, a lane, a tube, a window, a rail to skim.
 - **A silhouette no other cell has.** Compare with the shipped worlds: Yggdra (tree), Daedala (maze), Orrery (rings),
   Zephyr (wind), Caldera (forge), Geode (crystals), Ourobor (serpent), Garland (knotted boughs), Hesperides (terraces).
-- **Or a place.** A cave, a wood, a dune sea: [PLACES.md](PLACES.md) says what made each of those read.
+- **Or a place.** A cave, a room, the inside of something: [CAVES.md](CAVES.md). A wood, a dune sea: [PLACES.md](PLACES.md).
 - **No up.** Seat the subject on a figure with no top: the octahedron's or cube's corners, a tetrahedron,
   `world.fibonacci(n)`. A subject whose nature is one body (a nautilus, a kraken) may have an axis.
 
@@ -59,6 +59,12 @@ A cell has a core, wall, motes and sky of its own (`PARTS`, `Docs/CELL_PARTS.md`
 - **Never put a sky made of lines (Currents, Marbling) behind a wall made of lines** (Strata, Contours, Swirl, Filings, Labyrinths, Orbits, Score, Ripples). The two tangle.
 - **Skies.** One feature, at under half strength. A sky with a thing in it (Elder, Colony) needs a thin wall you can see through: Colony suits microbes, Elder one great creature. A closed-in cell shows no sky, so spend nothing there.
 - **Motes** read best when they are a known thing (Key, Spoon, Note, Boat, Snowflake).
+- **Not one more pale ball with dark blue round it.** Lay the first pictures of a batch side by side: twenty-four good stories of 2026-12-26 were
+  one picture (a glowing ball in the middle, a dish of dark blue plates under it). The core, the motes and the plankton are pale blue whatever you do,
+  so the world must bring the colour. Measured over 150 flights, seven tenths of all that was lit was blue. Three cures, all of them together:
+  give the LARGEST surface to a team and keep neutral for lines and linings (`write` notes a world that is over half neutral); choose a warm or a green
+  sky; and give the batch different outlines (a corridor, a curtain, a crowd, one great thing to the side, a ceiling), with the core in the
+  middle of no more than half of them, hidden, worn or seen from below in the rest.
 - `write` warns when more than twelve cells share a wall and a sky. Take the warning.
 - **Dress a batch in one go, side by side.** Eleven of one afternoon's thirty cells had been given Contours and six had Ripples, one at a time and each for a good reason. Print the `PARTS` line of the whole batch, then give no two the same wall and take a wall out of the story (Rails for the man on the railway, Telegraph for the crystal radio, Geese for the first flight, Rigging for the submarine).
 - **Let the core wear the subject, or live in it.** Headphones on it, a barrel or a tin box round it, a horn opening behind it, a hose arching over it: these read at the first look. A table with small people round it needs a second look, so give it one very large thing as well.
@@ -295,7 +301,7 @@ rich with it in one day. What worked:
   one track, alone in their colour, read at once. When the subject gets lost, take things away before you enlarge it.
 - **A busy wall makes a sparse form look empty.** The Fold on a Honeycomb wall looked like scattered scraps; the same form on Veins read
   at once. When a form is made of a few separate pieces, choose the thinnest wall before you add more pieces.
-- **A place rather than a thing** (a cave, a forest, dunes, ice): read [PLACES.md](PLACES.md) first. It holds what made each kind read and what failed.
+- **A place rather than a thing** (a cave, a forest, dunes, ice): read [PLACES.md](PLACES.md) first, and [CAVES.md](CAVES.md) for anything seen from inside. It holds what made each kind read and what failed.
 - **A thick rod on the core** needs a radius of 419 plus half its diagonal.
 - Count by part before trimming (`collections.Counter(w.tag)`), then cut what is many, small and far from the line.
 
@@ -665,6 +671,12 @@ Lessons from the pictures so far:
 - **Leave a shape out of a wall.** The hands of `handsuphowmany` are holes: test each plate of the wall against the outline (a few rounded lines and a disc), skip the ones inside, and colour the ones close by. At plates of 40 a hand of 250 still has its five fingers, and the sky lights it from behind.
 - **Tilt a big flat thing towards the way in.** An aeroplane overhead was a thin line and a round nose. With its nose lifted 22 degrees (`onlytheonce`, class `Going`: draw it level, turn every plate on the way to `w.plate`) it was an aeroplane. Close its nose: rings that start at the widest part look like a pipe.
 - **Keep a crowd below the way in.** People on ropes that came right round to the front were giants in the pilot's face, and four thousand prisms. Stop them at the bottom of the world (`themanwiththejug`).
+- **Something that stands on the ground wants a horizon.** Foothills, Stillwater, Sierra, Fjord, Sundown and Moonring have hills, a lake or a last light in them, and they turn a cell into a place (`twotinsandastring`, `itislowerupthere`). Woodland, Redwoods and Saplings stand tree trunks all round: give those a wall of small things, never level lines.
+- **After dressing a batch, ask who else wears it.** Parts that suit one subject suit its neighbours: 252 cells had the same core, wall and sky as another one. `cell_parts.py twins` lists them (it comes with PR 3748). Change the sky and one more part.
+- **One great sheet that curls over the core is a whole world.** `thatisnotacloud` is one wave, drawn as a curve from the front, down, up the back and over the top, and swept from side to side. The boat on it is tiny and that is the story. A cliff, a page or a tent can be made the same way.
+- **Put something on the thing that it would never wear.** A telescope pointing at the pilot is a tube; the same telescope in a pair of glasses (`itneededglasses`) is somebody, and it is also what happened.
+- **A line that goes all the way round ties the front to the back.** The thin gold line of `onlyasthickasafinger` runs along the cliff behind and on round the open front, so that the one thing that matters is in every picture.
+- **An old cell can fail `cell.py write` on a plant that you did not touch.** Plants too small ever to grow are refused now. Use the size that the message names.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
