@@ -54,6 +54,10 @@ for k, a in enumerate(K.angles(N)):
     prisms += K.plates(horn, (0.26,), (0.6, 1.8, 3.6)) + K.plates(side, (0.24, 0.46, 0.62), (0.5, 1.8, 3.6)) + K.plates(fore[0], (0.20,), (0.5, 1.6, 3.4)) + K.plates(hind[0], (0.20,), (0.5, 1.6, 3.4))
     scut = K.grown(f"Tuft{k}", "Core", [P(0.4, -LONG + 0.4), P(2.4, -LONG - 3.0), P(1.8, -LONG - 7.0), P(0.3, -LONG - 9.0)], girth=(0.6, 0.4), design="rib", section=2, step=1.6)
     limbs.append(scut)
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Fore{k}", f"Hind{k}", f"Lobe{k}",):
+        K.fill(outline, limbs, membranes, prisms)
+membranes += [K.web("Side0", "Side1", 4), K.web("Mask0", "Mask1", 4)]
 prisms.append(K.sting(tail, -LONG - 10.4, 5.0))
 FORMS = {
     "Time": K.form(limbs, N, "the high path: ribbons off its fleece.", grow=[("stream", "Side{k}", 0.34, (0.8, 0.0, -1.0), 24.0)]),

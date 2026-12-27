@@ -156,6 +156,32 @@ def web(a, b, across=5):
     return {"name": f"Web{a}{b}", "a": a, "b": b, "across": across}
 
 
+def fill(name, limbs, membranes, prisms=(), across=3):
+    """Make a closed outline (a paw, an ear, a leg drawn all the way round) solid: cut it at the far end into two limbs
+    that both leave the root, `name` out and `name`In back, and web them. Nothing moves: what was seated on the outline
+    keeps its place and belongs to the half it sits on. Call it last, when the outline's claws and prisms are made.
+    An open outline is under a pixel wide in the game from 200 units (view.py --in-game), so a leg left open is not seen."""
+    import organic
+    whole = find(limbs, name)
+    pts = organic.smooth(whole["path"], 41)
+    root = [(x + y) / 2 for x, y in zip(pts[0], pts[-1])]
+    far = max(range(8, 33), key=lambda i: math.dist(pts[i], root))
+    keep = lambda run: [[round(v, 6) for v in run[i]] for i in sorted({round(j * (len(run) - 1) / 8) for j in range(9)})]
+    there, back = pts[:far + 1], pts[far:][::-1]
+    whole["path"] = keep(there)
+    other = dict(whole, name=name + "In", path=keep(back), filled=True)
+    limbs.insert(next(i for i, s in enumerate(limbs) if s is whole) + 1, other)
+    nearer = lambda q: min(math.dist(q, p) for p in back) < min(math.dist(q, p) for p in there)
+    for s in limbs:
+        if s.get("parent") == name and nearer(s["path"][0]):
+            s["parent"] = other["name"]
+    for p in prisms:
+        if p["spindle"] == name and nearer(p["at"]):
+            p["spindle"] = other["name"]
+    membranes.append(web(whole, other, across))
+    return whole, other
+
+
 def sting(limb, z, long=5.0):
     """The one danger prism, on the axis at the end of `limb`: its front at z."""
     return {"name": "Sting", "spindle": limb["name"], "kind": "danger", "role": "stinger", "at": [0, 0, round(z - long / 2, 6)],
@@ -198,6 +224,9 @@ def form(limbs, n, feeling, grow=(), struts=(), thorns=(), bare=(), change=None)
             changed[limb.format(k=k)] = {"barbs": {"count": 6, "length": [2.0, 1.0], "angle": 62.0, "sides": 1, "dir": [round(v, 6) for v in polar(1.0, a, 0.0)], "flutter": 0.1}}
         for limb in bare:
             changed[limb.format(k=k)] = {"barbs": False}
+    for s in limbs:
+        if s.get("filled") and (thorns or bare):          # the way back of an outline made solid (`fill`): the way out carries the sparks and thorns
+            changed.setdefault(s["name"], {"barbs": False})
     out = {"feeling": feeling, "add": add}
     if changed:
         out["change"] = changed

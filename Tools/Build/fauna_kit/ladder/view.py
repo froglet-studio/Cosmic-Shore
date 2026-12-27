@@ -54,19 +54,19 @@ def draw_in_game(spec, out, distance=200.0, body_scale=1.0):
     parts = []
     for w in b["wires"]:
         if w.get("membrane") or w.get("source") != "grown":        # a web and a shipped mesh are drawn as they are
-            parts.append((w["verts"], w.get("tris") or [], (120, 125, 255) if w.get("membrane") else (190, 195, 255)))
+            parts.append((w["verts"], w.get("tris") or [], (120, 125, 255, 150) if w.get("membrane") else (190, 195, 255)))
         else:
             wide = [q * on_screen / k for q in w.get("wire", [0.09, 0.04])]
             V, T = SP.mesh(dict(w, wire=wide))
             parts.append((V, T, (190, 195, 255)))
-    parts.sort(key=lambda part: part[2])                           # webs first, strands over them
+    parts.sort(key=lambda part: len(part[2]), reverse=True)        # webs first (they glow through each other), strands over them
     for p in b["prisms"]:
         m = fm.trs(p["at"], p["q"], [s / 2 for s in p["size"]])
         cs = [fm.mpoint(m, [sx, sy, sz]) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
         faces = [(0, 1, 3, 2), (4, 5, 7, 6), (0, 1, 5, 4), (2, 3, 7, 6), (0, 2, 6, 4), (1, 3, 7, 5)]
         parts.append((cs, faces, (235, 70, 90) if p["kind"] == "danger" else (40, 120, 220)))
     img = Image.new("RGB", (size * 4, size), (8, 9, 40))
-    d = ImageDraw.Draw(img)
+    d = ImageDraw.Draw(img, "RGBA")
     for vi, proj in enumerate(views):
         def P(p, proj=proj, ox=vi * size + size / 2):
             q = proj(*(p[i] - mid[i] for i in range(3)))

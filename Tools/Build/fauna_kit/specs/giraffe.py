@@ -47,10 +47,14 @@ for k, a in enumerate(K.angles(N)):
     limbs += fore + hind + [tassel]
     prisms += K.plates(neck, (0.12, 0.26, 0.50, 0.68), (0.5, 1.5, 3.6)) + K.plates(fore[0], (0.17,), (0.5, 1.5, 3.8)) + K.plates(hind[0], (0.17,), (0.5, 1.5, 3.8))
 membranes += [K.web("Tassel0", "Tassel1", 2)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Fore{k}", f"Hind{k}", f"Lobe{k}",):
+        K.fill(outline, limbs, membranes, prisms)
+membranes += [K.web("Flank0", "Flank1", 4), K.web("Mask0", "Mask1", 4)]
 prisms.append(K.sting(tip, -LONG - 28.2, 5.0))
 FORMS = {
     "Time": K.form(limbs, N, "the long walk: ribbons from its shoulders.", grow=[("stream", "Flank{k}", 0.46, (0.8, 0.0, -1.0), 24.0)]),
-    "Charge": K.form(limbs, N, "the swing of the neck: hooked limbs and a barbed back.", grow=[("blade", "Hind{k}", 0.42, (0.6, 0.0, -1.0), 10.0)], thorns=["Fore{k}"], bare=["Flank{k}", "Hind{k}"]),
+    "Charge": K.form(limbs, N, "the swing of the neck: hooked limbs and a barbed back.", grow=[("blade", "Hind{k}", 0.42, (0.6, 0.0, -1.0), 10.0)], thorns=["Fore{k}"], bare=["Flank{k}", "Hind{k}"] + [f"Patch{{k}}_{j}" for j in (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)]),
     "Mass": K.form(limbs, N, "the one that stands under the only tree: braced wide.", grow=[("prop", "Flank{k}", 0.62, (1.0, 0.0, -0.3), 8.0)]),
     "Space": K.form(limbs, N, "a mast on the skyline: threads hang from its hips.", grow=[("thread", "Hind{k}", 0.50, (0.2, 0.0, -1.0), 28.0)]),
 }

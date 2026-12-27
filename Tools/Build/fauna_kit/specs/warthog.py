@@ -54,6 +54,10 @@ for k, a in enumerate(K.angles(N)):
 membranes += [K.web("Disc0", "Disc1", 2), K.web("Bristle0", "Bristle1", 2)]
 tip = K.grown("TailTip", "Tail", [[0, 0, -LONG - 11.0], [0, 0, -LONG - 13.0]], girth=(0.3, 0.1), design="spar", step=1.4, sway=SWING)
 limbs.append(tip)
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Fore{k}", f"Hind{k}", f"Lobe{k}", f"Tusk{k}",):
+        K.fill(outline, limbs, membranes, prisms)
+membranes += [K.web("Side0", "Side1", 4)]
 prisms.append(K.sting(tip, -LONG - 12.6, 5.0))
 SKIN = ["Side{k}", "Hind{k}", "Mask{k}", "Lobe{k}", "Lamp{k}", "Nib{k}", "Disc{k}", "Bristle{k}", "Tassel{k}", "Tusk{k}"]
 FORMS = {

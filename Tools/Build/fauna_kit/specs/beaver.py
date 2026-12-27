@@ -58,6 +58,10 @@ for k, a in enumerate(K.angles(N)):
     prisms += K.plates(side, (0.28, 0.48, 0.68), (0.5, 1.8, 3.8)) + K.plates(toes[2], (0.55,), (0.5, 1.5, 3.2)) + K.plates(paddle, (0.40, 0.66), (0.5, 1.8, 3.8))
 membranes += [K.web("Paddle0", "Paddle1", 5), K.web("Chisel0", "Chisel1", 2)]
 tip = K.grown("Tip", "Tail", [[0, 0, -LONG - 33.0], [0, 0, -LONG - 36.0], [0, 0, -LONG - 38.0]], girth=(0.5, 0.1), design="spar", step=2.0, sway=SWING)
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Fore{k}",):
+        K.fill(outline, limbs, membranes, prisms)
+membranes += [K.web("Side0", "Side1", 4), K.web("Mask0", "Mask1", 4)]
 prisms.append(K.sting(tip, -LONG - 38.2, 5.0))
 FORMS = {
     "Time": K.form(limbs, N, "the long pull upstream: ribbons off its flanks.", grow=[("stream", "Side{k}", 0.60, (0.8, 0.0, -1.0), 24.0)]),

@@ -54,6 +54,9 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(K.grown(f"Tuft{k}_{j}", f"Brush{k}", [at, P(r + 1.8, z - 3.0), P(r + 1.6, z - 6.6)], girth=(0.6, 0.1), design="spar", section=2, step=2.6, sway=SWING))
 membranes += [K.web("Face0", "Face1", 3), K.web("Ruff0", "Ruff1", 4), K.web("Side0", "Side1", 3), K.web("Brush0", "Brush1", 3)]
 prisms.append({"name": "Sting", "spindle": "Pith", "kind": "danger", "role": "stinger", "at": [0, 0, -LONG - 30.0], "size": [0.6, 0.6, 5.0], "axis": [0, 0, 1]})
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Fore{k}", f"Hind{k}",):
+        K.fill(outline, limbs, membranes, prisms)
 SKIN = ["Hem{k}", "Ruff{k}", "Side{k}"] + [f"Tuft{{k}}_{j}" for j in range(2)]
 FORMS = {
     "Time": K.form(limbs, N, "the chase: it has all night.", grow=[("stream", "Prick{k}", 0.96, (0.8, 0.0, -0.8), 26.0)]),

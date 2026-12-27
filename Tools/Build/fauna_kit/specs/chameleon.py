@@ -59,6 +59,9 @@ for k, a in enumerate(K.angles(N)):
     limbs.append(K.grown(f"Coil{k}", "Core", coil, girth=(1.8, 0.4), design="rib", section=2, step=2.0, sway=CURL))
     prisms += K.plates(side, (0.30, 0.50, 0.72), (0.5, 1.6, 3.4)) + K.plates(K.find(limbs, f"Fore{k}"), (0.20,), (0.5, 1.3, 2.8)) + K.plates(K.find(limbs, f"Hind{k}"), (0.20,), (0.5, 1.3, 2.8)) + K.plates(limbs[-1], (0.40,), (0.5, 1.4, 3.0))
 membranes += [K.web("Casque0", "Brow0", 2), K.web("Casque1", "Brow1", 2), K.web("Side0", "Side1", 4)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Fore{k}", f"Hind{k}",):
+        K.fill(outline, limbs, membranes, prisms)
 prisms.append(K.sting(tail, -LONG - 32.6, 5.0))
 SKIN = ["Side{k}", "Casque{k}", "Brow{k}", "Turret{k}", "Lamp{k}", "Hind{k}", "Bar{k}_0", "Bar{k}_1", "Bar{k}_2", "Fore{k}Mitt_0", "Fore{k}Mitt_1", "Hind{k}Mitt_0", "Hind{k}Mitt_1"]
 FORMS = {

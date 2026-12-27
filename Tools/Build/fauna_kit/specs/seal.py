@@ -54,6 +54,10 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(K.grown(f"Ray{k}_{j}", f"Fan{k}", [K.along(fan, 0.10)[0], U(0.55 * r + 1.0, -LONG - 7.0), U(r, z)], girth=(0.7, 0.4), design="rib", section=2, step=2.4, sway=SCULL))
     prisms += K.plates(side, (0.30, 0.48, 0.66), (0.6, 1.9, 3.8)) + K.plates(oar[0], (0.20,), (0.5, 1.6, 3.0)) + K.plates(fan, (0.22,), (0.5, 1.6, 3.2))
 membranes += [K.web("Side0", "Side1", 4)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Oar{k}",):
+        K.fill(outline, limbs, membranes, prisms)
+membranes += [K.web("Fan0", "Fan1", 4)]
 prisms.append(K.sting(tail, -LONG - 6.8, 5.0))
 SKIN = ["Side{k}", "Mask{k}", "Nib{k}", "Pad{k}", "Lamp{k}", "Oar{k}", "Fan{k}"] + [f"Spot{{k}}_{j}" for j in range(6)] + [f"Bristle{{k}}_{j}" for j in range(3)] + [f"Ray{{k}}_{j}" for j in range(3)]
 FORMS = {

@@ -45,6 +45,9 @@ for k, a in enumerate(K.angles(N)):
     limbs += arm + [thigh] + shin + foot
     prisms += K.plates(side, (0.20,), (0.5, 1.6, 3.4)) + K.plates(thigh, (0.24, 0.66), (0.5, 1.8, 3.8))
 membranes += [K.web("Side0", "Side1", 3), K.web("Mask0", "Mask1", 3)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Fore{k}", f"Haunch{k}", f"Shin{k}", f"Lobe{k}",):
+        K.fill(outline, limbs, membranes, prisms)
 prisms.append(K.sting(tip, -LONG - 46.4, 5.0))
 FORMS = {
     "Time": K.form(limbs, N, "the bound that goes on: ribbons off its hips.", grow=[("stream", "Haunch{k}", 0.50, (0.6, 0.0, -1.0), 24.0)]),
