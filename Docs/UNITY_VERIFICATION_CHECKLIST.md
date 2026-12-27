@@ -4250,6 +4250,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Somebody Is Going to Have to Let Him Down, She Got a Hundred Thousand Votes, She Has Been Told Not to Touch Anything, He Said He Could Manage Nine, He Was Supposed to Be a Surprise, Seventy-Two Floors and It Took the Stairs, She Said the Cat Did It, It Is All Going to the Same Place, He Will Have to Wear the Other One, He Would Like It Known That He Can Do It Backwards (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Somebody Is Going to Have to Let Him Down**: does it read as a hedgehog, or only as a ball of spines?
+2. **She Got a Hundred Thousand Votes**: does it read as a rhino, and do you see slips going in?
+3. **She Has Been Told Not to Touch Anything**: does it read as a turtle, and does the plane read at all?
+4. **He Said He Could Manage Nine**: do they read as dogs, seen from above?
+5. **He Was Supposed to Be a Surprise**: does it read as a platypus, and do you see the hat?
+6. **Seventy-Two Floors and It Took the Stairs**: does it read as a fox on a tower?
+7. **She Said the Cat Did It**: do they read as a gorilla and a kitten?
+8. **It Is All Going to the Same Place**: do you see one snake with two heads?
+9. **He Will Have to Wear the Other One**: does it read as a coat with a pocket, and do you see the robin?
+10. **He Would Like It Known That He Can Do It Backwards**: do they read as a parrot and a bicycle?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 She Is Allowed One Fish on the Way Home, They Said They Would Send a Car, It Was Put There to Keep Her Off, He Comes In a Bit Early, Nobody Pushed Her, She Just Went, It Has Done Seven and It Is Not Doing Eight, It Has Got as Far as the Skirting Board, Whoever Gets It Past Him Gets a Bean, Everything Is a Lovely Colour Now, They Are In at Eight and Out by Five (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

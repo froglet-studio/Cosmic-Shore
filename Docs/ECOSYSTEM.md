@@ -17501,6 +17501,21 @@ And ten more, from a penguin with a rucksack to ducks in a rice field:
 
 They ask for a rucksack, a grass-roofed cottage, bird spikes, a gong, a high tower and a tank, a bamboo raft, a tank on wheels, a table tennis table, glasses for a hen, and rice.
 
+And ten more, from a blown-up hedgehog to a cockatoo on a bicycle:
+
+- **Somebody Is Going to Have to Let Him Down**: a hedgehog blown up like a ball, with the core as its tummy, and a vet with a needle.
+- **She Got a Hundred Thousand Votes**: a rhino standing over the core, which is the ballot box, with voting slips going in.
+- **She Has Been Told Not to Touch Anything**: a turtle strapped into a very small aeroplane, going home over the core.
+- **He Said He Could Manage Nine**: straight down on nine dogs pulling nine ways, with their leads wound round the core.
+- **He Was Supposed to Be a Surprise**: a platypus in a captain's hat on a ship, over the core.
+- **Seventy-Two Floors and It Took the Stairs**: a fox on top of a glass tower, with the core in the point and the city below.
+- **She Said the Cat Did It**: a gorilla with her arms round the core, a kitten, and a sink that has come off the wall.
+- **It Is All Going to the Same Place**: a two-headed snake wound round the core, with one mouse between the heads.
+- **He Will Have to Wear the Other One**: an old coat with the core in its pocket and a robin sitting on it.
+- **He Would Like It Known That He Can Do It Backwards**: a cockatoo riding a small bicycle on a wire, with the core between the wheels.
+
+They ask for a vet's table, a ballot box, a small aeroplane, dog leads, a ship's tank, a glass tower, a sink, a piece of card, an old coat, and a small bicycle on a wire.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
