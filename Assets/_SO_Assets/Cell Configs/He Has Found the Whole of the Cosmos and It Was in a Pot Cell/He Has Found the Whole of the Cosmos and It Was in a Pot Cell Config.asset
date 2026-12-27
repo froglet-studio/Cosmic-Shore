@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Found the Whole of the Cosmos and It Was in a Pot Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Found the Whole of the Cosmos and It Was in a Pot
+  Description: He had been looking for it for forty years. He had got a dome for it. He had a chair that went back. And he would be up there all night with his eye to it, and it got larger, every time, it was going away from him. And in the day he slept. And his sister used to come round on a Thursday to do the windows. And she had put a pot out on the step. And he came down one morning, it was about six, he was very tired, and he had got a ring round his eye. And there it was. It was pink. It had got eight of them, they were going round a yellow one. And it was moving very slightly. And he sat down on the step. And he said, how long has this been here. And she said, June. And he looked at the label. He read it out, he said, cosmos. He said, it says that it likes a sunny spot. He said, it says do not feed it. And he went up and got the telescope. And he looked for so long that the milkman walked round him. Fly round from petal to petal, one world at a time, and land by the yellow.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7351e82589cf87c898fc3dddee597487, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3e6ebaeda4d8a2693f63832a8ff2040f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7800
+    FrenzyExit: 7200
+    RestlessEnterVolume: 14665200
+    RestlessExitVolume: 14662000
+    FrenzyEnterVolume: 14712600
+    FrenzyExitVolume: 14703000

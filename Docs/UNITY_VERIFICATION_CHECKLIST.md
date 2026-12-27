@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, The Gladiators Have Come and It Is Only a Flower Show to The Enchanter Said It Twice and Now There Are Two of Those (2026-12-27, `claude/forest-cells-154`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{gladioluswood,pomanderwood,cosmoswood,lantanawood,hooppinewood,gypsophilawood,serviceberrywood,spekboomwood,begoniawood,feverfewwood,wallflowerwood,enchanterwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] The Gladiators Have Come and It Is Only a Flower Show: up the frills, round from spear to spear, and in through the tent flap.
+- [ ] She Has Put a Hundred and Ten Cloves in and It Said Ow: in at the front, round under the skin, and go out carefully between the nails.
+- [ ] He Has Found the Whole of the Cosmos and It Was in a Pot: round from petal to petal, one world at a time, and land by the yellow.
+- [ ] They Change Colour When They Shut and He Is Colour Blind: in from the outside, ring by ring, and stop when you get to the one who is shouting.
+- [ ] The Tree Was Getting Changed and They Have Run Off With It: up through the hoops, one after another, and do not stop or it will go clack.
+- [ ] She Has Been at the Back of Every Wedding There Ever Was: in through the cloud, as slow as you can, and come out on the other side with some in your hair.
+- [ ] There Is One Berry and They Have Been Passing It All Day: along the bough with the berry, over the top, and hand it on to the next one.
+- [ ] There Is a Hole in the Hedge and It Is Shaped Like Someone: in through her, by the ears, and mind where you say that you have been.
+- [ ] Every One of Them Has Got One Shoulder Up Higher Than That: round behind the shoulders, in and out of the spots, and lean over a bit.
+- [ ] It Is Not Very Well and All of the Daisies Have Come Round: in quietly round the bed, up over the ice bag, and do not say how it looks.
+- [ ] They Have Been Looking at Each Other Since Half Past Seven: out over the squares, from the one side to the other, and do not go back.
+- [ ] The Enchanter Said It Twice and Now There Are Two of Those: in between the two petals, out along a stamen, and only say it once.
+
 ## 🔴 Twelve forests, There Are a Hundred and Fifty Pegs and He Is on This One to One Brush Is for the Chimney and One Is for Your Teeth (2026-12-27, `claude/forest-cells-153`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{karriwood,rimuwood,mopanewood,lodgepolewood,chiveswood,deadnettlewood,corndollywood,poinsettiawood,salwood,parasolpinewood,boabjailwood,bistortwood}.py`.
