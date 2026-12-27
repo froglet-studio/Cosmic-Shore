@@ -110,3 +110,12 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   its curls, a collar. Leave the front of it open and put the shoulders below, and nobody has to draw the face.
 - **A mouth wide open round the core** needs lips in one team and teeth in another, and one tooth that is wrong (`peopletriednottolookatit`).
 - **One huge body needs thinner plates.** A figure that fills the cell in one team weighs too much; take its plates down to 7 to 10 before recolouring anything.
+- **Hair is long locks, not plates.** Short plates set round a head turn to confetti. Lay each lock as one `tube` from the root to the tip, bent a little,
+  and put a second row behind it in another team (`itwentthroughthefloorandthemandownstairscameup`). A beard in water runs along its own strands (`therewasalwaysalittleboytocarrythetrousers`).
+- **An animal bent over the core needs a head of its own.** An arch with the same width all along is a bridge or a snake. Give a horse a jaw wider than its neck, a blaze and ears,
+  with the mane 90 clear of it (`hewenthomeandhemovedintothestable`); turn a caiman's head outwards, in profile, with its jaws open (`hehadnotgotasaddleandhehadnotgotareason`).
+- **An eye is the best place for the core** (`hehadtogiveitbackandhehadgoneoffitanyway`): one ring of another team round it, the head round that, and the beak to one side.
+- **A flock is rings that face the camera, one team to a ring** (`therewasahorseintheloungeandithadabiscuit`). Tilted rings with the birds edge-on were a cloud of plates;
+  turn each bird so that the camera sees both its wings.
+- **A row of the same thing makes a ring with the front left open** (twelve suits on a rail, `andtherewereahundredumbrellasandhehadnotusedthem`). Any that hang in front hide all the others.
+- **A chair for a giant** (`itisveryhardtogetcomfyandthatwasnotthepoint`): seat below the core, an arm at each side, the back behind in another team. The core has sat down in it.
