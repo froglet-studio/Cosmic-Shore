@@ -143,7 +143,7 @@ FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "PixieCup", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Morel", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "Fiddlehead", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Ant", "Mass"), ("Ant", "Charge"), ("WhipSpider", "Space"), ("Beetle", "Time"))]

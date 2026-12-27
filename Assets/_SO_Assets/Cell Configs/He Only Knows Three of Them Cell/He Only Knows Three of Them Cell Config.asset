@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Knows Three of Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Knows Three of Them
+  Description: It is a nice dry room, and the light is good, and there is only the one window. The rent is nothing at all. The trouble is upstairs. He got it for his birthday. He knows three chords, and one of those is still coming. He starts at four, when he gets in from school, and he does the first bit, and he stops, and he says a word, and he does the first bit again. The mice have knocked on the ceiling with a broom. The moth has moved to the wardrobe. The spider has learned to feel which string is about to go. There is a plectrum on the floor the size of a door, and he has been looking for that since June, and nobody has said anything, because he is worse without it. The core is him. He has got his tongue out. He is nearly there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a3e25d06e3a39cd94f748ce4b65bc73, type: 3}
+  Sky: {fileID: 2100000, guid: 16f17e6695e3e536b927054edea68f44, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: be6745da4587e82e7ad57c2c8bb78cb3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e9fa1278557d8742560738fce3831e79, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 48016200
+    RestlessExitVolume: 48013000
+    FrenzyEnterVolume: 48105600
+    FrenzyExitVolume: 48096000

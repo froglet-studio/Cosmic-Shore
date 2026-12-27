@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Same Gnome Weighs Less in Lima Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Same Gnome Weighs Less in Lima
+  Description: Things do not weigh the same everywhere. The world is a bit fat round the middle, so at the South Pole you are nearer to the inside of it than you are in Lima, and it pulls harder. Everybody who does sums knows this and nobody had seen it. So in 2012 somebody put a garden gnome in a case with a set of scales, and posted him. People took him out, weighed him, wrote it down, had their picture taken with him, and posted him on. He went down a mine. He went up a mountain. At the Pole he came to nearly three grams more than he did in Kenya, and he had not eaten anything. He had been chosen because he does not chip. The core is the gnome. He is not going to say what he weighs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: afdc4faae220c5ac5037b656cbabd667, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4c390edfc2520638367b12cf2388269c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d2a6b2b0dec09c811f8ffca90d35aeb1, type: 3}
+  Sky: {fileID: 2100000, guid: b6d82873616cf3d9052231c5722c9073, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8af226e6141eec238b03a80a844a46d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 359269219617ec0c0ca3c298c94e3189, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 67098200
+    RestlessExitVolume: 67095000
+    FrenzyEnterVolume: 67167600
+    FrenzyExitVolume: 67158000

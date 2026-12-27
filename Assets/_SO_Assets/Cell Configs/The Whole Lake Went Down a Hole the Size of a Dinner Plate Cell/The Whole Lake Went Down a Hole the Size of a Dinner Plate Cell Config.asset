@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Whole Lake Went Down a Hole the Size of a Dinner Plate Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Whole Lake Went Down a Hole the Size of a Dinner Plate
+  Description: It was a quiet sort of lake and it was ten feet deep. People fished in it. There was an oil company on the top of it, looking for oil, and there was a salt company underneath it, getting out the salt, and they each had a map. The drill got stuck. So they pulled, and there was a pop, and the tower began to lean, and the men on it thought that they would go and stand on the bank. The hole was as big as a dinner plate. Then it was as big as a house. The lake went round and round and down it. The tower went, and the tower was a hundred and fifty feet tall and the lake was ten feet deep, and they could not see it any more. Eleven barges went, and a wood, and a lorry park, and most of somebody's garden. Down in the mine a man who looked after the lights saw some water that should not be there and he rang a bell, and all fifty-five of them got out, in one lift, eight at a time. And the canal turned round and ran backwards, so that there was a waterfall, where there are none. Two days later nine of the barges came up again, one after another, like corks. The core is the end of the drill. There is nothing the matter with it. It is still sharp.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7b5d189ddd08ef8b9d1a23c0c6039229, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c02039a45908417e0eb8a17bea980562, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c98aa291b2ef1387cdcea4016e5468d6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 125871200
+    RestlessExitVolume: 125868000
+    FrenzyEnterVolume: 125928600
+    FrenzyExitVolume: 125919000

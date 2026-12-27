@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If You Stand Here It Is an Elephant Cell Config
+  m_EditorClassIdentifier:
+  CellName: If You Stand Here It Is an Elephant
+  Description: It is the fattest tree in the world, and it is standing in front of a church, and it makes the church look like a mistake. It is two thousand years old and it has got a waist of forty-two metres and it is still putting it on. And all down it the bark has gone into folds, and lumps, and knees. So people look. And there is a boy, he is nine, he has got the job after his cousin, and he has got a bit of a mirror. And he catches the sun in it, and he puts the sun on the tree, up there, and he says, elephant. And you say, where. And he says, the ear. The trunk. The eye. And he waits. He is very patient. He has seen a lot of people not see it. And then you do, and you can never not see it again. He says, lion. He says, crocodile, going up. He says, that one is a politician. Fly in at the fold, once round the light, up past the elephant, over the top, and down the back of the crocodile. Then stand where he tells you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 67d55d41fac42f72042557939b0da93c, type: 3}
+  Sky: {fileID: 2100000, guid: ac4ef7307a2d0e346435f1cdc384b3b2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 635f1f977ceadc1743d664a3277eacc3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 32e2234ff18d079eb7d2b3c173481567, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 19642200
+    RestlessExitVolume: 19639000
+    FrenzyEnterVolume: 19689600
+    FrenzyExitVolume: 19680000

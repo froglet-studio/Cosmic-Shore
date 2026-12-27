@@ -192,6 +192,24 @@ def turn_note(w):
     return f"  NOTE shared out between all three teams: {', '.join(parts)}. Unless that is the point, give each one team (detail.paint)\n" if parts else ""
 
 
+MOST_PALE = 0.5       # past this share of a world's surface in neutral prisms, the game shows one dark blue world
+
+
+def pale_note(w):
+    """Core, motes and plankton are pale blue in the game whatever a cell does. When most of the world is neutral too, little else is seen: over
+    150 flights the median cell was 70% blue by what was lit, and the worlds that were mostly neutral were the bluest. The parts named hold most of it."""
+    s = np.sort(np.array(w.s), axis=1)
+    area, pale = s[:, 1] * s[:, 2], np.array(w.dom) == W.BLUE
+    share = area[pale].sum() / area.sum()
+    if share <= MOST_PALE:
+        return ""
+    held = {}
+    for tag, x in zip(np.array(w.tag, dtype=object)[pale], area[pale]):
+        held[tag] = held.get(tag, 0) + x
+    top = ", ".join(str(t) for t, _x in sorted(held.items(), key=lambda q: -q[1])[:3] if t)
+    return f"  NOTE {share:.0%} of the surface is neutral ({top}): in the game this will be one dark blue world. Give the largest a team\n"
+
+
 STUNTED = 4                                   # a plant that has no more prisms than this when it stops
 # FloraElementalForm.ReachScale over the reach L.plant draws with (alpine_flora_preview.REACH, which is older): how long a plant's
 # steps really are in the game. A Mass plant's are about half what the pictures show.
@@ -435,7 +453,7 @@ def run(m, check):
         bad += stunted(m)
     for b in bad:
         print("  FAIL " + b)
-    print(crush_note(w) + turn_note(w), end="")
+    print(crush_note(w) + turn_note(w) + pale_note(w), end="")
     if len(w.c) > WHOLE:
         print(f"  NOTE over {WHOLE:,} prisms, so a voyage and the mode preview lay only some of them "
               "(PrismLayDecimation.StrideFor). Look at it thinned before shipping it.")
@@ -689,7 +707,7 @@ def main(argv):
         w, _fit = build(m)
         if w.refused:
             print(refusals(w))
-        print(crush_note(w) + turn_note(w), end="")
+        print(crush_note(w) + turn_note(w) + pale_note(w), end="")
         only = argv[2].split(",") if len(argv) > 2 else None
         paths, grown = look.shoot(w, m.SHOTS, out, m.KEY, m.FLORA, m.FAUNA, only=only, colonies=giants(m), parts=cell_parts.chosen(m), game=argv[0] == "look")
         print(grown)

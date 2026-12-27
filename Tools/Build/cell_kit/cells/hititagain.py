@@ -312,7 +312,7 @@ SHOTS = {
     "rope": look(ring(0.95)[0] * 1010 + UP * 120, ring(0.55)[0] * 800 + UP * 250, 104, UP),
     "far": look(-S1 * 960 + UP * 80 - S2 * 600, UP * 0, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Ash", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Toolbox", "membrane": "Grapes", "cytoplasm": ("Uncorked", "streams"), "sky": "Barrel"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

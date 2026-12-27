@@ -149,7 +149,7 @@ SHOTS = {
     "husk": {"pos": at(-560, -640, 780).tolist(), "target": at(0, -420, 100).tolist(), "fov": 98},
 }
 FLORA = [
-    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Ivy", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Haircap", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Earthstar", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},

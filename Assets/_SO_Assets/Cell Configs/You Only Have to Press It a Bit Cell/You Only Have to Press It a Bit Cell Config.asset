@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Only Have to Press It a Bit Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Only Have to Press It a Bit
+  Description: It is water, but it is cross. Somebody has pushed a lot of air into it, more than it wanted, and then they put the lid on. It looks like water. It sits on the side next to the lemons and it does not do a thing. And there is a tube that goes all the way down to the bottom, so that it is not the air that gets out, it is the water, because the air is on the top, and it is pushing. It is pushing now. And there is a little spring that is the only one saying no. My uncle did it to the vicar. He said that it was an accident, and it was not an accident the first time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: c3729d0a65e045d09c0c23f1d0e6820e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1d8265c711128128b03c992892d91269, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ec9ad8b75fabbd77246a90fdfb37694c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 47564200
+    RestlessExitVolume: 47561000
+    FrenzyEnterVolume: 47612600
+    FrenzyExitVolume: 47603000
