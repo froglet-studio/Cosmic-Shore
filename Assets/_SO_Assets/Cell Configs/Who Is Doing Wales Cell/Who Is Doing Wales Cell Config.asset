@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Who Is Doing Wales Cell Config
+  m_EditorClassIdentifier:
+  CellName: Who Is Doing Wales
+  Description: There is a board with it all on. The drizzle has put its hand up for everywhere. Four gales are being told not to go through the gate together. A frost has overslept. The sunny spell is quite new, and has been given a flask and one field. A thunderstorm wants to know if anybody is having a wedding. There is a very small one that only does buses. Fly in over the gate, down the yard between the lines of them, past the board, and out with the drizzle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d59ea7a5f394d43d9cb01e61c7522797, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d0f2347815d6cdcf1d7ca05d1b0645b5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 623ab1fcdb6d871709f521272e895b53, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 75486200
+    RestlessExitVolume: 75483000
+    FrenzyEnterVolume: 75532600
+    FrenzyExitVolume: 75523000

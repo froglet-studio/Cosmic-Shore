@@ -459,7 +459,7 @@ SHOTS = {
     "rod": look(at(560, -10, 330), at(40, -70, 280), 104, UP),
     "far": look(-F * 900 + S * 620 + UP * 460, UP * 520, 104, UP),
 }
-PARTS = {"nucleus": "Waterwheel", "membrane": "Cartwheels", "cytoplasm": ("Drop", "layers"), "sky": "Foothills"}
+PARTS = {"nucleus": "Waterwheel", "membrane": "Cartwheels", "cytoplasm": ("Sawmill", "layers"), "sky": "Foothills"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

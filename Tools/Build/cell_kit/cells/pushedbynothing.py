@@ -134,7 +134,7 @@ SHOTS = {
     "outside": eye([-1010, 260, -520], [0, 0, 0], 108),
     "above": eye([180, 1120, -120], [0, 0, 0], 110),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Beads", "cytoplasm": ("Sherd", "streams"), "sky": "Blackboard"}
+PARTS = {"nucleus": "Magnet", "membrane": "Beads", "cytoplasm": ("Sherd", "streams"), "sky": "Blackboard"}
 FLORA = [
     {"species": "Maidenhair", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "QuiverTree", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

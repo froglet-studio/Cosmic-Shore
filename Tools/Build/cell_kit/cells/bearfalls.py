@@ -17,7 +17,7 @@ SEED = 1402
 NAME = "You Just Stand There With Your Mouth Open"
 DESCRIPTION = "There are twenty bears on this waterfall and one good place. It's his. He got it by being the biggest, and he's stood here every July for eleven years, with his feet in the same four holes. The fish have come from the middle of the Pacific, they've been away three years and they're going home, to the exact bit of gravel where they were an egg, and it's up there, behind him. They jump. They've got about one jump in ten. He doesn't chase them. He opens his mouth. Mostly they miss, and they hit him in the neck, or the eye. Every so often one just comes in, all by itself, like a letter. A young bear has been watching from the rocks for a week, and it still thinks that there's more to it."
 SUBJECT = "A brown bear standing on a waterfall catching leaping salmon."
-PARTS = {"nucleus": "Igloo", "membrane": "Stags", "cytoplasm": ("Cavern", "fountain"), "sky": "Foothills"}
+PARTS = {"nucleus": "Honeybear", "membrane": "Stags", "cytoplasm": ("Cavern", "fountain"), "sky": "Bears"}
 ORIGIN = {
     "maker": "living bears, and living salmon that know the way home",
     "today": "a creature that's worked out it needn't run",

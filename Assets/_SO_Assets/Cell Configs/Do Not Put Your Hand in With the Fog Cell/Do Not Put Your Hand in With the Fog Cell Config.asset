@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Put Your Hand in With the Fog Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Put Your Hand in With the Fog
+  Description: The thunder has got the big cage with the double door. Fog is in with the drizzle and they have not been told apart. Somebody has let a child ride on a breeze. The hail is a nocturnal house and you have to wear a hat. There is a very old heat wave asleep on a rock. The keeper has a bucket of leaves for the wind. One cage is empty and it says Back Soon and everyone is looking at the sky. The frost has pressed its hand on the glass. Fly along between the cages, through the one that is empty, and over the pool with the wave in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2e28f3249ee375385e414d8ebdbbb630, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d359f8b8d3a8a756c1a1d804be2d0c36, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c0b430bd6d764860118564b56bae54bc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 45528200
+    RestlessExitVolume: 45525000
+    FrenzyEnterVolume: 45575600
+    FrenzyExitVolume: 45566000

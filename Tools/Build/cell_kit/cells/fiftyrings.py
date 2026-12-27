@@ -152,7 +152,7 @@ SHOTS = {
     "chandelier": eye([-560, 260, -760], [60, 420, 0], 106),
     "waves": eye([-330, -560, -700], [160, -880, 0], 104),
 }
-PARTS = {"nucleus": "Iris", "membrane": "Spacestation", "cytoplasm": ("Snowflake", "streams"), "sky": "Vigil"}
+PARTS = {"nucleus": "Teslacoil", "membrane": "Spacestation", "cytoplasm": ("Snowflake", "streams"), "sky": "Vigil"}
 FLORA = [
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

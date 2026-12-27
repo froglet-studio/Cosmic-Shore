@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mind My Step, I Have Just Done It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mind My Step, I Have Just Done It
+  Description: It leans on the edge. It is two hundred and thirty-eight thousand miles and they pass on it. Somebody has put a chair about half way. The bottom is held by a boy who was only asked to do it for a minute. There is a dog who can go up and not down. It has to be moved along every night. A woman sells tea at the cloud. The rungs are worn on one side. When the moon is new they feel about with one foot. Fly up between the rungs, past the chair and the tea, and round the back of the moon where the milk is left.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d7a55f14a3ac4ca31d21de53a54e24ed, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 86489ec6d63b555c9db7e5d77d998535, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c6c24836c0fcfd9e77cc89e99e2d4c5e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 52057200
+    RestlessExitVolume: 52054000
+    FrenzyEnterVolume: 52104600
+    FrenzyExitVolume: 52095000

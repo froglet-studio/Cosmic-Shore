@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Both Going Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Both Going Left
+  Description: The core is the sign. It says that you can go by on either side. That has not been any help. They met here on Tuesday, a Mr. Pratt and a Miss Oduya, and he went to his left, and she went to her right, and they both said sorry. So he went the other way. So did she. They laughed. That was very nearly the end of it. They have not been able to get past each other since, and by Wednesday there was a crowd, and by Thursday somebody had put down a floor. There are judges now. Other people have come from all over the building to have a go. You have to do it without counting. It has to come from a real wish to let the other person by. Mr. Pratt and Miss Oduya have gone very quiet. They could stop. They both worked out how to stop on Wednesday night. He has got his good shoes on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 417ffd1a3002c0349a75010044ccd80b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 98deb10477dec51b41b3c2b14d267bf1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eb6fcae4cf947f459ba0546ce12343ec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 85450200
+    RestlessExitVolume: 85447000
+    FrenzyEnterVolume: 85505600
+    FrenzyExitVolume: 85496000

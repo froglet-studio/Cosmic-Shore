@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is Not Even Tired Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is Not Even Tired
+  Description: The core is the lamp by the bed, and it is a rabbit. It has to be left on. She would like a drink of water, please. She has got a drink of water. She would like the other cup. There is something behind the door, and it is a dressing gown, and now it is going to have to go and hang in the bath. She wants to know if fish go to bed. She has to tell him about a duck, it is quite important, and it goes on for some time, and there turns out to be a second duck. There are eleven cups by the bed now. He has gone down those stairs nine times. He has got as far as the bottom one, and sat on it, and not made a sound. Daddy. It is a small voice and it goes round corners. He is asleep. She has put the blanket on him, and she has gone to see what is on the television.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ebf0f2d461281e219502b3c9d05befdf, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 524b1035ae979ec5ba0da23dffe2d37b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c96bfc225452ed9b0001a9fce1adcbcf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 31a2e0e27cca30a69b9305204cf52f2d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 50409200
+    RestlessExitVolume: 50406000
+    FrenzyEnterVolume: 50468600
+    FrenzyExitVolume: 50459000

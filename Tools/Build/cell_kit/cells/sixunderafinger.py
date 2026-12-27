@@ -142,7 +142,7 @@ SHOTS = {
     "page": eye([-300, 700, -760], [0, -640, 60], 104),
     "far": eye([-700, 260, 820], [160, -240, 0], 106),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Longdog", "cytoplasm": ("Reading", "layers"), "sky": "Patchwork"}
+PARTS = {"nucleus": "Typewriter", "membrane": "Longdog", "cytoplasm": ("Reading", "layers"), "sky": "Patchwork"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

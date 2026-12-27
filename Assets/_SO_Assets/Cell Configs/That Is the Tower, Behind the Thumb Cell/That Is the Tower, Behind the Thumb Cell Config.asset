@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is the Tower, Behind the Thumb Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is the Tower, Behind the Thumb
+  Description: The core is the lens, and there it is. It is his. It has been to eleven countries. It has seen the canals, and it has seen the whole of a cathedral except for the bit on the left. That is the tower, he says, behind the thumb. That is Auntie Jean. No, there, that is her hat. He does not know how it gets in. He holds it like this, look. It is quite a good thumb. It is in focus. They have come to be rather fond of it, and they look for it, and the year it was not there they had an argument about who had taken the picture. A lady at the museum has written to ask if it would come and give a talk. There is only the one photograph that it is not in. It is of the thumb, for the insurance, and that has got a bit of his nose.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a3ed679344ca43973fe7de44ac844de0, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fc98b1de4419bd4cd942201dec8d9be1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f3cd97c11e0fa42c9a4ebae96102516a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 92498200
+    RestlessExitVolume: 92495000
+    FrenzyEnterVolume: 92561600
+    FrenzyExitVolume: 92552000

@@ -16,7 +16,7 @@ KEY = "ribboneel"
 SEED = 1215
 NAME = "He Is Going to Be a Mother"
 DESCRIPTION = "He lives in a hole in the sand with nothing showing but his face, and his mouth is always open, because that is how he breathes, although it looks as if he has just been told something. On the end of his nose there are two leaves. When he is older he will turn yellow all over and lay eggs, and nobody will make any remark. Follow the yellow fin along from the hole, all the way round the core, through the last loop of it, and in between the leaves."
-PARTS = {"nucleus": "Meander", "membrane": "Cilia", "cytoplasm": ("Bubbles", "knot"), "sky": "Aquarium"}
+PARTS = {"nucleus": "Snakecharmer", "membrane": "Cilia", "cytoplasm": ("Bubbles", "knot"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living ribbon eel in the coral sand",
     "today": "a creature is one thing for life",

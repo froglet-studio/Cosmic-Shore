@@ -17,7 +17,7 @@ SEED = 1545
 NAME = "It Has Been Going On Since Two"
 DESCRIPTION = "You think it's a dog. It's very cross, it's just the one bark, and you lie there and you count, and it does it again. You think somebody'll let it in in a minute. And at ten to three you get up and you look out, and there isn't a dog. There's a thing like a pig on tiptoe standing in the tulips. It's got little horns and a tusk on each side, and lines down its face as if it'd been worrying, and it's looking at the shed, and it barks. It's not at anybody. It thought there was something, at about two, and it's telling it that it's been seen. They came over for a duke, in nineteen hundred, there was a wall round them. And in the morning it's gone, and so have all the tulips, every one, right down, and there's forty little stalks, and next door say they never heard a thing."
 SUBJECT = "A muntjac deer barking at night in a garden of tulips."
-PARTS = {"nucleus": "Shields", "membrane": "Cilia", "cytoplasm": ("Petal", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Shields", "membrane": "Flowerbed", "cytoplasm": ("Daisychain", "even"), "sky": "Vigil"}
 ORIGIN = {
     "maker": "living muntjac, and a bed of tulips",
     "today": "somebody who thought they heard something",

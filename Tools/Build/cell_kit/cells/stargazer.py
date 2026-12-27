@@ -17,7 +17,7 @@ SEED = 1343
 NAME = "It Isn't Really Looking at the Stars"
 DESCRIPTION = "It is the only fish with its face on top. It wriggles itself backwards into the sand till there's nothing left out but the eyes and the mouth, both pointing straight up, and somebody saw one lying there gazing at the sky and gave it a beautiful name. It's waiting for somebody to swim over. It has a bit of its lip that looks like a worm, and it wags that. If you tread on it there are two poisonous spines, and if that isn't enough it can give you an electric shock out of its eyes, and it doesn't smile, it has just got that sort of mouth. The stars are very nice. It has never mentioned them."
 SUBJECT = "A stargazer fish, Uranoscopus, buried in the sand with only its upturned eyes and mouth showing."
-PARTS = {"nucleus": "Pollen", "membrane": "Mudflat", "cytoplasm": ("Seabed", "even"), "sky": "Starchart"}
+PARTS = {"nucleus": "Submarine", "membrane": "Mudflat", "cytoplasm": ("Seabed", "even"), "sky": "Starchart"}
 ORIGIN = {
     "maker": "living stargazers, with only their faces showing",
     "today": "a creature that lives under the ground with its face out",

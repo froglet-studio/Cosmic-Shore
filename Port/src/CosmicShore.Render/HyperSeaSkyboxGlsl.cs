@@ -1690,7 +1690,8 @@ uniform float _DriftSpeed;
     }
 
     // x: how far outside one standing thing a point is, the thing being one tall. y: its lamps. a and b make each one differ.
-    vec3 standShape(float kind, float x, float y, float a, float b)
+    // Sixteen to a part: an else-if is an if inside an else, and past about seventy deep a compiler gives up without a word
+    vec3 standPart0(float kind, float x, float y, float a, float b)
     {
         float s = abs(x);
         float d = 9.0;
@@ -1904,7 +1905,15 @@ uniform float _DriftSpeed;
             float beam = abs(y - 0.86 - (b - 0.5) * 0.16 * s) / (0.012 + 0.10 * s);
             lamp = exp(-sqrt(x * x + (y - 0.86) * (y - 0.86)) / 0.025) + 0.34 * exp(-beam * beam) * exp(-s * 1.8) * (1.0 - smoothstep(0.45, 0.92, s)) * (x * (a - 0.5) > 0.0 ? 1.0 : 0.25);
         }
-        else if (kind < 16.5)
+        return vec3(d, lamp, 0.0);
+    }
+
+    vec3 standPart1(float kind, float x, float y, float a, float b)
+    {
+        float s = abs(x);
+        float d = 9.0;
+        float lamp = 0.0;
+        if (kind < 16.5)
         {
             // A rocket and its tower
             float nose = max(y - 0.72, 0.0) / 0.24;
@@ -2128,7 +2137,15 @@ uniform float _DriftSpeed;
             d = min(d, max(abs(x - 0.105) - 0.022, abs(y - 0.965) - 0.012));
             lamp = exp(-sqrt((x - 0.105) * (x - 0.105) * 2.0 + (y - 1.01) * (y - 1.01)) / 0.024) * (0.4 + b);
         }
-        else if (kind < 32.5)
+        return vec3(d, lamp, 0.0);
+    }
+
+    vec3 standPart2(float kind, float x, float y, float a, float b)
+    {
+        float s = abs(x);
+        float d = 9.0;
+        float lamp = 0.0;
+        if (kind < 32.5)
         {
             // A mill with its chimneys going
             x = x * (a > 0.5 ? 1.0 : -1.0);
@@ -2355,7 +2372,15 @@ uniform float _DriftSpeed;
             d = min(d, min(standLine(c, y, -0.12, 0.17, -0.03, 0.09), standLine(c, y, -0.03, 0.09, 0.10, 0.30)) - 0.011);
             lamp = 0.35 * (0.0 >= max(standOval(p, q - 0.60, 0.330, 0.295), 0.645 - hang - q) ? 1.0 : 0.0) * (fract(rib * 0.5 + 0.25) >= 0.5 ? 1.0 : 0.0);
         }
-        else if (kind < 48.5)
+        return vec3(d, lamp, 0.0);
+    }
+
+    vec3 standPart3(float kind, float x, float y, float a, float b)
+    {
+        float s = abs(x);
+        float d = 9.0;
+        float lamp = 0.0;
+        if (kind < 48.5)
         {
             // A teapot, just made
             d = max(standOval(x, y - 0.33, 0.300, 0.270), 0.06 - y);
@@ -2402,7 +2427,740 @@ uniform float _DriftSpeed;
             d = min(d, standOval(x - 0.03, y, 0.360, 0.050 + 0.02 * a));
             lamp = 0.9 * exp(-sqrt((x - 0.27) * (x - 0.27) + (y - 0.105) * (y - 0.105)) / 0.013) * (a >= 0.62 ? 1.0 : 0.0);
         }
+        else if (kind < 51.5)
+        {
+            // A cat sitting up with its back to nobody
+            float p = b < 0.5 ? x : -x;
+            d = max(standOval(x, y - 0.27, 0.190, 0.320), -y);
+            d = min(d, max(s - 0.105, abs(y - 0.50) - 0.10));
+            d = min(d, standOval(x, y - 0.690, 0.140, 0.115));
+            d = min(d, standLine(s, y, 0.080, 0.740, 0.112, 0.870) - 0.040 + 0.24 * max(y - 0.740, 0.0));
+            d = min(d, min(standLine(p, y, 0.12, 0.030, 0.33, 0.040) - 0.030, standLine(p, y, 0.33, 0.040, 0.42, 0.150) - 0.027));
+            d = min(d, min(standLine(p, y, 0.42, 0.150, 0.41, 0.270) - 0.024, standLine(p, y, 0.41, 0.270, 0.34, 0.310) - 0.020));
+            lamp = 1.0 * exp(-max(standOval(s - 0.055, y - 0.700, 0.026, 0.017), 0.0) / 0.006) * (a >= 0.25 ? 1.0 : 0.0);
+        }
+        else if (kind < 52.5)
+        {
+            // A penguin, waiting
+            float p = b < 0.5 ? x : -x;
+            d = max(standOval(x, y - 0.38, 0.185, 0.410), -y);
+            d = min(d, standOval(p - 0.010, y - 0.810, 0.098, 0.105));
+            d = min(d, standLine(p, y, 0.070, 0.820, 0.200, 0.790) - 0.024 + 0.090 * max(p - 0.070, 0.0));
+            d = min(d, standLine(s, y, 0.165, 0.590, 0.265, 0.300) - 0.030 + 0.050 * max(0.590 - y, 0.0));
+            d = min(d, standOval(s - 0.090, y - 0.016, 0.090, 0.026));
+            lamp = 0.42 * (0.0 >= standOval(p - 0.030, y - 0.350, 0.120, 0.290) ? 1.0 : 0.0) + 0.55 * (0.0 >= standOval(p - 0.045, y - 0.700, 0.050, 0.030) ? 1.0 : 0.0);
+        }
+        else if (kind < 53.5)
+        {
+            // A meerkat, whose turn it is
+            float p = b < 0.5 ? x : -x;
+            d = min(standLine(x, y, 0.0, 0.200, 0.0, 0.420) - 0.115, standLine(x, y, 0.0, 0.420, 0.0, 0.740) - 0.078);
+            d = min(d, standOval(p - 0.010, y - 0.810, 0.118, 0.098));
+            d = min(d, standLine(p, y, 0.070, 0.785, 0.150, 0.765) - 0.042 + 0.200 * max(p - 0.070, 0.0));
+            d = min(d, standOval(s - 0.108, y - 0.850, 0.030, 0.030));
+            d = min(d, standLine(s, y, 0.055, 0.150, 0.092, 0.010) - 0.038);
+            d = min(d, min(standLine(p, y, 0.060, 0.610, 0.150, 0.500), standLine(p, y, 0.150, 0.500, 0.165, 0.420)) - 0.024);
+            d = min(d, min(standLine(p, y, -0.060, 0.110, -0.220, 0.020), standLine(p, y, -0.220, 0.020, -0.400, 0.030)) - 0.017);
+            lamp = 0.9 * exp(-max(sqrt((p - 0.062) * (p - 0.062) + (y - 0.825) * (y - 0.825)) - 0.012, 0.0) / 0.006) + 0.30 * (0.0 >= standOval(p - 0.045, y - 0.440, 0.050, 0.190) ? 1.0 : 0.0);
+        }
+        else if (kind < 54.5)
+        {
+            // A heron who has not moved since breakfast
+            float p = b < 0.5 ? x : -x;
+            d = min(standLine(p, y, -0.010, 0.0, 0.0, 0.400), standLine(p, y, 0.050, 0.0, 0.040, 0.400)) - 0.009;
+            d = min(d, standOval(p + 0.030, y - 0.460 - 0.300 * p, 0.215, 0.088));
+            d = min(d, standLine(p, y, -0.180, 0.400, -0.310, 0.310) - 0.024);
+            d = min(d, min(standLine(p, y, 0.130, 0.500, 0.215, 0.620) - 0.034, standLine(p, y, 0.215, 0.620, 0.120, 0.740) - 0.026));
+            d = min(d, standLine(p, y, 0.120, 0.740, 0.165, 0.880) - 0.023);
+            d = min(d, standOval(p - 0.195, y - 0.895, 0.058, 0.032));
+            d = min(d, standLine(p, y, 0.240, 0.895, 0.440, 0.865) - 0.015 + 0.050 * max(p - 0.240, 0.0));
+            d = min(d, standLine(p, y, 0.160, 0.915, 0.030, 0.900) - 0.007);
+            lamp = 0.8 * exp(-max(sqrt((p - 0.212) * (p - 0.212) + (y - 0.902) * (y - 0.902)) - 0.006, 0.0) / 0.005) + 0.5 * exp(-abs(y - 0.012) / 0.007) * exp(-max(s - 0.10, 0.0) / 0.12);
+        }
+        else if (kind < 55.5)
+        {
+            // A snowman, in somebody's good hat
+            float p = b < 0.5 ? x : -x;
+            d = max(sqrt(x * x + (y - 0.200) * (y - 0.200)) - 0.235, -y);
+            d = min(d, sqrt(x * x + (y - 0.530) * (y - 0.530)) - 0.165);
+            d = min(d, sqrt(x * x + (y - 0.765) * (y - 0.765)) - 0.112);
+            d = min(d, min(max(s - 0.092, abs(y - 0.925) - 0.060), max(s - 0.158, abs(y - 0.862) - 0.012)));
+            d = min(d, min(standLine(s, y, 0.130, 0.560, 0.360, 0.690), min(standLine(s, y, 0.300, 0.655, 0.330, 0.745), standLine(s, y, 0.300, 0.655, 0.390, 0.640))) - 0.009);
+            lamp = 0.9 * exp(-max(standLine(p, y, 0.0, 0.760, 0.135, 0.745) - 0.018 + 0.110 * max(p, 0.0), 0.0) / 0.006);
+            lamp = lamp + 0.55 * exp(-max(sqrt((s - 0.040) * (s - 0.040) + (y - 0.800) * (y - 0.800)) - 0.008, 0.0) / 0.005);
+            lamp = lamp + 0.45 * exp(-max(max(s - 0.110, abs(y - 0.665 - 0.020 * cos(x * 20.0)) - 0.018), 0.0) / 0.005) + 0.45 * exp(-max(standLine(p, y, 0.065, 0.660, 0.095, 0.500) - 0.018, 0.0) / 0.005);
+        }
+        else if (kind < 56.5)
+        {
+            // A pumpkin with a candle in it
+            d = min(standOval(x, y - 0.300, 0.160, 0.300), standOval(s - 0.130, y - 0.290, 0.185, 0.280));
+            d = min(d, standOval(s - 0.235, y - 0.270, 0.150, 0.235));
+            d = max(d, -y);
+            d = min(d, min(standLine(x, y, 0.0, 0.560, 0.030, 0.680) - 0.034, standLine(x, y, 0.030, 0.680, 0.100, 0.720) - 0.026));
+            float eyes = max(abs(s - 0.140) - 0.75 * (0.460 - y), 0.330 - y);
+            float nose = max(s - 0.65 * (0.320 - y), 0.265 - y);
+            float grin = max(abs(y - 0.115 - 1.5 * x * x) - 0.045 * sat(1.0 - s / 0.270) - 0.012 * cos(x * 62.0), s - 0.260);
+            float face = min(min(eyes, nose), grin);
+            lamp = 1.15 * exp(-max(face, 0.0) / 0.007) + 0.22 * exp(-max(face, 0.0) / 0.060);
+        }
+        else if (kind < 57.5)
+        {
+            // A flask of something that has started
+            float cone = max(s - 0.050 - 0.40 * sat(1.0 - y / 0.620) * 0.620, max(y - 0.860, 0.012 - y));
+            float bulb = min(max(sqrt(x * x + (y - 0.290) * (y - 0.290)) - 0.265, 0.020 - y), max(s - 0.050, abs(y - 0.680) - 0.180));
+            float glass = b < 0.5 ? cone : bulb;
+            d = max(glass, -glass - 0.022);
+            d = min(d, max(s - 0.075, abs(y - 0.865) - 0.014));
+            float level = 0.250 + 0.120 * a + 0.010 * sin(x * 40.0);
+            float inside = sat((-glass - 0.030) / 0.010);
+            lamp = inside * (y < level ? 0.42 + 0.35 * exp(-max(level - y, 0.0) / 0.030) : 0.0);
+            float px = x - 0.055;
+            float py = y - level + 0.080;
+            lamp = lamp + 0.6 * inside * exp(-abs(sqrt(px * px + py * py) - 0.032) / 0.006);
+            px = x + 0.080;
+            py = y - level + 0.140;
+            lamp = lamp + 0.6 * inside * exp(-abs(sqrt(px * px + py * py) - 0.022) / 0.006);
+            px = x - 0.040 * sin(a * 19.0);
+            py = y - 0.940;
+            lamp = lamp + 0.7 * exp(-abs(sqrt(px * px + py * py) - 0.024) / 0.006);
+        }
+        else if (kind < 58.5)
+        {
+            // A cello, left on its spike
+            float p = b < 0.5 ? x : -x;
+            d = min(standOval(x, y - 0.235, 0.205, 0.180), standOval(x, y - 0.520, 0.160, 0.140));
+            d = min(d, max(s - 0.112, abs(y - 0.380) - 0.110));
+            d = min(d, max(s - 0.020, abs(y - 0.760) - 0.150));
+            d = min(d, sqrt((p - 0.012) * (p - 0.012) + (y - 0.935) * (y - 0.935)) - 0.034);
+            d = min(d, min(max(s - 0.075, abs(y - 0.862) - 0.008), max(s - 0.068, abs(y - 0.895) - 0.008)));
+            d = min(d, max(s - 0.007, abs(y - 0.035) - 0.035));
+            d = min(d, standLine(p, y, 0.330, 0.020, 0.250, 0.800) - 0.008);
+            lamp = 0.65 * exp(-max(standLine(s, y, 0.090, 0.300, 0.072, 0.430) - 0.005, 0.0) / 0.005);
+            lamp = lamp + 0.50 * exp(-abs(s - 0.010) / 0.004) * (0.340 >= abs(y - 0.560) ? 1.0 : 0.0) + 0.45 * exp(-max(max(s - 0.050, abs(y - 0.345) - 0.006), 0.0) / 0.004);
+        }
+        else if (kind < 59.5)
+        {
+            // An elephant, going the same way as you
+            float p = b < 0.5 ? x : -x;
+            d = standOval(p + 0.080, y - 0.560, 0.285, 0.225);
+            d = min(d, standOval(p - 0.205, y - 0.640, 0.140, 0.150));
+            d = min(d, max(abs(abs(p + 0.080) - 0.175) - 0.058, max(y - 0.500, -y)));
+            d = min(d, max(abs(abs(p + 0.060) - 0.095) - 0.045, max(y - 0.450, 0.020 - y)));
+            d = min(d, min(standLine(p, y, 0.300, 0.600, 0.375, 0.380) - 0.050, standLine(p, y, 0.375, 0.380, 0.385, 0.160) - 0.034));
+            d = min(d, standLine(p, y, 0.385, 0.160, 0.450, 0.110) - 0.024);
+            d = min(d, min(standLine(p, y, -0.350, 0.620, -0.395, 0.350) - 0.011, standOval(p + 0.397, y - 0.335, 0.018, 0.032)));
+            lamp = 0.55 * exp(-abs(standOval(p - 0.110, y - 0.610, 0.105, 0.150)) / 0.008);
+            lamp = lamp + 0.80 * exp(-max(standLine(p, y, 0.300, 0.520, 0.440, 0.470) - 0.012, 0.0) / 0.005) + 0.7 * exp(-max(sqrt((p - 0.255) * (p - 0.255) + (y - 0.680) * (y - 0.680)) - 0.008, 0.0) / 0.005);
+        }
+        else if (kind < 60.5)
+        {
+            // A tulip, a day from open
+            float t = 0.12 * (a - 0.5);
+            float px = x - t;
+            d = min(standLine(x, y, 0.0, 0.0, 0.3 * t, 0.36), standLine(x, y, 0.3 * t, 0.36, t, 0.66)) - 0.013;
+            d = min(d, max(standOval(px, y - 0.790, 0.150, 0.190), y - 0.880 - 0.075 * abs(cos(px * 21.0))));
+            d = min(d, standOval(x - 0.080 - 0.24 * y, y - 0.230, 0.036, 0.250));
+            d = min(d, standOval(x + 0.070 + 0.20 * y, y - 0.190, 0.034, 0.210));
+            lamp = (0.0 >= standOval(px, y - 0.790, 0.138, 0.178) ? 1.0 : 0.0) * (0.55 * exp(-abs(abs(px) - 0.075 * sin(sat((y - 0.600) / 0.340) * 2.6)) / 0.008) + 0.12);
+            lamp = lamp * (0.880 + 0.075 * abs(cos(px * 21.0)) >= y ? 1.0 : 0.0);
+        }
+        else if (kind < 61.5)
+        {
+            // A stalagmite, and the next drop
+            float high = 0.50 + 0.32 * a;
+            float rise = sat(1.0 - y / high);
+            d = max(s - 0.022 - 0.050 * rise - 0.055 * rise * rise * rise * rise + 0.006 * sin(y * 42.0 + b * 6.0), max(y - high, -y));
+            float px = abs(x - 0.200 + 0.40 * (b >= 0.5 ? 1.0 : 0.0));
+            float low = high * 0.52;
+            float slope = sat(1.0 - y / low);
+            d = min(d, max(px - 0.016 - 0.030 * slope - 0.045 * slope * slope * slope + 0.005 * sin(y * 60.0), max(y - low, -y)));
+            d = min(d, sqrt(x * x + 1.6 * (y - high) * (y - high)) - 0.024);
+            float py = y - high - 0.110;
+            lamp = 1.0 * exp(-max(sqrt(x * x + py * py) - 0.011, 0.0) / 0.007) + 0.8 * exp(-max(standLine(x, y, 0.0, high + 0.110, 0.0, high + 0.155) - 0.004, 0.0) / 0.005);
+            lamp = lamp + 0.45 * exp(-abs(y - 0.008) / 0.006) * exp(-max(s - 0.12, 0.0) / 0.07) + 0.35 * exp(-max(sqrt(x * x + (y - high) * (y - high)) - 0.020, 0.0) / 0.012);
+        }
+        else if (kind < 62.5)
+        {
+            // A stag, listening
+            float p = b < 0.5 ? x : -x;
+            d = standOval(p + 0.050, y - 0.430, 0.235, 0.110);
+            d = min(d, min(standLine(p, y, 0.110, 0.360, 0.120, 0.010), standLine(p, y, 0.165, 0.380, 0.200, 0.010)) - 0.018);
+            d = min(d, min(standLine(p, y, -0.215, 0.360, -0.250, 0.190), standLine(p, y, -0.250, 0.190, -0.215, 0.010)) - 0.018);
+            d = min(d, min(standLine(p, y, -0.165, 0.340, -0.180, 0.190), standLine(p, y, -0.180, 0.190, -0.150, 0.010)) - 0.018);
+            d = min(d, standLine(p, y, 0.130, 0.460, 0.225, 0.640) - 0.058 + 0.110 * max(y - 0.460, 0.0));
+            d = min(d, standLine(p, y, 0.220, 0.665, 0.335, 0.620) - 0.040 + 0.100 * max(p - 0.220, 0.0));
+            d = min(d, standLine(p, y, 0.200, 0.690, 0.120, 0.710) - 0.017);
+            d = min(d, min(standLine(p, y, 0.225, 0.690, 0.150, 0.800), standLine(p, y, 0.150, 0.800, 0.170, 0.970)) - 0.011);
+            d = min(d, min(standLine(p, y, 0.150, 0.800, 0.060, 0.900), standLine(p, y, 0.200, 0.730, 0.265, 0.800)) - 0.009);
+            d = min(d, min(standLine(p, y, 0.240, 0.690, 0.310, 0.790), standLine(p, y, 0.310, 0.790, 0.290, 0.980)) - 0.011);
+            d = min(d, min(standLine(p, y, 0.310, 0.790, 0.400, 0.900), standLine(p, y, 0.300, 0.870, 0.355, 0.960)) - 0.009);
+            d = min(d, standLine(p, y, -0.275, 0.460, -0.315, 0.400) - 0.020);
+            lamp = 0.8 * exp(-max(sqrt((p - 0.255) * (p - 0.255) + (y - 0.660) * (y - 0.660)) - 0.008, 0.0) / 0.006);
+        }
+        else if (kind < 63.5)
+        {
+            // A hare, sitting up to see who that is
+            float p = b < 0.5 ? x : -x;
+            d = max(standOval(p + 0.050, y - 0.230, 0.190, 0.245), -y);
+            d = min(d, standLine(p, y, 0.030, 0.300, 0.080, 0.500) - 0.092);
+            d = min(d, standOval(p - 0.115, y - 0.610, 0.112, 0.088));
+            d = min(d, max(standOval(p - 0.050 + 0.200 * (y - 0.830), y - 0.830, 0.032, 0.175), 0.660 - y));
+            d = min(d, max(standOval(p - 0.115 - 0.080 * (y - 0.830), y - 0.830, 0.032, 0.175), 0.660 - y));
+            d = min(d, sqrt((p + 0.245) * (p + 0.245) + (y - 0.100) * (y - 0.100)) - 0.055);
+            d = min(d, standLine(p, y, 0.090, 0.400, 0.150, 0.030) - 0.032);
+            d = min(d, max(standOval(p - 0.060, y - 0.030, 0.170, 0.040), -y));
+            lamp = 0.8 * exp(-max(sqrt((p - 0.150) * (p - 0.150) + (y - 0.630) * (y - 0.630)) - 0.012, 0.0) / 0.006) + 0.22 * (0.0 >= standOval(p + 0.050 - 0.040 + 0.200 * (y - 0.830) - 0.060, y - 0.830, 0.014, 0.130) ? 1.0 : 0.0);
+        }
         return vec3(d, lamp, 0.0);
+    }
+
+    vec3 standPart4(float kind, float x, float y, float a, float b)
+    {
+        float s = abs(x);
+        float d = 9.0;
+        float lamp = 0.0;
+        if (kind < 64.5)
+        {
+            // An owl on a post, who has the rest of the night
+            d = max(s - 0.050 - 0.012 * sin(y * 31.0), abs(y - 0.200) - 0.200);
+            d = min(d, standOval(x, y - 0.620, 0.150, 0.235));
+            d = min(d, standOval(x, y - 0.820, 0.150, 0.115));
+            d = min(d, standLine(s, y, 0.080, 0.860, 0.140, 0.965) - 0.030 + 0.200 * max(y - 0.860, 0.0));
+            d = min(d, max(s - 0.055, abs(y - 0.350) - 0.080));
+            float eye = sqrt((s - 0.062) * (s - 0.062) + (y - 0.830) * (y - 0.830));
+            lamp = 1.0 * exp(-abs(eye - 0.038) / 0.006) * (a >= 0.15 ? 1.0 : 0.0) + 0.7 * exp(-max(eye - 0.016, 0.0) / 0.006) * (a >= 0.15 ? 1.0 : 0.0);
+            lamp = lamp + 0.6 * exp(-max(max(s - 0.5 * (y - 0.745), y - 0.790), 0.0) / 0.005) + 0.20 * (sin(y * 62.0 + 6.0 * cos(x * 40.0)) >= 0.55 ? 1.0 : 0.0) * (0.0 >= standOval(x, y - 0.600, 0.095, 0.165) ? 1.0 : 0.0);
+        }
+        else if (kind < 65.5)
+        {
+            // A tyrant lizard, out late
+            float p = b < 0.5 ? x : -x;
+            d = standOval(p + 0.020 , y - 0.520 - 0.250 * p, 0.215, 0.120);
+            d = min(d, standLine(p, y, -0.150, 0.500, -0.520, 0.560) - 0.075 - 0.170 * min(p + 0.150, 0.0));
+            d = min(d, standLine(p, y, 0.120, 0.580, 0.225, 0.780) - 0.075);
+            d = min(d, standLine(p, y, 0.210, 0.860, 0.400, 0.850) - 0.060 + 0.050 * max(p - 0.210, 0.0));
+            d = min(d, standLine(p, y, 0.210, 0.790, 0.375, 0.725) - 0.028);
+            d = min(d, min(standLine(p, y, 0.150, 0.560, 0.235, 0.520), standLine(p, y, 0.235, 0.520, 0.255, 0.460)) - 0.014);
+            d = min(d, min(standLine(p, y, -0.040, 0.470, 0.060, 0.300) - 0.070, standLine(p, y, 0.060, 0.300, -0.030, 0.130) - 0.036));
+            d = min(d, min(standLine(p, y, -0.030, 0.130, 0.020, 0.020), standLine(p, y, 0.000, 0.020, 0.110, 0.018)) - 0.022);
+            d = min(d, min(standLine(p, y, -0.120, 0.450, -0.150, 0.260) - 0.055, standLine(p, y, -0.150, 0.260, -0.230, 0.130) - 0.030));
+            d = min(d, min(standLine(p, y, -0.230, 0.130, -0.190, 0.020), standLine(p, y, -0.200, 0.020, -0.100, 0.018)) - 0.020);
+            lamp = 1.0 * exp(-max(sqrt((p - 0.265) * (p - 0.265) + (y - 0.875) * (y - 0.875)) - 0.011, 0.0) / 0.006);
+        }
+        else if (kind < 66.5)
+        {
+            // A bear, standing up to be sure
+            d = max(standOval(x, y - 0.360, 0.235, 0.330), 0.090 - y);
+            d = min(d, standOval(x, y - 0.620, 0.170, 0.190));
+            d = min(d, standOval(x, y - 0.840, 0.130, 0.118));
+            d = min(d, sqrt((s - 0.105) * (s - 0.105) + (y - 0.935) * (y - 0.935)) - 0.044);
+            d = min(d, standLine(s, y, 0.120, 0.200, 0.135, 0.040) - 0.078);
+            d = max(d, -y);
+            d = min(d, standLine(s, y, 0.150, 0.660, 0.265, 0.420) - 0.055);
+            lamp = 0.8 * exp(-max(sqrt((s - 0.045) * (s - 0.045) + (y - 0.865) * (y - 0.865)) - 0.009, 0.0) / 0.006) + 0.30 * (0.0 >= standOval(x, y - 0.800, 0.058, 0.044) ? 1.0 : 0.0);
+            lamp = lamp + 0.5 * exp(-max(standOval(x, y - 0.820, 0.022, 0.013), 0.0) / 0.005) + 0.20 * (0.0 >= standOval(x, y - 0.420, 0.120, 0.180) ? 1.0 : 0.0);
+        }
+        else if (kind < 67.5)
+        {
+            // A frog, about to say something
+            d = max(standOval(x, y - 0.330, 0.285, 0.300), -y);
+            d = min(d, standOval(x, y - 0.600, 0.275, 0.165));
+            d = min(d, sqrt((s - 0.160) * (s - 0.160) + (y - 0.760) * (y - 0.760)) - 0.092);
+            d = min(d, max(standOval(s - 0.300, y - 0.170, 0.150, 0.190), -y));
+            d = min(d, standLine(s, y, 0.170, 0.300, 0.150, 0.030) - 0.038);
+            d = min(d, min(standLine(s, y, 0.300, 0.020, 0.480, 0.018), standLine(s, y, 0.150, 0.020, 0.230, 0.018)) - 0.020);
+            float eye = sqrt((s - 0.160) * (s - 0.160) + (y - 0.765) * (y - 0.765));
+            lamp = 0.9 * exp(-abs(eye - 0.056) / 0.007) + 0.6 * exp(-max(standOval(s - 0.160, y - 0.765, 0.036, 0.012), 0.0) / 0.005);
+            lamp = lamp + 0.6 * exp(-abs(y - 0.560 - 0.9 * x * x) / 0.006) * (0.225 >= s ? 1.0 : 0.0) + 0.18 * (0.0 >= standOval(x, y - 0.360, 0.150, 0.150 + 0.030 * a) ? 1.0 : 0.0);
+        }
+        else if (kind < 68.5)
+        {
+            // A snail, nearly there
+            float p = b < 0.5 ? x : -x;
+            float ex = p + 0.070;
+            float ey = y - 0.440;
+            float gone = sqrt(ex * ex + ey * ey);
+            d = gone - 0.330;
+            d = min(d, max(standLine(p, y, -0.420, 0.030, 0.330, 0.045) - 0.050, -y));
+            d = min(d, standLine(p, y, 0.300, 0.080, 0.390, 0.330) - 0.062);
+            d = min(d, min(standLine(p, y, 0.380, 0.370, 0.350, 0.560), standLine(p, y, 0.410, 0.370, 0.470, 0.540)) - 0.010);
+            d = min(d, min(sqrt((p - 0.350) * (p - 0.350) + (y - 0.570) * (y - 0.570)), sqrt((p - 0.472) * (p - 0.472) + (y - 0.550) * (y - 0.550))) - 0.024);
+            float coil = gone / 0.095 - atan(ey, ex + 0.00001) / 6.2831853;
+            lamp = 0.8 * exp(-abs(fract(coil) - 0.5) / 0.070) * (0.300 >= gone ? 1.0 : 0.0);
+        }
+        else if (kind < 69.5)
+        {
+            // A pile of books, still being read
+            float shelf = floor(y / 0.105);
+            float jut = sin(shelf * 2.7 + a * 19.0);
+            float broad = 0.225 + 0.050 * sin(shelf * 4.1 + b * 23.0) - 0.008 * shelf;
+            float bx = x - 0.045 * jut;
+            float rise = y - (shelf + 0.5) * 0.105;
+            d = max(abs(bx) - broad, abs(rise) - 0.046);
+            d = max(d, max(y - 0.840, -y));
+            d = min(d, max(max(abs(x) - 0.130, y - 0.945 + 0.30 * abs(x) * abs(x) * 4.0), 0.835 - y));
+            lamp = 0.45 * (0.026 >= abs(rise) ? 1.0 : 0.0) * (abs(bx) >= broad - 0.028 ? 1.0 : 0.0) * (broad - 0.006 >= abs(bx) ? 1.0 : 0.0) * (0.835 >= y ? 1.0 : 0.0) * (y >= 0.0 ? 1.0 : 0.0);
+            lamp = lamp + 0.65 * exp(-abs(abs(bx + 0.060 * jut) - 0.050) / 0.004) * (0.036 >= abs(rise) ? 1.0 : 0.0) * (0.835 >= y ? 1.0 : 0.0) * (y >= 0.0 ? 1.0 : 0.0);
+            lamp = lamp + 0.5 * exp(-max(abs(x) - 0.004, 0.0) / 0.004) * (y >= 0.845 ? 1.0 : 0.0) * (0.940 >= y ? 1.0 : 0.0);
+        }
+        else if (kind < 70.5)
+        {
+            // A gramophone, wound up
+            float p = b < 0.5 ? x : -x;
+            d = max(abs(p + 0.030) - 0.235, abs(y - 0.120) - 0.095);
+            d = min(d, max(abs(p + 0.030) - 0.275, abs(y - 0.022) - 0.022));
+            d = min(d, max(abs(p + 0.060) - 0.170, abs(y - 0.232) - 0.010));
+            d = min(d, min(standLine(p, y, -0.215, 0.215, -0.240, 0.400), standLine(p, y, -0.240, 0.400, -0.130, 0.440)) - 0.022);
+            float t = sat((p + 0.130 + y - 0.440) / 0.720);
+            float off = abs((y - 0.440) - (p + 0.130)) * 0.7071;
+            d = min(d, max(off - 0.022 - 0.330 * t * t, max(-(p + 0.130 + y - 0.440), (p + 0.130 + y - 0.440) - 0.720 - 0.5 * off * off) * 0.7071));
+            d = min(d, min(standLine(p, y, 0.205, 0.130, 0.290, 0.130), standLine(p, y, 0.290, 0.130, 0.290, 0.060)) - 0.010);
+            lamp = 0.6 * exp(-abs(sin(3.1415927 * (off / (0.022 + 0.330 * t * t)) * 1.5)) / 0.110) * (0.022 + 0.330 * t * t >= off ? 1.0 : 0.0) * (t >= 0.10 ? 1.0 : 0.0) * (0.700 >= p + 0.130 + y - 0.440 ? 1.0 : 0.0);
+            lamp = lamp + 0.45 * exp(-abs(max(abs(p + 0.030) - 0.190, abs(y - 0.120) - 0.055)) / 0.005);
+        }
+        else if (kind < 71.5)
+        {
+            // An hourglass, and it is running
+            d = max(s - 0.270, abs(y - 0.030) - 0.030);
+            d = min(d, max(s - 0.270, abs(y - 0.940) - 0.030));
+            d = min(d, max(abs(s - 0.235) - 0.014, abs(y - 0.485) - 0.440));
+            float q = abs(y - 0.485) / 0.425;
+            float glass = 0.016 + 0.180 * smoothstep(0.02, 0.75, q);
+            d = min(d, max(abs(s - glass) - 0.007, abs(y - 0.485) - 0.425));
+            float left = 0.10 + 0.24 * a;
+            lamp = 0.8 * (glass - 0.012 >= s ? 1.0 : 0.0) * (y >= 0.485 ? 1.0 : 0.0) * (0.485 + left + 0.25 * s >= y ? 1.0 : 0.0);
+            lamp = lamp + 0.8 * (glass - 0.012 >= s ? 1.0 : 0.0) * (y >= 0.060 ? 1.0 : 0.0) * (0.060 + (0.34 - left) * (1.0 - 0.55 * s / 0.180) + 0.030 >= y ? 1.0 : 0.0);
+            lamp = lamp + 0.8 * exp(-s / 0.005) * (y >= 0.060 ? 1.0 : 0.0) * (0.485 >= y ? 1.0 : 0.0);
+        }
+        else if (kind < 72.5)
+        {
+            // A robot, waiting for the next instruction
+            d = max(s - 0.165, abs(y - 0.450) - 0.170);
+            d = min(d, max(s - 0.140, abs(y - 0.765) - 0.095));
+            d = min(d, max(s - 0.035, abs(y - 0.645) - 0.040));
+            d = min(d, min(standLine(x, y, 0.0, 0.850, 0.0, 0.950) - 0.008, sqrt(x * x + (y - 0.960) * (y - 0.960)) - 0.022));
+            d = min(d, max(abs(s - 0.080) - 0.045, abs(y - 0.160) - 0.130));
+            d = min(d, max(abs(s - 0.095) - 0.075, abs(y - 0.025) - 0.025));
+            d = min(d, min(standLine(s, y, 0.170, 0.570, 0.270, 0.440), standLine(s, y, 0.270, 0.440, 0.255, 0.300)) - 0.030);
+            d = min(d, abs(sqrt((s - 0.252) * (s - 0.252) + (y - 0.235) * (y - 0.235)) - 0.040) - 0.014);
+            d = min(d, max(abs(s - 0.155) - 0.016, abs(y - 0.765) - 0.034));
+            lamp = 1.0 * exp(-max(max(abs(s - 0.060) - 0.026, abs(y - 0.790) - 0.020), 0.0) / 0.006) + 0.6 * (0.014 >= abs(y - 0.715) ? 1.0 : 0.0) * (0.080 >= s ? 1.0 : 0.0) * (fract(x * 32.0) >= 0.35 ? 1.0 : 0.0);
+            lamp = lamp + 0.45 * exp(-abs(max(s - 0.110, abs(y - 0.470) - 0.095)) / 0.005) + 0.7 * exp(-max(sqrt((x - 0.045) * (x - 0.045) + (y - 0.500) * (y - 0.500)) - 0.018, 0.0) / 0.006) * (b >= 0.4 ? 1.0 : 0.0);
+            lamp = lamp + 0.7 * exp(-max(sqrt((x + 0.045) * (x + 0.045) + (y - 0.440) * (y - 0.440)) - 0.018, 0.0) / 0.006) + 0.9 * exp(-max(sqrt(x * x + (y - 0.960) * (y - 0.960)) - 0.012, 0.0) / 0.008) * (a >= 0.5 ? 1.0 : 0.0);
+        }
+        else if (kind < 73.5)
+        {
+            // A seahorse, holding on
+            float p = b < 0.5 ? x : -x;
+            d = standLine(p, y, 0.100, 0.780, 0.255, 0.735) - 0.024;
+            d = min(d, sqrt((p - 0.268) * (p - 0.268) + (y - 0.732) * (y - 0.732)) - 0.032);
+            d = min(d, standOval(p - 0.050, y - 0.800, 0.095, 0.080));
+            d = min(d, standLine(p, y, 0.000, 0.760, -0.080, 0.640) - 0.060);
+            d = min(d, standOval(p + 0.020, y - 0.510, 0.130, 0.185));
+            d = min(d, standLine(p, y, -0.010, 0.380, -0.060, 0.220) - 0.055 + 0.120 * max(0.380 - y, 0.0));
+            d = min(d, min(standLine(p, y, -0.060, 0.220, -0.010, 0.090) - 0.034, standLine(p, y, -0.010, 0.090, 0.090, 0.060) - 0.028));
+            d = min(d, min(standLine(p, y, 0.090, 0.060, 0.140, 0.130) - 0.023, standLine(p, y, 0.140, 0.130, 0.080, 0.170) - 0.018));
+            d = min(d, max(standOval(p + 0.150, y - 0.500, 0.095, 0.120), -p - 0.225 - 0.012 * sin(y * 90.0)));
+            d = min(d, min(standLine(p, y, 0.030, 0.860, 0.010, 0.945), standLine(p, y, 0.050, 0.860, 0.070, 0.940)) - 0.015);
+            d = min(d, standLine(p, y, 0.110, 0.0, 0.110 + 0.040 * sin(y * 9.0), 0.330) - 0.012);
+            lamp = 0.8 * exp(-max(sqrt((p - 0.075) * (p - 0.075) + (y - 0.815) * (y - 0.815)) - 0.013, 0.0) / 0.006) + 0.40 * exp(-abs(fract(y * 17.0 + 1.2 * p) - 0.5) / 0.090) * (0.0 >= standOval(p + 0.010, y - 0.480, 0.100, 0.200) ? 1.0 : 0.0);
+        }
+        else if (kind < 74.5)
+        {
+            // A giraffe, who saw you some time ago
+            float p = b < 0.5 ? x : -x;
+            d = standOval(p + 0.060, y - 0.470 - 0.250 * p, 0.180, 0.085);
+            d = min(d, min(standLine(p, y, 0.075, 0.440, 0.085, 0.010), standLine(p, y, 0.115, 0.450, 0.150, 0.010)) - 0.018);
+            d = min(d, min(standLine(p, y, -0.180, 0.400, -0.200, 0.010), standLine(p, y, -0.205, 0.410, -0.255, 0.010)) - 0.018);
+            d = min(d, standLine(p, y, 0.080, 0.490, 0.230, 0.880) - 0.070 + 0.105 * max(y - 0.490, 0.0));
+            d = min(d, standLine(p, y, 0.225, 0.900, 0.335, 0.855) - 0.036 + 0.110 * max(p - 0.225, 0.0));
+            d = min(d, min(standLine(p, y, 0.215, 0.920, 0.205, 0.985), standLine(p, y, 0.240, 0.920, 0.245, 0.985)) - 0.010);
+            d = min(d, standLine(p, y, 0.200, 0.910, 0.135, 0.930) - 0.013);
+            d = min(d, standLine(p, y, -0.235, 0.440, -0.275, 0.270) - 0.010);
+            lamp = 0.8 * exp(-max(standLine(p, y, 0.255, 0.905, 0.255, 0.905) - 0.007, 0.0) / 0.006) + 0.24 * (sin(p * 62.0 + 2.0 * sin(y * 23.0)) * sin(y * 54.0 + 2.0 * sin(p * 31.0)) >= 0.30 ? 1.0 : 0.0) * (-d >= 0.012 ? 1.0 : 0.0) * (y >= 0.380 ? 1.0 : 0.0);
+        }
+        else if (kind < 75.5)
+        {
+            // A telephone box, and it is ringing
+            d = max(s - 0.190, abs(y - 0.420) - 0.420);
+            d = min(d, max(s - 0.215, abs(y - 0.025) - 0.025));
+            d = min(d, max(s - 0.210, abs(y - 0.850) - 0.022));
+            d = min(d, max(standOval(x, y - 0.870, 0.190, 0.100), 0.860 - y));
+            float q = (y - 0.110) / 0.080;
+            q = q - floor(q);
+            float t = x / 0.095 + 0.5;
+            t = t - floor(t);
+            lamp = 0.62 * (y >= 0.110 ? 1.0 : 0.0) * (0.750 >= y ? 1.0 : 0.0) * (0.142 >= s ? 1.0 : 0.0) * (q >= 0.10 ? 1.0 : 0.0) * (t >= 0.10 ? 1.0 : 0.0) + 0.95 * (0.016 >= abs(y - 0.798) ? 1.0 : 0.0) * (0.130 >= s ? 1.0 : 0.0);
+            lamp = lamp * (0.45 + 0.55 * (a >= 0.25 ? 1.0 : 0.0)) * (1.0 - 0.75 * (b >= 0.55 ? 1.0 : 0.0) * (0.060 >= standLine(x, y, 0.010, 0.520, 0.010, 0.520) ? 1.0 : 0.0)) * (1.0 - 0.75 * (b >= 0.55 ? 1.0 : 0.0) * (0.0 >= max(abs(x - 0.010) - 0.070, abs(y - 0.290) - 0.180) ? 1.0 : 0.0));
+        }
+        else if (kind < 76.5)
+        {
+            // A steam train, on its way home
+            d = max(max(x - 0.420, -0.300 - x), abs(y - 0.390) - 0.125);
+            d = min(d, max(abs(x + 0.370) - 0.130, abs(y - 0.440) - 0.230));
+            d = min(d, max(abs(x + 0.370) - 0.165, abs(y - 0.690) - 0.022));
+            d = min(d, max(abs(x - 0.320) - 0.036 - 0.10 * max(y - 0.620, 0.0), abs(y - 0.600) - 0.110));
+            d = min(d, max(standOval(x - 0.080, y - 0.510, 0.070, 0.090), 0.500 - y));
+            d = min(d, max(standOval(x + 0.120, y - 0.510, 0.050, 0.060), 0.500 - y));
+            d = min(d, max(max(x - 0.500, -0.520 - x), abs(y - 0.225) - 0.030));
+            d = min(d, standLine(x, y, 0.500, 0.200, 0.590, 0.050) - 0.020);
+            d = min(d, min(standLine(x, y, -0.360, 0.130, -0.360, 0.130), standLine(x, y, -0.110, 0.130, -0.110, 0.130)) - 0.125);
+            d = min(d, min(standLine(x, y, 0.140, 0.130, 0.140, 0.130) - 0.125, min(standLine(x, y, 0.340, 0.075, 0.340, 0.075), standLine(x, y, 0.470, 0.075, 0.470, 0.075)) - 0.070));
+            float q = 0.012 * sin(x * 41.0 + a * 9.0) + 0.012 * sin(y * 47.0);
+            d = min(d, min(standLine(x, y, 0.250, 0.800, 0.250, 0.800) - 0.050, min(standLine(x, y, 0.120, 0.860, 0.120, 0.860) - 0.072, standLine(x, y, -0.060, 0.910, -0.060, 0.910) - 0.090)) + q);
+            lamp = 0.9 * (0.070 >= abs(x + 0.370) ? 1.0 : 0.0) * (0.060 >= abs(y - 0.570) ? 1.0 : 0.0) + 1.1 * exp(-max(standLine(x, y, 0.440, 0.440, 0.440, 0.440) - 0.022, 0.0) / 0.014) + 0.5 * exp(-max(standLine(x, y, -0.240, 0.240, -0.500, 0.240) - 0.006, 0.0) / 0.010);
+            lamp = lamp + 0.35 * exp(-abs(min(standLine(x, y, -0.360, 0.130, -0.360, 0.130), min(standLine(x, y, -0.110, 0.130, -0.110, 0.130), standLine(x, y, 0.140, 0.130, 0.140, 0.130))) - 0.085) / 0.005);
+        }
+        else if (kind < 77.5)
+        {
+            // Arms, and nobody has seen the rest
+            float p = b < 0.5 ? x : -x;
+            d = standLine(p, y, 0.020, -0.050, -0.060, 0.300) - 0.088 + 0.070 * max(y, 0.0);
+            d = min(d, standLine(p, y, -0.060, 0.300, 0.010, 0.620) - 0.066 + 0.060 * max(y - 0.300, 0.0));
+            d = min(d, standLine(p, y, 0.010, 0.620, 0.120, 0.840) - 0.046 + 0.050 * max(y - 0.620, 0.0));
+            d = min(d, min(standLine(p, y, 0.120, 0.840, 0.240, 0.890) - 0.034, standLine(p, y, 0.240, 0.890, 0.330, 0.810) - 0.030));
+            d = min(d, min(standLine(p, y, 0.330, 0.810, 0.310, 0.700) - 0.026, standLine(p, y, 0.310, 0.700, 0.220, 0.690) - 0.021));
+            d = min(d, standLine(p, y, 0.220, 0.690, 0.205, 0.760) - 0.016);
+            d = min(d, min(standLine(p, y, -0.330, -0.050, -0.360, 0.200) - 0.052, standLine(p, y, -0.360, 0.200, -0.290, 0.400) - 0.036));
+            d = min(d, min(standLine(p, y, -0.290, 0.400, -0.360, 0.510) - 0.026, standLine(p, y, -0.360, 0.510, -0.430, 0.450) - 0.018));
+            float q = y * 15.0;
+            q = q - floor(q) - 0.5;
+            float t = min(standLine(p, y, 0.055, 0.0, -0.018, 0.300), min(standLine(p, y, -0.018, 0.300, 0.045, 0.600), standLine(p, y, 0.045, 0.600, 0.145, 0.805)));
+            lamp = 0.75 * exp(-max(sqrt(t * t + q * q / 225.0) - 0.011, 0.0) / 0.005);
+        }
+        else if (kind < 78.5)
+        {
+            // A ghost, not very frightening
+            float t = 0.030 * sin(y * 8.0 + a * 6.0);
+            d = standOval(x - t, y - 0.700, 0.215, 0.250);
+            d = min(d, max(max(abs(x - t) - 0.213 - 0.090 * (0.700 - y), y - 0.700), 0.120 + 0.045 * sin(x * 33.0 + b * 6.0) - y));
+            d = min(d, standLine(abs(x - t), y, 0.180, 0.560, 0.330, 0.660) - 0.044);
+            float q = abs(x - t);
+            lamp = 0.95 * exp(-max(standOval(q - 0.075, y - 0.760, 0.030, 0.048), 0.0) / 0.006) + 0.7 * exp(-max(standOval(x - t, y - 0.630, 0.032, 0.038 * a + 0.014), 0.0) / 0.006) + 0.16 * (-d >= 0.0 ? 1.0 : 0.0) * (y >= 0.150 ? 1.0 : 0.0);
+        }
+        else if (kind < 79.5)
+        {
+            // A cake with a cherry on it
+            d = max(s - 0.200 - 0.240 * y, abs(y - 0.190) - 0.190);
+            d = min(d, standOval(x, y - 0.430, 0.330, 0.105));
+            d = min(d, standOval(x - 0.010, y - 0.570, 0.255, 0.100));
+            d = min(d, standOval(x + 0.010, y - 0.695, 0.170, 0.090));
+            d = min(d, standOval(x, y - 0.790, 0.085, 0.070));
+            d = min(d, min(standLine(x, y, 0.0, 0.880, 0.0, 0.880) - 0.060, standLine(x, y, 0.010, 0.930, 0.060, 1.010) - 0.007));
+            float q = x / (0.200 + 0.240 * y) * 4.5;
+            q = q - floor(q) - 0.5;
+            lamp = 0.40 * (0.20 >= abs(q) ? 1.0 : 0.0) * (0.325 >= y ? 1.0 : 0.0) * (y >= 0.012 ? 1.0 : 0.0) * (0.190 + 0.240 * y >= s ? 1.0 : 0.0) + 1.0 * (0.050 >= standLine(x, y, 0.0, 0.880, 0.0, 0.880) ? 1.0 : 0.0);
+            q = sin(x * 47.0 + a * 40.0) * sin(y * 53.0 + b * 40.0);
+            lamp = lamp + 0.55 * (q >= 0.86 ? 1.0 : 0.0) * (-d >= 0.012 ? 1.0 : 0.0) * (y >= 0.390 ? 1.0 : 0.0) * (0.780 >= y ? 1.0 : 0.0);
+        }
+        return vec3(d, lamp, 0.0);
+    }
+
+    vec3 standPart5(float kind, float x, float y, float a, float b)
+    {
+        float s = abs(x);
+        float d = 9.0;
+        float lamp = 0.0;
+        if (kind < 80.5)
+        {
+            // A diver, on the end of a long pipe
+            d = standLine(x, y, 0.0, 0.830, 0.0, 0.830) - 0.128;
+            d = min(d, max(standOval(x, y - 0.660, 0.205, 0.075), 0.640 - y));
+            d = min(d, max(s - 0.150, abs(y - 0.500) - 0.160));
+            d = min(d, min(standLine(s, y, 0.160, 0.620, 0.260, 0.470), standLine(s, y, 0.260, 0.470, 0.270, 0.330)) - 0.042);
+            d = min(d, standLine(s, y, 0.272, 0.300, 0.272, 0.300) - 0.046);
+            d = min(d, standLine(s, y, 0.085, 0.350, 0.110, 0.080) - 0.060);
+            d = min(d, max(max(s - 0.215, 0.040 - s), abs(y - 0.035) - 0.035));
+            d = min(d, max(abs(x - 0.110 - 0.040 * sin(y * 7.0)) - 0.012 + 0.018 * max(y - 0.880, 0.0), 0.880 - y));
+            float q = standLine(x, y, 0.0, 0.820, 0.0, 0.820);
+            lamp = 0.8 * exp(-abs(q - 0.072) / 0.006) + 0.55 * (0.058 >= q ? 1.0 : 0.0) + 0.6 * exp(-max(standLine(s, y, 0.108, 0.850, 0.108, 0.850) - 0.010, 0.0) / 0.006) + 0.45 * exp(-abs(y - 0.655) / 0.005) * (0.180 >= s ? 1.0 : 0.0) + 0.4 * (0.020 >= abs(y - 0.470) ? 1.0 : 0.0) * (0.150 >= s ? 1.0 : 0.0);
+        }
+        else if (kind < 81.5)
+        {
+            // A ball of wool with its needles in it
+            float p = b < 0.5 ? x : -x;
+            d = standLine(p, y, 0.0, 0.330, 0.0, 0.330) - 0.330;
+            d = min(d, min(standLine(p, y, -0.120, 0.300, 0.330, 0.930), standLine(p, y, 0.120, 0.300, -0.250, 0.980)) - 0.013);
+            d = min(d, min(standLine(p, y, 0.330, 0.930, 0.330, 0.930), standLine(p, y, -0.250, 0.980, -0.250, 0.980)) - 0.030);
+            d = min(d, max(abs(y - 0.022 - 0.014 * sin(p * 21.0)) - 0.010, max(p - 0.700, -p)));
+            float q = standLine(p, y, -0.420, 0.760, -0.420, 0.760);
+            float t = standLine(p, y, 0.560, 0.560, 0.560, 0.560);
+            float u = standLine(p, y, 0.060, -0.420, 0.060, -0.420);
+            float v = (0.640 >= u ? 1.0 : 0.0) * (t >= 0.500 ? 1.0 : 0.0);
+            q = (v * u + (1.0 - v) * ((0.500 >= t ? 1.0 : 0.0) * t + (t >= 0.500 ? 1.0 : 0.0) * q)) * 24.0;
+            q = q - floor(q) - 0.5;
+            lamp = 0.62 * exp(-abs(q) / 0.13) * (0.330 - standLine(p, y, 0.0, 0.330, 0.0, 0.330) >= 0.012 ? 1.0 : 0.0);
+        }
+        else if (kind < 82.5)
+        {
+            // A tall clock, ten minutes slow
+            d = max(s - 0.185, abs(y - 0.110) - 0.110);
+            d = min(d, max(s - 0.205, abs(y - 0.020) - 0.020));
+            d = min(d, max(s - 0.125, abs(y - 0.420) - 0.220));
+            d = min(d, max(s - 0.170, abs(y - 0.760) - 0.130));
+            d = min(d, max(s - 0.195, abs(y - 0.630) - 0.016));
+            d = min(d, max(s - 0.195, abs(y - 0.892) - 0.016));
+            d = min(d, max(y - 0.990 + 0.40 * abs(s - 0.090), max(s - 0.185, 0.890 - y)));
+            d = min(d, standLine(x, y, 0.0, 0.965, 0.0, 0.965) - 0.028);
+            float q = standLine(x, y, 0.0, 0.765, 0.0, 0.765);
+            float t = a * 6.2831853;
+            lamp = 0.62 * (0.108 >= q ? 1.0 : 0.0) * (1.0 - (0.009 >= standLine(x, y, 0.0, 0.765, 0.085 * sin(t), 0.765 + 0.085 * cos(t)) ? 1.0 : 0.0)) * (1.0 - (0.011 >= standLine(x, y, 0.0, 0.765, 0.055 * sin(t * 0.083), 0.765 + 0.055 * cos(t * 0.083)) ? 1.0 : 0.0));
+            float u = 0.050 * (2.0 * b - 1.0);
+            lamp = lamp + 0.45 * exp(-abs(max(s - 0.085, abs(y - 0.420) - 0.170)) / 0.005) + 0.85 * exp(-max(standLine(x, y, u, 0.330, u, 0.330) - 0.034, 0.0) / 0.006) + 0.5 * exp(-max(standLine(x, y, 0.0, 0.590, u, 0.330) - 0.003, 0.0) / 0.004);
+        }
+        else if (kind < 83.5)
+        {
+            // Somebody waiting in the rain, with an umbrella
+            float p = b < 0.5 ? x : -x;
+            d = max(standOval(p - 0.040, y - 0.745, 0.350, 0.225), 0.745 + 0.030 * abs(sin((p - 0.040) * 13.5)) - y);
+            d = min(d, standLine(p, y, 0.040, 0.960, 0.040, 1.000) - 0.008);
+            d = min(d, standLine(p, y, 0.040, 0.900, 0.090, 0.420) - 0.009);
+            d = min(d, standOval(p + 0.055, y - 0.665, 0.058, 0.070));
+            d = min(d, max(abs(p + 0.055) - 0.085 - 0.170 * (0.590 - y), abs(y - 0.375) - 0.215));
+            d = min(d, min(standLine(p, y, 0.010, 0.540, 0.070, 0.430), standLine(p, y, 0.070, 0.430, 0.090, 0.470)) - 0.030);
+            d = min(d, min(standLine(p, y, -0.100, 0.200, -0.105, 0.030), standLine(p, y, -0.010, 0.200, -0.005, 0.030)) - 0.027);
+            d = min(d, min(standLine(p, y, -0.105, 0.020, -0.060, 0.018), standLine(p, y, -0.005, 0.020, 0.045, 0.018)) - 0.020);
+            float q = p * 23.0 + y * 3.0 + a * 7.0;
+            float t = sin(floor(q) * 12.9898 + a * 78.0) * 43.7;
+            t = y * 2.6 + t;
+            t = t - floor(t);
+            q = q - floor(q) - 0.5;
+            lamp = 0.34 * exp(-abs(q) / 0.050) * (0.20 >= t ? 1.0 : 0.0) * (0.470 >= abs(p) ? 1.0 : 0.0) * (1.05 >= y ? 1.0 : 0.0) * (d >= 0.02 ? 1.0 : 0.0) * (1.0 - (0.760 >= y ? 1.0 : 0.0) * (0.350 >= abs(p - 0.040) ? 1.0 : 0.0));
+            lamp = lamp + 0.30 * exp(-abs(standOval(p - 0.040, y - 0.745, 0.140, 0.205)) / 0.006) * (y >= 0.775 ? 1.0 : 0.0);
+        }
+        else if (kind < 84.5)
+        {
+            // A cow, thinking about it
+            float p = b < 0.5 ? x : -x;
+            d = max(standOval(p + 0.030, y - 0.500, 0.370, 0.255), y - 0.690);
+            d = min(d, max(max(p - 0.270, -0.330 - p), abs(y - 0.570) - 0.120));
+            d = min(d, min(standLine(p, y, 0.200, 0.420, 0.200, 0.020), standLine(p, y, 0.120, 0.400, 0.110, 0.020)) - 0.034);
+            d = min(d, min(standLine(p, y, -0.290, 0.450, -0.300, 0.020), standLine(p, y, -0.210, 0.400, -0.200, 0.020)) - 0.034);
+            d = min(d, standLine(p, y, 0.250, 0.590, 0.350, 0.690) - 0.105);
+            d = min(d, standLine(p, y, 0.370, 0.750, 0.480, 0.600) - 0.078 + 0.120 * max(p - 0.370, 0.0));
+            d = min(d, min(standLine(p, y, 0.380, 0.820, 0.430, 0.850), standLine(p, y, 0.430, 0.850, 0.420, 0.920)) - 0.013);
+            d = min(d, standLine(p, y, 0.320, 0.790, 0.230, 0.800) - 0.026);
+            d = min(d, standOval(p + 0.120, y - 0.310, 0.075, 0.060));
+            d = min(d, min(standLine(p, y, -0.350, 0.660, -0.400, 0.380) - 0.011, standLine(p, y, -0.402, 0.350, -0.402, 0.350) - 0.026));
+            float q = standOval(p + 0.180 - 0.200 * a, y - 0.600, 0.120, 0.085) + 0.018 * sin(p * 33.0) + 0.014 * sin(y * 47.0);
+            float t = standOval(p - 0.170 - 0.060 * b, y - 0.540, 0.085, 0.100) + 0.018 * sin(p * 41.0 + 2.0);
+            lamp = 0.34 * (0.0 >= min(q, t) ? 1.0 : 0.0) * (-d >= 0.008 ? 1.0 : 0.0) + 0.8 * exp(-max(standLine(p, y, 0.395, 0.770, 0.395, 0.770) - 0.009, 0.0) / 0.006);
+        }
+        else if (kind < 85.5)
+        {
+            // A swan, on her own water
+            float p = b < 0.5 ? x : -x;
+            d = max(standOval(p + 0.080, y - 0.170, 0.370, 0.210), -y);
+            d = min(d, standLine(p, y, -0.330, 0.240, -0.500, 0.360) - 0.050 - 0.200 * min(p + 0.330, 0.0));
+            d = min(d, max(standOval(p + 0.130 + 0.500 * (y - 0.400), y - 0.400, 0.250, 0.170), 0.012 * sin(p * 55.0) + 0.180 - y));
+            d = min(d, standLine(p, y, 0.190, 0.190, 0.310, 0.400) - 0.070 + 0.080 * max(y - 0.190, 0.0));
+            d = min(d, min(standLine(p, y, 0.310, 0.400, 0.260, 0.600) - 0.048, standLine(p, y, 0.260, 0.600, 0.200, 0.760) - 0.042));
+            d = min(d, min(standLine(p, y, 0.200, 0.760, 0.220, 0.880) - 0.038, standLine(p, y, 0.220, 0.880, 0.300, 0.920) - 0.038));
+            d = min(d, standOval(p - 0.315, y - 0.910, 0.070, 0.050));
+            d = min(d, standLine(p, y, 0.360, 0.895, 0.450, 0.850) - 0.024 + 0.120 * max(p - 0.360, 0.0));
+            float q = (p + 0.500 * (y - 0.400)) * 16.0;
+            q = q - floor(q) - 0.5;
+            lamp = 0.8 * exp(-max(standLine(p, y, 0.335, 0.920, 0.335, 0.920) - 0.008, 0.0) / 0.006) + 0.32 * exp(-abs(q) / 0.12) * (0.0 >= standOval(p + 0.130 + 0.500 * (y - 0.400), y - 0.400, 0.220, 0.140) ? 1.0 : 0.0) + 0.5 * exp(-max(standLine(p, y, 0.370, 0.890, 0.440, 0.852) - 0.010, 0.0) / 0.005);
+        }
+        else if (kind < 86.5)
+        {
+            // Somebody fishing from a boat, by lamplight
+            float p = b < 0.5 ? x : -x;
+            d = max(max(standOval(p, y - 0.170, 0.520, 0.190), y - 0.170), -y);
+            d = min(d, min(standLine(p, y, 0.420, 0.160, 0.530, 0.215), standLine(p, y, -0.420, 0.160, -0.510, 0.205)) - 0.020);
+            d = min(d, standLine(p, y, -0.160, 0.180, -0.110, 0.400) - 0.070);
+            d = min(d, standLine(p, y, -0.075, 0.500, -0.075, 0.500) - 0.052);
+            d = min(d, max(abs(p + 0.075) - 0.105, abs(y - 0.540) - 0.010));
+            d = min(d, max(abs(p + 0.080) - 0.052, abs(y - 0.575) - 0.032));
+            d = min(d, standLine(p, y, -0.110, 0.390, 0.050, 0.330) - 0.024);
+            d = min(d, standLine(p, y, -0.130, 0.200, 0.060, 0.230) - 0.036);
+            d = min(d, standLine(p, y, 0.030, 0.310, 0.600, 0.820) - 0.009 + 0.008 * max(p, 0.0));
+            d = min(d, standLine(p, y, 0.600, 0.820, 0.610, 0.060) - 0.003);
+            d = min(d, min(standLine(p, y, -0.420, 0.160, -0.420, 0.560), standLine(p, y, -0.420, 0.560, -0.340, 0.560)) - 0.010);
+            d = min(d, max(abs(p + 0.340) - 0.030, abs(y - 0.485) - 0.040));
+            float q = standLine(p, y, -0.340, 0.485, -0.340, 0.485);
+            lamp = 1.2 * exp(-max(q - 0.024, 0.0) / 0.020) + 0.22 * exp(-q / 0.120) + 0.7 * exp(-max(standLine(p, y, 0.610, 0.050, 0.610, 0.050) - 0.012, 0.0) / 0.006);
+        }
+        else if (kind < 87.5)
+        {
+            // A dragon, breathing out
+            float p = b < 0.5 ? x : -x;
+            d = max(standOval(p + 0.150, y - 0.060, 0.330, 0.260), -y);
+            d = min(d, standLine(p, y, 0.000, 0.140, 0.200, 0.450) - 0.115 + 0.090 * max(y - 0.140, 0.0));
+            d = min(d, standLine(p, y, 0.200, 0.450, 0.120, 0.740) - 0.078 + 0.070 * max(y - 0.450, 0.0));
+            d = min(d, standLine(p, y, 0.130, 0.790, 0.330, 0.790) - 0.056 + 0.110 * max(p - 0.130, 0.0));
+            d = min(d, standLine(p, y, 0.150, 0.740, 0.310, 0.680) - 0.022);
+            d = min(d, min(standLine(p, y, 0.110, 0.820, -0.030, 0.950), standLine(p, y, 0.160, 0.830, 0.060, 0.990)) - 0.017 + 0.070 * max(y - 0.850, 0.0));
+            d = min(d, standLine(p, y, -0.400, 0.080, -0.640, 0.170) - 0.040 - 0.110 * min(p + 0.400, 0.0) - 0.200 * max(-p - 0.600, 0.0));
+            d = min(d, min(standLine(p, y, -0.080, 0.260, -0.280, 0.900) - 0.018, standLine(p, y, -0.280, 0.900, -0.660, 0.640) - 0.012));
+            float q = max((p + 0.080) * 0.954 + (y - 0.260) * 0.298, 0.825 * (y - 0.900) - 0.565 * (p + 0.280));
+            float t = 0.250 * (y - 0.260) * -3.350 - (p + 0.080) * 0.548 + 0.055 * abs(sin(p * 16.5 + 0.4));
+            d = min(d, max(q, t));
+            q = sin(y * 52.0);
+            d = min(d, max(standLine(p, y, 0.060, 0.330, 0.060, 0.700) - 0.052 - 0.018 * q, 0.300 - y));
+            t = max(p - 0.330, 0.0);
+            float u = 0.725 + 0.012 * sin(p * 38.0 + a * 9.0);
+            lamp = 0.9 * exp(-max(standLine(p, y, 0.235, 0.808, 0.235, 0.808) - 0.010, 0.0) / 0.006) + 1.3 * (a >= 0.30 ? 1.0 : 0.0) * (p >= 0.330 ? 1.0 : 0.0) * exp(-max(abs(y - u) - 0.016 - 0.260 * t, 0.0) / 0.016) * exp(-t / 0.130);
+        }
+        else if (kind < 88.5)
+        {
+            // A kangaroo with somebody in her pocket
+            float p = b < 0.5 ? x : -x;
+            d = standLine(p, y, -0.080, 0.280, 0.050, 0.580) - 0.140 + 0.210 * max(y - 0.300, 0.0);
+            d = min(d, standOval(p + 0.075, y - 0.225, 0.155, 0.170));
+            d = min(d, standLine(p, y, 0.060, 0.580, 0.140, 0.780) - 0.052);
+            d = min(d, standOval(p - 0.175, y - 0.805, 0.080, 0.052));
+            d = min(d, standLine(p, y, 0.200, 0.795, 0.300, 0.765) - 0.030);
+            d = min(d, min(standLine(p, y, 0.130, 0.840, 0.080, 0.985), standLine(p, y, 0.165, 0.845, 0.160, 1.000)) - 0.020);
+            d = min(d, min(standLine(p, y, 0.090, 0.570, 0.200, 0.470) - 0.026, standLine(p, y, 0.200, 0.470, 0.260, 0.520) - 0.018));
+            d = min(d, min(standLine(p, y, -0.170, 0.150, -0.110, 0.030) - 0.038, standLine(p, y, -0.110, 0.028, 0.190, 0.024) - 0.028));
+            d = min(d, min(standLine(p, y, -0.170, 0.210, -0.360, 0.070) - 0.060, standLine(p, y, -0.360, 0.065, -0.660, 0.026) - 0.036 - 0.060 * min(p + 0.360, 0.0)));
+            d = min(d, min(standOval(p - 0.125, y - 0.385, 0.056, 0.044), min(standLine(p, y, 0.110, 0.410, 0.090, 0.480), standLine(p, y, 0.135, 0.415, 0.140, 0.485)) - 0.012));
+            lamp = 0.8 * exp(-max(standLine(p, y, 0.195, 0.820, 0.195, 0.820) - 0.009, 0.0) / 0.006) + 0.7 * exp(-max(standLine(p, y, 0.145, 0.392, 0.145, 0.392) - 0.006, 0.0) / 0.005) + 0.45 * exp(-abs(standOval(p - 0.070, y - 0.330, 0.110, 0.080)) / 0.005) * (0.330 >= y ? 1.0 : 0.0);
+        }
+        else if (kind < 89.5)
+        {
+            // A wizard, in the middle of something
+            float p = b < 0.5 ? x : -x;
+            d = max(abs(p) - 0.085 - 0.250 * (0.620 - y), abs(y - 0.310) - 0.310);
+            d = min(d, standLine(p, y, 0.015, 0.660, 0.015, 0.660) - 0.066);
+            d = min(d, max(abs(p - 0.010) - 0.200, abs(y - 0.705) - 0.013));
+            float q = p - 0.010 + 0.500 * max(y - 0.850, 0.0);
+            d = min(d, max(abs(q) - 0.108 * (1.0 - (y - 0.700) / 0.330), max(0.700 - y, y - 1.030)));
+            d = min(d, max(standLine(p, y, 0.050, 0.530, 0.300, 0.520) - 0.036 - 0.110 * max(p - 0.080, 0.0), p - 0.290));
+            d = min(d, standLine(p, y, 0.330, 0.000, 0.330, 0.840) - 0.012);
+            d = min(d, standLine(p, y, 0.330, 0.510, 0.330, 0.510) - 0.027);
+            d = min(d, min(standLine(p, y, 0.330, 0.840, 0.285, 0.900), standLine(p, y, 0.330, 0.840, 0.375, 0.900)) - 0.012);
+            q = standLine(p, y, 0.330, 0.920, 0.330, 0.920);
+            lamp = 1.3 * exp(-max(q - 0.028, 0.0) / 0.016) + 0.30 * exp(-abs(q - 0.105 - 0.050 * a) / 0.008) * (sin((p - 0.330) * 60.0) * sin((y - 0.920) * 60.0) + 0.45 >= 0.10 ? 1.0 : 0.0);
+            lamp = lamp + 0.42 * (0.075 >= abs(p - 0.045) + 0.300 * abs(y - 0.540) ? 1.0 : 0.0) * (0.620 >= y ? 1.0 : 0.0) * (y >= 0.400 ? 1.0 : 0.0) + 0.8 * (sin(p * 44.0 + a * 30.0) * sin(y * 39.0 + b * 30.0) >= 0.930 ? 1.0 : 0.0) * (-d >= 0.012 ? 1.0 : 0.0) * (0.420 >= y ? 1.0 : 0.0);
+        }
+        else if (kind < 90.5)
+        {
+            // A wishing well
+            d = max(s - 0.255, abs(y - 0.140) - 0.140);
+            d = min(d, max(s - 0.290, abs(y - 0.300) - 0.022));
+            d = min(d, max(abs(s - 0.225) - 0.018, abs(y - 0.530) - 0.230));
+            d = min(d, max(y - 0.985 + 0.640 * s, max(0.735 - y, s - 0.380)));
+            d = min(d, standLine(x, y, -0.225, 0.610, 0.225, 0.610) - 0.022);
+            d = min(d, min(standLine(x, y, 0.225, 0.610, 0.320, 0.610), standLine(x, y, 0.320, 0.610, 0.320, 0.530)) - 0.011);
+            float u = 0.450 + 0.080 * (a - 0.5);
+            d = min(d, max(s - 0.005, max(u - y, y - 0.610)));
+            d = min(d, max(s - 0.044 - 0.200 * (y - u + 0.040), abs(y - u + 0.040) - 0.042));
+            float q = y / 0.070;
+            float t = x / 0.130 + 0.5 * floor(q) - floor(0.5 * floor(q));
+            q = q - floor(q);
+            t = t - floor(t);
+            lamp = 0.30 * (0.275 >= y ? 1.0 : 0.0) * (0.250 >= s ? 1.0 : 0.0) * (1.0 - (q >= 0.10 ? 1.0 : 0.0) * (t >= 0.07 ? 1.0 : 0.0)) + 0.95 * exp(-max(y - 0.322, 0.0) / 0.055) * (y >= 0.322 ? 1.0 : 0.0) * (0.205 >= s ? 1.0 : 0.0);
+            lamp = lamp + 0.24 * (0.20 >= abs(sin((y - 0.735) * 62.0)) ? 1.0 : 0.0) * (y >= 0.740 ? 1.0 : 0.0) * (-d >= 0.010 ? 1.0 : 0.0);
+        }
+        else if (kind < 91.5)
+        {
+            // A grand piano, and somebody who can play it
+            float p = b < 0.5 ? x : -x;
+            d = max(abs(p - 0.150) - 0.340, abs(y - 0.355) - 0.048);
+            d = min(d, standLine(p, y, -0.140, 0.415, 0.450, 0.860) - 0.015);
+            d = min(d, standLine(p, y, 0.300, 0.400, 0.300, 0.740) - 0.007);
+            d = min(d, min(standLine(p, y, -0.120, 0.310, -0.130, 0.020), standLine(p, y, 0.420, 0.310, 0.430, 0.020)) - 0.021);
+            d = min(d, min(standLine(p, y, 0.140, 0.310, 0.150, 0.060) - 0.010, max(abs(p - 0.140) - 0.045, abs(y - 0.050) - 0.012)));
+            d = min(d, standLine(p, y, -0.080, 0.410, -0.030, 0.530) - 0.010);
+            d = min(d, max(abs(p + 0.420) - 0.085, abs(y - 0.215) - 0.018));
+            d = min(d, min(standLine(p, y, -0.480, 0.210, -0.495, 0.010), standLine(p, y, -0.360, 0.210, -0.345, 0.010)) - 0.011);
+            d = min(d, standLine(p, y, -0.430, 0.270, -0.380, 0.520) - 0.062);
+            d = min(d, standLine(p, y, -0.345, 0.655, -0.345, 0.655) - 0.056);
+            d = min(d, standLine(p, y, -0.375, 0.700, -0.440, 0.640) - 0.022);
+            d = min(d, min(standLine(p, y, -0.375, 0.510, -0.290, 0.410), standLine(p, y, -0.290, 0.410, -0.190, 0.425)) - 0.022);
+            d = min(d, min(standLine(p, y, -0.420, 0.255, -0.260, 0.255) - 0.036, standLine(p, y, -0.255, 0.250, -0.235, 0.040) - 0.025));
+            d = min(d, min(standLine(p, y, -0.235, 0.022, -0.170, 0.022) - 0.020, standLine(p, y, -0.470, 0.260, -0.540, 0.100) - 0.022));
+            d = min(d, max(abs(p - 0.060) - 0.012, abs(y - 0.455) - 0.050));
+            lamp = 1.2 * exp(-max(standOval(p - 0.060, y - 0.535, 0.011, 0.026), 0.0) / 0.012) + 0.7 * (0.055 >= abs(p + 0.130) ? 1.0 : 0.0) * (0.010 >= abs(y - 0.392) ? 1.0 : 0.0) + 0.4 * exp(-abs(standLine(p, y, 0.000, 0.480, 0.420, 0.795)) / 0.005);
+        }
+        else if (kind < 92.5)
+        {
+            // A flamingo, on the leg it likes
+            float p = b < 0.5 ? x : -x;
+            d = standLine(p, y, 0.000, 0.000, 0.010, 0.420) - 0.012;
+            d = min(d, standLine(p, y, 0.000, 0.012, 0.075, 0.012) - 0.012);
+            d = min(d, min(standLine(p, y, -0.020, 0.430, -0.150, 0.300), standLine(p, y, -0.150, 0.300, 0.000, 0.225)) - 0.011);
+            d = min(d, standOval(p + 0.050, y - 0.510, 0.205, 0.108));
+            d = min(d, standLine(p, y, -0.180, 0.520, -0.330, 0.440) - 0.036 - 0.100 * min(p + 0.180, 0.0));
+            d = min(d, min(standLine(p, y, 0.090, 0.540, 0.190, 0.630) - 0.038, standLine(p, y, 0.190, 0.630, 0.190, 0.710) - 0.030));
+            d = min(d, min(standLine(p, y, 0.190, 0.710, 0.080, 0.810) - 0.028, standLine(p, y, 0.080, 0.810, 0.090, 0.910) - 0.026));
+            d = min(d, min(standLine(p, y, 0.090, 0.910, 0.150, 0.955) - 0.027, standLine(p, y, 0.150, 0.955, 0.205, 0.930) - 0.036));
+            d = min(d, min(standLine(p, y, 0.225, 0.920, 0.275, 0.880) - 0.022, standLine(p, y, 0.275, 0.880, 0.268, 0.825) - 0.014));
+            float q = (p + 0.700 * y) * 20.0;
+            q = q - floor(q) - 0.5;
+            lamp = 0.42 * exp(-abs(q) / 0.12) * (0.0 >= standOval(p + 0.080, y - 0.520, 0.170, 0.080) ? 1.0 : 0.0) + 0.9 * exp(-max(standLine(p, y, 0.195, 0.943, 0.195, 0.943) - 0.008, 0.0) / 0.006);
+        }
+        else if (kind < 93.5)
+        {
+            // A wolf, and what it has to say
+            float p = b < 0.5 ? x : -x;
+            d = standLine(p, y, -0.080, 0.180, 0.030, 0.480) - 0.145 + 0.120 * max(y - 0.180, 0.0);
+            d = min(d, standOval(p + 0.110, y - 0.150, 0.165, 0.150));
+            d = min(d, standLine(p, y, 0.035, 0.480, 0.070, 0.700) - 0.092 + 0.090 * max(y - 0.480, 0.0));
+            d = min(d, standLine(p, y, 0.080, 0.740, 0.150, 0.830) - 0.062);
+            d = min(d, min(standLine(p, y, 0.150, 0.840, 0.205, 0.970) - 0.022, standLine(p, y, 0.180, 0.810, 0.255, 0.900) - 0.017));
+            d = min(d, min(standLine(p, y, 0.050, 0.780, -0.055, 0.800), standLine(p, y, 0.060, 0.750, -0.040, 0.745)) - 0.024 - 0.120 * min(p - 0.050, 0.0));
+            d = min(d, min(standLine(p, y, 0.090, 0.420, 0.110, 0.030), standLine(p, y, 0.030, 0.380, 0.040, 0.030)) - 0.034);
+            d = min(d, min(standLine(p, y, 0.110, 0.022, 0.150, 0.020), standLine(p, y, -0.080, 0.022, -0.020, 0.020)) - 0.022);
+            d = min(d, min(standLine(p, y, -0.220, 0.070, -0.420, 0.050) - 0.052, standLine(p, y, -0.420, 0.050, -0.540, 0.090) - 0.034));
+            float q = standLine(p, y, 0.240, 0.960, 0.240, 0.960);
+            float t = q * 13.0 - a;
+            t = t - floor(t) - 0.5;
+            lamp = 0.62 * exp(-abs(t) / 0.090) * (q >= 0.055 ? 1.0 : 0.0) * exp(-q / 0.200) * (0.420 * (0.500 * (p - 0.240) + 0.866 * (y - 0.960)) >= abs(0.866 * (p - 0.240) - 0.500 * (y - 0.960)) ? 1.0 : 0.0) + 0.7 * exp(-max(standLine(p, y, 0.125, 0.825, 0.125, 0.825) - 0.008, 0.0) / 0.006);
+        }
+        else if (kind < 94.5)
+        {
+            // A house up a tree
+            d = max(abs(x - 0.018 * sin(y * 8.0)) - 0.064 - 0.300 * max(0.140 - y, 0.0), abs(y - 0.250) - 0.250);
+            d = min(d, max(s - 0.310, abs(y - 0.455) - 0.018));
+            d = min(d, standLine(s, y, 0.050, 0.280, 0.240, 0.440) - 0.015);
+            d = min(d, max(s - 0.190, abs(y - 0.590) - 0.130));
+            d = min(d, max(y - 0.915 + 0.700 * s, max(0.715 - y, s - 0.255)));
+            float q = 0.018 * sin(x * 43.0 + a * 9.0) + 0.018 * sin(y * 39.0 + b * 9.0);
+            d = min(d, min(standLine(x, y, -0.330, 0.790, -0.330, 0.790) - 0.155, min(standLine(x, y, 0.340, 0.750, 0.340, 0.750) - 0.140, standLine(x, y, 0.220, 0.930, 0.220, 0.930) - 0.130)) + q);
+            d = min(d, min(standLine(x, y, -0.170, 0.960, -0.170, 0.960) - 0.130, standLine(x, y, 0.030, 1.000, 0.030, 1.000) - 0.100) + q);
+            float t = y / 0.056;
+            t = t - floor(t) - 0.5;
+            d = min(d, max(max(abs(x + 0.250) - 0.045, y - 0.450), min(abs(abs(x + 0.250) - 0.040) - 0.007, abs(t) * 0.056 - 0.006)));
+            d = min(d, standLine(x, y, 0.280, 0.440, 0.280, 0.360) - 0.004);
+            d = min(d, standLine(x, y, 0.280, 0.330, 0.280, 0.330) - 0.028);
+            float u = max(abs(x - 0.085) - 0.050, abs(y - 0.610) - 0.050);
+            lamp = 1.0 * (0.0 >= u ? 1.0 : 0.0) * (abs(x - 0.085) >= 0.007 ? 1.0 : 0.0) * (abs(y - 0.610) >= 0.007 ? 1.0 : 0.0) + 0.75 * (0.042 >= abs(x + 0.080) ? 1.0 : 0.0) * (0.085 >= abs(y - 0.560) ? 1.0 : 0.0) * (b >= 0.35 ? 1.0 : 0.0) + 1.1 * exp(-max(standLine(x, y, 0.280, 0.330, 0.280, 0.330) - 0.016, 0.0) / 0.012);
+        }
+        else if (kind < 95.5)
+        {
+            // Somebody in a tall hat on a taller bicycle
+            float p = b < 0.5 ? x : -x;
+            float q = standLine(p, y, 0.080, 0.270, 0.080, 0.270);
+            d = abs(q - 0.255) - 0.013;
+            float t = min(min(abs(p - 0.080), abs(y - 0.270)), 0.7071 * min(abs(p - 0.080 - y + 0.270), abs(p - 0.080 + y - 0.270)));
+            d = min(d, max(t - 0.0035, q - 0.255));
+            d = min(d, q - 0.024);
+            d = min(d, abs(standLine(p, y, -0.370, 0.085, -0.370, 0.085) - 0.073) - 0.011);
+            d = min(d, min(standLine(p, y, 0.070, 0.560, -0.200, 0.440), standLine(p, y, -0.200, 0.440, -0.370, 0.085)) - 0.013);
+            d = min(d, min(standLine(p, y, 0.080, 0.270, 0.095, 0.610) - 0.011, standLine(p, y, 0.095, 0.610, 0.170, 0.640) - 0.011));
+            d = min(d, standOval(p + 0.040, y - 0.565, 0.070, 0.022));
+            d = min(d, min(standLine(p, y, -0.030, 0.600, 0.130, 0.480) - 0.034, standLine(p, y, 0.130, 0.480, 0.100, 0.290) - 0.024));
+            d = min(d, standLine(p, y, -0.030, 0.620, 0.030, 0.800) - 0.056);
+            d = min(d, min(standLine(p, y, 0.035, 0.790, 0.100, 0.690), standLine(p, y, 0.100, 0.690, 0.165, 0.655)) - 0.019);
+            d = min(d, standLine(p, y, -0.060, 0.600, -0.150, 0.520) - 0.024);
+            d = min(d, standLine(p, y, 0.060, 0.905, 0.060, 0.905) - 0.046);
+            d = min(d, min(max(abs(p - 0.055) - 0.072, abs(y - 0.942) - 0.008), max(abs(p - 0.052) - 0.042, abs(y - 0.990) - 0.050)));
+            lamp = 1.2 * exp(-max(standLine(p, y, 0.215, 0.590, 0.215, 0.590) - 0.016, 0.0) / 0.014) + 0.35 * exp(-standLine(p, y, 0.215, 0.590, 0.215, 0.590) / 0.070) + 0.5 * (0.042 >= abs(p - 0.052) ? 1.0 : 0.0) * (0.007 >= abs(y - 0.960) ? 1.0 : 0.0);
+        }
+        return vec3(d, lamp, 0.0);
+    }
+
+    vec3 standShape(float kind, float x, float y, float a, float b)
+    {
+        if (kind < 15.5) return standPart0(kind, x, y, a, b);
+        if (kind < 31.5) return standPart1(kind, x, y, a, b);
+        if (kind < 47.5) return standPart2(kind, x, y, a, b);
+        if (kind < 63.5) return standPart3(kind, x, y, a, b);
+        if (kind < 79.5) return standPart4(kind, x, y, a, b);
+        return standPart5(kind, x, y, a, b);
     }
 
     vec4 computeStand(vec3 dir)

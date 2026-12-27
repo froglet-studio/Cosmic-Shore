@@ -150,7 +150,7 @@ SHOTS = {
     "funnels": eye([620, 900, -900], [-60, 640, -300], 96),
     "square": eye([420, -620, -1060], [-160, 60, -500], 100),
 }
-PARTS = {"nucleus": "Piedpiper", "membrane": "Bicycles", "cytoplasm": ("Umbrella", "even"), "sky": "Sundown"}
+PARTS = {"nucleus": "Digger", "membrane": "Bicycles", "cytoplasm": ("Umbrella", "even"), "sky": "Divers"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

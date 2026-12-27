@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Any of Those Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Any of Those
+  Description: The keys got there first and lay down. The hill is made of them right through. The locks come up the road at night, front doors mostly, with the letter box open. A diary has got a very small one and cannot see. A castle has come and it is taking up all of the lane. They try each other and say sorry. There is one key as long as a street and nobody has ever dared ask. Sometimes there is a click and the whole hill goes quiet. A piano is waiting, and a tin of sardines. Fly up the road with the doors, over the hill where it all glitters, and through the biggest keyhole.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 935d67c0c9839eec02aa69aa993ac5a6, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8251092c4a59a01277f963c845462903, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a2260348effc12c9b0304de5117a59da, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 47819200
+    RestlessExitVolume: 47816000
+    FrenzyEnterVolume: 47865600
+    FrenzyExitVolume: 47856000

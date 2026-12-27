@@ -17,7 +17,7 @@ SEED = 1426
 NAME = "You Can Have the First Bite"
 DESCRIPTION = "You're asleep. That's part of the trouble. It's been watching you for eleven years and you've never caught anything, not once, and it's worried. You go out all day and you come back with a bag. So it's brought you one. It's gone and got it specially, and it's carried it in through the flap and up all the stairs, making that noise, the one with its mouth full, and in a minute it's going to put it down on your chest where you'll find it. It isn't completely dead. That's so that you can have a go. Don't shout. It'll only think that you don't like that kind and get you a different one. Say thank you and put it under a flower pot. It'd do the same for its own children, if somebody hadn't seen to that."
 SUBJECT = "A cat bringing a mouse home as a present to its sleeping owner."
-PARTS = {"nucleus": "Cheeseboard", "membrane": "Talltale", "cytoplasm": ("Crumbs", "even"), "sky": "Bedroom"}
+PARTS = {"nucleus": "Armchair", "membrane": "Talltale", "cytoplasm": ("Crumbs", "even"), "sky": "Bedroom"}
 ORIGIN = {
     "maker": "living cats, and somebody who can't look after themselves",
     "today": "a present that nobody wanted, given for a very good reason",

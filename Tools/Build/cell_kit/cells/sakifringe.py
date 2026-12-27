@@ -17,7 +17,7 @@ SEED = 1538
 NAME = "It Just Dries Like That"
 DESCRIPTION = "It isn't cross. It looks as though it's been woken up to sign for a parcel, but that's only the face, that's how it comes. It's got a flat white heart where the face should be, and a black nose in the middle, and round that there's hair. There's a great deal of hair. It comes forward over its forehead and it comes in from the sides, and it goes all down its back like a rug somebody's thrown over it. It sits on a branch and hangs its tail down, and it looks at you out of the middle of it all. Its wife's brown. She's got two neat lines down her cheeks and she's been ready for half an hour. When it rains it goes flat, and then it dries, and it does that. It's tried a parting."
 SUBJECT = "A white-faced saki monkey face with a big fringe."
-PARTS = {"nucleus": "Bud", "membrane": "Roots", "cytoplasm": ("Samara", "even"), "sky": "Drifters"}
+PARTS = {"nucleus": "Bellowscamera", "membrane": "Roots", "cytoplasm": ("Samara", "even"), "sky": "Drifters"}
 ORIGIN = {
     "maker": "living saki monkeys, and a wet forest",
     "today": "somebody who's been woken up",

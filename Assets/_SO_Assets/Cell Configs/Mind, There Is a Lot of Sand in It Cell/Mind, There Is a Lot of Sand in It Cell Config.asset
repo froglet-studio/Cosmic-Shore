@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mind, There Is a Lot of Sand in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mind, There Is a Lot of Sand in It
+  Description: It is over a line between two mountains and there are forty women with carpet beaters. They do it every thousand years whether it needs it or not. A lot of anchors have come out. The sea is stood in the yard in baths. Underneath where it was there is newspaper, and people keep stopping to read it. The flatfish did not get off in time and have a pattern now. There is a burn by the vents. Somebody has found the other earring. It has to be back down before the tide wants it and nobody has marked which way round. Fly along the line with it hanging both sides, through the dust, and over the floor where it has been taken up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 91c09f78b7b1c9b19820276b30d4df24, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cdc753be4baa11719ae6b46477b18b19, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cb8420d439d4db71b2a805eae6e01d23, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 82698200
+    RestlessExitVolume: 82695000
+    FrenzyEnterVolume: 82745600
+    FrenzyExitVolume: 82736000
