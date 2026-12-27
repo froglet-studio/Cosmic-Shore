@@ -46,3 +46,11 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **Two people in one are split down the middle, a team to each side.** Mulan is half soldier and half daughter, and the seam runs through the core.
 - **A big person's head goes above 480 only if what matters is lower down.** The Mountain King's face is cut off by the first camera, and it is his nose, his
   arms and his feet that say who he is.
+- **A face over a rim leans out over it.** Krampus was hidden by his own basket until his head came forward past the edge; Davy Jones's was a dot behind his
+  chest until it moved in front of the lid.
+- **A word is written on a flat board, one letter's width apart.** Round a curved fence CROATOAN lost its first and last letters. Letters of nineteen by
+  twenty, five wide and seven high, on a board of another team read from the first camera.
+- **A cloak or a wing is a fan with even angles.** Step the angle evenly, and let each plate's width be its own radius times that step. Dracula's first cloak
+  bunched its ribs together and lost 230 of its 301 plates to each other.
+- **A beard, a mane or a fringe needs something solid behind it.** Blackbeard's plaits were crumbs until there were nine, set wide, in front of one panel.
+- **A skull or a mask goes in profile, with the core for its eye** (the Mari Lwyd). A floating island is a wide flat plate with the core on top (Laputa).

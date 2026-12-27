@@ -190,9 +190,9 @@ def build(w):
     ax = P(60, 0, 0)                                                          # his cloak was all spread out round him like wings
     for g in (-1, 1):
         for i in range(17):
-            t = i / 16; a = (0.10 + 1.28 * t); d = P(g * math.sin(a), math.cos(a) * 0.42 - 0.06, 0); sc = 1 - 0.24 * abs(math.sin(t * math.pi * 3))
+            t = i / 16; a = 1.30 - 1.38 * t; R = 1 / math.hypot(math.cos(a), math.sin(a) / 0.46); d = P(g * math.cos(a), math.sin(a), 0); sc = R * (1 - 0.22 * abs(math.sin(t * math.pi * 3)))
             for m in range(9):
-                p = P(30, -690, -30) + d * (80 + 92 * m) * sc + Z * (-20 - 60 * math.sin(math.pi * (m + 1) / 10) - 20 * math.cos(t * 19)); fill(w, p, -Z + X * 0.4 * math.cos(t * 19), d, ((80 + 92 * m) * 0.080 + 12, 32, 88 * sc), LAMP if m == 8 else W.BLUE if i in (0, 5, 11, 16) else CLOAK, "his cloak was all spread out round him like wings", 446, 1130) if np.linalg.norm(p) < 1105 else None
+                r = (96 + 90 * m) * sc; p = P(30, -690, -10) + d * r + Z * (-50 * math.sin(math.pi * (m + 1) / 10) - 14 * math.cos(t * 19)); fill(w, p, -Z, d, (r * 0.0863 * 0.93, 26, 82 * sc), LAMP if m == 8 else W.BLUE if i in (5, 11) else CLOAK, "his cloak was all spread out round him like wings", 446, 1130) if np.linalg.norm(p) < 1105 and r * 0.08 > 9 else None
     c0 = P(30, -520, -90); c1 = P(30, -740, -230)                             # he went down it on his front with his head at the bottom
     tube(w, [c0, (c0 + c1) / 2 - Z * 30, c1], [56, 74, 70], STONE, "with his head at the bottom", 10, 40, lambda t, k: CLOAK if k % 2 else STONE)
     h = P(30, -800, -400); ball(h, (112, 136, 104), W.BLUE, "with his head at the bottom", 30, 14, lambda q: CLOAK if q[1] < -0.62 or q[2] > 0.3 else W.BLUE)
