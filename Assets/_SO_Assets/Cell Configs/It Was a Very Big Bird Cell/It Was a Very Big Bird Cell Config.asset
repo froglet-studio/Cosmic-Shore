@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Very Big Bird Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Very Big Bird
+  Description: The core is the big bubble. There is one in every long loaf, and the baker does not like to have it mentioned. Mr. Loveday blew it. He is a yeast, it took him all night, and he has asked everybody round. It is still warm. There is a crust on the outside like a roof, it cracks when anybody walks on it, and there are bubbles all the way along with somebody in each of them. And they were at the corner by the church when the end house went. There was no warning. It was just day light in there. They all moved up one. And then it was by the bridge, and that was two more houses, and you could hear somebody chewing. They all moved up. Mr. Loveday said that it was only the ends, nobody ever goes past the ends. And they got to the gate. And there was a voice, and it said, what has happened to that loaf? And it was very quiet in there. And he said, with his mouth full, it was a bird. There was a bird on the gate. It was a sparrow. It had never been so insulted in its life. And she looked at the loaf, and she looked at the sparrow. And she said, well then, it must have been a very big bird. And she had the other end.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 435fee683185892a3591d2f12cfc88b3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b2e464696472f36453bbb2b0cc8bd6f8, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 254bce862489738238ba0c562ef87068, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2e9d667c4dc5388ceffce83cd168caad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 163324200
+    RestlessExitVolume: 163321000
+    FrenzyEnterVolume: 163378600
+    FrenzyExitVolume: 163369000

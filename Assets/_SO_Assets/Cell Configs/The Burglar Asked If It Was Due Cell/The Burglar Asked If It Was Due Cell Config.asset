@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Burglar Asked If It Was Due Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Burglar Asked If It Was Due
+  Description: The core is an egg. It was on the tow path, by itself, at ten to six, and it was cold. And P.C. Womersley had looked up the tow path and he had looked down it. It is dark in here and there is a good thick band to sit on, and it is as warm as toast, he has got a very warm head. He has not run since the ninth of April. He does not take it off to ladies. The sergeant said, your helmet is on, lad, this is the canteen, and he said, yes, sergeant. There is a flea in here who does the reports, he is called Ellis. Nine o'clock, turned. Ten o'clock, turned. And on the Thursday there was a whistle, and there was a man coming out of the window at number twelve with a sack, and he ran. And P.C. Womersley went after him at a walk. He held his head very level. The man got to the end of the street and he looked round, and he had never seen anything like it. He waited. He said, are you all right? And he came back a bit, and he had a look at how he was standing. He had got ducks himself. He put down the sack. He said, is it due? And they sat on the wall, the pair of them. And it went tap.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f88fbadf79f87505b374b2642930136, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 70a5b1d66d67d879757c229a9cd528a7, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4587347bc1c73f80645c1db2f21843b2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 87850a4486286c2fd34086d2f6fc27bf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 151549200
+    RestlessExitVolume: 151546000
+    FrenzyEnterVolume: 151601600
+    FrenzyExitVolume: 151592000

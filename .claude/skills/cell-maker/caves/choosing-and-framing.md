@@ -324,3 +324,14 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **Things that point in, squeeze or wind round the core** (crystals aimed at a cake, roots that hold a house, tubes that meet) are fresher than things that stand about it.
 - **When a mark on the core has a piece missing, a start place has taken it.** `room.open_starts` clears the prisms nearest to where the vessels start, and a thick mark that stands out from the core is the nearest. Lay marks thin and close, about 18 thick at 498 from the middle, and they stay whole.
 - **Read the last line of `cell.py write`.** A cell whose teams differ too much, or whose name is taken, is left out, and nothing else says so.
+
+## Fifty more caves (2026-12-27, batches 655 to 680)
+
+- **The inside of a small everyday thing is the richest vein so far** (a tooth paste tube, a lipstick, a lamp post, a policeman's helmet). Everybody knows it from outside and nobody has stood in it. Give it one resident who has got the wrong idea of it.
+- **End the story with a kindness or a twist that somebody outside does without knowing.** The best of these turn in the last two sentences.
+- **Plus x is LEFT on the screen, for marks on the core and for boards that face the viewer too.** A clock said eight for four, and MISC came out backwards. Draw the letters from +x to -x and look.
+- **Two tall things in front beat anything behind the core.** The core hides nearly all that stands behind it. Put the resident at one side from behind and the thing that explains the joke at the other.
+- **Draw pictures on the core as a grid of squares** (0.104 apart, 51 wide, 16 thick, 496 from the middle). Slanted plates that overlap lose pieces.
+- **Walls worth using again:** a lattice net with sky through it (a veil), a slanting stair that winds up a round wall (a lipstick), a sheet of paper with slots that comes over the roof (a pianola), curling cables on flat iron sides (a lamp post), two half shells with a gap (a spectacle case), rows of leaning rods under a flat roof (a broom), rings of rooms with deep walls (an ice tray).
+- **Keep (560, 0, 480) clear.** That is where the camera and the player come in, and one mint or one tower there fills the view.
+- **Search the place by every plain name it has**, not only the joke: froth as well as cuckoo spit, wind sock as well as sock. Four of these were drawn twice before the search found the first one, two of them in the same week.
