@@ -161,7 +161,7 @@ def build(w):
     goat(590, 0.80, 1, 2)
     goat(120, 1.10, 1, 3)
     goat(-470, 1.72, 1, 6)
-    c = P(-40, -560, -650)                                                   # there is a troll under it
+    c = P(-40, -490, -670)                                                   # there is a troll under it
     f = W.unit(P(0.05, 0.10, -1))
     s = np.cross(UP, f)
     u = np.cross(f, s)

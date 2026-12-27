@@ -38,3 +38,7 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **Keep the plain mote as the weather and pair it with the one thing the story has in it.** Eight plain motes were drifting in 1,095 cells.
 - **Name the country first, then take the rarer sky.** New cells kept arriving in the same dozen soft skies (Dawn, Afterglow, Hearth, Shafts, Moonrise,
   Upwelling), and that is what makes twins.
+- **Dress a batch as one table** (cell, sky, wall, motes, nucleus; the cell parts thread). Fill the sky column first, because it names the country, and
+  give each cell the rarer of two parts that suit it. `twins` should then print none of yours.
+- **Peel is the kit's default nucleus.** A cell that still wears it has not been dressed.
+- **A flat picture (a card, a page, a sign) faces the main camera.** Four cards stood round a table looking at its middle: from the front, two were posts.
