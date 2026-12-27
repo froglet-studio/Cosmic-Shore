@@ -42,3 +42,16 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   give each cell the rarer of two parts that suit it. `twins` should then print none of yours.
 - **Peel is the kit's default nucleus.** A cell that still wears it has not been dressed.
 - **A flat picture (a card, a page, a sign) faces the main camera.** Four cards stood round a table looking at its middle: from the front, two were posts.
+- **A nucleus that is one named thing with its company going round it is the strongest there is** (from the cell parts
+  work: a beehive and its bees, a finishing post and the horses, a maypole and its dancers). It only shows where the
+  cell leaves its middle open: run `cell_parts.py covered <key>` first. Under about 55 per cent hidden, it carries the
+  cell; above that, spend nothing on it. `Docs/CELL_PARTS.md` says what each part suits.
+- **A thin thing may stand right in front of the core.** The sword over the chair (`nothungryanymore`) is laid against
+  the bright core from top to bottom, and it reads from any distance. A wide thing in the same place hides the core and
+  itself.
+- **What stands behind the core has to be a third larger than the core looks.** The first camera is near, so a door 1,100
+  wide at 560 behind the middle was wholly hidden by a face 1,000 wide in front of it. Bring it level with the core and
+  leave a round hole.
+- **Weigh the three teams before the details.** A big smooth surface (a hand, a foot, an apple) weighs five times what its
+  owner's things do. Give it plates 3 to 6 thick, or give another team a big plain thing of its own (the Monkey King's
+  sleeve), before drawing the small parts.
