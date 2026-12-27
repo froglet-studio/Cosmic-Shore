@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: From Down Here It Is Only Wet Cell Config
+  m_EditorClassIdentifier:
+  CellName: From Down Here It Is Only Wet
+  Description: Every spring the whole village stands in the water and plants a picture. There is green rice, and there is dark rice, and rice that comes up yellow, and everybody has been given a string and a number. This year it is a fish. Nobody in the field can see it. There is a tower with a man on it who shouts, and he has just told them that it has two tails.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 9f961114f734a94b134f5561c2270b58, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b132eacd57b3bf3d43298fab03239886, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b3b1d811d8559c312168b851a8f0a5f2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 46516200
+    RestlessExitVolume: 46513000
+    FrenzyEnterVolume: 46562600
+    FrenzyExitVolume: 46553000

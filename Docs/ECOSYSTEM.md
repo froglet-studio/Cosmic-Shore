@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Wet Until Morning, From Down Here It Is Only Wet, Somebody Tell Them There Is a Lift, It Is the Skeleton They Come For, A Man With a Pushchair Has Just Overtaken Them, Now Find Your Own** (2026-12-25), six cells:
+
+- **Wet Until Morning**: Three people and a slow lorry painting the line down the middle of a road that goes all the way round the world, at night, with everybody else stuck behind them.
+- **From Down Here It Is Only Wet**: A picture of a fish as big as a village, planted in a field with four kinds of rice, and a tower with somebody on it shouting.
+- **Somebody Tell Them There Is a Lift**: The inside of a very tall building with nothing in it but stairs, four hundred people running up them, and a lift in the middle with one waiter and a bowl of soup.
+- **It Is the Skeleton They Come For**: A clock as high as a town hall with rings inside rings, a skeleton with a bell, and twelve small people who come out of one door and go in at the other.
+- **A Man With a Pushchair Has Just Overtaken Them**: Seven old steam engines having a race round a field at walking speed, with a fairground organ in the middle that plays by itself.
+- **Now Find Your Own**: Four hundred square hats all in the air at once over a lawn between old stone buildings, with everybody underneath looking up.
+
 **The Next Train Is After the Wind, Women, Children, and the Dinner Service, It Took Us Eleven Years to Get It Up There, It Is a Penny to Stand and Get Wet, Three Times Round on the Bull, The Judges Come on Thursday** (2026-12-25), six cells:
 
 - **The Next Train Is After the Wind**: A little railway station in a desert that the sand has come into, with dunes in the waiting room and a train buried up to its windows.
