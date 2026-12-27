@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Are Still Looking for Land, One More Layer, It Is Quicker by River** (2026-12-25), three cells:
+
+- **They Are Still Looking for Land**: The carved wooden ladies, sailors and beasts off the fronts of old sailing ships, saved from the wrecks and set up on their own bows round one sea, all leaning out at once. The biggest is a woman in a cyan dress with one arm out
+- **One More Layer**: A town with an orange wall of sandbags right round it and a river on the other side that is higher than the front doors. People are handing sacks along from the heap of sand to the wall, somebody has brought soup, and a cat is on a roof
+- **It Is Quicker by River**: People floating home from the office down the middle of a river, each holding on to a bag shaped like a fish with their clothes in it. They go under five bridges, and the trams go over the top
+
 **The Roof Is Mostly Dinner, They Were Expecting Somebody, He Started It with a Bit in His Pocket** (2026-12-25), three cells:
 
 - **The Roof Is Mostly Dinner**: An island where every house has a roof of seaweed much bigger than itself, purple and grey and hanging down to the doors. The biggest is being mended by people on ladders with a ring of others round it twisting the rope, and a sheep is standing on top. There are drying racks along the shore, and boats

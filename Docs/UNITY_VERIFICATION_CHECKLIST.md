@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Are Still Looking for Land, One More Layer, It Is Quicker by River (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Are Still Looking for Land, One More Layer, It Is Quicker by River". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Are Still Looking for Land**: Fly up in front of the lady and look her in the face, then go down the line between the others
+2. **One More Layer**: Fly along the top of the wall with the water on one side and the town on the other, then follow the sacks back to the sand
+3. **It Is Quicker by River**: Fly down the river just over their heads, under all the bridges, and get out where the orange steps are
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Roof Is Mostly Dinner, They Were Expecting Somebody, He Started It with a Bit in His Pocket (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Roof Is Mostly Dinner, They Were Expecting Somebody, He Started It with a Bit in His Pocket". Never run in Unity. Toy Box, Cell Selector.
