@@ -6260,6 +6260,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: cdd5cfbd204a58add6f7e760046b5ae0, type: 2}
     - {fileID: 11400000, guid: f5da70f8588b6c313f96536d124cb780, type: 2}
     - {fileID: 11400000, guid: 45edbee3d8fa03dbadc46fd6c724ecca, type: 2}
+  - Name: Outrun
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5590ad1ac881648d0f4d21c351a19f2e, type: 2}
+    - {fileID: 11400000, guid: 05cb6ba28a535e8ca28478fd320a4622, type: 2}
+    - {fileID: 11400000, guid: 820efbe07fff1e1a21282f164cd74ddf, type: 2}
+    - {fileID: 11400000, guid: 9b0b951b3eead783766038e1d707135f, type: 2}
+  - Name: WayThrough
+    ElementConfigs:
+    - {fileID: 11400000, guid: a5a2af1d7cc0da74702e6978c08a2dfd, type: 2}
+    - {fileID: 11400000, guid: 358e954f185692b741cc093ce1c0deaf, type: 2}
+    - {fileID: 11400000, guid: 06ada8130baeb6911abfe1a51b50f2ba, type: 2}
+    - {fileID: 11400000, guid: b4e3d4b54dce570c1d5a1fdca6ec976f, type: 2}
+  - Name: Undone
+    ElementConfigs:
+    - {fileID: 11400000, guid: dd8a4e0cdc212b9c4d4a57f561f657e9, type: 2}
+    - {fileID: 11400000, guid: d3beeb4b728a34a944dc8ac3cadb5e8f, type: 2}
+    - {fileID: 11400000, guid: 6ebc579fa733710bc4782f4663259c98, type: 2}
+    - {fileID: 11400000, guid: 603b7b98563c10f6a20ad713af6c877c, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8379,6 +8397,12 @@ MonoBehaviour:
     Description: "It went through both. It always does, until you look. Each element is its own plant."
   - Species: FairShares
     Description: "One for you and one for you. Each element is its own plant."
+  - Species: Outrun
+    Description: "You will hear it when it has gone. Each element is its own plant."
+  - Species: WayThrough
+    Description: "Everything alive is on one side of this or the other. Here is the way through. Each element is its own plant."
+  - Species: Undone
+    Description: "One of it, about to be two. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
