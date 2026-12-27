@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Used to Tell It to Stand up Straight to There Is No Stall, It Is the Tree That Smells of Toffee (2026-12-27, `claude/forest-cells-145`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{solomonsealwood,acanthuswood,hostawood,amarylliswood,spiderplantwood,hartstonguewood,redhotpokerwood,prayerplantwood,highropeswood,watercrowfootwood,clubmosswood,katsurawood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Used to Tell It to Stand up Straight: in at the front, down the aisle, in and out of the bells, right round the light, and out over the leaves, and slouch.
+- [ ] It Is a Weed That Came up Round a Shopping Basket: in between the leaves, up the inside of the basket, and round the light, and out under the tile by the curly corner, and if you see something nice behind the bins, stop.
+- [ ] The Whole Street Has Been, and They Have All Had Seconds: in through a hole, and out through a hole, and round under the leaves where they have not been yet, and right round the light, and leave some for somebody else.
+- [ ] There Are Four of Them and They Have Never Met: in at the front of one, past the stripes, down to where it is green, and out, and round to the next one, and tell it what you saw, and do that all day.
+- [ ] None of Them Have Left, They Have Only Been Let Down: down the longest string and round the light with it, in and out of the small ones, up through the stripes and over the top of the wardrobe, and ring your mother.
+- [ ] Say Ah, Said the Doctor, and the Whole Bank Did: in over the tongues, down the middle of the longest one like a slide, off the tip, round the light and back up the bank, and say ah.
+- [ ] He Has Put Out Six and They Have Come Back On: round the pokers, up the side of the biggest one till you are over the flame, and across, and in, and warm your hands on the light, and leave the bucket.
+- [ ] They Put Their Hands Together at Ten to Seven: in over the flat ones and along the red lines, round behind the light where it is getting late, and up between the hands, very quietly, and out at the top.
+- [ ] Do Not Look Down, They Said, and He Is Forty Feet Tall: round the ropes, over the planks, in at the net and out, under the big one, tell him he is doing really well, and slide down the last wire.
+- [ ] He Is Swimming as Fast as He Can and He Is Staying Here: in at the roots with the river behind you, along the long green hair, over the light and under it, up through the flowers for a breath, and turn round, and stay where you are.
+- [ ] It Was a Hundred Feet Tall Once, It Has Let That Go: along the green string with the ants, round and round the light, in and out of the candles, and look up, and then get on.
+- [ ] There Is No Stall, It Is the Tree That Smells of Toffee: up the queue with your nose out, in under the boughs, round and round the light with the leaves coming down, and hold out your hand, and move along.
+
 ## 🔴 Twelve forests, You Have to Get Down on Your Knees and Look Up to He Went Round It Thirty-Four Times and Was a Pip (2026-12-27, `claude/forest-cells-144`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{lacemaplewood,judastreewood,cedartableswood,pussywillowwood,matchsticktreewood,stringybarkwood,giantlobeliawood,sugarcanewood,crownimperialwood,cobralilywood,stickybudwood,moontreewood}.py`.
