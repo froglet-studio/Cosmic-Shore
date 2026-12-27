@@ -6230,6 +6230,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 034926409f7a0b657397ded88fbdf21c, type: 2}
     - {fileID: 11400000, guid: be5e020054a3c76ee12b63ab7ec3880d, type: 2}
     - {fileID: 11400000, guid: 6b77a14d68ac3ad6b319baf7239ebe12, type: 2}
+  - Name: ShortCut
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3ea3bbeab7aa2e06f1451acec4592fb8, type: 2}
+    - {fileID: 11400000, guid: e51d4b5c724a040a12329478be1b33df, type: 2}
+    - {fileID: 11400000, guid: 9c86a76f1d6539faf8469db2e6aba5c1, type: 2}
+    - {fileID: 11400000, guid: f972d8435f22d63a42f3f2c902e57c4c, type: 2}
+  - Name: MidBeat
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8ca6230a7537da5583e4cd9c0d29d2d4, type: 2}
+    - {fileID: 11400000, guid: c4a9216a770990f97267a716b6b2b479, type: 2}
+    - {fileID: 11400000, guid: dee1c8dfcc8277ae29ad3dd5fbb71ae6, type: 2}
+    - {fileID: 11400000, guid: 00776dac56f94fd502a7af436a51b7d7, type: 2}
+  - Name: FoldedEightTimes
+    ElementConfigs:
+    - {fileID: 11400000, guid: dcbe07e56232e911ff4c5faa7cf835bd, type: 2}
+    - {fileID: 11400000, guid: 3ed35b669eb90e6c099ed51ea50c98a5, type: 2}
+    - {fileID: 11400000, guid: c03e917f0e05621133e8f1a1122455b3, type: 2}
+    - {fileID: 11400000, guid: 037658573e3e477b00b6b994507090c9, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8339,6 +8357,12 @@ MonoBehaviour:
     Description: "The view from the top is of more ramp. Each element is its own plant."
   - Species: SmallGap
     Description: "Every thought you have had jumped this. Each element is its own plant."
+  - Species: ShortCut
+    Description: "Somewhere else is only a few lengths away. Each element is its own plant."
+  - Species: MidBeat
+    Description: "Listen: it is about to finish. Each element is its own plant."
+  - Species: FoldedEightTimes
+    Description: "It was one strip of paper and a little patience. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

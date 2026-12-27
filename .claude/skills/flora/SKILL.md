@@ -895,6 +895,7 @@ Each of these was wrong in the first picture and right after the change named.
 * **Two of a thing must look like two.** The two cells of a leaf's pore, joined top and bottom, read as a flower's middle; with blunt ends that only touch, both judges named the pore, sure 3.
 * **Give a lattice air.** With short rods and large balls the ice was a heap; longer rods and smaller balls opened the six-sided tunnels.
 * **Draw the moment, not only the parts.** The nerve gap shows one bubble opening and its grains halfway across; both judges told the whole story back, sure 3.
+* **A net needs one piece to a mesh, not two.** The short cut through space went from 1,188 pieces to 652 and looked better.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
