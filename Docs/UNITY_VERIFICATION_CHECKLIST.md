@@ -5562,6 +5562,16 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 ElephantReach, PuffinHome, ToadShelter, CobraStandoff, OctopusDoor, Lyrebird (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **CobraStandoff**: from behind, does the thin hood still read as a hood, with its two rings?
+2. **ElephantReach, OctopusDoor**: over 1,500 prisms each. Watch the frame time with three of them in one cell.
+3. **ToadShelter**: are the spots in the cap seen from above?
+4. **PuffinHome**: fish in the bill, or a comb?
+5. **Lyrebird**: do the thin threads between the two plumes shimmer at a distance?
+
 ## 🔴 RhinoBirds, BowerBird, NarwhalHole, RaccoonWash, GorillaSit, PufferRing (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

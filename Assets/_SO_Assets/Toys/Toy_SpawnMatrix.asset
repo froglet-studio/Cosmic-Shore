@@ -22541,6 +22541,90 @@ MonoBehaviour:
     - shelf: PufferRingFlora
       config: PufferRing Flora Time
       id: 968d3252f17fc5dc19acbabb4ddbdd67
+  - Name: ElephantReach
+    configs:
+    - shelf: ElephantReachFlora
+      config: ElephantReach Flora Charge
+      id: 01d3d4d4c4ff6ed1397323b27a1c4496
+    - shelf: ElephantReachFlora
+      config: ElephantReach Flora Mass
+      id: 26ca454aaccd7d6fc1601ebd71aeee39
+    - shelf: ElephantReachFlora
+      config: ElephantReach Flora Space
+      id: 60ce9c181a69b4b296671068f52beede
+    - shelf: ElephantReachFlora
+      config: ElephantReach Flora Time
+      id: 80f1ac825b805288c2aeec7d234355a0
+  - Name: PuffinHome
+    configs:
+    - shelf: PuffinHomeFlora
+      config: PuffinHome Flora Charge
+      id: 8fb1336d3cce2b893e1feedf3b7ac0a8
+    - shelf: PuffinHomeFlora
+      config: PuffinHome Flora Mass
+      id: 8b68ad62399452d72df052b21494391a
+    - shelf: PuffinHomeFlora
+      config: PuffinHome Flora Space
+      id: f5889ec44465e58162ea1a5ad7368235
+    - shelf: PuffinHomeFlora
+      config: PuffinHome Flora Time
+      id: 9ec8ddd63a2c7f3f2798f42e7514153f
+  - Name: ToadShelter
+    configs:
+    - shelf: ToadShelterFlora
+      config: ToadShelter Flora Charge
+      id: 308aeaa9a5bbdfd22ed488eab5217498
+    - shelf: ToadShelterFlora
+      config: ToadShelter Flora Mass
+      id: 7cb1ee8a7901d5b6ca63906d232e08c9
+    - shelf: ToadShelterFlora
+      config: ToadShelter Flora Space
+      id: 9022b7e4969499e8b433023f95cc9b81
+    - shelf: ToadShelterFlora
+      config: ToadShelter Flora Time
+      id: d5b7a126aa7f4d4731df037400c0106b
+  - Name: CobraStandoff
+    configs:
+    - shelf: CobraStandoffFlora
+      config: CobraStandoff Flora Charge
+      id: f5b090294548487d7511ddfe77352b0d
+    - shelf: CobraStandoffFlora
+      config: CobraStandoff Flora Mass
+      id: 7c0789f8cf939da1900d91088a2faefc
+    - shelf: CobraStandoffFlora
+      config: CobraStandoff Flora Space
+      id: ac874682f44ad6bb66d6601c02a27455
+    - shelf: CobraStandoffFlora
+      config: CobraStandoff Flora Time
+      id: 98ccc480f71126f0dec47b0863a809b6
+  - Name: OctopusDoor
+    configs:
+    - shelf: OctopusDoorFlora
+      config: OctopusDoor Flora Charge
+      id: 836962c5337f84b3309d6037957e6b04
+    - shelf: OctopusDoorFlora
+      config: OctopusDoor Flora Mass
+      id: 111378d93f4b54e3ae68a379b1af29f2
+    - shelf: OctopusDoorFlora
+      config: OctopusDoor Flora Space
+      id: 6d4fe4db58783e0304bc850f76d240ef
+    - shelf: OctopusDoorFlora
+      config: OctopusDoor Flora Time
+      id: caece2ea08216ea34775514845e3b45b
+  - Name: Lyrebird
+    configs:
+    - shelf: LyrebirdFlora
+      config: Lyrebird Flora Charge
+      id: 9a8f6d590a2b7bbd9a303eed582f44cc
+    - shelf: LyrebirdFlora
+      config: Lyrebird Flora Mass
+      id: 3ac0acb6a498ee506109eeb1003f60d7
+    - shelf: LyrebirdFlora
+      config: Lyrebird Flora Space
+      id: 0a6d593a35254ce748bb77528708d498
+    - shelf: LyrebirdFlora
+      config: Lyrebird Flora Time
+      id: 4480d47fe8105fbffb4b71e6b245afd9
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -25820,6 +25904,18 @@ MonoBehaviour:
     Description: "It has seen you. It is eating. Each element is its own plant."
   - Species: PufferRing
     Description: "Nine days, with its fins. Each element is its own plant."
+  - Species: ElephantReach
+    Description: "The lower ones are finished. Each element is its own plant."
+  - Species: PuffinHome
+    Description: "Ten at a time, all facing alternate ways. Each element is its own plant."
+  - Species: ToadShelter
+    Description: "It is not a stool. It is a roof. Each element is its own plant."
+  - Species: CobraStandoff
+    Description: "Neither has blinked. Each element is its own plant."
+  - Species: OctopusDoor
+    Description: "Somebody has been tidying. Each element is its own plant."
+  - Species: Lyrebird
+    Description: "A small plain bird dragging a tail like a lyre: two great curls with a fan of threads between. It can do everyone's voice. Yours is next."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
