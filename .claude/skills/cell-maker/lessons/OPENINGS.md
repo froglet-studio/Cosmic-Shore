@@ -84,3 +84,7 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   the surface edge on, and what is under it.
 - **A pile round the core needs gaps as tall as its layers.** Nine folded cloths (`apileofsocks`) made a wall; seven with a gap between them let the core shine through every one.
 - **A ribbon that goes round the core passes in front of it low down**, and only climbs at the sides and the back (`fivelittledoors`).
+- **The best flight in a landscape is under something, along something** (the landscapes, about 900 cells): a sheet overhead that keeps going, a floor below, and a long straight line between them.
+  Two walls of sea with a road at the bottom (`onlyuntilfouroclock`), a street with a rainbow hung over rails (`hangthemupbycolour`), a street of umbrellas (`noteventheshopkeepers`).
+  Draw the sheet from one side view: eight or nine (distance, height) points joined by a smooth curve, swept across. Its underside is what the pilot sees, so put the patches and the lamps there.
+- **A real hall is seen down its length and a tower from the floor, straight up** (`fourmilesofbeds`, `sixtyfeetofsilk`, `seventeenthfloorweather`). From one corner either is only a box.

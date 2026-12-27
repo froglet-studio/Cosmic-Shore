@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If You Have No Daughters Cell Config
+  m_EditorClassIdentifier:
+  CellName: If You Have No Daughters
+  Description: It is a man with a tray on his head, and he has got a bell. And it is all buns. And they are hot and they have got a cross on, and it is one a penny, and it is two a penny. So that is not the same! I asked and it is, because there are big ones and there are little ones. And it says that if you have not got any daughters then you give them to your sons. And I have got a brother and he said, what if you have got both? And there is a pub, and there was a lady there, and her son was a sailor. And he said keep me a bun for Easter, because I am coming home. And he did not come. So she kept it. And next year she did one more, and she hung it up with the old one. And she did it every year. And then she died, and the pub has still got them in a net on the ceiling. They are all black and they are like stones. And a sailor comes every Good Friday and he puts a new one in. And she is not there and he is not there, and nobody knows what he was called. They just do not want to be the ones that stopped.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dc80b20fbd4f09adf84d2d27172dc6c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 352fdcc7818abbaa88c3d5f23bc272ab, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 052524dca9a48ac52fd5a27ca3df9426, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cea63b4c6a2a05016dc089752760b090, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 22654200
+    RestlessExitVolume: 22651000
+    FrenzyEnterVolume: 22700600
+    FrenzyExitVolume: 22691000

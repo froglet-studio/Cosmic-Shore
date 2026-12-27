@@ -16,7 +16,7 @@ KEY = "iguana"
 SEED = 1248
 NAME = "It Is Not a Cold"
 DESCRIPTION = "It is the only lizard that goes into the sea to eat. It walks in, holds on to a rock at the bottom with its claws, scrapes off the weed for ten minutes and comes out as cold as a stone. Then it lies down on something warm, which is why it is lying on you. There is a great deal of salt in a lunch like that. It keeps it all in a gland over its eyes, and blows it out through its nose, and most of it comes down on top of its head like a hat. Go up its back between the spikes, over the hat, and out through the sneeze."
-PARTS = {"nucleus": "Basalt", "membrane": "Foam", "cytoplasm": ("Salt", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Minehead", "membrane": "Foam", "cytoplasm": ("Salt", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living marine iguana on black rocks by the sea",
     "today": "a creature that eats takes in what is good for it",

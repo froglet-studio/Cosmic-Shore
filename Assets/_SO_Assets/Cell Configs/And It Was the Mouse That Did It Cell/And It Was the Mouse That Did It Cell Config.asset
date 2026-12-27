@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: And It Was the Mouse That Did It Cell Config
+  m_EditorClassIdentifier:
+  CellName: And It Was the Mouse That Did It
+  Description: The old man could not do it. So he got the old woman, and she held on to him, and they pulled, and it did not come. Then it was the girl, and then the dog, and then the cat, and the baker, and most of a brass band. The line goes all the way over the hill. Everybody has got hold of the belt of the one in front. It has moved. It has definitely moved, look, there is a crack all round it. And somebody at the back has said why do we not ask the mouse, and everybody laughed.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 80a516d47e0c55e5266df188c7ee0ada, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e11a8cda11e9ff69803bef5da31b82c3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a656a774caa8a148beee46d6e57d6620, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 48964200
+    RestlessExitVolume: 48961000
+    FrenzyEnterVolume: 49010600
+    FrenzyExitVolume: 49001000

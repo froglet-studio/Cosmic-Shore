@@ -21,3 +21,11 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **Stand the main figure 20 to 30 degrees to one side of the first view** (the forests). Dead ahead it hides the core; a quarter turn round, it is seen edge on.
 - **The game's camera stands closer than `look` does**: keep what matters between 450 above the middle and 450 below.
 - **A hat is seen from a little above.** From level with the face, the town crier's brim (`hehasgotabell`) was a stack of bars; from 300 up it was a hat, and the mouth still read.
+- **Speech, noise and sparks drawn in front of a face turn into a wall.** A shout made of broad bars looked like a cake, and sweets round a blanket toss hid the
+  person being tossed. Send them up or sideways, thin and few.
+- **Tip a disc towards the camera or it hides who is holding it.** A pizza and a frying pan both hid their cook until the near edge was raised. A flat handle,
+  a guitar or a fiddle needs its face to the camera for the same reason.
+- **Strands wound right round the core make a closed bud.** Leave a third of the turn open on the camera's side (pulled sugar).
+- **Keep heads out of the corners.** A horse's and a cow's head were cut off by the outer limit of 1,176: shrink or move the whole animal in, never the head alone.
+- **For a shot inside a street or a hall, stand on its middle line and look a long way down it**, a little above the heads. Try fifty places near the one that you want by sum before drawing,
+  and keep the one whose nearest prism is 30 or more away. A camera moved by eye usually lands in somebody's hat.

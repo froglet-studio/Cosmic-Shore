@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Goes for the Highest Bit Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Goes for the Highest Bit
+  Description: You're on the hill and there's a brown bird standing on a lump. That's all it's doing. You think you'll go round. It's got an egg somewhere, and it's not going to tell you where, and you're about to tread on it. So it goes up, and it goes a long way off, and you think that's that. And then there's a noise like a sheet being torn, and it's coming straight in at the height of your face with its feet down. It weighs as much as a bag of sugar and it isn't going to stop. It hits you on the hat. It goes for the highest bit. So everybody on that island walks about with a stick held up over their head, with a glove on it, and it hits the glove. The postman's got a very old broom. They're quite good friends now. It's had eleven hats.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 0781795002ca59c11523af5e64a0d283, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f4e0842696950b43edb51587820161be, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ccd58a3394721bc0050cbf90170d8234, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 16300
+    FrenzyExit: 15700
+    RestlessEnterVolume: 25989200
+    RestlessExitVolume: 25986000
+    FrenzyEnterVolume: 26038600
+    FrenzyExitVolume: 26029000

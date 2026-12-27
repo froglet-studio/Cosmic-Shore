@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had the Ones Off the Ground First Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had the Ones Off the Ground First
+  Description: They'd been lying there a fortnight, the apples. They'd gone brown, they'd gone soft, they'd got a smell like the back of a pub. And it ate all of them. It had about a bucket. And then it looked up, and there were some more. So it's got its antlers in and it's got its shoulders in and one leg over a branch, and it's stopped. It isn't frightened. It's thinking about it. There's somebody at the kitchen window with a cup of coffee going cold. They've rung the fire brigade, and the fire brigade said, what, another one. It takes four of them and a winch. They bend the tree down, and it walks out of it, backwards, very carefully, like somebody who's been told they're fine. It has a lie down on the lawn. It's there in the morning, with its legs out, and it doesn't want anybody to talk loudly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b1bc7078bead6b6e6fe20e4d1aef660c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c8ab817a646c8a7d51b2efbfe044e764, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f026f7f072b999ebe44f5717d908c78a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 32656200
+    RestlessExitVolume: 32653000
+    FrenzyEnterVolume: 32706600
+    FrenzyExitVolume: 32697000

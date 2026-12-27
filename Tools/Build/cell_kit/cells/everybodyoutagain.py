@@ -398,7 +398,7 @@ SHOTS = {
     "bank": look(W.unit(F * 0.7 + UP * 0.5 + S * 0.35) * (R + 240), W.unit(F * 0.5 + UP * 0.7 + S * 0.85) * (R + 60), 104, UP),
     "far": look(-F * 900 + S * 380 + UP * 500, UP * 160, 104, UP),
 }
-PARTS = {"nucleus": "Flotilla", "membrane": "Crazing", "cytoplasm": ("Rink", "layers"), "sky": "Snowfirs"}
+PARTS = {"nucleus": "Flotilla", "membrane": "Penguinslide", "cytoplasm": ("Rink", "layers"), "sky": "Snowfirs"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

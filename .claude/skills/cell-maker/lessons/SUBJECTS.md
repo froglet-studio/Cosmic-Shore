@@ -73,3 +73,11 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 Most cells need three or four rounds. Show the person the pictures, not a description.
 - **How much is left** (2026-12-27, about 3,500 cells). Of 30 toys, fairground stalls and street jobs with no plain-word hit in the cell files, 14 were free; the search by the
   whole story found the rest. What nobody had: old instruments, small boats, signals, jobs with one tool. Write six at a time and search before drawing any.
+- **Nursery rhymes and tales are a rich vein with the picture already made.** Everybody knows what the shoe, the tub and the pie look like, so the cell can
+  put the core inside the one great object and set the people round it small. Ask what the rhyme gets wrong or leaves out, and let the child say that.
+  Search each one first: about half were free in December 2026.
+- **Real buildings, trades and festivals are nearly used up; invented storybook places are not** (the landscapes, 2026-12-27). Nine in ten real ideas were already somebody's cell.
+  Of the made-up ones about two in three were free: the moon let down on ropes to be washed (`backupbyseven`), clouds tied to posts in a harbour (`pleasedonotfeedthebigone`), the night
+  put up in rolls like wallpaper (`runoutofstars`). They also draw better, because the whole globe can be the thing: the core ball is the moon, the sky is what is being built.
+- **Give a landscape one plain human trouble.** A mountain that is in the way of the view (`abittotheleft`), a sea that has been asked to wait until four (`onlyuntilfouroclock`). One great simple shape does it,
+  and one or two small people beside it are being nice about it. The trouble says what to draw, and the size of the people says how big the shape is.
