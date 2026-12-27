@@ -199,3 +199,13 @@ every seam (They Had to Use What There Was).
 **Wind and noise.** Washing and curtains that stand out flat, all pointing one way, are wind. One word on each side, leaning outwards, is a noise.
 
 **Balance.** A colour that is only in small things fails the check on the three teams. Give it one band or one ring of the big thing.
+
+## More insides (2026-12-27, batches 344 to 357)
+
+- **A wind sock** is pale hoops with bands of cloth between them, two hoops to a colour, narrowing towards the core. It needs no face.
+- **A pillow** is broad stripes of cloth that bend from front to back like the ribs of a tent. A feather is a curved shaft with seven to twelve pairs of slanted plates, longest in the middle.
+- **A mitten** is rings of small V pairs, one colour to a ring, a ribbed cuff in front, and a hole for each finger. A head in a hole needs a hole of ONE colour all the way down, a head of another colour in few large pieces (17, not 30), and it leans out by its own radius.
+- **Under the bath water** is a chequered sheet above with gaps in it, rings round each thing that floats, and those things seen from below.
+- **A thunder cloud** is shelves with the drops sorted by size. A jagged bolt is one plate to a piece, with every second piece 19 further out, because pieces that touch at the corners cut each other away.
+- **A shop** is two walls of shelves with three kinds of goods, a floor in squares, and one large still head.
+- **A tuba** is three nested U loops, the largest nearly 1,000 out, with the bell in front of them.

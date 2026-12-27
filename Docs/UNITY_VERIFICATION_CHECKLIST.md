@@ -65,6 +65,39 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Twenty-eight more caves, from Everybody Knows Not to Yodel to It Was in the Other Hand (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **Everybody Knows Not to Yodel**: do you see that the mountain is a face, and do you find the houses?
+2. **He Pulls It Up at Lunch**: does the elephant read at once between the two towers?
+3. **It Is Only a Rug**: does he look like a rug who is trying not to blink?
+4. **She Has Gone On in Her Slippers**: do you notice the slippers, and that she has not?
+5. **He Has Only Come to Borrow Some Sugar**: do you see that he is shy, and that he is far too big?
+6. **Everybody Can See That It Is Mr Bellows**: do you know at once what he does on the other days?
+7. **It Has Never Once Been Asked**: do you feel the tunnel pulling you to the sun?
+8. **He Is Only a Lion at Work**: do you see the curlers, the glasses and the toast?
+9. **It Is Always for Room Nine**: can you count eight arms with a telephone in each?
+10. **He Did Not Read the Bit About Rain**: do you see the robin's nest in his visor?
+11. **He Was Only Asked to Hold Them for a Minute**: do you hold your breath too?
+12. **She Has Been Given a Ticket**: do you find the ticket, and the warden?
+13. **He Is Here About the Night Job**: do you feel sorry for him, and lock the door?
+14. **She Always Cries at the Sad Bit**: do the tears read as tears, and do you see who has brought a boat?
+15. **He Has Worked Here Since April**: did you fly carefully?
+16. **Do You Have Anything Stronger**: do you see what is drawn on the bottle?
+17. **Everybody Turned Out for the Meeting**: how many times do you meet her?
+18. **It Was Eating My Potatoes**: can you tell what the war was about?
+19. **The Feathers All Agree**: can you name all five dreams?
+20. **The Big Ones Go at the Bottom**: do the bolts look sharp, and does the cage hold them?
+21. **Please Do Not Play Until They Have Flown**: do you see six beaks and a very proud mother?
+22. **He Saw It All After It Had Gone By**: do you notice what is in the two mirrors?
+23. **We Are Not Even Half Way Yet**: do you see Dad's eyes in the mirror?
+24. **Coo-ee, It Is Only Us**: do you see the cat on the sill, and the parrot in its cage?
+25. **He Has Not Had a Drink Since Tuesday**: do you see how full he is?
+26. **Grandfather Has the Thumb**: do you see a mouse in every finger, and the old one in the thumb?
+27. **Dinner Is Whenever You Like**: do you see the bow ties, and the menu with one thing on it?
+28. **It Was in the Other Hand**: do you see two hands, and the duck from below?
+
 ### 🔴 Thirty more caves, from Somebody Has Had an Ear to There Is No Rule About It (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and

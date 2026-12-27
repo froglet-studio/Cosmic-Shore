@@ -91,3 +91,11 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **Somebody looking out of the core reads from the side** (a goose coming out of a shell). Turned towards you the beak is a lump; with the head turned a quarter away, the beak, the cheek and the bend of the neck all show.
 - **A line that starts in somebody's hands and goes all the way round** (the five gold lines out of the trumpet, There Is an End to It, but Nobody Has Heard It) ties a small person to a big room. The eye finds the person by going back along it.
 - **A long road goes under the heart, not round it**. A spiral that climbed round the moon hid its hat and showed the road from below. A flat spiral, low at the front and high at the back, shows every skater and leaves the face free.
+
+## Hats, hands and faces (2026-12-27, batches 344 to 357)
+
+- **A hat seen from below** hides its cone and whatever lies on it. Tip the brim down at the front by about 0.30. A three cornered hat must rise at both ends, or it looks like parted hair.
+- **A hand** is a small palm of few pieces and five fingers 230 to 375 long and 38 wide, spread from 1.10 to -0.72 (angles). Shorter, fatter fingers turn into a lump.
+- **A singer** is closed lashes, two red cheeks and a very round mouth. **Tears** are three pale rods side by side that run round the face and end in a splash.
+- **Old armour** is pale with patches of gold for the rust. In cyan it does not read.
+- **One person at every door**, always the same one, tells a joke without a word (Everybody Turned Out for the Meeting).

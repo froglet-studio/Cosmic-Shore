@@ -125,3 +125,16 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **The core can be blown into a shape that is not round**. A square sheet bent over the front of it, with a yard above and below, hides the ball altogether.
 - **A thing that opens towards the way in frames the heart** (book, The Library Comes on a Thursday). The covers and pages of an open book make two long walls that lead the eye to whoever is asleep in it, and the outside world still shows on both sides.
 - **Let the thing in the story hold the core**. Two limbs that come up at the sides and end in hands on the front of the core turn a tree beside a moon into a tree that will not let go of it. The hands have to end near the middle line, level with the nose; lower down they are hidden by the round of the core. A face on the core wants one team for the skin and one for all its lines (example, The Same Gnome Weighs Less in Lima).
+
+## Near frames that worked best (2026-12-27, batches 344 to 357)
+
+The way in is at z 1120. At depth z the screen shows 1.44 times the distance (1120 - z) up and down, and about 2.5 times to each side, so at the middle of the cell there is room out to 1,000 all round. A thing behind a frame moves outwards by the ratio of the two distances.
+
+- **Something the size of the screen that you look through.** Two spectacle rims of radius 262 at z 860, with a small mirror inside each lens (He Saw It All After It Had Gone By).
+- **A tent.** Two slopes of striped canvas from (0, 850, 500) to (830, -330, 500) on each side. People beside the core must stand low, or the canvas hides their heads (Dinner Is Whenever You Like).
+- **A window with somebody looking in.** Curtains at z 740 and x 480 to 690, bars at z 560, the sill at z 640, the face behind (Coo-ee, It Is Only Us).
+- **The back seat of a car.** The frame of the wind screen, a mirror with two eyes at the top, two seats with the backs of two heads, wipers across the moon (We Are Not Even Half Way Yet).
+- **Two gate towers** at x 600, z 690 (He Pulls It Up at Lunch), and **two staircases** with portraits that climb away (It Is Only a Rug).
+- **A row seen from behind** puts you on their side of the table, and makes the core the one who is looked at (He Is Here About the Night Job).
+
+After three or four animal faces in a row, change the use of the core: a water tank, a dish cover, a bar of soap, a stove, or an animal from the side with the core as its belly, where a wave between two colours shows how full it is.

@@ -165,3 +165,16 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **A secret is one eye wide open and one shut.** What is missing tells a story too: a bear in ice cream with one ear.
 - **A small animal beside the core needs its head clear of its body**, about one head away and in another colour, or it is a heap (the goat, It Only Wants the Dandelion).
 - **Mouse and small bird eyes are one plate each.** Rings that small lose their pieces to each other.
+
+## More animals (2026-12-27, batches 344 to 357)
+
+- **Elephant**: a plain ball, a trunk that comes at you and curls up (its first rings in the colour of the head, or they look like lips), two pale tusks, wide ears in a second colour.
+- **Tiger**: stripes that come in from the sides and point at the nose, whiskers, a pale muzzle in two halves. **Lion**: a mane of tapering tufts in two colours and half closed lids.
+- **Dragon**: a box of a nose that comes a long way forward; send its smoke to the sides, because rising smoke covers the eyes.
+- **Fox**: a long nose of rings, white cheeks, tall ears. **Bull**: a broad pale nose that stands out, a gold ring, calm eyes set wide.
+- **Crocodile from the front**: eyes on TOP of the ball, a flat snout like a long box, big square teeth across its end.
+- **Octopus**: eight arms that leave low down, each through five points on a smooth curve, thinned to a third, ending in the thing it holds.
+- **Penguin**: a body of rings with a shirt of pale plates in front, a gold beak and a bow tie.
+- **Hen**: lay the comb and the tail before the body, or the body eats them.
+- **Eyes behind glasses** are placed by eye line: scale the place of the eye by the ratio of the two distances from the way in. A pupil moved to one side says that he cannot turn his head.
+- **A face that is a landscape**: rock in broad courses, pine woods for eyebrows and beard, small lit houses to give the size.
