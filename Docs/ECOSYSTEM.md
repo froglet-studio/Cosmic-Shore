@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Next Street Is Six Floors Up, They Do Not Agree about Ten, The Policeman Got the Most, The Last Five Are Under the Snow, He Is Standing Exactly Where the Window Is, It Is a Great Deal Bigger Up Close** (2026-12-25), six cells:
+
+- **The Next Street Is Six Floors Up**: An iron tower as fancy as a wedding cake stands at the foot of a cliff with two lifts inside it and a bridge in the air to the street at the top.
+- **They Do Not Agree about Ten**: A long hall with three floors of clocks on both walls, all showing a slightly different ten o'clock, and an enormous pendulum hanging down the middle.
+- **The Policeman Got the Most**: A road running right round the world in a hot city, with open lorries full of people throwing water at the pavement, and the pavement throwing it back.
+- **The Last Five Are Under the Snow**: Eight houses on legs, seven blue and one big red one, are standing on skis in a row across the snow, being towed away by tractors.
+- **He Is Standing Exactly Where the Window Is**: A field with six film sets in a ring, and on the biggest one the whole front of a house is falling on a man who is standing just where the window will land.
+- **It Is a Great Deal Bigger Up Close**: A church with a tall spire, ladders tied all the way up the outside, and an enormous gold cockerel coming down from the top on a rope.
+
 **They Forgot to Put Any Walls In, He Has Put One In Wrong on Purpose, It Was Orange When They Put It In, The Fishmongers Have Got the Whale, Glasses Off, and Wait for the Whistle, They Will Be Gone by Friday** (2026-12-25), six cells:
 
 - **They Forgot to Put Any Walls In**: A tall chapel with a pointed roof and hardly any stone, where every side is coloured glass from the floor to the ceiling.

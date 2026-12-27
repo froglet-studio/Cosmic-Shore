@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Next Street Is Six Floors Up, They Do Not Agree about Ten, The Policeman Got the Most, The Last Five Are Under the Snow, He Is Standing Exactly Where the Window Is, It Is a Great Deal Bigger Up Close (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Next Street Is Six Floors Up, They Do Not Agree about Ten, The Policeman Got the Most, The Last Five Are Under the Snow, He Is Standing Exactly Where the Window Is, It Is a Great Deal Bigger Up Close". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Next Street Is Six Floors Up**: Fly straight up the middle of the tower past both of the lifts, round the curly stair and over the bridge. The church on top of the cliff has no roof, so go through under its arches.
+2. **They Do Not Agree about Ten**: Fly along the hall past the pendulum and up by the galleries, then in through the huge clock face on the end wall and between the gears behind it. The old man with the keys is on a ladder.
+3. **The Policeman Got the Most**: Follow the road round, over the lorries and under the arcs of water, and past the three elephants with their trunks up. Look for the policeman on a stand in the middle of it all.
+4. **The Last Five Are Under the Snow**: Fly along underneath the row between the legs, then back over the roofs to the red one. Off to the sides are the tops of the five old ones, half buried, with birds standing round them.
+5. **He Is Standing Exactly Where the Window Is**: Fly in through the falling window before it gets there, then go round the ring past the custard, the big clock, the engine, the rocking boat and the flying chairs. The cameras are in the middle.
+6. **It Is a Great Deal Bigger Up Close**: Follow the ladders up from the square to the planks round the top and circle the cockerel. Then look down at the crowd and the cart that is waiting for it.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 They Forgot to Put Any Walls In, He Has Put One In Wrong on Purpose, It Was Orange When They Put It In, The Fishmongers Have Got the Whale, Glasses Off, and Wait for the Whistle, They Will Be Gone by Friday (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Forgot to Put Any Walls In, He Has Put One In Wrong on Purpose, It Was Orange When They Put It In, The Fishmongers Have Got the Whale, Glasses Off, and Wait for the Whistle, They Will Be Gone by Friday". Never run in Unity. Toy Box, Cell Selector.
