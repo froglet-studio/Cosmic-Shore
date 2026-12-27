@@ -567,6 +567,28 @@ Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (aft
 72. **He Only Knows Three of Them**: is the boy's face clear between the strings?
 73. **It Has Been Following Us Since Crewe**: does the moon read as out of breath?
 
+## 🔴 Skim Race at 60 fps on built-in graphics (`Ys-work`, 2026-12-27, Yash) — COMPILED OUTSIDE UNITY ONLY; EDIT-MODE TESTS NOT RUN, NOT PLAYED, GAIN NOT MEASURED
+
+Why and what changed: `Docs/Reports/SKIM_RACE_LOW_END_2026-12-27.md`. Compiled with `unity_refcompile`, whose Unity
+references are older than ours: it does not know `AssetDatabase.DesiredWorkerCount` (`QuietImportsInPlay`).
+
+**Bidipta's laptop**
+1. Pull the branch with this commit, open the editor and wait for the import to end. No red error in the Console. Close
+   any built copy of the game. Keep the charger in and use the full-size Game view (1920x1080).
+2. Skim Race at intensity 1, 2, 3 and 4, about 2 minutes each, in one Play session, then stop Play so the records upload.
+   Each is 58 to 60 fps (the screen shows no more than 60).
+3. In the new capture: `renderScale` starts with 79% and `sky` says "drawn once". If it says 100%, press Auto-Detect in the
+   game's graphics settings and play again.
+4. The sky in Skim Race looks as before apart from standing still: same colours, no seam, nothing mirrored, no black or
+   cyan. Change the colour set in the menu: the sky takes the new colours within a second.
+5. During a race, console: `ab "sky live" "sky once" 20 4`, and note the GPU time.
+6. Boost, drift, skim: they feel as they did.
+
+**Yash's PC**
+7. The same four races: about 75 fps as before, the sky still drifts, and console `sky` says "drawn live ... graphics card".
+8. Console `sky once`: the sky stops moving and otherwise looks the same. Then `sky auto`.
+9. Test Runner, EditMode: `SkyCubeBakeTests`, `SettingsAutoDetectorTests`, `QuietImportsInPlayTests`, `QualityPresetCutsTests`.
+
 ## 🔴 Bug hunt 2026-12-27 (`claude/ys-bughunt-1227-1b9607`, in `Ys-work`, Yash) — COMPILED WITH UNITY'S COMPILER OUTSIDE THE EDITOR AND BY AMOEBIUS (0 ERRORS); THE UNITY EDITOR COMPILED THE MERGE `5fe14386b6` (0 ERRORS, 2026-12-27 20:27), NOT THESE FIXES; EDIT-MODE TESTS NOT RUN
 
 - [ ] Pull `Ys-work` into the open project: the Console shows no red compile error with the two fixes in (the editor's first compile of the merge `5fe14386b6` itself gave 0 errors, read from its log; the import of about 87,000 changed files was still running then).
