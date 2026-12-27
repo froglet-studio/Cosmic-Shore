@@ -82,7 +82,9 @@ swing is not known.
 every candidate, by the search itself):
 
 <!-- podhunt-search-table:start -->
-No candidate has finished yet.
+| Candidate | Seeds | Match | Composite (by seed) | Blasts a seat a minute I1 / I2 / I3 / I4 | Petals a seat a minute I1 / I2 / I3 / I4 | Won (s) |
+|---|---|---|---|---|---|---|
+| shipped | 1, 2, 3 | 300 s | **0.983** (0.787, 1.188, 0.925) | 0.683 / 0.85 / 0.55 / 0.75 | 0.017 / 0.017 / 0.067 / 0.083 | none |
 <!-- podhunt-search-table:end -->
 
 **The first three runs, before those settings** (a 4-core, 16 GB cloud machine, one player process at a time, engine built from this branch):
