@@ -49,7 +49,8 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 assert os.path.isdir(os.path.join(REPO, "Assets")), REPO
 sys.path.insert(0, HERE)
 import swarm_plans  # noqa: E402
-import author_builders  # noqa: E402  round 11e: the builder colonies live in this cell (their own generator)
+import author_builders  # noqa: E402
+import author_cell_catalog as cell_catalog  # noqa: E402  round 11e: the builder colonies live in this cell (their own generator)
 import author_nca_creatures  # noqa: E402  the NCA lizard lives in this cell's middle shell (its own generator)
 
 A = lambda *p: os.path.join(REPO, "Assets", *p)
@@ -800,29 +801,6 @@ def cell_asset(L):
 
 # ── Menu_Main ───────────────────────────────────────────────────────────────────────────────
 
-def scene_patch(text, g):
-    m = re.search(r"( *- target: \{fileID: (\d+), guid: ([a-f0-9]{32}),\n"
-                  r" *type: 3\}\n *propertyPath: CellConfigs\.Array\.size\n"
-                  r" *value: )(\d+)(\n)", text)
-    if not m:
-        raise SystemExit("Menu_Main: no CellConfigs.Array.size override to extend")
-    size = int(m.group(4))
-    tf, tg = m.group(2), m.group(3)
-    text = text[:m.start(4)] + str(size + 1) + text[m.end(4):]
-    last = None
-    for hit in re.finditer(r" *- target: \{fileID: \d+, guid: [a-f0-9]{32},\n"
-                           r" *type: 3\}\n *propertyPath: 'CellConfigs\.Array\.data\[\d+\]'\n"
-                           r" *value: \n *objectReference: \{fileID: 11400000, guid: [a-f0-9]{32},\n"
-                           r" *type: 2\}\n", text):
-        last = hit
-    if last is None:
-        raise SystemExit("Menu_Main: no CellConfigs entry to append after")
-    entry = (f"    - target: {{fileID: {tf}, guid: {tg},\n        type: 3}}\n"
-             f"      propertyPath: 'CellConfigs.Array.data[{size}]'\n      value: \n"
-             f"      objectReference: {{fileID: 11400000, guid: {g},\n        type: 2}}\n")
-    return text[:last.end()] + entry + text[last.end():], size
-
-
 # ── assemble ────────────────────────────────────────────────────────────────────────────────
 
 def emit():
@@ -1027,14 +1005,16 @@ def main():
     out, rows, tot, eggs, L, baked = emit()
     report(rows, tot, eggs, L, baked)
     problems = verify(out, tot, rows)
-    text = read(MENU_SCENE)
-    listed = guid(rel(cell_path(PREFIX + " Cell Config"))) in text
+    # The Cell Selector reads the menu Cell's worlds, which are the Menu Cell Catalog (author_cell_catalog.py).
+    cell_guid = guid(rel(cell_path(PREFIX + " Cell Config")))
+    catalog = cell_catalog.CATALOGS[cell_catalog.MENU_SCENE][0]
+    listed = cell_catalog.listed(cell_catalog.MENU_SCENE, cell_guid)
 
     if args.check:
         drift = [rel(p) for p, t in out.items() if not os.path.exists(p) or read(p) != t]
         drift += [rel(p) + " (stale: no longer authored)" for p in stale(out)]
         if not listed:
-            drift.append(rel(MENU_SCENE) + " (Cell.CellConfigs does not list the Swarm cell)")
+            drift.append(catalog + " (does not list the Swarm cell)")
         if problems or drift:
             print("\nFAIL")
             for p in problems + [f"differs from what this script authors: {d}" for d in drift]:
@@ -1059,10 +1039,8 @@ def main():
     if listed:
         print("  Cell Selector: already listed in Menu_Main")
     else:
-        patched, size = scene_patch(text, guid(rel(cell_path(PREFIX + " Cell Config"))))
-        with open(MENU_SCENE, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(patched)
-        print(f"  Cell Selector: appended to Menu_Main's Cell.CellConfigs (size {size} -> {size + 1})")
+        cell_catalog.append(cell_catalog.MENU_SCENE, cell_guid)
+        print(f"  Cell Selector: appended to {catalog}")
     return 0
 
 

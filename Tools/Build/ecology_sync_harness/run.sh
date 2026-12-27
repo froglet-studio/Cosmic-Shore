@@ -51,6 +51,7 @@ REAL=(
   "$SS/ShapeshifterWire.cs" "$SS/ShapeshifterNetClock.cs"
   "$SS/ShapeshifterLibrary.cs" "$SS/ShapeshifterGenome.cs" "$SS/ShapeshifterColonyPose.cs" "$SS/ShapeshifterOrbit.cs"
   "$S/Utility/DataContainers/EcologySpeciesCatalog.cs"
+  "$S/Utility/DataContainers/OnDemandList.cs" "$S/Utility/DataContainers/OnDemandAssets.cs" "$S/Utility/DataContainers/OnDemandAssetSO.cs"
   "$S/Data/Enums/Domains.cs" "$S/Data/Enums/Element.cs" "$S/Data/Enums/LifeformDeathStyle.cs" "$S/Data/Enums/WormSegmentRole.cs" "$S/Data/Enums/CellPhase.cs"
 )
 # The slices' EditMode test files, compiled as they are and run through Stubs/NUnitStubs.cs.

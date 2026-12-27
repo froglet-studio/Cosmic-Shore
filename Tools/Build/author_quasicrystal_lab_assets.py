@@ -52,12 +52,13 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import author_cell_catalog as cell_catalog  # noqa: E402
+
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SO = os.path.join(REPO, "Assets", "_SO_Assets")
 CELL_DIR = os.path.join(SO, "Cell Configs", "Quasicrystal Lab Cell")
 LIFEFORMS = os.path.join(SO, "Lifeforms")
-# The Cell Selector toy lives in Menu_Main, so that is the one scene whose Cell lists the lab.
-SCENES = [os.path.join(REPO, "Assets", "_Scenes", n) for n in ("Menu_Main.unity",)]
 
 CELL_NAME = "Quasicrystal Lab"
 PREFIX = "Quasicrystal Lab"      # author_flora_populations.py hands this prefix to this script
@@ -79,8 +80,6 @@ ICON = "6aa1c06e11b265744a5f9fa8858ac72a"          # shared with Blob - no new a
 MEMBRANE_RADIUS = 1200.0    # CapsuleMembrane.prefab -> radius
 NUCLEUS_RADIUS = 392.0      # Node2 half-extent 0.9798 x Nucleus.prefab scale 400
 
-# The scene Cell's CellConfigs list is a prefab-instance override on this object.
-CELL_TARGET = "{fileID: 3197094124088707225, guid: cb702179ff5b42f41a3521ccd59e6934,\n        type: 3}"
 
 # ── Population ──────────────────────────────────────────────────────────────
 # One founder per colony, as in the Lattice cell and for its reason: a colony is ONE lattice
@@ -436,40 +435,10 @@ def cell_asset(profile_name, L):
 
 
 # ── Scene registration ───────────────────────────────────────────────────────
-# The Cell Selector offers exactly the configs in the scene Cell's CellConfigs list, which is
-# a run of prefab-instance modifications. The cell is APPENDED, so every index a mode or a
-# boot rule already depends on stays where it is, and it is opt-in: BootDefault is not set.
-
-SIZE_RE = re.compile(r"(      propertyPath: CellConfigs\.Array\.size\n      value: )(\d+)\n")
-ENTRY_RE = re.compile(
-    r"    - target: \{fileID: 3197094124088707225, guid: cb702179ff5b42f41a3521ccd59e6934,\n"
-    r"        type: 3\}\n"
-    r"      propertyPath: 'CellConfigs\.Array\.data\[(\d+)\]'\n"
-    r"      value: \n"
-    r"      objectReference: \{fileID: 11400000, guid: ([a-f0-9]{32}),\n"
-    r"        type: 2\}\n")
-
-
-def register_in_scene(text, cell_guid):
-    """The scene text with the cell appended to CellConfigs (unchanged if it is already listed)."""
-    entries = list(ENTRY_RE.finditer(text))
-    size = SIZE_RE.search(text)
-    if not entries or not size:
-        raise SystemExit("scene: no CellConfigs list found on the Cell prefab instance")
-    if any(m.group(2) == cell_guid for m in entries):
-        return text
-    count = int(size.group(2))
-    last = entries[-1]
-    if count != len(entries) or int(last.group(1)) != count - 1:
-        raise SystemExit("scene: CellConfigs size and entries disagree - register the cell by hand")
-    entry = (f"    - target: {CELL_TARGET}\n"
-             f"      propertyPath: 'CellConfigs.Array.data[{count}]'\n"
-             f"      value: \n"
-             f"      objectReference: {{fileID: 11400000, guid: {cell_guid},\n"
-             f"        type: 2}}\n")
-    text = text[:last.end()] + entry + text[last.end():]
-    return SIZE_RE.sub(lambda m: f"{m.group(1)}{count + 1}\n", text, count=1)
-
+# The Cell Selector toy lives in Menu_Main and offers exactly the worlds of that scene's Cell, which are the Menu
+# Cell Catalog (author_cell_catalog.py: keys, so no world loads until it is chosen). The cell is APPENDED there by
+# emit(), so every index a mode or a boot rule already depends on stays where it is, and it is opt-in: BootDefault
+# is not set.
 
 def emit(check):
     rows = budget()
@@ -497,10 +466,6 @@ def emit(check):
         path = os.path.join(CELL_DIR, name + ".asset")
         targets.append((path, body))
         targets.append((path + ".meta", META.format(guid=guid_for(name))))
-    for scene in SCENES:
-        with open(scene, encoding="utf-8", newline="") as fh:
-            current = fh.read()
-        targets.append((scene, register_in_scene(current, guid_for(cn))))
 
     for target, content in targets:
         existing = None
@@ -514,6 +479,10 @@ def emit(check):
         else:
             with open(target, "w", encoding="utf-8", newline="") as fh:
                 fh.write(content)
+    # The Cell Selector's list: the menu Cell's catalog (author_cell_catalog.py), once the config above is on disk.
+    unlisted = cell_catalog.offer(cell_catalog.MENU_SCENE, guid_for(cn), check)
+    if unlisted:
+        drift.append(unlisted)
     return rows, L, drift, [n for n, _ in assets]
 
 
@@ -553,7 +522,7 @@ def main():
         print(f"OK - {len(names)} assets match the model and Menu_Main lists the cell.")
     else:
         print(f"Wrote {len(names)} assets to {os.path.relpath(CELL_DIR, REPO)} and listed the "
-              f"cell in {', '.join(os.path.basename(s) for s in SCENES)}")
+              f"cell in {cell_catalog.CATALOGS[cell_catalog.MENU_SCENE][0]}")
     return 0
 
 

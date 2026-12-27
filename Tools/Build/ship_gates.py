@@ -51,6 +51,14 @@ STATIC = [
     ('colour_set_catalog', 'Tools/Build/author_colour_set_catalog.py', ['--check']),
     ('ecology_species_catalog', 'Tools/Build/author_ecology_species_catalog.py', ['--check']),
     ('ecology_species_catalog_self_test', 'Tools/Build/author_ecology_species_catalog.py', ['--self-test']),
+    # The long lists name their assets by KEY, so the menu loads none of them as it starts (Docs/ON_DEMAND_ASSETS.md;
+    # 573 worlds and 1,111 creatures by reference stopped the loading bar at "creating session", 2026-12-28). The
+    # catalog check fails when a freestyle scene's Cell lists configs by reference again, or a listing has drifted
+    # from its config; the handles check fails when a key has no handle to load it through.
+    ('cell_catalog', 'Tools/Build/author_cell_catalog.py', ['--check']),
+    ('cell_catalog_self_test', 'Tools/Build/author_cell_catalog.py', ['--self-test']),
+    ('on_demand_handles', 'Tools/Build/on_demand.py', ['--check']),
+    ('on_demand_handles_self_test', 'Tools/Build/on_demand.py', ['--self-test']),
     # The ecology sync's logic, run headless (Docs/Multiplayer/ECOLOGY_SYNC_RECHECK.md): the shipped stream, slot list,
     # config seam and wire against stand-ins, the slices' EditMode files, fuzz, and a two-peer simulation. Skips
     # (exit 0, and says so) on a machine with no dotnet SDK or no bash.
