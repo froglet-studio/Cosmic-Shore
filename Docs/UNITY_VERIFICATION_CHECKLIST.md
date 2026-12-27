@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Only Says the One Thing but It Does Mean It to Stand on the Right, Please, and Mind Your Roots at the Top (2026-12-27, `claude/forest-cells-150`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{speedwellwood,woodruffwood,eyebrightwood,campionwood,wildservicewood,celandinewood,shepherdspursewood,birdcherrywood,rushlightwood,jackhedgewood,coleuswood,escalatorwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Only Says the One Thing but It Does Mean It: in between its two arms, go round the white part, and go after the petal if you can catch it.
+- [ ] It Has Been Told Not to Move and the Feather Is Tickling: round the ruff, up and down the pleats like the fly did, and go under the hat.
+- [ ] It Says Can You See It Now and You Say Is It a Tree: up to the nose, go through the left eye, and come back out through the right one.
+- [ ] It Is Not a Champion, It Has Only Got a Big Chest: down in through the petals, go round inside of the balloon, and come out between two of the ribs.
+- [ ] It Is a Wild Service Tree, It Will Be with You in a Minute: under the tray, go once round the table with the squares on, and leave something for it.
+- [ ] He Loved It All His Life and They Carved the Other One: in over the five of them, go up the carved leaves, and all the way round the stone flower with your wing nearly touching.
+- [ ] He Has Got No Money but He Has Got Somewhere to Put It: up through the hole in the bottom, have a look at what he has got, and go out by the string.
+- [ ] It Said Help Yourself and Then It Saw How Many There Were: up inside of the white tails, go round the light the once, and look out for the elbows.
+- [ ] She Lit It at Both Ends, She Had Got to the Good Part: under the bright end, over the top along the rush, and down to the other end before it gets there.
+- [ ] She Said by the Hedge and She Did Not Say Which Hedge: along the hedge the whole way round, over the white flowers, and tell him to try the other end.
+- [ ] It Has Got All of Its Best Things On and It Is Only Monday: round it from leaf to leaf, in at the red and out over the frill, and take your time.
+- [ ] Stand on the Right, Please, and Mind Your Roots at the Top: up beside them, on the left, where you are allowed to walk.
+
 ## 🔴 Twelve forests, It Has Still Got His Boots, and It Is Keeping Them Nice to They Could Not Remember What It Was and They Felt Silly (2026-12-27, `claude/forest-cells-149`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{kingcupwood,swissrollwood,potatoprintwood,boragewood,gaslightwood,polypodywood,scabiouswood,goldenrodwood,yellowrattlewood,wayfaringwood,samphirewood,loosestrifewood}.py`.
