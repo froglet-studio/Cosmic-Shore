@@ -346,7 +346,7 @@ SHOTS = {
     "fleet": look(at(0.72, 4.35, 660), at(1.32, 4.4, 530), 104, at(1.0, 4.35)),
     "far": look(-UP * 1120 + S1 * 260, UP * 0, 104, S2),
 }
-PARTS = {"nucleus": "Peaks", "membrane": "Mudflat", "cytoplasm": ("Angling", "streams"), "sky": "Backintheday"}
+PARTS = {"nucleus": "Peaks", "membrane": "Captainsbeard", "cytoplasm": ("Angling", "streams"), "sky": "Backintheday"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

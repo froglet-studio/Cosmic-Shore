@@ -866,6 +866,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Starbear | a bear made of stars, walking over the mountains, and everybody out to look | still | stars, mountains, camps, bears |
 | Inthepalm | a village in the palm of a hand | still | hands, fingers, small places, anything held |
 | Cloudrepairs | a cloud being mended by people on four long ladders | still | clouds, wool, thread, mending |
+| Captainsbeard | a sea captain with ships, fish and a whale in his beard | still | the sea, ships, harbours, beards |
+| Skydragon | a dragon going up through the clouds after a pearl | still | scales, coils, spines, storms |
+| Onetopofanother | eight animals on one another's backs, and a cake on a window sill | still | farms, stacks, anything balanced |
+| Eighthands | an octopus who is the whole band | still | music, arms, tentacles |
+| Windingthemoon | the moon on a crane, being wound up and polished | still | night, machines, wheels, ropes |
+| Bighat | a lady in a hat with a garden on it | still | flowers, gardens, parties |
+| Bigjelly | a jellyfish over a wreck, and a diver looking up | still | the deep sea, bells, drifting things |
+| Cactushotel | a hotel in a cactus | still | deserts, spines, windows, the sun |
+| Chairstack | somebody upside down on nine chairs | still | circuses, stacks, anything about to fall |
+| Sittinggiant | a giant who has sat down for a minute, and the village that moved in | still | hills, stone, moss, villages, waiting |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |
