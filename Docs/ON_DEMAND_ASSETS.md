@@ -4,10 +4,10 @@ A few lists name every world or every creature in the game. Each was a list of r
 asset, and everything that asset references, together with the object that holds the list. Since 2026-12-28 these
 lists hold KEYS, and a world or a creature loads when it is picked, spawned or sent by the host.
 
-**Status 2026-12-28: compiled outside Unity, not yet run.** The game scripts compile against the Amoebius engine
-(`dotnet build Port/src/CosmicShore.Live`, 0 errors) and the ecology sync harness passes (119 of 119). The editor
-scripts and the EditMode tests are compiled by Unity only, and no Unity compile, EditMode test, Amoebius run or boot of
-the game has been made. The editor checks are in `Docs/UNITY_VERIFICATION_CHECKLIST.md` under the same date.
+**Status 2026-12-28: compiled, not yet run.** The game assembly and the editor assembly (editor scripts and EditMode
+tests included) compile with Unity's own compiler, references and defines, run outside the editor (0 errors each). The
+game scripts also compile against the Amoebius engine, and the ecology sync harness passes (119 of 119). No compile
+inside the editor, no EditMode test, no Amoebius run and no boot of the game has been made. The editor checks are in `Docs/UNITY_VERIFICATION_CHECKLIST.md` under the same date.
 
 ## Why
 

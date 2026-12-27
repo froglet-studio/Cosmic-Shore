@@ -44496,9 +44496,10 @@ reference and loaded them all. The four lists now hold keys and load on demand (
 
 **What ran outside Unity.** The generators and their self-tests (`on_demand.py`, `author_cell_catalog.py`,
 `author_ecology_species_catalog.py`, `author_spawn_matrix_roster.py`), and a count of what the scene references: 43,552
-files before, 8,885 after. The game scripts compile against the Amoebius engine (`dotnet build
-Port/src/CosmicShore.Live`, 0 errors) and the ecology sync harness passes (119 of 119). No Unity compile (so the
-editor scripts and the EditMode tests have not been compiled at all), no EditMode test, no Amoebius run, no boot. The
+files before, 8,885 after. `Assembly-CSharp` and `Assembly-CSharp-Editor` (editor scripts and
+EditMode tests included) compile with Unity's own compiler, references and defines, run outside the editor: 0 errors
+each. The game scripts also compile against the Amoebius engine and the ecology sync harness passes (119 of 119). No
+compile inside the editor, no EditMode test, no Amoebius run, no boot. The
 reference compile and the cell kit's own check were not run on the Windows machine this was written on.
 
 **In the editor.**
