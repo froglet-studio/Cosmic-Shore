@@ -45967,3 +45967,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **They Had to Shovel Coal All Day to Make It Blue**: does the boat read as a shell, and the roof as rock?
 31. **He Only Got It Wrong by a Day in Five Thousand Years**: do the rings read as one long spiral, with a small end left over?
 32. **He Did the Eyebrows With a Broom and He Ran Out of Ink**: does it read as a face from the front, and as a scribble from the side?
+
+## 🔴 Thirty-two more small worlds: a planet called George to a castle full of guests (2026-12-27, `claude/small-worlds-62`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Wanted to Call It George After the King**: does the great tube read as a telescope that you look up into?
+2. **She Slept Up There All Night and It Was Very Quiet**: does the balloon read, with a very small basket under it?
+3. **He Went to the Shops in It and the Children Held the Rope**: can you see the airship tied to the railings?
+4. **He Did It Two Thousand Times and He Wrote Down All of Them**: do the wings spread wide over the core, with the hill below?
+5. **The Governor Said If He Gets Out of That I Will Let Him Go**: do the hat and coat stand in front of the hole like a man at work?
+6. **He Said If That Can Keep You Warm Then This Can Cook**: is the pot plainly much too far from the fire?
+7. **Everybody Else Had a Fat One and They Got Told Off**: does the cat read as arched and cross, beside its bowl?
+8. **He Went the Long Way and It Was Thirteen Thousand Miles**: does the big wheel read as the wheel of a bicycle?
+9. **They Took Her for the Milk and She Never Ran Out**: does the goat read from the first view, standing by the ship?
+10. **He Asked Them What They Thought of It for Forty Years**: does the great worm go round the core as one body?
+11. **Everybody Said They Came Out of Mud and She Had a Look**: do the four wings read as a butterfly, with the caterpillar below?
+12. **He Woke Her Up and He Said I Know What It Is**: does it read as a tortoise, with prints in the pastry?
+13. **She Was the Only One Who Was Asleep When They Got There**: does the dog curl round the core, with the airship above?
+14. **He Used to Mend Clocks and He Made It Out of Brass**: can you find the two butterflies holding up the handkerchief?
+15. **The Ink Had Frozen and She Was Still Doing It**: does the blanket feel like a tent with a desk in it?
+16. **He Had Never Seen One Before and It Went for Forty Years**: do the wheels look as if they turn one another?
+17. **She Put Ink in Her Hair and Nobody Looked at Her at All**: does the palace climb behind the core, with her on the rope in front?
+18. **They Did Not Let Go for Fifty Three Hours**: can you follow the rope through all three climbers?
+19. **Her Hair Was Coming Down and She Did Not Stop Talking**: does the big wheel look the same six times round?
+20. **He Came to Stay and He Asked You a Sum at the Door**: does the suitcase read as open, with the web of dots coming out?
+21. **He Said No It Is Not It Is a Very Interesting One**: can you read the number from where you start?
+22. **The Man on the Market Had Been Doing It All Along**: does the pile look neat, with the core on the top?
+23. **They Dropped It on the Wrong One and He Was So Pleased**: from behind, can you see that the houses are only fronts on sticks?
+24. **He Said What Is It For and He Shut the Door for a Week**: does it read as one peanut with its front off?
+25. **He Glued Its Feet Down and It Still Would Not Keep Still**: does it read as a flea, with its big back legs?
+26. **He Drew It Cut in Half and He Wrote Them All In**: do the plants change as you go up the sides?
+27. **She Was Too Ill to Go to the Shops So They Sent Her to Sea**: does the river read as one line that climbs round the core?
+28. **He Said Do Not Come and Look for Me and They All Did**: from above, can you see roads and a round bank?
+29. **Everybody Hated It and He Said I Am in Love With It Too**: do the legs lean in to one small room with people in it?
+30. **They All Looked for an Hour Before Anybody Asked Him**: can you find the key in the dark doorway?
+31. **Nobody Could Hear What He Was Saying and They Drew Him**: does the core look as if it is shouting inside the helmet?
+32. **He Built It to Be by Himself and They All Came to Lunch**: does the lunch table go round the front, full of guests?
