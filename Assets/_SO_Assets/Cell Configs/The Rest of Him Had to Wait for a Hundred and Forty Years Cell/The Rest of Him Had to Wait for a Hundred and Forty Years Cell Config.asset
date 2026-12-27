@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Rest of Him Had to Wait for a Hundred and Forty Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Rest of Him Had to Wait for a Hundred and Forty Years
+  Description: He was a very nice old man, and everybody called him papa, and he did a hundred and four of them. And he died, and there was a war on, and so it was a quick one. And there were two people who were interested in bumps. And they thought that if you were good at music then there would be a bump for it, and they wanted to feel. And so they gave the man at the graveyard some money. And there was a bump, and it was there, and they were pleased. And one of them had a box made, and it was black, and it had glass in it, and there was a white cushion, and there was a golden harp on the top. And then ten years later the prince said, we ought to do him a nice big tomb. And they opened it up. And there was a wig. And the police came round, and he put it under the mattress, and his wife got in the bed and said that she was not very well. And then he gave them one, and it was not the right one. And after that it went to a doctor, and then it went to a music club, and they had it on the piano. And in the end somebody drove it home, and it was in 1954, and now there are two in there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c3850024cad54cdd4dada3ba19e234a9, type: 3}
+  Sky: {fileID: 2100000, guid: 96df0cf645a53a9c1a1e20d8c8494d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 259415ced21019ee07cf9f89632e4ab0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c143af644f25cca8d51a2bed5958b2ab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 38745200
+    RestlessExitVolume: 38742000
+    FrenzyEnterVolume: 38791600
+    FrenzyExitVolume: 38782000
