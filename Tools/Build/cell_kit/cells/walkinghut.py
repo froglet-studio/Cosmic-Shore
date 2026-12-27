@@ -178,7 +178,7 @@ SHOTS = {
     "rafters": {"pos": P(-300, 560, -420).tolist(), "target": P(150, 500, 400).tolist(), "fov": 104},
     "mortar": {"pos": P(-660, 500, 900).tolist(), "target": P(-560, 290, 150).tolist(), "fov": 94},
 }
-PARTS = {"nucleus": "Boots", "membrane": "Pawprints", "cytoplasm": ("Broomcupboard", "layers"), "sky": "Foothills"}
+PARTS = {"nucleus": "Boots", "membrane": "Castlekeep", "cytoplasm": ("Broomcupboard", "layers"), "sky": "Foothills"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
     {"species": "LanternCap", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

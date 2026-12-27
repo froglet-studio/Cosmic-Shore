@@ -658,6 +658,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Terminus | a railway terminus, and the other railway under it | still | trains, clocks, travellers, tunnels, signals |
 | Moonvillage | a village on the moon, with a cow | still | space, planets, rockets, tunnels, gardens |
 | Laboratory | a laboratory on the day that it worked | still | molecules, atoms, electricity, medicine, cells |
+| Divingboat | a submarine with her side off, and a squid looking in | still | the deep, squid, pressure, bubbles |
+| Castlekeep | a castle from the flag to the dungeon | still | kings, walls, crowns, stairs |
+| Antcity | an ants' city, the queen in the bottom room but one | still | ants, beetles, tunnels, nests |
+| Hivehall | a hive with the front off, and a bear on the roof | still | bees, wasps, flowers with nectar |
+| Goldmine | a gold mine that has dug one gallery too many | still | mines, crystals, holes in the ground |
+| Hospital | a hospital with the front off, at visiting time | still | blood, cells, birth, medicine |
+| Secretbase | a villain's base inside a volcano | still | secrets, machines, escapes |
+| Dinoswamp | a swamp with dinosaurs, on an ordinary Thursday | still | dinosaurs, fossils, old plants |
+| Bigtank | an aquarium, people and penguins below | still | fish, rays, turtles, glass |
+| Bakehouse | a bakery at four in the morning | still | bread, breakfast, sleep |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

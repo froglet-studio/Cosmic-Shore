@@ -17,7 +17,7 @@ SEED = 1357
 NAME = "He Is Going to Have to Be Very Careful"
 DESCRIPTION = "She weighs as much as a piano, and she's gone. It is his job. He is a lot smaller, but he's not small, he is the size of a big dog, on stilts. And the egg is as big as a football and the shell is so thin that you could put your thumb through it. Nobody has told him this. He has been walking round it since the morning. If he sits, there is a noise that he doesn't want to hear. If he doesn't sit it'll get cold. There were birds that had no wings at all, not even little ones, and this was one, so he can't even put his arms out. He bends his knees a bit. He stops. He stands up again. There's all day."
 SUBJECT = "A male moa, the extinct giant flightless bird of New Zealand, about to sit on a very thin-shelled egg."
-PARTS = {"nucleus": "Eggtooth", "membrane": "Fronds", "cytoplasm": ("Understorey", "even"), "sky": "Woodland"}
+PARTS = {"nucleus": "Eggtooth", "membrane": "Dinoswamp", "cytoplasm": ("Understorey", "even"), "sky": "Woodland"}
 ORIGIN = {
     "maker": "moa, which nobody has seen for six hundred years",
     "today": "a creature that has to be gentle with a thing far too thin for it",

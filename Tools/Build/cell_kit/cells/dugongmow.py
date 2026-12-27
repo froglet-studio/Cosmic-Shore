@@ -17,7 +17,7 @@ SEED = 1413
 NAME = "She Is Doing the Lawn"
 DESCRIPTION = "She's been doing it since before breakfast, but then it's all breakfast. She goes along the bottom at a slow walk with her face down, and her face is made for it, it's got a flap on the front like a doormat with whiskers, and behind her there's a stripe with no grass in it. Then she turns round at the end and does the next one. From an aeroplane it looks as if somebody's been paid. Sailors who'd been away too long used to see her sitting up holding her baby and write home about it. The baby's on her back now, where it's out of the way of the dust. Two yellow fish go along in front of her nose in case anything jumps. It's a very big garden and she's got seventy years."
 SUBJECT = "A dugong (sea cow) with her calf grazing sea grass, leaving feeding trails."
-PARTS = {"nucleus": "Pod", "membrane": "Kelp", "cytoplasm": ("Eelgrass", "swell"), "sky": "Cowherd"}
+PARTS = {"nucleus": "Pod", "membrane": "Bigtank", "cytoplasm": ("Eelgrass", "swell"), "sky": "Cowherd"}
 ORIGIN = {
     "maker": "living dugongs, and a meadow under the sea for them to mow",
     "today": "an animal that's also a gardener",
