@@ -5562,6 +5562,19 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 CraneDance, LeopardBough, BeetleLift, CheetahMound, KiwiEgg, VultureRibs, MacawPair, LadybirdAphids (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BeetleLift**: from in front and behind, is it clear whose horn is whose?
+2. **CheetahMound**: over two thousand tiles, the heaviest of the eight. Watch the frame time with several in view.
+3. **LeopardBough**: do the holes in its side read as spots, or as a body still growing?
+4. **KiwiEgg**: is the bill seen as a bill, or as another fern stem?
+5. **VultureRibs**: do the ribs read as ribs from the other side, or as legs?
+6. **MacawPair**: do the hanging tails stay apart from the bough?
+7. **LadybirdAphids**: are the spots spots, or holes somebody shot?
+8. **CraneDance**: does the leaping bird read as off the ground?
+
 ## 🔴 ArcherShot, OrcaFloe, SnakeStamp, BoxingHares, LockedStags, BatMoth (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

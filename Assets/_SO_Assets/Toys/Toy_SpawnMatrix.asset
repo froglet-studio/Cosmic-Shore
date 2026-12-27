@@ -22793,6 +22793,118 @@ MonoBehaviour:
     - shelf: SnakeStampFlora
       config: SnakeStamp Flora Time
       id: a525cea234af7272d9076d458d23421d
+  - Name: CraneDance
+    configs:
+    - shelf: CraneDanceFlora
+      config: CraneDance Flora Charge
+      id: 5c2e0e7c9bca3838d9fb5d911fb0445b
+    - shelf: CraneDanceFlora
+      config: CraneDance Flora Mass
+      id: 06dd5e870ae01c55ad865f9422541163
+    - shelf: CraneDanceFlora
+      config: CraneDance Flora Space
+      id: 3d2c21a8dc8447d3f42f311b01bf3bf9
+    - shelf: CraneDanceFlora
+      config: CraneDance Flora Time
+      id: 2ba26837ca2fe6cb14edb0659a47c051
+  - Name: LeopardBough
+    configs:
+    - shelf: LeopardBoughFlora
+      config: LeopardBough Flora Charge
+      id: c179aab02cc10d6104f8a45dc4fb80a8
+    - shelf: LeopardBoughFlora
+      config: LeopardBough Flora Mass
+      id: 03a82162e337046ef97dca45dd329dd6
+    - shelf: LeopardBoughFlora
+      config: LeopardBough Flora Space
+      id: 1949a334ef23e344872c22af116ad0e3
+    - shelf: LeopardBoughFlora
+      config: LeopardBough Flora Time
+      id: f39b5f81ddd0ab0c59a599122f96a8a4
+  - Name: BeetleLift
+    configs:
+    - shelf: BeetleLiftFlora
+      config: BeetleLift Flora Charge
+      id: 6ea7df029d221873989a9082ca5e6f24
+    - shelf: BeetleLiftFlora
+      config: BeetleLift Flora Mass
+      id: 9c66d9eae304b8938eee15e637dcb839
+    - shelf: BeetleLiftFlora
+      config: BeetleLift Flora Space
+      id: a57952d14217637c97099eadfc6e2112
+    - shelf: BeetleLiftFlora
+      config: BeetleLift Flora Time
+      id: a366704bd564272ca246539c52fefe94
+  - Name: CheetahMound
+    configs:
+    - shelf: CheetahMoundFlora
+      config: CheetahMound Flora Charge
+      id: 6f31d43114f2e0f4a6a1ce45e48a876c
+    - shelf: CheetahMoundFlora
+      config: CheetahMound Flora Mass
+      id: 1ea73b356555bb4e457a705bbe735569
+    - shelf: CheetahMoundFlora
+      config: CheetahMound Flora Space
+      id: 8f4e7691eda8b54bae8381f06b7cfc31
+    - shelf: CheetahMoundFlora
+      config: CheetahMound Flora Time
+      id: 5adca3219d6e6598448cf3f68473c311
+  - Name: KiwiEgg
+    configs:
+    - shelf: KiwiEggFlora
+      config: KiwiEgg Flora Charge
+      id: d9b7e459dfa7a7b1c86f7161db384ea9
+    - shelf: KiwiEggFlora
+      config: KiwiEgg Flora Mass
+      id: db7d090a871cc1903f8aba1a3c0797ff
+    - shelf: KiwiEggFlora
+      config: KiwiEgg Flora Space
+      id: 485b1bb58acbfb4299ecffde3616f766
+    - shelf: KiwiEggFlora
+      config: KiwiEgg Flora Time
+      id: f8d927dee6f4cc01f5de6bba95c410c4
+  - Name: VultureRibs
+    configs:
+    - shelf: VultureRibsFlora
+      config: VultureRibs Flora Charge
+      id: 9d5f8ec4f457d9afd21089cfc720eddb
+    - shelf: VultureRibsFlora
+      config: VultureRibs Flora Mass
+      id: d0ab0bfef3e4f7faf103fd9de340d94e
+    - shelf: VultureRibsFlora
+      config: VultureRibs Flora Space
+      id: 3b9b32097567b5e81684dcf301c18288
+    - shelf: VultureRibsFlora
+      config: VultureRibs Flora Time
+      id: 93b9a2798666321d2fd30da6f4701380
+  - Name: MacawPair
+    configs:
+    - shelf: MacawPairFlora
+      config: MacawPair Flora Charge
+      id: 8120356395dd047590dc104bfeccc7db
+    - shelf: MacawPairFlora
+      config: MacawPair Flora Mass
+      id: 31d6ab3f828c031e88aeb16495928396
+    - shelf: MacawPairFlora
+      config: MacawPair Flora Space
+      id: d1fa2d2e03dd0d095c3d1db9038ef9b4
+    - shelf: MacawPairFlora
+      config: MacawPair Flora Time
+      id: 1f9475e70ae86432e804eabca1ced20e
+  - Name: LadybirdAphids
+    configs:
+    - shelf: LadybirdAphidsFlora
+      config: LadybirdAphids Flora Charge
+      id: 0fb5079e30795543da10aca1255877e7
+    - shelf: LadybirdAphidsFlora
+      config: LadybirdAphids Flora Mass
+      id: b05f9986ffb015ae27309be8f9f67fa1
+    - shelf: LadybirdAphidsFlora
+      config: LadybirdAphids Flora Space
+      id: 4675edbc02d4fd9f8e9a4492ab9801d8
+    - shelf: LadybirdAphidsFlora
+      config: LadybirdAphids Flora Time
+      id: 6a6a6a4fc599a0be8c16f44f40f1341d
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -26108,6 +26220,22 @@ MonoBehaviour:
     Description: "Only looking. Each element is its own plant."
   - Species: SnakeStamp
     Description: "Five times its own weight. Each element is its own plant."
+  - Species: CraneDance
+    Description: "They have danced this one for years. Each element is its own plant."
+  - Species: LeopardBough
+    Description: "Eleven hours so far. Each element is its own plant."
+  - Species: BeetleLift
+    Description: "Eight hundred times its own weight. This is only one. Each element is its own plant."
+  - Species: CheetahMound
+    Description: "It can see lunch from here. Lunch can see it. Each element is its own plant."
+  - Species: KiwiEgg
+    Description: "Nobody has asked how. Each element is its own plant."
+  - Species: VultureRibs
+    Description: "It was here first. Well, second. Each element is its own plant."
+  - Species: MacawPair
+    Description: "Fifty years, one branch. Each element is its own plant."
+  - Species: LadybirdAphids
+    Description: "Fifty a day. They never look round. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

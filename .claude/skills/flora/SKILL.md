@@ -971,6 +971,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **Two of the same, face to face, with the thing between them.** Hares boxing, stags with locked antlers, a bat over a moth: every one named at first sight by both judges. The pose of the pair says the species.
 * **A whale needs its fin and its slant.** Standing straight up it was a tower. Tipped over with the tall fin on its back it was an orca.
 * **A flying part must be joined by something that belongs there**: drops, dust, scales, bubbles. The tie is part of the story and holds the plant together.
+* **What two animals touch with must be in clear sky.** The beetles' horns crossed among the legs and one judge saw aphids. With the legs swept back and the horn alone against the dark, both saw the fight.
+* **Buds, leaves and twigs beside a figure pull the eye.** The three leaves near the beetles were guessed before the beetles were. Take away whatever is not the story.
+* **Set the animal beside the one thing only it has.** A round bird with a long bill could be five birds. With an egg a third its size it is a kiwi, certain at first sight.
+* **Ribs that hang straight are legs.** Both judges first saw a caterpillar under the vulture. A rib bows back, then hooks forward, and stops short of the ground.
+* **An animal upside down hides its face behind its arms**: the skunk on its hands failed three times and was dropped.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
