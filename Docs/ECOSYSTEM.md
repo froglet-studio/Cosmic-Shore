@@ -16845,6 +16845,21 @@ And ten more, from a dog chasing its tail to a bonobo with a marshmallow:
 
 They ask for enough floor, the heating on, a sock coming round a door, and some matches out of somebody's bag.
 
+And ten more, from a beaver with an armful of mud to an oriole's nest:
+
+- **It Has to Go Up There Before Tea**: a beaver walking up the bank on its back legs with the core, a load of mud, held against its chest.
+- **What Are We Running From**: guineafowl running round the core in a ring, seen from above.
+- **We Have Been Looking at You for Some Time**: three owlets round the core, each with its head on at a different angle.
+- **You Said a Word It Knows**: a dog's face with its head over on one side, and the core for its nose.
+- **You Will Not Believe What They Charge for It**: a palm civet curled round the core in a coffee bush, with a cherry in its mouth.
+- **There Was a Gate, As It Happens**: a kudu going over the core and an eight foot fence, with its horns laid back.
+- **She Is Not Broken Down**: a zebu lying on a roundabout round the core, with the traffic going round, seen from above.
+- **It Goes for the Highest Bit**: a great skua coming down on the core, which is your hat.
+- **It Just Dries Like That**: a white-faced saki's face, nearly all fringe, with the core for its nose.
+- **Somebody Has Unpicked a Hat**: an oriole's nest with its side open and the core lying in it, and the oriole on the edge with a piece of red wool.
+
+They ask for a pond with a good bottom, a leaf, somebody on the telephone, a field of something green, and a hat.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
