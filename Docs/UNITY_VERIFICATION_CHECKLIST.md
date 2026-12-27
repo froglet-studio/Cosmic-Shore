@@ -5553,6 +5553,15 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 
 1. **Conker** is a nut in its split husk under one seven-fingered leaf and **Jackfruit** a whole tree with fruit on its trunk. Is the Jackfruit's crown full enough from below?
 
+## 🔴 Cucumber, Foxtail, Nasturtium, MotherOfThousands, Tamarind, Bougainvillea, Chrysanthemum, Trillium (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Cucumber** is one cut fruit with its slice hanging under it and **Foxtail** three nodding bristly heads. Does the thread between fruit and slice look deliberate?
+2. **Nasturtium**: do the round leaves read as solid plates with dark veins, not as wheels? **MotherOfThousands** carries a small plant at every notch of every leaf.
+3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
+4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
+
 ## 🔴 DressedForIt, HomeWithIt, NoHurryNoWater (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

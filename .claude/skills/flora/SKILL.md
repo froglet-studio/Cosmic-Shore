@@ -930,6 +930,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **A flower needs its odd part in the outline.** The vanilla's lip hidden in the middle made it a star flower; hung below as a frilled trumpet it was an orchid.
 * **Search the common name AND the trade name, then list the files.** Five plants were drawn before the index showed the game had them (Cocoa, Bramble, CenturyPlant, PassionFlower, BellPepper). Run figure_index.py with every name the plant goes by, and `ls Tools/Build/*_figures.py` before you name a module: copying one in overwrites without a word.
 * **Petals need a third of their width in sky between them.** The game draws prisms fatter than the offline picture, so petals that nearly touch there become one blue sheet (the dog rose, seen with figure_in_game.py). Fruit drawn as open stripes, cut slices and thick single parts came through best.
+* **A leaf known by its veins is solid wedges with dark lines between them, never spokes in a ring.** The nasturtium's leaves were wheels until every wedge was filled and the veins became the gaps.
+* **A coloured bract is one sheet, a leaf is two halves.** Leave the midrib out of anything that is not a green leaf (bougainvillea), or a trio of bracts reads as poison ivy.
+* **A cut fruit sells itself with its slice standing apart.** Slice in front of fruit was a jet engine; fruit above, slice below, was a cucumber at once.
+* **Show the plant from the side that carries its odd part.** A trillium from the side was a sprig of basil; face on it was three and three, and both judges had it.
+* **Search the name written as one word too.** `cobra lily` found nothing; the game's plant is `CobraLily`. Run figure_index.py with `cobra ?lily`, read every line it prints, and `ls Assets/_Prefabs/FloraAndFauna` before drawing.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

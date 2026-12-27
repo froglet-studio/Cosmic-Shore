@@ -21029,6 +21029,118 @@ MonoBehaviour:
     - shelf: CornflowerFlora
       config: Cornflower Flora Time
       id: e5406fdbda49cb2c06d5e5c660283973
+  - Name: Foxtail
+    configs:
+    - shelf: FoxtailFlora
+      config: Foxtail Flora Charge
+      id: 8e4db3de669e252f053408a889d5b94c
+    - shelf: FoxtailFlora
+      config: Foxtail Flora Mass
+      id: 3463d410532f32d301d290d849df6be5
+    - shelf: FoxtailFlora
+      config: Foxtail Flora Space
+      id: 7bdd9f392ca87444760c2b79d878e5d5
+    - shelf: FoxtailFlora
+      config: Foxtail Flora Time
+      id: 48892c4dfd5e27b942e56e9456a974d8
+  - Name: Cucumber
+    configs:
+    - shelf: CucumberFlora
+      config: Cucumber Flora Charge
+      id: c8a1b01e79a466fe616145d82c459209
+    - shelf: CucumberFlora
+      config: Cucumber Flora Mass
+      id: b861731f2267ada1642901357a857b7f
+    - shelf: CucumberFlora
+      config: Cucumber Flora Space
+      id: ea8aa80a9cfcdcb3f66cf75877c7a51a
+    - shelf: CucumberFlora
+      config: Cucumber Flora Time
+      id: 4596ce81cdf51fe3ed15ea85cfacbeee
+  - Name: Nasturtium
+    configs:
+    - shelf: NasturtiumFlora
+      config: Nasturtium Flora Charge
+      id: d98d0c4f5c2dba14e6e125387cbeec24
+    - shelf: NasturtiumFlora
+      config: Nasturtium Flora Mass
+      id: 268a4c6916eb232d063a2256f8f5321a
+    - shelf: NasturtiumFlora
+      config: Nasturtium Flora Space
+      id: b95f4a8b34bd0004f3f7eca6cd0bc6e8
+    - shelf: NasturtiumFlora
+      config: Nasturtium Flora Time
+      id: 3910eebc6d64c322e469df5af39c20b7
+  - Name: MotherOfThousands
+    configs:
+    - shelf: MotherOfThousandsFlora
+      config: MotherOfThousands Flora Charge
+      id: 2cf0c0f6fe468311c78f9d93ed953a8e
+    - shelf: MotherOfThousandsFlora
+      config: MotherOfThousands Flora Mass
+      id: a466e9b017bf98a532a58662e8b3c1ff
+    - shelf: MotherOfThousandsFlora
+      config: MotherOfThousands Flora Space
+      id: d654d33c0c36042700b408cb0b46ffb2
+    - shelf: MotherOfThousandsFlora
+      config: MotherOfThousands Flora Time
+      id: 2a32c609553118bfa6e6d62072fe9d5c
+  - Name: Trillium
+    configs:
+    - shelf: TrilliumFlora
+      config: Trillium Flora Charge
+      id: 492df27e3a917a63d84e875a169c6d2f
+    - shelf: TrilliumFlora
+      config: Trillium Flora Mass
+      id: db290ba343bcfe3ea95a4f3b9418dad9
+    - shelf: TrilliumFlora
+      config: Trillium Flora Space
+      id: 08af2198cacedc5051487d39e2e7bf94
+    - shelf: TrilliumFlora
+      config: Trillium Flora Time
+      id: 180e36e70360a9483483ecda7983ac08
+  - Name: Tamarind
+    configs:
+    - shelf: TamarindFlora
+      config: Tamarind Flora Charge
+      id: 30b21fae2543579b49614138a505a42d
+    - shelf: TamarindFlora
+      config: Tamarind Flora Mass
+      id: 8c782f862bac660313d9baf632fc0320
+    - shelf: TamarindFlora
+      config: Tamarind Flora Space
+      id: dc4f0c3c39c4e9d389e7b5dcb1d47d06
+    - shelf: TamarindFlora
+      config: Tamarind Flora Time
+      id: 360544a567fa85d7eb272cc1a0fac067
+  - Name: Bougainvillea
+    configs:
+    - shelf: BougainvilleaFlora
+      config: Bougainvillea Flora Charge
+      id: d5432a46c3f71bea1208911adf2101b3
+    - shelf: BougainvilleaFlora
+      config: Bougainvillea Flora Mass
+      id: 2fe8a4a657983f702b990b81d53b690f
+    - shelf: BougainvilleaFlora
+      config: Bougainvillea Flora Space
+      id: 6878ba3a934ee2ad767571f9fa89583d
+    - shelf: BougainvilleaFlora
+      config: Bougainvillea Flora Time
+      id: 51982d6a888ac6d9eec8b810ba49557a
+  - Name: Chrysanthemum
+    configs:
+    - shelf: ChrysanthemumFlora
+      config: Chrysanthemum Flora Charge
+      id: 6833942116575edd06c71da081013ce3
+    - shelf: ChrysanthemumFlora
+      config: Chrysanthemum Flora Mass
+      id: 364f7886ce635ed7b5c0a667cd7bb997
+    - shelf: ChrysanthemumFlora
+      config: Chrysanthemum Flora Space
+      id: 5847ed989af1fb79841490a8c92cbcc4
+    - shelf: ChrysanthemumFlora
+      config: Chrysanthemum Flora Time
+      id: 29dc2523997f31d1b5bf922fe2c7a421
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -24092,6 +24204,22 @@ MonoBehaviour:
     Description: "It would like you to think the seat is taken. Each element is its own plant."
   - Species: Cornflower
     Description: "It asks for nothing but somebody else's field. Each element is its own plant."
+  - Species: Foxtail
+    Description: "It nods at everyone who passes and goes home on their socks. Each element is its own plant."
+  - Species: Cucumber
+    Description: "Cool all the way through, whatever the day is doing. Each element is its own plant."
+  - Species: Nasturtium
+    Description: "Water rolls off it like advice. Each element is its own plant."
+  - Species: MotherOfThousands
+    Description: "She never plants anything. She just lets go. Each element is its own plant."
+  - Species: Trillium
+    Description: "It counts to three and stops, well satisfied. Each element is its own plant."
+  - Species: Tamarind
+    Description: "So sour it makes your ears move. Each element is its own plant."
+  - Species: Bougainvillea
+    Description: "All the colour is packaging, and nobody has ever minded. Each element is its own plant."
+  - Species: Chrysanthemum
+    Description: "It waits until everyone else has finished. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
