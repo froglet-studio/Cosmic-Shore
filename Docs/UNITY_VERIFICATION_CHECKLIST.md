@@ -42639,3 +42639,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 20. **They Had to Tie Bacon to Their Feet**: do the skaters read?
 21. **They Went In at One and Came Out of Another**: can you tell the two monsters apart?
 22. **Twelve Pairs Every Single Morning**: do the holes in the shoes read? The stairs are thin.
+
+## 🔴 Thirty-two more small worlds: old tales, giants and famous old books (2026-12-27, `claude/small-worlds-47`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Had Only Done As Far As Her Knees**: can you tell which part of her is still stone?
+2. **It Was Never the Bed That Was Wrong**: does the bed read as a bed?
+3. **The Horse Was Allowed In and He Was Not**: can you find the fly?
+4. **He Put It Down Just for a Minute**: can you find the snake with the plant?
+5. **They Had Been Going the Right Way All Along**: can you follow the way round?
+6. **Somebody Has to Speak for Him**: can you find the boy among the wolves?
+7. **Somebody Had Painted It**: does the face read as a dog, and not as a frog?
+8. **It Goes Down Exactly As Much As He Does**: do the grapes read as out of reach?
+9. **He Tells It to One in Every Three**: does the bird round his neck read?
+10. **It Was Only Looking at Two of Them**: can you find the doll?
+11. **He Had to Do It with Her Shoe**: can you count the seven crowns?
+12. **It Can Talk While It Has Its Tea**: do both of the heads read as heads?
+13. **You Have to Pick One of Them**: do her six necks read as six?
+14. **They Asked If It Could Be the Same Time**: can you find both faces in the bark?
+15. **He Said That It Was Quite Warm**: can you find the swallow from the first camera?
+16. **Somebody Had Said to Leave Him a Seat**: does the chandelier read, or is it too busy from the front?
+17. **They Had Only Got What They Had Got On**: do the three children read as three?
+18. **He Can Hear It Before He Can See It**: does the crocodile read from the first camera, with its head out to one side?
+19. **She Was Only Allowed to Sell Them**: can you find her under the hand?
+20. **He Knew How to Start It**: do the brooms read as walking?
+21. **He Had Got a Cup and He Threw It Away**: can you find the lamp?
+22. **There Was Only the One Vein**: can you follow the vein down to the nail?
+23. **You Must Not Cut Them Off**: can you find the neck that grew two heads?
+24. **Nobody Had Ever Been In to Do It**: do the cows read as watching?
+25. **He Only Goes the One Way**: does the hood read as a hood?
+26. **He Thought That It Was a Roof**: can you find him, tied to its toe?
+27. **It Would Not Be Spring in There**: can you find the corner where it is still winter?
+28. **You Can Look Right Inside It**: does it read as a duck?
+29. **He Had Only Gone to Get an Apple**: can you see the boy through the gap in the barrel?
+30. **It Went Whirr and Then It Stopped**: can you find the real one?
+31. **They Would Not Come Off**: can you see her above her dress?
+32. **It Took a Minute for It to Get Used to the Light**: does the gold headdress read, with the core for its face?
