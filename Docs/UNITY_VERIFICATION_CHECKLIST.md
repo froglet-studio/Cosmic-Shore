@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 There Is Somebody in the Dip, Do Not Touch the Cake Yet, It Was a Letter Before It Was a Boat, He Is Going to Ask for the Blue One, They Have Told Everybody It Was the Moon, It Is for a Mrs. Allardyce (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is Somebody in the Dip, Do Not Touch the Cake Yet, It Was a Letter Before It Was a Boat, He Is Going to Ask for the Blue One, They Have Told Everybody It Was the Moon, It Is for a Mrs. Allardyce". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is Somebody in the Dip**: Down the dip on tiptoe, over the cold feet, and do not wake the sea.
+2. **Do Not Touch the Cake Yet**: Out through a daisy and in through a leaf, and once round under the cake.
+3. **It Was a Letter Before It Was a Boat**: Read down one side and up the other, and tell nobody what it says.
+4. **He Is Going to Ask for the Blue One**: Along the wet edge of the paint, and past the face, and do not squeak.
+5. **They Have Told Everybody It Was the Moon**: Round the peaches, up past the cat, and out by the funnel.
+6. **It Is for a Mrs. Allardyce**: Down the chute with the next one, and look for anything with your name on.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Somebody Is Coming With Soup, Please Follow the Spots, Nobody Has Ever Moved the Papers, It Is All Water, If You Think About It, She Said That She Had Left It by the Taps, It Says Not Until Friday (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Somebody Is Coming With Soup, Please Follow the Spots, Nobody Has Ever Moved the Papers, It Is All Water, If You Think About It, She Said That She Had Left It by the Taps, It Says Not Until Friday". Never run in Unity. Toy Box, Cell Selector.

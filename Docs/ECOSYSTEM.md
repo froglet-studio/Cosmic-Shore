@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There Is Somebody in the Dip, Do Not Touch the Cake Yet, It Was a Letter Before It Was a Boat, He Is Going to Ask for the Blue One, They Have Told Everybody It Was the Moon, It Is for a Mrs. Allardyce** (2026-12-25), six cells:
+
+- **There Is Somebody in the Dip**: It is all white hills and they are warm. A long way off there is a noise like the sea and it is a dad. Somebody small has come down the middle with cold feet. The village has moved over, again.
+- **Do Not Touch the Cake Yet**: The sky is paper and it has been cut out with very small scissors. There is a daisy of light on the church. A cake is up there, and it is somebody else's. They have been told that they can have the crumbs.
+- **It Was a Letter Before It Was a Boat**: It says Dear on one side and it says Yours on the other. It is getting a bit soft at the bottom. They have hung the washing across the fold. Everybody has read the middle bit and nobody has said anything.
+- **He Is Going to Ask for the Blue One**: It is all red, and very tight, and there is a squeak every time that anybody walks about. They can see his face through the wall. He has got his hand out. They have painted it blue as fast as they can on this side.
+- **They Have Told Everybody It Was the Moon**: It is beans all the way up and one of peaches. There is a rope ladder, and a cat. It has been going up since Easter and there is still a bit of string on it. She has got her hand on the window. It looks a lot like Leeds.
+- **It Is for a Mrs. Allardyce**: They come down the wall like snow. There is one with a stamp from a country that has stopped. The town has read them all, and written back, just in case. She has had eleven offers of marriage, and one was from the vet.
+
 **Somebody Is Coming With Soup, Please Follow the Spots, Nobody Has Ever Moved the Papers, It Is All Water, If You Think About It, She Said That She Had Left It by the Taps, It Says Not Until Friday** (2026-12-25), six cells:
 
 - **Somebody Is Coming With Soup**: It is all bright and it is all bent. There is a face in the sky and it is the wrong way up and it has got a very big nose. They have learned to do the shopping between mouthfuls.
