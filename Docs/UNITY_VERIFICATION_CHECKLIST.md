@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 There Is a Man With a Board, Do Not Tell It the One About the Vicar, Two Hours, It Says, Quite Clearly, It Is Only Stopping Till Morning, It Will Not Put Its Face In, Mirror, Signal, Then Thunder (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is a Man With a Board, Do Not Tell It the One About the Vicar, Two Hours, It Says, Quite Clearly, It Is Only Stopping Till Morning, It Will Not Put Its Face In, Mirror, Signal, Then Thunder". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is a Man With a Board**: Fly up the queue of comets, past the man with the board, and dive down the hole.
+2. **Do Not Tell It the One About the Vicar**: Circle up the terraces between the cheeks to the cork, very quietly.
+3. **Two Hours, It Says, Quite Clearly**: Fly along inside the curl of the wave, and out past the boot and the sign.
+4. **It Is Only Stopping Till Morning**: Fly along the train of the night from the bus door, under its cloak, and up over its shoulder.
+5. **It Will Not Put Its Face In**: Fly the length of the empty pool under the glass roof, and round the sea at the far end.
+6. **Mirror, Signal, Then Thunder**: Get on to the roundabout, go round with it, and be picked up as far as the bandstand.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 They Are Having a Go at Sitting, It Has Got One Arm In, It Is Mostly Badgers, He Says He Has Got Some Soup On, Go Round Again, You Were Too Slow, It Is in the Way of the Piano (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Are Having a Go at Sitting, It Has Got One Arm In, It Is Mostly Badgers, He Says He Has Got Some Soup On, Go Round Again, You Were Too Slow, It Is in the Way of the Piano". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There Is a Man With a Board, Do Not Tell It the One About the Vicar, Two Hours, It Says, Quite Clearly, It Is Only Stopping Till Morning, It Will Not Put Its Face In, Mirror, Signal, Then Thunder** (2026-12-25), six cells:
+
+- **There Is a Man With a Board**: They have dug up the Milky Way to look for a leak. It is down to one lane. There is a man with a board that says stop on one side, and eleven hundred comets waiting behind him with their engines on. He goes for his tea at four. The hole goes down a long way and you can see tomorrow in it.
+- **Do Not Tell It the One About the Vicar**: They have put a cork in the volcano. It is a very good cork. Everybody goes about in their socks and nobody is to make it laugh. It has gone quite round in the cheeks. There is a boy on the third terrace who has just thought of something.
+- **Two Hours, It Says, Quite Clearly**: The tide has been clamped. It said two hours on the sign and it had been in since ten past nine. There is a big yellow boot on the front wave and a ticket stuck on it. It is trying to look as though it is not the sea. The man is writing down its number, which is very long.
+- **It Is Only Stopping Till Morning**: The night comes on the last bus. It gets down backwards, because there is such a lot of it. It has a suitcase, and an owl under one arm. The driver has to help with the end of it, which has caught in the door. It is only stopping till morning.
+- **It Will Not Put Its Face In**: The sea is learning to swim. It goes to the baths on a Tuesday in a rubber hat and two armbands. It is all up at the shallow end holding on to the rail, and there is no water in the pool except for it. The lady on the side has got a pole and a whistle. It will not put its face in.
+- **Mirror, Signal, Then Thunder**: The storm is having its first lesson. It has got an L on the front and an L on the back and the instructor has both feet on the brake. It went round the roundabout nine times and picked up a bandstand. Mirror, says the instructor, signal, and only then thunder.
+
 **They Are Having a Go at Sitting, It Has Got One Arm In, It Is Mostly Badgers, He Says He Has Got Some Soup On, Go Round Again, You Were Too Slow, It Is in the Way of the Piano** (2026-12-25), six cells:
 
 - **They Are Having a Go at Sitting**: Today the chairs are sitting on the people. It was only fair. There is a hall with four hundred folk on their hands and knees in rows, and a chair on every one, with its legs crossed. The piano has a man each. It is a very long concert and somebody at the back has got cramp.
