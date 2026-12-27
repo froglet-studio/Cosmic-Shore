@@ -6014,6 +6014,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 1a60b433f06091096defe76210c22a51, type: 2}
     - {fileID: 11400000, guid: 2560c55f89a5d1fc04b83421387b21a2, type: 2}
     - {fileID: 11400000, guid: 86407d77ea988706636cda753b43c567, type: 2}
+  - Name: SaltLattice
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0cb665fae5c199f092f6937bc3619fc4, type: 2}
+    - {fileID: 11400000, guid: 3eecad9d1204a1bf06cb645394922c9e, type: 2}
+    - {fileID: 11400000, guid: cc27024dfc35eeb0a94901f4dfdc5165, type: 2}
+    - {fileID: 11400000, guid: 0f8ca8793f3dad52d5bdd7373a0af1e1, type: 2}
+  - Name: RolledNet
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7e01d6534281d4bde293cea19381b68c, type: 2}
+    - {fileID: 11400000, guid: 9e53b79f695b805b207f9b6a54888b2f, type: 2}
+    - {fileID: 11400000, guid: 3b5592d7c0bbff948e2c8df01f3d0c3e, type: 2}
+    - {fileID: 11400000, guid: 9016a1b0b501b918d9b3a95b4b91ee44, type: 2}
+  - Name: InnerEar
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4634be32253ebe379ad7a99f74a3e774, type: 2}
+    - {fileID: 11400000, guid: fd22e0f2de74c9f5926db2aff88ded69, type: 2}
+    - {fileID: 11400000, guid: 7161bad1e70b829662dd79f94c2094dc, type: 2}
+    - {fileID: 11400000, guid: 372a7048f7e622c042b6dd8369181f15, type: 2}
+  - Name: SplitGround
+    ElementConfigs:
+    - {fileID: 11400000, guid: 13f9310e635a7bc88e5e1744a6e3f236, type: 2}
+    - {fileID: 11400000, guid: 50f3da4d200cc1db0a1d61a3fdaff4a4, type: 2}
+    - {fileID: 11400000, guid: 2accf2e1e559ad3127e8b7e14d0f353d, type: 2}
+    - {fileID: 11400000, guid: ef290689e78876f58d90a6da9df180fd, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8051,6 +8075,14 @@ MonoBehaviour:
     Description: "Keep two arms' lengths between you. Each element is its own plant."
   - Species: WindShadow
     Description: "You would never know there was a wind, from in here. Each element is its own plant."
+  - Species: SaltLattice
+    Description: "Everybody has exactly six neighbours and nobody minds. Each element is its own plant."
+  - Species: RolledNet
+    Description: "It is only a pencil line with ideas. Each element is its own plant."
+  - Species: InnerEar
+    Description: "It knows which way is up, and it will not tell you. Each element is its own plant."
+  - Species: SplitGround
+    Description: "It took one second, after ten thousand years of nothing. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

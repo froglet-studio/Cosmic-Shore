@@ -884,6 +884,7 @@ Each of these was wrong in the first picture and right after the change named.
 * **Mirror halves with the same random seed.** The two lungs use the same throws, so one side mirrors the other and neither comes out bare.
 * **Use the real curve.** The planet's loops drawn by eye did not leave the poles. The true field line (r = L sin squared) did, and both judges said magnetosphere, sure 3 of 3.
 * **Judge only pictures you have opened.** Two judges were once sent to files that had not been written, and rightly gave no guess.
+* **Pick subjects with one famous picture.** A fault, a nanotube, salt and the inner ear were all named at sure 3 of 3 by both judges, first drawing or second. If a schoolbook has one agreed picture of a thing, draw that picture.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
