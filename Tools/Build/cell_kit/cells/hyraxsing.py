@@ -17,7 +17,7 @@ SEED = 1546
 NAME = "He Would Like to Do Another One"
 DESCRIPTION = "He's about the size of a loaf and he looks like something you'd find behind the sofa, and his nearest relation's an elephant. Nobody's told the elephant. And he gets up on a rock at night and he sings. It starts off as a squeak, like somebody opening a cupboard, and it does that for a bit, and then there's a snort, and then there's a sort of a wail, and it goes on for five minutes, and it gets louder all the way, because that's how you do it, you save the best bit. He's telling them how big he is and how old he is and that he's got a bad shoulder. It's all in there. And they've studied it, and it's got sentences. And everybody who's camping there has got the pillow over their head. He's stopped. It's gone very quiet. He's only turning over the page."
 SUBJECT = "A rock hyrax singing, its whole face with its mouth open."
-PARTS = {"nucleus": "Bronchi", "membrane": "Deeptime", "cytoplasm": ("Tooth", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Deeptime", "cytoplasm": ("Tooth", "even"), "sky": "Cellos"}
 ORIGIN = {
     "maker": "living rock hyraxes, and a rock to stand on",
     "today": "somebody with all the verses",

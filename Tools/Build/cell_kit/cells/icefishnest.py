@@ -17,7 +17,7 @@ SEED = 1383
 NAME = "They Were Only Looking for the Bottom"
 DESCRIPTION = "There was a ship in the Weddell Sea, dragging a camera along behind it half a mile down, to see what the bottom was like. They saw a nest. It was a ring of small stones, with a fish sitting on it, a see-through one, with no colour in its blood. Then they saw another one. Somebody went to get a cup of tea, and came back, and it was still going on. They went on all night. They were as regular as a tea tray, a yard across, every one with a fish in it minding seventeen hundred eggs. It went on for a hundred and fifty miles. There are sixty million. The seals had known about it all along, that's why they always went there. Nobody had thought of asking what for."
 SUBJECT = "The breeding colony of Jonah's icefish on the floor of the Weddell Sea, sixty million nests, one of them guarded by a fish."
-PARTS = {"nucleus": "Pollen", "membrane": "Crazing", "cytoplasm": ("Hatchery", "even"), "sky": "Icecave"}
+PARTS = {"nucleus": "Pollen", "membrane": "Crazing", "cytoplasm": ("Hatchery", "even"), "sky": "Rookery"}
 ORIGIN = {
     "maker": "living icefish, and a sea bed where the water is a bit warmer",
     "today": "a fish with clear blood that stays with its eggs",

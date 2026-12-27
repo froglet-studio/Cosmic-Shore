@@ -430,6 +430,18 @@ SKIES.update({
     "Teapots": {**OUT, "_StandKind": 48.0, "_StandCount": 8.0, "_StandTall": 0.56, "_StandWarm": 0.7, "_StandLamps": 0.9, "_StandFull": 1.0},
     "Skeps": {**OUT, "_StandKind": 49.0, "_StandCount": 8.0, "_StandTall": 0.46, "_StandWarm": 1.0, "_StandLamps": 0.9, "_StandFull": 0.9},
     "Headstones": {**OUT, "_StandKind": 50.0, "_StandCount": 13.0, "_StandTall": 0.36, "_StandWarm": 0.1, "_StandLamps": 0.9, "_StandFull": 1.0},
+    "Catwatch": {**OUT, "_StandKind": 51.0, "_StandCount": 11.0, "_StandTall": 0.52, "_StandWarm": 0.8, "_StandLamps": 1.1, "_StandFull": 0.9},
+    "Rookery": {**OUT, "_StandKind": 52.0, "_StandCount": 13.0, "_StandTall": 0.50, "_StandWarm": 0.0, "_StandLamps": 0.8, "_StandFull": 1.0},
+    "Sentries": {**OUT, "_StandKind": 53.0, "_StandCount": 11.0, "_StandTall": 0.56, "_StandWarm": 1.0, "_StandLamps": 0.8, "_StandFull": 0.9},
+    "Herons": {**OUT, "_StandKind": 54.0, "_StandCount": 8.0, "_StandTall": 0.62, "_StandWarm": 0.3, "_StandLamps": 0.8, "_StandFull": 0.9, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Snowmen": {**OUT, "_StandKind": 55.0, "_StandCount": 9.0, "_StandTall": 0.54, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Jackolanterns": {**OUT, "_StandKind": 56.0, "_StandCount": 9.0, "_StandTall": 0.50, "_StandWarm": 1.0, "_StandLamps": 1.1, "_StandFull": 1.0, "_StandGlow": 0.5},
+    "Laboratory": {**OUT, "_StandKind": 57.0, "_StandCount": 10.0, "_StandTall": 0.60, "_StandWarm": 0.2, "_StandLamps": 1.0, "_StandFull": 1.0, "_StarBrightness": 0.2},
+    "Cellos": {**OUT, "_StandKind": 58.0, "_StandCount": 11.0, "_StandTall": 0.70, "_StandWarm": 0.9, "_StandLamps": 0.8, "_StandFull": 1.0},
+    "Tuskers": {**OUT, "_StandKind": 59.0, "_StandCount": 7.0, "_StandTall": 0.56, "_StandWarm": 0.9, "_StandLamps": 0.7, "_StandFull": 0.9},
+    "Tulips": {**OUT, "_StandKind": 60.0, "_StandCount": 15.0, "_StandTall": 0.58, "_StandWarm": 0.7, "_StandLamps": 0.8, "_StandFull": 1.0},
+    "Stalagmites": {**OUT, "_StandKind": 61.0, "_StandCount": 10.0, "_StandTall": 0.80, "_StandWarm": 0.4, "_StandLamps": 0.9, "_StandFull": 1.0, "_StarBrightness": 0.05},
 })
 
 

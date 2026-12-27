@@ -17,7 +17,7 @@ SEED = 1514
 NAME = "It Is Not Speaking to Anybody"
 DESCRIPTION = "It had been down a chimney. So there was nothing for it but the sink, and it took two people and one of them had to have a plaster. And now it's in the towel. It's the good towel. It's wound round and round with just the face sticking out at the top, and it turns out that there's hardly any owl. It was all feathers. There's a thing like a wet sock with two enormous eyes in it. It isn't blinking. It's looking at the one with the plaster, and then its head goes round, slowly, and it looks at the other one, and the rest of it hasn't moved. There's one foot out of the side, and it's holding on to a flannel. They've put it by the boiler. It'll be dry about ten. And it'll have a shake and be three times the size, and nobody is ever to bring it up."
 SUBJECT = "An owl wrapped in a towel after a bath."
-PARTS = {"nucleus": "Bud", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Bud", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Catwatch"}
 ORIGIN = {
     "maker": "a living owl, and a towel that was clean",
     "today": "two people, and one of them has a plaster",
