@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**You Have to Sit in the Trousers, Nobody Here Ordered These, There Is Half an Hour of Play** (2026-12-25), three cells:
+
+- **You Have to Sit in the Trousers**: A ship on the rocks in a storm and people on top of a purple cliff who have got a rope to its mast. Somebody is coming along the rope over the waves in an orange ring with trousers sewn into it, and the others are waiting on the deck
+- **Nobody Here Ordered These**: A beach that is up to its knees in oranges, the morning after a cargo ship lost forty boxes of them. The boxes are lying open along the shore, the ship is on its side, and the whole village is out with wheelbarrows and buckets
+- **There Is Half an Hour of Play**: A game of cricket on an orange bank of sand that comes up in the middle of the sea once a year. There is a striped tent, a tea table and a scoreboard, and all the boats that the teams came in are sitting on the sand
+
 **They Are Still Looking for Land, One More Layer, It Is Quicker by River** (2026-12-25), three cells:
 
 - **They Are Still Looking for Land**: The carved wooden ladies, sailors and beasts off the fronts of old sailing ships, saved from the wrecks and set up on their own bows round one sea, all leaning out at once. The biggest is a woman in a cyan dress with one arm out

@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 You Have to Sit in the Trousers, Nobody Here Ordered These, There Is Half an Hour of Play (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Have to Sit in the Trousers, Nobody Here Ordered These, There Is Half an Hour of Play". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Have to Sit in the Trousers**: Fly out along the rope to the ship, go round the mast, and come back in with the next one
+2. **Nobody Here Ordered These**: Fly in low with the waves, along the beach through the people, and into one of the boxes
+3. **There Is Half an Hour of Play**: Fly in with the ball, past the batsman and the wicket, and then out to where it has begun to get wet
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Are Still Looking for Land, One More Layer, It Is Quicker by River (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Are Still Looking for Land, One More Layer, It Is Quicker by River". Never run in Unity. Toy Box, Cell Selector.
