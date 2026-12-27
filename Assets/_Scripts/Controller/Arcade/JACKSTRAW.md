@@ -230,6 +230,7 @@ Legendary, 300 s matches (or to the target), one match a rung, strikes a seat a 
 | Candidate | Seed | I1 | I2 | I3 | I4 | mean | composite | petals | ended | note |
 |---|---|---|---|---|---|---|---|---|---|---|
 | shipped | 1 | 1.46 | 0.35 | 0.55 | 0.45 | 0.70 | 0.876 | 0.28 | 1 of 4 |  |
+| aiRunOutDistance 80 | 1 | 0.20 | 0.89 | 0.35 | 1.20 | 0.66 | 0.761 | 0.51 | 1 of 4 | dropped: below shipped on this seed |
 <!-- jackstraw-campaign:end -->
 
 **To continue** (with the three `DOTNET_` variables above on a 16 GB machine, one worker; or more workers on a bigger one):
