@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Wants Another Inch Off the Bottom, To Me, To You, No, to Me, Hold That Till They Come Back, That Is Quite Dark Enough, Thank You, Please Do Not Fill the Exhibits, Sit Still, I Am Nearly at the Sea** (2026-12-25), six cells:
+
+- **It Wants Another Inch Off the Bottom**: The sky was dragging in the sea, so it is having its hem taken up. Dressmakers kneel all round the horizon with pins in their mouths, and the lighthouse is the pin cushion. One stretch has not been stitched yet, and it still has seaweed on it. They have told the sky to stand still.
+- **To Me, To You, No, to Me**: Somebody has bought the moon, and it is stuck on the stairs between the second floor and the third. They have taken the banister off, and a wall. The tide comes in at the bottom of the house. The people upstairs climb over it to go to work, and there is a cow on it that nobody mentioned.
+- **Hold That Till They Come Back**: A department store with the lights out, when the window people get down. They have stood there all day with one hand out. They try on the hats from the other window, and there is a slow dance on the escalators, because of the knees. The cleaner has never said anything.
+- **That Is Quite Dark Enough, Thank You**: Night comes out of a tap at the end of the valley, at about four in the winter. It fills the street first and then it is up to the bedroom windows, and the stars come out with it and have to be fished out of the drains. Some people have a boat. The man in waders has the key.
+- **Please Do Not Fill the Exhibits**: A museum of holes, with each one on its own stand. There is a rabbit's, one from a doughnut, a well with the bucket still on it, and one that a boy dug at the beach until he got as far as the water. There is one that nobody can explain, with a draught. You can go into the big one.
+- **Sit Still, I Am Nearly at the Sea**: A woman on a hill is plaiting three rivers, and they will not keep still. The boats go over and under, a bridge got plaited in at about lunchtime, and one man fishing has been in three counties since breakfast. She has a ribbon ready, the length of a town. The ends are split where it gets to the sand.
+
 **That Bit Is Fragile, It Has Got Birds In, Do Not Everybody Come to This Side, Wish You Were Here, Where Is the Tin Opener, I Believe It Has Stopped, Sit Up Straight and Think of Snow, It Was Not in That One Either** (2026-12-25), six cells:
 
 - **That Bit Is Fragile, It Has Got Birds In**: The world is being taken away by removal men, up a ramp and into a lorry. They have done the hills, the lake is in tea chests and the woods are rolled up in a blanket. One of them is carrying a waterfall and wishes he had gone first. There is a lady who is going to sit on the last hill until it is time.

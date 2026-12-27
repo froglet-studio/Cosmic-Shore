@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Wants Another Inch Off the Bottom, To Me, To You, No, to Me, Hold That Till They Come Back, That Is Quite Dark Enough, Thank You, Please Do Not Fill the Exhibits, Sit Still, I Am Nearly at the Sea (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Wants Another Inch Off the Bottom, To Me, To You, No, to Me, Hold That Till They Come Back, That Is Quite Dark Enough, Thank You, Please Do Not Fill the Exhibits, Sit Still, I Am Nearly at the Sea". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Wants Another Inch Off the Bottom**: Fly along inside the fold of the hem, over the pins, and out where it has not been stitched.
+2. **To Me, To You, No, to Me**: Fly up the stairs, squeeze round the side of the moon, and out by the skylight.
+3. **Hold That Till They Come Back**: Fly in through the window, up the middle between the escalators, and out at the top.
+4. **That Is Quite Dark Enough, Thank You**: Fly along the street at the bottom, under the top of the dark, and up past the tap into the light.
+5. **Please Do Not Fill the Exhibits**: Fly along between the stands and into the big hole at the end, and mind the worm.
+6. **Sit Still, I Am Nearly at the Sea**: Fly along with the boats, over and under, and out through the bow.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 That Bit Is Fragile, It Has Got Birds In, Do Not Everybody Come to This Side, Wish You Were Here, Where Is the Tin Opener, I Believe It Has Stopped, Sit Up Straight and Think of Snow, It Was Not in That One Either (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "That Bit Is Fragile, It Has Got Birds In, Do Not Everybody Come to This Side, Wish You Were Here, Where Is the Tin Opener, I Believe It Has Stopped, Sit Up Straight and Think of Snow, It Was Not in That One Either". Never run in Unity. Toy Box, Cell Selector.
