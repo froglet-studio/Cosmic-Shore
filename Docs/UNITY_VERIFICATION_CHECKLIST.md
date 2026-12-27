@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Can Somebody Hold This While I Tie My Lace, That Is Not Us, That Is the Rain, Not Yet, You Will Not Need the Shoes, It Has Been About to Since March, That Was Never Yours (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Can Somebody Hold This While I Tie My Lace, That Is Not Us, That Is the Rain, Not Yet, You Will Not Need the Shoes, It Has Been About to Since March, That Was Never Yours". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Can Somebody Hold This While I Tie My Lace**: Go the way she is walking, over the slats, up through dusk and round the top, and under her feet without a word.
+2. **That Is Not Us, That Is the Rain**: Keep under the skin and listen for the gaps. When it stops, that is not the end, that is a rest.
+3. **Not Yet**: In through the split, along behind the leaves without touching the ribbons, and down round the root to the very end.
+4. **You Will Not Need the Shoes**: In at the open end, round with the caterpillar from its hat to its last shoe, and out before it starts again at the top of the list.
+5. **It Has Been About to Since March**: Down the street with the lamps on your left, up the wall, along the ceiling, and through the edge while it is thinking.
+6. **That Was Never Yours**: Go round with the wind and read the labels. If one of them is yours, it would rather you said.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Not You, It Is the Sky, He Is Still on Saturn, We Were in Kansas on Tuesday, It Is Nearly Twelve, Hold Your Cups, Shoes Off, and No Pointing, Do Not Start, You Will Set Us All Off (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Not You, It Is the Sky, He Is Still on Saturn, We Were in Kansas on Tuesday, It Is Nearly Twelve, Hold Your Cups, Shoes Off, and No Pointing, Do Not Start, You Will Set Us All Off". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Can Somebody Hold This While I Tie My Lace, That Is Not Us, That Is the Rain, Not Yet, You Will Not Need the Shoes, It Has Been About to Since March, That Was Never Yours** (2026-12-25), six cells:
+
+- **Can Somebody Hold This While I Tie My Lace**: It is only a slow walk but it is every day. Can somebody hold this while I tie my lace, she says, and it was dusk for a week.
+- **That Is Not Us, That Is the Rain**: They were going to have a rest. That is not us, that is the rain, says the drummer, and after a minute they join in.
+- **Not Yet**: There are nine hundred leaves in tissue paper and one very long root. Not yet, says somebody with his ear on the wall, and they all sit down again.
+- **You Will Not Need the Shoes**: It has got a list and forty two shoes. You will not need the shoes, says somebody who has been, and it packs four, to be safe.
+- **It Has Been About to Since March**: There is a baker and a bank and a very low ceiling. It has been about to since March, says the baker, and he has stopped looking up.
+- **That Was Never Yours**: There is a gate for a farm in Devon and somebody's hat from 1962. That was never yours, says the wind, and takes it off the hook.
+
 **It Is Not You, It Is the Sky, He Is Still on Saturn, We Were in Kansas on Tuesday, It Is Nearly Twelve, Hold Your Cups, Shoes Off, and No Pointing, Do Not Start, You Will Set Us All Off** (2026-12-25), six cells:
 
 - **It Is Not You, It Is the Sky**: There is a sky inside the sky, and another inside that. It is not you, it is the sky, says the guide, and hands round the handkerchiefs.
