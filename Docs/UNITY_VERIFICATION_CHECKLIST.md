@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 He Was Up Every Two Hours With It, There Was No Stamp on It, He Always Has the Same Ones, They Have Only Found the Half, She Has Found Out About the Hose, It Has Kept to Its Lane All the Way, They Had Only Gone Out for a Lamp, He Uses a Whole Tube, There Is Always Somebody Doing an Extension, The Match Has Been Put Back to Never (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **He Was Up Every Two Hours With It**: does it read as a bear cub, and do you see the bottle and the guitar?
+2. **There Was No Stamp on It**: does it read as a snake, and do you see that it has come through a letterbox?
+3. **He Always Has the Same Ones**: does it read as a gull, and do you see the bag of crisps?
+4. **They Have Only Found the Half**: does it read as a dog, and do you see that the ring is socks?
+5. **She Has Found Out About the Hose**: does it read as an elephant, and do you see the bath?
+6. **It Has Kept to Its Lane All the Way**: does it read as an emu, and do you see the road and the cars?
+7. **They Had Only Gone Out for a Lamp**: does it read as a camel, and do you see that it is in a car?
+8. **He Uses a Whole Tube**: does it read as a hippo, and do you see the brush?
+9. **There Is Always Somebody Doing an Extension**: do they read as parrots, and do you see that the ring is a nest?
+10. **The Match Has Been Put Back to Never**: does it read as a badger, and do you find the holes in the pitch?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Is Not Even for Itself, Somebody Threw It and It Never Came Back, He Will Only Be Little, They Said, There Is Only the One Biscuit, I Would Not Use That One, Said Nobody, It Has Asked for Quiet From the Violins, He Knew When to Stop, Which Is the Hard Part, They Did Not Like to Beep, It Did Not Think Much of the Trees, She Said Stay, So It Brought the Chair (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

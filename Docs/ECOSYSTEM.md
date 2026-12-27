@@ -18041,6 +18041,21 @@ And ten more, from a cat who steals gloves to a dog who brought its chair:
 
 They ask for a washing line of odd gloves, a beach, a plastic bag as big as the world, a race track, a golf course, a round piano, a sheet of paper with a fan of paint on it, the front of a car, a shop full of plastic trees, and a high street.
 
+And ten more, from a polar bear cub with a bottle to a badger on a football pitch:
+
+- **He Was Up Every Two Hours With It**: a polar bear cub sitting round the core with a bottle at its mouth, and its keeper beside it with a guitar.
+- **There Was No Stamp on It**: a snake that has come through a letterbox and gone twice round the core, with letters flying about.
+- **He Always Has the Same Ones**: a gull walking out of a shop over the core with a bag of crisps in its bill, and the doors open.
+- **They Have Only Found the Half**: a big dog sitting behind an X-ray picture, with the core for its stomach and a ring of socks all round it.
+- **She Has Found Out About the Hose**: a baby elephant standing in a tin bath with a foot near the hose, and the water going over everybody.
+- **It Has Kept to Its Lane All the Way**: an emu running over the core down a motorway, with cars queueing behind it.
+- **They Had Only Gone Out for a Lamp**: the side of a small car with the core for its door, and a camel sticking up out of the roof.
+- **He Uses a Whole Tube**: a hippo with its mouth wide open round the core, and a keeper doing its teeth with a yard brush.
+- **There Is Always Somebody Doing an Extension**: a nest of sticks as big as a block of flats round the core, with green parrots looking out of nine doors.
+- **The Match Has Been Put Back to Never**: a badger standing over the core on a football pitch that it has been digging up, with the goal behind.
+
+They ask for a bottle as big as a bear, a front door, a corner shop, an X-ray on a light box, a tin bath, a motorway, a small car, the inside of a hippo's mouth, a block of flats made of sticks, and a football pitch with holes in it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
