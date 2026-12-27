@@ -504,6 +504,17 @@ SKIES.update({
     "Errantry": {**OUT, "_StandKind": 113.0, "_StandCount": 7, "_StandTall": 0.66, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Seamstress": {**OUT, "_StandKind": 114.0, "_StandCount": 7, "_StandTall": 0.54, "_StandWarm": 0.9, "_StandLamps": 1.0, "_StandFull": 0.9},
     "Moosemorning": {**OUT, "_StandKind": 115.0, "_StandCount": 7, "_StandTall": 0.60, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Listening": {**OUT, "_StandKind": 116.0, "_StandCount": 7, "_StandTall": 0.64, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Borrowedcow": {**OUT, "_StandKind": 117.0, "_StandCount": 6, "_StandTall": 0.66, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Soot": {**OUT, "_StandKind": 118.0, "_StandCount": 7, "_StandTall": 0.66, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Untildark": {**OUT, "_StandKind": 119.0, "_StandCount": 7, "_StandTall": 0.70, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Reedtip": {**OUT, "_StandKind": 120.0, "_StandCount": 7, "_StandTall": 0.62, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 0.9, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Notseenyou": {**OUT, "_StandKind": 121.0, "_StandCount": 6, "_StandTall": 0.62, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Backwards": {**OUT, "_StandKind": 122.0, "_StandCount": 7, "_StandTall": 0.62, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Onlybit": {**OUT, "_StandKind": 123.0, "_StandCount": 7, "_StandTall": 0.66, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Nurserywindow": {**OUT, "_StandKind": 124.0, "_StandCount": 7, "_StandTall": 0.60, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Veryloud": {**OUT, "_StandKind": 125.0, "_StandCount": 7, "_StandTall": 0.62, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 0.9},
 })
 
 

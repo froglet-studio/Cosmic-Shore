@@ -1038,6 +1038,26 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Ploughing | grains and tractors | Grain, one in 4 a Traction |
 | Firstouting | petals and prams | Petal, one in 4 a Babycarriage |
 | Threewishes | sparks and magic lamps | Spark, one in 4 a Genielamp |
+| Bullseye | darts and archers | Dart, one in 4 a Archer |
+| Fore | dust and golfers | Grain, one in 4 a Golfswing |
+| Northbyabit | leaves and weathercocks | Leaf, one in 4 a Weathercock |
+| Upstairswindows | confetti and people on stilts | Confetti, one in 4 a Stiltwalker |
+| Rutting | leaves and great stags | Leaf, one in 4 a Greatstag |
+| Sunworship | petals and lemurs | Petal, one in 4 a Ringtail |
+| Antsforsupper | dust and anteaters | Grain, one in 4 a Anteater |
+| Showingoff | feathers and peacocks | Feather, one in 4 a Peacocktail |
+| Offthecliff | darts and hang gliders | Dart, one in 4 a Hangglider |
+| Stiffbreeze | drops and windsurfers | Drop, one in 4 a Sailboard |
+| Sundayclub | petals and penny farthings | Petal, one in 4 a Pennyfarthing |
+| Goingup | bricks and tower cranes | Brick, one in 5 a Towercrane |
+| Onthestoop | snow and rocking chairs | Snowflake, one in 4 a Rockingchair |
+| Concerto | notes and grand pianos | Note, one in 4 a Openpiano |
+| Candlelit | sparks and candlesticks | Spark, one in 4 a Candelabra |
+| Fourlegsatdawn | dust and sphinxes | Grain, one in 4 a Riddler |
+| Blurryphotograph | snow and something large | Snowflake, one in 4 a Bigfoot |
+| Halfabeatbehind | confetti and drummers | Confetti, one in 4 a Drummerboy |
+| Nonet | stars and trapeze artists | Star, one in 4 a Trapeze |
+| Roadworks | splinters and diggers | Splinter, one in 4 a Backhoe |
 | Walkies | leaves and dachshunds | Leaf, one in 4 a Dachshund |
 | Trunkcall | dust and elephants | Grain, one in 4 a Elephant |
 | Longago | spores and dinosaurs | Spore, one in 4 a Dinosaur |
@@ -1284,6 +1304,16 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Errantry | knights, going somewhere on horses | castles, dragons, horses, quests |
 | Seamstress | sewing machines, half way along a seam | thread, cloth, quilts, workshops |
 | Moosemorning | moose, up to their knees in the morning | the north, antlers, marshes, frost |
+| Listening | unicorns, stopping to listen | magic, horses, spirals, glades |
+| Borrowedcow | flying saucers, each borrowing a cow | cows, fields, planets, the unlikely |
+| Soot | chimney sweeps up on the ridge | roofs, towns, smoke, stoves |
+| Untildark | bats hanging about until dark | caves, fruit, night, things that hang |
+| Reedtip | dragonflies on the ends of reeds, over water | ponds, wings, insects, marshes |
+| Notseenyou | rhinoceroses, who have not seen you | armour, horns, dust, hot places |
+| Backwards | skaters, going backwards on purpose | ice, snow, sliding, scarves |
+| Onlybit | mountain goats, each on the only bit there was | cliffs, rocks, ledges, balance |
+| Nurserywindow | rocking horses, going, with nobody on them | toys, children, dolls, bedtime |
+| Veryloud | heralds, about to be very loud | kings, castles, bands, flags |
 | Blackboard | sums and drawings in chalk | puzzles, physics, chance |
 | Blueprint | a drawing office's sheet | inventions, bridges, machines, anything about to be built |
 | Circuitboard | tracks, pads and chips | computers, tape, telephones, rules that run by themselves |
@@ -1319,7 +1349,7 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A long chain of `else if` in a shader breaks without a word.** Each one is an `if` inside an `else`. With 86 outlines in one chain every sky from the
   78th on came out blank and washed over in the game, though it compiled and the offline pictures were right. The outlines now stand sixteen to a function
   (`standPart0` on); when the last is full, start another, 2026-12-27.
-- **A row along the horizon names the country.** A hundred and sixteen outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
+- **A row along the horizon names the country.** A hundred and twenty-six outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
   a far one. An outline is read at once, from any distance, through prisms and a line wall, and says where the cell is without taking room from it. The best
   value of anything in the sky so far. To draw another, add its shape to the last `standPart` as distances to a few lines and ovals: ten lines, no new number,
   2026-12-27. Things a pilot could hold (a teapot, a chessman, a candle) read as well as trees do, and make the pilot small. Write a comparison and never `step()`:

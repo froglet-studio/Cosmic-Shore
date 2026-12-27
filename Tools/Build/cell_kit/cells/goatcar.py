@@ -17,7 +17,7 @@ SEED = 1522
 NAME = "They Had Only Gone In for Milk"
 DESCRIPTION = "They've come out of the shop and there's a goat on the car. It's not next to the car. It's on it, on the top, with all four feet together, and it's looking out over the harbour as if it'd paid. It's got a lovely view. It got up by the bonnet, you can see how it got up, there's a lot of little dents that go up like stairs. She says shoo. It looks at her. It's got yellow eyes and the pupils go sideways. He says he'll start the engine, that'll shift it, and he does, and it shifts its weight a bit, and it's eating the aerial. So he drives off very slowly. He thinks it'll get down. And they've gone all along the front like that, at four miles an hour, past the hotel, and people are waving, and the goat's got its beard blowing back, and there's another two running along behind."
 SUBJECT = "A goat standing on the roof of a parked car."
-PARTS = {"nucleus": "Racingcar", "membrane": "Cliffmonastery", "cytoplasm": ("Barb", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Racingcar", "membrane": "Cliffmonastery", "cytoplasm": ("Barb", "even"), "sky": "Onlybit"}
 ORIGIN = {
     "maker": "living goats, and somewhere higher to stand",
     "today": "somebody who likes to see where they're going",

@@ -477,7 +477,7 @@ SHOTS = {
     "smoke": look(G(290, 380, 200), G(-110, 120, -30), 106, UP),
     "far": look(-F * 740 - S * 480 + UP * 980, UP * 640, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Zellige", "cytoplasm": ("Kitchen", "clumps"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Peel", "membrane": "Zellige", "cytoplasm": ("Kitchen", "clumps"), "sky": "Soot"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

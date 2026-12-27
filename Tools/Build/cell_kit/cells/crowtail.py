@@ -17,7 +17,7 @@ SEED = 1613
 NAME = "It Only Wants to See What Happens"
 DESCRIPTION = "It's got talons like a bunch of keys. It's got a beak that can open a sheep. It's sat on a post, it's having its dinner, it's a big fish, and there isn't anything within five miles that would dare. And there's a crow lands behind it. It walks up. It's got its hands behind its back. It has a look at the tail, it has a look at the sky. And it gets hold of one feather and it leans back. Well, nothing in the world does that. The eagle's got no idea what that is. It turns round, and there's a crow, just walking past. So it goes back to its fish. And it does it again. And it isn't for the fish. People said it's for the fish, they get it to turn round and there's another crow in front. Well, sometimes. But they've watched them do it when there's no fish. They've watched them do it to a dog, and an otter, and a man eating a sandwich. It's just a very good tail."
 SUBJECT = "A living crow pulling the tail of a bald eagle that is eating a fish."
-PARTS = {"nucleus": "Chameleon", "membrane": "Witchhouse", "cytoplasm": ("Feather", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Chameleon", "membrane": "Witchhouse", "cytoplasm": ("Showingoff", "even"), "sky": "Pencil"}
 ORIGIN = {
     "maker": "a living crow, and somebody else's tail",
     "today": "an eagle that was having its dinner",

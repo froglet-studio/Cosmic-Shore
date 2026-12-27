@@ -16,7 +16,7 @@ KEY = "motmot"
 SEED = 1275
 NAME = "It Has Seen You, You May as Well Go Home"
 DESCRIPTION = "It sits very still on a branch and swings its tail from side to side, like the clock in somebody's hall. You'd think that was a silly thing to do with a cat in the bushes. But it is for the cat. It says that I have seen you, and you have seen me seeing you, and I can fly and you can't. So the cat gets up and pretends that it was going anyway."
-PARTS = {"nucleus": "Peacock", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peacock", "membrane": "Fronds", "cytoplasm": ("Showingoff", "even"), "sky": "Twilight"}
 ORIGIN = {
     "maker": "a living motmot, and a cat who is just leaving",
     "today": "a creature that tells a hunter that it has been seen",

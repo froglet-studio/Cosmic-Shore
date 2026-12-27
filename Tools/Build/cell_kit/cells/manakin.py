@@ -16,7 +16,7 @@ KEY = "manakin"
 SEED = 1235
 NAME = "Backwards, and in Yellow Trousers"
 DESCRIPTION = "He has a black coat and a red head and bright yellow trousers, and he has cleared the leaves off this branch himself so that nothing gets in the way. When she lands at the end of it he turns his back, and leans over, and slides towards her as though somebody were pulling him on a string. His feet are taking tiny steps too quick to see. She has been to look at several of these today. Come in along the branch behind him, once through each of the three, turn round in front of her, and go back underneath with the core."
-PARTS = {"nucleus": "Birdhouses", "membrane": "Familytree", "cytoplasm": ("Leaf", "even"), "sky": "Saplings"}
+PARTS = {"nucleus": "Birdhouses", "membrane": "Familytree", "cytoplasm": ("Leaf", "even"), "sky": "Backwards"}
 ORIGIN = {
     "maker": "a living manakin on its own branch in a wet forest",
     "today": "a bird dances by jumping about",

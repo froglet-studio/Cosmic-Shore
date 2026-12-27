@@ -320,7 +320,7 @@ SHOTS = {
     "asleep": look(-WARM * 1040, -WARM * 300, 104, UP),
     "far": look(S * 900 - F * 420 + UP * 420, UP * 240, 104, UP),
 }
-PARTS = {"nucleus": "Flutter", "membrane": "Butterflies", "cytoplasm": ("Leaf", "clumps"), "sky": "Redwoods"}
+PARTS = {"nucleus": "Flutter", "membrane": "Butterflies", "cytoplasm": ("Onthestoop", "clumps"), "sky": "Redwoods"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
