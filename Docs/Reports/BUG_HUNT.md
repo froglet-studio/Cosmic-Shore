@@ -167,8 +167,11 @@
   `bleeding-edge`). It began with the merge of `bleeding-edge` into `Ys-work` (`5fe14386b6`): Amoebius's build of the
   game's scripts and Unity's own compiler run outside the editor both give 0 errors. Yash opened the
   Unity editor on the merge commit at the end of the hunt (20:25): its first script compile built all seven project
-  assemblies with 0 errors (142 warnings). That compile is of the merge only; the hunt's own fixes have been compiled
-  outside the editor only, and every edit-mode test is still to run.
+  assemblies with 0 errors (142 warnings). That compile was of the merge only. Later the same evening, on Yash's
+  yes, his folder was pulled to `Ys-work` `9a91d22963` (22:25, the hunt's fixes in it): the editor compiled it with
+  0 errors (71 warnings), `ExpiredSessionSignInTests` passed 11 of 11 and the three `PartyInvite` test classes 112 of
+  112. The whole edit-mode suite (14,550 tests) was then started and did not finish: it held the editor for 64
+  minutes and the editor process ended at 23:47 with no result written (section 4).
   Bidipta's fifteen open errors (one play run on 2026-12-24, 09:32 to 10:47 UTC) come down to one event: the editor
   froze for 31 minutes in Skim Race (`stall 1848.9s`, window not focused), the sign-in expired, and the Relay
   connection, the lobby socket and the Friends service all went with it. One of those is a fault in game code and is
@@ -377,7 +380,7 @@ games the daily challenge should offer is its owner's call.
 
 ## 3. Fixed
 
-### 2026-12-27 (by hand, on `Ys-work`; Amoebius build 0 errors, Unity's compiler outside the editor 0 errors; the Unity editor compiled the merge `5fe14386b6` with 0 errors, not the fixes; no Unity tests run)
+### 2026-12-27 (by hand, on `Ys-work`; Amoebius build 0 errors, Unity's compiler outside the editor 0 errors; the Unity editor compiled `9a91d22963` with the fixes in, 0 errors; `ExpiredSessionSignInTests` 11 of 11 and the `PartyInvite` tests 112 of 112 pass in the editor; not played)
 
 - **E-cbee731a01, E-d8dcb12dd5** "Unable to call FriendsService.ForceRelationshipsRefreshAsync / SetPresenceAsync:
   Friends Service is not initialized" every refresh after a sign-in expires (Bidipta, after a 31 minute editor
@@ -386,7 +389,8 @@ games the daily challenge should offer is its owner's call.
   it. A player would see the friends list stop updating and presence go stale until the game was restarted.
   `FriendsInitializer` now listens for sign-out from Start to OnDestroy and resets the facade, which starts again at
   the next sign-in; `FriendsServiceFacade` tracks its own event wiring, so the reset cannot throw on a service that
-  is already gone (`629dfe2893`). Two new tests in `PartyInviteSystemTests`, not yet run. Validating on
+  is already gone (`629dfe2893`). Two new tests in `PartyInviteSystemTests`; both pass in the Unity editor
+  (2026-12-27, with the class's other 95). Validating on
   `bugledger/bidipta`. **The fix stops the errors; it does not bring the friends list back by itself.** Nothing
   signs the player in again after an expiry (only the boot and the sign-in screen call
   `EnsureSignedInAnonymouslyAsync`), so friends, cloud saves and the party stay off until a restart, as before. A
@@ -404,7 +408,8 @@ games the daily challenge should offer is its owner's call.
   every "already signed in" fast path in the facade asked exactly that, so a sign-in asked for after an expiry was
   announced without one request sent. The facade now asks `HasLiveSession` (signed in and not expired).
   `ExpiredSessionSignInTests` (11 tests) hold the decisions; the SDK's expiry itself cannot be planted in an
-  edit-mode test. Compiled outside the editor and by Amoebius (0 errors); not run in Unity.
+  edit-mode test. Compiled outside the editor and by Amoebius (0 errors); in the Unity editor it compiles and the 11
+  tests pass (2026-12-27 22:42). No real expiry has been reproduced.
   `HostConnectionService.HandleSignedOutEvent` has no caller either; wiring it changes what a party does when the
   sign-in expires, so it went to the multiplayer session as a note and was not changed.
 - **E-b1bfa8968e** IndexOutOfRangeException in `Fauna.RearmourBody` (Garrett, twice): the coroutine kept its place
@@ -668,10 +673,17 @@ Earlier fixes are in each issue's ledger note and in `git log --grep "bugledger"
 ## 4. Left, and for whom
 
 - **Left on 2026-12-27:**
-  - Yash: open Unity on `Ys-work` once (the first import after the merge is long), then run the edit-mode tests;
-    the checks are in `Docs/UNITY_VERIFICATION_CHECKLIST.md` § "Bug hunt 2026-12-27".
+  - Yash: the play checks in `Docs/UNITY_VERIFICATION_CHECKLIST.md` § "Bug hunt 2026-12-27" (the compile and the
+    hunt's own edit-mode tests are done).
+  - Anyone, with an editor nobody needs for two hours: the whole edit-mode suite. On 2026-12-27 it ran 64 minutes in
+    Yash's editor, froze its window for all of it, and the editor process ended with no result written (no crash
+    record in Windows' event log). Its log shows the run had reached about test 3,370 of 14,550 after 36 minutes and
+    has no line after that; the folder was pulled twice while the run was on, the second time with five scripts changed. Unity writes results only at the end and the Pipeline package's
+    `cancel_tests` does not stop Unity's runner, so a long run cannot be read or stopped from outside. Not known:
+    whether one test is stuck or the suite is only slow (the 5,173-case `SpawnableAuthoredWorldTests` alone is a
+    third of it). Run it in halves by class name to find out.
   - Yash, a test only a real expiry gives: the game now signs in again after the UGS sign-in expires (decided and
-    built on 2026-12-27, section 3). It has not run in Unity. A real expiry takes a long freeze or about an hour
+    built on 2026-12-27, section 3). Its edit-mode tests pass in Unity; it has not been played. A real expiry takes a long freeze or about an hour
     without network; the checklist has the steps.
   - Multiplayer: `GameDataSO.IsMultiplayerMode` stays set after a plain return to the menu from a multiplayer match
     (only `ResetAllData` or the next launch clears it). Any `OnSignedIn` raised in the menu in that state makes
