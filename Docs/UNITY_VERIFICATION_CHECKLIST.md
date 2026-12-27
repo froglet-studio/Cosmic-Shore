@@ -4910,6 +4910,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 Crater, CrescentDune, TwoRipples (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. Crater: fly down into the bowl past the loose rim blocks; from below it looks like a dish, so sow it on ground or low in a cell
+2. CrescentDune: the crystal is in the shelter between the horns; both judges also saw a shell, so look at it beside other dunes
+3. TwoRipples: a flat sheet of rings, a line from edge on
+
 ## 🔴 GoldenSpiral, StarOfTwo, Saddle (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

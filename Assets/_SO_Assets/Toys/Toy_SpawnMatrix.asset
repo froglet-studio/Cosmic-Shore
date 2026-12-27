@@ -5954,6 +5954,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ecab45a4a1da93e16cc604710c9656f3, type: 2}
     - {fileID: 11400000, guid: 9a9655805b89c110ebb85fd4549a9493, type: 2}
     - {fileID: 11400000, guid: b0766168b3f331efda09fbc7bd3796cb, type: 2}
+  - Name: Crater
+    ElementConfigs:
+    - {fileID: 11400000, guid: b717500d4d5d007d003bd3b30fbeb201, type: 2}
+    - {fileID: 11400000, guid: a4912185b09cf3a81e44371b7408a71f, type: 2}
+    - {fileID: 11400000, guid: 09aa2731fe656ab70af8808b1244b417, type: 2}
+    - {fileID: 11400000, guid: c01be2092fb148fb28608c301977e4a1, type: 2}
+  - Name: CrescentDune
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5fd5d05d1fb584eb85437f3b3ceba797, type: 2}
+    - {fileID: 11400000, guid: 3448faa7dd6897c8f7751451ef166099, type: 2}
+    - {fileID: 11400000, guid: e6506e2c241c89babd09c6b6846b0d4a, type: 2}
+    - {fileID: 11400000, guid: 2f4ca27f2494063e93c3ad144bdbd4b0, type: 2}
+  - Name: TwoRipples
+    ElementConfigs:
+    - {fileID: 11400000, guid: 960f8dde436def62dac8e735ae97f19b, type: 2}
+    - {fileID: 11400000, guid: 242e56ece3a2f25d4ee06c4c091cefac, type: 2}
+    - {fileID: 11400000, guid: 707d5de532c3f02964609f865228e1c9, type: 2}
+    - {fileID: 11400000, guid: 8ee567db06f3da9f72e2db088cb2bd18, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7971,6 +7989,12 @@ MonoBehaviour:
     Description: "Neither of them will move first. Each element is its own plant."
   - Species: Saddle
     Description: "Whichever way you leave, it is the wrong slope. Each element is its own plant."
+  - Species: Crater
+    Description: "Something arrived here in a hurry and has not been seen since. Each element is its own plant."
+  - Species: CrescentDune
+    Description: "It walks about a house's length a year and has never once been late. Each element is its own plant."
+  - Species: TwoRipples
+    Description: "They pass straight through and neither is changed. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

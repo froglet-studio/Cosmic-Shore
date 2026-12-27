@@ -878,6 +878,8 @@ Each of these was wrong in the first picture and right after the change named.
 * A cage of hoops reads as a soap bubble only in a cluster of different sizes with the hoops cut away where two meet.
 * **Cover the label for real.** A judge read half a cropped name off the picture and said so, and that round did not count. Blank the whole strip across each view and ask the judge whether any words gave it away.
 * **Draw the edge first.** Overlapping pieces are dropped in the order they come, so an outline drawn after its net comes out ragged. The saddle's rim was fixed by moving it up.
+* **Lay crossing sets a few units apart.** Two sets of rings at the same height lose a piece at every crossing. Four units of height between them kept every ring whole.
+* **Take the ornaments off.** Beads at the crossings of the ripples and spokes round the crater hid the shape; both were named at once without them.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
