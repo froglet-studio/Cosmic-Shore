@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Everybody to This End, Can We Keep It, Tell It That I Said So, All Aboard for the North, Blow on It First, This Is Not the One We Ordered** (2026-12-25), six cells:
+
+- **Everybody to This End**: There are two villages on one plank. When the baker opens on this side, everybody comes over, and that side goes up. Everybody to this end, says the mayor. The church has had to be nailed down. On Sundays they sit still and it is level, and then somebody sneezes.
+- **Can We Keep It**: It followed him home. It is quite a small storm. It is sitting on the step in a puddle and it has got its ears down. Can we keep it, he says. It has already done the washing-up and the cat is on the curtain rail. They have put down some newspaper.
+- **Tell It That I Said So**: The two cliffs are not speaking. They have still got hold of the bridge, one end each. Tell it that I said so, says this one, and somebody has to walk all the way over with it. They have been doing that for two hundred years and there is a hut in the middle now, with a kettle.
+- **All Aboard for the North**: The mountains are going north for the summer. They leave from platform two. Each of them has got a ticket and a window seat, and the glacier is in the buffet car. Stand back please, says the guard. The valleys are staying here, and they have come to wave.
+- **Blow on It First**: It is a very big bowl and the soup is the night. The moon is the dumpling. Blow on it first. All of the towns along the edge have got a spoon out ready, and a napkin, and the one with the harbour is having seconds.
+- **This Is Not the One We Ordered**: The spring has come, in crates. This is not the one that we ordered, says the man with the list. This one is all yellow. They have opened one already and there are lambs all over the yard. The driver wants somebody to sign for it, and there is a bee on the pen.
+
 **It Came Down the Wrong One, It Is Only Out Until Six, Let It Out a Bit, Right Up to the Neck, Mind the Middle, It Drips, They Come in Pairs** (2026-12-25), six cells:
 
 - **It Came Down the Wrong One**: The sun was going down, and it came down the wrong one. It is stuck in the chimney of number nine. All of the windows are gold and the soup has boiled twice. They are pushing with a mop. The other side of the world has rung up to ask where it is.
