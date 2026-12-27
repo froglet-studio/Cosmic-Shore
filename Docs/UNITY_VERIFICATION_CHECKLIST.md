@@ -44488,3 +44488,31 @@ Unity run, flight or frame-rate measurement.
 2. Does any plant reach across the lane or into a ring's water at I3 and I4 (Clover is about 117 u wide at I4)?
 3. The cell opens Calm and plants keep growing; note when it turns Restless and Frenzy.
 4. Frame rate at I4 with the garden grown (about 11,400 plant prisms, was 6,000), this PC and the low-end laptop.
+
+## 🔴 Start-up: the menu no longer loads every world and creature (2026-12-28, `claude/ys-load-on-demand-1228`, NOT RUN IN EDITOR)
+
+The game stopped at "creating session" (36 to 41%) because `Menu_Main` listed 573 worlds and 1,111 creatures by
+reference and loaded them all. The four lists now hold keys and load on demand (`Docs/ON_DEMAND_ASSETS.md`).
+
+**What ran outside Unity.** The generators and their self-tests (`on_demand.py`, `author_cell_catalog.py`,
+`author_ecology_species_catalog.py`, `author_spawn_matrix_roster.py`), and a count of what the scene references: 43,552
+files before, 8,885 after. The game scripts compile against the Amoebius engine (`dotnet build
+Port/src/CosmicShore.Live`, 0 errors) and the ecology sync harness passes (119 of 119). No Unity compile (so the
+editor scripts and the EditMode tests have not been compiled at all), no EditMode test, no Amoebius run, no boot. The
+reference compile and the cell kit's own check were not run on the Windows machine this was written on.
+
+**In the editor.**
+1. Compile: no red errors. `Menu Cell Catalog` and `Voyage Cell Catalog` import with 573 and 564 slots.
+2. Test Runner > EditMode, by class: `CellCatalogTests` (4, new), `EcologySpeciesCatalogTests`, `WorldLibraryTests`,
+   `VirtualBodyWireTests`, `CodexCatalogTests`.
+3. Press Play from `Bootstrap`, sign in, and again as a guest: does the bar pass "creating session" and reach the menu?
+   Note the seconds from 36% to the menu.
+4. Menu: the boot world is Garland, as before. Open the Toy Box > Cell Selector: about 570 rows, with names. Pick a
+   world with an environment, a bare one, then Garland again.
+5. Toy Box > Spawn Matrix: open three creature rows, preview one, release one. Open a plant row.
+6. Start an Arkway run and a voyage: do the worlds along the way stand, and does the voyage start in open water?
+7. Arcade, a mode that takes a world (Broadside): pick a world on the launch panel, then "Surprise me".
+8. Host plus one guest in the menu: the guest sees the host's world after a Cell Selector pick, and a creature the
+   host releases from the Spawn Matrix.
+9. Console during 3 to 8: no `[OnDemand] No asset for key` error.
+10. A player build boots to the menu (the handles are under `Resources`, so they ship).
