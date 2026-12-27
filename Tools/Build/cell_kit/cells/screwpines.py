@@ -106,7 +106,7 @@ SHOTS = {
     "crowns": {"pos": (D0 * 930 + X0 * 440 + Y0 * 120).tolist(), "target": (D0 * 850).tolist(), "fov": 90},
     "legs": {"pos": (D1 * 520 + W.tangent_pair(D1)[1] * 270).tolist(), "target": (D1 * 640).tolist(), "fov": 98},
 }
-PARTS = {"nucleus": "Knifewheel", "membrane": "Bamboo", "cytoplasm": ("Helix", "twine"), "sky": "Harpists"}
+PARTS = {"nucleus": "Knifewheel", "membrane": "Palacebyelephant", "cytoplasm": ("Helix", "twine"), "sky": "Harpists"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 9, "cap": 14, "sites": W.BED, "scale": 0.8},
     {"species": "Rosette", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.9},

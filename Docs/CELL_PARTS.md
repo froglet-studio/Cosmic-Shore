@@ -844,6 +844,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Runningout | an hourglass with a town in it, some of it still in the top | still | clocks, sand, waiting, being late |
 | Moonfisher | somebody on the moon with a rod, and stars with fins | still | night, fishing, stars, ponds |
 | Bigcoaster | a roller coaster with a loop in it, and the fair underneath | still | tracks, wheels, loops, fairs |
+| Oldmanofthewood | an old tree with a face, a front door and lodgers | still | woods, bark, roots, old things |
+| Viewfromuphere | three giraffes, a barber on a ladder and a dentist in a balloon | still | tall things, grass, stalks, necks |
+| Whosthere | an owl as big as the wall, with some of its feathers let as flats | still | night, eyes, feathers, the dark |
+| Biggestsnowman | a snowman with scaffolding, a crane and its own mountain rescue | still | snow, ice, winter |
+| Oneumbrella | a town that has only the one umbrella | still | rain, canopies, parasols, streets |
+| Alwaysabigger | a fish, and a bigger fish, and a bigger one, and a bigger one | still | fish, mouths, anything about to be eaten |
+| Palacebyelephant | a palace being moved, by elephant | still | elephants, palms, temples, processions |
+| Starbear | a bear made of stars, walking over the mountains, and everybody out to look | still | stars, mountains, camps, bears |
+| Inthepalm | a village in the palm of a hand | still | hands, fingers, small places, anything held |
+| Cloudrepairs | a cloud being mended by people on four long ladders | still | clouds, wool, thread, mending |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

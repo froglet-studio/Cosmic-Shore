@@ -317,7 +317,7 @@ SHOTS = {
     "canopy": look(at(0.60, 0.2, 760), at(1.05, 0.5, 720), 104, at(0.8, 0.3)),
     "far": look(S2 * 1080 + UP * 480, UP * 420, 104, UP),
 }
-PARTS = {"nucleus": "Signposts", "membrane": "Constellation", "cytoplasm": ("Airdrop", "streams"), "sky": "Comingdown"}
+PARTS = {"nucleus": "Signposts", "membrane": "Inthepalm", "cytoplasm": ("Airdrop", "streams"), "sky": "Comingdown"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
