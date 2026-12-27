@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: What Did You Say, Dear Cell Config
+  m_EditorClassIdentifier:
+  CellName: What Did You Say, Dear
+  Description: She can not hear a thing under here. It is like being in a jet. The core is Mrs Plum. She has got thirty curlers in, and a net, and she is telling Pauline about the operation. She thinks that she is whispering. They have heard it at the bus stop. A man has stopped his van. Pauline has put a finger to her lips, and Mrs Plum has said yes, dear, two sugars. She has got to the part with the vicar now. The vicar is in the next chair, having his ears done. A hairpin has come out and it is going round and round in the hot air with a wasp and a bit of somebody else's perm. The dial goes up to nine. It should be on four. It has been twenty minutes, and nobody is going to tell her to stop, because they want to know what he did with the bucket.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f0e46e0eaa73bbfe00c47b24a75246, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ae045741ab0277ea170bb9b9cd9ed3c2, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3292ff1b358166947c25973fbae7c74d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 583fb65f26e0d6f8dadc4022c437a6fb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12500
+    RestlessExit: 12300
+    FrenzyEnter: 26900
+    FrenzyExit: 26300
+    RestlessEnterVolume: 36172200
+    RestlessExitVolume: 36169000
+    FrenzyEnterVolume: 36248600
+    FrenzyExitVolume: 36239000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Hats On, It Is Going to Rain Cell Config
+  m_EditorClassIdentifier:
+  CellName: Hats On, It Is Going to Rain
+  Description: There are beans in there, and salt, and water, and nothing else, and they went in three years ago. Every jar has a hat like a small roof. When it is sunny the hats come off, so that the sun can look in, and when it rains the hats go on, and there are three thousand jars and four people and a cloud. Grandmother does not look at the sky. She looks at her knee. She has been round every jar every morning with a stick that is taller than she is, and given each one a stir, and told them the news. She says that they can tell if you are in a mood. The one at the end is a hundred years old and nobody is allowed to say how much of it is left.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5bad7a374339172558016591cd5256d6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6174e4fbac9073f0b4f0e2dc97b205d6, type: 3}
+  Sky: {fileID: 2100000, guid: 60fa025dba82e8743c3eb6c06360098f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6a94d0891d439b1dc5351a05de20470f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0fa945ff143bdea29f857b75d4d989af, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12800
+    RestlessExit: 12600
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 32613200
+    RestlessExitVolume: 32610000
+    FrenzyEnterVolume: 32660600
+    FrenzyExitVolume: 32651000

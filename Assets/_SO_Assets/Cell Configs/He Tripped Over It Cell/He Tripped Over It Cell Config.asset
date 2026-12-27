@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Tripped Over It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Tripped Over It
+  Description: He was a postman, and he walked twenty miles a day. One morning he tripped over a stone. It was such a good stone that he put it in his pocket and took it home, and the next day he found a better one. He began to bring a wheelbarrow. It took him thirty-three years, and he did it at night, by a lamp. It has giants, and a waterfall, and palm trees, and a mosque, and a Swiss chalet, because he had seen them on the postcards. He had never been anywhere. Go in under the giants, along the tunnel, and up the stairs to the top.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6d13b6d4b211be749de1ad75a66c334f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ff3c93b689969cfb53eeb2d56ea668ac, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3164497b72fc73e24537a9a010cc6711, type: 3}
+  Sky: {fileID: 2100000, guid: d6ef21582bb6468e8cfe3b25748bc0b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b30d223ca6603cd4613f6f9c38f6f180, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ea37fae02c58c5140508fb895bf18c82, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 55177200
+    RestlessExitVolume: 55174000
+    FrenzyEnterVolume: 55223600
+    FrenzyExitVolume: 55214000

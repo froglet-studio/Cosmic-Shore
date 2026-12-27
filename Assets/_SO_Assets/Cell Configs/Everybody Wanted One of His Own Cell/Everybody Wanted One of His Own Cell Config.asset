@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Wanted One of His Own Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Wanted One of His Own
+  Description: There was a king who built a temple so that he would be remembered. Then his son did, and the general, and the general's aunt, and a man who had done well in onions. This went on for two hundred and fifty years, until there were ten thousand of them and no trees left. Now in the morning there is mist as high as the doors, and only the tops stick out, like bells and beehives and pineapples. A boy is taking goats through. Some have a gold one inside sitting quite still. Fly low over the mist between the points, up the steps of the biggest one, and in at a door to see who is sitting there
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c78dab3775b779fbf1d00662d91eb3a8, type: 3}
+  Sky: {fileID: 2100000, guid: e5b58db4f94a2f5e5acc86c363a95df0, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 38cfd137170fae093fcebc5043c168d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f21b9d1e7d3d7b3ba0c21ca91bfb8532, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13700
+    RestlessExit: 13500
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 42651200
+    RestlessExitVolume: 42648000
+    FrenzyEnterVolume: 42698600
+    FrenzyExitVolume: 42689000

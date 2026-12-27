@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Sit Down Wherever There Is a Space Cell Config
+  m_EditorClassIdentifier:
+  CellName: Sit Down Wherever There Is a Space
+  Description: It has never been shut, not for one meal in four hundred years. The lentils are in pots that you could park a car in, and they are stirred with paddles as long as a boat. There is a hill of flour, a machine that throws out flat round bread, and a hall where everybody sits down on the floor in long rows, whoever they are, and somebody comes along with a bucket. Afterwards everybody washes up, and it sounds like a thunderstorm. Fly over the pots through the steam, along the rows in the hall, and through the washing up
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f9a05f6e972121db8134259ad51efb3f, type: 3}
+  Sky: {fileID: 2100000, guid: 96df0cf645a53a9c1a1e20d8c8494d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ca83727c27b18959d7906a13e6609359, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0219060751a56acc4982be548230cbed, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 45703200
+    RestlessExitVolume: 45700000
+    FrenzyEnterVolume: 45750600
+    FrenzyExitVolume: 45741000

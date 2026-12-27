@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: We Only Want It a Little Bit Straighter Cell Config
+  m_EditorClassIdentifier:
+  CellName: We Only Want It a Little Bit Straighter
+  Description: It went over when they had built three floors, so they made the next floors taller on one side, and now it is leaning and it is bent as well. It took them two hundred years. Not very long ago they hung six hundred tons of lead on the high side, and took the earth out from under it with a long drill, a bucket at a time. It came back as far as your arm. Then they stopped, because nobody would come to see it if it was straight. Everybody on the lawn has their hands up in the air for a photograph. Go round and round inside the arches, and come out at the bells.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6748ef289e3c517215902f7d591a2fee, type: 3}
+  Sky: {fileID: 2100000, guid: 5a09aaa87577ed8e5a8a2c687049990a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b7376a90c0e72c270542f2f27573afca, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a913f23999e11e6ae470232abbe1b25e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 61847200
+    RestlessExitVolume: 61844000
+    FrenzyEnterVolume: 61894600
+    FrenzyExitVolume: 61885000

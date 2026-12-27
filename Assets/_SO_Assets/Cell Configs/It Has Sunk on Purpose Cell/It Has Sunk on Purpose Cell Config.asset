@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Sunk on Purpose Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Sunk on Purpose
+  Description: A ship that has sunk on purpose, so that a much bigger thing can float over the top of it. It lets the water in until there is only the front of it showing, and the four corners. Then the tugs bring along something that nobody could ever pick up, and they park it very carefully over the place where the deck is. Then it pumps the water out again. Up they come, both of them. They are going twelve thousand miles like that, and the one on top is doing none of the work.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 53d18d0dbf3af05f9e0b8b4cdefe9554, type: 3}
+  Sky: {fileID: 2100000, guid: 8190c032b8c546c337e6388dad219714, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 80ec98a24b600ef32c5fff117399c68c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 400294d27fd355a150d68cde177704d8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 62593200
+    RestlessExitVolume: 62590000
+    FrenzyEnterVolume: 62639600
+    FrenzyExitVolume: 62630000

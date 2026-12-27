@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Sit in the Trousers Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Sit in the Trousers
+  Description: The ship has run on the rocks and no boat can get to it, so the people on the cliff have fired a rocket over the mast with a line on it. Now there is a thick rope from the mast to a wooden post, and a ring with canvas trousers sewn into it that goes out empty and comes back with somebody in. The captain is last, and there is a parrot. Fly out along the rope over the waves to the ship, go round the mast, and come back in with the next one
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5acf153ea37d85a4b468e9298d0fb9d3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 499ae91a958f7eb7a4d6461d141fd4f0, type: 3}
+  Sky: {fileID: 2100000, guid: 81a1e79d758360cfcb7b05c8f4758f4c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cc7042627e0ab4ee7da7c339c6315653, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b9fca6b61d677f50f2464bef2c840fcd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 38451200
+    RestlessExitVolume: 38448000
+    FrenzyEnterVolume: 38498600
+    FrenzyExitVolume: 38489000

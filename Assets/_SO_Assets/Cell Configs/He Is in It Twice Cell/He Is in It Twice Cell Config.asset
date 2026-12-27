@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is in It Twice Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is in It Twice
+  Description: The whole school in one photograph, eight hundred of them, and one boy who is in it at both ends. The little ones sit on the grass with their legs crossed, then chairs for the teachers, then benches, and then tables with the biggest standing on top. The camera has clockwork in it and turns round very slowly from left to right, and you must not move until it has gone past you. He waited until it had gone past him, and then he got down off the back and ran.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 010289aec11144930fc78931a39a0fca, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 48359074de1174320bf963893f607ef7, type: 3}
+  Sky: {fileID: 2100000, guid: 2688070c34762eab455803b2f2fe685f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 38189132b27e5958579c8ee94748f2db, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0caba143a48b17db0b5898bde7a70569, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 58670200
+    RestlessExitVolume: 58667000
+    FrenzyEnterVolume: 58717600
+    FrenzyExitVolume: 58708000

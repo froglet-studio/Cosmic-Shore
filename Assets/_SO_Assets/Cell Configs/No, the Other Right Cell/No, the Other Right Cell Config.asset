@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: No, the Other Right Cell Config
+  m_EditorClassIdentifier:
+  CellName: No, the Other Right
+  Description: At ten to five in the morning everybody in the country stopped, and drove across to the other side of the road, and stopped again. They had been told about it for four years. There was a song. All of the signs had been put up in the night with bags over them, and all of the buses had to have their doors cut in the other side. At five o'clock somebody blew a whistle and they went. It was very quiet and very slow and everybody waved.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 775fc0f10ba7c610fa7e8cfe003b2f69, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5fac6540511878a7304e438e75b9e96e, type: 3}
+  Sky: {fileID: 2100000, guid: d059b3376584f04aee00786401e50ec7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b68a8c37dbba001d19a9eacca0dbafc6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63a9144c3002f468f6a693163b8e1830, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 46069200
+    RestlessExitVolume: 46066000
+    FrenzyEnterVolume: 46116600
+    FrenzyExitVolume: 46107000
