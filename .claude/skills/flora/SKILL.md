@@ -916,6 +916,7 @@ Each of these was wrong in the first picture and right after the change named.
 * **Cut out compact animals, not ones known by a thin curve.** In the same fir a fox read as a perched bird and a squirrel as a swan, because the tail was a thin crescent beside the body; a hare with two straight ears was named at once. Your own certainty is no test: the author was sure of the squirrel and both judges missed it.
 * **Stripes in a cut-out are strips left standing**: give the body as separate holes, one per dark band (`room_of_one` in at_home_figures.py).
 * **Close every outline** you pass to `face`: the first point again at the end, or the rim runs off as a stray bar.
+* **The animal names its frame.** A plain slope is a sail or a shark's fin until a camel is cut out of it; then both judges say dune. Put a vague frame round a plain animal, never two vague things together.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

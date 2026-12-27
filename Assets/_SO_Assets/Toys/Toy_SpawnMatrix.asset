@@ -6542,6 +6542,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 92cb6e39ef883b0ab1d4101b151c0b8a, type: 2}
     - {fileID: 11400000, guid: d302c8a5e38577624dba5f3f266e790e, type: 2}
     - {fileID: 11400000, guid: f4ec1f21539398d91297979c9352aadb, type: 2}
+  - Name: DressedForIt
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4c2bf615d71e29aadbdfa203fc602b10, type: 2}
+    - {fileID: 11400000, guid: 89a533176ab4e4c151fe93bfe0a68c29, type: 2}
+    - {fileID: 11400000, guid: 33cf2809a14a4c21db5db288c9ff0f32, type: 2}
+    - {fileID: 11400000, guid: b3c02dc4fd37a6dcf95c077d90c0303f, type: 2}
+  - Name: HomeWithIt
+    ElementConfigs:
+    - {fileID: 11400000, guid: ac769acfbfc408d79621168ababe94ed, type: 2}
+    - {fileID: 11400000, guid: 161a720c70e1355917a38c0e6e60508b, type: 2}
+    - {fileID: 11400000, guid: 6a1b3f6f0a335ff8899dd46712a8ef4e, type: 2}
+    - {fileID: 11400000, guid: d888a64aff50c865c756d29ce60a04c6, type: 2}
+  - Name: NoHurryNoWater
+    ElementConfigs:
+    - {fileID: 11400000, guid: b5b158312bcaad869402f4ba42d594e4, type: 2}
+    - {fileID: 11400000, guid: 0628177e307097e0075291223454c9e8, type: 2}
+    - {fileID: 11400000, guid: afb6459188f2bc7ab45b9b6198caa3e2, type: 2}
+    - {fileID: 11400000, guid: 3c0c7fb558654ae9ee3a5f3f24116aa1, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8755,6 +8773,12 @@ MonoBehaviour:
     Description: "Six thousand miles, and it knows which barn. Each element is its own plant."
   - Species: RoomOfOne
     Description: "Built by eye, all the same size. Mind the owner. Each element is its own plant."
+  - Species: DressedForIt
+    Description: "Overdressed for the ice. Perfect for the water. Each element is its own plant."
+  - Species: HomeWithIt
+    Description: "It never has to go home. It never left. Each element is its own plant."
+  - Species: NoHurryNoWater
+    Description: "The last water was Tuesday. The next is a rumour. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
