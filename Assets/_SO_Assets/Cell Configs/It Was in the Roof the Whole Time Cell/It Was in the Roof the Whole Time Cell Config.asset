@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was in the Roof the Whole Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was in the Roof the Whole Time
+  Description: She had taken it off. It was only so that she could dance. They come up on the flat rocks when there is a moon, and they take off their skins and they are people. And there was a man behind a rock and he took one. And the rest of them went back in the water and she could not go. So she married him. And she was a good mum, they had seven. And she never got a fright and she never got cross, and she used to stand at the edge. And one day they were all out, and the smallest one had got a bad foot and she had stayed at home. And she said, what are you looking for? And her mum said, it is a skin, it is a nice soft one. And she said, oh. I know where that is. Dad gets it down when you are in bed, and he looks at it, and he puts it back in the roof. And her mum gave her a kiss. And that is all, she went. And the man was in his boat and she came up next to it, and she said, I did like you. But I liked the other one first. And at the museum they have got a seal and it is just the bones. And it has got a hand. It has! It is inside of the flipper, it has got five fingers and it has got all of the knuckles, and it has got a wrist. And I put mine on the glass next to it. So I do not think that somebody just made it up. I think somebody was cutting up a seal and went very quiet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d784f956f6684f8d0611f41751355f28, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4f51dc87a2cb8a632437d9dcff679ecc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3a47d9c2ad4ae1fef0fc9b621f4aedf3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 48098200
+    RestlessExitVolume: 48095000
+    FrenzyEnterVolume: 48144600
+    FrenzyExitVolume: 48135000
