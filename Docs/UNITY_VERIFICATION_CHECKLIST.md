@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 She Had Watched Him Bury Every One, What Was It Supposed to Have Done, It Has Been Coming to Work With Him, They Would Not Take the Other Half, Nobody Has Had the Heart to Say, It Has Been Offered the Chicken or the Pasta, He Does His Own Steering, Nothing in There but a Burger, Ask It What It Had for Its Breakfast, It Has Not Said a Word Against Him (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **She Had Watched Him Bury Every One**: does it read as a dog digging, and do you see that they are tulips?
+2. **What Was It Supposed to Have Done**: does it read as a turkey, and do you see the hand?
+3. **It Has Been Coming to Work With Him**: does it read as a spider, and do you see that it is on a car's mirror?
+4. **They Would Not Take the Other Half**: does it read as a dog, and do you see the suitcase and the passport?
+5. **Nobody Has Had the Heart to Say**: does it read as a sheep, and do you see the lead and the stick?
+6. **It Has Been Offered the Chicken or the Pasta**: does it read as a rabbit, and do you see that it is in an aeroplane?
+7. **He Does His Own Steering**: does it read as a bulldog, and do you see the skateboard?
+8. **Nothing in There but a Burger**: does it read as a burger first, and do you find the tortoise?
+9. **Ask It What It Had for Its Breakfast**: does it read as a shark, and do you see that it is upside down?
+10. **It Has Not Said a Word Against Him**: can you tell which heron is the plastic one?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Is Only Good on the First Verse, She Is a Medium, It Has Got His Exact Voice, He Did Not Look Lost, A Tree Does Not Carry Like That, I Have Not Run Off, I Am Having My Walk, It Is Going Through to His Voicemail, Forty-Seven Has Been in the Pub, They Would Have All Voted for Him, He Was All Spots When He Went Out (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

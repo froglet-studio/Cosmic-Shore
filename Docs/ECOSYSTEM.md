@@ -18071,6 +18071,21 @@ And ten more, from a parrot in the shower to a dalmatian on wet paint:
 
 They ask for a shower with a rail, a cardigan as big as a hen, a pool with people going past, a lot of ice, a chimney with a tin cowl, a street with a crossing, a pier, a numbered hive, a ballot box, and a bench that isn't dry yet.
 
+And ten more, from a dog who dug up the tulips to a heron with a plastic friend:
+
+- **She Had Watched Him Bury Every One**: a dog going right over the core with its front end down a hole, and tulips with their bulbs on flying out all round.
+- **What Was It Supposed to Have Done**: a turkey standing on the core with a man either side, one of them holding his hand out to let it off.
+- **It Has Been Coming to Work With Him**: a spider sitting on top of a car's wing mirror with its legs down both sides, the core for the glass, and its web by the door.
+- **They Would Not Take the Other Half**: a dog leaning over an open suitcase with the core in it, with half a passport in its mouth and the rest in the air.
+- **Nobody Has Had the Heart to Say**: a big sheep on a lead, walking over the core with a stick in its mouth, and the other sheep watching over a wall.
+- **It Has Been Offered the Chicken or the Pasta**: a very large rabbit in an aeroplane seat with the belt on, round the core, with its ears bent under the lockers.
+- **He Does His Own Steering**: a bulldog on a skateboard with the core under it, tongue out, going through a row of people's legs.
+- **Nothing in There but a Burger**: a burger with the lid lifted, the core inside it, and a tortoise's head and legs sticking out of the sides.
+- **Ask It What It Had for Its Breakfast**: a shark upside down over the core with a diver's hand on its nose, and three more waiting their turn.
+- **It Has Not Said a Word Against Him**: a heron and a plastic heron facing each other over a pond, which is the core.
+
+They ask for a flower bed with a hole in it, a lawn with microphones, a car door, a suitcase, a lane with a wall, a row of aeroplane seats, a crowd standing with its legs apart, a burger as big as a house, a reef with a queue, and a garden pond.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
