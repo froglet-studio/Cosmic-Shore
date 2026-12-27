@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 You Have to Jump In on the Ice, You Can Have the Bits Round the Edge, They Are All Out There, It Has Only Been There Five Minutes, No, Like This, Somebody Has Left the Back Open (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Have to Jump In on the Ice, You Can Have the Bits Round the Edge, They Are All Out There, It Has Only Been There Five Minutes, No, Like This, Somebody Has Left the Back Open". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Have to Jump In on the Ice**: Wait until it has gone over, then run in. You have to jump in on the ice.
+2. **You Can Have the Bits Round the Edge**: Go in under the rolling pin and out through a hole in the shape of a church.
+3. **They Are All Out There**: Come down over the seats and go in through the gap. It could do with somebody to talk to.
+4. **It Has Only Been There Five Minutes**: Squeeze by underneath, or go round by the rings like everybody else has had to.
+5. **No, Like This**: Fly through the rings that the kettle does, then along the tail of the wind.
+6. **Somebody Has Left the Back Open**: Go with it. The doors that are open are open, and the ones that are not will be in a minute.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 There Is Always One Left Over, Mind the Laundry Day, Winter Has Used All the Milk, You Have Been Driving on This, Do Not Take the One at the Bottom, That Was Going to Be a Vase (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "There Is Always One Left Over, Mind the Laundry Day, Winter Has Used All the Milk, You Have Been Driving on This, Do Not Take the One at the Bottom, That Was Going to Be a Vase". Never run in Unity. Toy Box, Cell Selector.

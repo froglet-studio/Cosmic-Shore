@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**You Have to Jump In on the Ice, You Can Have the Bits Round the Edge, They Are All Out There, It Has Only Been There Five Minutes, No, Like This, Somebody Has Left the Back Open** (2026-12-25), six cells:
+
+- **You Have to Jump In on the Ice**: The north pole has one end and the south pole has the other. They are turning the equator. A line of countries is waiting to run in, and one of them has left its islands behind.
+- **You Can Have the Bits Round the Edge**: The new street is being rolled out on a big floury table. They have cut the houses out with a cutter and stood them up to cool. The bits round the edge get squashed together and that is the park.
+- **They Are All Out There**: The sun is behind the curtain in its costume. It has had a look through the gap and they are all out there. Somebody is holding a bucket. It is on in two minutes.
+- **It Has Only Been There Five Minutes**: A small planet has stopped on a double yellow line. The warden is writing it a ticket, and it is quite a long one. It has only been there five minutes. Its moon has been trying to reverse out.
+- **No, Like This**: The kettle has done it for years. The wind has its lips the right way and only a leaf comes out. No, like this. The whole of the valley has got its fingers in its ears.
+- **Somebody Has Left the Back Open**: A draught lives here. It comes in at the back of the city and goes out at the front, and every door that there is goes bang, one after another, all the way round the world.
+
 **There Is Always One Left Over, Mind the Laundry Day, Winter Has Used All the Milk, You Have Been Driving on This, Do Not Take the One at the Bottom, That Was Going to Be a Vase** (2026-12-25), six cells:
 
 - **There Is Always One Left Over**: The rainbow came flat, in a box, with a drawing. They have got it as far as the green. There is a man lying underneath it with a spanner, and the last bit is on the crane. There is always one left over.
