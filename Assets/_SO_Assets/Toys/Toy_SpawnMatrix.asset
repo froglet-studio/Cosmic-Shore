@@ -6110,6 +6110,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 9c105d97709055f4f82c0da0d60b1dc2, type: 2}
     - {fileID: 11400000, guid: 5253feee20c4caa8e27334b0a0f86e4c, type: 2}
     - {fileID: 11400000, guid: e867ef63ba09a0e0d8b45df20fd66478, type: 2}
+  - Name: ThreeSquares
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0be3b705722781827161ddea9a666dbb, type: 2}
+    - {fileID: 11400000, guid: 51dc221d5a43d466643956a06388095d, type: 2}
+    - {fileID: 11400000, guid: f5f646b331736940fc9c58964fda1652, type: 2}
+    - {fileID: 11400000, guid: 62941a599ff42ffe145ebf07afe34f1d, type: 2}
+  - Name: Thinking
+    ElementConfigs:
+    - {fileID: 11400000, guid: 11c59ba5561088b0ecb3e37bb335158c, type: 2}
+    - {fileID: 11400000, guid: 6c948ac2e0b7e75a7a9ca6fa7cb0a380, type: 2}
+    - {fileID: 11400000, guid: d73dafedddd2778fbfb78866e383ef00, type: 2}
+    - {fileID: 11400000, guid: fa546f16457302d9ca4b2c619401926b, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8179,6 +8191,10 @@ MonoBehaviour:
     Description: "Eight minutes from the sun, and it hasn't slowed down once. Each element is its own plant."
   - Species: WiseTooth
     Description: "Late, sideways, and certain it is needed. Each element is its own plant."
+  - Species: ThreeSquares
+    Description: "Count them if you like. People have been, for four thousand years. Each element is its own plant."
+  - Species: Thinking
+    Description: "The only thing here that has ever named itself. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
