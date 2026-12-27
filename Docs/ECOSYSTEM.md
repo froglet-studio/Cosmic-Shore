@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Mind My Foothills, Could You Turn It Down a Little, He Has Got the Curtains Again, That Is Very Good, Is It a Boat, Hold On, He Has Licked His Thumb, It Went In Like This When We Bought It** (2026-12-25), six cells:
+
+- **Mind My Foothills**: The hills have a dance once in ten thousand years, and nobody has seen both. The big ones are holding hands, with a band of thunder in the middle and a lightning fiddle. The villages have been told to hold on to something. One hill has trodden on a river, and a small one has been sat against the wall since it started.
+- **Could You Turn It Down a Little**: A lighthouse has been asked to dinner and it keeps going round. Everybody at the table is lit up in turn, just as they have got something in their mouth. They have put it next to the vicar and they have had to take the ceiling up. The moths have come too, and two boats have turned up at the front gate.
+- **He Has Got the Curtains Again**: Five little breezes and a draught are supposed to be in bed, and the beds are tied down. One goes round and round the lampshade. The littlest can only do candles. The nurse is a stone lady with rocks in her pockets, and under a bed there is a storm that was not asked.
+- **That Is Very Good, Is It a Boat**: A school of clouds where they learn to look like something. The teacher holds up a duck. A few of them can do a sheep, and one can only do Ireland. There is a boy at the back who did a perfect lion and nobody was looking up. The oldest one has done a castle since before there were any.
+- **Hold On, He Has Licked His Thumb**: The words live here in lines and it is very well run. The capital letters have balconies and a full stop is asleep. Somebody is turning the page, and it is coming over with the next lot hanging on underneath. There is a picture on the other side with a proper garden, and a crumb that is being used as a hall.
+- **It Went In Like This When We Bought It**: Somebody is trying to fold the world and get it back in the packet. There are instructions but they are for a different one. Four people are holding a coast each, and somebody is kneeling on Africa. A town has been folded so that its two ends say good morning. The man in the shop said it just goes.
+
 **Try Looking in the Corner, Do Not Get Up, We Are Only Passing, It Is Only Till March, Is This Seat Taken, or Is It a Horse, Have You Got It, Yes, Have You Got It, That Was Not Where the Bear Was** (2026-12-25), six cells:
 
 - **Try Looking in the Corner**: Somebody left the wind on all night and it has blown everything into one corner. There are nine thousand hats, a bandstand with the band, a yacht with somebody's washing in it, and a field with the scarecrow still saying no. It has sorted itself out by weight, with the feathers on the top.

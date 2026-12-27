@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Mind My Foothills, Could You Turn It Down a Little, He Has Got the Curtains Again, That Is Very Good, Is It a Boat, Hold On, He Has Licked His Thumb, It Went In Like This When We Bought It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mind My Foothills, Could You Turn It Down a Little, He Has Got the Curtains Again, That Is Very Good, Is It a Boat, Hold On, He Has Licked His Thumb, It Went In Like This When We Bought It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Mind My Foothills**: Fly in through the arms, round with them the way they are going, past the band, and over the one who has not been asked.
+2. **Could You Turn It Down a Little**: Fly down the table with the beam, round the top of the lighthouse with the moths, and out by the gate with the boats.
+3. **He Has Got the Curtains Again**: Fly in at the keyhole, round the lamp with the middle one, over the beds, and out to the kite.
+4. **That Is Very Good, Is It a Boat**: Fly in under the duck, along the rows of them trying, and out over the people lying on the grass.
+5. **Hold On, He Has Licked His Thumb**: Fly along between two lines, under the page as it comes over, up past the thumb, and down into the picture.
+6. **It Went In Like This When We Bought It**: Fly along the creases, under where it is folded over, and round the packet it came in.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Try Looking in the Corner, Do Not Get Up, We Are Only Passing, It Is Only Till March, Is This Seat Taken, or Is It a Horse, Have You Got It, Yes, Have You Got It, That Was Not Where the Bear Was (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Try Looking in the Corner, Do Not Get Up, We Are Only Passing, It Is Only Till March, Is This Seat Taken, or Is It a Horse, Have You Got It, Yes, Have You Got It, That Was Not Where the Bear Was". Never run in Unity. Toy Box, Cell Selector.
