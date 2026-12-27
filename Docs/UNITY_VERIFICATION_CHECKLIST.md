@@ -3641,6 +3641,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has to Think About It First, It Will Not Let You Have It, There Was a Bird, It Does Not Really Want to Fly, So That Is Where They All Go, It Was Not Even Doing Anything, It Is Much Too Hot to Get Up, He Does Not Know How Big He Is, There Was a Brick on That, He Has Got One for Number Twelve (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has to Think About It First**: does it read as a giraffe drinking?
+2. **It Will Not Let You Have It**: does it read as a dog's face, and do you see the ball?
+3. **There Was a Bird**: do you see the blind, and do you find the pigeon?
+4. **It Does Not Really Want to Fly**: does it read as a bird running?
+5. **So That Is Where They All Go**: does the sock read as a sock?
+6. **It Was Not Even Doing Anything**: do you see which arm hit the fish?
+7. **It Is Much Too Hot to Get Up**: does it read as a kangaroo?
+8. **He Does Not Know How Big He Is**: does it read as a dog on a sofa, and do you find the three people?
+9. **There Was a Brick on That**: does it read as a bin with a cockatoo on it?
+10. **He Has Got One for Number Twelve**: do you see the goose's head, and do you find the postman?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 She Does Each One in Turn, It Does Not Want to Get Its Feet Wet, Then It Struck One, You Only Looked Away for a Second, It Will Not Remember, Well, the Cat Can Do It, It Asked Very Nicely, He Was Only Looking After It, That One Is Taken, Actually, It Has Only Just Had a Bath (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

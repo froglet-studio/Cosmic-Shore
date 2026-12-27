@@ -16785,6 +16785,21 @@ And ten more, from a cow washing her own nose to an elephant throwing dust:
 
 They ask for a tongue as long as your arm, somebody who's half way there, a snake that waits its turn, and a thief who keeps golf balls for his children.
 
+And ten more, from a giraffe having a drink to a goose with a postman:
+
+- **It Has to Think About It First**: a giraffe drinking, with its front legs so far apart that the core fits between them.
+- **It Will Not Let You Have It**: a dog's face with the core in its mouth for a tennis ball.
+- **There Was a Bird**: a cat that has come through a blind to look out, and the core is what the blind is bent round.
+- **It Does Not Really Want to Fly**: a coot running across a lake over the core on its big feet.
+- **So That Is Where They All Go**: a ferret in a sock going round the core, with its head out of the top and its tail out of the toe.
+- **It Was Not Even Doing Anything**: an octopus with seven arms round the core and the other one hitting a fish.
+- **It Is Much Too Hot to Get Up**: a red kangaroo lying on its side round the core with its head on its hand.
+- **He Does Not Know How Big He Is**: a very big dog asleep on its back on a small sofa, with its legs up round the core.
+- **There Was a Brick on That**: a cockatoo on the edge of a wheelie bin with the lid going over, and the core inside.
+- **He Has Got One for Number Twelve**: a goose with its wings out over the core and its neck stretched after a postman.
+
+They ask for a neck that doesn't reach, a friend who can't open his mouth, somebody who hits people at dinner, and a bird that can do bins.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
