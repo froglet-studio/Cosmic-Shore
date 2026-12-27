@@ -6158,6 +6158,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: decf39c8e6c9f5dc5c4140e730e0b406, type: 2}
     - {fileID: 11400000, guid: b97dba5eae6f1242137dded7677da835, type: 2}
     - {fileID: 11400000, guid: ad95891eae67337d78fcfaa7ded51a78, type: 2}
+  - Name: LockAndKey
+    ElementConfigs:
+    - {fileID: 11400000, guid: fddf3868f795db1bdd54b5fbb0592d27, type: 2}
+    - {fileID: 11400000, guid: a816a6f6ae349561e3432ed6cab75170, type: 2}
+    - {fileID: 11400000, guid: 3cd11a9fd4cead146b0adb5b3a0caf7e, type: 2}
+    - {fileID: 11400000, guid: 73ffb950124635f01a915b653ab62c38, type: 2}
+  - Name: HardAsItGets
+    ElementConfigs:
+    - {fileID: 11400000, guid: ac5ceb39d93e3519131396ffe6e645df, type: 2}
+    - {fileID: 11400000, guid: 25700c3aa0962aa18556979af954e081, type: 2}
+    - {fileID: 11400000, guid: 9d491c04f2a6e13a564e6ea60797c1f2, type: 2}
+    - {fileID: 11400000, guid: 29b49b436e2992b760d98d51d2898b27, type: 2}
+  - Name: CleanWater
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8569844ae22c4e33a6263d9dbb905ef5, type: 2}
+    - {fileID: 11400000, guid: f3217c05772b2fde2261f1b15a56c4d4, type: 2}
+    - {fileID: 11400000, guid: 1fe9193d71c6b25a3ad5d0406708f1b8, type: 2}
+    - {fileID: 11400000, guid: 269ff1b8ab1cf3fa0f037055a900e789, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8243,6 +8261,12 @@ MonoBehaviour:
     Description: "Once round takes a minute. They have never asked where they are going. Each element is its own plant."
   - Species: VenusRose
     Description: "Eight years to draw, and it lands on its own beginning. Each element is its own plant."
+  - Species: LockAndKey
+    Description: "It fits one thing in all the world, and it will know that thing again. Each element is its own plant."
+  - Species: HardAsItGets
+    Description: "Pencil lead, with better manners. Each element is its own plant."
+  - Species: CleanWater
+    Description: "It has washed the same few litres forty times since yesterday. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
