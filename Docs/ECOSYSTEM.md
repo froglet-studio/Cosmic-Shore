@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Ooh, Do Not Ask Me to Come and Look, I Should Have Gone Round by the Moon, Do Not Make That Noise At the End, That Is Not Your Marble, It Is Pointing at the Sofa** (2026-12-25), six cells:
+
+- **Ooh**: From down there it is a flower. In here it is Mrs Ogden and nine hundred other people all setting out in different directions, holding a light. They said they would write.
+- **Do Not Ask Me to Come and Look**: The whole sea goes round him, very slowly, because it knows. He has got a chain with a ring on it. He has got a chair, but he does not like to.
+- **I Should Have Gone Round by the Moon**: It is solid from here to the other side. There is a man asleep at the wheel of a comet. Somebody is selling oranges. The inside ring is always quicker until you get in it.
+- **Do Not Make That Noise At the End**: It goes up. It goes up past the boats, which are going up too. The fish have not said anything. There is going to be that noise, any minute, at the bottom.
+- **That Is Not Your Marble**: Everything that rolls gets here in the end. There is a shop that is only for the left ones. They have a very good view of the underneath of buses. When it rains they put the chairs up.
+- **It Is Pointing at the Sofa**: North has slid down and is lying on East. All the ships are going round to look at a sofa. Somebody has tapped the glass. It said it was only resting its needle.
+
 **All of It Is In Here Somewhere, It Used Our One, The Next Train Is Above You, Those Are Somebody's Feet, You Can Feel It in Your Teeth, It Has Got to the Good Bit** (2026-12-25), six cells:
 
 - **All of It Is In Here Somewhere**: There are the branches, all folded, with the leaves in packets. There are nine hundred years of owls. Nobody has got the instructions. It is only waiting for a wet Thursday.

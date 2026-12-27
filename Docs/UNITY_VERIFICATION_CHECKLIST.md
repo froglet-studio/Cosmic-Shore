@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Ooh, Do Not Ask Me to Come and Look, I Should Have Gone Round by the Moon, Do Not Make That Noise At the End, That Is Not Your Marble, It Is Pointing at the Sofa (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Ooh, Do Not Ask Me to Come and Look, I Should Have Gone Round by the Moon, Do Not Make That Noise At the End, That Is Not Your Marble, It Is Pointing at the Sofa". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Ooh**: Out from the middle with whoever you like the look of, and wave to the ones who are still doing their coats up.
+2. **Do Not Ask Me to Come and Look**: Round with the sea the way it is going, past the boats, and do not go near the chain.
+3. **I Should Have Gone Round by the Moon**: Along the inside lane, over a bridge and back underneath, which is quicker, and do not say so.
+4. **Do Not Make That Noise At the End**: Up the straw beside the boats, once round the lip and down the middle, and have your hands ready for your ears.
+5. **That Is Not Your Marble**: Along the drain between the marbles and the shops, then slowly up under the grating to look at some boots.
+6. **It Is Pointing at the Sofa**: Round with the ships to have a look at the sofa, then along the needle, quietly.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 All of It Is In Here Somewhere, It Used Our One, The Next Train Is Above You, Those Are Somebody's Feet, You Can Feel It in Your Teeth, It Has Got to the Good Bit (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "All of It Is In Here Somewhere, It Used Our One, The Next Train Is Above You, Those Are Somebody's Feet, You Can Feel It in Your Teeth, It Has Got to the Good Bit". Never run in Unity. Toy Box, Cell Selector.
