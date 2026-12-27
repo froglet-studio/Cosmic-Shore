@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 He Has Had a Look at All of Them, It Is Coming Down When It Is Ready, There Is a Large Area of Something Coming In From the Left, Do Not Wind the Window Up, It Has Been Told to Go Round the Garden Twice, It Has Only Knocked the One, She Went In at the Shallow End, It Has Got Trainers On So It Will Not Slip, It Was Only After a Drink of Water, He Goes for the Slow Ones (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **He Has Had a Look at All of Them**: does it read as a squirrel, and do you see the beer coming out?
+2. **It Is Coming Down When It Is Ready**: does it read as a cat, and do you find the fireman?
+3. **There Is a Large Area of Something Coming In From the Left**: does it read as a cat, and do you see that there is a map behind it?
+4. **Do Not Wind the Window Up**: does it read as a giraffe, and do you see the jeep and the people?
+5. **It Has Been Told to Go Round the Garden Twice**: does it read as a hedgehog, and do you see that it is on scales?
+6. **It Has Only Knocked the One**: does it read as a sparrow, and do you find the dominoes that have gone over?
+7. **She Went In at the Shallow End**: does it read as a cow, and do you see the rubber ring?
+8. **It Has Got Trainers On So It Will Not Slip**: does it read as a horse, and do you see the trainers and the man?
+9. **It Was Only After a Drink of Water**: does it read as a spider, and do you see that it is in a bath?
+10. **He Goes for the Slow Ones**: does it read as a turkey, and do you find who it is after?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Can You Reach Me One From the Back, She Went and Lay Down in Front of a Car, It Has Had All of the Ones With Jam In, He Has Been Right Round Twice and He Has Not Hit Anything, There Is Supposed to Be One at Twenty Past, They Were Here Before the Houses Were, That One Is New and It Has Got the Hang of It, It Was Him Who Got the Bill, The Cat Has Come to Fetch Somebody, It Is Better if You Do Not Look Down (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

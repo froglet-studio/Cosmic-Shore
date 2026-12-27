@@ -18011,6 +18011,21 @@ And ten more, from a bear cub in a supermarket fridge to a mountain goat in a sl
 
 They ask for a fridge you could walk into, a country road, a cake shop, a golf buggy with a roof, a bus stop in the snow, a road that joins up with itself, a tank with a turtle in it, a telephone with buttons, a round basket, and mountains seen from above.
 
+And ten more, from a squirrel at the beer taps to a turkey in a rose garden:
+
+- **He Has Had a Look at All of Them**: a squirrel along the top of a bar with one arm round a beer pump, and all of the taps running.
+- **It Is Coming Down When It Is Ready**: a cat with its back right up over the core on the crossbar of a telegraph pole, and a fireman on a ladder.
+- **There Is a Large Area of Something Coming In From the Left**: a cat walking over the core on a television weather map, with the core for the sun and the man still going.
+- **Do Not Wind the Window Up**: a giraffe with its neck right over the core and its head in at the top of a jeep, and two people sitting very still.
+- **It Has Been Told to Go Round the Garden Twice**: a very round hedgehog on its back on the kitchen scales, with the core for its belly and its feet sticking out.
+- **It Has Only Knocked the One**: a sparrow over four rings of standing dominoes, and some of them have started to go.
+- **She Went In at the Shallow End**: a cow in a swimming pool wearing a striped rubber ring, with the core in the middle of the ring.
+- **It Has Got Trainers On So It Will Not Slip**: a very small guide horse in a harness and four trainers, and a man holding the handle.
+- **It Was Only After a Drink of Water**: a spider standing in a bath, the core for the plughole, and a towel hung over the side for it to climb.
+- **He Goes for the Slow Ones**: a turkey running over the core after somebody in a shawl, with roses flying and a van waiting.
+
+They ask for a bar with pumps on it, a telegraph pole, a weather map as big as the world, a jeep with the top off, kitchen scales, a floor of dominoes, a swimming pool, the edge of a road, a bath, and a rose garden.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
