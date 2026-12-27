@@ -6404,6 +6404,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 0fb37aeb2660ac26a8b95200e48f2e20, type: 2}
     - {fileID: 11400000, guid: 3059ae9a81d1164f10df009528a16874, type: 2}
     - {fileID: 11400000, guid: d49bf516d69f42f3023678451ffae433, type: 2}
+  - Name: UnderTheLotus
+    ElementConfigs:
+    - {fileID: 11400000, guid: d16cafe7ddba5a892fbdd4eb3704720e, type: 2}
+    - {fileID: 11400000, guid: 26701f7a300d913217b6cc8dd31f5d20, type: 2}
+    - {fileID: 11400000, guid: d132caa28bec67addbceb98e1ed60848, type: 2}
+    - {fileID: 11400000, guid: d0668b6cbfd4de6dbab3c00f792b345f, type: 2}
+  - Name: CoffeeBean
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8fae685ba60c2ce4bbe2810ef132f356, type: 2}
+    - {fileID: 11400000, guid: cf88c0560f3c075b9b153dd54dd25171, type: 2}
+    - {fileID: 11400000, guid: 4ae91c0286f67daebf085f47a71e3e66, type: 2}
+    - {fileID: 11400000, guid: ea4558d669a3a1d34f739810e7b1e6fd, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8571,6 +8583,10 @@ MonoBehaviour:
     Description: "You have drunk this one before. So has everybody. Each element is its own plant."
   - Species: ReadsTheTape
     Description: "Three letters, one bead, and do not lose your place. Each element is its own plant."
+  - Species: UnderTheLotus
+    Description: "It breathes through the mud, one tunnel at a time. Each element is its own plant."
+  - Species: CoffeeBean
+    Description: "It is a seed. It had other plans. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
