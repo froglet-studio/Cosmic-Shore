@@ -17,7 +17,7 @@ SEED = 1330
 NAME = "You Can Wash With It"
 DESCRIPTION = "You find them on the beach, dry, about the size of an orange and as light as nothing, and most people think it's a bit of old sponge. It is two thousand little purses stuck together, and each one had about a thousand eggs in it. The whelk took all night over it. Out of each purse about ten come out, and they're a good deal fatter than you would expect, because the other nine hundred and ninety were lunch. Sailors used to pick up the empty ones and wash with them. They are really quite good. Nobody told the whelk either."
 SUBJECT = "A common whelk, Buccinum undatum, on its spongy ball of egg capsules, the sea wash ball sailors washed with."
-PARTS = {"nucleus": "Hermitcrab", "membrane": "Ammonites", "cytoplasm": ("Tideline", "even"), "sky": "Seaside"}
+PARTS = {"nucleus": "Hermitcrab", "membrane": "Ammonites", "cytoplasm": ("Tideline", "even"), "sky": "Everybodysball"}
 ORIGIN = {
     "maker": "living whelks and somewhere flat to stick a ball down",
     "today": "a creature that builds the house for its young out of a thousand small ones",

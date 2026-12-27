@@ -3045,6 +3045,164 @@ def _standing(kind, x, y, a, b):
         d = np.minimum(d, b)
         lamp = 0.8 * _past(0.35, np.sin(p * 60) * np.sin(y * 60)) * _past(q, -0.012) + 0.8 * _past(0.40, np.sin(y * 80)) * _past(a, -0.014) * _past(y, 0.780) + 1.2 * _past(_reach(p, y, 0.136, 1.042, 0.136, 1.042), 0.013) + 0.8 * _past(np.abs(_oval(p - 0.215, y - 0.900, 0.060, 0.080)), 0.006) + 1.1 * _past(_reach(p, y, -0.290, 0.610, -0.290, 0.610), 0.018) + 0.6 * _past(np.minimum(np.abs(y - 0.590 - 0.300 * (p + 0.310)), np.abs(y - 0.590 + 0.400 * (p + 0.310))), 0.005) * _past(_oval(p + 0.310, y - 0.600, 0.096, 0.062), 0)
         return d, lamp
+    if kind == 154:                                             # a rhinoceros, looking for somebody to disagree with
+        p = np.where(b < 0.5, x, -x)
+        q = np.minimum(_oval(p + 0.100, y - 0.390, 0.420, 0.225), _oval(p - 0.200, y - 0.480, 0.190, 0.170))
+        q = np.minimum(q, _reach(p, y, 0.280, 0.440, 0.470, 0.320) - 0.115)
+        q = np.minimum(q, _reach(p, y, 0.470, 0.300, 0.600, 0.250) - 0.078)
+        d = np.minimum(q, np.maximum(np.maximum(np.minimum(np.abs(p + 0.380), np.abs(p - 0.180)) - 0.072, y - 0.360), -y))
+        d = np.minimum(d, np.maximum(np.maximum(np.minimum(np.abs(p + 0.230), np.abs(p - 0.060)) - 0.060, y - 0.360), -y))
+        d = np.minimum(d, _reach(p, y, 0.625, 0.290, 0.720, 0.560) - 0.050 + 0.165 * np.maximum(y - 0.290, 0))
+        d = np.minimum(d, _reach(p, y, 0.500, 0.380, 0.530, 0.500) - 0.034 + 0.180 * np.maximum(y - 0.380, 0))
+        d = np.minimum(d, np.minimum(_reach(p, y, 0.330, 0.520, 0.330, 0.630), _reach(p, y, 0.250, 0.540, 0.220, 0.630)) - 0.030)
+        d = np.minimum(d, _reach(p, y, -0.500, 0.440, -0.580, 0.270) - 0.014)
+        v = np.minimum(np.abs(p - 0.080 + 0.200 * (y - 0.400)), np.abs(p + 0.260 - 0.160 * (y - 0.400)))
+        v = np.minimum(v, np.maximum(np.abs(y - 0.300 + 0.150 * p), np.abs(p + 0.090) - 0.170))
+        lamp = 0.9 * _past(v, 0.007) * _past(q, -0.020) + 1.3 * _past(_reach(p, y, 0.455, 0.370, 0.455, 0.370), 0.015) + 0.6 * _past(np.abs(y - 0.235 - 0.100 * (p - 0.560)), 0.005) * _past(0.520, p) * _past(p, 0.640) + 0.8 * _past(np.maximum(d, 0.330 - y), -0.008) * _past(0.600, p)
+        return d, lamp
+    if kind == 155:                                             # a lion, on the only high place for miles
+        p = np.where(b < 0.5, x, -x)
+        d = np.maximum(np.maximum(np.maximum(np.abs(p + 0.020) - 0.560 + 0.500 * y, y - 0.330 - 0.120 * p), p - 0.620 + 0.300 * (0.400 - y)), -y)
+        q = np.minimum(_reach(p, y, -0.250, 0.610, 0.080, 0.660) - 0.092, _reach(p, y, 0.080, 0.660, 0.150, 0.720) - 0.100)
+        q = np.minimum(q, np.minimum(_reach(p, y, -0.310, 0.590, -0.340, 0.330), _reach(p, y, -0.210, 0.590, -0.170, 0.330)) - 0.038)
+        q = np.minimum(q, np.minimum(_reach(p, y, 0.070, 0.600, 0.090, 0.350), _reach(p, y, 0.150, 0.620, 0.210, 0.360)) - 0.036)
+        q = np.minimum(q, np.minimum(_reach(p, y, -0.330, 0.640, -0.500, 0.560), _reach(p, y, -0.500, 0.560, -0.560, 0.720)) - 0.014)
+        q = np.minimum(q, _oval(p + 0.560, y - 0.750, 0.034, 0.050))
+        a = np.arctan2(y - 0.850, p - 0.160)
+        v = _reach(p, y, 0.160, 0.850, 0.160, 0.850)
+        a = v - 0.180 - 0.022 * np.sin(a * 13)
+        t = np.minimum(_reach(p, y, 0.220, 0.870, 0.220, 0.870) - 0.095, _reach(p, y, 0.260, 0.835, 0.320, 0.825) - 0.066)
+        d = np.minimum(d, np.minimum(np.minimum(q, a), t))
+        lamp = 0.8 * _past(np.abs(np.sin(np.arctan2(y - 0.850, p - 0.160) * 13)), 0.16) * _past(a, -0.010) * _past(0.012, t) + 1.3 * _past(_reach(p, y, 0.265, 0.890, 0.265, 0.890), 0.013) + 1 * _past(_oval(p - 0.372, y - 0.850, 0.020, 0.015), 0) + 0.6 * _past(np.abs(y - 0.822), 0.005) * _past(0.280, p) * _past(p, 0.380) + 0.6 * _past(np.abs(np.sin(26 * y + 7 * p + 1.5 * np.sin(9 * p))), 0.10) * _past(y, 0.300 + 0.120 * p) * _past(d, -0.020)
+        return d, lamp
+    if kind == 156:                                             # a stegosaurus, who has never had a quick thought
+        p = np.where(b < 0.5, x, -x)
+        q = np.minimum(_oval(p + 0.020, y - 0.360, 0.370, 0.190), _reach(p, y, -0.280, 0.330, -0.560, 0.200) - 0.100 + 0.260 * np.maximum(-p - 0.280, 0))
+        q = np.minimum(q, _reach(p, y, -0.560, 0.200, -0.720, 0.200) - 0.026)
+        q = np.minimum(q, _reach(p, y, 0.280, 0.320, 0.480, 0.210) - 0.085 + 0.160 * np.maximum(p - 0.280, 0))
+        q = np.minimum(q, _reach(p, y, 0.480, 0.215, 0.600, 0.195) - 0.052)
+        d = np.minimum(q, np.maximum(np.maximum(np.minimum(np.abs(p + 0.170), np.abs(p + 0.030)) - 0.060, y - 0.330), -y))
+        d = np.minimum(d, np.maximum(np.maximum(np.minimum(np.abs(p - 0.180), np.abs(p - 0.280)) - 0.045, y - 0.300), -y))
+        v = (p + 0.560) / 0.180
+        a = (v - np.floor(v) - 0.5) * 0.180
+        v = np.floor(v) * 0.180 - 0.470
+        t = 0.590 - 1.500 * (v + 0.020) * (v + 0.020)
+        b = 0.260 - 0.700 * (v + 0.020) * (v + 0.020)
+        b = np.maximum(np.abs(a) + 0.380 * np.abs(y - t) - 0.360 * b - 0.012, np.maximum(p - 0.480, -0.560 - p))
+        d = np.minimum(d, b)
+        d = np.minimum(d, np.minimum(_reach(p, y, -0.600, 0.200, -0.660, 0.360), _reach(p, y, -0.680, 0.200, -0.750, 0.340)) - 0.014)
+        lamp = 0.9 * _past(np.abs(b + 0.026), 0.005) * _past(0.010, q) + 0.7 * _past(np.abs(a), 0.004) * _past(b, -0.026) * _past(0.010, q) + 1.3 * _past(_reach(p, y, 0.560, 0.222, 0.560, 0.222), 0.012) + 0.7 * _past(np.abs(y - 0.180), 0.004) * _past(0.560, p) * _past(p, 0.650) + 0.7 * _past(_reach(a, y, 0, 0.350 - 0.300 * v * v, 0, 0.350 - 0.300 * v * v), 0.022) * _past(q, -0.020)
+        return d, lamp
+    if kind == 157:                                             # a crocodile, open
+        s = np.abs(x)
+        p = np.where(b < 0.5, x, -x)
+        q = np.minimum(_oval(p + 0.180, y - 0.150, 0.360, 0.120), _reach(p, y, -0.440, 0.140, -0.780, 0.060) - 0.090 + 0.200 * np.maximum(-p - 0.440, 0))
+        q = np.minimum(q, _reach(p, y, 0.120, 0.170, 0.260, 0.190) - 0.100)
+        q = np.minimum(q, _reach(p, y, 0.260, 0.130, 0.720, 0.090) - 0.052 + 0.040 * np.maximum(p - 0.260, 0))
+        t = _reach(p, y, 0.240, 0.250, 0.600, 0.580) - 0.062 + 0.045 * np.maximum(p - 0.240, 0)
+        q = np.minimum(q, np.minimum(t, _reach(p, y, 0.600, 0.610, 0.600, 0.610) - 0.052))
+        q = np.minimum(q, _reach(p, y, 0.240, 0.320, 0.240, 0.320) - 0.066)
+        v = p / 0.076
+        a = (v - np.floor(v) - 0.5) * 0.076
+        b = np.maximum(np.abs(a) - 0.030 + 0.600 * (y - 0.130), np.maximum(np.abs(p - 0.500) - 0.190, 0.120 - y))
+        v = (0.737 * (p - 0.240) + 0.676 * (y - 0.250)) / 0.076
+        s = 0.737 * (y - 0.250) - 0.676 * (p - 0.240)
+        v = np.maximum(np.abs((v - np.floor(v) - 0.5) * 0.076) - 0.030 - 0.600 * (s + 0.050), np.maximum(np.abs(v * 0.076 - 0.280) - 0.190, s + 0.040))
+        b = np.minimum(b, v)
+        v = p / 0.090
+        v = np.abs(v - np.floor(v) - 0.5) * 0.090
+        v = np.maximum(v + 0.700 * (y - 0.330 + 0.450 * np.abs(p + 0.180)), np.maximum(np.abs(p + 0.260) - 0.300, 0.130 - y))
+        d = np.minimum(np.minimum(q, b), np.minimum(v, np.maximum(np.maximum(np.minimum(np.abs(p + 0.400), np.abs(p - 0.050)) - 0.050, y - 0.120), -y)))
+        lamp = 1 * _past(b, -0.004) * _past(0, q) + 1.4 * _past(_reach(p, y, 0.245, 0.335, 0.245, 0.335), 0.024) + 0.6 * _past(np.abs(np.sin(p * 40)), 0.20) * _past(np.abs(np.sin(y * 40)), 0.30) * _past(_oval(p + 0.180, y - 0.150, 0.330, 0.090), 0)
+        return d, lamp
+    if kind == 158:                                             # an ostrich, running
+        p = np.where(b < 0.5, x, -x)
+        q = np.minimum(_oval(p + 0.080, y - 0.560, 0.250, 0.150), _oval(p + 0.300, y - 0.620, 0.150, 0.105))
+        t = np.minimum(_reach(p, y, 0.120, 0.600, 0.230, 0.740), _reach(p, y, 0.230, 0.740, 0.200, 0.980)) - 0.030
+        t = np.minimum(t, np.minimum(_reach(p, y, 0.215, 1.010, 0.215, 1.010) - 0.052, _reach(p, y, 0.240, 1.010, 0.340, 0.990) - 0.022))
+        a = np.minimum(_reach(p, y, -0.020, 0.460, 0.200, 0.360), _reach(p, y, 0.200, 0.360, 0.330, 0.140)) - 0.028
+        a = np.minimum(a, _reach(p, y, 0.330, 0.140, 0.420, 0.160) - 0.020)
+        a = np.minimum(a, np.minimum(_reach(p, y, -0.120, 0.460, -0.140, 0.260), _reach(p, y, -0.140, 0.260, -0.360, 0.100)) - 0.028)
+        a = np.minimum(a, _reach(p, y, -0.360, 0.100, -0.400, 0.010) - 0.020)
+        d = np.minimum(np.minimum(q, t), a)
+        v = np.abs(np.sin(34 * p + 18 * y))
+        lamp = 0.8 * _past(v, 0.14) * _past(q, -0.020) * _past(p, 0.060) + 1.4 * _past(_reach(p, y, 0.235, 1.022, 0.235, 1.022), 0.014) + 0.8 * _past(np.abs(p - 0.215 + 0.080 * (y - 0.860)), 0.030) * _past(np.abs(np.sin(y * 90)), 0.30) * _past(np.abs(y - 0.840), 0.080)
+        return d, lamp
+    if kind == 159:                                             # a polar bear, on what is left
+        p = np.where(b < 0.5, x, -x)
+        q = np.minimum(_reach(p, y, -0.260, 0.480, 0.120, 0.450) - 0.150, _reach(p, y, 0.120, 0.470, 0.340, 0.420) - 0.100)
+        q = np.minimum(q, np.minimum(_reach(p, y, 0.340, 0.420, 0.420, 0.400) - 0.085, _reach(p, y, 0.420, 0.390, 0.530, 0.360) - 0.045))
+        q = np.minimum(q, _reach(p, y, 0.330, 0.510, 0.330, 0.510) - 0.034)
+        q = np.minimum(q, np.minimum(_reach(p, y, -0.330, 0.420, -0.340, 0.200), _reach(p, y, -0.200, 0.420, -0.170, 0.200)) - 0.062)
+        q = np.minimum(q, np.minimum(_reach(p, y, 0.030, 0.400, 0.020, 0.200), _reach(p, y, 0.150, 0.420, 0.200, 0.200)) - 0.056)
+        d = np.maximum(q, 0.150 - y)
+        t = np.maximum(np.maximum(np.abs(p) - 0.600 + 0.450 * np.abs(y - 0.100), y - 0.160), -y)
+        d = np.minimum(d, t)
+        lamp = 1.3 * _past(_reach(p, y, 0.430, 0.420, 0.430, 0.420), 0.013) + 1.2 * _past(_reach(p, y, 0.565, 0.372, 0.565, 0.372), 0.022) + 0.8 * _past(np.abs(y - 0.100 - 0.012 * np.sin(p * 22)), 0.006) * _past(np.abs(p), 0.540) + 0.5 * _past(np.abs(p + 0.120 + 0.300 * np.sin(np.floor(y * 30))), 0.050) * _past(np.abs(y - 0.050), 0.004)
+        return d, lamp
+    if kind == 160:                                             # a piper, on a hill, in the wind
+        p = np.where(b < 0.5, x, -x)
+        d = np.maximum(y - 0.200 * np.cos(1.900 * p) , -y)
+        q = np.minimum(_reach(p, y, -0.060, 0.180, -0.050, 0.420), _reach(p, y, 0.080, 0.180, 0.050, 0.420)) - 0.030
+        q = np.minimum(q, np.maximum(np.abs(p) - 0.070 - 0.260 * (0.620 - y), np.abs(y - 0.520) - 0.110))
+        q = np.minimum(q, np.maximum(np.abs(p) - 0.085, np.abs(y - 0.700) - 0.110))
+        q = np.minimum(q, np.minimum(_reach(p, y, 0.020, 0.900, 0.020, 0.900) - 0.066, np.maximum(np.abs(p - 0.010) - 0.085, np.abs(y - 0.950) - 0.024)))
+        t = _oval(p - 0.170, y - 0.700, 0.150, 0.092)
+        t = np.minimum(t, _reach(p, y, 0.060, 0.870, 0.150, 0.770) - 0.012)
+        t = np.minimum(t, np.minimum(_reach(p, y, 0.220, 0.640, 0.300, 0.430), _reach(p, y, -0.060, 0.770, 0.200, 0.600)) - 0.016)
+        b = np.minimum(_reach(p, y, 0.130, 0.760, -0.120, 1.180), np.minimum(_reach(p, y, 0.120, 0.760, -0.210, 1.060), _reach(p, y, 0.150, 0.760, -0.010, 1.140))) - 0.012
+        b = np.minimum(b, np.minimum(_reach(p, y, -0.080, 1.110, -0.120, 1.180), np.minimum(_reach(p, y, -0.150, 0.998, -0.210, 1.060), _reach(p, y, 0.018, 1.070, -0.010, 1.140))) - 0.024)
+        a = np.maximum(np.abs(y - 0.640 - 0.040 * np.sin(16 * p)) - 0.030, np.abs(p + 0.190) - 0.130)
+        d = np.minimum(np.minimum(np.minimum(d, q), np.minimum(t, b)), a)
+        v = np.maximum(np.abs(p) - 0.070 - 0.260 * (0.620 - y), np.abs(y - 0.520) - 0.100)
+        lamp = 0.9 * _past(v, 0) * np.maximum(_past(np.abs(np.sin(p * 60)), 0.18), _past(np.abs(np.sin(y * 60)), 0.18)) + 0.8 * _past(np.abs(_oval(p - 0.170, y - 0.700, 0.120, 0.066)), 0.006) + 1 * _past(np.minimum(_reach(p, y, -0.125, 1.190, -0.125, 1.190), np.minimum(_reach(p, y, -0.216, 1.066, -0.216, 1.066), _reach(p, y, -0.013, 1.150, -0.013, 1.150))), 0.018) + 0.8 * _past(np.abs(y - 0.940), 0.008) * _past(np.abs(p - 0.010), 0.080)
+        return d, lamp
+    if kind == 161:                                             # a tractor, with the plough down
+        p = np.where(b < 0.5, x, -x)
+        q = np.minimum(_reach(p, y, -0.180, 0.240, -0.180, 0.240) - 0.240, _reach(p, y, 0.340, 0.130, 0.340, 0.130) - 0.130)
+        d = np.maximum(np.abs(p - 0.180) - 0.260, np.abs(y - 0.370) - 0.090)
+        d = np.minimum(d, np.maximum(np.abs(p + 0.160) - 0.200, np.abs(y - 0.480) - 0.060))
+        t = np.maximum(np.maximum(np.abs(p + 0.160 + 0.040 * (y - 0.600)) - 0.180, y - 0.860), 0.460 - y)
+        v = np.maximum(np.abs(p + 0.160) - 0.140, np.abs(y - 0.680) - 0.120)
+        d = np.minimum(d, np.minimum(np.maximum(t, -v), np.maximum(np.abs(p + 0.160) - 0.215, np.abs(y - 0.860) - 0.024)))
+        d = np.minimum(d, _reach(p, y, 0.300, 0.440, 0.300, 0.720) - 0.020)
+        d = np.minimum(np.maximum(d, 0.024 - q), q)
+        b = np.minimum(_reach(p, y, -0.140, 0.720, -0.140, 0.720) - 0.052, _reach(p, y, -0.150, 0.520, -0.140, 0.640) - 0.046)
+        b = np.minimum(b, _reach(p, y, -0.110, 0.620, 0.000, 0.600) - 0.014)
+        a = np.minimum(_reach(p, y, -0.380, 0.300, -0.720, 0.220) - 0.018, np.minimum(_reach(p, y, -0.520, 0.270, -0.600, 0.020), _reach(p, y, -0.660, 0.240, -0.740, 0.020)) - 0.024)
+        d = np.minimum(d, np.minimum(a, b))
+        v = np.arctan2(y - 0.240, p + 0.180)
+        lamp = 0.9 * _past(np.abs(_reach(p, y, -0.180, 0.240, -0.180, 0.240) - 0.130), 0.007) + 0.9 * _past(np.abs(_reach(p, y, 0.340, 0.130, 0.340, 0.130) - 0.068), 0.006) + 0.8 * _past(np.abs(np.sin(v * 8)), 0.30) * _past(np.abs(_reach(p, y, -0.180, 0.240, -0.180, 0.240) - 0.210), 0.022) + 1.4 * _past(_reach(p, y, 0.425, 0.390, 0.425, 0.390), 0.024) + 0.8 * _past(np.abs(p - 0.210), 0.110) * _past(np.abs(np.sin(p * 90)), 0.30) * _past(np.abs(y - 0.370), 0.050)
+        return d, lamp
+    if kind == 162:                                             # a seal, with everybody's ball
+        p = np.where(b < 0.5, x, -x)
+        d = np.maximum(np.maximum(np.abs(p) - 0.300 + 0.300 * y, y - 0.230), -y)
+        d = np.minimum(d, np.maximum(np.abs(p) - 0.270, np.abs(y - 0.230) - 0.022))
+        q = np.minimum(_reach(p, y, -0.200, 0.330, 0.060, 0.360) - 0.090, _reach(p, y, 0.060, 0.370, 0.140, 0.580) - 0.098 + 0.080 * np.maximum(y - 0.370, 0))
+        q = np.minimum(q, np.minimum(_reach(p, y, 0.140, 0.580, 0.130, 0.720) - 0.078, _reach(p, y, 0.130, 0.730, 0.200, 0.840) - 0.046))
+        q = np.minimum(q, np.minimum(_reach(p, y, -0.220, 0.330, -0.360, 0.420) - 0.040, np.minimum(_reach(p, y, -0.360, 0.420, -0.480, 0.400), _reach(p, y, -0.360, 0.420, -0.420, 0.540)) - 0.030))
+        q = np.minimum(q, _reach(p, y, 0.110, 0.400, 0.300, 0.280) - 0.034)
+        t = _reach(p, y, 0.240, 1.000, 0.240, 1.000) - 0.122
+        d = np.minimum(d, np.minimum(q, t))
+        v = np.abs(p - 0.240) - 0.090 * np.sqrt(np.maximum(1 - (y - 1.000) * (y - 1.000) / 0.0149, 0))
+        lamp = 1 * _past(t, -0.008) * np.maximum(_past(np.abs(v), 0.005), np.maximum(_past(np.abs(p - 0.240), 0.005), _past(np.abs(t + 0.008), 0.005))) + 1.3 * _past(_reach(p, y, 0.155, 0.765, 0.155, 0.765), 0.014) + 0.9 * _past(np.abs(np.abs(p) - 0.300 + 0.300 * y + 0.040), 0.006) * _past(y, 0.200) + 0.9 * _past(np.abs(p) + np.abs(y - 0.110), 0.070) + 0.7 * _past(np.minimum(np.abs(y - 0.790 - 0.300 * (p - 0.200)), np.abs(y - 0.800 + 0.100 * (p - 0.200))), 0.003) * _past(0.200, p) * _past(p, 0.330)
+        return d, lamp
+    if kind == 163:                                             # a rocking horse, going nowhere at a good speed
+        p = np.where(b < 0.5, x, -x)
+        t = _reach(p, y, 0, 0.900, 0, 0.900)
+        d = np.maximum(np.maximum(np.abs(t - 0.860) - 0.026, np.abs(p) - 0.560), y - 0.500)
+        q = np.minimum(_reach(p, y, -0.190, 0.530, 0.170, 0.530) - 0.112, _reach(p, y, 0.190, 0.560, 0.300, 0.800) - 0.082 + 0.040 * np.maximum(y - 0.600, 0))
+        q = np.minimum(q, _reach(p, y, 0.290, 0.850, 0.430, 0.740) - 0.056)
+        q = np.minimum(q, np.maximum(np.maximum(np.abs(p - 0.270) - 0.024, y - 0.980 + 0.500 * np.abs(p - 0.270)), 0.860 - y))
+        q = np.minimum(q, np.minimum(_reach(p, y, -0.240, 0.480, -0.300, 0.300), _reach(p, y, -0.300, 0.300, -0.420, 0.150)) - 0.036)
+        q = np.minimum(q, np.minimum(_reach(p, y, 0.220, 0.480, 0.340, 0.340), _reach(p, y, 0.340, 0.340, 0.420, 0.150)) - 0.036)
+        q = np.minimum(q, np.minimum(_reach(p, y, -0.290, 0.600, -0.410, 0.560), _reach(p, y, -0.410, 0.560, -0.460, 0.360)) - 0.038)
+        a = _reach(p, y, 0.140, 0.640, 0.215, 0.890) - 0.040 - 0.016 * np.sin(60 * y)
+        b = np.maximum(np.abs(p + 0.030) - 0.130, np.abs(y - 0.640 - 1.600 * (p + 0.030) * (p + 0.030)) - 0.026)
+        d = np.minimum(d, np.minimum(np.minimum(q, a), b))
+        v = _reach(np.abs(p + 0.030), y, 0.080, 0.500, 0.080, 0.500)
+        lamp = 1.3 * _past(_reach(p, y, 0.320, 0.850, 0.320, 0.850), 0.015) + 0.9 * _past(np.abs(y - 0.790 - 0.900 * (p - 0.370)), 0.007) * _past(q, -0.006) * _past(0.300, p) + 0.8 * _past(np.abs(b + 0.012), 0.004) + 0.8 * _past(np.abs(v - 0.030), 0.006) + 0.8 * _past(np.abs(t - 0.860), 0.007) * _past(np.abs(p), 0.530) * _past(y, 0.500) + 0.7 * _past(np.abs(p + 0.030), 0.020) * _past(y, 0.620) * _past(0.424, y)
+        return d, lamp
     # a balloon, some way up
     y = y - 0.95 * b
     q = y - 0.30

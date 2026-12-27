@@ -549,6 +549,18 @@ SKIES.update({
     "Leaningonit": {**OUT, "_StandKind": 152.0, "_StandCount": 7, "_StandTall": 0.74, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandGround": 0.0,
                  "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
     "Knowsthistune": {**OUT, "_StandKind": 153.0, "_StandCount": 6, "_StandTall": 0.74, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Notinthemood": {**OUT, "_StandKind": 154.0, "_StandCount": 6, "_StandTall": 0.62, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Highplace": {**OUT, "_StandKind": 155.0, "_StandCount": 6, "_StandTall": 0.74, "_StandWarm": 0.9, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Notyetthought": {**OUT, "_StandKind": 156.0, "_StandCount": 6, "_StandTall": 0.66, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Wideopen": {**OUT, "_StandKind": 157.0, "_StandCount": 6, "_StandTall": 0.62, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Couldifitried": {**OUT, "_StandKind": 158.0, "_StandCount": 7, "_StandTall": 0.72, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Whatisleft": {**OUT, "_StandKind": 159.0, "_StandCount": 6, "_StandTall": 0.66, "_StandWarm": 0.1, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Intothewind": {**OUT, "_StandKind": 160.0, "_StandCount": 7, "_StandTall": 0.76, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Onemorefurrow": {**OUT, "_StandKind": 161.0, "_StandCount": 6, "_StandTall": 0.66, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Everybodysball": {**OUT, "_StandKind": 162.0, "_StandCount": 7, "_StandTall": 0.74, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Nowherefast": {**OUT, "_StandKind": 163.0, "_StandCount": 6, "_StandTall": 0.72, "_StandWarm": 0.9, "_StandLamps": 1.0, "_StandFull": 1.0},
 })
 
 

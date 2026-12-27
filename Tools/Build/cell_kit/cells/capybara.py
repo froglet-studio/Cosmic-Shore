@@ -16,7 +16,7 @@ KEY = "capybara"
 SEED = 1260
 NAME = "Is Anybody Sitting Here"
 DESCRIPTION = "It is a guinea pig the size of a sheep and it has never been in a hurry. The birds sit on it because it is warm, and the turtle because it is dry, and there is one bird on its head that has been there since the spring. It has been known to share a riverbank with a crocodile, and neither of them mentioned it. If it needs some time to itself it goes under for five minutes and everybody has to swim."
-PARTS = {"nucleus": "Wrestlers", "membrane": "Dragonflies", "cytoplasm": ("Drop", "even"), "sky": "Rushes"}
+PARTS = {"nucleus": "Wrestlers", "membrane": "Dragonflies", "cytoplasm": ("Drop", "even"), "sky": "Wideopen"}
 ORIGIN = {
     "maker": "a living capybara in a slow river",
     "today": "a creature that others like to be near",

@@ -17,7 +17,7 @@ SEED = 1437
 NAME = "It Measured That on the Way In"
 DESCRIPTION = "The gap's got to be about eight inches. The goshawk's a yard and a bit across. It's doing forty miles an hour, in a wood, after a pigeon, and what it does is go sideways. It puts one wing at the sky and one at the ground and it's through, and then it's flat again, and it's all taken about as long as saying the word pigeon. They've got a special eyebrow for it. It keeps the twigs out and it makes them look as if you've parked across their drive. The eyes go orange, and then red as it gets older and crosser. The pigeon went round. It took the long way, by the path, and it's going to be so surprised."
 SUBJECT = "A goshawk flying sideways through a gap between two trees."
-PARTS = {"nucleus": "Wrestlers", "membrane": "Pines", "cytoplasm": ("Pinewood", "even"), "sky": "Redwoods"}
+PARTS = {"nucleus": "Wrestlers", "membrane": "Pines", "cytoplasm": ("Pinewood", "even"), "sky": "Couldifitried"}
 ORIGIN = {
     "maker": "living goshawks, and a living wood close enough to need them",
     "today": "a bird that's too wide and goes anyway",

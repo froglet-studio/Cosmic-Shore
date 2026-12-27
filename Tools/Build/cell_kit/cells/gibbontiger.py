@@ -17,7 +17,7 @@ SEED = 1614
 NAME = "It Wasn't Me"
 DESCRIPTION = "There's two of them, they're nearly a year old, they're getting to be quite a size. They've got all the teeth. And they've come along under the trees looking like tigers, they've got their shoulders going. And there's a thing up there, it's all arm. It comes down behind them very quietly, and it leans out, and it pulls its ear. And it's gone. And the tiger goes round, and there's its brother. So it hits its brother. Then it comes down the other side. It gets a tail that time. They jump at it, they do go up, they go up as high as a door, and it just lifts its feet. It hangs there by one hand with its feet lifted up. And it lets them get nearly there. It could've gone off, it's got the whole wood. It was at it for twenty minutes. And they went and lay down in the end, the two of them, with their backs to it, as if they'd been going to anyway. And it came down and it sat on the grass and looked at them. It wanted them to do it again."
 SUBJECT = "A living gibbon hanging from a branch teasing two tiger cubs by pulling their ears."
-PARTS = {"nucleus": "Barrelorgan", "membrane": "Roots", "cytoplasm": ("Sunworship", "even"), "sky": "Drifters"}
+PARTS = {"nucleus": "Barrelorgan", "membrane": "Roots", "cytoplasm": ("Sunworship", "even"), "sky": "Highplace"}
 ORIGIN = {
     "maker": "a living gibbon, and two tigers who were minding their business",
     "today": "somebody with nothing else on",

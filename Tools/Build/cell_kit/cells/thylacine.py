@@ -17,7 +17,7 @@ SEED = 1348
 NAME = "Somebody Forgot to Let It in for the Night"
 DESCRIPTION = "It looked like a dog from the front and a tiger from the back and it was not anything to do with either, it had a pouch. It could open its mouth nearly as wide as a snake can. When it did that at you, it meant it. The last one lived in a zoo, in a yard with a shed, and there is a film of it that goes on for about a minute. It walks up and down. It lies down, and gets up. One very cold night the door of the shed was shut and it was on the wrong side. They'd passed a law to protect it, and it had been the law for fifty-nine days."
 SUBJECT = "A thylacine, the Tasmanian tiger, with its jaws gaping wide; the last one died in Hobart Zoo in 1936."
-PARTS = {"nucleus": "Safarijeep", "membrane": "Hourglasses", "cytoplasm": ("Waiting", "even"), "sky": "Eclipse"}
+PARTS = {"nucleus": "Safarijeep", "membrane": "Hourglasses", "cytoplasm": ("Waiting", "even"), "sky": "Wideopen"}
 ORIGIN = {
     "maker": "thylacines, which nobody has been quite sure about since",
     "today": "a creature that opens wider than anybody expects",

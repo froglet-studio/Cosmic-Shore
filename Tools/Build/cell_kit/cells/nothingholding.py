@@ -312,7 +312,7 @@ SHOTS = {
     "low": look(lane(1, 0.75) * (rise(lane(1, 0.75)) + 135) + S1 * 0, lane(1, 1.25) * (rise(lane(1, 1.25)) + 60), 104, lane(1, 1.0)),
     "far": look(-spot(1.9, 0.46, 1170), UP * 0, 104, UP),
 }
-PARTS = {"nucleus": "Viaducts", "membrane": "Thistles", "cytoplasm": ("Sheepcount", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Viaducts", "membrane": "Thistles", "cytoplasm": ("Sheepcount", "streams"), "sky": "Intothewind"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
