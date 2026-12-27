@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: PuffballFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 076f1f2988ea6b8811e23e5ae69d5d7a, type: 2}
+  - {fileID: 11400000, guid: 516f48057453e0f673cd73cd911f3025, type: 2}
+  - {fileID: 11400000, guid: 8c8b30e92fe30f842de189455c46b2b6, type: 2}
+  - {fileID: 11400000, guid: af80a518b6057e326aa3907bf0e68057, type: 2}

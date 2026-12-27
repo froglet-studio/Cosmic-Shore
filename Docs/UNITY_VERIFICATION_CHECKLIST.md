@@ -5562,6 +5562,20 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 Soursop, Sequoia, GrassTree, GhostPipe, NurseLog, Puffball, CoralFungus, HoneyFungus, DuckOrchid, EgretOrchid, CoconutSprout, GnawedTree, WeaverNests, BoulderPine, KissingTrees, BeaverLodge, StillWater, TermiteMound, OwlHollow, EatenLeaf, MonkeyOrchid, DoveOrchid, SquirtingCucumber, Warren, SproutingAcorn, Bower, SwallowNest, FunnelWeb, ReedNest, AnemoneFish, WoodpeckerHole, HatchingSpawn, StorkNest, BatRoost, MouseNest, Leafcutters, CuckooInTheNest, TrapdoorSpider, SnowDen, HummingbirdNest, TurtleNest (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Soursop** hangs from a twig: do its soft spines show, or does the fruit read as a pine cone?
+2. **Sequoia**: fly through the way in its foot. Is it wide enough, and do the two firs beside it make it look huge?
+3. **Puffball**: does the smoke read as spores coming out of the hole, and can you get in at the top?
+4. **OwlHollow**: are the owl's two eyes still clear from 250 units?
+5. **StillWater**: does the lower tree read as a reflection, not as roots?
+6. **MonkeyOrchid**: does the face look back at you from the dark opening, and does it still in the Mass form?
+7. **Warren**: fly in at one hole and out at the other. Are the tunnels wide enough to read as tunnels from 250 units?
+8. **GhostPipe, NurseLog, GrassTree, CoralFungus, HoneyFungus, DuckOrchid, EgretOrchid, CoconutSprout, GnawedTree, WeaverNests, BoulderPine, KissingTrees, BeaverLodge, TermiteMound, EatenLeaf, DoveOrchid, SquirtingCucumber, SproutingAcorn, Bower, SwallowNest, FunnelWeb, ReedNest, AnemoneFish, WoodpeckerHole, HatchingSpawn, StorkNest, BatRoost, MouseNest, Leafcutters, CuckooInTheNest, TrapdoorSpider, SnowDen, HummingbirdNest, TurtleNest**: sow each in all four elements. Does every one grow whole and hold together?
+9. **Cedar**, **Banana** and **InkCap** were redrawn at their old size with finer pieces. Fly a cell that holds one (abbeywood, canoe): do they still sit well where they stand?
+
 ## 🔴 SweetPotato, Taro, Elderberry, PanicleHydrangea (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

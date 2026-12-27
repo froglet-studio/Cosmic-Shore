@@ -144,59 +144,58 @@ def spiral_aloe():
 
 
 def banana():
-    """Bananas: smooth stems made of wrapped leaves, great paddles the wind has torn into ribbons, and one bunch hung from a bent rope with its bud."""
+    """Bananas: smooth stems made of wrapped leaves, a crown of great paddles that arch over and are split into ribbons along the rib, and one long bunch of upturned hands hung from a bent rope with its pointed bud."""
     f = Figure()
-    for q, (a, tall, count) in enumerate(((3.4, 72.0, 7), (5.6, 46.0, 5), (1.9, 30.0, 3))):
+    for q, (a, tall, count) in enumerate(((3.4, 62.0, 7), (5.7, 34.0, 5), (1.7, 20.0, 3))):
         o = polar(1, a)
         n = round(tall / 6.0)
-        s = (tall / 66.0) ** 0.5
-        path = walk(o * 11.5 - UP * 8.0, lambda t: UP + o * 0.14, n, tall / n)
-        for j, (c, g, L, t) in enumerate(path):
-            r = s * (4.4 - 1.5 * t)
+        s = (tall / 62.0) ** 0.42
+        path = walk(o * 12.0 - UP * 8.0, lambda t: UP + o * 0.10, n, tall / n)
+        for j, (c, g, L, t) in enumerate(path):          # the stem: broad at the foot
+            r = s * (5.6 - 2.6 * t)
             x, z = around(g, o)
-            for i in range(4):
-                b = (i + 0.5 * (j % 2)) * TAU / 4
+            for i in range(5):
+                b = (i + 0.5 * (j % 2)) * TAU / 5
                 d = x * math.cos(b) + z * math.sin(b)
-                f.plate(c + d * r * 0.66, d, g, (r * 1.22, 1.1, L * 0.94), "sheath", j == 0 and i == 0)
+                f.plate(c + d * r * 0.86, d, g, (r * 1.06, 1.1, L * 0.94), "sheath", j == 0 and i == 0)
         p, g = tip(path)
         for k in range(count):
-            b = a + 0.5 + k * W.GOLDEN
+            b = a + 2.2 + k * TAU / count + 0.25 * (k % 2)
             d, side = polar(1, b), polar(1, b + math.pi / 2)
-            up = 1.7 - 1.1 * k / count
-            m = 10
-            long = s * (52.0 - 2.0 * k)
-            mid = walk(p + d * 1.8 * s, lambda t: d * (0.7 + 0.5 * t) + UP * (up - (1.5 + up) * t ** 1.4), m, long / m)
+            up = 2.3 if k % 2 else 1.15          # every other one stands, the rest arch over
+            m = 11
+            long = s * (50.0 if k % 2 else 54.0)
+            mid = walk(p + d * 2.0 * s + UP * (1.5 if k % 2 else 0.0), lambda t: d * (0.62 + 0.5 * t) + UP * (up - (1.5 + up) * t ** 1.5), m, long / m)
             for j, (c, h, L, t) in enumerate(mid):
                 v = square(UP, h)
                 f.plate(c - v * 0.8, v, h, (2.0 - 1.1 * t, 1.6 - 0.8 * t, L * 0.96), "midrib")
-                if t < 0.16:
+                if t < 0.14:
                     continue
-                u = (t - 0.16) / 0.84
-                w = s * 14.0 * (math.sin(math.pi * min(1.0, 0.10 + 0.86 * u)) ** 0.55)
+                u = (t - 0.14) / 0.86
+                w = s * 11.5 * (math.sin(math.pi * min(1.0, 0.14 + 0.80 * u)) ** 0.6)
                 for i in (-1, 1):
-                    torn = (3 * j + 5 * k + 2 * (i > 0)) % 6   # every sixth ribbon hangs, and its neighbour is short
-                    e = W.unit(side * i + h * 0.28 + v * (0.16 if torn else -0.75))
-                    reach = w * (0.76 if torn == 1 else 1.0)
-                    f.plate(c + e * (1.0 + reach * 0.5), square(v, e), e, (L * (0.90 if torn > 1 else 0.70), 0.6, reach * 0.94), "blade")
+                    e = W.unit(side * i + h * 0.22 + v * 0.30)          # a shallow gutter: the whole leaf reads as one blade
+                    split = (j + 2 * k + (i > 0)) % 4 == 0          # with a wind-torn slit now and then
+                    f.plate(c + e * (1.0 + w * 0.5), square(v, e), e, (L * (0.62 if split else 0.93), 0.7, w * 0.96), "blade")
         if q == 0:                                         # the bunch
             d, side = polar(1, a - math.pi), polar(1, a - math.pi / 2)
-            rope = walk(p - g * 2.0, lambda t: UP * (0.7 - 3.6 * t) + d * (1.5 - 1.45 * t), 11, 6.2)
-            stalk(f, rope, side, 2.2, 1.6, "rope", False)
-            for h, (c, go, L, t) in enumerate(rope[5:10]):  # hands of fingers that bend up
-                fingers = 7 - h
+            rope = walk(p - g * 2.0 + d * 1.0, lambda t: UP * (0.5 - 3.8 * t) + d * (1.7 - 1.68 * t), 13, 5.6)
+            stalk(f, rope, side, 2.4, 1.8, "rope", False)
+            for h, (c, go, L, t) in enumerate(rope[5:11]):  # hands of fingers that bend up
+                fingers = 9 - h
                 for i in range(fingers):
                     b = (i + 0.5 * (h % 2)) * TAU / fingers
                     e = polar(1, b)
-                    p0 = c + e * 2.2
-                    for m, (rise, out) in enumerate(((0.1, 1.0), (1.4, 0.7))):
+                    p0 = c + e * 2.4
+                    for m, (rise, out) in enumerate(((-0.1, 1.0), (1.3, 0.8), (3.0, 0.4))):
                         way = W.unit(e * out + UP * rise)
-                        f.plate(p0 + way * 2.3, square(e if rise > 1 else UP, way), way, (2.5 - 0.6 * m, 2.1 - 0.5 * m, 4.2), "finger")
-                        p0 = p0 + way * 4.5
+                        f.plate(p0 + way * 1.7, square(e if rise > 1 else UP, way), way, (2.3 - 0.35 * m, 2.2 - 0.4 * m, 3.1), "finger")
+                        p0 = p0 + way * 3.3
             c, go = tip(rope)
-            for j, (r, y) in enumerate(((2.4, 1.2), (3.6, 5.2), (2.7, 9.2), (1.2, 12.6))):   # the bud
-                for i in range(4):
-                    e = polar(1, (i + 0.5 * (j % 2)) * TAU / 4)
-                    f.plate(c - UP * y + e * r * 0.72, e, UP, (r * 1.30, 1.0, 3.7), "bud")
+            for j, (r, y) in enumerate(((2.6, 1.4), (4.0, 5.4), (3.3, 9.4), (1.7, 13.2))):   # the bud
+                for i in range(5):
+                    e = polar(1, (i + 0.5 * (j % 2)) * TAU / 5)
+                    f.plate(c - UP * y + e * r * 0.86, W.unit(e - UP * (0.0, 0.0, 0.3, 0.5)[j]), W.unit(UP + e * (0.0, 0.0, 0.3, 0.5)[j]), (r * 1.06, 1.0, 3.8), "bud")
     return f.finish(12.0, heart=ROOM)
 
 

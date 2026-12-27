@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: SwallowNestFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 60e8aa796e018d89e11b0b2d5bbcdb60, type: 2}
+  - {fileID: 11400000, guid: 85dea7045e1485e098a681fc17139492, type: 2}
+  - {fileID: 11400000, guid: cc478eb9b34d08ffbea4736ff5a1b271, type: 2}
+  - {fileID: 11400000, guid: e3d595d6599bbfad844200e0689c5c4b, type: 2}

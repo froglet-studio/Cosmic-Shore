@@ -25,15 +25,15 @@ def ink_cap():
     """Shaggy ink caps: tall closed bells with ragged scales, one young, one open, one melting away at the rim in hanging drips."""
     f = Figure()
     # angle, distance, stem height, bell radius, bell length, how far the rim has flared, drips
-    for a, r0, tall, R, long, flare, drips in ((0.4, 10.5, 62.0, 11.5, 40.0, 0.10, 0), (2.3, 12.0, 48.0, 15.0, 27.0, 0.75, 11), (3.6, 11.5, 28.0, 8.0, 25.0, -0.10, 0), (5.2, 12.0, 72.0, 13.0, 36.0, 0.38, 7)):
+    for a, r0, tall, R, long, flare, drips in ((0.4, 15.0, 64.0, 10.5, 42.0, 0.10, 0), (2.2, 19.0, 46.0, 16.0, 24.0, 0.80, 13), (3.7, 15.0, 27.0, 7.6, 25.0, -0.10, 0), (5.2, 18.0, 74.0, 12.5, 34.0, 0.45, 11)):
         o = polar(1, a)
         stem = walk(o * r0 - UP * 7.0, lambda t, o=o: UP + o * (0.30 - 0.38 * t), 9, tall / 9)
         stalk(f, stem, lambda t: 4.2 - 1.0 * t)
         top, g = tip(stem)
         x, z = frame(g)
         apex = top + g * long * 0.16
-        rows = 5 if long > 30 else 4
-        n = 11
+        rows = round(long / 4.6)
+        n = max(10, round(R * 1.25))
         prof = lambda t: R * (math.sin(math.pi * 0.5 * min(1.0, 0.24 + 1.15 * t)) + flare * t ** 3)
         for row in range(rows):
             t0, t1 = row / rows, (row + 1) / rows
@@ -43,20 +43,20 @@ def ink_cap():
                 p1 = apex - g * long * t1 + v * prof(t1)
                 e = W.unit(p1 - p0)
                 out = square(v, e)
-                f.plate((p0 + p1) / 2, out, e, (TAU * (prof(t0) + prof(t1)) / 2 / n * 0.97, 1.3, float(W.np.linalg.norm(p1 - p0)) * 0.98), "bell")
-                if 0 < row and (i + row) % 2 == 0 and flare < 0.5:      # a scale curling up off the bell
-                    s = W.unit(out * 0.9 - e * 0.5)
-                    f.plate((p0 + p1) / 2 + out * 1.6 + s * 1.7, square(e, s), s, (3.0, 0.9, 4.0), "scale")
+                f.plate((p0 + p1) / 2, out, e, (TAU * (prof(t0) + prof(t1)) / 2 / n * 0.97, 1.5, float(W.np.linalg.norm(p1 - p0)) * 0.98), "bell")
+                if 0 < row < rows - 1 and (i + 2 * row) % 3 == 0 and flare < 0.7:      # a scale curling up off the bell
+                    s = W.unit(e * 0.92 + out * 0.40)
+                    f.plate((p0 + p1) / 2 + out * 1.5 + s * 1.2, square(out, s), s, (2.4, 0.8, 3.8), "scale")
         f.plate(apex + g * 0.6, g, x, (R * 0.62, 1.4, R * 0.62), "bell")
         for i in range(drips):                              # the rim runs down in drips
             v = ring(g, x, z, i * TAU / drips)
             at = apex - g * long + v * prof(1.0)
-            line = walk(at, lambda t, v=v: -UP + v * 0.10, 2 + i % 3, 3.6)
+            line = walk(at, lambda t, v=v: -UP + v * 0.10, 2 + (i * 2) % 3, 3.2)
             for j, (c, h, L, t) in enumerate(line):
-                w = 2.4 - 0.55 * j
+                w = 2.2 - 0.45 * j
                 f.plate(c, square(v, h), h, (w, w, L * 0.94), "drip")
             e, h = tip(line)
-            f.plate(e + h * 1.6, square(v, h), h, (2.5, 2.5, 2.5), "drop")
+            f.plate(e + h * 1.7, square(v, h), h, (2.3, 2.3, 2.6), "drop")
         if flare > 0.2:                                     # gills under the open ones
             for i in range(12):
                 v = ring(g, x, z, (i + 0.5) * TAU / 12)

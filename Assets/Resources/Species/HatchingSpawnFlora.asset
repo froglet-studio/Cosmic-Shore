@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: HatchingSpawnFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 3a765f5a52c9516d1dc9313b35bb81ef, type: 2}
+  - {fileID: 11400000, guid: 5e30f76c2d9fe57ef6b6d5c2438c7fd4, type: 2}
+  - {fileID: 11400000, guid: a1a10b371394de71db408e06186bac77, type: 2}
+  - {fileID: 11400000, guid: e57b0b8717b0819a3ccc276adad362a6, type: 2}
