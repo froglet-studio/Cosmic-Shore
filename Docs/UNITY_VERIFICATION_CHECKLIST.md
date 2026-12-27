@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Drove for Two Hours and They Have Got Eleven Berries to He Sent Her Some Flowers and They Are All Called William (2026-12-27, `claude/forest-cells-152`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{bilberrywood,nightshadewood,knapweedwood,oldmansbeardwood,tansywood,duckboardwood,revolvingwood,horseradishwood,valerianwood,azaleawood,bogbeanwood,sweetwilliamwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Drove for Two Hours and They Have Got Eleven Berries: in low, under the twigs, look up, and put your tongue out when you leave.
+- [ ] It Is Very Well Brought Up and You Must Not Touch It: once round it, look at yourself, and say no thank you.
+- [ ] All of the Bees Will Tell You That It Is the Best Pub: down in through the hair, have a look at who is in, and go round the scales on your way home.
+- [ ] He Only Sat Down for a Minute and It Was in October: in at the whiskers, up past the eyes, and do not wake the wren.
+- [ ] It Is All Buttons and There Is Nobody Inside the Coat: in at the neck, and go down by the buttons, and out at a sleeve, and do not leave a mark.
+- [ ] Please Keep to the Path and Please Do Not Ask About Alan: along the planks, go twice round, and stay in the middle.
+- [ ] The Soup Was Ordered in the North and It Came in the South: round with the tables, once, the slow way, and if you see a soup, say that it is for seven.
+- [ ] He Only Wanted a Bit for Sunday and Now the Shed Has Gone: up in the sails, and then go down in the dark, down by the arms, and if it says how do you do, do not give it your hand.
+- [ ] The Cats Had a Meeting About It and It Got Out of Hand: up the stalks to the clouds, go round with the cats, and do not take the minutes.
+- [ ] The Army Stopped for a Sandwich and It Fell Over Laughing: in at a trumpet, down past the whiskers, and leave the honey.
+- [ ] Who Would Put a Fringe on a Thing That Lives in a Bog: up the stars, from the bottom one, round and round, and in at the last, and mind the fringe.
+- [ ] He Sent Her Some Flowers and They Are All Called William: in at the ribbon, come up through the stalks, and out in the middle of all of the faces.
+
 ## 🔴 Twelve forests, He Knows Where They Are and He Has Not Told His Wife to There Is No Soil and Nobody Has Dared to Bring It Up (2026-12-27, `claude/forest-cells-151`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{chanterellewood,papyruswood,sealettucewood,grevilleawood,henbanewood,gardeniawood,damsonwood,lordsandladieswood,zinniawood,peacelilywood,stonecropwood,seakalewood}.py`.
