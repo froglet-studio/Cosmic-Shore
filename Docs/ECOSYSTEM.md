@@ -18101,6 +18101,21 @@ And ten more, from a chimps' tea party to a dolphin who fetches the fish:
 
 They ask for a tea table with a cloth, a river wide enough for an eight, a farm gate and a wall, a street of doors, the inside of a tram, a shop front with sliding doors, two tables end to end, a cobbler's back room, a runway that bends all the way round, and a brown lagoon.
 
+And ten more, from a camel at a beauty contest to a squirrel who stopped the tennis:
+
+- **She Would Like to Work with Children**: a camel with lipstick and long lashes standing over the core, a man with hair spray behind it and a judge with a board in front.
+- **They Have Let Him Play Through**: looking down on a golf green with the core for the hole, and an alligator curled right round it while four golfers wait.
+- **He Is Paid in Beans**: a monkey in a waistcoat with its arms round the core and a tray under it, a towel over one arm, and guests at two tables.
+- **It Has Interfered with the Scene**: a crow striding over the core with a knife in its bill, inside a ring of police tape, with a policeman after it.
+- **They Do Not Stop for Leaves on the Line**: a goat standing on a railway bank over the core with a glove in its mouth, three more on the slope, and a train behind.
+- **She Is a Bit Bigger Than Her Picture**: a beer bottle on its side with the core in it, a big beetle on top of it and two more waiting underneath.
+- **It Has Been Given Offside**: a deer jumping right over the core on a football pitch, with a goal behind it and three players with their arms out.
+- **It Was About a Puddle**: looking down on four bullfrogs round the last of a pond, which is the core, and four men in nightshirts with guns.
+- **Go Back One, That Was Her Sister**: a gorilla with both arms round a phone as big as a door, the core on the screen, and a man holding it up.
+- **New Balls, and One Acorn**: a squirrel running along the top of a tennis net over the core with a banana, and two players who have had to stop.
+
+They ask for a desert showground, a golf green that goes all the way round, a small restaurant with lanterns, a car park with tape round it, a steep railway bank, the side of a hot road, a football pitch with a goal, a pond that has dried up, the inside of a zoo window, and a tennis court.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 She Would Like to Work with Children, They Have Let Him Play Through, He Is Paid in Beans, It Has Interfered with the Scene, They Do Not Stop for Leaves on the Line, She Is a Bit Bigger Than Her Picture, It Has Been Given Offside, It Was About a Puddle, Go Back One, That Was Her Sister, New Balls, and One Acorn (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **She Would Like to Work with Children**: does it read as a camel, and do you see the lashes and the lipstick?
+2. **They Have Let Him Play Through**: does it read as an alligator, and do you see that it is a golf green?
+3. **He Is Paid in Beans**: does it read as a monkey, and do you see that it is a waiter?
+4. **It Has Interfered with the Scene**: does it read as a crow, and do you see the knife and the tape?
+5. **They Do Not Stop for Leaves on the Line**: do they read as goats, and do you see that it is a railway bank?
+6. **She Is a Bit Bigger Than Her Picture**: does it read as a beer bottle, and do you see that it is a beetle on top?
+7. **It Has Been Given Offside**: does it read as a deer, and do you see the goal?
+8. **It Was About a Puddle**: do they read as frogs, and do you see the men?
+9. **Go Back One, That Was Her Sister**: does it read as a gorilla, and do you see that it is a phone?
+10. **New Balls, and One Acorn**: does it read as a squirrel, and do you see the tennis net?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 They Had to Be Taught to Throw It, They Have Asked Him If They Can Come Past, It Does Say on the Gate, She Has Done the Even Numbers, It Got Off at the Right One, It Only Came In for the Doors, Just a Bit Off the Middle, He Has Put in a Bit of His Own, Kindly Remain Seated, They Are Nearly Across, You Throw When She Tells You (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
