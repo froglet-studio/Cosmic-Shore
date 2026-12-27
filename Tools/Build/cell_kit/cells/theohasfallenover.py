@@ -452,7 +452,7 @@ SHOTS = {
     "town": look(at_(1.52, 90, 130)[0], at_(0.6, 0, 160)[0], 108, at_(1.4, 0)[1]),
     "far": look(-F * 640 + UP * 1080 + S * 520, UP * 620, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Telegraph", "cytoplasm": ("Burr", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Kaijuday", "cytoplasm": ("Burr", "even"), "sky": "Twilight"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

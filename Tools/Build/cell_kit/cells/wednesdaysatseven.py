@@ -493,7 +493,7 @@ SHOTS = {
     "mushroom": look(G(-120, 122, 168), G(-40, 90, 60), 104, UP),
     "far": look(-F * 860 - S * 700 + UP * 760, UP * 520, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Webs", "cytoplasm": ("Showingoff", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Peel", "membrane": "Firebird", "cytoplasm": ("Showingoff", "even"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

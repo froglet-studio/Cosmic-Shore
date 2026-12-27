@@ -834,6 +834,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Oldshoe | an old shoe with a roof on it, and all of the children | still | families, chicks, shoes, too many of anything |
 | Geniescloud | a genie out of his lamp, and three wishes | still | deserts, lamps, smoke, wishes |
 | Walkingtown | a town that has got up on four legs, and the postman catching up | still | walking things, legs, houses on the move |
+| Lethairdown | a tower in a wood with somebody's hair out of the window, and somebody on it | still | towers, hair, ladders, thorns |
+| Teacupstorm | a ship in a storm in a teacup, and the pot still pouring | still | tea, cakes, storms, small worlds |
+| Kaijuday | a monster and a robot in a city, and everybody else leaving | still | giants, cities, lizards, statues |
+| Greatwave | a great wave with its claws out, three boats and a small mountain | still | waves, floods, mountains, anything that curls |
+| Breach | a whale out of the water, and the people who paid to see one | still | whales, seals, leaps, the open sea |
+| Firebird | a bird on fire from its crest to the ends of its tail, over a village with buckets | still | birds, nests, feathers, fire |
+| Stringsattached | a king and a dragon on strings, and the two hands above them | still | strings, threads, stages, anything that pulls |
+| Runningout | an hourglass with a town in it, some of it still in the top | still | clocks, sand, waiting, being late |
+| Moonfisher | somebody on the moon with a rod, and stars with fins | still | night, fishing, stars, ponds |
+| Bigcoaster | a roller coaster with a loop in it, and the fair underneath | still | tracks, wheels, loops, fairs |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

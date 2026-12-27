@@ -292,7 +292,7 @@ SHOTS = {
     "cows": look(W.unit(MASTS[3] + MASTS[1] * 0.55) * 580, MASTS[3] * 640, 104, MASTS[3]),
     "top": look(MASTS[2] * 1060 + X * 200, MASTS[2] * 520, 104, Y),
 }
-PARTS = {"nucleus": "Gramophones", "membrane": "Planets", "cytoplasm": ("Filament", "layers"), "sky": "Giraffes"}
+PARTS = {"nucleus": "Gramophones", "membrane": "Lethairdown", "cytoplasm": ("Filament", "layers"), "sky": "Giraffes"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

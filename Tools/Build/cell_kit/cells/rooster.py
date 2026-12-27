@@ -16,7 +16,7 @@ KEY = "rooster"
 SEED = 313
 NAME = "First Light"
 DESCRIPTION = "A cockerel crows and the core comes up behind it. Follow one long tail feather over the top and down the far side, then come back through the open beak."
-PARTS = {"nucleus": "Henhouse", "membrane": "Weathercocks", "cytoplasm": ("Crackofdawn", "streams"), "sky": "Twentytofive"}
+PARTS = {"nucleus": "Henhouse", "membrane": "Firebird", "cytoplasm": ("Crackofdawn", "streams"), "sky": "Twentytofive"}
 ORIGIN = {
     "maker": "a living cockerel, sure that it is the one who does this every morning",
     "today": "it is always the same hour in every cell",

@@ -381,7 +381,7 @@ SHOTS = {
     "ferry": look(spot(3.4, 0.95) * (R + 260), spot(3.6, 0.62) * (R + 480), 104, UP),
     "far": look(-F * 860 + S * 560 + UP * 460, UP * 260, 104, UP),
 }
-PARTS = {"nucleus": "Turbine", "membrane": "Kelp", "cytoplasm": ("Eelgrass", "streams"), "sky": "Windfarm"}
+PARTS = {"nucleus": "Turbine", "membrane": "Greatwave", "cytoplasm": ("Eelgrass", "streams"), "sky": "Windfarm"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
