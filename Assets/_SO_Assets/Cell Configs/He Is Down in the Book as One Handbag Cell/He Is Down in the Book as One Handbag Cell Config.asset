@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Down in the Book as One Handbag Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Down in the Book as One Handbag
+  Description: It said on the form, live or not live, and the man at Port Moresby had put a line through it. So he is in a crate with a handle on, between the chickens and a grand father clock, and he has been very good. It was the bump over the reef that did it. The lid has come up, and he has put his nose out, and he has got a label on it. The core is him. He has a smile, but he was born with that. The pilot has looked back through the little door. He is thinking about it. There is a parachute. There is one. The chickens have stopped talking. A nun has moved her bag a small way along with her foot, and she has offered him a peppermint. He has taken it very gently. He is going to a zoo in Cairns where there is a pond, and a lady called Edna, and he would like somebody to tell him if it is far.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1977655252302819d2b5992e059bf4a0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: 659c53e132cfeb830cbff004b31438a3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 782fb69fb4612ca266b6a48e4c668f9a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 614e4a852a84c6873003ee20c0a7d728, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 164796200
+    RestlessExitVolume: 164793000
+    FrenzyEnterVolume: 164856600
+    FrenzyExitVolume: 164847000
