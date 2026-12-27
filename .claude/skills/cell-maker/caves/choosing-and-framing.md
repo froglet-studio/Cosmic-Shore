@@ -238,3 +238,11 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **People who all look at one thing** make the whole ring of the cell point at the core. One who looks the other way (the small girl in the lift) is the detail people remember.
 - **The one who does not know is the punch line, so keep them in view.** The dog in the lava lay below the frame at z 835; at z 655 he is the first thing seen.
 - **Search for the object as well as the habit.** "Oh No, You Have It" was finished before "Nobody Likes to Take the Last One" turned up at 0.18: the same biscuit and the same words. Read the first three answers whatever they score.
+
+## Twenty-two more small habits (2026-12-27, batches 480 to 490)
+
+- **A core with one picture-book mark is read before the name is.** A smile on the bag of bags, four holes in a button, a heart on the tin, a half that is hot and a half that is cold. If the mark needs the name to explain it, draw a plainer one.
+- **Wrinkles do not say cloth, a gathered edge does.** The fitted sheet was a ball with lines on it until it got a ring of elastic with folds running out from it.
+- **Half a core for each side of the choice** (hot and cold, soup and spoon) is quicker to read than any mark.
+- **One thing that goes all the way round** (a sheet held up by forty people, a receipt, a coat with its buttons) ties the cell together better than forty things that each stand alone.
+- **Hang something from the core to the person in front** (a string of bags, a curly cord). It leads the eye from the way in to the middle.

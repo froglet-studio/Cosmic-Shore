@@ -44,3 +44,6 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **A numeral is made of straight bars** (seven-bar digits), 74 wide, on the curve of the core. Curved strokes cut into themselves at the bends. Plus x is LEFT on the screen: a 3 has its uprights at minus x.
 - **A thin ring at `Z * 205`, radius 516 to 524,** makes the core a coin, a lamp, a clock or a door knob from every side at once.
 - **A crowd over 11,000 prisms**: fewer prisms to a person before fewer persons. `walker(..., hat=None)` where something else sits on the head.
+
+- **A handle or an arm that goes sideways** must show its broad face: give `w.plate` the normal Z, not the cross of its own direction with Z, or the pilot sees a line.
+- **An arrow head that touches its shaft loses its tip**, because the later prism yields. Stop the shaft short and draw the tip first.
