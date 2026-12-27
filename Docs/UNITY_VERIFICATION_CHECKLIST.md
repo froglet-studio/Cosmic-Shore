@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Taken the Bishop's Garden, Whose Turn Is It to Do the Bins, Take Your Boots Off, Then, It Worked When We Put It Away, You Did Not Hear It from Me, It Has to Give Way to Prams (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Taken the Bishop's Garden, Whose Turn Is It to Do the Bins, Take Your Boots Off, Then, It Worked When We Put It Away, You Did Not Hear It from Me, It Has to Give Way to Prams". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Taken the Bishop's Garden**: Fly low over the squares between the pieces, up the king, and across from one front to the other.
+2. **Whose Turn Is It to Do the Bins**: Fly round through the four rooms by their doors, over the table in the middle, and down to see the lady underneath.
+3. **Take Your Boots Off, Then**: Fly down the street between its feet, up past the trees that it is carrying, and round in front of its face.
+4. **It Worked When We Put It Away**: Pick one street and follow it, over and under all the others, until you are back where you began.
+5. **You Did Not Hear It from Me**: Drop in over the edge and go all the way round the bottom, past the ear and out by the mouth.
+6. **It Has to Give Way to Prams**: Fly along the empty river bed to the crossing, up the front of the river, and back over the top to the one behind.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Will Do It if Nobody Looks, Try It Without the Church, Your Turn, I Think, It Is Only the Dark, Look, One Each, and Then There May Be Seconds, It Did Say It Was Moving House (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Will Do It if Nobody Looks, Try It Without the Church, Your Turn, I Think, It Is Only the Dark, Look, One Each, and Then There May Be Seconds, It Did Say It Was Moving House". Never run in Unity. Toy Box, Cell Selector.

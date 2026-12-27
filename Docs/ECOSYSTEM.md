@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Taken the Bishop's Garden, Whose Turn Is It to Do the Bins, Take Your Boots Off, Then, It Worked When We Put It Away, You Did Not Hear It from Me, It Has to Give Way to Prams** (2026-12-25), six cells:
+
+- **It Has Taken the Bishop's Garden**: A warm front and a cold front are playing chess, and they are using a county. The black squares are woods. Nobody who lives there has been told the rules. A castle was moved on Thursday, with a wedding in it, and somebody has just said check about a duck pond.
+- **Whose Turn Is It to Do the Bins**: The four winds share a flat. North wants the window open. South has left a towel on everything. East has written its name on the milk, and West came in at five in the morning with leaves on its shoes. All of the doors slam. The lady downstairs has been up about it.
+- **Take Your Boots Off, Then**: An avalanche is trying to get past a village without waking anybody. It is on the tips of its toes and it has got its trees tucked under its arm. It has knocked over one milk bottle. Everybody is awake, and looking at each other, and nobody is going to say anything.
+- **It Worked When We Put It Away**: A city has been got down from the loft and the lights are in a knot. Forty streets are all wound round each other with their lamps on. One of them has gone out, so they all have. Two people are sitting in the middle of it, and one is saying do not pull.
+- **You Did Not Hear It from Me**: This canyon cannot keep a secret. You can lean over and tell it something, very quietly, and by dinner time they know in the next valley. There are people all along the edge with their hands round their mouths, and people all along the bottom with ear trumpets.
+- **It Has to Give Way to Prams**: There is a crossing where the road goes over the river. The river has to stop. It is standing there as high as a house with its hands in its pockets, and behind it there is another one hooting. A lady is taking her time with a pram and a very old dog.
+
 **It Will Do It if Nobody Looks, Try It Without the Church, Your Turn, I Think, It Is Only the Dark, Look, One Each, and Then There May Be Seconds, It Did Say It Was Moving House** (2026-12-25), six cells:
 
 - **It Will Do It if Nobody Looks**: There is a very big bell in the tower and it is shy. It has never rung in front of people. The whole town has turned round and is looking at the hills. The ringer has said take as long as you like. Somebody has got a cake ready for afterwards.
