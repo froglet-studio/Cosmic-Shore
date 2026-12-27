@@ -237,6 +237,7 @@ Legendary, 300 s matches (or to the target), one match a rung, strikes a seat a 
 | aiRunOutDistance 120 | 1 | 0.80 | 0.65 | 0.35 | 0.85 | 0.66 | 0.838 | 0.40 | 1 of 4 | dropped: below shipped on this seed |
 | aiRunOutDistance 300 | 1 | 0.97 | 0.50 | 0.83 | 0.65 | 0.74 | 0.988 | 0.41 | 2 of 4 |  |
 | aiRunOutDistance 420 | 1 | 0.53 | 0.58 | 0.90 | 0.55 | 0.64 | 0.908 | 0.37 | 2 of 4 |  |
+| aiMissRadius 0 | 1 | 0.23 | 0.55 | 0.35 | 0.35 | 0.37 | 0.484 | 0.23 | 1 of 4 | dropped: below shipped on this seed |
 <!-- jackstraw-campaign:end -->
 
 **To continue** (with the three `DOTNET_` variables above on a 16 GB machine, one worker; or more workers on a bigger one):
