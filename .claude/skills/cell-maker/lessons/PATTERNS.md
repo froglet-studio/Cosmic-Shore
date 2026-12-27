@@ -75,3 +75,5 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A pattern reads as knitting or paint when it is one solid plate per grid cell**, two teams only, cells near square. Small strokes let the core shine through.
 - **The most reliable layout for a crowd** (thirty-five forests, 2026-12-27): one path wound one and a half to two times round the core, six to twenty figures standing on it,
   and no floor (`redcarpet`, `toadstools`, `treeherding`). A few big figures beat many small ones.
+- **Draw a picture by leaving the plates out, and let the core light it.** The ship scratched on the whale's tooth (`threeyearsatsea`) was a purple blob until its sails were holes.
+  The far wall has to be open as well, or the holes show more of the same wall and read as nothing.

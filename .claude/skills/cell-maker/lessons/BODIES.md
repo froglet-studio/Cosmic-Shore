@@ -42,3 +42,6 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **Cut a figure out of a small ASCII picture** (the forests): people, animals and cartoon trees read best as flat silhouettes, one colour to a kind of thing. `cut` in
   `cells/redcarpet.py` does it.
 - **A figure round the core hugs it with arms that cross in front** (`stayedwiththestick`): the head goes over the top and no nearer the back than the middle, or the core hides it.
+- **Somebody beside a big box stands further out than its front corner looks.** The chairmen (`acupboardwithaladyin`) stood level with the middle of the chair and the chair hid them both.
+  Bring them towards the camera as well as out to the side.
+- **A long neck goes over the core, not in front of the sky.** With the head at y 560 the game cut it off; bent over the core and down to y 340, the goose (`itisagoose`) is all in the first view.
