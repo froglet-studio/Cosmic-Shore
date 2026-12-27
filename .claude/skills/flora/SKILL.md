@@ -964,6 +964,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Several small things held together need air between them.** Fish in a puffin's bill in one clump were a tentacle beard; five fish, each a tile clear of the next, were fish.
 * **A hollow face is a helmet.** A pale cheek cut out of a head leaves a dark hole. Keep the head whole and cut only the eye and its line.
 * **Nothing curved behind a bird.** The arch of a burrow at its back became its tail.
+* **An ear on a head of the same tile is not there.** Leave a dark ring in the head round the ear, a tile wide, and turn the ear to the side it is seen from: edge-on it vanishes.
+* **One act beats one posture.** An eagle bent over its chick was a stork, then a robin. The same bird lifting a fish off rings of water was a fishing raptor to both judges.
+* **Rings of tiles wind into a snail.** Small discs built in rows read as spirals and shells. Give a lily pad one solid middle tile and straight wedges round it.
+* **Keep the sword out of the crystal's room.** Whatever crosses the heart is cleared away without a word: move the whole scene until the one telling part is clear of it.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

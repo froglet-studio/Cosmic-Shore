@@ -5562,6 +5562,16 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 AnglerLure, SailStrike, EagleCatch, BearHoney, ChimpStem, KoiRound (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **KoiRound**: sow it flat and look down. Two koi, or two dolphins? Do the discs read as lily pads?
+2. **AnglerLure**: is the lure the first thing seen, and does the small fish read as a fish?
+3. **SailStrike**: does the ball of small fish read as a shoal, or as a bubble?
+4. **EagleCatch**: eagle and osprey are both fair names here.
+5. **BearHoney, ChimpStem**: over 1,100 prisms each. Watch the frame time with three of them in one cell.
+
 ## 🔴 ElephantReach, PuffinHome, ToadShelter, CobraStandoff, OctopusDoor, Lyrebird (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

@@ -22625,6 +22625,90 @@ MonoBehaviour:
     - shelf: LyrebirdFlora
       config: Lyrebird Flora Time
       id: 4480d47fe8105fbffb4b71e6b245afd9
+  - Name: BearHoney
+    configs:
+    - shelf: BearHoneyFlora
+      config: BearHoney Flora Charge
+      id: 82e06433feabc913d75274ad4bb10d59
+    - shelf: BearHoneyFlora
+      config: BearHoney Flora Mass
+      id: 768d49805a2e9b332f5531f6b4e5d170
+    - shelf: BearHoneyFlora
+      config: BearHoney Flora Space
+      id: 8cc09d8798db5a032f2739d269ccbf28
+    - shelf: BearHoneyFlora
+      config: BearHoney Flora Time
+      id: f8ce123ff78911a4850139287a22b367
+  - Name: ChimpStem
+    configs:
+    - shelf: ChimpStemFlora
+      config: ChimpStem Flora Charge
+      id: 8ae07adc0f6246509ab4e5dbd15e731d
+    - shelf: ChimpStemFlora
+      config: ChimpStem Flora Mass
+      id: 63db792437b43e8687c3c09cf47a9b85
+    - shelf: ChimpStemFlora
+      config: ChimpStem Flora Space
+      id: 76de5af3461916a4b0160c233f8a7caf
+    - shelf: ChimpStemFlora
+      config: ChimpStem Flora Time
+      id: 423c96122d8839f1cdc09468dd0b1950
+  - Name: KoiRound
+    configs:
+    - shelf: KoiRoundFlora
+      config: KoiRound Flora Charge
+      id: 54f557bc6ee5b5542184c98dd9a56bf4
+    - shelf: KoiRoundFlora
+      config: KoiRound Flora Mass
+      id: df887b8e0c81dfb1bfa1d512cc2daeb1
+    - shelf: KoiRoundFlora
+      config: KoiRound Flora Space
+      id: 9c2d18bf9ebd51db4354265059d44918
+    - shelf: KoiRoundFlora
+      config: KoiRound Flora Time
+      id: 5906e1ef9b3230cbf22c6e1d49b70ce1
+  - Name: AnglerLure
+    configs:
+    - shelf: AnglerLureFlora
+      config: AnglerLure Flora Charge
+      id: 0e25c973c4b04792ea7fee84dbc70969
+    - shelf: AnglerLureFlora
+      config: AnglerLure Flora Mass
+      id: 692b2832ce6d9698f39be227227dd657
+    - shelf: AnglerLureFlora
+      config: AnglerLure Flora Space
+      id: 338e7d1e88a5bc2c738cc04ee111b6c5
+    - shelf: AnglerLureFlora
+      config: AnglerLure Flora Time
+      id: a6d36b1b780bd9ae3e309fd78ac94321
+  - Name: SailStrike
+    configs:
+    - shelf: SailStrikeFlora
+      config: SailStrike Flora Charge
+      id: 2bfe0be8e6f8193679e02a3c95fb0ebd
+    - shelf: SailStrikeFlora
+      config: SailStrike Flora Mass
+      id: 5a6c477a813131da74d986aed00853c1
+    - shelf: SailStrikeFlora
+      config: SailStrike Flora Space
+      id: c8f8b60d0e116f9ca99bd6633b2d7733
+    - shelf: SailStrikeFlora
+      config: SailStrike Flora Time
+      id: d7f97440c749a2625f84fb2788624ea7
+  - Name: EagleCatch
+    configs:
+    - shelf: EagleCatchFlora
+      config: EagleCatch Flora Charge
+      id: 6f3ea07fc893557ec352e1d470b7ce98
+    - shelf: EagleCatchFlora
+      config: EagleCatch Flora Mass
+      id: bbd0cebdf608f26869957354a78bd587
+    - shelf: EagleCatchFlora
+      config: EagleCatch Flora Space
+      id: 36b1c08dfddaa1911a87f56d141b6619
+    - shelf: EagleCatchFlora
+      config: EagleCatch Flora Time
+      id: 4c3ecc54369f9f845a0d97234c310c30
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -25916,6 +26000,18 @@ MonoBehaviour:
     Description: "Somebody has been tidying. Each element is its own plant."
   - Species: Lyrebird
     Description: "A small plain bird dragging a tail like a lyre: two great curls with a fan of threads between. It can do everyone's voice. Yours is next."
+  - Species: BearHoney
+    Description: "Worth it. Each element is its own plant."
+  - Species: ChimpStem
+    Description: "Wait. Wait. Now. Each element is its own plant."
+  - Species: KoiRound
+    Description: "Who is following. Each element is its own plant."
+  - Species: AnglerLure
+    Description: "Do not go into the light. Each element is its own plant."
+  - Species: SailStrike
+    Description: "Which one, though. Each element is its own plant."
+  - Species: EagleCatch
+    Description: "It never got its head wet. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
