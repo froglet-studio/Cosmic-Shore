@@ -877,6 +877,17 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Geysers | hot water going up | steam, hot springs |
 | Scarecrows | scarecrows, and what is not scared | fields, crows, straw |
 | Gateways | gates standing in the sea | shrines, gardens |
+| Sunflowers | sunflowers, a field of them, looking at you | seeds, farms, pollen |
+| Candlelight | candles burning down along the horizon | cakes, churches, late nights |
+| Flukes | whales going down, all you see is the tails | whales, the open sea |
+| Chessmen | chessmen as tall as towers | games, kings, puzzles |
+| Streetlamps | street lamps, lit | streets, fog, moths |
+| Dandelions | dandelion clocks, letting go | seeds, ants, lawns |
+| Fancorals | fans of coral in blue water | reefs |
+| Parasols | striped parasols on a long beach | beaches, crabs, holidays |
+| Teapots | teapots, just made | kitchens, tea, aunts |
+| Skeps | straw beehives on their benches, a bee or two out | bees, clover, orchids |
+| Headstones | headstones leaning in the dusk | bones, vultures, bats |
 | Blackboard | sums and drawings in chalk | puzzles, physics, chance |
 | Blueprint | a drawing office's sheet | inventions, bridges, machines, anything about to be built |
 | Circuitboard | tracks, pads and chips | computers, tape, telephones, rules that run by themselves |
@@ -909,10 +920,11 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A pipe gives a sky two ends.** The passage (`_Pipe...`) has real depth: rings crowd together toward a small round piece of far sky, so a pilot always
   knows which way is out. One part makes brick, staves, iron, flesh, earth, a gun and a hollow tree, by how it is ringed, ribbed and roughened;
   stood upright it is a well, 2026-12-27.
-- **A row along the horizon names the country.** Twenty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
+- **A row along the horizon names the country.** Fifty-one outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
   a far one. An outline is read at once, from any distance, through prisms and a line wall, and says where the cell is without taking room from it. The best
   value of anything in the sky so far. To draw another, add its shape to `standShape` as distances to a few lines and ovals: ten lines, no new number,
-  2026-12-27.
+  2026-12-27. Things a pilot could hold (a teapot, a chessman, a candle) read as well as trees do, and make the pilot small. Write a comparison and never `step()`:
+  `sky_proof.py` does not know it.
 - **A sky need not be a place.** A thing about sums or sewing or posting a letter has no country, so its sky is a surface (`_Page...`, `_PageKind` picks one of
   eight), one sheet all the way round. It is a net of thin lines, so give it a wall of a few solid things (Owls, Keys, Puzzle, Planets, Slices) and never a second
   copy of itself: Script before a Letter, Circuit before a Circuitboard and Constellation before a Starchart are each a tangle. Pale lines on a dark sheet; at full
