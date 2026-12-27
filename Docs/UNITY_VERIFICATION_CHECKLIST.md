@@ -4910,6 +4910,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 SunAndWorlds, SevenStars, BlackHole (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SunAndWorlds**: does the great world get in the way when you fly along the rings?
+2. **SevenStars**: 169 prisms, the smallest of the set. Do the joining lines show from far off?
+3. **BlackHole**: fly through the middle. Does the halo still sit over the disc when you look from the side, or only from the front?
+
 ## 🔴 QuartzCluster, WaspNest (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

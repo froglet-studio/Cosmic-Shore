@@ -857,6 +857,8 @@ Each of these was wrong in the first picture and right after the change named.
 * **Search for a double in the game's own words, creatures too.** A floating island, a feather and a double helix were drawn and passed before SkyIsle, Quill and TwinHelix turned up, and a mermaid's purse landed beside a creature that is one. Read the names and one-line descriptions of every plant and creature, not only the drawing files.
 * **Flat faces suit prisms.** Quartz points, all planes and straight edges, came out right at the first drawing. Look for subjects that are already made of flat pieces.
 * **Small things on a thread look like legs.** Wasps drawn below a nest turned it into a bird. Put flyers beside the body, level with it.
+* **Straight uprights are a building.** Basalt columns were drawn three ways and read as a city, a city and a temple.
+* **The sky is full of thin open things.** A solar system, a constellation and a black hole each passed at the first drawing, every judge sure. Lines and rings carry a subject better than a filled surface, with a third of the prisms.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
