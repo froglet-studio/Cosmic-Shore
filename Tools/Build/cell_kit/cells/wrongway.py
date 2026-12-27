@@ -124,7 +124,7 @@ SHOTS = {
     "waves": eye(Z * 420 + X * 560 + UP * 60, out(4.2) * 860 + UP * 40, 100),
     "above": eye(UP * 1060 + Z * 420, -UP * 100, 106, -Z),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Snails", "cytoplasm": ("Crumbs", "streams"), "sky": "Gullet"}
+PARTS = {"nucleus": "Drums", "membrane": "Snails", "cytoplasm": ("Crumbs", "streams"), "sky": "Gullet"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "BeardLichen", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

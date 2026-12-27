@@ -433,7 +433,7 @@ SHOTS = {
     "low": look(run(2.0, 40, 70), run(1.42, 0, 110), 104, W.unit(run(2.0))),
     "far": look(-F * 760 + S * 620 + UP * 460, UP * 340, 104, UP),
 }
-PARTS = {"nucleus": "Scaffold", "membrane": "Horseshoes", "cytoplasm": ("Drought", "streams"), "sky": "Saguaro"}
+PARTS = {"nucleus": "Scaffold", "membrane": "Cactusrow", "cytoplasm": ("Drought", "streams"), "sky": "Saguaro"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

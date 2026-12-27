@@ -334,7 +334,7 @@ SHOTS = {
     "out": look(UP * (FOOT + 80) - (F * math.cos(GAP) + S * math.sin(GAP)) * 95 + S * 46, UP * (FOOT + 60) + (F * math.cos(GAP) + S * math.sin(GAP)) * 200, 104, UP),
     "far": look(F * -700 - S * 760 + UP * 380, UP * 400, 104, UP),
 }
-PARTS = {"nucleus": "Bells", "membrane": "Carillon", "cytoplasm": ("Ringing", "even"), "sky": "Domes"}
+PARTS = {"nucleus": "Bells", "membrane": "Carillon", "cytoplasm": ("Ringing", "even"), "sky": "Pyramids"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

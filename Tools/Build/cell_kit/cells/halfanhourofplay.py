@@ -373,7 +373,7 @@ SHOTS = {
     "boats": look(spot(0.7, 1.25) * (R + 230), spot(0.9, 0.6) * (R + 40), 104, spot(0.8, 0.9)),
     "far": look(-F * 860 + S * 560 + UP * 460, UP * 200, 104, UP),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Foam", "cytoplasm": ("Tideline", "layers"), "sky": "Lighthouses"}
+PARTS = {"nucleus": "Shattered", "membrane": "Breakers", "cytoplasm": ("Tideline", "layers"), "sky": "Lighthouses"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

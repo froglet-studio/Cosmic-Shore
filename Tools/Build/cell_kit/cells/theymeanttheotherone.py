@@ -449,7 +449,7 @@ SHOTS = {
     "rows": look(at(650, -150, 160), at(420, 40, 60), 104, UP),
     "far": look(-F * 900 - S * 560 + UP * 420, UP * 420, 104, UP),
 }
-PARTS = {"nucleus": "PuzzleBall", "membrane": "Masonry", "cytoplasm": ("Repairs", "clumps"), "sky": "Saguaro"}
+PARTS = {"nucleus": "PuzzleBall", "membrane": "Arches", "cytoplasm": ("Repairs", "clumps"), "sky": "Saguaro"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

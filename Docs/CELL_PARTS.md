@@ -166,6 +166,22 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Seahorses | seahorses with their tails curled | reefs, sea grass |
 | Snailrace | snails, all in the lead | shells, slowness, wet gardens |
 | Birdhouses | bird boxes on poles, a bird at each | nests, gardens, small birds |
+| Fiveroofs | pagodas of five roofs | temples, gardens, festivals |
+| Paperlamps | paper lamps on poles, round and long | night markets, lantern nights |
+| Drums | drums, their sticks lying ready | bands, boat races, anything with a beat |
+| Barrels | barrels on end, one or two that got away | cellars, breweries, ships |
+| Baskets | baskets, something in every one | markets, picnics, harvest |
+| Marquees | show tents, a pennant on each | circuses, camps, fairs |
+| Palms | palm trees with a few coconuts | islands, beaches, oases |
+| Snowpeople | snowmen in somebody's hat | snow with people in it |
+| Camels | camels with a load on | deserts, long roads |
+| Horses | horses out for a trot | racing, stables, coaches |
+| Pumpkins | pumpkins, some with a face | October, vegetable gardens |
+| Crowns | crowns, plain and arched | kings, tops of things |
+| Lightkeepers | lighthouses and the keeper's house | rocks, fog, storms at sea |
+| Campfires | campfires, a pot over some of them | camps, watches kept at night |
+| Pianos | grand pianos, lids up | concerts, practising |
+| Pennyfarthings | penny-farthings | bicycles, one big wheel |
 
 **Where the middle is open, the nucleus is half the cell.** `cell_parts.py covered <key>` prints how much of the nucleus
 the cell's own prisms hide. Under 40% it is seen from everywhere: choose it with care and take a rare one. Over 65% only
@@ -333,6 +349,22 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Teapots | teapots pouring and stopping | pour | kitchens, breakfast, manners |
 | Alleycats | cats along the top of a fence | sway | cats, roofs, moonlight |
 | Signals | railway signals changing their minds | snap up and down | railways, exchanges, decisions |
+| Breakers | great waves, about to come down | rock | storms, surf |
+| Icicles | icicles along a gutter, some dripping | still | ice, thaw, cold rooms |
+| Arches | an aqueduct, arches on arches | still | water brought a long way, bridges, old cities |
+| Palmgrove | palms along a front, all leaning one way | sway | islands, oases |
+| Cactusrow | cactuses with their arms up | still | deserts |
+| Cartwheels | cartwheels | go round | coaches, wheels, mills |
+| Carpstreamers | cloth carp swimming up the wind | turn and sway | festivals, koi |
+| Fans | paper fans | flutter | theatres, heat |
+| Festmasks | masks for one night | nod and turn | carnivals, puppets, the stage |
+| Knotwork | rope tied in a figure of eight | still | ropes, string, sailors |
+| Skiers | skiers, none able to stop | rock | slopes, snow |
+| Climbers | climbers on one rope | still | cliffs, long stairs |
+| Dancers | dancers, skirts out | go round | dances, celebrations |
+| Gables | tall thin canal houses | still | streets, towns |
+| Trams | trams under their wires | shiver | cities, going to work |
+| Elephantwalk | elephants walking in line | step | elephants, circuses |
 
 Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop, Curtainup, Scenery, Cloister, Galleries, Undercroft, Heavysea, Movement) behind a wall drawn in lines: the two tangle and neither reads.
 
@@ -608,6 +640,22 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Pumpjacks | oil pumps nodding on a plain | lorries, traffic, pipes |
 | Longnecks | great beasts with very long necks, far off | fossils, ferns, anything very old |
 | Volcanoes | volcanoes, all awake | lava, hot springs, kilns |
+| Longbridge | bridges hung over dark water, lit along the deck | bridges, crossings |
+| Pyramids | pyramids, the last light on one side | tombs, scarabs, Egypt |
+| Windfarm | tall masts and slow blades | wind, open fields |
+| Castles | a castle on every hill | kings, dragons, sieges |
+| Icebergs | icebergs, lit from somewhere inside | polar seas |
+| Switchback | a wooden switchback, every light on | fairs, piers |
+| Bonfires | bonfires, and people round them | November, watch fires |
+| Colossi | giants in stone, one arm up | statues, temples |
+| Millchimneys | mills on the night shift | factories, coal, steel |
+| Poplars | poplars, straight up | vineyards, long straight roads |
+| Skyrockets | fireworks, all the way round | parties, New Year |
+| Cameltrain | camels, one after another | deserts, trade |
+| Longviaduct | one viaduct, and the night train on it | railways |
+| Geysers | hot water going up | steam, hot springs |
+| Scarecrows | scarecrows, and what is not scared | fields, crows, straw |
+| Gateways | gates standing in the sea | shrines, gardens |
 | Blackboard | sums and drawings in chalk | puzzles, physics, chance |
 | Blueprint | a drawing office's sheet | inventions, bridges, machines, anything about to be built |
 | Circuitboard | tracks, pads and chips | computers, tape, telephones, rules that run by themselves |
@@ -729,3 +777,12 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
   mote of the world's own subject says more than a neutral chip.
 - **Motion is a wave that crosses the wall**, not each piece shaking by itself: near pieces lean nearly alike.
 - **A material colour is stored as the eye sees it.** Convert it to linear before giving it to the kit's renderer.
+
+- **Never leave a default on.** 237 landscapes came in with Peel at the middle and one of a few walls and skies, and 87 of those cells wore the same three
+  parts as another cell. Dressing them was one table of 237 lines (cell, sky, wall, motes, nucleus), written country first, checked by script, and applied in one go. 2026-12-27.
+- **Things people put up read as fast as trees do.** Bridges, castles, chimneys, a viaduct: the outline has to be told apart at a hundred pixels, so give each
+  one thing nothing else has (the hangers of a bridge, the notches of a keep, the hump of a camel) and leave the rest plain.
+- **A row that meets itself.** The viaduct's arches are exactly one place wide (`_StandTall` = 6.2832 / `_StandCount`, evenly spaced, no far row), so the deck
+  runs all the way round the sky without a join. A wall, a hedge or a fence can be drawn the same way.
+- **Write a new outline once.** The sixteen were written as plain sums and turned into the shader's two copies and `sky_look.py` by a script; `sky_proof.py`
+  then found the one slip (an exponential that ran away under the ground), which would have been black holes in the sky on a real card.

@@ -435,7 +435,7 @@ SHOTS = {
     "next": look(tube(5, 0.30), tube(5, 0.95), 104, tube(5, 0.30)),
     "far": look(-F * 960 - S * 460 + UP * 380, UP * 240, 104, UP),
 }
-PARTS = {"nucleus": "Icebloom", "membrane": "Constellation", "cytoplasm": ("Snowday", "even"), "sky": "Hamlet"}
+PARTS = {"nucleus": "Snowpeople", "membrane": "Icicles", "cytoplasm": ("Snowday", "even"), "sky": "Hamlet"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

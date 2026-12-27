@@ -392,7 +392,7 @@ SHOTS = {
     "tents": look(run(2.2, 60, 150), run(2.9, 0, 60), 104, W.unit(run(2.2))),
     "far": look(-F * 860 - S * 520 + UP * 460, UP * 340, 104, UP),
 }
-PARTS = {"nucleus": "Shields", "membrane": "Swords", "cytoplasm": ("Coronation", "streams"), "sky": "Tipis"}
+PARTS = {"nucleus": "Marquees", "membrane": "Swords", "cytoplasm": ("Coronation", "streams"), "sky": "Castles"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
