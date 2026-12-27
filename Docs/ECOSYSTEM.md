@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**After Three, Not On Three, Has It Got Nuts in It, And She Is Away, Other Side, There Is a Glacier In There, Heels Down** (2026-12-25), six cells:
+
+- **After Three, Not On Three**: They have been practising since the morning. There are eight of them and one is always early. After three, says the big one, not on three.
+- **Has It Got Nuts in It**: The cliff was all right until the pudding. Now it is ledges from top to bottom. Has it got nuts in it, says the cliff.
+- **And She Is Away**: The river has come in to have its bends changed. There are fourteen people and a jack. Four new ones, they shout, and she is away.
+- **Other Side**: There is a lighthouse on its nose and everybody has seen it but the headland. Other side, says the sea. No, the other side.
+- **There Is a Glacier In There**: The volcano has got to be at work by eight. It has been knocking since six. There is a glacier in there, says the hill on the stairs, he will be ages.
+- **Heels Down**: The plain would like to be a hill. It has been measured on Mondays since the ice went. Heels down, says the nurse.
+
 **Does It Come in a Forty, You Said Thursday, One of Them Is a Soup, You Can Have It Back on Tuesday, It Must Have Shrunk, There Is Something in the Way** (2026-12-25), six cells:
 
 - **Does It Come in a Forty**: There is one cliff left and all three of the waterfalls want it. It is a bit tight round the top. Does it come in a forty, says the big one.
