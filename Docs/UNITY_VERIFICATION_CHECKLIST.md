@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 There Is Always One Left Over, Mind the Laundry Day, Winter Has Used All the Milk, You Have Been Driving on This, Do Not Take the One at the Bottom, That Was Going to Be a Vase (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is Always One Left Over, Mind the Laundry Day, Winter Has Used All the Milk, You Have Been Driving on This, Do Not Take the One at the Bottom, That Was Going to Be a Vase". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is Always One Left Over**: Fly under it, past the spanner, and have a look at the screw that nobody has said anything about.
+2. **Mind the Laundry Day**: Land on the shoe, climb over the edge of the turn up, and fly right round the street.
+3. **Winter Has Used All the Milk**: The front is off, so go in anywhere. The stairs are up the middle.
+4. **You Have Been Driving on This**: Fly in under it and have a look for yourself, then go round to the waiting room.
+5. **Do Not Take the One at the Bottom**: Go up the tins to the top, very gently, and round inside the glass past all the noses.
+6. **That Was Going to Be a Vase**: Go in between the hands while it is still soft, then follow the shelf round the back.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 They Do Not Often Get to Sit Down, Whose Go Is It, and Shut That Door, Well, Which Did We Say, It Has Been Going Down Since the Fourteenth, It Is Not to Talk Until Tuesday, It Is Only Drizzle, for Personal Use (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Do Not Often Get to Sit Down, Whose Go Is It, and Shut That Door, Well, Which Did We Say, It Has Been Going Down Since the Fourteenth, It Is Not to Talk Until Tuesday, It Is Only Drizzle, for Personal Use". Never run in Unity. Toy Box, Cell Selector.

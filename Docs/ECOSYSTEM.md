@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There Is Always One Left Over, Mind the Laundry Day, Winter Has Used All the Milk, You Have Been Driving on This, Do Not Take the One at the Bottom, That Was Going to Be a Vase** (2026-12-25), six cells:
+
+- **There Is Always One Left Over**: The rainbow came flat, in a box, with a drawing. They have got it as far as the green. There is a man lying underneath it with a spanner, and the last bit is on the crane. There is always one left over.
+- **Mind the Laundry Day**: There is a town in the turn up of the left leg. It has a church and a very good baker. It is a nice place to live as long as it does not start to run. One of the laces has come undone.
+- **Winter Has Used All the Milk**: Four seasons share a house. Autumn has left leaves all over the stairs. Summer will not shut the windows. Spring has got something growing up through the floor. There is a note on the fridge, and winter has used all the milk.
+- **You Have Been Driving on This**: The mountain is up on the ramp. The mechanic has got a lamp and is sucking his teeth. You have been driving on this. A goat is sitting in the waiting room with a magazine.
+- **Do Not Take the One at the Bottom**: There is a mountain in the shop window and it is made of soup. It took the grocer all of Sunday. A small boy has been told. Do not take the one at the bottom. He has only got his hand on it.
+- **That Was Going to Be a Vase**: Somebody is making a world on a potter's wheel. It was going to be a vase. There is a shelf of the ones that went wrong, and one of them has got rings where he slipped.
+
 **They Do Not Often Get to Sit Down, Whose Go Is It, and Shut That Door, Well, Which Did We Say, It Has Been Going Down Since the Fourteenth, It Is Not to Talk Until Tuesday, It Is Only Drizzle, for Personal Use** (2026-12-25), six cells:
 
 - **They Do Not Often Get to Sit Down**: They come down in the morning before anybody is lit. They do not often get to sit down. Pass the soot. The houses are standing outside with their hats off, feeling a draught.
