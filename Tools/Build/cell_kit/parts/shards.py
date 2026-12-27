@@ -794,8 +794,9 @@ PAIRS = {"Orchard": ("Petal", "Bee", 6), "Oakfall": ("Leaf", "Acorn", 5), "Pinew
          "Linen": ("Petal", "Peg", 4), "Joinery": ("Shaving", "Nail", 3), "Angling": ("Drop", "Fishhook", 4), "Farriery": ("Spark", "Shoe", 4), "Uncorked": ("Bubbles", "Cork", 4), "Volley": ("Splinter", "Arrow", 3), "Scriptorium": ("Grain", "Quill", 4), "Matinee": ("Salt", "Popcorn", 3), "Luck": ("Sprig", "Clover", 4), "Valentine": ("Petal", "Rose", 4), "Rally": ("Feather", "Shuttlecock", 3), "Kitchengarden": ("Grain", "Carrot", 4), "Procession": ("Spark", "Lantern", 5), "Glowflies": ("Spore", "Firefly", 3), "Fare": ("Confetti", "Ticket", 3), **TR.PAIRS, **CU.PAIRS, **FL.PAIRS}
 
 LAYOUTS = {"even": 0, "streams": 1, "layers": 2, "clumps": 3, "rings": 4, "rays": 5, "braid": 6, "whorl": 7,
-           "disc": 8, "globes": 9, "funnel": 10, "pillars": 11}
-WORN_ONLY = ("disc", "globes", "funnel", "pillars")   # a prefab is written only for the motes some cell strews so: every mote every way is a thousand files
+           "disc": 8, "globes": 9, "funnel": 10, "pillars": 11, "knot": 12, "twine": 13, "fountain": 14, "arches": 15,
+           "hourglass": 16, "swell": 17, "beads": 18}
+WORN_ONLY = ("disc", "globes", "funnel", "pillars", "knot", "twine", "fountain", "arches", "hourglass", "swell", "beads")   # a prefab is written only for the motes some cell strews so: every mote every way is a thousand files
 FIGURES = ("rings", "rays", "braid", "whorl", *WORN_ONLY)         # these draw one figure, which a haze between would hide
 KEEP = 0.04                                          # the share of the empty places that still gets motes
 KEEP_FIGURE = 0.025
@@ -859,6 +860,40 @@ def density(layout, p):
         else:                                        # a wood of columns, all one way
             c = np.sin(9.5 * a + 1.2 * np.sin(4 * b)) * np.sin(9.1 * b + 1.2 * np.sin(4.4 * a))
             d = np.clip((np.abs(c) - 0.62) / 0.25, 0, 1) ** 2
+    elif layout in ("knot", "twine", "fountain", "arches", "hourglass", "swell", "beads"):       # hard edges: a soft one is lost in the haze
+        h, a, b = p @ AXIS, p @ ACROSS_A, p @ ACROSS_B
+        r, turn = np.hypot(a, b), np.arctan2(b, a)
+        if layout == "knot":                         # one fat rope tied in a trefoil round the core
+            d = np.zeros(len(p))
+            for k in (0, 1):
+                f = 1.5 * turn + math.pi * k
+                q = (r - 0.56 - 0.28 * np.cos(f)) ** 2 + (h - 0.28 * np.sin(f)) ** 2
+                d = np.maximum(d, np.clip((0.0121 - q) / 0.004, 0, 1))
+        elif layout == "twine":                      # two ropes winding round each other from wall to wall
+            c, s = 0.42 * np.cos(4.2 * h), 0.42 * np.sin(4.2 * h)
+            q = np.minimum((a - c) ** 2 + (b - s) ** 2, (a + c) ** 2 + (b + s) ** 2)
+            d = np.clip((0.0169 - q) / 0.005, 0, 1)
+        elif layout == "fountain":                   # six jets rising together and falling away on every side
+            off = turn - np.round(turn / (math.pi / 3)) * (math.pi / 3)
+            side, out = r * np.sin(off), r * np.cos(off)
+            slope = 13.2 * (out - 0.36)
+            rise = h - 0.62 + 6.6 * (out - 0.36) ** 2
+            d = np.clip((0.011 - rise * rise / (1 + slope * slope) - side * side) / 0.004, 0, 1)
+        elif layout == "arches":                     # four bows one inside another, like a rainbow's
+            s = np.sqrt(a * a + (h + 0.55) ** 2) - 0.45
+            off = s - 0.24 * np.clip(np.round(s / 0.24), 0, 3)
+            d = np.where(h > -0.6, np.clip((0.003025 - off * off - 0.15125 * b * b) / 0.0015, 0, 1), 0)
+        elif layout == "hourglass":                  # two cones of rings, meeting at the core
+            off = (r - 0.10 - 0.72 * np.abs(h)) / 1.23
+            d = np.clip((0.0030 - off * off) / 0.0012, 0, 1) * np.clip((np.cos(26 * h) + 0.5) / 0.6, 0, 1)
+        elif layout == "swell":                      # sheets lying one over another, all rolling like a sea
+            w = h + 0.07 * np.sin(6 * a + 1.4 * np.sin(2 * b)) + 0.04 * np.sin(5 * b)
+            d = np.exp(-(np.sin(9 * w) ** 2) * 16)
+        else:                                        # ten balls on a string round the core, a large and a small by turns
+            n = np.round(turn / (math.pi / 5))
+            off = turn - n * (math.pi / 5)
+            q = np.sqrt((r * np.cos(off) - 0.66) ** 2 + (r * np.sin(off)) ** 2 + h * h)
+            d = np.clip((0.10 + 0.07 * (np.abs(n) % 2) - q) / 0.02, 0, 1)
     else:
         return np.ones(len(p))
     keep = KEEP_FIGURE if layout in FIGURES else KEEP

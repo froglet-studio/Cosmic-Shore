@@ -16,7 +16,7 @@ KEY = "caecilian"
 SEED = 1234
 NAME = "Help Yourselves"
 DESCRIPTION = "She looks like a very large worm and is a relation of the frog. She has no legs and next to no eyes, and she lives in the ground where nobody has met her. When the eggs hatch she grows a new skin, a thick one, with butter in it, and the children climb on and eat it. It takes them about seven minutes. Three days later there is another. Come in over her nose, along her back past the nine of them, twice round, and down through the middle of the coil to where the core has been kept warm."
-PARTS = {"nucleus": "Bud", "membrane": "Roots", "cytoplasm": ("Spore", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bud", "membrane": "Roots", "cytoplasm": ("Spore", "knot"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living caecilian in wet earth",
     "today": "a mother goes out and finds something to eat",
