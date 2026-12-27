@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is One of These, Take the Tub and Come Straight Home, They Walk Down So That It Comes Up (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is One of These, Take the Tub and Come Straight Home, They Walk Down So That It Comes Up". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is One of These**: Fly along a street under all the wires to the corner, up past the ladder, and right in through the middle of the knot
+2. **Take the Tub and Come Straight Home**: Fly along the water between the legs with the tubs, under the houses, and in at the door of the school
+3. **They Walk Down So That It Comes Up**: Fly in over the oxen, over the edge, and all the way down the well past the bags to the bottom
+4. Frame rate in each with the plants grown.
+
 ## 🔴 You Have to Sit in the Trousers, Nobody Here Ordered These, There Is Half an Hour of Play (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "You Have to Sit in the Trousers, Nobody Here Ordered These, There Is Half an Hour of Play". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is One of These, Take the Tub and Come Straight Home, They Walk Down So That It Comes Up** (2026-12-25), three cells:
+
+- **It Is One of These**: A street corner where every wire in the city goes through the same pole, in a knot bigger than the houses. The wires run away from it down nine streets in orange, purple and cyan, and somebody is up a ladder with a very long list, looking for the one that has stopped working
+- **Take the Tub and Come Straight Home**: A village where everything stands on orange legs in a lake, with the school on the tallest ones and its bell on top. The children come to school in washing tubs, some of them backwards, and the shop comes round in a long boat full of pumpkins
+- **They Walk Down So That It Comes Up**: A hill with a very deep well going down through the middle of it. Four pairs of oxen walk down four orange roads to pull the water up in leather bags, and it runs away down cyan channels to the melons
+
 **You Have to Sit in the Trousers, Nobody Here Ordered These, There Is Half an Hour of Play** (2026-12-25), three cells:
 
 - **You Have to Sit in the Trousers**: A ship on the rocks in a storm and people on top of a purple cliff who have got a rope to its mast. Somebody is coming along the rope over the waves in an orange ring with trousers sewn into it, and the others are waiting on the deck
