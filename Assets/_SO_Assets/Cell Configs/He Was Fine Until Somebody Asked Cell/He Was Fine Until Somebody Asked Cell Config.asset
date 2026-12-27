@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Fine Until Somebody Asked Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Fine Until Somebody Asked
+  Description: The core is the head of a centipede who has come to learn to tap. He has bought fifty pairs of shoes. It took him until four o'clock to do up the laces. He was wonderful. He came in at the door like a hailstorm, and everybody clapped. Then the flamingo who takes the class asked him, only to be nice, which one he starts with. He has never thought about it. He has looked round at them, all the way back to the end, and they have looked at him. Now not one of them will go until another one does. Number thirty has gone by itself, and has been spoken to. The spider at the piano has played the same four bars eleven times. She has eight, and she knows just what it is like, and she has told him to look at the wall and think about lunch.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a6548138f302decd008be2d8eef73ba1, type: 3}
+  Sky: {fileID: 2100000, guid: bc715962fd4fff56eade53ead082d617, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1363511f33b44cf39bde55a2a760b17b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9d7782843a8d9de244d4c766731bf0d8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 62646200
+    RestlessExitVolume: 62643000
+    FrenzyEnterVolume: 62708600
+    FrenzyExitVolume: 62699000

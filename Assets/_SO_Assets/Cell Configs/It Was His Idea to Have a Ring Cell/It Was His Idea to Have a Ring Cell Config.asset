@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was His Idea to Have a Ring Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was His Idea to Have a Ring
+  Description: There was a boy who lived up a mountain, and there was not anybody else up there. It was only him and an old lady, and she had found him. And he was all red, and he was ever so strong. He was only about as big as a bucket and he had an axe that was bigger than he was. And he had not got any clothes on, just a sort of a bib with a word on. And he had a stool that was a tree, he had pulled it up. And he was lonely. So he got to know everybody. There was the bear, and the monkey, and the hare, and the deer. And they could all talk, and he could do it back. And he said, let us have a wrestling match, and I will be the one who says go. And they made a ring, and they had rice balls for a prize. And the monkey went with the hare, and the hare won, and the monkey said it was not fair. And then the bear said, what about you. And he was as big as the house. And the boy got him round one leg. And everybody stopped eating. And the bear started to go. And they came to a river on the way home and there was no bridge, so he gave a big tree a push and it fell over across it. And there was a man on the other side who had only stopped for a drink. And he worked for somebody important. And he said, how old is he. And he went to be a knight, and he used to send the old lady things.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c8cb8cc62f06fc38ba333240263b4c8d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 443dda1f82f480f76831ef2547b39d72, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 49bbf4ba7fad548ffe23c1fd8006a1dc, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b082987be2c52b0d5bb854f8568496af, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 97a0ed1768c5de6accc3a98c6f0f44cf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 45193200
+    RestlessExitVolume: 45190000
+    FrenzyEnterVolume: 45240600
+    FrenzyExitVolume: 45231000

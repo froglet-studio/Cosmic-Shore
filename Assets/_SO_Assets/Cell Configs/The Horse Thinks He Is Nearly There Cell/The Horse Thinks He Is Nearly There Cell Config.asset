@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Horse Thinks He Is Nearly There Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Horse Thinks He Is Nearly There
+  Description: They told him it was a road. It is quite a good road, it is flat, and there are apples. And he set off at seven. He is an optimist. He goes along, and the big stone comes along behind him and it goes crump, crump, and that is just how his road sounds. And after a bit there is a gate, and a bucket, and a man asleep on a barrel. He thought, there is a man asleep on a barrel. And he went on. And after a bit there was a gate. And he has been thinking about it, because he is not daft. He thinks that it is a very long road, and that at every mile somebody has put a gate, and a bucket, and a man, so that you know how you are getting on. He has done four hundred miles today. That is a lot for anybody. He thinks that he must be nearly in Spain. And the smell gets better and better, all the way, and there are wasps. Fly along behind the horse, over the wheel, once round the light, and past the man on the barrel, and he will be so pleased, he does like a bit of company on the road.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9d28e4b1bdf3d893f824e97d249aaa66, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: 507516f2cc9e57fb7f629d20897fd0d6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d272c6c7417b34da6c78b3354afd191a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 80b2a0a18c5dd55cb729343ee084c46d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 22994200
+    RestlessExitVolume: 22991000
+    FrenzyEnterVolume: 23041600
+    FrenzyExitVolume: 23032000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Got a Fight at Twelve and at One and at Two Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Got a Fight at Twelve and at One and at Two
+  Description: He had only been there a morning. He came on a yellow horse and everybody laughed at it. And he was in a hurry, and he ran down the stairs, and he banged into a man's bad shoulder. And the man said, twelve o'clock, behind the convent. And he said, fine. And he ran out of the door and he got all wrapped up in a big man's cloak, and it turned out that the big man's belt was only gold at the front. And he said, one o'clock. And then he picked up a hanky for somebody, and it was a lady's, and he was not supposed to say. Two o'clock. So he went to have his first fight, and he had not got any friends to bring. And the man had brought two of his. And it was the other two. And they all looked at each other. And they had just got their swords out when the cardinal's men came round the corner, and there were five of them, and they said, you are all under arrest. And the three of them said, there is only three of us. And he said, I make it four.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 689fb064e5e709a5e14fc2082a7dd098, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 3cb150bc219a7add2eea16f49ebfcd7b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f2a7fd080db9151f8625424d27d93f39, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 06710d8a675b887c5d36000f56f8e472, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 58855200
+    RestlessExitVolume: 58852000
+    FrenzyEnterVolume: 58901600
+    FrenzyExitVolume: 58892000

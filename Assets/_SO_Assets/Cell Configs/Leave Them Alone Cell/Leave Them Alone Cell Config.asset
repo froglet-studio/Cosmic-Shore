@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Leave Them Alone Cell Config
+  m_EditorClassIdentifier:
+  CellName: Leave Them Alone
+  Description: She had some sheep. And she went to sleep, and now she has not got any. And she looked in all of the places. And somebody told her that you have got to leave them alone. Do not go and look! They will come home and they will all have got their tails behind them. And they did, only they had not got their tails. They were all hung up on a tree to dry. And that is in a bit that nobody does. And she got her crook and she went round and tried to put them back on. And my uncle has got sheep, and he says that a sheep knows where she lives. If she was born on a hill then she stays there, and there is no fence, and she shows it to her lamb. And that lamb shows hers. And it has been that hill for a thousand years, and it is only in the sheep. You could not buy it. When they all had to be killed because they were ill, he got new ones, and they just walked off. So somebody had to sit out there with them for years, until they knew. So she did not lose them. They were at home. It was only her who did not know where that was.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a71410860a5743ed33e58fa6ae703613, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f6af806d3440e70f8eee062c7b3a0de9, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0c7cd39af9e03977e3f6a722e56edb92, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e93e8df9a53e09ef9856754eef1a723a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 41027200
+    RestlessExitVolume: 41024000
+    FrenzyEnterVolume: 41073600
+    FrenzyExitVolume: 41064000

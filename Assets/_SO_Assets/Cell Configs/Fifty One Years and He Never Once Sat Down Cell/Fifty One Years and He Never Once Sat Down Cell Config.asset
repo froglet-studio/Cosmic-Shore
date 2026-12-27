@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Fifty One Years and He Never Once Sat Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: Fifty One Years and He Never Once Sat Down
+  Description: He said that he did not want any fuss. He said, I shall just put the things in the shed and go. And he has cleaned the spade. And he comes round the corner by the compost with the barrow, and there they all are. Both sides. Every one that he ever put in. There is the pear that everybody else said was dead. There are the limes, he staked those in a gale in his pyjamas. There is a beech that came as a twig in a sock. And they have been in the shed, they have got the lot, the rakes and the hoes and the good spade, and somebody says, wait for it. And up they go. And it goes clack, all the way along. And he stops. And he says, you have got that rake upside down. And nobody moves. And he has got something in his eye. And the robin says, go on then. And he goes in underneath, he goes ever so slowly, and every one that he goes by, he gives it a little pat, and he says, you want tying in. And you. And you want a drink. And it takes him all afternoon, because it is a circle, he has been round four times now. Fly in underneath after him, down between the two rows, right round the light with the spades going over you, and wipe your feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7e535e718863a377b2e403848b145bd4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3d9553cff1d1b0b69cf3b2d6bb84058a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 11433200
+    RestlessExitVolume: 11430000
+    FrenzyEnterVolume: 11480600
+    FrenzyExitVolume: 11471000

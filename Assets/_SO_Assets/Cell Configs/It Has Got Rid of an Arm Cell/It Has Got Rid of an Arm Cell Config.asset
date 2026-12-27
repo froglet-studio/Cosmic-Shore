@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got Rid of an Arm Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got Rid of an Arm
+  Description: It does it all in twos. It comes up out of the rock with its bark peeling off in gold flakes, and it gets to about there, and it can not make up its mind, so it does both. And both of those get so far and they can not either. And it does it seven times, and that is a hundred and twenty eight, and every one has got a sort of green star on it. And it is hollow. You can take the inside out and put your arrows in it, and people did. And it has not rained since the year before last. And there is only so much in the tank. So it looks at them all, and it picks one, and it pinches it off at the elbow, and it seals the end, and it lets go. You can see the round place where it was. It says it does not miss it. Fly up the trunk, left or right, and left or right, and left or right, once round the light, and out through one of the stars. And there is a nest in it as big as a haystack. There are two hundred birds in that. It has asked them to keep it down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5e4879352b6349b56a800bffc382e70f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c6867af46081d9df0c9ebffd9f52a537, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eaf9883248b9baff2210c14805bf81a2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 827981a0d1bf8b60eb95d42fdf36c398, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 14900
+    FrenzyExit: 14300
+    RestlessEnterVolume: 16364200
+    RestlessExitVolume: 16361000
+    FrenzyEnterVolume: 16412600
+    FrenzyExitVolume: 16403000

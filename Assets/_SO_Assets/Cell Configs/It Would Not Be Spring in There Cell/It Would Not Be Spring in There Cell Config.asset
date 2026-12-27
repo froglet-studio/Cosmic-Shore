@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Would Not Be Spring in There Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Would Not Be Spring in There
+  Description: They used to go in after school. It had got soft grass, and it had got twelve peach trees, and he was not there, he was at his friend's, he had been there for seven years. And then he came back. And he said, what are you doing here, and they ran. And he built a wall all the way round and he put up a sign. And after that it did not get to be spring. It did everywhere else. But the snow liked it in there, and the frost did all the trees silver, and they asked the north wind to stay, and he wore furs and he knocked all the chimney pots off, and then they asked the hail. And he looked out of the window and he said, it is very late this year. And one morning he heard a bird. And there was a hole in the wall, a little one, and they had all got in, and there was one in every tree, and every tree was so pleased that it had gone pink. Only not the one in the corner. There was a little boy and he could not reach. And he went out in his big boots and he picked him up and he put him in it. And then he got a big axe and he knocked the wall down. My friend's got a gate and it has got a number on it. I know what the number is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7e1d2c39251f2d0fb7fad0ce95bb088f, type: 3}
+  Sky: {fileID: 2100000, guid: b6d82873616cf3d9052231c5722c9073, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: af907d2bdecbe898df35eb9757810ff8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9b6438c8af88b9bf1fab4035968876e4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 72231200
+    RestlessExitVolume: 72228000
+    FrenzyEnterVolume: 72277600
+    FrenzyExitVolume: 72268000

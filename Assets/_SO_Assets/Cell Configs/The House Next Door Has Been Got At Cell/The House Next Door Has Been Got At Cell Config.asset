@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The House Next Door Has Been Got At Cell Config
+  m_EditorClassIdentifier:
+  CellName: The House Next Door Has Been Got At
+  Description: They come up in the night. You go to bed and there is nothing there, and you get up and there is a house. And it has got a door in it, and you can move straight in, but it is a bit damp. And you have to be quick, because they only last about nine days. So nobody bothers with wallpaper. And it is a good street. It has got a bus. The bus is a snail, and it goes up on a Tuesday and it comes down on a Friday, and it has never been late, and you can hear people being sick on it from some way off, they do not do well with the bends. And there is a hole in the roof of number eleven. It was not there last night. It goes right through, you can see the bedroom. And it has got little teeth marks all round it. And number eleven says it is nice, it lets the light in. Fly up the street, over the bus, between the stalks and under the hats, once round the light, and in through the roof at number eleven. Do not have the red ones. She means to eat. They are lovely to live in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 515effd02a56093265b89f72df19089f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6d31d6cfd23d1e36571ee87f8dc7e785, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 441fa0fef745893cc54a5290a70f2ff2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ce3868bdb6d5929f84682d058767773c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ee8a21eda3e3c58e929857a9dfd98d4f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 18853200
+    RestlessExitVolume: 18850000
+    FrenzyEnterVolume: 18900600
+    FrenzyExitVolume: 18891000

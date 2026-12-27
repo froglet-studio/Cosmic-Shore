@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Budge Up, He Is Getting Wet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Budge Up, He Is Getting Wet
+  Description: Come in, come in, quick, get under. And they all got under. And it is nice of him, it is a good umbrella, it is a big one with a wooden handle. And they are all standing there, with their elbows in, looking out. And it is really coming down. It is lovely stuff. It is the good sort, it is warm, it is coming straight down, they have not had any since the spring. And there is a beech, he has got his tongue out, he has got it out as far as it will go, and it does not reach. And nobody likes to say. He was so kind about it. He came running up the hill with it. And one by one they are putting out a root. Just a little one. Just to see what it is like. And there is an old willow and she did not come in. She said, I am all right here, thank you, I will wait for the next one. And she has got her arms out. And she has got her head back. And she is drinking it and laughing. And they are all watching, and there is not one of them who is dry, there is a hole in it, it is just over the ash. Everybody wants to be the ash. Fly in under it, out of the wet, round all of the elbows, right round the light, and then out again, quick, and get soaked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0b2fba20b1861060bb03254dd30a0098, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 354079f23a3062bde461e35501841154, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 6700
+    FrenzyExit: 6100
+    RestlessEnterVolume: 11600200
+    RestlessExitVolume: 11597000
+    FrenzyEnterVolume: 11647600
+    FrenzyExitVolume: 11638000

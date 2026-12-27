@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are Only Two of Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are Only Two of Them
+  Description: It found this. It was a caribou, it's been dead since Christmas and it's as hard as a piano. It can bite through that, it has got a tooth at the back that goes sideways. It smells of something nobody has a word for. And along come some wolves, and wolves can count, and they look at it and see a small wide angry bath mat. There are two of them, and they've got friends. They come a bit closer. It gets up on top. It puts its ears back and makes a noise like a chain saw being started in a church. It's been known to do this to bears. It hasn't thought about how it's going to end, it never does. One of the wolves remembers something that he'd left on the other side of the hill.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 741ebc0170bd4d10d17faed0f4207330, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6c65fa904baaafd56eed12649b431dc4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0f65b5c8dd4453f2f208d59d666b3582, type: 3}
+  Sky: {fileID: 2100000, guid: 033b00fa33c202254c71baf326e997d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6270d54774fdb300c4cd52674655a2ae, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 38aca065891d5e0df641549b5e445cbb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 55061200
+    RestlessExitVolume: 55058000
+    FrenzyEnterVolume: 55111600
+    FrenzyExitVolume: 55102000

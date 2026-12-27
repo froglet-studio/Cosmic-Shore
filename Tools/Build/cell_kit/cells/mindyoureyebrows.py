@@ -383,7 +383,7 @@ SHOTS = {
     "furnaces": look(-F * 960 - UP * 300, -F * 420 - UP * 300, 104, UP),
     "far": look(-F * 780 - S * 700 + UP * 460, UP * 460, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Girders", "cytoplasm": ("Ash", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Crockery", "membrane": "Girders", "cytoplasm": ("Kindling", "streams"), "sky": "Millchimneys"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

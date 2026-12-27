@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Better If You Hit It a Lot Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Better If You Hit It a Lot
+  Description: It is a sword, and it was some sand. It was black sand, out of a river, and they put it in a big clay bath with some charcoal, and they did not go to bed for three days. And they break the bath! And there is a lump in the bottom, like something that a dragon did. And the old man looks at it and he says, this bit, and this bit. And he makes it hot, and he folds it over, like a letter. And there are two boys with big hammers, and he has got a little one, and he taps, and they hit where he tapped. And they fold it again. And again. It is only fourteen times. But every time it is twice as many, so there are sixteen thousand, in a thing that is as thin as my finger. And they are all still in there. You can see them, like the lines in wood. And then there is some mud. He paints it with mud, thick on the back and thin on the front, and it goes in the fire, and it goes in the water. And the front bit gets cold first, and it goes hard, and it wants to be bigger. So it pushes. And the sword bends! He did not bend it. It was straight when it went in. And he does that bit in the dark, so that he can see the colour. It has got to be the colour of the moon in February.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 36909ea25a05260670aefd66f9e3a661, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec6b9228f6c1290260f7cd11ab291e20, type: 3}
+  Sky: {fileID: 2100000, guid: 52ddbaf11cf381568ef25cc960d47cc9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7821026f6aebdfa399bd1ad7997c13df, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e2526860820646c6d3db339e2bc62f7b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 29557200
+    RestlessExitVolume: 29554000
+    FrenzyEnterVolume: 29603600
+    FrenzyExitVolume: 29594000

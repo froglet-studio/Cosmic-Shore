@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Coming, It Is Coming Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Coming, It Is Coming
+  Description: The core is the bottle. It is a glass one, and it is nearly full, and nothing has come out of it. He has shaken it. He has held it upside down and looked up at it. He has given it a small smack on the bottom, and then a bigger one, and now there are nine people in here who all know how to do it. You want to hit it on the forty-five, says a man with a tattoo of a boat. You want a knife. You want to talk to it. The chips are going cold down there with their arms open. In 1986 it came out at this very table. It did not come out for a long time, and then it did, and they have only just finished the ceiling. There is a fellow on the end who used to have a white shirt. Something is moving in the neck. Everybody has stopped. It is coming, he says, and he bends down to look in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 42bbd212958efb65347413dc921aa089, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1d2c483ee1e8a80c04134e93551b2236, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1b9d0f751ad4df04002b3fc1c4b57acd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: de939f240aa5a6b0e9359f5a9cb25f31, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 53606200
+    RestlessExitVolume: 53603000
+    FrenzyEnterVolume: 53662600
+    FrenzyExitVolume: 53653000

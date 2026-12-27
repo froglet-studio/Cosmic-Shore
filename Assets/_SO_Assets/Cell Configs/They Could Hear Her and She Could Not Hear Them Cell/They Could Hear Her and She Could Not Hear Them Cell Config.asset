@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Could Hear Her and She Could Not Hear Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Could Hear Her and She Could Not Hear Them
+  Description: She wanted to go all the way round, at the fat bit, and nobody had ever done it. And she had done most of it. There was only the big sea left. And in the middle of it there was an island, but it was a really little one, it was flat and it was only as long as a runway, and they had to find it because of the petrol. And there was a ship there, and it was making smoke so that she would see it. And the man on the ship could hear her on the radio, and she was so loud that he ran outside to look. She said, we must be on you, but cannot see you. And he was talking to her and talking to her and it was the wrong sort of radio. And there were clouds, and they all make shadows on the water, and every one of them looks like an island. And they looked for her for sixteen days. People are still looking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 86a26791e49d1c937538bd386b5e45c7, type: 3}
+  Sky: {fileID: 2100000, guid: 699c0a50054e82f58daa16c1dd31419b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 54afb2e37a4170ea67311460eaa27769, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: be8e03be6f036e217188cd2f37d785a3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 54862200
+    RestlessExitVolume: 54859000
+    FrenzyEnterVolume: 54909600
+    FrenzyExitVolume: 54900000

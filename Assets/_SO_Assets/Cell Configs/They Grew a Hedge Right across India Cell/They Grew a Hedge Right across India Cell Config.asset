@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Grew a Hedge Right across India Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Grew a Hedge Right across India
+  Description: It was about the salt. There was a tax on it, and it was cheap on one side and dear on the other, and so people carried it over at night. They could have built a wall. But there was not a lot of stone about, and somebody thought of thorns. So they planted them, all the way from the mountains to the middle of the country and round the corner, and it took thirty years. It was twelve feet high and fourteen feet thick, and there was prickly pear in the gaps. White ants ate it. So did fire, and rats, and in one place a storm of sand went right over the top of it and stayed there. There were twelve thousand men who walked up and down beside it all night with a lamp. People threw bags of salt over the top to their cousins. Then one day somebody moved the tax, and everybody went home. It went back to being bushes. Nobody could remember that it had been there, and it was as long as the road from London to the far side of Turkey. A man read about it in an old book that he had bought for next to nothing, and went to look for it, and looked for three years. He found a bit. It was a bank with some thorn trees on. The core is the salt.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bb2b3137ae4918196ec5899a74d3563, type: 3}
+  Sky: {fileID: 2100000, guid: 96df0cf645a53a9c1a1e20d8c8494d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7c2efbef6c16d30d3e7a585974dd6a94, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7b5736da30544ef39f3f010773ed1762, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 86304200
+    RestlessExitVolume: 86301000
+    FrenzyEnterVolume: 86360600
+    FrenzyExitVolume: 86351000

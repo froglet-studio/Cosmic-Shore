@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only Going to Do This Once Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only Going to Do This Once
+  Description: It lives on top of a volcano, where there is nothing, because of the view. It has got silver fur on all its leaves so that the sun goes away again. And it sits there. It sat there when your mother was at school. People come up in a bus and look at it and say, is that it, and they go down again. And then one morning it is taller than the bus. It has five hundred flowers on it, all at once, all the way up, and every one of them is a daisy, because that is who its family is. They came over from California on a bird. And it is sticky all up the outside so that the ants can not get at it, it has thought about that. And in six weeks it is finished. It has not got anything left. It falls over, and that is it. Fly in over the swords, and right round the tower, and up it, from one daisy to the next. Look at it properly. You came on the right day. Hardly anybody does.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7c97428940c1fe49b8d0cfc01e9bc283, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 314283a03c9288dbbc24bb5a39076f25, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 859ee2f5bbf18b8e7ae3d9bc2f99b545, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 400343d30da4499a41acfe7df0159165, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 14823200
+    RestlessExitVolume: 14820000
+    FrenzyEnterVolume: 14870600
+    FrenzyExitVolume: 14861000

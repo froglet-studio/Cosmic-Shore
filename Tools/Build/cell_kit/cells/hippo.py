@@ -15,7 +15,7 @@ KEY = "hippo"
 SEED = 503
 NAME = "That Is Not a Yawn"
 DESCRIPTION = "A hippopotamus has opened its mouth all the way, and the core is on its tongue. Fly in between the tusks, round the back of the core where the throat is, out at the corner of the jaw, and low over the water where the others are watching."
-PARTS = {"nucleus": "Gyroid", "membrane": "Mudflat", "cytoplasm": ("Bubbles", "even"), "sky": "Elder"}
+PARTS = {"nucleus": "Hippopool", "membrane": "Mudflat", "cytoplasm": ("Rightofway", "even"), "sky": "Elder"}
 ORIGIN = {
     "maker": "a living hippopotamus, making something clear",
     "today": "a creature either attacks or it does not, and there is no way to be told first",
@@ -182,7 +182,7 @@ FLORA = [
     {"species": "GiantPad", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "WaterHyacinth", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Papyrus", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "Lotus", "element": "Time", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
+    {"species": "Lotus", "element": "Time", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Hippo", "Charge"), ("Egret", "Space"), ("Crocodile", "Mass"), ("Dragonfly", "Time"))]

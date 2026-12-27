@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is That You, Nigel Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is That You, Nigel
+  Description: He had practised it. He had said it to the horse. You have to do it from low down, and you have to leave a bit of a gap. Stand. And deliver. And he had picked a good oak, there was a waiting list for this oak. There was a moon. And he heard the wheels, and he pulled up his scarf, and he went out into the road, and he said it. And it was very good. The horses stopped. The man on the top put his hands up. And there was a bit of a silence. And the window came down. And somebody said, is that you, Nigel. He did not say anything. She said, that is your father's hat. She said, you told me that you were in insurance. And the other people in the coach were leaning over to have a look. He said, stand and deliver, only it came out a bit high. And she said, I will give you deliver. And she gave him a clean handkerchief, and a pie, and she said, and you can sit up straight. The oak has been there for three hundred robberies, and it has never had to put a bough over its face before. Fly along the road in the moonlight, under the bough and past the coach, all the way round the light, and do not stop for anybody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9d28e4b1bdf3d893f824e97d249aaa66, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 861f5f53c43aae54e12f452b19020cfa, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ab8c1e773eaeb86852dead2138f7b3c6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f07728567e107ada27c25c5d42f1fdfc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 11098200
+    RestlessExitVolume: 11095000
+    FrenzyEnterVolume: 11145600
+    FrenzyExitVolume: 11136000

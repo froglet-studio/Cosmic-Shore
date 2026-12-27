@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Keep Your Voice Down, They Were Out All Night Cell Config
+  m_EditorClassIdentifier:
+  CellName: Keep Your Voice Down, They Were Out All Night
+  Description: They got in at five. They had been twenty miles, for figs, and there had been a bit of trouble about the figs. And now it is the middle of the day, and it is hot, and they are all hung up in the tree like umbrellas. There are two hundred. It is not quiet. One of them says that one is on his foot. One of them has got a baby inside, under the wing, and every so often a very small face comes out, and has a look, and goes back in. They fan themselves. They have got such nice faces, they have got faces like small foxes who have heard something sad. And now and then one opens one wing, all the way, right out, and you can see the sun through it, and all the bones, it is a hand, it is just a very long hand. And then it folds itself up again, one finger at a time. Fly in low, come up between two of them, slide under the big wing, round the light, and out over the top branch. Do not wake up the one on the end. He is the one who screams.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7a1ea1a88ed055a97d64d194e75b1a58, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9a4562fda88730e10d63fc5acb20c29d, type: 3}
+  Sky: {fileID: 2100000, guid: ac4ef7307a2d0e346435f1cdc384b3b2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 80516919def76146e1308efe371df706, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2d2abb10e3fcf12fc087c4d4f1f330fc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 9259200
+    RestlessExitVolume: 9256000
+    FrenzyEnterVolume: 9306600
+    FrenzyExitVolume: 9297000

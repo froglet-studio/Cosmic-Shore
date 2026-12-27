@@ -16,7 +16,7 @@ KEY = "cassowary"
 SEED = 661
 NAME = "Mind Your Father"
 DESCRIPTION = "A cassowary is standing over the core as if it had just hatched, and his four striped chicks are all going different ways. Fly in under his feathers, up the bare neck to the helmet, and back down to the claw that nobody argues with. Count the chicks. He is."
-PARTS = {"nucleus": "Bud", "membrane": "Canopy", "cytoplasm": ("Petal", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Eggtooth", "membrane": "Canopy", "cytoplasm": ("Hatchery", "even"), "sky": "Lattice"}
 ORIGIN = {
     "maker": "a living cassowary, left in charge",
     "today": "a creature's young look after themselves",
@@ -175,7 +175,7 @@ SHOTS = {
 FLORA = [
     {"species": "TreeFern", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Heliconia", "element": "Charge", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.5},
     {"species": "Anthurium", "element": "Space", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (

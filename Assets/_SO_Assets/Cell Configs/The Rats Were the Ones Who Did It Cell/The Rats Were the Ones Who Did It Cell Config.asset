@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Rats Were the Ones Who Did It Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Rats Were the Ones Who Did It
+  Description: He woke up and he was on his back, and he could only move one arm. And there was somebody painted on the ceiling, and it was Old Father Time, and he should have had a scythe, and he had got a thing like off a clock instead. And it was going from side to side, only a bit. And he had a look at some rats. And then he looked up again, and it was going further. And it was lower. And it had got an edge on it like a razor, and it was as long as your leg, and it hissed. And he worked out where it was going to go, and it was going to go across just where his heart was. And it would have to come past a lot of times first, and it would only do his shirt. And it took days. And they had given him some meat, and it was too salty, and the rats wanted it. And he had an idea, and it was not a nice one. He rubbed the meat all over the straps. And he kept still. And they all came, there were hundreds, and they were on his neck, and he could feel their cold little mouths. And it had done his shirt. And then the strap went. And he slid off the side, and it went past, and somebody up at the top pulled it back into the ceiling. So they had been watching. And then the walls started to get warm.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5294bc4dc884191deafe2ee5a176206d, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5d60cbbff6a97e66b7e05752bfc38169, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a51fb5b9b046834aba5f7a5ad1058236, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 19073200
+    RestlessExitVolume: 19070000
+    FrenzyEnterVolume: 19120600
+    FrenzyExitVolume: 19111000

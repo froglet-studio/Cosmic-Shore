@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Trying Not to Laugh Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Trying Not to Laugh
+  Description: You put the queen in a little cage and hang it under your chin on a string. Then you stand very still. They come one at a time, and then a few, and then it goes dark on that side, and it's warm, he said, like somebody breathing on you, and heavy. There's about a stone of them. There are sixty thousand feet. They don't mean anything by it, they only want to be where she is. He's got cotton wool up his nose. His wife's standing over there with a camera and she's told him that he looks like his grandfather. He mustn't laugh. He's got something very small walking along his top lip, with its hands out, feeling for the edge.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 26dbab663bce4a01a2ae5a7616d29be3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 37e5b1b609fb86b077132de53bc3c85b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c0da82477dea05365228232229953bdf, type: 3}
+  Sky: {fileID: 2100000, guid: 7989283c7acc96e7d9981d2717a813dc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 88119953af2abdee61c36939c92b2cdc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2fc68c1be2cf2f4c10bcea5edb1cd954, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 15400
+    FrenzyExit: 14800
+    RestlessEnterVolume: 17603200
+    RestlessExitVolume: 17600000
+    FrenzyEnterVolume: 17650600
+    FrenzyExitVolume: 17641000

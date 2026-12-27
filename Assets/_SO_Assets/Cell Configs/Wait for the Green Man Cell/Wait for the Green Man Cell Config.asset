@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Wait for the Green Man Cell Config
+  m_EditorClassIdentifier:
+  CellName: Wait for the Green Man
+  Description: You can't open a walnut. Not if you're a crow. You can drop it, and it bounces. So one of them put one down in the road and stood back, and a van came. That's a very good way of opening a walnut. And there it was, all over the tarmac, and there was a bus coming. So it thought about that. And now they do it at the crossing. They sit on the wire and they wait till the lights go red, and they hop down with everybody else, and they put the nut in front of a wheel. And they go back to the kerb. It goes green, the cars go, there's a crunch. And they wait. They let the bus go. It goes red again, and the little man comes on, and they walk out, they don't hurry, and they have their dinner in front of eleven cars. There's a taxi driver in Sendai who always lines his wheel up. One of them nods.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8559ca76d3af1d4ff91f46c57b1799a0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97f305b57e6d1d984b376d71d7e439d8, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fde268f6bdf4bbea535c15e1b59d876b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6c5eb2fd55261c88d9036c3766cb1ced, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 29436200
+    RestlessExitVolume: 29433000
+    FrenzyEnterVolume: 29485600
+    FrenzyExitVolume: 29476000

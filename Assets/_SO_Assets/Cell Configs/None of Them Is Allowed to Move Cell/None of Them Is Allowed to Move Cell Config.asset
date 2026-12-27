@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: None of Them Is Allowed to Move Cell Config
+  m_EditorClassIdentifier:
+  CellName: None of Them Is Allowed to Move
+  Description: The core is his head. He is a mole, and he has come up in the wrong place. There are ninety soldiers in the big hats, standing round him in a square, and all of them are looking straight to the front. They are not allowed to do anything else. He cannot see a thing, but he can hear that it has gone very quiet, and he has said sorry, and then he has said is anybody there. The band has come to the end of the page. A horse looked down, and has pretended that it did not. The queen has a very small smile that she has been keeping for sixty years, and she has just used it, and her dog has gone all the way across the gravel, by itself, and put its nose against his nose.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 13398a98fe50e57d05b9cb6a9d627656, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c79b7f3be5cf8f0c7884a7c1a43c887, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9b4927dc2b98138c2b6dd283c1e63e39, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1c8721bc6f817e17825288da0eac8eab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14500
+    RestlessExit: 14300
+    FrenzyEnter: 27500
+    FrenzyExit: 26900
+    RestlessEnterVolume: 64581200
+    RestlessExitVolume: 64578000
+    FrenzyEnterVolume: 64635600
+    FrenzyExitVolume: 64626000

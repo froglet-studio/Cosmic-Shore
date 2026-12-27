@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only for the Weekend Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only for the Weekend
+  Description: The core is the suitcase. It has got its mouth open. It has had nine pairs of shoes, and a thing for if it is hot, and a thing for if it is not, and a hat in a box in another box, and it can not manage any more. It is only for the weekend. They have got the whole landing sitting on it. There is Mr Ambrose from the ground floor, who is a big man, and he has brought his mother. All together, says the driver, and down it goes, and one side clicks, and the other side comes up, and Mr Ambrose's mother goes off the end. There is a sleeve hanging out, and it is waving. What is in it, he says. It is only what we need, she says. He has got a clean shirt in his pocket, and a toothbrush. They have left the case's own label on the bed. It says one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2e2bd4cc11086527343120a6ec6dd61a, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2de3db5b49c4ba341569d3e7a17c9d37, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cb73d634ac16e87f75e990b6969d40ca, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 128162200
+    RestlessExitVolume: 128159000
+    FrenzyEnterVolume: 128218600
+    FrenzyExitVolume: 128209000

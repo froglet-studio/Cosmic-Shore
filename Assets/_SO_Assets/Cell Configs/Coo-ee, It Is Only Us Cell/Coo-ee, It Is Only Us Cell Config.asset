@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Coo-ee, It Is Only Us Cell Config
+  m_EditorClassIdentifier:
+  CellName: Coo-ee, It Is Only Us
+  Description: Everybody get down. The core is Aunt Hilda, and she has got her face against the glass. There are three of them. There is Hilda, and there is Aunt Winnie, and there is Aunt Dot with the parrot. They have got their bags with them. They have got all of their bags with them. They said that they might be passing, and they live in Aberdeen. Father is lying behind the sofa with a tea pot in his arms. Mother has got one hand over the baby. Nobody is to breathe. Aunt Winnie has said that she is sure that she saw somebody, and Aunt Hilda has said that the kettle is on, she can see the steam. The cat has jumped up on the window sill. He is walking up and down, he is so pleased, and he is looking at Aunt Hilda, and then he is looking down behind the sofa at Father. Then he is looking at Aunt Hilda. The parrot has looked in as well. He has seen all five of them. He has said, who is on the floor?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ff1508d09cb59acefe68dde962bbb27a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d9a586811900796ad751d9e0af304314, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 292b5569aba2edaf698633a7d753a047, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 48269200
+    RestlessExitVolume: 48266000
+    FrenzyEnterVolume: 48323600
+    FrenzyExitVolume: 48314000

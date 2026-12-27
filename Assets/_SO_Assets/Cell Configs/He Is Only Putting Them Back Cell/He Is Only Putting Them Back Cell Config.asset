@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Only Putting Them Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Only Putting Them Back
+  Description: It is a lovely tree. It is in the hedge, so it is nobodys, or it is both of theirs, it depends if you want something. And in the autumn it is his. He has got one of those things with a strap, and ear muffs on, and he does the whole of his lawn, and it is perfect, you could play snooker on it. And they all go over the fence. And next door is having his breakfast. And he looks at that, and he puts his cup down, and he goes and gets his. His is bigger. And they have never said a word. They wave. They have got their ear muffs on. And there are the same four hundred leaves, and they have been over that fence eleven times, and they are going up now, they have got a shape, they are going round, you can see it from the bypass. Fly up through the middle of it, round and round with the leaves, once round the light, and out over the fence. And it is raining tomorrow. And there is one left on the tree. They have both seen it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 285b73d738eaa48c924a9e7246a406d7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3fb17862746e3e9519bd524c894f941f, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8366cc10aee1003ad6c95dd63a6fa765, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 414473cd78ff6ec6d6c538249f0dcc67, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 27375200
+    RestlessExitVolume: 27372000
+    FrenzyEnterVolume: 27422600
+    FrenzyExitVolume: 27413000

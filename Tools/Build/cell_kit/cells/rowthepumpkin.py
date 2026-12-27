@@ -339,7 +339,7 @@ SHOTS = {
     "aunts": look(on(4.4, LAKE + 0.17)[0] * 620, on(4.4, 0.35)[0] * 530, 104, UP),
     "far": look(F * 900 - S * 560 + UP * 480, UP * 330, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Leaf", "clumps"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Pumpkins", "membrane": "Autumn", "cytoplasm": ("Harvest", "clumps"), "sky": "Stillwater"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

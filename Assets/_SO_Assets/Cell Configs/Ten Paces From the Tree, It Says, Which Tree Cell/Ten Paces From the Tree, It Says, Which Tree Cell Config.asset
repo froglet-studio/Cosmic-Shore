@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Ten Paces From the Tree, It Says, Which Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: Ten Paces From the Tree, It Says, Which Tree
+  Description: It was a good plan. You get a chest and you get a hole. And you say, now how shall we know where it is. And somebody said, there is a palm tree. And they wrote it down. They said, ten paces from the tree. And off they went, and they had a disagreement, and one of them came back. It was a bit later on. He had got the leg by then. And he said, there is a tree. And there is a tree. And there is another one there. And he did ten paces from the first one, and he has not got the same paces, not since the leg, it is five and a tap. And he has got twenty six holes. And the palms are all standing round it with their feet under the lid. They have had it up out of the ground since his birthday. It is open, it is lit up like a ferry. And they have been coughing. And there is a crab in there with a crown on. And he says, be quiet, I am counting. And the parrot has seen it. And the parrot says it, it says it over and over again, and he says, he only knows the one word, that bird. Fly in over the edge, in among the gold, right round the light, and tap him on the shoulder.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5415aba74c0a5657f180e3b71fcca6d9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2c3b7072884903c07b665656ac26d42a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 12300
+    FrenzyExit: 11700
+    RestlessEnterVolume: 9780200
+    RestlessExitVolume: 9777000
+    FrenzyEnterVolume: 9828600
+    FrenzyExitVolume: 9819000

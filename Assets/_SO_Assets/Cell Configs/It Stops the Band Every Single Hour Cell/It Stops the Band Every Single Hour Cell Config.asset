@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Stops the Band Every Single Hour Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Stops the Band Every Single Hour
+  Description: There was something going round, and you came out in red spots, and then you had half an hour. And the prince said, well, I am not having that. So he asked a thousand friends to his castle, only the jolly ones, and when they were all in he got some men to weld the door shut. And they had wine and clowns and a band. And after about six months he did a fancy dress party. And there were seven rooms, and they were not in a line, they went round corners, so you could only see one at a time. And there was a blue one, and a purple one, and a green one, and an orange one, and a white one, and a violet one. And the last one was all black and its window was red. And nobody wanted to go in that one. And there was a big black clock in there. And every hour it went bong, and the band stopped, and everybody stopped, and they all looked at their feet. And then they laughed and said that they would not do that next time. And then it was midnight, so it did it twelve times. And there was somebody there that nobody had asked. And he had come as the spots. And the prince ran after him through all of the rooms with a knife. And they pulled his mask off. And there was nobody in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 72234ce4111e2cf81c1b9de9658d80a9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4c26027d04417db9d9ace18226e3389, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 44e12caf6a37434f084d17d205df5ab3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7facdd386bb0ab78fca48c570123cd63, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4f235c656e71b3aea445f03e5810e8c6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 70553200
+    RestlessExitVolume: 70550000
+    FrenzyEnterVolume: 70599600
+    FrenzyExitVolume: 70590000

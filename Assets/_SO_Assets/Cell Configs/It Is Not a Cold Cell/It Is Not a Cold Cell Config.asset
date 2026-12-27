@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not a Cold Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not a Cold
+  Description: It is the only lizard that goes into the sea to eat. It walks in, holds on to a rock at the bottom with its claws, scrapes off the weed for ten minutes and comes out as cold as a stone. Then it lies down on something warm, which is why it is lying on you. There is a great deal of salt in a lunch like that. It keeps it all in a gland over its eyes, and blows it out through its nose, and most of it comes down on top of its head like a hat. Go up its back between the spikes, over the hat, and out through the sneeze.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 67aa05e398fc7d149a4b48efe55002c0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: bcb6d0d27a74348283a7ba57b5236a0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c6867af46081d9df0c9ebffd9f52a537, type: 3}
+  Sky: {fileID: 2100000, guid: 22bf90430f75f587ad7d61af3339d704, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d4ff050598f80df56bd60e8c6f6f8f26, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c6e34c3f1c57ddd216f3b5f1d4ecf7ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13500
+    RestlessExit: 13300
+    FrenzyEnter: 29300
+    FrenzyExit: 28700
+    RestlessEnterVolume: 35121200
+    RestlessExitVolume: 35118000
+    FrenzyEnterVolume: 35176600
+    FrenzyExitVolume: 35167000

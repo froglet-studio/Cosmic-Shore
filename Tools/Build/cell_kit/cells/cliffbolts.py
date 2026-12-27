@@ -309,7 +309,7 @@ SHOTS = {
     "tea": look(S1 * 330 + S2 * 210 + UP * (TOP + 170), UP * (TOP + 80), 104, UP),
     "far": look(-S1 * 900 - UP * 240 - S2 * 520, UP * 60, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Columns", "cytoplasm": ("Petal", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Peaks", "membrane": "Columns", "cytoplasm": ("Joinery", "streams"), "sky": "Sierra"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

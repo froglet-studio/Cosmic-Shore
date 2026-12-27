@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Starts With the Last One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Starts With the Last One
+  Description: He is doing the name on the shop. And he is inside, so that the rain does not get it, and so he has to do it backwards. He does it out of his head! He has got a stick with a ball on the end, and he leans his hand on that so that it does not wobble, and a brush with only about ten hairs and they are as long as my finger. And he does the thin bits first, and they are gold. It is real gold. It comes in a little book, and it is so thin that you are not allowed to breathe. He rubs the brush on his face and then the gold jumps on to it. And if you are out here then it is the right way round. He can see me and I can see him, and he put his tongue out. He told my dad that every S in the world is falling over backwards, a tiny bit, or else it looks as if it is falling on its nose. He did it wrong, once. It said FISH AND CHPIS for a year, and everybody went there to look at it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ae4885e127cf820f86eaf523fef9dbcf, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 09e2ba09dc5ec6ae8cd18cd8f39d380f, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9a9313e433e98a3ebdd78f704b7039aa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5e549af22ed09f273487be2ce335762b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 7900
+    FrenzyExit: 7300
+    RestlessEnterVolume: 39312200
+    RestlessExitVolume: 39309000
+    FrenzyEnterVolume: 39359600
+    FrenzyExitVolume: 39350000

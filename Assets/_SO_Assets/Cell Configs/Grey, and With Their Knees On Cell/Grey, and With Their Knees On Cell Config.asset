@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Grey, and With Their Knees On Cell Config
+  m_EditorClassIdentifier:
+  CellName: Grey, and With Their Knees On
+  Description: They aren't pink. You get pink from what you eat, and all they've had is what comes out of their parents, which is red, and nobody's told them about that either. They're grey, like the inside of a vacuum cleaner, and they've got enormous knees, except that it's the ankle, and they've gone for a walk. It's twenty miles to the water. There are thirty thousand of them, and there's about one grown-up to every three hundred, who hasn't got a whistle. They all look the same. At four o'clock everybody's mother comes back and stands at the edge and shouts, and one of them puts its head up. She'd know him anywhere. He sounds just like he did when he was an egg.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 34ddbbe62588ccbc65c9cc54824ca6c7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 663ceac3935205fab97c719f09be7a67, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 10e70540ff5c6c3f843b70fe2d81c0cc, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cad9aa3b5876be3c29b3abe051f0b59b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c25261891d3a1598dea16831dd9436e5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 14500
+    FrenzyExit: 13900
+    RestlessEnterVolume: 11521200
+    RestlessExitVolume: 11518000
+    FrenzyEnterVolume: 11569600
+    FrenzyExitVolume: 11560000

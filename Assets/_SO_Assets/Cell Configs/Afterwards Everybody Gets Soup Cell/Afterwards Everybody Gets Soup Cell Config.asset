@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Afterwards Everybody Gets Soup Cell Config
+  m_EditorClassIdentifier:
+  CellName: Afterwards Everybody Gets Soup
+  Description: They go to the market in the morning, and then there is a great deal of drilling. A carrot makes a flute, if you take the middle out. A cucumber with a pepper on the end of it is very nearly a trumpet. You can play two leeks like a violin, and it sounds like a door, and there is a piece for that. The big drum is a pumpkin, and it has to be tapped at both ends to find out which is the good one. By the interval everything has begun to go soft, and the notes slide down, so they play the fast ones first. A new orchestra has to be made every time, since nothing will keep. The bits that come out go into the pot, and at the end so does the orchestra, and everybody in the audience gets a bowl. It has been going since 1998. The core is a cabbage. It has got the slow movement.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1fa9418fda2861933e7c473de0e4c6dc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c1fef4264ee5b3cfadeb56428ae74afa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1d2c483ee1e8a80c04134e93551b2236, type: 3}
+  Sky: {fileID: 2100000, guid: 58187383adc28a0089b20e2cbd304838, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ffa71aff51d5c13c71f81e033e765a76, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 683ca4577b2db23340136c00835e059d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 24800
+    FrenzyExit: 24200
+    RestlessEnterVolume: 73081200
+    RestlessExitVolume: 73078000
+    FrenzyEnterVolume: 73142600
+    FrenzyExitVolume: 73133000

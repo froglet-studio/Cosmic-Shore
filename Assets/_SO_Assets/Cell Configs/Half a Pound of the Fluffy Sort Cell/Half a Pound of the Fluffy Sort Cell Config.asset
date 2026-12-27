@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Half a Pound of the Fluffy Sort Cell Config
+  m_EditorClassIdentifier:
+  CellName: Half a Pound of the Fluffy Sort
+  Description: They come in on Tuesdays, over the roofs, and he gets them down with a hook. The core is the big one. It has been in the shop since his father's day and it is tied down with six ropes, and it is not for sale. The rest are up on the shelves and round the ceiling, by sort. There is fluffy, and there is flat, and there is a small amount of thunder in a jar with the lid screwed on. The farmer wants two of the grey for his top field, and could they be delivered. The painter would like a pink one, and has brought a bit of cloth to match it to. The old lady has half a pound of the fluffy sort every week. She does not say what it is for. Her umbrella has got a dent in it. He weighs it, and it weighs nothing, and he takes the money, and he puts it in a paper bag with string round it, and she goes out of the door with her heels just off the ground.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4dbd27504cee6bfc03fdfab4686f20c7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a292aefc8b53d91df5e36bd81a429a01, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 23000
+    FrenzyExit: 22400
+    RestlessEnterVolume: 58812200
+    RestlessExitVolume: 58809000
+    FrenzyEnterVolume: 58863600
+    FrenzyExitVolume: 58854000

@@ -16,7 +16,7 @@ KEY = "janthina"
 SEED = 1184
 NAME = "It Must Not Let Go"
 DESCRIPTION = "It is a snail, and it lives in the middle of the ocean, and it cannot swim. Nobody seems to have mentioned this to it in time. So it has blown a lot of bubbles, wrapped each one up so that it cannot get out, and stuck them all together into a raft, and it hangs on underneath, upside down, and goes wherever the wind is going. It has never touched the bottom and it is very much hoping not to. Come up past the shell, along the foot, and in among the bubbles."
-PARTS = {"nucleus": "Bud", "membrane": "Cilia", "cytoplasm": ("Drop", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Anglerfish", "membrane": "Starfish", "cytoplasm": ("Hatchery", "globes"), "sky": "Kelpbeds"}
 ORIGIN = {
     "maker": "a living violet snail far out at sea",
     "today": "a creature swims, or sinks, or walks along the bottom",
@@ -161,7 +161,7 @@ SHOTS = {
 FLORA = [
     {"species": "Sargassum", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Salvinia", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "GiantKelp", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 1.0},
     {"species": "MermaidCup", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (

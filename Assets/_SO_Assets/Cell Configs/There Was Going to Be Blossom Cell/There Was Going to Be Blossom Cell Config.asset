@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Going to Be Blossom Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Going to Be Blossom
+  Description: He's got no neck. He's got a black cap and a front like a plum, and he's about as wide as he's tall, and he's sat in the cherry tree eating it. He doesn't rush. He has one bud, and he turns it round in his beak, and the brown bits fall off, and he has the middle, and he has the next one. It's thirty a minute. She's doing the other branch. They don't say much, there's a sort of a creak, like a gate a long way off, and that's to find out if the other one's still there. And there's an old man at the window with his tea going cold. It's a very old tree. He was going to have a cherry pie. In the time of Henry the Eighth you'd have got a penny for one. He's got a penny. He's been stood there for twenty minutes, and he's put it back in his pocket. It's the front on it. You don't see that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b1bc7078bead6b6e6fe20e4d1aef660c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6c2617e0d88f446ed9c007a6bf0aa3cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 04c21238dc5be38bb97609505f561431, type: 3}
+  Sky: {fileID: 2100000, guid: 6f2d8dbfffa650e17493272bb2cc4ac7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 765e22601cb77122aee770994e4e0dd2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 87ab0f2811cb951122d1d2f106daef91, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 30618200
+    RestlessExitVolume: 30615000
+    FrenzyEnterVolume: 30667600
+    FrenzyExitVolume: 30658000

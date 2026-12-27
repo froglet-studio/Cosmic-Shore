@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Eaten Everything It Can Reach Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Eaten Everything It Can Reach
+  Description: They had seen cotton. That is all that it was. Somebody had come back with a bit of it, and it was white, and it was soft, and they said, what is that off, and he said, a plant. And they looked at it. And they knew what a sheep was. So they thought about it, very carefully, they were clever men, and there it was in the book for four hundred years. You put a seed in, it is like a melon seed, and it comes up, and there is a bud, and there is a noise in it. And it opens. And it is a lamb, on a stalk, by its tummy, and it is quite pleased. And it has a look round and it starts on the grass. It can go right round, and it can go as far as the stalk will bend, and it is very neat, it leaves a ring. And then there is not any more grass. And it stands there. And it looks at the next bit, it is only about that far. The book says that the only other thing that eats them is wolves. Somebody should have gone and moved it. Fly round the light with a mouthful of something, and stop at each one, they will hear you coming.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b410a27e1997140f25472db22f163c85, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 31d5b5fadeba3c41c3c4374844992501, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b3cd65db70148f3ec0314dc6e9e689f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 7175200
+    RestlessExitVolume: 7172000
+    FrenzyEnterVolume: 7222600
+    FrenzyExitVolume: 7213000

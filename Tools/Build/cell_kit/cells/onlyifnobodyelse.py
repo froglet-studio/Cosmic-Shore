@@ -168,7 +168,7 @@ SHOTS = {
     "screw": eye([260, -60, -1080], [330, -480, -160], 88),
     "wire": eye([-1000, 220, 420], [0, -160, 0], 108),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Tendrils", "cytoplasm": ("Snowflake", "layers"), "sky": "Gauze"}
+PARTS = {"nucleus": "Telephones", "membrane": "Tendrils", "cytoplasm": ("Immunity", "layers"), "sky": "Phonographs"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

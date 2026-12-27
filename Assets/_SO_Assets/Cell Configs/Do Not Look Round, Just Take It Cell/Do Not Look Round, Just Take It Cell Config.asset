@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Look Round, Just Take It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Look Round, Just Take It
+  Description: You start running before it gets there. That is the hard part. You have got your hand out behind you, and you must not look, and somebody is going to put it in. They have been doing it for a very long time. It started down by the sea, when the ice went, there was nobody there, it was only stones. And a birch had it. A birch is quick, a birch will go anywhere. And it ran as far as the river, and it gave it to a pine. And the pine gave it to a hazel. The hazel was very steady. And there was a bit where the lime had it, and nobody remembers that but it was a good leg. And the oak took it, and the oak is not fast, it does about a hundred yards in a year if you put a jay on it, but it does not drop it. It has had it for six thousand years. And you can hear it coming. You can hear somebody breathing. There is a small one down there on the line, with its hand out, and it is shaking a bit, it has not got a number on yet. Nobody has told it who it is going to give it to. Fly round the track, in lane three, right round the light, and put your hand out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8559ca76d3af1d4ff91f46c57b1799a0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6d9c1fde336ca6bc608fc0670b77b272, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e203fb37f94d41e9cae3e3ed73e005c5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cab709a7465888355729e3cd62d45eb0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 4077200
+    RestlessExitVolume: 4074000
+    FrenzyEnterVolume: 4124600
+    FrenzyExitVolume: 4115000

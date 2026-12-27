@@ -300,7 +300,7 @@ SHOTS = {
     "oryx": look(out(RINGS[51], 1.2, 0.40, 105)[1], RINGS[51] * (rise(RINGS[51]) + 50), 104, RINGS[51]),
     "far": look(S2 * -860 + UP * 560 - S1 * 420, UP * 60, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Burr", "even"), "sky": "Elder"}
+PARTS = {"nucleus": "Cattle", "membrane": "Dandelions", "cytoplasm": ("Underarock", "even"), "sky": "Elder"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

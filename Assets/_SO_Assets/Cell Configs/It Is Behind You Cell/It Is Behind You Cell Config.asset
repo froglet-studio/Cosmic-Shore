@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Behind You Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Behind You
+  Description: It is brown. You have to understand that it is a different brown. It should be in Siberia, and it took a left at the sea, and it has come down in the wood at the back of the garden centre. And somebody saw it, and told one person. One. So there are four hundred of them, and they have all got green coats on so that it can not see them. And nobody is talking. If you want to say something you do it with your eyebrows. That man was at his own wedding. He has still got the flower on. And they have all got it, it is there, it is in the birch, halfway up, by the fork, left a bit. It is a leaf. It has been a leaf since ten past six. They have ticked it. And the bird is sitting up here on top of the light, and it has had some of somebodys sandwich. It is watching them. It has never seen so many of these all in one place. Fly in along the telescopes, over the hats, up through the birch, and once round the light with the bird on it. It is writing them down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3a00ce7e088675c29fb260c658508139, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ef5c2f35e066fd1d72d47436555ff3c3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4ddd5899e888149f820128e6341e2179, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 31550200
+    RestlessExitVolume: 31547000
+    FrenzyEnterVolume: 31599600
+    FrenzyExitVolume: 31590000

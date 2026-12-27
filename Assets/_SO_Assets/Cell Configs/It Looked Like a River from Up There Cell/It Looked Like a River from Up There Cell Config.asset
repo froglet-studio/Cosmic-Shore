@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Looked Like a River from Up There Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Looked Like a River from Up There
+  Description: It's the M4, it's ten past eight, and it's been raining since Tuesday. And there's a swan. It's come in to land, it's put its feet out and it's leaned back like they do, and it hasn't gone in. It's gone along. It's sat down in the middle lane. It's looking at it. It's tapped it with its beak. Well, it's ever so cross. It's put its wings up. There's a lorry driver got out with a coat, and he's gone up to it, and he's come back. So nobody's going anywhere. It goes all the way back to Reading. People have got out, they're talking to each other, there's a lady giving out satsumas. And there's a man who's been driving up and down here for nineteen years, and he says, I never knew there was a field. They had it in a blue bag in the end with its head out of the top, sat up in the front of the van. They took it to a real one. It got in and it went off and it never looked round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cc951c1fd6e165eaa075f16663a44e40, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 31e64ef62f035f46cf84104a51594e47, type: 3}
+  Sky: {fileID: 2100000, guid: bc715962fd4fff56eade53ead082d617, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fe485d912731cb41e99aada9e9fdf684, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5e377022e929b39bbae3b1a7106866e9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 14100
+    FrenzyExit: 13500
+    RestlessEnterVolume: 56101200
+    RestlessExitVolume: 56098000
+    FrenzyEnterVolume: 56149600
+    FrenzyExitVolume: 56140000

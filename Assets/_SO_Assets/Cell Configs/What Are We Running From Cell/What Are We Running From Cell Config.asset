@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: What Are We Running From Cell Config
+  m_EditorClassIdentifier:
+  CellName: What Are We Running From
+  Description: One of them's seen something. It might've been a leaf. So it's off, with its neck out and its skirts up, shouting, and the one behind it's seen it go, and that's good enough. There's ten of them now. They've got a body like a pudding in a spotted dress, and a tiny blue head with no hat, and two little legs going like a sewing machine, and they're all shouting the same thing, which is come back, come back, and nobody's coming back. They've been round the barn. They're coming up behind the one that started it, and it can hear them. It's looked round. There's nine of them, they're all screaming, and they're after it. It was right. It knew there was something.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2f83bc1f96883b7b9f4f526a046106de, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ba95682653cf5188b7f3031891fd081c, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 822038931ef15d9ca3f8f281e9ed6ca8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 87261cf96edb13992c8240f94d73e57f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 15524200
+    RestlessExitVolume: 15521000
+    FrenzyEnterVolume: 15572600
+    FrenzyExitVolume: 15563000

@@ -377,7 +377,7 @@ SHOTS = {
     "hedge": look(spot(0.75, 1.42) * (R + 120), spot(1.0, 1.02) * (R + 170), 104, UP),
     "far": look(-F * 960 + S * 460 + UP * 420, UP * 200, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Ash", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Gears", "membrane": "Flames", "cytoplasm": ("Kindling", "streams"), "sky": "Bonfires"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

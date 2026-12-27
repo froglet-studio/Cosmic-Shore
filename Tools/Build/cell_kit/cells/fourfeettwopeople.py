@@ -497,7 +497,7 @@ SHOTS = {
     "lettuce": look(G(470, 560, 130), G(230, 420, 10), 104, UP),
     "far": look(F * 700 + S * 860 + UP * 840, UP * 640, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lampions", "cytoplasm": ("Parade", "clumps"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Peel", "membrane": "Zoogarden", "cytoplasm": ("Parade", "clumps"), "sky": "Seamstress"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

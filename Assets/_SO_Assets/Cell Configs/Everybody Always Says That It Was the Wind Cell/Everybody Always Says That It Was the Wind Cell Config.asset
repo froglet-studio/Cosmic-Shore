@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Always Says That It Was the Wind Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Always Says That It Was the Wind
+  Description: You see it out of the window, and it is waving about, and you say, oh, it is windy. You have never seen the wind. Nobody has. You have only seen the trees go. Well then. There is a man. He has got a room up there with a rail, and there is a long hook, and there is a little gas ring. And he has got one of those crosses in each hand, and there is a knack to it, it is all in the wrist, you tip it. And that is a poplar. And a poplar is easy. He could do a poplar when he was four. The oak is the difficult one, because it hardly does anything, and you have to make it look as if it wanted to. There are thirty-one strings on an oak. And in October he has to let go of the leaves, one at a time, he has got them all on a separate thread, and he has got a list. It is murder on his back. His father did it. And he has never had a clap. He leans over, sometimes, at the end of a really good gale, and he looks down, and there are people going along with their hats. And they say, that was a bit of wind. Fly round between the strings, right round the light, and give him a clap.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e84b607394d1da69355bc99c789caf2d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 74c67983c1dc82841836d6479b24106a, type: 3}
+  Sky: {fileID: 2100000, guid: cbc185ac6d678a314746d85fe06be836, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ed167f09882751074c23cb6951665571, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fa62ce570aeae8206e762c8a87742749, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 9175200
+    RestlessExitVolume: 9172000
+    FrenzyEnterVolume: 9222600
+    FrenzyExitVolume: 9213000

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Said That It Had Gone Miles and Miles and Miles Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 74075ea1a624dd12396e85618b4dd1e6, type: 2}
+  - {fileID: 11400000, guid: 807def32b2ee1cfe9ccdb15f3c222ce3, type: 2}
+  - {fileID: 11400000, guid: 4ade0b088d97c59861ec17e0566474ee, type: 2}
+  - {fileID: 11400000, guid: 36fc199f748bb1023e9899387c725fa1, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 0566a5639bddf381383e534c82614547, type: 2}
+  - {fileID: 11400000, guid: a589e604e04a3c6cbd6205ab0c871cce, type: 2}
+  - {fileID: 11400000, guid: a9dd12a3dc2ec96f9ce9baffa09742f1, type: 2}
+  - {fileID: 11400000, guid: 132fa9548851f12e1b8482c0cbf92e15, type: 2}

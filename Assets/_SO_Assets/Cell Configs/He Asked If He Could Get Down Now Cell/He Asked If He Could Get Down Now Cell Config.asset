@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Asked If He Could Get Down Now Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Asked If He Could Get Down Now
+  Description: He said, you are so lucky. He said it to the king every day, look at all your plates, look at your bed, you must be the happiest one that there is. And the king said, do you want a go? So he got to sit on the gold chair. And they brought him everything, there were cakes and there was music, and there was somebody just to do his hair. And he lay back and he had got a grape. And he looked up. And there was a sword, and it was pointing at him, and it was on one hair. It was one hair off a horse. And after that he did not want the grape. And he did not look at the cakes, and he kept his neck very still, and he said, please may I get down. And the king said, it is always there. It is there when I am asleep. And that king was scared of the barber, that is true. He would not have anybody near him with a razor, and he made his girls do it, and then he got scared of them as well, and they had to burn the hairs off with hot nutshells. And we got a hair from the farm, off a tail. We hung an apple on it and it held. It held for all of tea. And you would think that would be nice to know. But nobody sat on that chair. And there was not even a sword on it, it was only an apple.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1baec7624dcfd53e785d6f62f8117f30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 36909ea25a05260670aefd66f9e3a661, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 861f5f53c43aae54e12f452b19020cfa, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0428ca9d4f0e31afed557a10daa87d6f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0df3a8acf72299eee2e47bc3df6aaf6e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 14917200
+    RestlessExitVolume: 14914000
+    FrenzyEnterVolume: 14964600
+    FrenzyExitVolume: 14955000

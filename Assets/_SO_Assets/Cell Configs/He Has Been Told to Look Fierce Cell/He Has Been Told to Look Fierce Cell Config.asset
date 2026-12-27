@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Told to Look Fierce Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Told to Look Fierce
+  Description: The core is a door knocker in the shape of a lion. He has had a ring in his mouth for ninety years. He was told on the first day that he was to look fierce, and he has, and it has given him a headache. There is a great deal that he would like to say. He knows who comes to the house, and he knows who goes, and he knows where the spare key is. People take hold of the ring and look him in the eye, and bang him on the chin, and then they talk to the door. The postman always wipes his nose for him with a sleeve. There is a small girl today who cannot reach. She has asked him if he would mind doing it himself. No one has ever asked him before. He has thought about it, and he has put his head back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 06a3704c41c27f9ca887f555c38757ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 14044362b8c8c495396efc8f1b7bc955, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 614ac9cc3a4d5017abab554fca48c965, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e70c377aa6c69d205fea6d186a119cd7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 23000
+    FrenzyExit: 22400
+    RestlessEnterVolume: 62585200
+    RestlessExitVolume: 62582000
+    FrenzyEnterVolume: 62644600
+    FrenzyExitVolume: 62635000

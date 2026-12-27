@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Dog Came Home Covered in Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Dog Came Home Covered in Them
+  Description: He had been up the mountain with the dog, and when they got back the dog was covered in burrs. And you know what they are like. They took ages. Anybody else would have been cross, and he was cross, but then he had a look at one. He had got a microscope. And it was all hooks. It was hundreds of little hooks, and the dog was all loops. So he thought, that is a zip. It took him ten years, nobody would make it for him, and then a man in Lyon did it, on a tiny loom. One side is hooks and one side is loops, and they do not even have to aim. They stick you to the wall with it in space. It sounds like that because they are all letting go, one at a time, very fast.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 07b9e4f1933a515c65be6138c66c72b7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 422105d0fb607d82bb7837a6120c40fd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c85a20478945a95b735df65d0497267e, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e9c75cef974563727c3316b90872957d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 62862ffdcadc9f30689c3e99f1403362, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 22957200
+    RestlessExitVolume: 22954000
+    FrenzyEnterVolume: 23003600
+    FrenzyExitVolume: 22994000

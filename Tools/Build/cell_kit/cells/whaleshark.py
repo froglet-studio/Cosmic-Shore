@@ -15,7 +15,7 @@ KEY = "whaleshark"
 SEED = 521
 NAME = "Mostly Plankton"
 DESCRIPTION = "The biggest fish there is has gone nearly all the way round the core, spotted from nose to tail, with its followers under its chin. Fly the length of its back between the ridges, through the gap between nose and tail, and in at the front of the shoal."
-PARTS = {"nucleus": "Radiolarian", "membrane": "Netting", "cytoplasm": ("Swarm", "clumps"), "sky": "Pleats"}
+PARTS = {"nucleus": "Anglerfish", "membrane": "Netting", "cytoplasm": ("Swarm", "clumps"), "sky": "Pleats"}
 ORIGIN = {
     "maker": "a living whale shark, with nothing to do today",
     "today": "the bigger a creature is the bigger the thing it hunts",
@@ -204,7 +204,7 @@ FLORA = [
     {"species": "BrainCoral", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "SeaFan", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "TableCoral", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "Diatom", "element": "Mass", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
+    {"species": "Diatom", "element": "Mass", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.55},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("WhaleShark", "Space"), ("Krill", "Charge"), ("Copepod", "Time"), ("Ray", "Mass"))]

@@ -199,7 +199,7 @@ SHOTS = {
     "back": eye(X * 640 - Z * 160 + UP * 120, -Z * 900 + UP * 40, UP, 112),
     "knights": eye(Z * 760 - X * 120 + UP * 40, at(0.0, 2.66) * 880, UP, 88),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Scales", "cytoplasm": ("Ash", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Rootball", "membrane": "Jousting", "cytoplasm": ("Heraldry", "layers"), "sky": "Stalagmites"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Fiddlehead", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

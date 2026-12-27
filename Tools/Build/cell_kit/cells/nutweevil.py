@@ -16,7 +16,7 @@ KEY = "nutweevil"
 SEED = 677
 NAME = "Nearly Through"
 DESCRIPTION = "A weevil has both arms round a hazelnut and is drilling a hole in it with its nose, which is longer than it is. The nut is the core. Fly down the nose from between its eyes, out along the bent feelers, and through the ragged green husk underneath. There is room in there for one egg."
-PARTS = {"nucleus": "SeedHead", "membrane": "Roots", "cytoplasm": ("Pappus", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Nutcracker", "membrane": "Beetles", "cytoplasm": ("Pappus", "streams"), "sky": "Nutgatherers"}
 ORIGIN = {
     "maker": "a living weevil and a hazel tree that had counted its nuts",
     "today": "nothing can get at a crystal while its shell is shut",
@@ -149,7 +149,7 @@ SHOTS = {
     "husk": {"pos": at(-560, -640, 780).tolist(), "target": at(0, -420, 100).tolist(), "fov": 98},
 }
 FLORA = [
-    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Ivy", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Haircap", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Earthstar", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},

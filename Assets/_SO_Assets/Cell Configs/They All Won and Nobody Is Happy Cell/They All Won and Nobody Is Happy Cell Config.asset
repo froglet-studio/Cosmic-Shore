@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They All Won and Nobody Is Happy Cell Config
+  m_EditorClassIdentifier:
+  CellName: They All Won and Nobody Is Happy
+  Description: There are three of them, and they are going to get a pet, and it is all going to be quite fair. The first one says, a dog is best, and then a cat, and then a fish. And the second one says, a cat is best, and then a fish, and then a dog. And the last one says, it is a fish, and then a dog, and a cat is only better than nothing. So they vote. Is it a dog or a cat? It is a dog, two of them like it better. Well, is it a cat or a fish? It is a cat, by two to one. So then it is a dog. But somebody says, what about a dog or a fish? And two of them would sooner have a fish. So the fish is better than the dog, and the dog is better than the cat, and the cat is better than the fish, and round it goes. They did it again. They did it on bits of paper. A Frenchman found it, and he was a marquis, and it did not do him any good. And then a man in America proved that it is not only pets. There is not any way of doing it, he said, that is fair every time. They gave him a prize. I do not know who voted. It is still the best thing that anybody has thought of. They got a hamster.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 0a44a4bd4e5abc14ababfd527f85654f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b1bd56871b173e20a5ddd816fb5e837f, type: 3}
+  Sky: {fileID: 2100000, guid: 6fd1390a9dea0b48c81c39869e4e0738, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8374a61ca1c4b3a9a137fa88d95d06e9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1be6ef00dbfa37423ebe7e058545459e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 14507200
+    RestlessExitVolume: 14504000
+    FrenzyEnterVolume: 14553600
+    FrenzyExitVolume: 14544000

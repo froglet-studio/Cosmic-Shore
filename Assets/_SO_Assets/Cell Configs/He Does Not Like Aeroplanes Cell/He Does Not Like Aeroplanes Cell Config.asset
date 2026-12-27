@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Does Not Like Aeroplanes Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Does Not Like Aeroplanes
+  Description: She saw it out of the window. They were coming home, and there was a farm down there that looked just like a milking pail, by accident, and she said, we could do a guitar. She loved them. And he said, later. We will talk about it later. He was busy, there was the harvest. And there was not a later. She was twenty five. So a bit after that he went and asked some people who do gardens, and they all laughed, so he did it himself, with the children, and four of them stood in a row to get the sides even. It is cypress round the edge and gum trees for the strings, because they are blue. And the hares ate it, and he did it again, and the hares ate it again, and he put a bit of tin round every single one. That was seven thousand. And now they are as tall as a church, and the pilots go a bit out of their way, and they say to everybody on board, if you would like to look out of the left. He has never been up. He walks along the strings, in the evening. He can tell which one he is on. Fly in low across the plain, once round the light, along the neck, and then go up. Go right up. Look back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 764fb6e9c1b646f65a8ee1c159c29613, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3a00ce7e088675c29fb260c658508139, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9159871a71b8b9f002585fcfc14691ca, type: 3}
+  Sky: {fileID: 2100000, guid: c2b794ecd472d7b847f2a40c71dcc8d4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a7c5f9a99d7496704dfa1ec2a995880e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c5c381cae9f50628c931a71dec81b676, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 18322200
+    RestlessExitVolume: 18319000
+    FrenzyEnterVolume: 18369600
+    FrenzyExitVolume: 18360000

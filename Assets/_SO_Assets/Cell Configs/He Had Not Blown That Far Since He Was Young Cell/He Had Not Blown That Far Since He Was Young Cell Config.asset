@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Not Blown That Far Since He Was Young Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Not Blown That Far Since He Was Young
+  Description: There was a white bear, and he had asked if he could marry her, and he was very polite, so she went. And he was a bear all day. And at night somebody came in and got into the other bed, and it was dark, and she did not like to ask. And her mum gave her the end of a candle. So she lit it, and she had a look, and it was a prince. And she dropped three drops of it on his shirt. And he woke up and he said, oh, why did you do that, it was only until Christmas. And now he had got to go and marry somebody with a nose three yards long. And it was in a castle, and it was east of the sun, and it was west of the moon, and he did not know the way. So she went and asked. And she asked three old ladies, and they lent her their horses. And she asked the east wind, and he had never blown that far. And he took her to the west wind, and he took her to the south wind. And they all said, you had better ask our brother. And you could hear him from the road. And he said, I blew a leaf there once, and I had to lie down for three days. And he puffed himself up, and she got on his back, and off they went. And there were woods coming down and there were ships going over. And he got so tired that the waves were on her heels. And he put her down right under the window. And the one with the nose could not get the candle out of the shirt.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dec13d7ad9282a82ada5f0d08a536cf3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0d2e46cee10586f9c3bbef8f901a01f7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f9b216dc93b26de8830507e394db5c12, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 43587200
+    RestlessExitVolume: 43584000
+    FrenzyEnterVolume: 43633600
+    FrenzyExitVolume: 43624000

@@ -209,12 +209,12 @@ SHOTS = {
     "street": eye(FRONT * 830 + _s * 260 + FIRST * 160, _s * 700 + FIRST * 330, 104, FRONT),
     "first": eye(FIRST * 1110 + FRONT * 240, FIRST * 420, 104, FRONT),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Lace", "cytoplasm": ("Jelly", "layers"), "sky": "Shallows"}
+PARTS = {"nucleus": "Crabs", "membrane": "Antcity", "cytoplasm": ("Jelly", "layers"), "sky": "Shallows"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Halimeda", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Peacock", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.35},
-    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("SeaDragon", "Mass"), ("Scallop", "Space"), ("SeaSpider", "Time"), ("Angelfish", "Charge"))]

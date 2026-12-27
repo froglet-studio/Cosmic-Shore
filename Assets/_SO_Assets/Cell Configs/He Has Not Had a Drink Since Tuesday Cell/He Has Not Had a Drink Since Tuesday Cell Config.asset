@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Not Had a Drink Since Tuesday Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Not Had a Drink Since Tuesday
+  Description: There were nine hundred cups on this table. There was a man to look after them, and he went to look for the ice. He was gone for four minutes. The core is Humphrey. He is a camel, and he does not work here, he was only walking past. He is full up to the third rib. If he turns round you can hear it. He has put every one of the cups back where he found it, but upside down, because he was brought up properly, and he has eaten the lemon. Now there is some dust on the road, and it has got people in it. They have run nineteen miles in the sun, and all that they have thought about since mile eleven is this table. The first one is holding out a hand. Humphrey has seen that there is a sponge left in the bucket. He is thinking about the sponge.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc6b4eb00300c84a16f225703d8c32e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69ea21160d2a5965a324dfdd9a85592e, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 75de684ece28f6af5a00208fc4b673a2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 38e75574b41a081d9a4617ab328982a9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 35329200
+    RestlessExitVolume: 35326000
+    FrenzyEnterVolume: 35383600
+    FrenzyExitVolume: 35374000

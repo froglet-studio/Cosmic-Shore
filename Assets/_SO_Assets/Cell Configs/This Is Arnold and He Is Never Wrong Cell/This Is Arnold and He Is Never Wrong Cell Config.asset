@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: This Is Arnold and He Is Never Wrong Cell Config
+  m_EditorClassIdentifier:
+  CellName: This Is Arnold and He Is Never Wrong
+  Description: There is a house on a hill, and it has got the right time in it. There is a big red ball on the roof, on a pole. And at five to one it goes half way up, and at two minutes to it goes to the top, and at one o'clock it drops. So all the ships down in the river can see it, and they set their clocks. But if you had not got a ship then you could not see it. You only had to guess. So there was a lady, and she had a watch, and the watch was called Arnold. And on a Monday she went up the hill and knocked at the door, and they gave her a cup of tea, and they looked at Arnold and wrote down on a bit of paper how much wrong he was. It was hardly ever anything. And then she went all round London with him in her handbag. She went to the shops, and the banks, and she went to the clock makers, who did not tell anybody. And she took him out and they all had a look. Her mother had done it, and her father had. Then they got a wireless, and the telephone, and a man stood up and he said that it was silly. And everybody read that in the paper, and she got more customers. She did it until she was eighty-six.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55b4d26b98de4a1623d264c394cb4de8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 71ce7ee4ac19c4914f2a51353a0667f0, type: 3}
+  Sky: {fileID: 2100000, guid: 1a594221357ee8cd3499a934ba0929cb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e8f02b60b2cb468996176457f6696e6a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fdfd3f271c4f9c4104e7508c396ef8b7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 29170200
+    RestlessExitVolume: 29167000
+    FrenzyEnterVolume: 29216600
+    FrenzyExitVolume: 29207000

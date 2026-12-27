@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Tuck Them In at the Edges Cell Config
+  m_EditorClassIdentifier:
+  CellName: Tuck Them In at the Edges
+  Description: They had been told to wait there. And it had got dark, and nobody came, so they lay down, and the big one said, I expect that it is a game. And the robin had been watching. She had got four of her own and she knew what that was. She went and got a leaf. And she put it on. And it did not do much. It covered an ear. So she went and got another, and a robin that she cannot stand was sitting there, and he said, what are you doing, and she told him, and he went and got one as well. And by midnight it was everybody. They came from the next wood. You have never seen robins queue. There were beech ones underneath, because they are the softest, and then oak, and there was an old one in charge of the edges. And in the morning there was a man out looking for his dog, and he saw a heap of leaves, and it was breathing. And they were as warm as toast. He carried them home. And they said that it was a lady in a red apron. And if a robin comes and stands by you, when you are digging, and looks at you, that is what that is. It is just checking. Fly down with them out of the trees, twice round the light, and put yours on last.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 285b73d738eaa48c924a9e7246a406d7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: acddfd4e216fd19fffdfdb7b4f331fec, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e6f7b54c5d836ae88c65b98c75770a1f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7ad97d67c1174f4f5ce273ebd763d8af, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 27170200
+    RestlessExitVolume: 27167000
+    FrenzyEnterVolume: 27217600
+    FrenzyExitVolume: 27208000

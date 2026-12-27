@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Put His Whole Thumb In Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Put His Whole Thumb In
+  Description: There is a corner, and there is a boy in it, and he has got a pie on his knees and it is as big as a drum. And he has got no spoon. And he has put his thumb in it. And he has pulled out a plum! And it is up in the air on the end of his thumb and it is dripping. And he says, what a good boy am I. And he has not done anything. He has not done one thing. He has only put his thumb in a pie. And I said, why is he in the corner? You go in the corner if you have been bad. And my nan said, perhaps he had. And my grandad said that there was a man called Horner, and he had to take a pie to the king, and there was not a pie in it, there were twelve houses. It was the papers for the houses, all folded up under the lid. And one of them fell out on the way, and it was a very good one, and he lived in it. But that family say it was not him. They say that he paid for it. And it is not a plum either! It is a raisin. They called everything a plum if it was in a pudding. So he had a raisin on his thumb and he thought it was wonderful. And I think that is all right. If you have found one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1dcdeedc08e5c20d4e2b17663dd3669f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6da1eaa76d7ee98c2709cf8b6d2185e4, type: 3}
+  Sky: {fileID: 2100000, guid: 16f17e6695e3e536b927054edea68f44, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7de34f085fd6764ade1c89d6161bd1b9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 25ced5fdda19b061a380afda671c3399, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 82081200
+    RestlessExitVolume: 82078000
+    FrenzyEnterVolume: 82127600
+    FrenzyExitVolume: 82118000

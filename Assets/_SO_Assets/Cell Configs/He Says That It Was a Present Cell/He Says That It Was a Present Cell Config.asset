@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Says That It Was a Present Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Says That It Was a Present
+  Description: It is only a small suitcase, from the outside. The officer has been doing this for thirty years. He has had a man with eleven clocks up each leg, and a lady whose hat was asleep. He said, would you mind opening it, and there was a click, and then all the pencils on the desk rolled over to that side. The core is the moon that was in the case. It has got two craters and a very light smell of gunpowder. He said, did you pack this yourself. The small one with the ears has gone a funny colour. He says that it was a present. He says that it was dark, and that there were a lot of them, and that nobody seemed to be using it. The tide has started to come in under the door. Everybody in the queue behind has begun to look into their own bags, just to make sure. The officer has asked him, quite kindly, if he has any idea what they weigh.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c49a6314372335e30c2ec304e93cdc03, type: 3}
+  Sky: {fileID: 2100000, guid: 9287623278d220c8ac06aa1eddbf53cb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 98bf8dd8d5031e112681f124399db4f8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ff37a6db8e1b672ab698281f87210cc9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 73150200
+    RestlessExitVolume: 73147000
+    FrenzyEnterVolume: 73211600
+    FrenzyExitVolume: 73202000

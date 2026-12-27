@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Not Remember Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Not Remember
+  Description: It can't swim. It's the shape of a hippo, it goes down like one. So it walks along the bottom, on its toes, it looks as if it's on the moon, and when it's had enough of that it lies down there and goes to sleep. It's still got to breathe. Every five minutes it goes up. It goes up like a lift with its eyes shut, and its nose comes out, and it goes pfff, and the ears go round, and down it comes and it settles in the mud and it's never woken up. It doesn't know. If you told it, it'd be annoyed, and you don't want that. There's fish on it, little ones, they do its feet and its teeth, there's one who does nothing but the tail. It isn't sweating, that pink. It makes its own sun cream.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e6d933eccc9cebea94faea3e645f983e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9636499adc6b6ae3f01ab287bfff567e, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a30331281a58c95da24b5a230dba9efc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63f23a52b944f0cb7899a27a47bd1ea3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 20728200
+    RestlessExitVolume: 20725000
+    FrenzyEnterVolume: 20777600
+    FrenzyExitVolume: 20768000

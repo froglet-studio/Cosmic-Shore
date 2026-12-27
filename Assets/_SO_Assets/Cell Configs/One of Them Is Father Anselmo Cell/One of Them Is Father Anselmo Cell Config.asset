@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Is Father Anselmo Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Is Father Anselmo
+  Description: It was the soldiers who said it. They came up out of the hot, on mules, and it got cold, and they were in a cloud. And there were people there. There were hundreds of them, all up the hill, big ones, standing perfectly still, with their hoods up, looking down at them. And nobody breathed. And the captain said good evening. They have not got anywhere to put a coat so they keep it on. They do not drop a leaf, they are not going to need it any less tomorrow, they just let it hang down, and then there is another one on top of that, and it is a hundred years, and it is this thick. They grow about as much as your fingernail. And what they do is, they stand in the cloud, and they hold on to it. They have got very soft hands, they are like the ears of a rabbit. It goes in at the top, and it comes out at the bottom, and it is a river, and it goes down and it comes out of the tap in a city where eight million people are cleaning their teeth. Nobody has told them that either. Fly along between them, right round the light, slowly, and if one of them says good evening, say good evening.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b6fd78a17a2f4707a3ef8b8ccf35a44d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 63140a3c462c86ec0924011ce720bc7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f44d8bbca428d7db99f1681a0c3ca700, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 32b93b9f4efa67b433cd3a88a50c2be6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 16136200
+    RestlessExitVolume: 16133000
+    FrenzyEnterVolume: 16183600
+    FrenzyExitVolume: 16174000

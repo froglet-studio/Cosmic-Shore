@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are Three Pairs of Boots in the Window Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are Three Pairs of Boots in the Window
+  Description: The core is a diving bell. There are three men in it and a candle. They are sitting on a bench that goes round, with their feet over a hole, and the hole has got the harbour in it. They have come down to put a stone straight. It takes them an hour, and then someone up above lets down a barrel of fresh air. The lobster has lived here all his life and he has never seen anything so rude. It has come down in the middle of his Sunday, through the roof as it were, and it has got a light on. The eel has had a good look in from underneath. He has reported that it is full of boots. Everything that anybody has ever dropped off the quay is down here, and he has kept it nicely. One of the men has leaned over and has picked up his own hat, that he lost in the spring.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 07b9e4f1933a515c65be6138c66c72b7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed65fe447e5787153c44bc8b8399350d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b06b38af55c027a3e15e902ee661764a, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a3fb067b9d16127fafc43d4075024127, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2813d8908a78d2a26c99fe486c034c3b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 95013200
+    RestlessExitVolume: 95010000
+    FrenzyEnterVolume: 95067600
+    FrenzyExitVolume: 95058000

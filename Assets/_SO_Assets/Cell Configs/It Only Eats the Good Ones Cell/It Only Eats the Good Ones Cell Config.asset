@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Eats the Good Ones Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Eats the Good Ones
+  Description: There are nine jumpers in that drawer, and it has gone past eight of them to get to this one. It can tell. It doesn't want the ones that are half plastic. It wants the one from your aunt, that you were saving. The moth doesn't eat at all, she has no mouth to speak of, it's the children. They make themselves a sleeping bag out of the bit that they have just eaten, so they are always exactly the same colour as whatever they're wearing it out of. You can put a square of newspaper in there. It makes you feel better.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8798ed6df6f3b5113e0736f29f3b5f54, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7cfe89339b4f0f3ff04a46676cc98989, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ce9b3a0efff2b7cf68c89e547e93f3ef, type: 3}
+  Sky: {fileID: 2100000, guid: 6fd1390a9dea0b48c81c39869e4e0738, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d9c311c589e945e65f66787339ca98d8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e64e726998437467c19f87dda9c2544d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 11561200
+    RestlessExitVolume: 11558000
+    FrenzyEnterVolume: 11609600
+    FrenzyExitVolume: 11600000

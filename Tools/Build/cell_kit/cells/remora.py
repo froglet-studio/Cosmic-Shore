@@ -16,7 +16,7 @@ KEY = "remora"
 SEED = 1074
 NAME = "It Seems to Be Going Our Way"
 DESCRIPTION = "A remora has a sucker on the top of its head, made out of what used to be a fin. It finds something large, sticks its head to it, and that is transport settled for the week. There are eleven of them on the core. It is not going anywhere. Nobody has liked to mention it. Fly down the stream between them, from the heads to the tails."
-PARTS = {"nucleus": "Cone", "membrane": "Veins", "cytoplasm": ("Minnow", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Submarine", "membrane": "Riverbank", "cytoplasm": ("Coastguard", "streams"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "living remoras, and the great fish that they have mistaken this for",
     "today": "everything in a cell moves itself",
@@ -121,7 +121,7 @@ SHOTS = {
 }
 FLORA = [
     {"species": "SeaFan", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
-    {"species": "GiantKelp", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 1.0},
     {"species": "SeaPen", "element": "Time", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.4},
     {"species": "BubbleCoral", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]

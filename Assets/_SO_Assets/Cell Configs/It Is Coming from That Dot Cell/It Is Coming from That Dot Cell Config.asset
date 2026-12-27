@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Coming from That Dot Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Coming from That Dot
+  Description: It goes straight up out of the grass singing, and it goes on singing all the way up until you can't see it, and then it stays there, and it doesn't stop. It has been going for eleven minutes. It breathes in and out about fourteen times a second, in between the notes, so there is never a gap. It is saying this is my field, and look how much breath I've got. If a hawk comes after it, it sings louder. The hawk is meant to notice that somebody who can do that and sing as well isn't worth it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b410a27e1997140f25472db22f163c85, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 887e8570cbbd900208ef45c7a6cc23d4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 10ddda1c5dc74220073ff57f61a5c686, type: 3}
+  Sky: {fileID: 2100000, guid: c2b794ecd472d7b847f2a40c71dcc8d4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8b4b51f06e57b11f7411ac67f301d9a8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 68c0a35b0799085747be0eb0a0eb9bca, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 17894200
+    RestlessExitVolume: 17891000
+    FrenzyEnterVolume: 17942600
+    FrenzyExitVolume: 17933000

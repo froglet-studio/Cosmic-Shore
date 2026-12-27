@@ -223,7 +223,7 @@ SHOTS = {
     "her": look(Y * -560 + Z * 330 - X * 330, Y * -700, 88, -X),
     "above": look(Y * 1100, X * 0, 88, X),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Pinwheels", "cytoplasm": ("Ring", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Balloons", "membrane": "Pinwheels", "cytoplasm": ("Fairground", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},
     {"species": "Foxglove", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

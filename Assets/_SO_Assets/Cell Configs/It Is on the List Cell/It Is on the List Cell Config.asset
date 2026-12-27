@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is on the List Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is on the List
+  Description: It is on the list. That is all that he can tell you. It is number four hundred and six, it is between four hundred and five, that is outside the bank, and four hundred and seven, that is outside the other bank. And it has got a little cross by it, that means the bulb is gone. So he put his ladder on his shoulder and he went to look. And there was the bank. And there was a sort of a gap, by the bins, and it was colder, and there was a tree in it. And he thought, they have let that go. And he went a bit further, and it was snowing, and it had not been snowing. And he walked for an hour and three quarters. And there it was. It was standing in the middle of the wood, with a hat of snow on, as if it had been told to wait there. It is a perfectly good lamp. It has got the council on it. And there is not a road, there is not a wire. He looked. He dug round it with a spoon. And he has got the new bulb in, and it came on, straight away, and there were about two hundred eyes. And they went, ah. He has put a tick. Fly along the footprints, right round the light, and come back to the lamp, and mind the ladder.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6d31d6cfd23d1e36571ee87f8dc7e785, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: ee3ad335316bbf196c273e66eac022a3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b39d7795a313d82fcdf1c06149b34a8a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d9f99a2140e52d8dcd6066652b24776b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 4895200
+    RestlessExitVolume: 4892000
+    FrenzyEnterVolume: 4942600
+    FrenzyExitVolume: 4933000

@@ -16,7 +16,7 @@ KEY = "assassinbug"
 SEED = 859
 NAME = "It Is Wearing Them"
 DESCRIPTION = "An assassin bug eats ants, and then puts them on. It has the core on its back with eight of them stuck over it, and is walking home as if nothing had happened. Fly up over the heap and in between the ants, down past the head with the beak folded under it, and out through the legs. Do not count them from the front."
-PARTS = {"nucleus": "Gyroid", "membrane": "Roots", "cytoplasm": ("Splinter", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Fireengine", "membrane": "Beetlemarch", "cytoplasm": ("Cobweb", "even"), "sky": "Fairyring"}
 ORIGIN = {
     "maker": "a living assassin bug, and what is left of eight ants",
     "today": "a creature that has been eaten leaves its prisms where it fell",
@@ -143,7 +143,7 @@ FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "PixieCup", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Morel", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "Fiddlehead", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Ant", "Mass"), ("Ant", "Charge"), ("WhipSpider", "Space"), ("Beetle", "Time"))]

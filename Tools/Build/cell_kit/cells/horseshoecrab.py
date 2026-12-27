@@ -16,7 +16,7 @@ KEY = "horseshoecrab"
 SEED = 641
 NAME = "Four Hundred Million Years and Then This"
 DESCRIPTION = "A wave has turned a horseshoe crab over, and all ten legs are going. You are looking into the bowl of its shell with the core in the middle. Fly round the inside of the shell, weave through the legs, run along the leaves of the gills, and go out down the tail, which it is using as a lever."
-PARTS = {"nucleus": "Basalt", "membrane": "Shoal", "cytoplasm": ("Grain", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Hermitcrab", "membrane": "Horseshoes", "cytoplasm": ("Seabed", "streams"), "sky": "Fancorals"}
 ORIGIN = {
     "maker": "a living horseshoe crab, and one wave",
     "today": "a creature that is turned over is no different from one that is not",
@@ -180,9 +180,9 @@ SHOTS = {
 }
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
-    {"species": "GiantKelp", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.3},
+    {"species": "GiantKelp", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 1.0},
     {"species": "Halimeda", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "Diatom", "element": "Space", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
+    {"species": "Diatom", "element": "Space", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.55},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("HorseshoeCrab", "Mass"), ("HorseshoeCrab", "Time"), ("Trilobite", "Space"), ("Tern", "Charge"))]

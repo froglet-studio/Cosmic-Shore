@@ -322,7 +322,7 @@ SHOTS = {
     "fence": look(W.unit(X + UP * 0.24 + Z * 0.5) * 640, W.unit(X + UP * 0.2 - Z * 0.3) * 520, 104, X),
     "far": look(X * -900 + UP * 560 + Z * 380, UP * 260, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Ash", "layers"), "sky": "Horizon"}
+PARTS = {"nucleus": "Sheaves", "membrane": "Harvesthome", "cytoplasm": ("Migration", "layers"), "sky": "Cowherd"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

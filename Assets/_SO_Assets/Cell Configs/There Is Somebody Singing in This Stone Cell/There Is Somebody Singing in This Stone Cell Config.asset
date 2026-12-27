@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Somebody Singing in This Stone Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Somebody Singing in This Stone
+  Description: You want a bit of stone. It has got to be the shiny grey sort, all in cubes, that they get lead out of. And you want a bit of wire as thin as a cat's whisker, and that is what they call it. And you want a lot more wire, to wind round something, he had a porridge box. And a long bit to go out of the window and up the apple tree, and a bit to go in the ground. That is all. There is not any battery. You do not plug it in. You put the things on your ears, and you go tickling about on the stone with the whisker, very gently, and it is no good there, and it is no good there. And then there is somebody singing. She is singing in another town. She has come all that way through the air, and through the wall, and down the apple tree, and there was just enough of her left to wobble a bit of tin. It is the stone that does it. It will only let her go one way. There has been somebody singing right through you all of the time, and you never knew, because you have not got a stone. Do not breathe. You will lose the place.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5323765ba60ece080b97ec56aa35a5bb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 618b81884650acb5886eda4873bd7368, type: 3}
+  Sky: {fileID: 2100000, guid: 61e872f3477e9974ce652b6db865e503, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7f5d431722f4a12125dd7d7342264c25, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e0078292620365205d9af654857f3c23, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 51979200
+    RestlessExitVolume: 51976000
+    FrenzyEnterVolume: 52025600
+    FrenzyExitVolume: 52016000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had His Own Front Door and a Man to Answer It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had His Own Front Door and a Man to Answer It
+  Description: He was the emperor and he had a horse, and the horse was very fast. And the night before a race there were soldiers all round the stable, and nobody in the whole street was allowed to cough. And he had a stall and it was marble. And he had a bowl to eat out of and it was ivory, and there were bits of gold in with his oats. And he had a purple blanket, and he had a necklace with real stones on it. And then the emperor gave him a house. And there was some furniture in it, and some people to do the dusting. And he used to have people round. So you got a letter, and it said, please come to dinner, it is from the horse. And you went. You did not say, I am washing my hair. And there you were and you had to lie down on a couch, because that was how they did it, and there was a horse at the top of the table. And everybody said how well he was looking. And the emperor held up his cup and he said, I think he would be good in the government. And nobody laughed. And they did not know if it was a joke. And they went home and they talked about it with the door shut. And some of them said, he could not be worse than the last two. And he never got round to it, because of what happened to the emperor. And the horse went to live in a field. He had never asked for any of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 02c6e521461acd15da2247839ae0587f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c72e58ed931952ac45946ff0f5fafd74, type: 3}
+  Sky: {fileID: 2100000, guid: 96df0cf645a53a9c1a1e20d8c8494d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 20652fb459dea99bda190be9f2d5a9fe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1cde09db9e880e086b8dd20a7388be2f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 101313200
+    RestlessExitVolume: 101310000
+    FrenzyEnterVolume: 101359600
+    FrenzyExitVolume: 101350000

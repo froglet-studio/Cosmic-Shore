@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Knew How to Start It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Knew How to Start It
+  Description: The old man went out. And he had left his hat. And he had to fill up the bath, the boy did, and it was a lot of stairs to the river. And he thought, I have heard him do it, I know what he says. And he said it to the broom. And it stood up, and it had got two legs, and somebody had given it a head. And it went down to the river and it came back, and it went down and it came back, and it was so quick. And he sat down. And the bath was full, and the bowls were full, and the cups. And he said, all right, that is enough, thank you. And it went down to the river. And he had forgotten the other word. He tried all of the words that he had. And it was over the step. And so he got the axe. And he chopped it down the middle, and it lay there, and it was all quiet and he could breathe again. And then one half got up. And then the other half got up. So now there were two of them, and they each got a bucket. And he shouted for him. And the old man came in, and he only said, in the corner, broom, be what you were. And that is all, there is not a telling off. And I did it with the tap, I put the plug in and I went to look at a snail. And my mum came up and she had got her work shoes on. And she turned it off. And she looked at me, and she took the shoes off, and she tipped them out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 718f839ae1bc5a2bf89fffa72e49f101, type: 3}
+  Sky: {fileID: 2100000, guid: 1a5ba32b5e4a216cbf03f1314ceac015, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3dc1d57e0cd157aa773bc7155f88ad77, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0b5819abfeb0669f604ec2ea5c1ce019, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 42544200
+    RestlessExitVolume: 42541000
+    FrenzyEnterVolume: 42590600
+    FrenzyExitVolume: 42581000

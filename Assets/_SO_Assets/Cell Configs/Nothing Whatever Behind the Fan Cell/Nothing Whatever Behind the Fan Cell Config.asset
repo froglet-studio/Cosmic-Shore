@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nothing Whatever Behind the Fan Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nothing Whatever Behind the Fan
+  Description: Well, it is October. And they have got nothing on. And she says, right, girls, fans. And there is a drum, and a trumpet that slides. And out they come. And it is all feathers. It is one fan and then it is the other fan, and you think that you saw a knee, and you did not, it was another fan. There is a man in the front who has got his glasses on and then has taken them off. And it goes round, and round, and the big one goes up and the little one goes down, and they are ever so quick. And there is a beech, she has kept one leaf on, on purpose, and she takes it off. And she throws it. And it goes out over everybody, and there is not a sound, and it comes down on the vicar. And then the fans go up all together, and it is snowing. And that is the end. And you never saw a thing. You go home and you say, I did not see one single thing, and she says, no, you never do, that is March. Fly in behind the feathers, one after another after another, right round the light, and catch the leaf.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6d31d6cfd23d1e36571ee87f8dc7e785, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: f0ca4a410cc11fa3dafcbfc4f5f8da81, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ba81479b01265e991c6ffe41db13dab0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b7e45b38eca64f434f0b3cbcd2e04b4a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 8617200
+    RestlessExitVolume: 8614000
+    FrenzyEnterVolume: 8665600
+    FrenzyExitVolume: 8656000

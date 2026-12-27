@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Told the Horse That It Might Be a Boat Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Told the Horse That It Might Be a Boat
+  Description: The core is the full stop. It gets called last, so it has brought a flask. The rest of them do not know yet. They have each got a number. There is a dragon, and he has been here the longest, and he has read all of the magazines. There is a girl with a suitcase. She has not got a name. She has got red shoes, and that is all that anybody has said. There are nine wolves, and there is only ever any call for the one. A horse has been told that it might be a boat, and that they will let it know. Every so often the bell goes, and a door opens, and there is a very bright light, and somebody gets up and pulls their coat straight. They never come back. You do hear about them. The number on the wall has just changed, and everyone has looked down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 40c77589a25d9ea3585f0a6db1d79a7f, type: 3}
+  Sky: {fileID: 2100000, guid: 441fa0fef745893cc54a5290a70f2ff2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 683d80b32d42e4781e66c490be665386, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ce1a66ae90b33ee828a152297c06a001, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 17000
+    FrenzyExit: 16400
+    RestlessEnterVolume: 135627200
+    RestlessExitVolume: 135624000
+    FrenzyEnterVolume: 135690600
+    FrenzyExitVolume: 135681000

@@ -16,7 +16,7 @@ KEY = "dunkleosteus"
 SEED = 1162
 NAME = "It Never Got Round to Teeth"
 DESCRIPTION = "Teeth were coming in and everybody was getting them. It was already the biggest thing in the sea, with a head made of armour plate, so it filed the edges of its own jaw to a point and went on as before. They sharpen themselves every time it shuts its mouth. It shuts its mouth a good deal. Come in between the blades, right round the core inside the mask, and out by the tail."
-PARTS = {"nucleus": "Shattered", "membrane": "Foam", "cytoplasm": ("Minnow", "clumps"), "sky": "Nursery"}
+PARTS = {"nucleus": "Treasurechest", "membrane": "Biggerfish", "cytoplasm": ("Cretaceous", "clumps"), "sky": "Jackolanterns"}
 ORIGIN = {
     "maker": "a living armoured fish of the old seas",
     "today": "a mouth has teeth in it",
@@ -155,7 +155,7 @@ SHOTS = {
 }
 FLORA = [
     {"species": "SeaLily", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
-    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 1.0},
     {"species": "SeaPen", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "TubeSponge", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.4},
 ]

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Got the Wrong Coat Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Got the Wrong Coat
+  Description: There are thirty pegs, and each one has got a picture over it, so that nobody has to be able to read. The core is the football. It is hanging in its net until somebody says sorry. The coats are all in their places. The boots are under them, and some of them are in pairs. The caretaker comes by here at two o'clock to do the boiler, and today he has counted thirty one. The second one on the right is very big. It is brown. It has got a nice thick collar, and it is warm, and when he hung a scarf on it, it said thank you. It came in out of the snow just after dinner, and it found a gap between Peter and Jean, and it shut its eyes. It is only going to stay till March. The bell is going to go in four minutes, and thirty children are going to run in here and put on the first thing they get hold of.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 759d8453144ad6077360375f5d34ef54, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 234cf4da348347f07a6f7d5482733a32, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7ea5e268d0ac6276df3f36a2ff4746f8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 95851c94ba01d2b9cd48b1e315e1c720, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 106735200
+    RestlessExitVolume: 106732000
+    FrenzyEnterVolume: 106789600
+    FrenzyExitVolume: 106780000

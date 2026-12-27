@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Will Only Go and Blunt It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Will Only Go and Blunt It
+  Description: It used to be an actual log. They used to go out for it, all of them, with ropes. It was the biggest one that you could get in at the door, and you lit it off a bit of the last one, and it had to burn for the twelve days, and if it went out then that was your year gone. And then people got smaller fireplaces. And then they did not have a fireplace, they had a radiator. You cannot put a log on a radiator. And so somebody made one out of cake, so that there would still be a log. And they did the bark with a fork. And nobody has told this man. He has come with the saw. He has got his boots on, he has been out since six, and he has walked round it twice, and he has knocked on it. And he says, this is very soft. And he says, how long has this been down. And they are all looking at him out of the window with paper hats on. And she says, somebody go out there. And they say, no, leave him, look, he has found the cream. Fly in at the swirl, right round the light, round and round and round, and mind the robin, it is only plastic, it is older than you are.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f25aecaf697d6ee6a01b778576ae7ad4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d6f807e4e44908cd06871d27a999724c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d58abb48b0b82d12899e7ae6fb551974, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 40132200
+    RestlessExitVolume: 40129000
+    FrenzyEnterVolume: 40179600
+    FrenzyExitVolume: 40170000

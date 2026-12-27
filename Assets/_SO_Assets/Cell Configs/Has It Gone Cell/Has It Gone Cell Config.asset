@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Has It Gone Cell Config
+  m_EditorClassIdentifier:
+  CellName: Has It Gone
+  Description: It's flat, there's nothing to get up on. There used to be a termite hill. So there's a car stops, and it's green, and it's got a nice flat roof, and it's warm. And it just gets up. It doesn't ask. It has a good look round, there's some gazelles over there, there's one with a limp. And underneath there's three people from Leicester. Nobody's breathing. She's got a sandwich halfway. He's been saving up for eleven years, he's got a camera round his neck with a lens like a drainpipe and he can't use it, it's too close, it's all just spots. And the driver says, very quiet, don't anybody touch the tail. Because it's hanging down. It's in the car. It's tapping him on the hat. And then there's a face comes over the edge, the wrong way up. It looks at her. It looks at the sandwich. And you could hear it purr, they do purr, it comes right down through the roof. It was up there forty minutes. She's still got the sandwich.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8559ca76d3af1d4ff91f46c57b1799a0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b35ef73e6203af7c8bd112851d5d0ec9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 90e09c82054fe3dc1959141d1b03bd85, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 33422200
+    RestlessExitVolume: 33419000
+    FrenzyEnterVolume: 33471600
+    FrenzyExitVolume: 33462000

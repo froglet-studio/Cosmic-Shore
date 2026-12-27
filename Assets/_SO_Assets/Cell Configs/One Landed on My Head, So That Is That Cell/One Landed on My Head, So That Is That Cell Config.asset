@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Landed on My Head, So That Is That Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Landed on My Head, So That Is That
+  Description: Everybody knows it. It is a fact. When the jacarandas come out it is nearly the exams, and if a flower falls on your head, you will pass. Some people say it is the other way, and it means that it is too late now. So half of them are sat right under the thick bit with no hat on. And the other half are holding a book over their heads and running. The road is purple, and all the cars are purple. A lady has slipped over on it. And the man with the leaf blower has done from one end to the other, and he has turned round. And there was a girl once and one went down the back of her neck, and she is a judge. Fly round the road with it coming down on you. You have had about four hundred now. You could do anything you like. You may turn over your papers, and begin.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9d28e4b1bdf3d893f824e97d249aaa66, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7a839a9dbc420d8c1eb2335cc1ca21b3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c979329e6a04519ad28be4d986f02a75, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 22971200
+    RestlessExitVolume: 22968000
+    FrenzyEnterVolume: 23018600
+    FrenzyExitVolume: 23009000

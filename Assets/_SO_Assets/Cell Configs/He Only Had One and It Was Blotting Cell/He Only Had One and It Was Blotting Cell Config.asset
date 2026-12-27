@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Had One and It Was Blotting Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Had One and It Was Blotting
+  Description: It came out of a goose. It has to be the left side if you do it with your right hand, because then it bends away and it does not go up your nose. And you do not leave the fluffy bits on, not really, that is only in films. And you put it in hot sand, and then you cut it with a tiny knife. That is why it is a pen knife! And you do a little slit up the middle. And then you dip it. It does not hold very much. It does about six words, and then it is thirsty. So everything that anybody ever wrote, all of the plays and all of the laws, they were six words, and then dip. And when you press then the slit opens and you get a fat line, and when you do not press it is a thin one. If you press too hard then you get a blot. And the cat has walked in it. It was six hundred years ago, that cat. It is still there, right across the page. You can count its toes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7e89b48590fefd16b0dd3be2a7382a17, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9330e454da4fb3bf0c2d7939f0d5e243, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ebeed60d722375b39c6399941d51469f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f276bb63811b4892e4810342ed51d1f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 38675200
+    RestlessExitVolume: 38672000
+    FrenzyEnterVolume: 38722600
+    FrenzyExitVolume: 38713000

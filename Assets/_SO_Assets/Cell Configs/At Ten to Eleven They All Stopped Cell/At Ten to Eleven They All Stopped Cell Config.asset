@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: At Ten to Eleven They All Stopped Cell Config
+  m_EditorClassIdentifier:
+  CellName: At Ten to Eleven They All Stopped
+  Description: There were clocks on all of the corners, and they all said the same thing. There was an engine house, and once a minute it gave a puff of air, and the puff went down the pipes under the streets, for miles and miles, and every clock in the city felt it and went on by one. If you had the money you could have a pipe up to your bedroom. People came from other countries to look. In thirty years it had hardly ever been late. Then it rained for a very long time, and the river came up, and it did not only come over the walls, it came up through the drains and the station and out of the cellars. And one night it got into the engine house. At about ten to eleven every clock in Paris stopped at once. Nobody noticed for a while. Everybody looked at a clock and thought that they were early. The core is the big one, on the corner. It has been ten to eleven for a week, and there is a man in a boat who only wants to know if he has missed his train.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dc80b20fbd4f09adf84d2d27172dc6c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1aff52fb108a60499455df2a9662922f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f6387f95d138aa58cf94bfd4566a81b5, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 427e69471c07888873dfe80713bbeab2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 065ee7b8228d1878e790400ee495c2f5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 27000
+    FrenzyExit: 26400
+    RestlessEnterVolume: 88295200
+    RestlessExitVolume: 88292000
+    FrenzyEnterVolume: 88346600
+    FrenzyExitVolume: 88337000

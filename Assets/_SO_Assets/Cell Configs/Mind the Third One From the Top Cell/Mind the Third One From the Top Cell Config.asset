@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mind the Third One From the Top Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mind the Third One From the Top
+  Description: It is not dead. That is what they put on the notice, it is dead, keep off. It has stopped being a tree, that is all, and it has started being a block of flats. There was a very long time when it was only standing there, with no leaves, and its mouth open. And then something came out of it, down by the bottom, about as big as an ear. And the next year it was a plate, and the next year it was a table. And it did another one, a bit higher up, and a bit further round. And another one. And nobody had asked it, it has not got anywhere to go to itself. But it was so exactly the right height. It was the height of a step. And there was a boy who stood and looked at it for the whole of one Sunday, and then he put his foot on. They are like suede on the top, and they are white underneath, and if you put your thumbnail in it, it goes brown, and it stays, so everybody has written their name. It does not creak. It goes huff. Nobody has ever been to the top and then come down and told you, they only come down very quiet and they have washing up to do. Fly round and round it, up the stairs, under the shelves, and mind the third one from the top.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2aacafc013a2bfb869b0f16f3ac28b5f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 38ee6d863ed5b4dc6833c6ce2f9dba23, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e4c00848994e4832a0247b22646479a6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 26672200
+    RestlessExitVolume: 26669000
+    FrenzyEnterVolume: 26719600
+    FrenzyExitVolume: 26710000

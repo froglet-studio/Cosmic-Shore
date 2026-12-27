@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Came In for the Doors Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Came In for the Doors
+  Description: There's a duck goes to the big supermarket. And it isn't for bread. It comes across the car park and it stands on the mat, and the doors come open. And it's stood there. And it takes one step back, and they shut. And it's thought, right. And it's gone forward. And it's had them open and shut for twenty minutes, and there's people trying to get out with trolleys. And the manager's come down. And he's had a word with it. And it's walked in past him, and it's gone up the first aisle and down the second, and it's come out the other end through the tills. It hadn't got anything. And the girl said, have you your own bag? And it's gone round the front and it's got on the mat again. They've turned them off on a Tuesday. And it stood there, and it looked up at the little light, and it said something to it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b0c10d245fe037165c025b3399ebf26d, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c1a03710b978833b02491b8a5316f02d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3da8f3ba274b77a39bf16b5f20f01431, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 15400
+    FrenzyExit: 14800
+    RestlessEnterVolume: 53296200
+    RestlessExitVolume: 53293000
+    FrenzyEnterVolume: 53345600
+    FrenzyExitVolume: 53336000

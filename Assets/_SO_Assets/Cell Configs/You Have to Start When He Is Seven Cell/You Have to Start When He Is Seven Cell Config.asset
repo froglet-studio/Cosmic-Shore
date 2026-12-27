@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Start When He Is Seven Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Start When He Is Seven
+  Description: You start him when he is seven, with a little one. And every year on his birthday you get him another, and it is a bit more. That is all there is to it, there is not any trick. And when he is twenty he can pull a hundred and forty pounds back to his ear, and he has got one arm a lot bigger than the other, you could tell them five hundred years after when you dug them up, by their shoulders. It is only a stick. But it has to be yew. It has got to have the white on the outside and the red on the inside. The white wants to stretch and the red wants to be let alone, and in between the two of them they are absolutely furious. And they planted them in the churchyard, because the cows would not go in there, and because it was the law, and because if you are a yew you do not mind who is underneath. It is very quiet just before. There are six thousand of them, and you can hear all of the strings go tight. It is like ice. It has a leaf on it, that one. It is still thinking about being a tree. Fly in through the bow, right round the light, over the arrow, and be somewhere else when he says it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: cbc185ac6d678a314746d85fe06be836, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: de4f130835f8ed8a54a7d2ad1a9bf0f0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: af52bb64b6d5d08c8c6c7e58e707afbe, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 9388200
+    RestlessExitVolume: 9385000
+    FrenzyEnterVolume: 9434600
+    FrenzyExitVolume: 9425000

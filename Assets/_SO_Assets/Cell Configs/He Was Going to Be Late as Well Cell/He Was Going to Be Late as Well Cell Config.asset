@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Going to Be Late as Well Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Going to Be Late as Well
+  Description: He had set his alarm for four o'clock and it was half past six. And he thought, I have missed my train. And he went to get up. And he was on his back, and his back was all hard, and there was a big round tummy with stripes on it, and past that there were some legs, and they were all doing something different. And he thought, I will be all right when I have had a wash. And his mum knocked. And he said, yes, yes, I am just getting up. And it did not come out very well. And his boss had come round to see why he was late. And they were all outside the door. And he worked out how to get the key round with his mouth. And he opened it, and he said, I will just get dressed. And his boss went down the stairs very fast, with his hand over his mouth. And his sister was nice about it. She brought him some milk, and he used to like milk, and she saw that, so she brought him some old cheese. And he found out that he could go on the ceiling. And he liked it up there. And then she had to move his chairs out. And then his dad threw an apple at him. And it stuck. And nobody took it out. And his sister played her violin one night, and he came out to listen, because it was so good. And everybody screamed. And he had been going to send her to the music school. He had been saving up. He was going to tell them at Christmas.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dc80b20fbd4f09adf84d2d27172dc6c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c03b713cab96f0b4aa8dc6386eb0a979, type: 3}
+  Sky: {fileID: 2100000, guid: 16f17e6695e3e536b927054edea68f44, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8ffcac26b504b20be99a6ba683704c0f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 76a4b8399ed31703fc438334106720f9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 105796200
+    RestlessExitVolume: 105793000
+    FrenzyEnterVolume: 105843600
+    FrenzyExitVolume: 105834000

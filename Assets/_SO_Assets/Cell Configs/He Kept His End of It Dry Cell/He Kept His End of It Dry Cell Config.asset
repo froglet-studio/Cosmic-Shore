@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Kept His End of It Dry Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Kept His End of It Dry
+  Description: He wanted to know if it was the same stuff. Because if you rub a glass thing with a cloth then it goes snap, and it is blue, and it stings. And lightning goes snap. But nobody had ever got any down to look. So he made a kite out of a hanky, a silk one, so that it would not go soggy. And he put a wire on the top. And he put a key on the string, and he tied a bit of ribbon on the end for holding, and he stood in a shed, because the ribbon had to be dry. That was the whole thing. If it got wet it would be him. And he took his son, and in the pictures he is a little boy, but he was twenty-one. And they waited, and a good cloud went over and nothing happened. And then all of the little hairs on the string stood up. They were all pointing away from each other. And he put his knuckle by the key, and it went snap. And it never got hit! People think that it got hit. If it had, then there would not be any more about him. There was a man in Russia who heard about it and he tried it on his roof, and a blue ball came out and it went for his head. And his shoe blew open. So it was true and it was also not a good idea. And he put up a rod on his house, and he put some bells on it, and they rang when there was one coming. And his wife wrote him a letter and she said, how do I make it stop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: dbbdf2547759e958bb66215272c76afd, type: 3}
+  Sky: {fileID: 2100000, guid: b3901d437b0d7fa21301de496e75c61d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cc6c5bf301f356c3f01a5782a2666c57, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fed34125777d9885b98b02548414e79d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 47357200
+    RestlessExitVolume: 47354000
+    FrenzyEnterVolume: 47403600
+    FrenzyExitVolume: 47394000

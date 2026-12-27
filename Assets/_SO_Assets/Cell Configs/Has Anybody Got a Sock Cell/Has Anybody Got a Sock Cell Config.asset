@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Has Anybody Got a Sock Cell Config
+  m_EditorClassIdentifier:
+  CellName: Has Anybody Got a Sock
+  Description: There were three of them on the way to the Moon, and there was a bang. So they all got into the little boat, that was only meant for two, and only for two days. They had got air. What they had got too much of was the air that they had finished with. There are tins of stuff that eat it. The little boat had used up its tins. The big one had got plenty. But the little boat's went in a round hole, and the big one's were square. Down on the ground a man came into a room and he tipped a box out on the table. That is what they have got up there, he said. There were some plastic bags, and the cover off a book, and a hose off a suit, and a lot of sticky tape, and I think there was a sock. We have got to make that go into this. And they did, and they read out how to do it over the wireless, very slowly, with a great deal of now tear off a bit as long as your arm. It looked dreadful. It looked like something that you would bring home from school. And they breathed out, and it worked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a6cdd55768322207ed8ef3049f065cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 0159e2b5f9cfad693b71b90c78b206da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 76252d0fe409d5818c4197eb8f158c1a, type: 3}
+  Sky: {fileID: 2100000, guid: 0781795002ca59c11523af5e64a0d283, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d5b30d75ca2d19f486dab0e3734d9dbe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 445fa43008792c7192c8b519870a85d4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 41763200
+    RestlessExitVolume: 41760000
+    FrenzyEnterVolume: 41809600
+    FrenzyExitVolume: 41800000

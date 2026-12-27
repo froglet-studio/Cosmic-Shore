@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mind Where You Put Your Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mind Where You Put Your Feet
+  Description: There isn't a nest. She's just put it down on the floor. She's put herself down on top of it and she's gone. She's bark and dead leaves and a bit of old fern, and she's shut her eyes, because that's the only part of her that shines, and she'll let you walk right up. She'll let you put your boot down next to her. If it's going to be on top of her she'll go off like a firework and flop about with a broken wing until you've followed her all the way over there, and then it'll be better. At night she opens her mouth and you see that it's most of her. She was supposed to milk goats with it. He's on a post somewhere making a noise like a small motorbike that's two fields away. He can do nineteen hundred notes a minute. She's heard them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9b8df3cc2e80842fc214eac52075c10c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6663b7421c4ae50a20c09ef1bb4eb98d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fe638fd4d4fa62aabe72ba140e004518, type: 3}
+  Sky: {fileID: 2100000, guid: fb5cf62c86094d42e90530149ab15786, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d98a191c51abb54c89740da01eccf8e5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a9e1e4b9357596401bf3bbbe811c30d1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 15000
+    FrenzyExit: 14400
+    RestlessEnterVolume: 16177200
+    RestlessExitVolume: 16174000
+    FrenzyEnterVolume: 16226600
+    FrenzyExitVolume: 16217000

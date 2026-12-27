@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Fifth Note Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Fifth Note
+  Description: The core is the bell of a trumpet. He is nine. He got it for his birthday, from an uncle, who lives in another town. It is always the same tune. He goes up the first four like a boy on a ladder, one, two, three, four, and then there is a noise like a cow in a pipe, and it all goes quiet, and he goes back to the bottom. That was in March. There is nobody in this street who does not know what comes next. They lie there in the dark, all of them, with their toes curled. The man at number six has started to dream it. Four notes. They wait. And there is somebody sitting up in bed, in a hair net, and she has had enough, and she sings it. Then it comes out of the next window, and then it is the whole street, right down to the bakery. It goes very quiet at number eight. Then he does the sixth.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8f9a716ffb72b1db102ea3761cb10480, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 856afc20eb4632e7ddcfa06780b4fdcd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 132952200
+    RestlessExitVolume: 132949000
+    FrenzyEnterVolume: 133014600
+    FrenzyExitVolume: 133005000

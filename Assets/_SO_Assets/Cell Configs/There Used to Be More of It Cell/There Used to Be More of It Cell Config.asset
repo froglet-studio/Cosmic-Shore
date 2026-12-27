@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Used to Be More of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Used to Be More of It
+  Description: You have had some today. It is in the soap and it is in the biscuit, and it is in the thing that you wash your hair with, it does not say so, it says vegetable. And it is not the tree that did it. You have to be fair. It is a very good tree, it is about the best one that there is at that, it makes ten times as much as a field of anything else. It is only doing what it does. Somebody put it there with a string. And there is another one there, and another one there, and you can walk for two days, and there is not anything in between, there is not a noise. And she had an address. It was a big fig, it was four along from the river, her mother showed her. She can remember where eleven hundred trees are and what week they are in. She has come back for the week, and they have moved it. So she is up that one. That is the one that they left, because it was crooked. And she has got her hand over the top of the little one, because of the sun. She is looking along the row. Fly down between them, right round the light, until you get to the crooked one, and have a look at the back of the packet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e0920c294e0f983ba5fcd4b1330d9848, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d2510112e86f33e743fab24d07554095, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 223aae3550685fe48f78dd78bcc88e02, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 9013200
+    RestlessExitVolume: 9010000
+    FrenzyEnterVolume: 9061600
+    FrenzyExitVolume: 9052000

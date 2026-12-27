@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the One at the Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the One at the Back
+  Description: They wanted to know how big India was. So they measured it, with a chain, and with a brass thing so heavy that it took twelve people to carry it, and they went up on towers and temples and looked at each other through it. It took them seventy years, and tigers got some of them. And at the very top they could see the snow. They were not allowed in there. So they stood in the fields and they looked at the mountains from a hundred miles off, and wrote down how high each one stuck up. They gave them numbers, because they did not know what anybody called them. Then it all went to a room, in the town, and there was a man in it who was very good at sums. He had never seen a mountain. He had to do the bit where the light goes bendy, and the bit where the world is round. It took him years. And there was one, number fifteen. It is at the back, it does not look like anything, the ones in front look much bigger. And he got up, and he went along to the boss and he knocked. And he said, sir, I have found the highest one in the world. It was twenty nine thousand feet exactly. So they put two more on, because they thought nobody would believe it. And they called it after the boss before. He had told them not to.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cdb03f5fa6a05094a956c10d19c1d093, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a958f3ce1cdce8cd2aaa376de7aafd59, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 69ef3e0512ad34718e1608ba84f000b8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d9a7663c09698e7176675379200cecc5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 56741200
+    RestlessExitVolume: 56738000
+    FrenzyEnterVolume: 56789600
+    FrenzyExitVolume: 56780000

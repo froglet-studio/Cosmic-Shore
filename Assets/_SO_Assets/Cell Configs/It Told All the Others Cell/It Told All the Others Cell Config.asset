@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Told All the Others Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Told All the Others
+  Description: It is flat because of him. He can reach up to there, and he can not reach any further, so that is where it starts. He has got a tongue that is as long as your arm, and it is blue, and he goes in between the thorns with it as if he was getting something out of a till. And you think, well, that is just a tree, what can it do. It can taste him. As soon as he has had ten leaves it starts to put something nasty in all of the rest, it goes bitter, it takes about ten minutes. And then it lets out a smell. And the next one smells it, and it says, oh, he is about, and it goes bitter too, and so does the next one. So he has to walk into the wind. He eats for ten minutes and he goes up the wind to one that has not been told. They have been doing it for a good few million years. He does not hate it. It is a sort of conversation. And the elephants do not go in for that, the elephants just push it over. Fly in under the flat bit, right round the light, up the wind, before anybody hears.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: afecb6c8144f7f859e497767c76600ea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5957c70954b4684deb9014fa3aca499c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: af261404bef64ffa8ea4b518a35a36a3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 8419200
+    RestlessExitVolume: 8416000
+    FrenzyEnterVolume: 8467600
+    FrenzyExitVolume: 8458000

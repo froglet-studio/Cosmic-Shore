@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Had Felt Anything Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Had Felt Anything
+  Description: It was a bronze jar, as wide as a man can reach, and it stood in a yard. There were eight dragons on it, head down, looking every way there is, and each of them had a ball in its mouth. Under each dragon there was a toad, with its mouth open. That is all it did. It stood there. The man who made it said that if the ground shook anywhere, even a very long way off, then the dragon on that side would let go. Everybody was polite about it. Then one day there was a clang. The one on the west had dropped its ball in the toad. Nobody had felt anything. The tea had not moved. So they went and found him, and told him, in a kind sort of a way, that it was not working. He looked at the toad. He did not say very much. Three days later a man came in on a horse, and he had not slept, and he said that there had been an earthquake, a terrible one, four hundred miles away, in the west. After that they wrote down whenever it went. Nobody knows what was inside. It got lost, and people have been trying to make another one ever since. The core is the jar. Seven of them are still waiting.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5986d8d0aa69893bfe99e164f3fcbe20, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 60fa025dba82e8743c3eb6c06360098f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0a06687e6c2af9a3a9195e64c46889f6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f3778ac47ae2f3c146ab629b86c043d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 95456200
+    RestlessExitVolume: 95453000
+    FrenzyEnterVolume: 95511600
+    FrenzyExitVolume: 95502000

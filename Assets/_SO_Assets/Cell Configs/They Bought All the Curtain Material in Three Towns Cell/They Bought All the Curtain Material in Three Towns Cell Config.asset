@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Bought All the Curtain Material in Three Towns Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Bought All the Curtain Material in Three Towns
+  Description: There was a fence. It was a very long one, and it had not been put up to keep anybody out. Two families lived near it, and one of the fathers mended electric things, and the other one built walls, and they had both read the same page of a magazine about balloons. Nobody will sell you that much cloth without asking you what it is for. They said that it was for a camping club. After that they bought it a little at a time in all sorts of places, taffeta and sheets and whatever there was, so it is all different colours. They sewed it in the attic on a machine that was forty years old. The first balloon leaked. The second one came down two hundred yards too soon, and they had to walk home. This is the third one. It is as high as a church. Under it there is an iron plate about as big as a table, with four posts and a bit of washing line round it, and eight people sitting on it back to back, and four gas bottles in the middle. It took twenty eight minutes. They were a mile and a half up and it was very cold, and the lights came looking for them, and then the gas ran out. They came down in some blackberries. They did not know which side they were on. They walked until they saw a tractor, and it was a kind that you could only get on the other side. The core is the balloon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 450e147e614ad29c87d8c9f19e670e75, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2e292db7206f721f4de07ff8f6d47097, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2be5c2f421a91d62d0f9d44652630b18, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9d98627b04463f35ec673a280fbb3857, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 13500
+    FrenzyExit: 12900
+    RestlessEnterVolume: 73106200
+    RestlessExitVolume: 73103000
+    FrenzyEnterVolume: 73176600
+    FrenzyExitVolume: 73167000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everyone Stops Talking at the Same Place Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everyone Stops Talking at the Same Place
+  Description: You can hear them coming. There is a coach. And they are talking about the lunch, and the coach, and somebody has got a stone in their shoe. And you scrub your boots, there is a brush, you do that for the tree, it has got very bad feet. And they come along the boards, they are still going, she said to me, and I said to her. And then the boards go round a corner. And it stops. It stops every time. It is like somebody has shut a door. Because you were looking for a tree, you see, and you have been looking at it for about a minute, and you thought that it was a wall. And then you look up. And it goes on. There is another wood up there, sat in its arms, with ferns in it and everything, and that wood has never been down. And there is always one man who says, how big is it then. And he says it in a whisper. Fly round the trunk, up along the grey side of it, in through the arms, round the light and out over the top. You do not have to say anything. Nobody does.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 858c0df8fbbe73339515b095cea1dd81, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 66f2fa49193db51ea24d5b52e52e40c7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 53773b94b71471c37e400aed781fbee6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 4778200
+    RestlessExitVolume: 4775000
+    FrenzyEnterVolume: 4825600
+    FrenzyExitVolume: 4816000

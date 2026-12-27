@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Going to Be a Week Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Going to Be a Week
+  Description: They needed somebody for a few days. That was how they put it. And she was twenty-three, and she had nothing on, and she went up. It is as high as an eighteen storey building, and there is a shelf up there, about the size of a door, and you can see the sea. And she took a book. And the men with the saws were underneath, and they shouted up, and she shouted down, and after a month she knew all of their names. She had a stove and a sleeping bag. She took her shoes off, because you can feel it better. There was a storm that went on for a fortnight, and she held on to the tree, and she says it told her something, and it was to bend. They sent a helicopter. People sent soup. And her birthday came round, and it came round again. She came down after seven hundred and thirty-eight days. They promised. It is still there. Fly in with the helicopter, but not so close, once round the light, along under the shelf, and down the trunk as far as you dare. Bring soup.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b377492594656953994e06c72e8cdf27, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8fc4cf674e77ef824dcccb7be8418b3c, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 90506158a9f621fd0087046197ab8ab1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 65295fe2b27dd3f17ce3c8da5b762939, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 6019200
+    RestlessExitVolume: 6016000
+    FrenzyEnterVolume: 6066600
+    FrenzyExitVolume: 6057000

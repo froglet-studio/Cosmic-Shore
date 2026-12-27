@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Very Good at Pretending Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Very Good at Pretending
+  Description: She is a famous singer and he paints pictures in a church. And there is a policeman, and everybody in the town is scared of him. And her boyfriend had hidden somebody down a well, and they got him, and they hurt him in the next room so that she could hear it. And the policeman said, I could let him go. If you are nice to me. And she looked at the table, and there was a knife next to the bread. And he wrote the letter first. And he said that they would only pretend to shoot him, they would not put any bullets in. And then she did it. And she put a candle on each side of him, and she put a cross on his front, and she went out ever so quietly. And it was nearly morning and a boy was singing to his sheep. And they went up on the roof, and there is a big angel up there with a sword. And she said, when they go bang, you fall over. And do not get up until I say. And do it properly, like I do. And they went bang. And he did it ever so well. And she said, what an actor. And they all went down the stairs. And she said, all right, you can get up now. And then they found the policeman, and they came running. And she got up on the wall.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ff1508d09cb59acefe68dde962bbb27a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 082ab70ff5b556490d3e8a14a29a72fd, type: 3}
+  Sky: {fileID: 2100000, guid: 5a09aaa87577ed8e5a8a2c687049990a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cb7a1b714cc099fe59e0b77dd3a55c7c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a3ab0a67af6ff3e84b6b64989bdc3b1b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 59611200
+    RestlessExitVolume: 59608000
+    FrenzyEnterVolume: 59658600
+    FrenzyExitVolume: 59649000

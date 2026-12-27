@@ -16,7 +16,7 @@ KEY = "icebear"
 SEED = 991
 NAME = "It Has to Come Up Sometime"
 DESCRIPTION = "A white bear has found the gap in the ice where something comes up to breathe, and has lain down beside it with her nose over the edge. She will not move again until it does. The core is under the ice, and knows. Fly in beneath the ice, round the core, and up through the gap past her nose."
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Walrus", "membrane": "Skimountain", "cytoplasm": ("Icefloe", "even"), "sky": "Rime"}
 ORIGIN = {
     "maker": "a living bear and a sheet of sea ice",
     "today": "a hunter goes to where its food is",
@@ -165,7 +165,7 @@ SHOTS = {
     "above": {"pos": at(720, 900, 260).tolist(), "target": at(0, 480, 60).tolist(), "fov": 104},
 }
 FLORA = [
-    {"species": "GiantKelp", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.0},
     {"species": "SeaLily", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "GlowThreads", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
     {"species": "TubeSponge", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

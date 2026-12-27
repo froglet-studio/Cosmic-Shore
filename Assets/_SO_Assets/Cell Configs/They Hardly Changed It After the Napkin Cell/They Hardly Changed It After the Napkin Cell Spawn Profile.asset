@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Hardly Changed It After the Napkin Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 8476ac619dec8d60a7217c0e1fae962b, type: 2}
+  - {fileID: 11400000, guid: 161c91ed903509cf13547e5176a54974, type: 2}
+  - {fileID: 11400000, guid: b8d16ee8f9bc3a0fdb013c1ae768ec78, type: 2}
+  - {fileID: 11400000, guid: 5e581c045782874a349ec264bb2a0f80, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 08590a1bc3ecaf4d549c8e32ab459bc1, type: 2}
+  - {fileID: 11400000, guid: 719f632bfe3620e86bdc913379355891, type: 2}
+  - {fileID: 11400000, guid: 080e47c98f958608382cb44cfe49eade, type: 2}
+  - {fileID: 11400000, guid: cae925e8bef980367c1bdddbaefa94dd, type: 2}

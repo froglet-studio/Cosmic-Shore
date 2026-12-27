@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Looks So Soft Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Looks So Soft
+  Description: Do not. No. Put your hand down. It has got hearts all over it, it has got fur, it looks like a present. It looks like the inside of a slipper. And there was a man who fell over, in the war, he put his hand out. And he said afterwards that it was like being ironed and electrocuted, and it was still doing it when he got the telegram. And you have a cold shower, a year later, and it says, hello, it is me. And it is only a small thing. It is only standing there in the light, by the path, with its hearts out, and it would love somebody to sit with. That is the sad part. And they came with a stretcher, and gloves, and a mask, and they said, stand back. And there was a wallaby in the middle of it, having hers with her mouth open. She does this every night. She said, there is plenty. She said, it has got a bit of a tingle. And they all looked at her. And there is a beetle as well, he lives there, he has got the top flat. Fly in between the hearts, and keep your elbows in, right round the light, and whatever it says to you, do not give it a hug.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8b2141733dca38b9a0b762476964119a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 35df48fcfbff6774a295e1a751a7c262, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 5982200
+    RestlessExitVolume: 5979000
+    FrenzyEnterVolume: 6030600
+    FrenzyExitVolume: 6021000

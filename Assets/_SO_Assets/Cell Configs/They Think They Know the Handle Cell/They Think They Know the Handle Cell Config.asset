@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Think They Know the Handle Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Think They Know the Handle
+  Description: This one is very old. There was an axe head, and it came to the wood, and it was only a bit of iron, it could not do anything. And it was very polite. It said, I do not want much. I only want one stick. And they had a talk about it. And the big ones said, give him that little ash, over there, he is nobody, he is only on the edge. And they did. And you know the rest of it. The next morning they could hear it coming. And what they talked about, right up to the end, what they could not get over, was the handle. They said, he used to stand next to me. They said, when the axe came into the wood, some of us thought, well, at least the handle is one of ours. Fly in along the grain of it, down to the iron, under the edge where the light is, once round, and come out between the ones who are left. Go slowly. It was nobody, over there on the edge. That was the whole of the trouble.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 36909ea25a05260670aefd66f9e3a661, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 70a8e8b8d7a82940b82fbbfdf02372a8, type: 3}
+  Sky: {fileID: 2100000, guid: 36afd5a3e40680d15b5eaa9ae089496a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 45862619d4d53b9f47e6c535e62f480b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ce3c28942d0ce14455babbfddc49068e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 16616200
+    RestlessExitVolume: 16613000
+    FrenzyEnterVolume: 16663600
+    FrenzyExitVolume: 16654000

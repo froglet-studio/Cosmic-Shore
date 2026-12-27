@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Takes a Fifty of Each Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Takes a Fifty of Each
+  Description: The core is a ball of laces. It is all one lace, and it has not been cut yet. The gentleman came in at nine and sat down on every chair in the shop. Miss Trott asked what size, and then Miss Trott asked how many, and then Miss Trott sent the boy out for sandwiches. They are on number thirty one. They have all been a good fit so far. The first one was a brown brogue, and the gentleman stood up in it and walked to the mirror and back, and said that it was very comfortable, and could they try the next one. He is going to walk to the mirror and back for each of them. The blue ones pinch. The boxes that are empty go on the right, the ones that are full go on the left, and the ladder has worn a groove in the floor. It has just come to Miss Trott that nobody has said yet whether they are going to buy anything. He only wants to be out of here by winter. His sister is getting married to a millipede.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3b14cc07b8ccaf1994a40aea01c7a0c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f2b151ee3bbf91d49abfcf13d811dd2d, type: 3}
+  Sky: {fileID: 2100000, guid: 1caae5a01ceb5e0a3f50c60b503131aa, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 89cf76cbb8011d32006b3f0ad4651fdb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4470c0c0f134b822be78cc8df5e467db, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 188680200
+    RestlessExitVolume: 188677000
+    FrenzyEnterVolume: 188735600
+    FrenzyExitVolume: 188726000

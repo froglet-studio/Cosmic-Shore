@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Not Say Goodbye to Anybody Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Not Say Goodbye to Anybody
+  Description: He'd come in off a reef in a crayfish pot. He was about as big as a rugby ball, he'd got some bits missing, he'd been fighting fish. And he was ever so good, he was a favourite. He could do a jar. And there was a lad came in to clean and he didn't quite put the lid back. It was about so much. And in the morning there's a tank with a lot of water in it and nobody else. There's a wet line. It goes down the glass, and it goes over the floor, about eight feet, and there's a drain. It's a pipe as wide as that, it's a hundred and sixty foot long and it goes out in the bay. Well, he's got no bones. If his beak'll go then he'll go. There was another one in there with him, he was called Blotchy, they asked him. He'd stayed. And they put up a sign that said that they weren't cross. And they left the light on, that night, just in case, and the lid off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 43f820414e88dfb07016dfc59bb6d92b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 256565b3a3f236417c52530d5ae1091a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1e7f39b1ee58506ecba245c7cbded503, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 76e6d63bec9d79d1569b1b0202ac8b7b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 14500
+    FrenzyExit: 13900
+    RestlessEnterVolume: 70225200
+    RestlessExitVolume: 70222000
+    FrenzyEnterVolume: 70273600
+    FrenzyExitVolume: 70264000

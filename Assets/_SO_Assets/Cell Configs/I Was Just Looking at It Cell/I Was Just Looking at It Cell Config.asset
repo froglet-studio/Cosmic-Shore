@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Was Just Looking at It Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Was Just Looking at It
+  Description: There isn't anything to make a nest out of. There's rock, there's ice, and there's stones about so big, and there aren't enough of those. So he's been getting them since October. He gets one and he brings it home in his mouth and he puts it down in front of her and she has a look at it. It keeps the eggs up out of the wet when it thaws. There are good ones down at the beach but it's half a mile, and there's one just here. He walks past it with his flippers in, very slim, looking at the sky. He leans over. Then he's off, and he's got it, and he puts it on his own heap and goes back. While he was out somebody's had two of his. A scientist painted some red. They were all over the colony by Friday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fa6c6921a1504aababc688ad89a5db0e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9fceb06ef7fbb4f1b4034da4ef6091b0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 31cd62f4c61657d50c930cb858bd9e29, type: 3}
+  Sky: {fileID: 2100000, guid: 8712e35a6bb95adc2b61cc53a8949341, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f067ca7a2ee82f24b5fa4fd577f6561b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 20dceb7dcab520220232bdb1f47cd573, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 17700
+    FrenzyExit: 17100
+    RestlessEnterVolume: 54705200
+    RestlessExitVolume: 54702000
+    FrenzyEnterVolume: 54754600
+    FrenzyExitVolume: 54745000

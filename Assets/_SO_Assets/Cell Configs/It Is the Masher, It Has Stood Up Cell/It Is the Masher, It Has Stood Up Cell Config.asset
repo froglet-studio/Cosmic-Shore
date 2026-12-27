@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Masher, It Has Stood Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Masher, It Has Stood Up
+  Description: The core is the potato masher. It has stood up. That is all it did. Nobody asked it to. It has got its head against the roof and its foot on the bread knife, and the drawer comes out as far as three fingers and no further. There is a bar of light along the front, and in come the fingers. They feel about. They push the whisk, and it was not the whisk. They shake the whole world, twice, and everything goes chink and lies down, very good, and then it hears the drawer start to open and up it gets. They have been in here since the wedding. There is a thing for taking the stones out of cherries, and it has been told that its day will come. There are eleven corks. There is one birthday candle. At the back there is a drawer full of things that nobody has ever seen, and they are all of them very happy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deeb31c205de14f443b39515387ede69, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f05188e25c1879c0e23ac0ef2df1e4d0, type: 3}
+  Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 919b31c39e3199ce1e661f24d3aede1b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6fa9129a93276b77f594231a1bcdb596, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 164322200
+    RestlessExitVolume: 164319000
+    FrenzyEnterVolume: 164377600
+    FrenzyExitVolume: 164368000

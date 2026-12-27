@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Trees Went Out to Choose a King Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Trees Went Out to Choose a King
+  Description: It is in the Bible. The trees went out to choose a king. And they went to the olive, and they said, will you be king, and it said, should I leave my oil, that everybody is pleased with, to go and wave about over the trees. And they went to the fig. And the fig said, should I leave my sweetness. And the vine said that it was busy. And so there they were, all standing about with a crown. And the bramble said, I will do it. And that is how you get them. You get the one who said yes. Well, they were not having that. And they looked at each other. And the oak took hold of a bit of it, and the fir took hold of a bit of it, and the holly, and the ash, they have all got hold of it, they are all holding it up. And that is it, that is the arrangement. There is nobody under it. There is a light on. And somebody came past and said, who is in charge here, and they all looked at him, and they said, it is not like that. They said, mind the edge, it is heavy. It is very heavy, it is only all right because there are so many of us. Fly in under the fur, right round the light, up through the points, and do not say yes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6d31d6cfd23d1e36571ee87f8dc7e785, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 861f5f53c43aae54e12f452b19020cfa, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 626512fbc059c8c161fb09a07b4d99cd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3407e0579ec6033695cf55e83826a247, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 19671200
+    RestlessExitVolume: 19668000
+    FrenzyEnterVolume: 19718600
+    FrenzyExitVolume: 19709000

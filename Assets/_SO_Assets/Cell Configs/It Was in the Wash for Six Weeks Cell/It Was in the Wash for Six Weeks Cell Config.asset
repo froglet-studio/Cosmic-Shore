@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was in the Wash for Six Weeks Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was in the Wash for Six Weeks
+  Description: It was the biggest one in the world, nearly, and it was for the queen. And somebody had to look after it until the boat came. And there were three of them in charge, and they gave it to the one who was good with money, and he said, I am no good with things like that, and they said, go on. So he put it in his waistcoat pocket. It was in a little tin, with a bit of rag round. And he had his dinner. And he got changed, and he threw the waistcoat over a chair. And that was that, for six weeks. And then a letter came and it said, the queen would like it now please. And they read it out. And he said, well, send for it then. And his brother said, you have got it. And he said, oh yes. And he did not go red or anything. He finished the meeting. And he went home and he said to his old servant, have you seen a little box, it was in my waistcoat. And he said, yes sahib, I put it in your trunk. And he said, open it. And the old man undid the rag, and he said, there is nothing in here, sahib. It is only a bit of glass.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1637fffcbd07f724369de485ec94817, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 2688070c34762eab455803b2f2fe685f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 80f5fae06942831fca45bc70a08caed2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f06a3b061227258af51891ea4e8f7cc5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 38880200
+    RestlessExitVolume: 38877000
+    FrenzyEnterVolume: 38927600
+    FrenzyExitVolume: 38918000

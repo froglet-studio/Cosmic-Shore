@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Wasp in His Helmet Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Wasp in His Helmet
+  Description: Constable Wickett has been on this box for nineteen years, and you do what he says. The core is the beacon. When the one arm goes out, the buses stop. When the other one goes round, the lorries come on. At four minutes past five a wasp went up under the helmet. Since then he has told the number eleven to go round and round. He has told a milk float to go back to the farm. He has told eleven cars to hop. Everybody thinks that there must be a very good reason, and nobody has sounded a horn. The circus was only going through to the station, and the elephant has been asked to sit, wave, sit, and go up the lamp post. It has got the front half up. The lady on the bicycle had been told to fly. She is in the tree. He has just taken his helmet off and hit himself with it three times. So they are all doing that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f7059a9e144430493d7cf6e1f35b6720, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 311cdd9b24b2c3f6023906b64d5601f5, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 18cb1074e133313fd0de9bb8ac090ca1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d01562534396da020927b0e2be6a8f2e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 59392200
+    RestlessExitVolume: 59389000
+    FrenzyEnterVolume: 59446600
+    FrenzyExitVolume: 59437000

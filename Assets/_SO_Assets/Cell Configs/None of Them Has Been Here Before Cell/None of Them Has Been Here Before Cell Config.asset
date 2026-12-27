@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: None of Them Has Been Here Before Cell Config
+  m_EditorClassIdentifier:
+  CellName: None of Them Has Been Here Before
+  Description: It is this mountain. It is not the next one. It is about eleven trees on this mountain. And they come, every year, on the second of November, from two and a half thousand miles away, and they weigh the same as a paper clip. And here is the thing. It was not them last year. It was not their mothers. It was their great-grandmothers. Nobody took them. Nobody drew it on anything. They just all got up one morning, in a field, in the cold, and thought, that way. And they get here, and they get hold of the tree, and then the next one gets hold of the tree, and when there is no more tree they get hold of each other. And the boughs come down like snow is on them. And they shut, and they are brown, and you would think that it was dead leaves. And then the sun comes round. Fly in with the last of them, down the long line, round between the trees, and wait at the light. Listen. You can hear it. It is the sound of a very small clap, a hundred million times.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 40fd8a83a67a0ee39ffc74491b3a49b1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8cc86bd871bb078c73a052e93b975ad7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 985f00584131226dfb17d35a06d08c7d, type: 3}
+  Sky: {fileID: 2100000, guid: 916f48732539da92039317472090f4bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6a9b7483962415af6d58b52d2a3695c8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e2ecf32a3627828aeaa1157746fe4c0f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 12300
+    FrenzyExit: 11700
+    RestlessEnterVolume: 34043200
+    RestlessExitVolume: 34040000
+    FrenzyEnterVolume: 34091600
+    FrenzyExitVolume: 34082000

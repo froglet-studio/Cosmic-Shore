@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only This Week Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only This Week
+  Description: They have been ringing up since February. Is it out. It is not out. Is it out now. And a man goes and looks at it every morning, very close to, with his glasses on, and he counts, and when there are six he can say so. Six. And then everybody comes. They bring a mat, and they send the youngest one down at five in the morning to sit on it. There is fish, and there is something in a flask. Somebody has fallen asleep already. Somebody is going to sing. The tree was here for all of their grandmothers. It has got eleven crutches now and it does not get about, and for fifty one weeks nobody asks it how it is. And then it does this. Nobody looks at the fish. On Thursday there will be a bit of wind. Fly in through the strings, they do not mind, they swing back, once round the light, up inside where it is all pink, over the crutches, and out low across the mats. Shoes off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e84b607394d1da69355bc99c789caf2d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a1003b92cc42a7e0a6189d634ddfbe8d, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 249f75c57b3fd8efe9b7725f94dc5ef3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b5c90687ddbb23d4fc9f798d4d874b60, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 16100
+    FrenzyExit: 15500
+    RestlessEnterVolume: 72334200
+    RestlessExitVolume: 72331000
+    FrenzyEnterVolume: 72380600
+    FrenzyExitVolume: 72371000

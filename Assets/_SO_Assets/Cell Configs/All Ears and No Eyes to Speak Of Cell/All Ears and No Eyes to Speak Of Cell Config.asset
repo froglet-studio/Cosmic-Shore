@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All Ears and No Eyes to Speak Of Cell Config
+  m_EditorClassIdentifier:
+  CellName: All Ears and No Eyes to Speak Of
+  Description: It's got a rabbit's ears and a mouse's nose and somebody else's tail. It's the size of a cat. It can't see you, it isn't bothered, it can hear a grub thinking. It stops, and puts one ear down flat to the sand, and then it digs, with its feet going like a dog on a beach, and it's got it. The house goes down in a corkscrew, so that when a snake looks in it only sees a wall, and there are a dozen of them, and it can't always remember which one it's living in, and people move into the others. There are mice in one and a lizard. It never drinks. It holds its tail straight up when it runs, black and then white at the end, like somebody leading a tour. At Easter they make them in chocolate.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fc5f50c8211894c51344c597b60c0d3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 443dda1f82f480f76831ef2547b39d72, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c7b1c192e3e2a6b9b3dd77d5f8ecd491, type: 3}
+  Sky: {fileID: 2100000, guid: 7a08236f1fbd4e46a321a9e8bd24e1da, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 75b21d7b9f4cdc904c909e20681b6cb7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 062b393f43c6d53caf65c609b9de296e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 18190200
+    RestlessExitVolume: 18187000
+    FrenzyEnterVolume: 18240600
+    FrenzyExitVolume: 18231000

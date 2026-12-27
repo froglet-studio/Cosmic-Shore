@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Could See It From the Bed Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Could See It From the Bed
+  Description: He could not sleep. It was a sort of hospital, and he had a room with a window with bars on, and there was the hill, and the big star, just before the sun came up. And he was not allowed his paints upstairs. So he looked very hard and he did it downstairs in the day, out of his head. And he wrote to his brother that it was a study of the night and it was not really any good. And everybody has got it now. It is on mugs. There is a tree in the front of it, a cypress, it is the sort that they plant where people are buried. And he said that nobody had done them properly, they are as good as an obelisk. He made it touch the stars. And a man who does sums looked at the curls in the sky and said, that is right, that is how it goes, how did he know. Fly in with the curls, and round the stars, they are all going, and up beside the tree. He said that you take a train to get to a town, so you must take something to get to a star. Here you are.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5e4879352b6349b56a800bffc382e70f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 2514a4252fd7f4a5bc01154f38b75de4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d4873d593bfbf35434a8539bd254e495, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8ab1de0948a000c2cf6c1df8cea2d496, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 6278200
+    RestlessExitVolume: 6275000
+    FrenzyEnterVolume: 6326600
+    FrenzyExitVolume: 6317000

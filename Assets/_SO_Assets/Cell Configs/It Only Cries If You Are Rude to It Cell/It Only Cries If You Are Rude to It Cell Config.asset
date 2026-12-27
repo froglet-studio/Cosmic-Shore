@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Cries If You Are Rude to It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Cries If You Are Rude to It
+  Description: You have to hurt it, that is what the man says. Not a lot. You go round with a little axe when the leaves come off and you give it a nick, here, and you take a bit of the bark off, and you say you are sorry. And you go away. You go away for six weeks. And it does not do anything at all, it stands there. And then it thinks about it. And it starts to come out, very slowly, like when you remember something in bed. And it is gold. And it is round. And it hangs there, and it does not fall off, and the light goes in it and can not get out. And there is one with an ant in. And there are kings who had this. There is a mummy who is all stuck down with it. And it went on a camel for forty days, and they got to the other end, and somebody licked it, and put it on the back of a stamp. And you licked it as well. That was a tree, that was. That was a tree that somebody was rude to. Fly in under the table, along the branches from one drop to another, right round the light, and do not touch, you will never get it off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 92cd6837606ebf6afda9e38bde35cf03, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 898bc3b7a5b38387debba8368474b513, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: da9205c5344b005f7222eff6480475d9, type: 3}
+  Sky: {fileID: 2100000, guid: e86648f2440206da8b8f853dd73c79b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 168a22ab838fdcf654e504f1d2ae2b8c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7172a65d5fdc26bb309ed780957b5958, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 9009200
+    RestlessExitVolume: 9006000
+    FrenzyEnterVolume: 9057600
+    FrenzyExitVolume: 9048000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Not Hit Anything He Did Not Mean To Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Not Hit Anything He Did Not Mean To
+  Description: It's a dead end street in Florida, and somebody's got out of their car for a minute. They've left it running, because of the dog, because it's hot. And the dog's leaned on something. And it's gone into reverse. And it's got the wheel right over, so it's going round. It's not going fast. It's going about as fast as you'd walk. And it's going round, and round, and he's sat up at the wheel, he's a black one, he's got his arm out. And they've come out of their houses. And they've rung the police, and the police have come, and they've stood there. What do you do. You can't wave him down. And it's had a letterbox, and it's had a bin, and the bin's gone round with it for a bit. It was an hour. And then he's got it up against a kerb and it's stopped. And he's got out. He's jumped out, wagging. And the policeman said, he's a better driver than some I've stopped this week.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2656d314f41ccb1dc4b27b8201e4218, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a9494f8dc5beef3aaafc98b00fc84c83, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 11d31120625dfa9ec55c52858020211e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 16515200
+    RestlessExitVolume: 16512000
+    FrenzyEnterVolume: 16564600
+    FrenzyExitVolume: 16555000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All Right, Put the Knife Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: All Right, Put the Knife Down
+  Description: She was only doing the washing. And round the corner comes this peach, bobbing about, and she says come here, come here, the water is sweet, and it does. It takes the two of them to get it up the bank. And he sharpens the big knife, and he spits on his hands, and a voice says, wait a minute. Out of the peach. So they have a boy now. They had always wanted one and they had given up asking. He has eaten nine dinners. And when he is about up to here he says that he is off to an island to have a word with some ogres, and she makes him some dumplings for the way, the best ones in the country, she puts them in a bag. And there is a dog at the gate. The dog says what is in the bag. And that is one dumpling. And then there is a monkey, who does not get on with the dog, and that is another one, and then a pheasant comes down. So that is his army. It cost him three. Fly in at the cut, round the stone, and out along the river, and nobody is to tell the ogres.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 39d9f07d9b6724cb9aa823e7f05d4403, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ca8f2864d0d1e32b871c5b10200695c5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b02fd832214820ece483e747bb8f1686, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 40160200
+    RestlessExitVolume: 40157000
+    FrenzyEnterVolume: 40208600
+    FrenzyExitVolume: 40199000

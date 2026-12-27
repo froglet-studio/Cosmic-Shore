@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Comes to Exactly the Big One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Comes to Exactly the Big One
+  Description: There is a triangle, and it has got one good square corner. You make a box on each side of it, a small one, and a middling one, and a big one on the long side. And then you fill the small one up with water, and the middling one. You turn the whole thing over. And it all goes into the big one, and it comes right up to the top, and there is not a drop over. It does not matter what the triangle is. You can make it long and thin like a slice of cheese. They were doing it with a bit of rope in Egypt, to get the corners of their fields right when the river had been over them, a rope with twelve knots, three and four and five. There is a clay one with a schoolboy's thumb in it that is older than the man that it is called after. He would not eat beans. Some people say that he had a hundred oxen killed because he was so pleased. An American president thought of a new way to show it. Try it with the cheese.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e4a1d20502f165ffbdf3293ac0e68bd9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d5285d205895462c5e8e6f3306f60e8a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: faf2be27895ff3779cad4bb97d35921e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7b4ce1089eb9743db81cd9cc26708675, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 16611200
+    RestlessExitVolume: 16608000
+    FrenzyEnterVolume: 16657600
+    FrenzyExitVolume: 16648000

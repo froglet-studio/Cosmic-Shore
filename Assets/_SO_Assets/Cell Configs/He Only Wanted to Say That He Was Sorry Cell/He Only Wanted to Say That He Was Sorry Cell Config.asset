@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Wanted to Say That He Was Sorry Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Wanted to Say That He Was Sorry
+  Description: She did not like the look of him. He had horns, and he had a goat from the middle down, and he smelled of it, and he said that he only wanted to talk. And she ran. She was good at it, she ran everywhere, and she got as far as the river and it was too wide. And she said, quick. She said it to the river. And he came down the bank, and he put his arms right round her, and it was reeds. It was a big armful of reeds. And he stood there up to his knees, holding it. And he did a sigh. And it went across the top of them, and it went hoo. It was a very sad noise and there was a bit of a laugh in it. And he stopped. And he did it again. And he cut them, a long one and a not so long one and one a bit shorter, right down to one like your finger, and he did them up with string and wax. I do not know that she would have wanted it. Nobody asked. He has never put it down since. If you are up on a hill, and it is hot, and nothing is moving, and you hear it, do not go and look. Fly along the tops of the pipes, from the big one down to the small one, right round, and blow.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 74c67983c1dc82841836d6479b24106a, type: 3}
+  Sky: {fileID: 2100000, guid: cbc185ac6d678a314746d85fe06be836, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0a13e9710fe63594260b1f88d9a90087, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 25bf0026609072b59507c15dd2da4ee9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 20181200
+    RestlessExitVolume: 20178000
+    FrenzyEnterVolume: 20229600
+    FrenzyExitVolume: 20220000

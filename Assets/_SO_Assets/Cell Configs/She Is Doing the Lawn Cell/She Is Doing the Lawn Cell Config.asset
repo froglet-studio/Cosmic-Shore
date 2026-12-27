@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is Doing the Lawn Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is Doing the Lawn
+  Description: She's been doing it since before breakfast, but then it's all breakfast. She goes along the bottom at a slow walk with her face down, and her face is made for it, it's got a flap on the front like a doormat with whiskers, and behind her there's a stripe with no grass in it. Then she turns round at the end and does the next one. From an aeroplane it looks as if somebody's been paid. Sailors who'd been away too long used to see her sitting up holding her baby and write home about it. The baby's on her back now, where it's out of the way of the dust. Two yellow fish go along in front of her nose in case anything jumps. It's a very big garden and she's got seventy years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f498ba86933381bdf4133c68d38db8ca, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3cab1aaf42f93e48752f764dcc63e921, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a9e21ea3809585cf6dc676121d70d79e, type: 3}
+  Sky: {fileID: 2100000, guid: a125c94f2d20ef378e70f051a21fae70, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 92ad3868292096244cffd8fb6ef4b5d6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 17ecc99ad96a0e7169423c509cddccbd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 13300
+    FrenzyExit: 12700
+    RestlessEnterVolume: 27610200
+    RestlessExitVolume: 27607000
+    FrenzyEnterVolume: 27659600
+    FrenzyExitVolume: 27650000

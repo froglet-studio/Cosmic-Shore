@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said It Was Not a Lark Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said It Was Not a Lark
+  Description: There was a party and he was not invited, and he went. He had a mask on. And he saw her, and afterwards he did not go home, he climbed over the wall into the garden, and her family would have killed him, they really would. And there was a light, and it was her, and she was on the balcony and she was talking to herself. And she was saying his name. And he was stood right there underneath. And he did not know if he should say something. And then he said something, and she nearly fell off. And they talked all night, and she kept going in and coming out again. And then it was getting light and there was a bird. And he said, that is a lark, it is morning, I have got to go. And she said, it is not, it is a nightingale, it is still night. And she knew that it was a lark. And it was only four days. That is all of it, they met on Sunday. And there was a letter that would have made it all right, and the man could not deliver it because somebody in the house was poorly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4c26027d04417db9d9ace18226e3389, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a598a4212a504a2194ff54c7ceb733d4, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 80de87cb8dd12359ae5f2c60466d672e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fb128b1e82ea29f877052371ab4edac2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 39023200
+    RestlessExitVolume: 39020000
+    FrenzyEnterVolume: 39070600
+    FrenzyExitVolume: 39061000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Tie Him Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Tie Him Up
+  Description: Nobody knows why he stands up. Logs do not. He ought to have rolled over on his side a hundred and twenty years ago and got on with it, like everybody else. He is about as tall as a house, and nearly all of him is underneath, and there is a bit on the top that sticks out and is quite white, and people have stood on it. And he goes about. You see him by the island in the morning and you think, oh, there he is, and you have your sandwiches, and he is over by the rocks. Against the wind, sometimes. They wrote it all down one summer. He did sixty miles. Then some people came with a little submarine, and they did not want to bump into him, so they tied him up. It was only for the week. And the sky went black, and it blew, and it snowed, and this was in August. And one of them looked at the others, and he rowed out, and he did not say anything, and he undid the knot. And the sun came out. Fly in over the edge of the mountain, down to the water, once round the light in between the splinters, and out along his wake. Say good morning to him. Leave the rope in the boat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e202412468c3c9d4546f6536dbbb5af9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: db1e3f33fb4477d0b8847a138f33e9b0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ab9e3f0970f24c6a0a11ddea21a284, type: 3}
+  Sky: {fileID: 2100000, guid: c4566e051976701b52427b3d1fe8653b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 05019ba545e3448fff63c4ed53500422, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f30ec453aa298bbb6456da4543a0c5fc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 50169200
+    RestlessExitVolume: 50166000
+    FrenzyEnterVolume: 50216600
+    FrenzyExitVolume: 50207000

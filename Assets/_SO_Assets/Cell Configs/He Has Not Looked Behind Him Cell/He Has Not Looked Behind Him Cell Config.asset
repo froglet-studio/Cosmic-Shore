@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Not Looked Behind Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Not Looked Behind Him
+  Description: He gets up, and he puts his bag on, and he goes. A handful and a step, a handful and a step. It is quite a small bag. And he does it every day, and he looks at his feet, because of the holes. He thinks it is going very slowly. He said so to his wife. He said, I do not believe a single one has come up. And she looked at him, and she looked at what was behind him, and she said, no, dear. And it goes right over the hill. There are owls in it. People get lost in there, they have had to put up a sign. And today he has come to some trees, right in the way, great big ones, and he has stopped, and he has had to put his hand on one, and he is looking up. Somebody, he says, has been busy. Fly in behind him, over the ones that are only dots, faster and faster as they get taller, once round the light, and come out over his hat. He is going to go round them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a01695be78f95d6f7a4f700fafcc9c8d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2f676520b9df046882079da2fdce5598, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aac3ff3995d316f1bd8644fb6d5e4f22, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3eee9fd725dbf32db2600c4e9be55af1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 6900
+    FrenzyExit: 6300
+    RestlessEnterVolume: 5327200
+    RestlessExitVolume: 5324000
+    FrenzyEnterVolume: 5374600
+    FrenzyExitVolume: 5365000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Are We There Yet, It Says That We Are Not Cell Config
+  m_EditorClassIdentifier:
+  CellName: Are We There Yet, It Says That We Are Not
+  Description: All aboard. And they all got in, and there was some trouble with the roof, and in the end somebody said, well, just put your heads through it. And off they go. And it is a lovely way to travel, they had never been anywhere. They had never been anywhere at all. And one of them has got the window seat, he is a larch, he has been saying, look, there is a tree. Look, there is another one. And it is dark, and it bumps, and there is a parcel under the seat that is ticking. And there is a milestone, and it says, nine. And they go round the bend. And there is a milestone, it says, nine. And the fir says, we are making very good time. And the hares have got their ears back. They are not really coach hares, they said that they were, it was a wet day. And there is an owl on the back with a trumpet, and he does it at all of the corners, and it is all corner. And the pines at the side of the road have never seen anything like it. They have started to pack. Fly along with it, in between the wheels and the pines, right round the light, and hold on to your hat, and look, there is a tree.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e156e3691224213c729889e78392ce22, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8d079201cad93a0bef2f7b5aea0fee51, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 06ee345bbd1b6a0bb011f9a7e63aa2d2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 7200
+    FrenzyExit: 6600
+    RestlessEnterVolume: 8700200
+    RestlessExitVolume: 8697000
+    FrenzyEnterVolume: 8746600
+    FrenzyExitVolume: 8737000

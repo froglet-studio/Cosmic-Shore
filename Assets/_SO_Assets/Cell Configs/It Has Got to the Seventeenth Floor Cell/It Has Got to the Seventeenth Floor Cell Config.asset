@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got to the Seventeenth Floor Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got to the Seventeenth Floor
+  Description: It had been sitting on a ledge for two days, on another building, and nobody could get it, and they put a bit of wood up for it, and it went right past the wood and up this one. It's twenty-three floors. It just keeps going up. It's got hands like a little old man, it's got hold of the concrete, it's rough. And there's people in there having a meeting. There's a man doing a talk with a graph, and there's a face at the window, it's got a mask on. It has a look at the graph. It has a lie down on the ledge. And it's all over the world by then, there's people in Peru stood up in their kitchens. There's a lot of people hadn't agreed about anything for years, and they all wanted it to get to the top. It had a wash. It went up again when it got dark, it went up floor after floor, and at a quarter to three in the morning it went over the edge. They'd left it some cat food. And everybody went to bed.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cc951c1fd6e165eaa075f16663a44e40, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1d2a023edd599abf2e8a8c78f27b696f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4ffaf0a519f27a1a7c8d912f0b13a4e8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 15700
+    FrenzyExit: 15100
+    RestlessEnterVolume: 35493200
+    RestlessExitVolume: 35490000
+    FrenzyEnterVolume: 35541600
+    FrenzyExitVolume: 35532000

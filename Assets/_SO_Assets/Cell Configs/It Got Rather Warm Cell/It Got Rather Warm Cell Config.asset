@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Got Rather Warm Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Got Rather Warm
+  Description: It has been wearing it since it was two. It is a very good one, it is about as thick as your arm, and it has got moss on the shoulders, and it does not come off, that is the whole idea of it. And then we had that Wednesday. There was not a breath. The cows had all gone and stood in the pond. The oak had a look down the lane, and it had a look up the lane, and there was nobody, there was only a wasp. So it undid the top one. And that was so nice that it undid the next one. And then it thought, oh, well, and it went all the way down and took hold of both sides and just stood there with it open, flapping it a bit, with its eyes shut. It is orange inside. Nobody had known that. And that is when they came round the corner, two of them, out for a walk, and all three of them have been stood there ever since, and one of them has said, lovely weather. Fly in at the front, where it is nice and cool, once round the light, up by the collar, and out through the leaves. Look straight ahead. Say that you are only passing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 422105d0fb607d82bb7837a6120c40fd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: be3e995db6f59a3850785316014aa281, type: 3}
+  Sky: {fileID: 2100000, guid: a72bfd91e4ca56077123907fc723a681, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7bad5cb6a609d62c084c73ce9cfec0d5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 057489e6a5377a21789948362188c448, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 13100
+    FrenzyExit: 12500
+    RestlessEnterVolume: 61787200
+    RestlessExitVolume: 61784000
+    FrenzyEnterVolume: 61833600
+    FrenzyExitVolume: 61824000

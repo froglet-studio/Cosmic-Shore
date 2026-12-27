@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Here Before You Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Here Before You
+  Description: It's only a slab with a roof on. The boats come up at the back, and there's two ladies in wellingtons with a knife each, and they're ever so quick. And there's you, you'd like some tuna, please. And there's something leaning on your leg. It's a sea lion. It's got its chin on the counter. It's got a face like a wet Labrador and it's looking at the fish, and it's looking at the lady, and it's looking at the fish. She doesn't even look down, she just moves it over with her hip. There's a pelican behind it. There's another pelican behind that, he's got his mouth open already. There's a big lizard on the floor doing the bits. And every time she cuts one up there's a tail or a skin that's no good to anybody, and she holds it out behind her, like that, and it's gone. She calls it the same name as her brother-in-law. They tried to put a fence up once. It learned the gate.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 92cd6837606ebf6afda9e38bde35cf03, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 495097113559bdfd5445b74b91dd715e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4cb47a66d20a1f4f35c8ba5d8f26899a, type: 3}
+  Sky: {fileID: 2100000, guid: 1f3d27148372bd7ce9d6c30b0a23fd7c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7a929d549cd0b0c3c894bcbf8f085d35, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ff5af6b896cbb488531397410786b089, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 39856200
+    RestlessExitVolume: 39853000
+    FrenzyEnterVolume: 39904600
+    FrenzyExitVolume: 39895000

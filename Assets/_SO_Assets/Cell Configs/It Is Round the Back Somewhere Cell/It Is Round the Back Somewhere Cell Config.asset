@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Round the Back Somewhere Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Round the Back Somewhere
+  Description: They threw it at a comet. It went round and round the sun to get a run up, and they had to put it to sleep for two years, and then ring it up and see. And there was the comet, and it was not round at all, it was a duck. So they had this little box with three legs, about as big as a washing machine, and they let go of it. It had two harpoons to hold on with, and it had got a sort of a rocket on its head to push it down. It fell for seven hours. It is only a very little comet, there is hardly any down there. And they said, it has landed, and everybody hugged everybody. And then somebody said, it has landed again. The harpoons had not gone off. The rocket had not gone off. It had hit it, and gone up for two hours, as slow as a feather, and it bumped on the edge of something, and it came down round the back, on its side, in a hole, in the shade. It had got one leg in the air. It did all of its jobs, one after another, with what was left in the battery. It told them everything. And it said that it was feeling a bit tired. They did not find out where it was for two years. There it was.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 21bcc555faccd4abee16c4b81e0d5f9f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f1d50c7053e81d4d2c13a40721792575, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 232b46894cc83ce97f763fed3ed16ba1, type: 3}
+  Sky: {fileID: 2100000, guid: 4c4fbc9e61258653f559423aceca2d9f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1a47c0a2eea43e50721313f67de66b02, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 88d905db7ddd49900cf40a2e7afe87a4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 34814200
+    RestlessExitVolume: 34811000
+    FrenzyEnterVolume: 34860600
+    FrenzyExitVolume: 34851000
