@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did a Garden and Then He Looked at the Cows Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did a Garden and Then He Looked at the Cows
+  Description: He was a sir, and he had a very long beard and it was red, and he had seven sitting rooms and he sat in all of them. And he did not like it if you argued, and there was a notice about it, and it was when you came in. And he said that it upset his stomach, and that he would not sleep. And he invented things. And he did a stick for mad dogs, and he did a toothbrush that played a tune when you brushed. And he did an egg that was made of rice and smoked meat, and it was for if you were out, and he took it to the shop, and he said to the man, I am Sir George, and I have got my egg with me. And he did a little tiny gun. And it was for wasps. And he did the garden, and it was a good garden, and there was a lake, and there was a hill where he could stand and look at it. And there were cows, and they were white. And he looked at them for some time. And he thought, they are a bit plain. And there was a plate that he liked, and it was a blue one, with a bridge on it and a tree and two birds. And he had a man come out with a stencil. And that is what the cows had.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 054e97cbf5d677d31bd395f93b3ae639, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: c476947d9f6a02603b8cb26a3843845e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5a5294b55a37f7d59a99ad2a028c62f7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 98b0330c044339d4b24d31039ccf7da4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 49020200
+    RestlessExitVolume: 49017000
+    FrenzyEnterVolume: 49066600
+    FrenzyExitVolume: 49057000

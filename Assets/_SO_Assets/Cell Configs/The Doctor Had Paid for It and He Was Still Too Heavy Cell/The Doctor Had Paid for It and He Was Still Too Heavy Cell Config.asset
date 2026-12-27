@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Doctor Had Paid for It and He Was Still Too Heavy Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Doctor Had Paid for It and He Was Still Too Heavy
+  Description: They were going to go over the sea, and nobody had done it before, not in the air. And one of them had got the money, and he was a doctor. And the other one had got the balloon. And he did not want the doctor to come. So he put a belt on under his coat, and it was full of lead, and he said, oh dear, we are too heavy, one of us will have to get out. And somebody found the belt. So they both went. And they had got some oars, and a rudder, and some wings, and none of it did anything. And they were half way, and it started going down. So they threw out the sand. And then they threw out the biscuits. And they threw out the wings, and the oars, and the anchor. And they could see the waves, they could see the little ones. And then they took their coats off. And then he started on his trousers. And they had both got cork jackets on, and they were thinking about getting up into the ropes. And there was one other thing that they could do, and they did it, they had both had a lot of tea. And it went up. And they got there with nothing on, nearly, and it was January. And they had still got the letters.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 536b27ec8ae773a09d28688bd494b020, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b19f16c2aed26f6762d72734a2661bc6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 61274200
+    RestlessExitVolume: 61271000
+    FrenzyEnterVolume: 61320600
+    FrenzyExitVolume: 61311000

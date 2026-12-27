@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said Hello Old Girl and He Did Not Feel at All Well Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said Hello Old Girl and He Did Not Feel at All Well
+  Description: There was a man who wrote books, and he had got a raven. And it lived in the stable, on a horse mostly. And it could talk. It said I am a devil, and it said never say die, and it said Polly put the kettle on. And it bit the children on their ankles, so it had to stay outside. And it used to steal things, and it buried them in the garden, and there was cheese down there, and a lot of halfpennies. And one day the men came to do the painting. And it watched them, and it saw where they put the tin. And when they went for their dinner it had it. And it was a pound of white lead. And it was all right for a bit. And then it was not very well, and they got the vet, and he gave it some castor oil. And it had some warm gruel, and it said hello old girl. And it bit the coachman, and everybody thought that was a good sign. And then the clock went twelve, and it walked up and down a bit. And it stopped, and it staggered, and it said hello old girl. And that was the last thing that it said. And he put it in a book. And somebody in America read it, and he thought, I would have made it say something else. And he did, and it was one word.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5218cf7faeae3c90e2311dbcf4a2bb19, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b28c8efd6e8c4d23692bcce24e2d1352, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f242d6a1725a68e0f1210b7617d2ee83, type: 3}
+  Sky: {fileID: 2100000, guid: ce2fbc333711178b92690913b08e0cfd, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 463de1e922e72a88ad15e8ff2687a258, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e0d0dba24b930038a0823cce6b9810d1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 31950200
+    RestlessExitVolume: 31947000
+    FrenzyEnterVolume: 31996600
+    FrenzyExitVolume: 31987000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Think That Her Hand Was a Bit Cold Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Think That Her Hand Was a Bit Cold
+  Description: He had bought some glasses off a man at the door. And they were a trick, but he did not know that. And there was a party, and it was for the professor's daughter, because nobody had seen her before. And she sat very still. And her dad said, she is going to sing for you. And she did, it was very high and it went up and down a lot. And in the middle of it she got slower, and she got lower, and her head went down. And there was a noise, crrk, crrk, crrk, and a man was doing something round the back of her. And up she came. And everybody was laughing behind their programmes. And he had got his glasses on, and he thought that she was wonderful. And he told her all about himself. And she said, ah. And he thought, nobody has ever listened to me like this. And they danced. And she went faster. And she did not stop, and they went round and round, and his friends had to get him off, and his glasses broke. And there was a bang in the back room. And somebody came out with an arm.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: feef8dee0004056fb916153c1eb8ffb5, type: 3}
+  Sky: {fileID: 2100000, guid: 15c60c8c544d4d3fcee2eb505bec554d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e79ecd27e6d331890d1f9e54e603e032, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 057dd7eef2af7f53b012bdad6da607cd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 41352200
+    RestlessExitVolume: 41349000
+    FrenzyEnterVolume: 41399600
+    FrenzyExitVolume: 41390000

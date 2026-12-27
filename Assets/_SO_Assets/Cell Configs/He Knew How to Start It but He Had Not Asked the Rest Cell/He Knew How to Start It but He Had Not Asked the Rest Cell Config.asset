@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Knew How to Start It but He Had Not Asked the Rest Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Knew How to Start It but He Had Not Asked the Rest
+  Description: There was a smith, and he was so good that he had done the sky. And they asked him for a mill, and he put a feather in, and some milk, and one bit of barley, and some wool. And he blew on it for three days. And a bow came out, and he broke it. And a boat came out, and he broke that. And then the mill came out. And it had got a lid, and it was all colours, and it had the stars on. And it did flour on one side, and it did salt on the other side, and it did money on the last side. And it put its roots down, and they went nine fathoms. And the lady who had got it locked it in a hill. And they wanted it back. So some of them went, and one of them played a tune, and everybody fell asleep, and they got a bull and they ploughed it up. And they put it in the boat, and somebody would sing. And it woke her up. And she turned into a bird, and she had a hundred men on her wings, and she came down on the mast. And they were all pulling. And it went over the side. And it broke. And it is still down there. And it is on the salt side. And that is why.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5994c0b91feaf4a417e57e5d357d34c1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c6867af46081d9df0c9ebffd9f52a537, type: 3}
+  Sky: {fileID: 2100000, guid: 81a1e79d758360cfcb7b05c8f4758f4c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 341bb87ad5379c18d4ea6675049c2c3c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fd578e58d7962b6372a7d89b715aa5f6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 58525200
+    RestlessExitVolume: 58522000
+    FrenzyEnterVolume: 58571600
+    FrenzyExitVolume: 58562000

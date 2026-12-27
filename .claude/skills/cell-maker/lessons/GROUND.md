@@ -71,3 +71,5 @@ rich with it in one day. What worked:
 - **A road or a river in a team's colour wants nothing under it.** Leave the ground out along its line, or the overlap takes half of its plates and it reads as crumbs.
 - **Cut the world in two colours along the line that is flown.** Purple country to the left, teal to the right and an orange road between them reads from outside and from the cockpit,
   where the same three teams scattered evenly are confetti.
+- **Flat water hides whatever is in it.** Level with the core it is a line in the first view (`heonlywantedtogiveitacuddle`, the moon in a river).
+  Let the half nearest the camera slope down by 0.4 and stop the rings at 900: it still reads as level, and you see the surface, the moon in it and the hands that reach for it.

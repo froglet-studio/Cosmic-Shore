@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was in the Lion and He Was Not Even Bothered Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was in the Lion and He Was Not Even Bothered
+  Description: It had been eating the sheep, and everybody was sick of it. So they all went up the hill, and he had got a gun, and he fired it, and he fired it again. And they said, it is dead, it is dead. And he said, wait a minute, I am just putting some more in. And then somebody shouted. And he looked round, and it was in the air. And it got him by the shoulder, and it shook him, like a dog does with a slipper. And he thought that it was going to be awful, and it was not. It all went soft. And he was not frightened, and it did not hurt a bit, and it was like being nearly asleep. And he had a look at the lion, and it had its paw on the back of his head, so he moved his head over a bit, because it was heavy. And he thought, I wonder if it is like this for the mice. And then a man called Mebalwe went for it, and it bit him, and it bit another one, and then it remembered that it was dead. And his arm was in bits, and he set it himself. And it was never right. And thirty years after that they brought him home, and nobody could tell if it was him. And somebody had a look at the arm.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6a42a160ef90e3303f7511022de0f1f6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd937528b686c54b41b0e8882c8d015a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c85a20478945a95b735df65d0497267e, type: 3}
+  Sky: {fileID: 2100000, guid: 348427b1b5ab801b0dff0ba273288d5c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fdb78f4b70217a4820b885e5e0258a87, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8e5910c19161815d92aa120e5357baf9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 27509200
+    RestlessExitVolume: 27506000
+    FrenzyEnterVolume: 27556600
+    FrenzyExitVolume: 27547000

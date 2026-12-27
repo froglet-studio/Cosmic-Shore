@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Tried On a Shirt and They Said That He Was the King Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Tried On a Shirt and They Said That He Was the King
+  Description: He worked for a man who sold silk. And it is no good just having it in a box, somebody has got to walk about in it. So that was his job. And they went to Ireland on a boat, and he went up the street and down the street, and he had got gold on, and he had got feathers. And nobody had ever seen anybody like it. And they said, he must be somebody. And they said, you are the earl. And he said, I am not. And they said, well then you are the other one. And he said, I am not him either. And they said, you are one of the two that went missing. And he said, no. And they said, we will teach you English. And in the end he said, all right. And he went to see the king of France, and he had a guard. And he went to see a duchess, and she said, oh, it is my nephew, and she cried. And he went to see the king of Scotland, and he got a wife, and she was lovely. And it was eight years. And he had three goes at England, and one time he did not get out of the boat. And when they caught him he said, my dad is called John, and he is in Tournai, and he does boats.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5bad7a374339172558016591cd5256d6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 8190c032b8c546c337e6388dad219714, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8d089832285ab76deac8e020c2683248, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4f18de4b9074e621b18d56a49ecb3245, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 58002200
+    RestlessExitVolume: 57999000
+    FrenzyEnterVolume: 58048600
+    FrenzyExitVolume: 58039000

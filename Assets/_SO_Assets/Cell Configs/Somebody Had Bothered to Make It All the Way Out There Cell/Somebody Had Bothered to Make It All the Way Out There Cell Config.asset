@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Had Bothered to Make It All the Way Out There Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Had Bothered to Make It All the Way Out There
+  Description: They had taken his horse, and they had taken his compass, and they had taken his coat. And they had a look in his boots, and one of them had got a hole in it, so they gave them back. And they gave him his hat back as well, and that was a good thing, because he had got all his notes in it. And then they went off. And there was nothing whichever way he looked, and it was five hundred miles to anybody, and it was the rainy season, and there were lions. And he sat down on the ground. And he thought, well, that is that then. And he was looking at his feet. And there was some moss. And it was a tiny bit. And it was in flower, and it had got a root, and it had got little leaves, and it had got little cups on sticks. And every bit of it was done properly. And he had a really good look at it. And he thought, somebody has gone to a lot of trouble over that, and there is nobody here to see it. And then he thought, there is me. So he got up, and he did not know which way it was, and he went. And there was a village, and it was only at sunset.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 4c4fbc9e61258653f559423aceca2d9f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5523d1bd9a95394e9d42c9b62ec28387, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 93e116fe037d9b3a4618bc1dcf03564b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 30978200
+    RestlessExitVolume: 30975000
+    FrenzyEnterVolume: 31024600
+    FrenzyExitVolume: 31015000

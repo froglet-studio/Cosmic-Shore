@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Been Told to Have a Rest and to Look at the Wall Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Been Told to Have a Rest and to Look at the Wall
+  Description: Her husband was a doctor, and he said that there was nothing the matter with her. He said that she had got to have a lie down for three months, and she had not got to write anything. So she had a lie down. And it was a big room at the top of the house, and it had got bars on the windows. And there was the wallpaper. And it was yellow. And it was a horrible yellow, and it had got a smell. And the pattern went along, and then it did something it should not do, and it had got eyes in it, and they were upside down. And she said, could we have some different wallpaper. And he laughed, and he said, whatever next. And there was not anything else to look at. So she followed it round. And she did it every day. And at night, when the moon came in, there was another pattern, and it was at the back of the front one. And the front one was bars. And there was a lady in there, and she was creeping about, and she was giving it a shake. And she wanted to get out. And anybody would. So on the last night she locked the door, and she threw the key down the path. And she pulled, and the lady shook. And by the morning they had got yards of it off. And he came in, and he fell over. And she had to go round him every time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5b2d3d899fa9b34ffe97b4e7628d8f50, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: 16f17e6695e3e536b927054edea68f44, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7fc872983a0cfb01368ab44e41ef90b6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 58448452df2bf7718c70bc333d58b502, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 51671200
+    RestlessExitVolume: 51668000
+    FrenzyEnterVolume: 51717600
+    FrenzyExitVolume: 51708000

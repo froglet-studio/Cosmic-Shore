@@ -78,3 +78,4 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   round a box, and he reads from every side; two raised fingers with the core between them are a wall with a hole in it (Pyramus).
 - **Lay a wall or an arch before the bricks that cross it, and keep a fire low in front.** Fortunato's arch was clipped away whole by
   its own bricks, and the Snow Maiden stood behind flames until the front ones came down to her knees.
+- **Keep a camera 300 clear of every prism.** A door leaf, a raised hand or the foot of a hill close to the lens fills half the picture; the game places pilots the same way.

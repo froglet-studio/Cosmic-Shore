@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had It Made to Measure and Then He Felt a Bit Better Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had It Made to Measure and Then He Felt a Bit Better
+  Description: He was the best one on the whole ship with a harpoon, and he had got squares all over him. And he was poorly. And he got thinner and thinner until there was only his eyes. And he said that he did not want to go in the sea in his hammock. He wanted a proper box. So the carpenter came and he measured him, and he put a line on the bench. And he made it. And they put him in it to see, and he had a biscuit in with him, and his harpoon, and he said, yes, that will do. And then he remembered that he had got something to do on shore. So he got better. It took him about three days. And he kept his spare trousers in it. And he sat down and he carved it all over, and it was the same as what was on him. And then they lost the thing that you throw to people when they fall in. So they nailed the lid down and they used that. And then the whale came. And it was white, and it was not having any of it. And there was not any ship. There was just a hole in the water, going round. And right in the middle something came up with a pop. And it was the box. And one of them got hold of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1be655522b35b4e425c99ecbb4bf0d72, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9eacfe1dab7c3eb87a4ea16a976a907c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cae590962fb09bed5099387859d2732e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 554a4086c99485daa8ae634be930ec4e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 37371200
+    RestlessExitVolume: 37368000
+    FrenzyEnterVolume: 37417600
+    FrenzyExitVolume: 37408000
