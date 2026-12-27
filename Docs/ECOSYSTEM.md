@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Has Got a Crab in His Ear, You Did Ours, So We Will Do Yours, Hats On, It Is Going to Rain, Pass Me Another Chair, He Sang Better at Home, It Is Twenty Below Outside and I Have Lost a Flip-Flop** (2026-12-25), six cells:
+
+- **He Has Got a Crab in His Ear**: A stone king with a crown, a beard of weed and a crab in his ear, being lifted out of a harbour by a crane after two thousand years, with all the boats of the town come out to look
+- **You Did Ours, So We Will Do Yours**: A farmhouse with a straw roof as steep as hands put together, and nearly two hundred people standing on it in rows on poles, half way through putting on the new straw. There are more steep roofs all round the valley
+- **Hats On, It Is Going to Rain**: Rows of big brown jars all the way round the world, each with a pointed straw hat. The hats are off in the sun and on under the rain cloud, and in the middle an old lady is stirring the oldest jar of all
+- **Pass Me Another Chair**: A round theatre with four floors of red boxes and a gold roof, and somebody standing on one hand at the top of a tower of chairs, with the next chair already in the air
+- **He Sang Better at Home**: A park in the early morning full of bird cages hung on tall poles, with people underneath listening. In the middle is a gold cage as big as a house with one bird in it that will not sing
+- **It Is Twenty Below Outside and I Have Lost a Flip-Flop**: A shed as big as an airship with a sandy beach, a warm sea, palm trees and a painted sky inside it, and snow, pine trees and a man with a shovel outside
+
 **Three Hundred People Have Signed a Letter, Somebody Has Left the Tap On, He Thought He Was Buying the Other One, Everybody Lean a Bit to the Left, Throw It Like You Are Cross With It, He Is Signalling Left with Both Hands Full** (2026-12-25), six cells:
 
 - **Three Hundred People Have Signed a Letter**: A tower of iron on four legs, still going up, with boys hammering in the rivets, two cranes at the top, and a writer who hates it having lunch underneath, which is the only place where it cannot be seen

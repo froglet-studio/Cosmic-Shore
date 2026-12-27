@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Has Got a Crab in His Ear, You Did Ours, So We Will Do Yours, Hats On, It Is Going to Rain, Pass Me Another Chair, He Sang Better at Home, It Is Twenty Below Outside and I Have Lost a Flip-Flop (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Has Got a Crab in His Ear, You Did Ours, So We Will Do Yours, Hats On, It Is Going to Rain, Pass Me Another Chair, He Sang Better at Home, It Is Twenty Below Outside and I Have Lost a Flip-Flop". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Has Got a Crab in His Ear**: Fly in low over the harbour between the boats, up past his robe with the water running off him, and round his face and his crown to the hook
+2. **You Did Ours, So We Will Do Yours**: Fly up the roof along the rows of people, over the top, and then straight through the dark inside, between the beams and over the floors
+3. **Hats On, It Is Going to Rain**: Fly along between the rows of jars from the sun to the rain, up through the cloud, and down over the giant jar to look in
+4. **Pass Me Another Chair**: Fly up beside the chairs from the bottles at the bottom to the man at the top, out through the hole in the roof, and back down round the boxes
+5. **He Sang Better at Home**: Fly between the bars of the gold cage, round the bird and out at the other side, and then low through the park under all the other cages
+6. **It Is Twenty Below Outside and I Have Lost a Flip-Flop**: Fly in through the glass side over the people lying on their towels, along the sea past the painted sky, and up to where the balloon has to stop
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Three Hundred People Have Signed a Letter, Somebody Has Left the Tap On, He Thought He Was Buying the Other One, Everybody Lean a Bit to the Left, Throw It Like You Are Cross With It, He Is Signalling Left with Both Hands Full (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Three Hundred People Have Signed a Letter, Somebody Has Left the Tap On, He Thought He Was Buying the Other One, Everybody Lean a Bit to the Left, Throw It Like You Are Cross With It, He Is Signalling Left with Both Hands Full". Never run in Unity. Toy Box, Cell Selector.
