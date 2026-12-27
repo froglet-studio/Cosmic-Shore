@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Do Not Tread on Their Feet, Please Wipe Your Fins, It Was Only Tied On at One Corner, It Will Be Rain by Friday, Yours Is the One with the Hat, Bit More, Bit More, Whoa (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Tread on Their Feet, Please Wipe Your Fins, It Was Only Tied On at One Corner, It Will Be Rain by Friday, Yours Is the One with the Hat, Bit More, Bit More, Whoa". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Tread on Their Feet**: Fly up a valley between two of them, over the pillows past the one in the nightcap that snores, and round the feet of the small one at the end.
+2. **Please Wipe Your Fins**: Follow the stairs down through the top of the water, go in past the turning door, and climb up the middle to the glass roof with the fish.
+3. **It Was Only Tied On at One Corner**: Go under the island where the roots hang down, then out along one of the ropes to a whale.
+4. **It Will Be Rain by Friday**: Fly through the hole they have left for the lightning, then up the inside of the scaffolding and out past the clouds that have been let go.
+5. **Yours Is the One with the Hat**: Fly down the middle of the lines with a row of flat people on either side, then into the mouth of the big drum.
+6. **Bit More, Bit More, Whoa**: Go underneath between the wheels, out past the elephants to the man with the flag, then climb the railway to the top.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 No Two the Same or You Start Again, Just Until It Settles Down, The Violet Always Comes Out Last, Mind the Chimneys, and Pull Your Feet In, Throw the Little Ones Back, It Has Only Got a Mile of It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "No Two the Same or You Start Again, Just Until It Settles Down, The Violet Always Comes Out Last, Mind the Chimneys, and Pull Your Feet In, Throw the Little Ones Back, It Has Only Got a Mile of It". Never run in Unity. Toy Box, Cell Selector.

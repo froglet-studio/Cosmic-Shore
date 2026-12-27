@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Do Not Tread on Their Feet, Please Wipe Your Fins, It Was Only Tied On at One Corner, It Will Be Rain by Friday, Yours Is the One with the Hat, Bit More, Bit More, Whoa** (2026-12-25), six cells:
+
+- **Do Not Tread on Their Feet**: Nine mountains asleep in a row under one blanket made of fields, with three hundred people pulling it up to their necks.
+- **Please Wipe Your Fins**: A red-carpeted staircase that goes down the beach, into the sea and on to the front door of a very good hotel, where a lobster keeps the desk.
+- **It Was Only Tied On at One Corner**: An island that came loose in the night with its village, church and football pitch still on it, being pulled home by nine whales.
+- **It Will Be Rain by Friday**: A building site up in the sky, where a very large cloud is being put together out of blocks, with cranes and scaffolding round the half that is not finished.
+- **Yours Is the One with the Hat**: A laundry where people bring their shadows to be washed, rolled flat and pegged out on six long lines.
+- **Bit More, Bit More, Whoa**: A mountain on a cart with its snow, its railway and its climbers still on it, pulled by nine elephants and pushed by a village.
+
 **No Two the Same or You Start Again, Just Until It Settles Down, The Violet Always Comes Out Last, Mind the Chimneys, and Pull Your Feet In, Throw the Little Ones Back, It Has Only Got a Mile of It** (2026-12-25), six cells:
 
 - **No Two the Same or You Start Again**: A round hall above the clouds where all of the snow is cut out with scissors at long tables, with a hole in the middle of the floor for the ones that passed.
