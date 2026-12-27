@@ -132,7 +132,7 @@ SHOTS = {
     "let go": eye([120, -200, -1090], [480, -300, -480], 96),
     "ring": eye([-620, 160, -760], [260, 0, 200], 108),
 }
-PARTS = {"nucleus": "Post", "membrane": "Hospital", "cytoplasm": ("Bubbles", "streams"), "sky": "Gullet"}
+PARTS = {"nucleus": "Post", "membrane": "Hospital", "cytoplasm": ("Redrag", "streams"), "sky": "Gullet"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

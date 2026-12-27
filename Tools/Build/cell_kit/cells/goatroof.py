@@ -17,7 +17,7 @@ SEED = 1597
 NAME = "It Saves Getting the Mower Up There"
 DESCRIPTION = "He came from Norway and he built it like they do at home, with a lawn on. And then it grew. That's lawns. And his son-in-law'd had some wine, and he said, what you want up there is goats. So they borrowed some for the weekend for a laugh. That's fifty years ago. There's lorries stop. There's a coach stops from Japan. They come for the pancakes, they've got two hundred sorts of cheese in there, they've got a clock with a trout in it, and nobody's looking at any of that, they're all out in the car park with their heads back. And there's a goat looks over the edge. It's got a daisy. It's looking at you like you're the one on the roof. They come down at night, there's a little bridge. One doesn't like it when it rains. You're in there trying to choose a jam, and over your head there's somebody walking about in clogs. They've got a rule that there's to be no goats on anybody else's roof, they had it written down."
 SUBJECT = "Goats grazing on the turf roof of the Old Country Market at Coombs, Vancouver Island, sod roof shop, cheese."
-PARTS = {"nucleus": "Paintedwagon", "membrane": "Cliffmonastery", "cytoplasm": ("Petal", "even"), "sky": "Onlybit"}
+PARTS = {"nucleus": "Paintedwagon", "membrane": "Cliffmonastery", "cytoplasm": ("Wonkywheel", "even"), "sky": "Onlybit"}
 ORIGIN = {
     "maker": "living goats, and a lawn in the wrong place",
     "today": "somebody who'd had some wine",

@@ -17,7 +17,7 @@ SEED = 1598
 NAME = "He Is Trying All the Buttons"
 DESCRIPTION = "They can do a handle. People don't know that, they think, it's a bear. It just hooks it, and it's in. There was half a sandwich down by the gearstick. So it got in and it had that, and it had the mints, and it had a thing that smelled of strawberries off the mirror. And then the wind blew the door to. Well, now. The handle's a different way round inside. So it tried the window. It tried the seat, it's got the inside out of that, it's like a snowstorm in there. And it leaned on the middle of the wheel to have a think, and it went off. It's the loudest thing it's ever heard. So it jumped, and it landed on it again. That's three in the morning. There's lights going on all up the hill. And there's a policeman with a bit of rope round the door handle, and he's going to stand behind that tree and pull. It's put the wipers on. It's found the radio. It's sitting there with both hands on the wheel like somebody's dad."
 SUBJECT = "Black bear locked inside a parked car sounding the horn, steering wheel, wrecked seats, Colorado."
-PARTS = {"nucleus": "Racingcar", "membrane": "Motorworks", "cytoplasm": ("Spark", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Racingcar", "membrane": "Motorworks", "cytoplasm": ("Spark", "even"), "sky": "Bambootime"}
 ORIGIN = {
     "maker": "a living black bear, and half a sandwich",
     "today": "somebody whose door blew shut",

@@ -515,6 +515,18 @@ SKIES.update({
     "Onlybit": {**OUT, "_StandKind": 123.0, "_StandCount": 7, "_StandTall": 0.66, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Nurserywindow": {**OUT, "_StandKind": 124.0, "_StandCount": 7, "_StandTall": 0.60, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 0.9},
     "Veryloud": {**OUT, "_StandKind": 125.0, "_StandCount": 7, "_StandTall": 0.62, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Masthead": {**OUT, "_StandKind": 126.0, "_StandCount": 6, "_StandTall": 0.68, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Lunchbreak": {**OUT, "_StandKind": 127.0, "_StandCount": 6, "_StandTall": 0.70, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Topfloor": {**OUT, "_StandKind": 128.0, "_StandCount": 7, "_StandTall": 0.72, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Threehumps": {**OUT, "_StandKind": 129.0, "_StandCount": 6, "_StandTall": 0.66, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 0.9, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Highwire": {**OUT, "_StandKind": 130.0, "_StandCount": 6, "_StandTall": 0.70, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Billfull": {**OUT, "_StandKind": 131.0, "_StandCount": 7, "_StandTall": 0.66, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 0.9, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Presentforyou": {**OUT, "_StandKind": 132.0, "_StandCount": 7, "_StandTall": 0.66, "_StandWarm": 0.9, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Leafcarriers": {**OUT, "_StandKind": 133.0, "_StandCount": 7, "_StandTall": 0.66, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Bambootime": {**OUT, "_StandKind": 134.0, "_StandCount": 7, "_StandTall": 0.66, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Longwaydown": {**OUT, "_StandKind": 135.0, "_StandCount": 6, "_StandTall": 0.72, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
 })
 
 

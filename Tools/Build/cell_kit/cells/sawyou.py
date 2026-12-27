@@ -146,7 +146,7 @@ SHOTS = {
     "side": eye(X * 760 + Z * 860 + UP * 200, X * 420 + UP * 40, 100),
     "back": eye(-Z * 1090 + UP * 60, UP * 80, 108),
 }
-PARTS = {"nucleus": "Flytrap", "membrane": "Honeycomb", "cytoplasm": ("Ash", "hourglass"), "sky": "Peacocks"}
+PARTS = {"nucleus": "Flytrap", "membrane": "Honeycomb", "cytoplasm": ("Longstare", "hourglass"), "sky": "Peacocks"}
 FLORA = [
     {"species": "Sundew", "element": "Charge", "count": 3, "cap": 5, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Flytrap", "element": "Mass", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.35},

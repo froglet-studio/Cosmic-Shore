@@ -279,7 +279,7 @@ SHOTS = {
     "back": eye(X * 520 + UP * 120 - Z * 260, -Z * 1000, UP, 100),
     "up": eye(Z * 700 - UP * 260, UP * 900 - Z * 300, UP, 110),
 }
-PARTS = {"nucleus": "Trawler", "membrane": "Netting", "cytoplasm": ("Bubbles", "streams"), "sky": "Nightfishers"}
+PARTS = {"nucleus": "Trawler", "membrane": "Netting", "cytoplasm": ("Buzzerbeater", "streams"), "sky": "Nightfishers"}
 FLORA = [
     {"species": "GiantKelp", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.4},
     {"species": "Halimeda", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
