@@ -454,7 +454,7 @@ SHOTS = {
     "side": look(where(1.0, 0.95) * (R + 330), where(1.4, 0.45) * (R + 60), 104, where(1.0, 0.7)),
     "far": look(-S * 800 - F * 560 + UP * 480, UP * 60, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Rigging", "cytoplasm": ("Seafront", "even"), "sky": "Smoke"}
+PARTS = {"nucleus": "Peel", "membrane": "Oceanliner", "cytoplasm": ("Seafront", "even"), "sky": "Smoke"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

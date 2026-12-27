@@ -680,6 +680,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Dinoswamp | a swamp with dinosaurs, on an ordinary Thursday | still | dinosaurs, fossils, old plants |
 | Bigtank | an aquarium, people and penguins below | still | fish, rays, turtles, glass |
 | Bakehouse | a bakery at four in the morning | still | bread, breakfast, sleep |
+| Oceanliner | an ocean liner with her side off, and a whale underneath | still | ships, whales, journeys, dancing |
+| Airport | an airport, and a bag that has been going round since Tuesday | still | wings, flocks, journeys, waiting |
+| Chocolateworks | a chocolate works, and the one who has to taste it | still | sweet things, beans, machines |
+| Dollshouse | a doll's house, and the one who is not where he was put | still | rooms, houses, toys, families |
+| Sewers | what is under the street, all the way down | still | pipes, rats, tunnels, old things |
+| Waterpark | a water park with six ways down | still | water, slides, spirals, summer |
+| Airship | an airship on a Thursday, and a town going by underneath | still | floating things, balloons, clouds |
+| Sunkencity | a city at the bottom of the sea and who lives there now | still | the sea floor, ruins, whales, mermaids |
+| Postroom | a sorting office at Christmas | still | letters, pigeons, sorting, signals in a cell |
+| Bazaar | a market all the way up a hill, and a carpet that left | still | spice, deserts, lamps, camels, crowds |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

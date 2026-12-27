@@ -199,7 +199,7 @@ SHOTS = {
     "above": {"pos": P(380, 900, 480).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-380, -380, 960).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Popcorncart", "membrane": "Mudflat", "cytoplasm": ("Waterside", "streams"), "sky": "Rifling"}
+PARTS = {"nucleus": "Popcorncart", "membrane": "Airship", "cytoplasm": ("Waterside", "streams"), "sky": "Rifling"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Clover", "element": "Space", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},

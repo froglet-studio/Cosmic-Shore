@@ -17,7 +17,7 @@ SEED = 1568
 NAME = "Is This the One for Norfolk"
 DESCRIPTION = "It weighs the same as a sheet of paper. It's the smallest bird there is, over here, it's got a yellow stripe on its head like a road, and it lives in Norway, and in October it comes to Norfolk. That's four hundred miles of sea. And people used to find them on the beach in the morning, sat in the grass, too tired to move, you could pick them up. And they said, well, it can't have flown that. Look at it. And the woodcock come in on the same wind on the same night, great fat things. So that's how. It gets on in Bergen and it holds on behind the ears. They called it the woodcock pilot. They've looked into it. It doesn't. It flies the whole way by itself, in the dark, with its own two wings, on about what's in a peanut. Nobody liked that as much. So there's one that's got a lift. It's asked if this is the one for Norfolk."
 SUBJECT = "goldcrest riding on the back of a woodcock across the North Sea, woodcock pilot folklore, bird migration, Regulus regulus"
-PARTS = {"nucleus": "Longship", "membrane": "Geese", "cytoplasm": ("Migration", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Longship", "membrane": "Airport", "cytoplasm": ("Migration", "even"), "sky": "Beacon"}
 ORIGIN = {
     "maker": "living woodcock, and somebody very small",
     "today": "somebody who's been up all night",
