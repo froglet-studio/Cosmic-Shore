@@ -6524,6 +6524,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: edce7b0e00abf1587845f1f947d884df, type: 2}
     - {fileID: 11400000, guid: e09e8519d272d986e8d819325686931e, type: 2}
     - {fileID: 11400000, guid: eb1f0850c198f62af8e4cec425b46ba5, type: 2}
+  - Name: UnderTheBranches
+    ElementConfigs:
+    - {fileID: 11400000, guid: cf98edc1a8d2e64a0883a85456e57d4e, type: 2}
+    - {fileID: 11400000, guid: 30df4434b8d8b80a3f728f52879bdcf8, type: 2}
+    - {fileID: 11400000, guid: 60cbfd3199721557ffe5e1d4c0e7920a, type: 2}
+    - {fileID: 11400000, guid: 4bb851037d0942f200b1938d0554f14a, type: 2}
+  - Name: BackBySpring
+    ElementConfigs:
+    - {fileID: 11400000, guid: 57f252b792a3a7b1d932f4d1518991b3, type: 2}
+    - {fileID: 11400000, guid: 1a728c97def9385e8e3bb97b5769ec88, type: 2}
+    - {fileID: 11400000, guid: b86be9638fe121f13da4546ec65b86a2, type: 2}
+    - {fileID: 11400000, guid: b1a50650511bd2d4f411d9813f90ad46, type: 2}
+  - Name: RoomOfOne
+    ElementConfigs:
+    - {fileID: 11400000, guid: bb608333151faee4c4f63df62c4d34ba, type: 2}
+    - {fileID: 11400000, guid: 92cb6e39ef883b0ab1d4101b151c0b8a, type: 2}
+    - {fileID: 11400000, guid: d302c8a5e38577624dba5f3f266e790e, type: 2}
+    - {fileID: 11400000, guid: f4ec1f21539398d91297979c9352aadb, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8731,6 +8749,12 @@ MonoBehaviour:
     Description: "It will be the size of a house. Not today. Each element is its own plant."
   - Species: ItsMountain
     Description: "You are welcome to visit. Be gone by autumn. Each element is its own plant."
+  - Species: UnderTheBranches
+    Description: "The snow never reaches here. It has checked. Each element is its own plant."
+  - Species: BackBySpring
+    Description: "Six thousand miles, and it knows which barn. Each element is its own plant."
+  - Species: RoomOfOne
+    Description: "Built by eye, all the same size. Mind the owner. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
