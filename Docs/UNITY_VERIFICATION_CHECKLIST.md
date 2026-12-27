@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Who Was the Trawler, Is Anybody Sitting There, Yours, Could You Do the Quiet One, I Have Just Done That Bit, It Said Something About Soup (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Who Was the Trawler, Is Anybody Sitting There, Yours, Could You Do the Quiet One, I Have Just Done That Bit, It Said Something About Soup". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Who Was the Trawler**: Come out through the doors behind it, duck under the tray, and go round the tables.
+2. **Is Anybody Sitting There**: Get on at the door and fly down the aisle under the straps, over the village and past the driver.
+3. **Yours**: Go across the valley with the sun, and round the back to see how many they have dropped.
+4. **Could You Do the Quiet One**: Get in where the hill is propped up, go round the drums, and mind its elbows.
+5. **I Have Just Done That Bit**: Follow the footprints over the clean part, and go straight through the heap.
+6. **It Said Something About Soup**: Go along the wall from ear to ear, and see what is at each end of it.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Been Very Nice to Meet You, Would You Mind Taking It Off, It Does Not Like to Move, It Is a Hill, Isn't It, Try Not to Move Your Face, You Said Eight (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Been Very Nice to Meet You, Would You Mind Taking It Off, It Does Not Like to Move, It Is a Hill, Isn't It, Try Not to Move Your Face, You Said Eight". Never run in Unity. Toy Box, Cell Selector.

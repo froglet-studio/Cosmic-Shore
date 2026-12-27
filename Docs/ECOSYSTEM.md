@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Who Was the Trawler, Is Anybody Sitting There, Yours, Could You Do the Quiet One, I Have Just Done That Bit, It Said Something About Soup** (2026-12-25), six cells:
+
+- **Who Was the Trawler**: The iceberg has got five of them up one arm and it is coming out through the swing doors. Who was the trawler, it says. Nobody has moved. It is leaving a puddle at every table.
+- **Is Anybody Sitting There**: The hill has got on at the bottom of the valley with its village on its lap. Is anybody sitting there. It is a small bus. The church has had to go in the rack.
+- **Yours**: They have been throwing it back and forwards since breakfast. Yours, says the one in the east. The one in the west has got the light in its eyes. It is always the west that drops it.
+- **Could You Do the Quiet One**: The storm has got its exam on Friday. It is practising in the valley with a hill put over it. Could you do the quiet one, says the village. That was the quiet one.
+- **I Have Just Done That Bit**: The autumn has been sweeping since September. The summer has come back for its hat, and it has walked right across. I have just done that bit, says the autumn.
+- **It Said Something About Soup**: The one at the gate has seen an army. It has told the next one, and that one has told the next. It said something about soup, says the last one, and it has rung the bell for soup.
+
 **It Has Been Very Nice to Meet You, Would You Mind Taking It Off, It Does Not Like to Move, It Is a Hill, Isn't It, Try Not to Move Your Face, You Said Eight** (2026-12-25), six cells:
 
 - **It Has Been Very Nice to Meet You**: The two rivers have been introduced. They are shaking hands on the bridge, up and down, and there are fish going both ways. Neither of them wants to be the one to let go first.
