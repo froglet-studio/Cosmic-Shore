@@ -4910,6 +4910,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 GreenCoins, ForEverUp, SmallGap (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. GreenCoins: the crystal floats among the stacks of coins, seen from the open side
+2. ForEverUp: the crystal is in the open well; you can fly down it, or between the ramps
+3. SmallGap: the crystal is in the gap, among the grains that have just spilled
+
 ## 🔴 GlowInACan, TownBelow, SixBySix (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

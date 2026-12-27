@@ -6212,6 +6212,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 4d1e063252e56af7a43e709fe25aad0a, type: 2}
     - {fileID: 11400000, guid: 0d367906a5b802d07f66b4c09c5b6716, type: 2}
     - {fileID: 11400000, guid: 6ff54172fdcd3441caa5688dfc8c3903, type: 2}
+  - Name: GreenCoins
+    ElementConfigs:
+    - {fileID: 11400000, guid: 48e1bdeee620a90c626a223bacd598c5, type: 2}
+    - {fileID: 11400000, guid: 0604d95a5ce58e5227c9a2be74507aed, type: 2}
+    - {fileID: 11400000, guid: cae0d45b7717d68a8b9f6cd1b5251b7a, type: 2}
+    - {fileID: 11400000, guid: c06e41f597f6b45b0144a934e795d3f7, type: 2}
+  - Name: ForEverUp
+    ElementConfigs:
+    - {fileID: 11400000, guid: a96887eedd64791320c63a70fde49f16, type: 2}
+    - {fileID: 11400000, guid: ea5a44400e3ad6a02ac99fdfc6c01411, type: 2}
+    - {fileID: 11400000, guid: 35ae4c2d114b3118f87297221a25a439, type: 2}
+    - {fileID: 11400000, guid: a8b28c2d6a02d7e2902a626ac2dfb0f6, type: 2}
+  - Name: SmallGap
+    ElementConfigs:
+    - {fileID: 11400000, guid: 6498765992d9d9360f821c8450a0f372, type: 2}
+    - {fileID: 11400000, guid: 034926409f7a0b657397ded88fbdf21c, type: 2}
+    - {fileID: 11400000, guid: be5e020054a3c76ee12b63ab7ec3880d, type: 2}
+    - {fileID: 11400000, guid: 6b77a14d68ac3ad6b319baf7239ebe12, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8315,6 +8333,12 @@ MonoBehaviour:
     Description: "Nobody drew the plans. Nobody has ever got lost. Each element is its own plant."
   - Species: SixBySix
     Description: "The reason a snowflake never has five arms. Each element is its own plant."
+  - Species: GreenCoins
+    Description: "The only bank that pays in sugar. Each element is its own plant."
+  - Species: ForEverUp
+    Description: "The view from the top is of more ramp. Each element is its own plant."
+  - Species: SmallGap
+    Description: "Every thought you have had jumped this. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
