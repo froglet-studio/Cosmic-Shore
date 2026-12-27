@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got the Shop On Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got the Shop On
+  Description: He is a man, and he is selling brooms. And he has got all of them. He has got brooms sticking out of his back like a peacock, and he has got feather dusters, pink ones, in a big ball, and there are sieves on his elbows, and buckets, and there are baskets inside of baskets, and a mop. And in the middle of it there are two feet, and they are going along. And you can hear him before you can see him. He has got a song. It is only got one word in it. And I said, how does he get on the bus? And my auntie said, he does not. He walks it. And he comes on Fridays, and he starts at the top of the hill in the morning, when he is as wide as the road, and the cars have to wait. And he gets thinner. Everybody has a bit off him. By the time that he gets to the bottom he is only a man with a stool. And then he sits on it. And my auntie always gets the thing that is on the bottom, that is holding everything up, and he is quite cross, and he has to put it all down. And she gives him a cup of tea. And she has got nine brooms. They are all in the cupboard. I said, why have you got nine? And she said, he was tired.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5bad7a374339172558016591cd5256d6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7dd2b05174d7036cf1bd7a91d430e663, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63123d7e0652f5c6d19be427b673451e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 31713200
+    RestlessExitVolume: 31710000
+    FrenzyEnterVolume: 31759600
+    FrenzyExitVolume: 31750000
