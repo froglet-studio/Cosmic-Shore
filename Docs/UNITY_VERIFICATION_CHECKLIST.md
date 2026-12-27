@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 In, Out, Mind the Whale, It Can Go When It Has Said Sorry, You Would Not Believe the State of It, It Is Much Higher From Up Here, I Can Never Reach That Bit, The Little One Wants Another Verse (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "In, Out, Mind the Whale, It Can Go When It Has Said Sorry, You Would Not Believe the State of It, It Is Much Higher From Up Here, I Can Never Reach That Bit, The Little One Wants Another Verse". Never run in Unity. Toy Box, Cell Selector.
+
+1. **In, Out, Mind the Whale**: Come in over the oars when they are up, and out again before they are down.
+2. **It Can Go When It Has Said Sorry**: Follow the end of it in through the door, and go and look at what it has had to write.
+3. **You Would Not Believe the State of It**: Go up the ladder and out through the clean bit. There is nothing there. That is the whole idea.
+4. **It Is Much Higher From Up Here**: Come along the board behind it, and drop off the end before it does.
+5. **I Can Never Reach That Bit**: Fly up the legs with the camels, over the back, and round the front of its glasses.
+6. **The Little One Wants Another Verse**: Go quietly between the masts, under the moon on the hook, and out over the pillows.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Arms Out, and Do Not Look Down, He Does Leave One On for the Ships, It Is Only the Post Office to Go, It Was Like That When I Got There, Everybody Duck, There Is Always Some Behind the Station (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Arms Out, and Do Not Look Down, He Does Leave One On for the Ships, It Is Only the Post Office to Go, It Was Like That When I Got There, Everybody Duck, There Is Always Some Behind the Station". Never run in Unity. Toy Box, Cell Selector.

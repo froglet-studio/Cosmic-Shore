@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**In, Out, Mind the Whale, It Can Go When It Has Said Sorry, You Would Not Believe the State of It, It Is Much Higher From Up Here, I Can Never Reach That Bit, The Little One Wants Another Verse** (2026-12-25), six cells:
+
+- **In, Out, Mind the Whale**: Twenty hills are rowing a mountain. The little one at the back has the megaphone. In, out, mind the whale. They have been going round in a circle since the second one lost its oar.
+- **It Can Go When It Has Said Sorry**: One of the shadows would not lie down when it was told. It has been kept in. It is sitting at a desk made for a much smaller shadow, and the sun is outside waiting to walk it home.
+- **You Would Not Believe the State of It**: He has got the ladder up against the sky. You would not believe the state of it. Where he has been already it is so clear that a gull has walked into it.
+- **It Is Much Higher From Up Here**: A cliff is standing at the end of the board with its toes over the edge. All of the sea has moved back a bit. The other cliffs are counting to three again.
+- **I Can Never Reach That Bit**: The desert has got to the bit in the middle of its back. A camel train is doing it, with a very big tube. It says that it is cold.
+- **The Little One Wants Another Verse**: They are all in for the night, with a quilt right up to their masts. The crane is doing the song. It only knows the one. The little one wants another verse, and the tide has nodded off already.
+
 **Arms Out, and Do Not Look Down, He Does Leave One On for the Ships, It Is Only the Post Office to Go, It Was Like That When I Got There, Everybody Duck, There Is Always Some Behind the Station** (2026-12-25), six cells:
 
 - **Arms Out, and Do Not Look Down**: The flakes are learning to fall. There is a tower, and a ladder, and an instructor with a megaphone. Arms out, and do not look down. The rain is watching from the side and being rude.
