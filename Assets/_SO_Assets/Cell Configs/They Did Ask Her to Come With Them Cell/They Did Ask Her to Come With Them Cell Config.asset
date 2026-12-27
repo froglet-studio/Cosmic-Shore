@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Did Ask Her to Come With Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Did Ask Her to Come With Them
+  Description: Three kings knocked on her door, and they had got camels. And they said, we are looking for a baby, do you know the way. And she said, no, but come in and have some soup. And she had the cleanest house in the whole village. And in the morning they said, why do you not come with us. And she looked at the floor. And she said, I have got all this to do. And off they went. And she swept. And about teatime she thought, oh. So she got her basket and she put some cakes in it and a few toys, and she got her broom, and she ran. And she could see the star but she could not see them. And she never caught them up. So now she goes to every house, just in case it is that one. And she comes down the chimney, and she fills up all of the socks, and if you have been bad it is coal. But it is only sugar really, it is black sugar. And before she goes she sweeps your floor. And you have to leave her a glass of wine and a bit of sausage. And she has got soot all over her. And she has got a hole in her shoe.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 75f823e850dcc93ccf9a1fe66e819eac, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b92cbd7741e2bcbb7af9bfe5353b43c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7a073fd30e854a9e61901fc0a87a3f43, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3f9eb42b56c7bb5449780f961d16bb81, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f046402cf4ae9c85f730e339428909b3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 35631200
+    RestlessExitVolume: 35628000
+    FrenzyEnterVolume: 35678600
+    FrenzyExitVolume: 35669000

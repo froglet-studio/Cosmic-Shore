@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Was a Piece of Carpet Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 7b39ba1ca1febf52eefb11c6f76a4bb2, type: 2}
+  - {fileID: 11400000, guid: 55bf3d8467412b5a6cee6a64dfbe7e90, type: 2}
+  - {fileID: 11400000, guid: 3362e8d949205b4e52995f86b61b70c0, type: 2}
+  - {fileID: 11400000, guid: 0c626538494bab3ceb3ea1abf3e87aa8, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 0a51f5ace9e77753578ffe3bc6ece54a, type: 2}
+  - {fileID: 11400000, guid: 38e2e27838c11efe85ba93bc7f3b5e40, type: 2}
+  - {fileID: 11400000, guid: 80fa76bc4562b4459aecee134147e774, type: 2}
+  - {fileID: 11400000, guid: 034eea55df65515ae6f29b9d400eeee4, type: 2}

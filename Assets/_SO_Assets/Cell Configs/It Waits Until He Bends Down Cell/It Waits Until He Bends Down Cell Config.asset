@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Waits Until He Bends Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Waits Until He Bends Down
+  Description: The core is the hat. It has come off, and it has gone on ahead. It was a gift. It rolled as far as the bank, and it lay down on its side, and it waited for him. He walked up to it as if he was thinking about something else. He bent down, and it got up. It went across the road with the green man. It has looked in at the butcher's. People have put a foot out for it, and it goes round the foot, and it lifts itself a little as it goes past the ladies. He is laughing, to show that he does not mind. He has been laughing since the post office. All of the others have come out now, off the pegs and off the heads, there is a bowler, and a thing with a feather, and a school cap from 1961, and they are all going the same way. There is a hill down to the sea. Nobody has ever got one back after the chip shop. It waves, he says. It has got no arms, but it waves.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 09a57da9f84a080d8dd64e2760d0ac60, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 9f961114f734a94b134f5561c2270b58, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b79a2cf63cbc04ecf988d11203c16052, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a3efa3250a5ab958ea57b12152591ae0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 89981200
+    RestlessExitVolume: 89978000
+    FrenzyEnterVolume: 90034600
+    FrenzyExitVolume: 90025000

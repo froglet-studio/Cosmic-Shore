@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Rise at Four Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Rise at Four
+  Description: They have been asleep since midnight in their tins, with a cloth over them, and now they are getting up. You cannot hurry them. The core is the oven, and it has been lit since three, and they think that it is the sun. Most of them are up as far as the elbows. The cottage loaf has got her hair done already. The long French ones are out on the floor doing their exercises, one two, one two, touch your toes, and one of them has touched her toes and cannot get back up. There is a plait who has to be done again every morning because she will sleep on it. The baker goes round with the lamp and says good morning to every one of them by name. There are two hundred and six. The big brown farmhouse at the end of the row has pulled the cloth back over his head. He says that he is a slow riser. He has said it every morning for eleven years, and the baker has laughed every time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f7d5dd9a0eec0e387c622fcb3ba3520e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e7cce8ece99ea366a54422f51bd3dc07, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 74224200
+    RestlessExitVolume: 74221000
+    FrenzyEnterVolume: 74278600
+    FrenzyExitVolume: 74269000

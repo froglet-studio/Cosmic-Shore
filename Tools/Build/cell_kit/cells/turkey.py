@@ -16,7 +16,7 @@ KEY = "turkey"
 SEED = 1237
 NAME = "He Has Been Practising"
 DESCRIPTION = "First the tail goes up, and then the wings go down until the ends scrape, and then he holds his breath and everything else gets bigger. His head changes colour while you look at it. The thing over his nose fills up and hangs down past his bill like a sock, and he cannot see round it. He turns slowly on the spot so that everybody gets a side. There is nobody there. Come in low between his feet, up the front of him, round his face, over the top of the fan where the light comes through the feathers, and down his back."
-PARTS = {"nucleus": "Cone", "membrane": "Roots", "cytoplasm": ("Feather", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peacock", "membrane": "Roots", "cytoplasm": ("Feather", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living turkey in a clearing in a wood",
     "today": "a creature is the size it is",

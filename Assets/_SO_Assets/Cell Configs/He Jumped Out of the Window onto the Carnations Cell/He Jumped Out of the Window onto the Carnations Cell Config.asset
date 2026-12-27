@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Jumped Out of the Window onto the Carnations Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Jumped Out of the Window onto the Carnations
+  Description: They are getting married today and he is on the floor with a ruler, and he is seeing if the bed will fit. And she is trying a hat on. And there is a boy who loves everybody. He loves the maid and the countess and the gardener's girl, all of them, he can not help it. And he came in to say so, and then the count was coming, so he got behind the chair. And the count sat down in it, and he said some things that he should not. And then somebody else was coming, so the count got behind the chair. And the boy went round the front and he got in it, and she put a frock over him. And then the count got so cross that he came out. And he said, I found that boy yesterday, he was under a tablecloth, I just lifted it up, like this. And he lifted it up. And later on the boy got shut in a cupboard, and he jumped out of the window. And the gardener came in with a pot, and he said, somebody has landed on my carnations. And it went on like that all day. And there was a pin. And in the garden in the dark they had all got each other's coats on. And the count went down on his knees in front of everybody. And he said sorry. And she said, all right then.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1fa9418fda2861933e7c473de0e4c6dc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 689fb064e5e709a5e14fc2082a7dd098, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 58187383adc28a0089b20e2cbd304838, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c98ea67c62c9c753115b779a00561488, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dcc9fc9bdaf7258fc8cc7e33ba45cb9f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 68101200
+    RestlessExitVolume: 68098000
+    FrenzyEnterVolume: 68147600
+    FrenzyExitVolume: 68138000

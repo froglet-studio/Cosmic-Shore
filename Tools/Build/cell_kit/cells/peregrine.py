@@ -16,7 +16,7 @@ KEY = "peregrine"
 SEED = 1231
 NAME = "Do Not Look Up"
 DESCRIPTION = "It goes up until it is a dot, and picks one, and turns over, and shuts its wings, and falls. It does not flap. It makes itself into the shape of a drop and goes on getting faster until it is doing two hundred miles an hour, with a small bone in each nostril to stop the wind blowing it up like a paper bag. The pigeon will hear about it afterwards. Come up from under the core and meet it, round one shoulder, up its back between the wings, off the end of its tail, and turn over, and come down the way it did."
-PARTS = {"nucleus": "Armillary", "membrane": "Geese", "cytoplasm": ("Feather", "streams"), "sky": "Pleats"}
+PARTS = {"nucleus": "Plumes", "membrane": "Geese", "cytoplasm": ("Raceday", "streams"), "sky": "Pleats"}
 ORIGIN = {
     "maker": "a living peregrine over a cliff",
     "today": "a creature flies by pushing",

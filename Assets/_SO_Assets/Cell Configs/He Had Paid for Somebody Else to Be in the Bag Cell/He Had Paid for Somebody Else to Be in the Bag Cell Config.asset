@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Paid for Somebody Else to Be in the Bag Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Paid for Somebody Else to Be in the Bag
+  Description: He has got a hump, and his job is to be funny. And the duke goes after everybody's wife, and he helps him, and he laughs at the husbands. And there was a dad, and he came in shouting about his girl, and he laughed at him as well. And the dad said, I curse you. And he went home and he could not stop thinking about it. And he has got a daughter. And nobody knows. She is only allowed out for church. And they thought that she was his girlfriend, so they came at night, and they had masks on, and they put a mask on him as well, and they told him to hold the ladder. And he held it. And it was his own house. And so he found a man with a very long sword who does it for money, and he said, do the duke, and put him in a sack, and I will come at midnight. And there was a storm. And he got the sack, and it was heavy, and he put his foot on it. And he was going to roll it in the river. And then he heard somebody singing. It was a long way off. And it was the duke. It was that song about how you can not trust a lady. And he thought, then who have I got.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 99f8657176ce62c10e1befbdf08b11cb, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 806fc4b09e08bf986ddb291b7a44f1dc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d4fc33e9982911aa315399feb631e820, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 61770200
+    RestlessExitVolume: 61767000
+    FrenzyEnterVolume: 61816600
+    FrenzyExitVolume: 61807000

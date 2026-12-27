@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Does Each One in Turn Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: b4d8a1ad5cf2e05ada355b21e27e2ecd, type: 2}
+  - {fileID: 11400000, guid: d69273314f0d39711453a1257de4e39c, type: 2}
+  - {fileID: 11400000, guid: c172f9fe28908bb4529c354f7d89f037, type: 2}
+  - {fileID: 11400000, guid: 34dafc85e44dc16f38329e740d128858, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 76c3cdad32c27ed206e5ff933504d885, type: 2}
+  - {fileID: 11400000, guid: e9cd5e24a37dca338302c40167224d61, type: 2}
+  - {fileID: 11400000, guid: 4d7376de5b40e0ac010af6304f0e8429, type: 2}
+  - {fileID: 11400000, guid: ebbf216d43356daef05f1104a5fdf7c8, type: 2}

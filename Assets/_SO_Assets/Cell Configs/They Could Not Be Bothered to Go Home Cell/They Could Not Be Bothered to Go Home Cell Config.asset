@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Could Not Be Bothered to Go Home Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Could Not Be Bothered to Go Home
+  Description: He went out in July and he didn't go back. They don't, the boys, there's nothing for them to do there. He's got no basket on his legs and he's got no sting, he just goes from one flower to the next one all day and has a drink, and he looks for a girl, and it gets to about seven and it's getting cold, and he thinks, well, this one'll do. So he gets in. And there's somebody in there already, and he gets in next to him. They hold on with their feet. You can come out in the morning with a cup of tea and there's a row of small furry bottoms sticking out of the hollyhock with the dew on them. You can stroke one. He'll put a leg up. That's him saying not yet. He can't start until he's warm, he's got to shiver first. He'll be ten minutes. It's the only thing he's got on today, and he isn't late.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a8542cd46bb4729a3155c4117ad60be4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4ed92f2de36766cf60769526c1038abc, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cc169e421e0021a00672e42f4463b2d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7b28d793ef09a179c35dcaecd9ee3be5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 29159200
+    RestlessExitVolume: 29156000
+    FrenzyEnterVolume: 29207600
+    FrenzyExitVolume: 29198000

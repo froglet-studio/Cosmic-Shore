@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Twice as Fast Now Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Twice as Fast Now
+  Description: A rat had its front legs in the winter, while it was asleep. It was ninety. The vet didn't know what to say. It was going to be a hundred pounds, or it was going to be thousands, and there was a son who did model aeroplanes, and he had a look in his box. So it's got wheels now, two of them, with tyres, stuck on underneath with something very strong. It thought about it for a day. Then it pushed off with the back, and it went right across the kitchen. It's never been so quick. It goes twice as fast as the other tortoises. You've got to mind it on the slope. If they wear out then there's another pair, and the vet says there's nothing the matter with it and it might go on for another fifty years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 93864a45af71e6b691f9cfd0c6e14cce, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d7fdd4e20141fad9c40b1149453f54a7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5d66896a85326999fb314fc974e650d6, type: 3}
+  Sky: {fileID: 2100000, guid: 6ed987d91ee85494aa41556671fe7f4f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 994cf2bd1b36c62caf7789d7daea7604, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4f1604565ceb80946ddb99ab3b25aa57, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 29800200
+    RestlessExitVolume: 29797000
+    FrenzyEnterVolume: 29847600
+    FrenzyExitVolume: 29838000

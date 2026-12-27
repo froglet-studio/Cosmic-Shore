@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Going On Since Two Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Going On Since Two
+  Description: You think it's a dog. It's very cross, it's just the one bark, and you lie there and you count, and it does it again. You think somebody'll let it in in a minute. And at ten to three you get up and you look out, and there isn't a dog. There's a thing like a pig on tiptoe standing in the tulips. It's got little horns and a tusk on each side, and lines down its face as if it'd been worrying, and it's looking at the shed, and it barks. It's not at anybody. It thought there was something, at about two, and it's telling it that it's been seen. They came over for a duke, in nineteen hundred, there was a wall round them. And in the morning it's gone, and so have all the tulips, every one, right down, and there's forty little stalks, and next door say they never heard a thing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a8542cd46bb4729a3155c4117ad60be4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4ed92f2de36766cf60769526c1038abc, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 522db596c641f20531cc58b0832e8b3b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 38d16a94c57602aabb312a4972378ab0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 25959200
+    RestlessExitVolume: 25956000
+    FrenzyEnterVolume: 26009600
+    FrenzyExitVolume: 26000000

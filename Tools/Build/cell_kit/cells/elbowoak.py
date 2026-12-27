@@ -217,7 +217,7 @@ SHOTS = {
     "above": {"pos": P(300, 860, 640).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(380, -330, 1010).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Antlers", "membrane": "Drizzle", "cytoplasm": ("Spore", "clumps"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Octopus", "membrane": "Drizzle", "cytoplasm": ("Joinery", "clumps"), "sky": "Lanterns"}
 FLORA = [
     {"species": "MossBeard", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Magnolia", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

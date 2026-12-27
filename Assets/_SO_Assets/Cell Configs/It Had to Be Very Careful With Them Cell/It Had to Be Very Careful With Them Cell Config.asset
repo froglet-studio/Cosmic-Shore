@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had to Be Very Careful With Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had to Be Very Careful With Them
+  Description: You'd think that with teeth like that it would just bite things. It couldn't. They're as thin as a bread knife and nearly as long, and if it hit a bone, or if somebody wriggled, they snapped, and it only ever got the one pair. So it had to be done properly. It got hold of its dinner with its arms, which were like a bear's, and sat on it till it had quite finished moving, and then it opened its mouth nearly twice as wide as a lion can, and thought. It couldn't manage anything small. It couldn't pick anything up off a plate. It must have dribbled a good deal.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 142395c2e6a958a64483cd62638e7a8c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8aac584ed2875b22257be6cc46c6e91a, type: 3}
+  Sky: {fileID: 2100000, guid: 4c3c3cb57c46b8548bf283ca17bbc44e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a753c7a95f64579c0cedbd8681685ce2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 46c56e8c757a7e0dce06f2cc48333d4a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 17682200
+    RestlessExitVolume: 17679000
+    FrenzyEnterVolume: 17731600
+    FrenzyExitVolume: 17722000

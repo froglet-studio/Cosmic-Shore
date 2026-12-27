@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Biscuit Wrapper Under It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Biscuit Wrapper Under It
+  Description: They were moving a heap of stones. Somebody put a hand in and felt something flat, and it was a piano. Well, it is four and a half thousand feet up, and there is no road. They took off a few more stones, and it was still a piano. There was a biscuit wrapper under it, and on the wrapper it said to eat them before December 1986, so it had been there for about twenty years. It was in the newspapers. Then a man in Dundee rang up. He said that yes, that was them, they were in the removal business, and there were twenty three of them, and they had carried it up for a hospital. They had thought that if you can get a piano down the stairs of a tenement then you can get it up a mountain. They had played some tunes on the top. It had been a lovely day, and nobody had thought about the way down. So they had put it somewhere safe. The core is the heap of stones, with the front of the piano showing. It is a bit out of tune.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 450e147e614ad29c87d8c9f19e670e75, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c8000cfa9587d9c4768a60cdbd14363c, type: 3}
+  Sky: {fileID: 2100000, guid: 185e3cb9b0b24d7275212c15724f5fdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5c473241c4ac6e9c4c39c8bc2bb3928e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 351e37fbec9e19b480e6df6054ae0b74, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 73494200
+    RestlessExitVolume: 73491000
+    FrenzyEnterVolume: 73561600
+    FrenzyExitVolume: 73552000

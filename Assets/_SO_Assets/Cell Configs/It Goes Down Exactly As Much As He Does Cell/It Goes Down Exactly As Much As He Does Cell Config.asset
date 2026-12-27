@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Goes Down Exactly As Much As He Does Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Goes Down Exactly As Much As He Does
+  Description: He is standing in it. It is up to his chin. And he is so thirsty, and he bends down, and it goes down. It goes all of the way to the mud. And he stands up and it comes back. And there is a tree and it is hanging right over him, and it has got pears on, and apples and figs and the shiny ones. And he puts his hand up and the wind comes and it puts them just there. It is always just there. It is never a long way. If it was a long way then you would stop. And he had been their friend, they used to have him round for dinner. And he took some home in his pockets to show people. And he did something worse as well, but my teacher said to look at that when I am older, and I looked, and she was right. And it is where the word is from, when somebody says do not tantalise the dog. And my grandad had a box, it was wood and it had three bottles in, and you could see them and you could not get them out, there was a bar across and it was locked. And that is called one as well! It is so that people did not have a drink when you were out. And nobody has got the key. And he is allowed it now, he is ninety, he can have what he likes. And we have still never got it open. He said, leave it. He said, it is the only one that I have still got that I am looking forward to.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3705914d53e1e5c944daa6f867221051, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 30a506f2dc29f07a49a579803a1fbc3a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 59837f05baae3d727d9dc078efa38c6d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 49830200
+    RestlessExitVolume: 49827000
+    FrenzyEnterVolume: 49876600
+    FrenzyExitVolume: 49867000

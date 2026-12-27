@@ -357,7 +357,7 @@ SHOTS = {
     "town": look(at(0.0, -1.22, 560), at(0.0, -0.40, 560), 104, at(0, -0.8)),
     "far": look(UP * 760 + S2 * 700 - S1 * 420, UP * 300, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Rails", "cytoplasm": ("Drop", "streams"), "sky": "Stormfront"}
+PARTS = {"nucleus": "Viaducts", "membrane": "Compasses", "cytoplasm": ("Overboard", "streams"), "sky": "Heavysea"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

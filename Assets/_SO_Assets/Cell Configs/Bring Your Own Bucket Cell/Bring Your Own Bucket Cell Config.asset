@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Bring Your Own Bucket Cell Config
+  m_EditorClassIdentifier:
+  CellName: Bring Your Own Bucket
+  Description: The core is a small sun. It is an old one, and it was put down here out of the way. Nobody had thought about it for years, and then a man fell in, and he came home very brown. They sell it by the bucket now. There is a road, and it goes round and round, and it takes the mules the whole of the morning to get down. Everybody goes down in a coat and comes up with the coat over one arm. You must bring your own bucket. You must not stop on the corner to look in it. People have it on the step in February, and it does the tomatoes, and there is a lady at number six who has half a cup in her bed. The man who weighs it has not seen his own shadow for years. It has got tired of waiting, and it goes about by itself.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e19fd092d41bcc05ad871fffc95c495f, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 188c3a30eb90f8fe64d1dfaec15615d1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 98618a69acfe87b4c2fc1a5dca2b4330, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 134783200
+    RestlessExitVolume: 134780000
+    FrenzyEnterVolume: 134837600
+    FrenzyExitVolume: 134828000

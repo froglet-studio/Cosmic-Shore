@@ -146,7 +146,7 @@ SHOTS = {
     "between": beside(3, 0.4, 150, 420),
     "low": beside(6, 0.3, 120, 600),
 }
-PARTS = {"nucleus": "Castle", "cytoplasm": ("Splinter", "pillars"), "sky": "Redwoods"}
+PARTS = {"nucleus": "Minehead", "cytoplasm": ("Splinter", "pillars"), "sky": "Redwoods"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 9, "cap": 12, "sites": W.WATER, "scale": 1.2},
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.7},

@@ -16,7 +16,7 @@ KEY = "moultcrab"
 SEED = 1227
 NAME = "That Used to Be Me"
 DESCRIPTION = "A crab cannot grow, because it is wearing its bones, so once a year it undoes itself along the back and climbs out. All of it comes out, every leg out of every leg, and the eyes out of the eyes, and what is left behind is a whole crab with nobody in it. For a day or two the new one is as soft as butter, and it stands about swelling up and hoping that nobody has noticed. Come in under the lid where the old one is open, round the core, down the inside of an empty leg, and up over the top to meet the owner."
-PARTS = {"nucleus": "Druse", "membrane": "Cilia", "cytoplasm": ("Bubbles", "streams"), "sky": "Colony"}
+PARTS = {"nucleus": "Hermitcrab", "membrane": "Kelpforest", "cytoplasm": ("Rockpool", "streams"), "sky": "Colony"}
 ORIGIN = {
     "maker": "a living crab, a day out of its shell",
     "today": "a creature gets bigger",

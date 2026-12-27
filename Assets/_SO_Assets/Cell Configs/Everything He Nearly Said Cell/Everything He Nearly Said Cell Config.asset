@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everything He Nearly Said Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everything He Nearly Said
+  Description: It is a waste paper basket. He has been at it since supper. He knows what he wants to say, and he has known it for two years, and every time he writes it down it comes out about the weather. The core is the best one. It had only three words on it, and they were the right three, and he looked at them for a minute, and he went red, and he screwed it up. It is under all the others now. There is one about how the days are getting longer. There is one that only says Dear, and a blot. There is an apple core, and a pen that has stopped. A mouse lives behind the desk, and she comes in for the crumbs, and she can read. She has read all of them, and she has got the best one flat again. She has sat on it. It is not far. It is the house across the road, the one with the blue door, and there has been a light on over there all night too.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e5e43cc8fac2d36b5ec00bbfdce1a8bc, type: 3}
+  Sky: {fileID: 2100000, guid: 151f31c9e74582ce166dd36f314ec4fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0f9de4a92d470896a264f361375ffff7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f475c11f09fb7af76c3da20ee42831d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 43361200
+    RestlessExitVolume: 43358000
+    FrenzyEnterVolume: 43414600
+    FrenzyExitVolume: 43405000

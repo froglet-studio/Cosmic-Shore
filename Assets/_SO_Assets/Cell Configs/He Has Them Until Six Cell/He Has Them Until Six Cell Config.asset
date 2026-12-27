@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Them Until Six Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Them Until Six
+  Description: There are always two. They weigh a quarter of what she does, it's as if you'd had a pair of eight year olds, so she hands them over. He's got one on each side with a fist in his hair. He carries them all day, up and down, along the thin bits, over the gaps, and he can't put them down because there's nowhere that is down. He gives them back at mealtimes. They're sticky. They have a good look at whatever he's eating and then they've got it. He puts on weight before they're born, he does it to be ready, and he has lost it all again by the second week. He's a very small person with an enormous amount of hair, and he looks at you as if you'd said that he was babysitting.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1be42e65437840fb848fd86b476c9bea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a88d3ca6e51a30154c4e4fc76f54d6fa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c0da82477dea05365228232229953bdf, type: 3}
+  Sky: {fileID: 2100000, guid: 5d5be448016dd989ad0e97a995520b16, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c96ae9c34e1977c4bac62b6eb63bead4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 61a86327191184d539b7b601989e7db8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 17000
+    FrenzyExit: 16400
+    RestlessEnterVolume: 29400200
+    RestlessExitVolume: 29397000
+    FrenzyEnterVolume: 29448600
+    FrenzyExitVolume: 29439000

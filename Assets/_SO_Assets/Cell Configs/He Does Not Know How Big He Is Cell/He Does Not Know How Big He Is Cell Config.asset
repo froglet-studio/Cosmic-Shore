@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Does Not Know How Big He Is Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Does Not Know How Big He Is
+  Description: He was allowed on it when he was a puppy. He fitted under one arm. Nobody's told him since, and he's eleven stone. It's a two-seater. He gets up on it one half at a time, and he goes round, he goes round again, and then he lets go of everything and it all comes down at once and the end lifts off the floor. And then he turns over. He's got one leg against the wall and one over the back and his head's hanging down off the end with his ears on the carpet and all his lips have gone the wrong way, so that you can see his teeth, as if somebody'd told him something. He's running. He's after something, his feet are going. You could ask him to move. People do ask him, and he opens one eye, and he sighs, it goes on for about a minute. So there's three of you sat on the floor.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ab21a891e8cf4198a7ba239ddfd68f0a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a2d3412296d2ccc6eb36e71f8491660e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: beb194675d52c6daad289e7144cadb55, type: 3}
+  Sky: {fileID: 2100000, guid: 16f17e6695e3e536b927054edea68f44, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 38c323d421d1eff5d2d3220789ab9676, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c16c736986088ac574a4808c0f95f53c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11900
+    RestlessExit: 11700
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 22880200
+    RestlessExitVolume: 22877000
+    FrenzyEnterVolume: 22931600
+    FrenzyExitVolume: 22922000

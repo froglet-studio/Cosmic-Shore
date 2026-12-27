@@ -130,7 +130,7 @@ SHOTS = {
     "up": {"pos": (D0 * 520 + Y0 * 210 - X0 * 60).tolist(), "target": (D0 * 940).tolist(), "fov": 96},
     "wood": {"pos": (D0 * 800 - X0 * 520).tolist(), "target": (D0 * 700 + Y0 * 60).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Grove", "membrane": "Drizzle", "cytoplasm": ("Leaf", "pillars"), "sky": "Redwoods"}
+PARTS = {"nucleus": "Easel", "membrane": "Weatherworks", "cytoplasm": ("Leaf", "pillars"), "sky": "Redwoods"}
 FLORA = [
     {"species": "Orchid", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.7},
     {"species": "BirdOfParadise", "element": "Charge", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},

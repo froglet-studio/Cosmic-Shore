@@ -16,7 +16,7 @@ KEY = "cookiecutter"
 SEED = 1249
 NAME = "One Round Bite"
 DESCRIPTION = "It is as long as your arm and it has a go at everything. Whales, tunny, great white sharks and once a submarine. It hangs in the dark with its belly lit up green, all but one collar, and that dark collar looks like some small fish. When something large comes up to eat the small fish, it puts its lips on the large thing's side, shuts its teeth and spins. It comes away with one perfect round plug like a scoop of ice cream, and here it goes with it. Come up along the whale between the old scars, out through the new hole, and all the way round the shark while it chews."
-PARTS = {"nucleus": "Agate", "membrane": "Cilia", "cytoplasm": ("Krill", "even"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Longship", "membrane": "Fathoms", "cytoplasm": ("Krill", "even"), "sky": "Upwelling"}
 ORIGIN = {
     "maker": "a living cookiecutter shark, and a living whale going by",
     "today": "a creature eats another creature whole",

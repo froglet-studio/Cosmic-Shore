@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Very Shy Before Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Very Shy Before
+  Description: It is a grasshopper. It's green, and it lives by itself, and if it sees another one it goes the other way. It's shy. Then there is a dry year and they all end up on the same bit of grass, and somebody bumps into the back of its leg, and says sorry. And again. When that's happened about every ten seconds for a couple of hours it stops minding. It starts to like it. It turns yellow and black and its brain gets bigger, and it goes and finds some more, and now there are forty thousand million of them and they're over Kenya. It's the same grasshopper. It would tell you that it has always been very sociable.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 435fee683185892a3591d2f12cfc88b3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2523329527e075184ba4f008a1f339ed, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 11cdbba4e66d2183af12380ec2a15304, type: 3}
+  Sky: {fileID: 2100000, guid: c2b794ecd472d7b847f2a40c71dcc8d4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 394e47a1a2967adb234dcda1a46925ab, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 13ab6d8f4a13b95b0e6c2a0187558767, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 35167200
+    RestlessExitVolume: 35164000
+    FrenzyEnterVolume: 35216600
+    FrenzyExitVolume: 35207000

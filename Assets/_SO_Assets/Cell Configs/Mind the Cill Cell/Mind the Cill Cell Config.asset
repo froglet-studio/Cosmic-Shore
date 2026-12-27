@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mind the Cill Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mind the Cill
+  Description: You go in at the bottom and you come out at the top. That is all that there is to it. The core is the front end of the Marigold. She is sixty feet long and she is seven feet wide, and so is the lock. She has got roses on her, and she has got a castle on her that nobody has ever been to. The walls are green, and they go up a long way, and there is a very small piece of sky. Mrs Tapp is on the lock gate with her back against the beam, and she has shouted that she is letting it in. The gates have always leaked. There is a fern in them. On the roof there are seven pots, and a watering can, and Nelson. He is a small brown dog and he is in charge. He is barking at the water, and it is coming up. He has done this at four thousand locks, and it has worked on every one of them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e963ebe3087eb22a00fe49181dd80262, type: 3}
+  Sky: {fileID: 2100000, guid: d556a0fbedfd364c8faa86e7f24647aa, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3c7fe3312b10d7d43e019535a1797fd5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 21aac73099c1b7628e5721702db3920b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 154019200
+    RestlessExitVolume: 154016000
+    FrenzyEnterVolume: 154071600
+    FrenzyExitVolume: 154062000

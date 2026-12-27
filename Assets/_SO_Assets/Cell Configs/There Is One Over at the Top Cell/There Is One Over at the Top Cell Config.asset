@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is One Over at the Top Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is One Over at the Top
+  Description: The core is the coat. He has done it up himself. He began at the bottom, as you should, and he went up one at a time, and he did not look, and now he has got to the top, and there is a button with nowhere to go. There is one ear in the collar. One side of him is lower than the other side, like a boat that is loading. He has had a look and he thinks that it is the coat. They must have put one on too many. Down the hill there are a great many holes, each with somebody standing by it, and every one of them is waiting for the button from next door. Nobody is going to move first. It would only take one. He could begin again, says his mother, from the car. He walks down to it on a slant. It is quite comfortable, he says, once you have got your head on one side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66a340bb0d838f5e7532ebfdc906e2e2, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 702304cdd731ce8a9b96a4575220f2ac, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 96519c3fb495176d14302d9038a28042, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 81486200
+    RestlessExitVolume: 81483000
+    FrenzyEnterVolume: 81539600
+    FrenzyExitVolume: 81530000

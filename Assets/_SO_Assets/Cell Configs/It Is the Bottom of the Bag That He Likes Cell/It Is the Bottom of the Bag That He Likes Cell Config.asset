@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Bottom of the Bag That He Likes Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Bottom of the Bag That He Likes
+  Description: It is oats, with a bit of bran, and he has got to about half way. It is dark, and it is warm, and it smells of him. He breathes out and everything goes up in the air, and he breathes in and most of it comes down again. The core is his nose. It is the softest thing there is. He can pick up one oat with it, and leave the one next to it if there is something wrong with that one. There is a carrot down here. He knows. He has known since breakfast, and he is going round it. There is a sugar lump that a girl put in when nobody was looking. There is a mouse as well, who got in for the bran and has been in here since Pimlico, and every time the nose comes down she goes round to the other side. She has got a system. He knows about her too. He has pushed four oats over to her corner, and he has not said anything about it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f238f70d08ef733d73139a7b265b4dbe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c6758f24b905c64172beef9a59bb3eb1, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aeda7ad5388663122455553d4eb9de9f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 64c27d63414108bc35a5e852f2d8065e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 27300
+    FrenzyExit: 26700
+    RestlessEnterVolume: 59689200
+    RestlessExitVolume: 59686000
+    FrenzyEnterVolume: 59741600
+    FrenzyExitVolume: 59732000

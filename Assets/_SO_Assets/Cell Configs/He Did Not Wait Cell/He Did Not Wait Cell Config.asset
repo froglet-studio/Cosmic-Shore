@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Not Wait Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Not Wait
+  Description: The core is the first bite. They told him. She said it, and the girl who brought it said it, and it is written on the box, and he said that he would give it a minute, and he gave it four seconds. It cannot go down. It cannot come out, there is company. So it is going round. It has been over on the left, and it has been over on the right, and wherever it goes they all lift up their feet. The door is open as far as it goes, and there is a wind blowing in and out, and it sounds like a small dog. The brigade is here. They have got a hose, and a bucket, and four of them have got hold of a tea towel. He is nodding at somebody. He has got water in both of his eyes. Is it nice, she says. It will be fine in a minute, and he will not be able to taste anything until Tuesday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1d2c483ee1e8a80c04134e93551b2236, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ea37de4edd6970ca6490f348a2f0f2bd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 14f6b1d9249c3593aec4b2a2c71ff064, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 224496200
+    RestlessExitVolume: 224493000
+    FrenzyEnterVolume: 224558600
+    FrenzyExitVolume: 224549000

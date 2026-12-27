@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Not Allowed Past the Middle Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Not Allowed Past the Middle
+  Description: He should have gone home at six. But it was market day and his friend was there and there was a fire and the ale was very nice. And his wife had said, you will come to a bad end. So he came home at midnight, and it was raining sideways. And the old church had all of its lights on. And he thought, that is funny, that has not got a roof. So he had a look in at the window. And it was full of witches, and they were dancing, and somebody with horns was doing the bagpipes. And he should have kept quiet. And he did keep quiet, for a good long while. But there was a young one and her shirt was much too short, and she did a very good jump, and he shouted out, well done. And all of the lights went off. And they came out like bees. And his horse did not wait to be told. And everybody knows that a witch can not go over water, so all you have to do is get to the middle of the bridge. And the horse knew that as well. And she was a good old horse, and she went for the middle with everything that she had, and the young one jumped, and she got hold of the tail. And the front of the horse got over. And all of the rest of the horse got over. And that is why she looks like that, and please do not ask him about it in front of his wife.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 524b1035ae979ec5ba0da23dffe2d37b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 162292a93278dd1498c8e3e7fdcc88b0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3ce7c9c82ea870e7edad47e43419edb1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8b4de6b0c4a69b1a4333a8d48d4b1a16, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 20490200
+    RestlessExitVolume: 20487000
+    FrenzyEnterVolume: 20536600
+    FrenzyExitVolume: 20527000

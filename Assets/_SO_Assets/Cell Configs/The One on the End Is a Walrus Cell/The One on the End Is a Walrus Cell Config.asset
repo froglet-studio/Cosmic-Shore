@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The One on the End Is a Walrus Cell Config
+  m_EditorClassIdentifier:
+  CellName: The One on the End Is a Walrus
+  Description: There were always four of them. There was Percy and the two Georges, and there was Alf, who sang the low part, and Alf has moved to Hull. They put a card in the window of the paper shop. It said must have own jacket and moustache. The core is the moon, which has got its eyes shut to listen. He was the only one who came. He has got a better moustache than any of them, and he goes down so far that the milk bottles walk along the step. Nobody has said anything. They have noticed, but he was never late once, and he brought a sponge cake. They are under the window of a Miss Violet Prentice, because Percy asked them to. She has come out in a shawl and she is looking down over the rail. She has got a rose. She has got her hand on her heart. It is very hard to say it to Percy, but it is not Percy she is looking at.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 547c0e7ce148fae3fc6cfeb08a0835d6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 794059cd14b11f78e238e387cb426812, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 87034200
+    RestlessExitVolume: 87031000
+    FrenzyEnterVolume: 87090600
+    FrenzyExitVolume: 87081000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Heard You Put Your Sandwich Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Heard You Put Your Sandwich Down
+  Description: It's mostly a hat. If you got it wet there'd be a thing about the size of a pigeon in there, being very cross. But it's got the biggest face of anything that's got a face like that, and it's all for listening. It's a dish. It's got one ear up here and one ear down there, they don't match, that's how it knows. And there's two foot of snow, and there's a vole underneath, and it's only going along its little corridor, it's got its slippers on, it's not saying anything. And this is on a post, a hundred yards off. It turns round. It doesn't turn round, only the face does. You see the rings all go the same way and stop. It's got two little yellow eyes quite near together as though it's trying to read a bus number, and a white bow tie. And you're stood there with a flask. And you think, it's looking at me. It's not. It's heard your stomach. It's worked out what you had.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 90686f68dd43638d967e71856d10e125, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3aec39e05b1cca1ce6161ab2a6b72b3d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 15300
+    FrenzyExit: 14700
+    RestlessEnterVolume: 61914200
+    RestlessExitVolume: 61911000
+    FrenzyEnterVolume: 61963600
+    FrenzyExitVolume: 61954000

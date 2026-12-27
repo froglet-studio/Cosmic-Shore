@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Does the Looking Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Does the Looking
+  Description: The shrimp can dig and it can't see. The fish can see and it can't dig. So they've got one house. All day long the shrimp comes up with a load of sand in its arms, like a small bulldozer, and pushes it out of the door, and goes back for some more, because it keeps falling in. And the fish sits on the step. The whole time that it's outside the shrimp keeps one feeler on his tail. If he sees something he gives it a flick, just one, and if it's very bad he goes in head first. They go to bed at the same time. The shrimp shuts the door. They've never had a conversation. I don't know how you would put it to somebody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 07b9260e7786501ec424ef84a47a5868, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3afa534e3ab9c29e4dd8ccb99fbdb678, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f396e53c67dcb2e69a02f88f8c2e761, type: 3}
+  Sky: {fileID: 2100000, guid: dc2d6b7ef9579cdda1110d974176d844, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: af0c431cca149d03ff1db8287286c5e9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9e75de59351c045902a20a9cb352118d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 12800
+    FrenzyExit: 12200
+    RestlessEnterVolume: 30896200
+    RestlessExitVolume: 30893000
+    FrenzyEnterVolume: 30945600
+    FrenzyExitVolume: 30936000

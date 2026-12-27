@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: So You Could Have One on a Friday Cell Config
+  m_EditorClassIdentifier:
+  CellName: So You Could Have One on a Friday
+  Description: Every winter there were thousands of these geese, and in the spring they went away, and nobody had ever seen a nest, or an egg, or a small one. So where did they come from? There were some shells that turned up on old wood that had been in the sea. They were white, and about the right shape, and they hung down on a black neck, and something like feathers came out at the end. Well, there you are. It was a tree. It grew by the sea, and it had shells for fruit, and when they were ripe they opened, and the goose let go, and if it fell in the water it swam off, and if it fell on the land it had been unlucky. A very careful man wrote that he had seen more than a thousand of them with his own eyes. It was in all of the books for five hundred years. And as it had not come out of an egg, it was not a bird, it was a sort of fish, or else it was fruit, and so you could have one on a Friday. The bishops looked into it for a long time, with bread sauce. The core is one that is ripe.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 896f3a11ba7b8757042d2efbe864881e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 297d0d58b872954f0d6b5d729753cffa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 48a8dfafec1fc7bc4e09211d76ff113b, type: 3}
+  Sky: {fileID: 2100000, guid: b63b9c5a4537a7f782b76eda57a1bf91, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 44212b189a3835f0533ec2cf59c0c4e6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dbe7f98ff33a540e4494608ea1232fff, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 25400
+    FrenzyExit: 24800
+    RestlessEnterVolume: 39244200
+    RestlessExitVolume: 39241000
+    FrenzyEnterVolume: 39303600
+    FrenzyExitVolume: 39294000

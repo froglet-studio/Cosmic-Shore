@@ -16,8 +16,7 @@ KEY = "trilobite"
 SEED = 251
 NAME = "Trilobite"
 DESCRIPTION = "Something frightened this trilobite, so it rolled up round the core and stayed that way. Slip in between the ribs or under its chin, and fly the round hall past its feathered legs."
-PARTS = {"nucleus": "Scallops", "membrane": "Strata", "cytoplasm": ("Seabed", "clumps"),
-         "sky": "Murk"}
+PARTS = {"nucleus": "Scallops", "membrane": "Museum", "cytoplasm": ("Seabed", "clumps"), "sky": "Tyrants"}
 ORIGIN = {
     "maker": "fallen fauna: a giant that rolled up in danger and died so, its armour whole",
     "today": "a dead giant leaves its body standing (ECOSYSTEM 26.11); no creature rolls up",

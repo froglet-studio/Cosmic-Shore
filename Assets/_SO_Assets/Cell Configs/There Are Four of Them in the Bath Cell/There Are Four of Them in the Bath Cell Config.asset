@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are Four of Them in the Bath Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are Four of Them in the Bath
+  Description: It is a bath with no taps, and there are four of them. And they all run. They have got shoes with nails in. And they push it as fast as they can, and then the first one gets in, and he folds his handles down, and then the next one gets in behind him, and the next, and the last one just has to jump. And if they do it wrong then they all sit on one another. And after that nobody does anything. You just put your head down. Only the front one can see, and he has got two bits of string. And the one at the back has got the brake, and he is not allowed to touch it. That is his job, not touching it. And it goes up the wall! In the corners it is right up on its side, and they are five times as heavy as they were, and nobody can lift their chin up. And then it is finished, and it was fifty seconds, and they won it by less than a blink. It was the running.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 896f3a11ba7b8757042d2efbe864881e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 614439c052037dc59b88145e44a37d91, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7a4b6cad85d62720a5a3566b7d53b821, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 96bec818ba17f3a30595ea1ecd013d97, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 13951200
+    RestlessExitVolume: 13948000
+    FrenzyEnterVolume: 13997600
+    FrenzyExitVolume: 13988000

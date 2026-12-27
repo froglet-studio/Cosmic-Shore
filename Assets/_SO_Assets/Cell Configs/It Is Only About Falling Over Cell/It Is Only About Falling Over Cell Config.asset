@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only About Falling Over Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only About Falling Over
+  Description: It is a ring, and it is all children, and they are holding hands, and they are going round and round, and it is getting faster. And their hair is all going out. And there is a tree in the middle, or there is a rose, and they have all got flowers in their pockets. And in a minute they are all going to fall down. They all know. That is why they are laughing. And a man on the bus told me that it is about the plague. He said, that is the spots, and that is the sneezing, and then you are all dead. And I went and looked, and it is not! Nobody said so for three hundred years. And in the other countries they do not sneeze, they go cuckoo, or it is an egg. And there is another verse, and it says that the cows are in the meadow, and then you all jump up again. He did not know that one. He had left it at the bit where they are lying down. And if you hold on tight and you lean back, then you can go much faster than you can on your own. It is because you are holding each other in. If one of you lets go, then everybody goes. So it is a good thing to do it on the grass. And there is one who is very little, and her feet have come off the ground.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 800a255e852a8d86462d538016dea92e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a598a4212a504a2194ff54c7ceb733d4, type: 3}
+  Sky: {fileID: 2100000, guid: bda5dc865756e573c64e069904e5972c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 735b0fb95dfe0f038b08e5d3b5e56af7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7cf65690bed9fe032969c577664a5083, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 46876200
+    RestlessExitVolume: 46873000
+    FrenzyEnterVolume: 46922600
+    FrenzyExitVolume: 46913000

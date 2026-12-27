@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Very Interested in His Shoes Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Very Interested in His Shoes
+  Description: The core is the tin. It has got a slot in the top, and a lady called Joan has got hold of it, and she is not rattling it. She is not allowed to rattle it. All that she does is smile. It is a lovely smile, and it comes right across the square, and you can feel it on the side of your face. Nine hundred people have found something to look at. There is a man who has just seen a cloud. There is a whole row who have got something in their eye. One of them has stopped to read a drain. They are all going round by the edge, and it has made a sort of path. They have all got a coin. That is what they are thinking about. They would have to stop, and get the glove off, and find it, and by then everybody would be watching. A dog has gone straight up to her. He has got nothing on him, but he has said hello.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8b593c8318fc9b2df0d73abbcc14b4c8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c483856e4415c5d991e2a636ab45e823, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ce07f60671cdef0e15c0b58354579fa8, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 630f7c39652d72c711bfb98661582ead, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3161ec06aa2832fbe7d13cde972f4a4b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 179953200
+    RestlessExitVolume: 179950000
+    FrenzyEnterVolume: 180007600
+    FrenzyExitVolume: 179998000

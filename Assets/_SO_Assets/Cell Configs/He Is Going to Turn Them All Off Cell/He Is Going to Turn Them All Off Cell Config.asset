@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Going to Turn Them All Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Going to Turn Them All Off
+  Description: There are two hundred lamps in Larkin's, and Mr Larkin keeps them all on, because you cannot sell one that is off. You can see it from the hills. The core is the big one from the window. Word got about in the spring. The first of them only came from the next street, and then there was a party from the coast, and now they come from three counties. It takes some of them nearly all their lives to get here, which is a week and a half. They have each brought one bag. They have not touched anything. They have stood here since it got dark, with their wings folded, and somebody at the back has been crying a little, in a good way. It is one minute to six. Mr Larkin has got his coat on, and his finger is on the switch. He looked round to see that everything was in order. He has been standing like that for some time now. He has never been late for his tea before.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9c669fb496f12d9e7ad66cabb9e27b86, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3a5d2ba0db931fcc3a53bab638bd274c, type: 3}
+  Sky: {fileID: 2100000, guid: d4ca32718edf1e6bcda87bbff253c2c4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e9f06edf7e07fc984bc24db708d6abc1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b4adcde2f7a9e43f890f60340aab1d0f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 24300
+    FrenzyExit: 23700
+    RestlessEnterVolume: 84645200
+    RestlessExitVolume: 84642000
+    FrenzyEnterVolume: 84705600
+    FrenzyExitVolume: 84696000

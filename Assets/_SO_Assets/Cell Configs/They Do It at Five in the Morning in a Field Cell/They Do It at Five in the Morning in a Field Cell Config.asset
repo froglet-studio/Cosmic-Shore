@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Do It at Five in the Morning in a Field Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Do It at Five in the Morning in a Field
+  Description: There are eight of them, and they have all got beards. And they have got white trousers, and a hat with flowers on, and there are bells all the way up their legs. You can hear them coming. And they have got a hanky in each hand. A man does the accordion, and they all go up in the air at the same time, and they wave the hankies, and they all come down again. And then they get some sticks. And they hit the other one's stick, clack, and then they go round, and then clack. If you get it wrong then it is your fingers. My uncle has got one that goes a funny way. There is always one who is a horse, and there is always one who is a fool with a bladder on a stick, and he hits everybody. And I said, what is it for? And he said, it is to make the sun come up. And I said, but it comes up anyway. And he said, well then. It has never once not worked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5323765ba60ece080b97ec56aa35a5bb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6d2399f0758c064352341bcf563da292, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 419da033226a851e2c8ee98b25597c6c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 30740200
+    RestlessExitVolume: 30737000
+    FrenzyEnterVolume: 30787600
+    FrenzyExitVolume: 30778000

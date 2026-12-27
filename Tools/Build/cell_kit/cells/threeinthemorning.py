@@ -174,7 +174,7 @@ SHOTS = {
     "battery": eye(at(700, -560, 560), at(0, -500, -100), 100, Y),
     "side": eye(at(-1060, -80, 160), at(0, 60, -60), 108, Y),
 }
-PARTS = {"nucleus": "Band", "membrane": "Shoal", "cytoplasm": ("Filament", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Tuba", "membrane": "Gaslights", "cytoplasm": ("Filament", "layers"), "sky": "Nursery"}
 FLORA = [
     {"species": "Mistletoe", "element": "Space", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Banksia", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Asked Him to Mind the Hole Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Asked Him to Mind the Hole
+  Description: They dug it on Monday. They have all gone home, and they have asked him to mind it. The core is his red lamp. It has got a wire cage and a handle, and it is so that nobody falls in. There are nine more down each side, on the barriers, and he has lit them all himself and said good night to every one. He has got a brazier with holes in it. He has got a kettle that has never been cold since 1951, and a tin mug, and half a pork pie. In thirty years nobody has ever tried to take the hole. He would like to see them try. There is a hedgehog who comes for the crust. She comes at ten past two, and he looks at his watch, and he says that she is late, and she is not. At the bottom there is a pipe with a drip, and a boot that nobody has ever asked about.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9044f69fc5c2fce37538fd4506bdf534, type: 3}
+  Sky: {fileID: 2100000, guid: 20d8f5cb0706728aafac4bbe1a34e44d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 853604426825d55c3c18673838b6be11, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cd03de986a6c23b96c64ad9be9465bf5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 64178200
+    RestlessExitVolume: 64175000
+    FrenzyEnterVolume: 64233600
+    FrenzyExitVolume: 64224000

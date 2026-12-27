@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Three Hundred People Have Signed a Letter Cell Config
+  m_EditorClassIdentifier:
+  CellName: Three Hundred People Have Signed a Letter
+  Description: It is only up for twenty years, he says, and then he will take it down. Nobody believes him. It has eighteen thousand pieces and two and a half million rivets, and every one of them was drawn on a piece of paper first, and there are four boys to each rivet, one to heat it, one to hold it, one to shape it and one to hit it. The four legs started off leaning in at each other with nothing in between, and today they meet. If they are out by the thickness of a finger it is all going to be very awkward. A writer has his lunch under it every day, because he says that is the only place where he cannot see it. Fly in at the bottom between the four feet, straight up the middle through the iron, and out where the cranes are
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df59abaf5c2c934f50ca6f5a9e0680c5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a5184df7a2847f401a0c3d1ba5d0860, type: 3}
+  Sky: {fileID: 2100000, guid: 151f31c9e74582ce166dd36f314ec4fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cdc551a278f08bd51313d714948718a8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 057d0efb1b64d90adf34e1082ab7f7cd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 59563200
+    RestlessExitVolume: 59560000
+    FrenzyEnterVolume: 59610600
+    FrenzyExitVolume: 59601000

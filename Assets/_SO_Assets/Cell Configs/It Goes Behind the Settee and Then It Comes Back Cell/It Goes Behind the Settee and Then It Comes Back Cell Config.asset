@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Goes Behind the Settee and Then It Comes Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Goes Behind the Settee and Then It Comes Back
+  Description: It starts at the station, and it goes round the leg of the table, and it goes behind the settee, where there is a mountain. He made the mountain out of newspaper. There are nineteen people on the platform and they have been waiting since before I was born. There is a cow, and it is bigger than the bus. He does all the times. There is a proper timetable, and if it is late then he writes it down in the book. You are allowed to do the signal. You are not allowed to do the crash. And you put your head right down on the carpet with one eye shut, and it comes round the corner, and it is a train. It is a real one. It is coming right at you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: d4ca32718edf1e6bcda87bbff253c2c4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f0908dfed8ce63594fe6bafa18d64c91, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fc4a2d55c3c1510d264d5b05f552d912, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 18994200
+    RestlessExitVolume: 18991000
+    FrenzyEnterVolume: 19041600
+    FrenzyExitVolume: 19032000

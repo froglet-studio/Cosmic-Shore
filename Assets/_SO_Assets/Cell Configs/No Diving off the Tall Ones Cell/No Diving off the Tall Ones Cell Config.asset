@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: No Diving off the Tall Ones Cell Config
+  m_EditorClassIdentifier:
+  CellName: No Diving off the Tall Ones
+  Description: They come in at six, all thin, and they have a shower. Then they get down into it by the steps, very slowly, and they sit there and go grey. A man goes along with a stick and prods them. Forty minutes for a light shower. The big black ones have to go up at the deep end, and there is a sign about it. They are not supposed to do any thunder in here, because of the roof, but there is always one. Fly under the glass roof, along the water between the clouds, and up the slide.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e4a1d20502f165ffbdf3293ac0e68bd9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 949531a8011c8e03938c06edf36fb76a, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7dc3eb670e7f18c6e33082d098159efb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bee64803e08f1d30ef771da0fa837ba6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 58315200
+    RestlessExitVolume: 58312000
+    FrenzyEnterVolume: 58362600
+    FrenzyExitVolume: 58353000

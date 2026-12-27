@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Jump at the Same Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Jump at the Same Time
+  Description: She was a film star, and everybody said that she was the most beautiful lady in the world, and she thought that was very boring. She had a table at home with a lamp and a lot of pencils, and she thought of things. And there was a war on. There was a sort of a fish that you could steer, with a wireless, and it would go and sink a ship. But if you are talking to it on the wireless then anybody can hear you, and they can shout, and then it goes round and round. And she met a man at a party who wrote music. He had written some for sixteen pianos, all at once, with nobody at them, and an aeroplane propeller. And they sat on the floor with a box of matches. And she said, what if we keep on changing the note. And he said, like when you play and I join in. So there is a roll of paper with holes in, like there is in a piano that plays by itself. And there is one in the ship, and there is one in the fish. And they both start at the same time. And whenever it comes to a hole they both jump, and there are eighty eight places to jump to, because that is how many there are on a piano. They sent it to the navy. And the navy said, you want to put a piano in a torpedo. And they put it in a drawer. It is in your telephone now.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: bdc821631ae16a4b098b09580205e65e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a88d3ca6e51a30154c4e4fc76f54d6fa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b1bd56871b173e20a5ddd816fb5e837f, type: 3}
+  Sky: {fileID: 2100000, guid: 3f97879e8ba8609c5f7831f9a38a102e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a98cdb366c00163bce9f6b0cb4f39c48, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cb099c4ab86e0df45a40918f16bd97a8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 65753200
+    RestlessExitVolume: 65750000
+    FrenzyEnterVolume: 65799600
+    FrenzyExitVolume: 65790000

@@ -264,7 +264,7 @@ SHOTS = {
     "floor": eye(_c(0.34, 3.6, 660), _c(-0.1, 4.2, 500), at(0.1, 3.9), 88),
     "keyhole": eye(_c(0.30, 4.1, 760), _c(0.42, 4.71, 1110), at(0.4, 4.4), 84),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Mouse", "clumps"), "sky": "Nursery"}
+PARTS = {"nucleus": "Luggage", "cytoplasm": ("Mouse", "clumps"), "sky": "Bedroom"}
 FLORA = [
     {"species": "StarMoss", "element": "Time", "count": 8, "cap": 11, "sites": W.CLIMB, "scale": 1.3},
     {"species": "LanternCap", "element": "Charge", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 1.2},

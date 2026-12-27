@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Been Brought Up Not to Ask Things Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Been Brought Up Not to Ask Things
+  Description: He met a man in a boat, and he was fishing, and he had a hat with peacock on it. And he said, you can stop at mine tonight, go up by the cleft in the rock. And there was a castle and it had not been there. And they gave him a red cloak. And the man was there, and he was the king, and he was lying down by the fire, because he could not stand up and he could not sit. And he had been like that for years. He had got hurt in the leg, and nothing would grow. All of his land had stopped. And they had their dinner. And while they were having it, a boy walked through with a spear, and there was one drop of blood running down it. And nobody said anything. And then two came with candles. And then a girl came, and she had a dish, and it was so bright that all the candles went out. And she went through a door. And she came back for every course. And he thought, I should like to ask about that. And he had a teacher, and he had said to him, you talk too much, it is rude. So he thought, I will ask in the morning. And the king gave him a sword, and he looked at him, and he waited. And in the morning there was nobody there. And his horse was saddled. And the bridge came up while he was still on it. And there was a girl under a tree and she said, did you ask who it was for. And he said, no. And she said, it was only the one question. He would have got up. It would have rained.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1baec7624dcfd53e785d6f62f8117f30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 525becaaf6abfda9660a121ef61c2654, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 30c5a6d765e6a43b0901ddc94da39b3c, type: 3}
+  Sky: {fileID: 2100000, guid: 0a0fce52f7b3986601356d903acf159e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4c5037b1b1b9017f1a59e42c146f19e1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d9005abbebd8f35e025dee9dc837f67c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 65725200
+    RestlessExitVolume: 65722000
+    FrenzyEnterVolume: 65771600
+    FrenzyExitVolume: 65762000

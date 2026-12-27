@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only a Brown Bird a Minute Ago Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only a Brown Bird a Minute Ago
+  Description: It walks about at the edge of the stream, and it's brown. It's got a bit of grey. You could look at it for an hour and tell somebody afterwards that you hadn't seen anything. Then something comes too close to the nest, and it opens. There's an eye on each side as big as a plate, with red round it, and gold, and black bars, and a whole sunset going off round the edge. It's got its head down underneath and it's hissing. The thing that came too close has remembered an appointment. It stays like that for a while in case, and then it folds one side, and then the other, and it's got a bit of grey on it, and it goes back to looking for a snail.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8798ed6df6f3b5113e0736f29f3b5f54, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1dcf92c136308c1ab82c756846d205b1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 14b892fb688d9ed288d80e1741011ee3, type: 3}
+  Sky: {fileID: 2100000, guid: 47248dca0b00edf2000b788e75633f9e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d109c91f8aa1276968d4ff58b14d4ddb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2d4c3201a7e35ab7ea44eca355a28c72, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 14100
+    FrenzyExit: 13500
+    RestlessEnterVolume: 23445200
+    RestlessExitVolume: 23442000
+    FrenzyEnterVolume: 23494600
+    FrenzyExitVolume: 23485000

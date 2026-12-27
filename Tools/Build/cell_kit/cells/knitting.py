@@ -205,7 +205,7 @@ SHOTS = {
     "needles": look(at(1, 760, 160), at(5, 470, 0), 86),
     "ball": look(BALL + H[:, 0] * 400 + H[:, 2] * 130 + UP * 120, BALL, 78),
 }
-PARTS = {"nucleus": "Reels", "membrane": "Stitches", "cytoplasm": ("Pappus", "streams"), "sky": "Frost"}
+PARTS = {"nucleus": "Reels", "membrane": "Workbasket", "cytoplasm": ("Haberdashery", "streams"), "sky": "Patchwork"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

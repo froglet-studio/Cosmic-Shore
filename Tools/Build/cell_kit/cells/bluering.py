@@ -16,7 +16,7 @@ KEY = "bluering"
 SEED = 1285
 NAME = "It Did Ask You Nicely"
 DESCRIPTION = "It would fit in an egg cup. It lives in a rock pool under a stone, and most of the time it's the colour of the stone. It doesn't want any trouble. But if you go on poking about, sixty blue rings come up all over it, and get brighter, and start to flash, and that is the only warning there is. It has got enough in it for twenty-six people. It would much rather that you put the stone back."
-PARTS = {"nucleus": "Linked", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Trench"}
+PARTS = {"nucleus": "Krakenship", "membrane": "Bigtank", "cytoplasm": ("Inkcloud", "even"), "sky": "Kelpbeds"}
 ORIGIN = {
     "maker": "a living blue-ringed octopus at the bottom of a rock pool",
     "today": "a creature that warns you with light before it does anything",

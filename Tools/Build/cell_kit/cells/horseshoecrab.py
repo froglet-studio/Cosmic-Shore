@@ -16,7 +16,7 @@ KEY = "horseshoecrab"
 SEED = 641
 NAME = "Four Hundred Million Years and Then This"
 DESCRIPTION = "A wave has turned a horseshoe crab over, and all ten legs are going. You are looking into the bowl of its shell with the core in the middle. Fly round the inside of the shell, weave through the legs, run along the leaves of the gills, and go out down the tail, which it is using as a lever."
-PARTS = {"nucleus": "Scallops", "membrane": "Shoal", "cytoplasm": ("Seabed", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Hermitcrab", "membrane": "Horseshoes", "cytoplasm": ("Seabed", "streams"), "sky": "Fancorals"}
 ORIGIN = {
     "maker": "a living horseshoe crab, and one wave",
     "today": "a creature that is turned over is no different from one that is not",

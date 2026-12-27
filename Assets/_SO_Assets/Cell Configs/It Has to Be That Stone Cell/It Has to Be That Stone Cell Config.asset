@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has to Be That Stone Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has to Be That Stone
+  Description: There's a stone by the path with a mess round it. It's all broken snails, brown ones, yellow ones with a stripe on, hundreds, and there's plenty of other stones. You wait a bit. There's a thrush. It's got one by the edge of its house and it brings it along at a run, it goes past four perfectly good stones, and it gets up to that one and swings, tap, tap. It has a look at it. Then the other side. Tap. You can hear it from the kitchen, it's like somebody at a boiled egg. It wipes it on the grass before it eats it. It's got very good manners, apart from that. Nothing else has thought of it, the blackbird stands there, and when it's done the blackbird comes and takes it off it. It doesn't say anything. It goes and gets another one. It's got a lovely voice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4e2477988662852c7e696e751cb9e12d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3e20fe7eaaf81ccc091ebc540eeb0152, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 10ddda1c5dc74220073ff57f61a5c686, type: 3}
+  Sky: {fileID: 2100000, guid: abbb24fbeeda472e16a68f6d6b1d709c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 58a859f60dc30a099a1af46aa063597f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a2b0579acdb1690c11069b49f392bddd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 32781200
+    RestlessExitVolume: 32778000
+    FrenzyEnterVolume: 32830600
+    FrenzyExitVolume: 32821000

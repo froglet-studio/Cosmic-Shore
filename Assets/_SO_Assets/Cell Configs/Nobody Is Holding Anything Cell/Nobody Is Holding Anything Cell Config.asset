@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Is Holding Anything Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Is Holding Anything
+  Description: The core is the lamp shade. In the ordinary way it is from a jumble sale. At ten to eight, with the door shut, it is the biggest mirror ball in the world. He has got the tennis racket on. He has done the slow one, and there were people crying in row Z, and one of them was a policeman. Now he has put his foot up on the box, and he has shut his eyes, and he is leaning so far back that you would not think it could be done. All of the lights have come round. The drums are being played by his dressing gown. He is about to do the long note. It goes on for a minute and a half, and it goes up at the end. Eighty thousand people have got their arms in the air. His mother has come in with the ironing. She has stopped just inside the door, and she has not said anything. She has got one of her arms up as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12827fc1fc9c9975b50c4b5eb9c02096, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e1c1e444757fd1bc6142a24d80da92b0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8133f4d2f703f51cee7dda83f4baeb6e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 21f7a839cb4f8b7cbc45911ba4bf45ae, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 120247200
+    RestlessExitVolume: 120244000
+    FrenzyEnterVolume: 120309600
+    FrenzyExitVolume: 120300000

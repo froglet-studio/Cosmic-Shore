@@ -16,7 +16,7 @@ KEY = "alligator"
 SEED = 1270
 NAME = "The Water Goes Up First"
 DESCRIPTION = "He fills himself with air and puts his head up and his tail up until he is the shape of a banana, and then for a moment nothing happens. The first part is too low for you. It goes through the water and the water gets up and dances all along his back. Then comes the part that you can hear, and then the one in the next pond, who was not going to be left out."
-PARTS = {"nucleus": "Windings", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Wishingwell", "membrane": "Crocodiles", "cytoplasm": ("Drop", "even"), "sky": "Murk"}
 ORIGIN = {
     "maker": "a living alligator in a cypress swamp",
     "today": "a creature with a very low voice",

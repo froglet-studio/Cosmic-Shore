@@ -16,7 +16,7 @@ KEY = "sandgrouse"
 SEED = 1243
 NAME = "He Has Brought It on His Front"
 DESCRIPTION = "He sat down in a river twenty miles away and rocked about until his front was wet through, and then he flew home with it. The feathers on his chest are coiled like wool and hold more water than a sponge. The nest is a dent in the desert with no water in it at all, so the chicks come out from under a stone, and line up, and suck his feathers like calves. He does this every morning until they can fly. Come in low, along the line of chicks, up through the wet feathers with the core shining behind them, and out over his back."
-PARTS = {"nucleus": "Suds", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Suds", "membrane": "Canyon", "cytoplasm": ("Nesting", "even"), "sky": "Oasis"}
 ORIGIN = {
     "maker": "a living sandgrouse in a stony desert",
     "today": "a creature that is thirsty goes to the water",

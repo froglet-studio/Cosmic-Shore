@@ -16,7 +16,7 @@ KEY = "stonefish"
 SEED = 1250
 NAME = "That Was Not a Rock"
 DESCRIPTION = "It has lain here since spring. Weed has begun to grow on it, and a sponge, and something has laid eggs behind its ear. It can stay out of the water for a whole day if the tide forgets it. When a small fish swims over the top it opens its mouth and shuts it again, and that takes about as long as a camera does, and then it is a rock. There are thirteen needles down its back and each one stands in a bag. The core has come down among them without touching a single one. Go up over the lip, between the eyes, and out through the needles one at a time."
-PARTS = {"nucleus": "Pumice", "membrane": "Foam", "cytoplasm": ("Bubbles", "streams"), "sky": "Shallows"}
+PARTS = {"nucleus": "Pumice", "membrane": "Bigtank", "cytoplasm": ("Bubbles", "streams"), "sky": "Veil"}
 ORIGIN = {
     "maker": "a living stonefish on a reef flat",
     "today": "a creature that wants its dinner goes after it",

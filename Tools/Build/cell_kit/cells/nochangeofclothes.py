@@ -234,7 +234,7 @@ SHOTS = {
     "cord": eye(-X * 160 - Z * 900 + UP * 60, X * 500 - Z * 560 + UP * 20, UP, 104),
     "out": eye(-Z * 560 + UP * 330 + X * 100, -Z * 1100 - X * 300 + UP * 100, UP, 104),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Honeycomb", "cytoplasm": ("Ring", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Knot", "membrane": "Washing", "cytoplasm": ("Linen", "clumps"), "sky": "Phonographs"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Sundew", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

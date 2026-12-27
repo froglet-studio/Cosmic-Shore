@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Very Strong and Very Polite Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Very Strong and Very Polite
+  Description: He lives in the river, and he is about as big as me. And he has got a shell, and a beak, and his arms are joined up in the middle, so if you pull one then it gets longer and the other one gets shorter. And he smells of fish. And he pulls horses in. And he is stronger than a grown-up, because there is a dish in the top of his head and it has got river in it. That is where he keeps it, all of the strong. And so you will never win. But he is very polite! It is the thing about him. So what you have to do is you say good afternoon and you bow. And he has to bow back. He can not help it. And it all runs out. And then he can not move, and he has to stay there, and he looks at you. And you can fill it up again if you want to, with a cup. And if you do then he is your friend for always, and he will do your garden, and he taught somebody how to mend bones. And he likes cucumbers better than anything. So people write their names on one and they throw it in, so he will know who it was from. And there is a sushi called after him and it is only cucumber. And they have put him on the signs, where the water is deep, and he is saying, do not swim here. He used to be the one who got you. And I think that somebody must have filled him up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3db8ed26e66dea41dd171b7fbf6f6d96, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a2d3412296d2ccc6eb36e71f8491660e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fffbd558c3487e9b8c53bbe2972c5b9d, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a2c832d5eace224b35e74f6718132af0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8a87c2435b39a347071cee738825bdf3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 24082200
+    RestlessExitVolume: 24079000
+    FrenzyEnterVolume: 24129600
+    FrenzyExitVolume: 24120000

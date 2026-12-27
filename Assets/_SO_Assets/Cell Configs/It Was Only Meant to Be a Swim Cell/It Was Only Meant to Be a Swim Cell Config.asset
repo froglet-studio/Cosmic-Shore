@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Meant to Be a Swim Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Meant to Be a Swim
+  Description: Their mum had died, and their dad had got married again, and she was all right at first. And he used to have them all sleeping in his room, in case. And she did not like that. So she took them out in a chariot, and she said, look, a lake, who wants a swim. And there was a girl and there were three boys, and two of them were twins. And when they were all in she got her stick out, and she did it, one two three four. And they were swans. And the big one said, how long for. And she said, nine hundred years. Three hundred on this lake and three hundred on the freezing one and three hundred on the far one. And then she felt a bit bad. So she said, you can keep your voices. And they sang. And people came from everywhere to hear it and they put up tents. And on the freezing one there was ice on the rocks and their feet stuck to it. And the big one put one under this wing and one under that wing and the last one on her chest, and she did that for three hundred years. And then they heard a little bell. And they had never heard a bell before.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 87482a6d4e37f95c0a68f91b6df9e724, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a36d2662980277c92b3f175721701b19, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 34597200
+    RestlessExitVolume: 34594000
+    FrenzyEnterVolume: 34643600
+    FrenzyExitVolume: 34634000

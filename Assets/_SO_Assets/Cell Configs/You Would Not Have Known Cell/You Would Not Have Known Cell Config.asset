@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Would Not Have Known Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Would Not Have Known
+  Description: You've been looking at a cliff for two days. You've brought sandwiches. There's a mile of it and it's grey, and what you've come for is grey, and as big as a sparrow, and it might be in France. Somebody next to you says there. You say where. And then a bit of the rock opens its wings, and they're crimson, with white spots, they're much too big for it, like something out of a theatre. And it shuts them. It's a cliff again. It does that every few seconds, it can't help it, it's a sort of twitch. It goes up the wall in hops with a beak like a bent pin, getting spiders out of the cracks. There's a man who's come from Japan. He was changing his film.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6c2617e0d88f446ed9c007a6bf0aa3cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e683b4b65658ba2070f40c7252f91fef, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a8d1c34ddc84e155cd5436fb088dba02, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 417da00a44e9ca43878d3ad211f7f10c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 15100
+    FrenzyExit: 14500
+    RestlessEnterVolume: 11348200
+    RestlessExitVolume: 11345000
+    FrenzyEnterVolume: 11398600
+    FrenzyExitVolume: 11389000

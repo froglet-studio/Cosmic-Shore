@@ -17,7 +17,7 @@ SEED = 1325
 NAME = "It Smells Like a Chip Shop in Here"
 DESCRIPTION = "It has two enormous claws, and feelers for front legs, and a whip on the end where a scorpion would keep something nasty. People scream. It hasn't got a sting. It hasn't got any poison at all. What it does have is a small tap on either side of its tail, and if you pick it up it turns round and squirts you with vinegar, about as strong as it comes, quite a long way and without looking. So it isn't dangerous. But you do smell of chips all day, and everybody asks, and then you have to explain."
 SUBJECT = "A vinegaroon, whip scorpion, Uropygi, spraying acetic acid."
-PARTS = {"nucleus": "Husk", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Lobstercatch", "membrane": "Scrollwork", "cytoplasm": ("Drop", "streams"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "living whip scorpions that nobody has been nice to",
     "today": "a creature that looks far worse than it is",

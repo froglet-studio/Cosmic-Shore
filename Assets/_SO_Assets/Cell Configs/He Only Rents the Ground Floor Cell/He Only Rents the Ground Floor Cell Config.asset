@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Rents the Ground Floor Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Rents the Ground Floor
+  Description: He was very honest about it. He told the landlady when he came that he was a bit on the tall side, and she said that all the ceilings were nine foot, and that settled it. The core is the boiler, which does for everybody. He took the ground floor back, with use of the garden. That was on a Monday. On the Tuesday he stood up. They were all extremely nice about it. The hens on the first floor have put a rug round him, and they hang their stockings on him in the evening. The pigs on the second floor say that you would hardly know that he was there. On the third floor there is a very old badger who had not talked to anybody since the war, and now somebody looks in on him every morning at eight, on the way up. He pays for one room. The landlady has thought about it a good deal. She has decided to charge him for the view.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5d7c34c522b7805e2c4a5fdcd99b2ec1, type: 3}
+  Sky: {fileID: 2100000, guid: 0539080443c023f309d3cd241eec0fd2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d208116db750a9b4d099cc3d264f42b5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 682a59badcd7a9791c93a1bcc5ba4b88, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 77508200
+    RestlessExitVolume: 77505000
+    FrenzyEnterVolume: 77564600
+    FrenzyExitVolume: 77555000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Put the Thumb on His Nose Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Put the Thumb on His Nose
+  Description: Somebody had found some bones, and a tooth, and there was one bit left over that was like a spike, so they put it on the end of his nose. It was his thumb. They made thirty of them out of bricks and cement, as big as buses, and stood them round a lake, and then they had a dinner party for twenty one people inside one, on New Year's Eve, with waiters. Everything about them is wrong. Nobody has had the heart to tell them. Go round the lake between their legs, and in through the back of the one that is laid for dinner.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 60f243c1b6ce78fdf3f7c678a2d69da5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d7fdd4e20141fad9c40b1149453f54a7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d98440458cc0de057a3f1fb1112a606a, type: 3}
+  Sky: {fileID: 2100000, guid: a9aa136b44a0a398858fba5201b4ba3f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: be72234d6d401b19cbd25b4237bed336, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 55a3283f19dc3015d6e2199144e624c5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 49096200
+    RestlessExitVolume: 49093000
+    FrenzyEnterVolume: 49143600
+    FrenzyExitVolume: 49134000

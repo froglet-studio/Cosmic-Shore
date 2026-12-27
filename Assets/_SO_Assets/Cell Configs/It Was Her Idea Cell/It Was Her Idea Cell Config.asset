@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Her Idea Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Her Idea
+  Description: There's an island, and somebody'd put some sweet potatoes out on the beach so they could count the monkeys. And they're nice, but they've got sand on. You sit there and you crunch. Everybody crunched. And there was one who was a year and a half old, they called her Imo, and she picked hers up and went down to the stream and put it in. And she had it, and it was just the potato. So she did the next one. Her friend did it. Her mother did it. It went round the children first, and then it was their mums, and the big old ones sat at the back and went on crunching, they weren't going to be told. And then she found out about the sea. It's got salt in it. That was in 1953. They all do it now. They've no idea who started it, it's just how you have a potato.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f498ba86933381bdf4133c68d38db8ca, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8345b50630832726638cb1b04856f1e8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0ada5e958b5d0be020aa42cd92cd082b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d56789b730172fe75798ecfdf9794819, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 19478200
+    RestlessExitVolume: 19475000
+    FrenzyEnterVolume: 19527600
+    FrenzyExitVolume: 19518000

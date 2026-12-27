@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Buried Them at Night and Put Concrete on Top Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Buried Them at Night and Put Concrete on Top
+  Description: A company in California made a video game about a visitor from space who has got lost. One man had to write it, by himself, and he was given five weeks, because it had to be in the shops for Christmas. In the game you walk along and you fall down a hole. When you have got out of the hole you fall down it again. They made millions of them, and hardly anybody wanted one, and a good many people brought theirs back. So the lorries came to the desert in the night, one behind another, and tipped the games into a pit, and somebody poured concrete on the top. For thirty years people told each other about it, and nobody knew if it was true. The company did not like to talk about it. Then some people with a camera got a digger, and dug up the town dump on a windy day, with a crowd watching from behind a fence, and there they were. The man who wrote the game had come to see. He was very pleased. The core is a television, with the visitor down the hole. One of those games is in a museum now, and it still does not work very well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6c2bccd366376116ba30a4022d1b7bd1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20a73a49b6df784adc81515cde496dbd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5503ecce4b9149a8c5041019f4b5b7f0, type: 3}
+  Sky: {fileID: 2100000, guid: 018e30275ed0fde76aa0a0e49f38dc2b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5b52f0f7e596516828e89736f338e50f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1ea348cc14a1b9b9f967ac15fcf81393, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 25400
+    FrenzyExit: 24800
+    RestlessEnterVolume: 63928200
+    RestlessExitVolume: 63925000
+    FrenzyEnterVolume: 63992600
+    FrenzyExitVolume: 63983000

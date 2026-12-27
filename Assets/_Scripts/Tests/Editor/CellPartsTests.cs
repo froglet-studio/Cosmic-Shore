@@ -146,7 +146,7 @@ namespace CosmicShore.Tests
         {
             var shared = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat");
             foreach (string strength in new[] { "_CurtainStrength", "_SisterStrength", "_ShaftStrength", "_CurrentStrength", "_RidgeStrength", "_HaloStrength",
-                "_TrunkStrength", "_RockStrength" })
+                "_TrunkStrength", "_RockStrength", "_TownStrength", "_CanvasStrength", "_DrapeStrength", "_SeaStrength", "_ArchStrength", "_ShelfStrength", "_CloudStrength", "_WheelStrength", "_PageStrength", "_StandStrength", "_PipeStrength", "_PaneStrength", "_GlobeStrength", "_GrassStrength" })
             {
                 Assert.GreaterOrEqual(shared.shader.FindPropertyIndex(strength), 0, strength);
                 Assert.AreEqual(0f, shared.GetFloat(strength), $"{strength}: only a cell's own sky lights this");

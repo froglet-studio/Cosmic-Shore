@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Good Bit Is Where It Tries to Eat It Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Good Bit Is Where It Tries to Eat It
+  Description: There's a man and he's put a little camera down with a bit of bread on it. And he's gone behind a tree. And there's a squirrel. It's had the bread. And then it's thought, what's this, and it's had the camera as well. It's gone up the tree with it. And it's still going. So you've got the whole thing. You've got the ground going away, and you've got the branches, and it's running along the top of them, and it's jumped, and you've gone, oh, and it's landed. It's better than anything on the telly. And then it's sat down and it's had a proper look. It's just a nose. It's a nose, and then it's teeth. And it's gone off it. It's dropped it. And he's stood underneath and he's caught it. Forty million people have seen up that squirrel's nose.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 49bbf4ba7fad548ffe23c1fd8006a1dc, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0e6196a47b373e42cc35e23bbdb1398f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fa54f71cdead3223ad5471a39d1dc953, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 70095200
+    RestlessExitVolume: 70092000
+    FrenzyEnterVolume: 70143600
+    FrenzyExitVolume: 70134000

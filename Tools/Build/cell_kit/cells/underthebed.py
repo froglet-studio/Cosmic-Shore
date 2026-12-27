@@ -196,7 +196,7 @@ SHOTS = {
     "springs": front(SPRINGS[0], 0.4, 700, 420, 930, 0),
     "bunny": front(BUNNIES[3], 5.24, 640, 320, 540, 0),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Mouse", "clumps"), "sky": "Overhang"}
+PARTS = {"nucleus": "Luggage", "cytoplasm": ("Mouse", "clumps"), "sky": "Bedroom"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Sundew", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
