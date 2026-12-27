@@ -36,3 +36,6 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **Turn the best face to the main view.** One Way Out was a muddle from the side and a flower from straight above. If the subject has a face, aim
   `whole` along it, and lay tall lips and rims down flat so they do not hide the shape behind them.
+- **When the core is somebody's middle, the arms and legs are thick and one colour to the wrist.** The knife thrower's partner (`allroundher`) had thin arms that turned pale
+  half way, on a wheel of two colours, and nobody found her. Arms a quarter as wide as the core, all orange, on a wheel all teal: a person with her arms out.
+- **A person bigger than the core stands best with it as the head or the chest** (`likeahat`, `itisawholesentence`): only hat, arms, legs and one thing held are needed.

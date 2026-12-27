@@ -71,3 +71,5 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   third for everything that grows. Its waist or neck may be narrower than the core as long as it sits above or below it.
 - A subject may be small in prisms: Whale Fall has 2,064 and fills its cell, because it is all line.
 Most cells need three or four rounds. Show the person the pictures, not a description.
+- **How much is left** (2026-12-27, about 3,500 cells). Of 30 toys, fairground stalls and street jobs with no plain-word hit in the cell files, 14 were free; the search by the
+  whole story found the rest. What nobody had: old instruments, small boats, signals, jobs with one tool. Write six at a time and search before drawing any.

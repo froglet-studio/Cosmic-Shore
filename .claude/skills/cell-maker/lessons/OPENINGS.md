@@ -75,3 +75,6 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **The seam of a tennis ball is the best closed track on a sphere.** `a cos t + b cos 3t, a sin t - b sin 3t, 2 sqrt(ab) sin 2t` (a + b = 1, b near
   0.24) goes everywhere, never meets itself and never turns sharply. A Thousand Teeth lays a whole belt along it, and one lap shows the whole cell.
 - **Tall pairs that lean in and almost meet make a tunnel you can leave.** The slot overhead is the way out, and the row of tips draws the line ahead.
+- **A chain that goes round the core faces the pilot, all of it.** The falling blocks (`stillatthetop`) wound down round the core like a stair, and were a tangle of
+  edges. Laid as one ring with every block's flat side to the first view they read at once, and one side orange and the other teal shows where the turn has got to.
+- **Lay a flat picture in front of and below the core.** The drawing toy (`twoknobs`) is a tray under the core, nearer than the middle, so nothing hides the castle.

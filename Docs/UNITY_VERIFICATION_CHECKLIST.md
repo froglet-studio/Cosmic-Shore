@@ -41135,3 +41135,33 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 23. **Pick a Colour**: look for the frog, then fly down between two of the beaks.
 24. **Is Your Name Brian**: find the cake, then the pen that has gone mad.
 25. **He Did It While I Waited**: compare the two keys. Is the new one the same as far as the wheel?
+
+## 🔴 Twenty-five more toys, tools and people at the fair (2026-12-27, `claude/small-worlds-41`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **The Dog Came Home Covered in Them**: go in close where the two sides meet, and find a hook with its loop.
+2. **You Hold On to Its Ears**: look from the front. Does it read as a face with ears?
+3. **They Went to the Moon on a Stick**: read off the number under the window.
+4. **When You Go Round a Corner**: follow the turning from the middle out to both wheels.
+5. **A Whole Line, and It Is Still Hot**: follow one letter from the keys to the finished line.
+6. **It Makes the Tea While You Are Asleep**: find the kettle, then the pipe that it goes over by.
+7. **You Get a Tie**: find the aeroplane that nobody is in.
+8. **Grandad, They Have Got Out**: go round the back and find the key.
+9. **He Is Very Good but He Can Not Turn Round**: find the one who has lost his head.
+10. **Somebody Has Got to Be the Back**: from the front, is it a horse? Then find the two people.
+11. **You Hit It There and It Goes Up There**: fly down the pole, and see how near the weight got.
+12. **It Is Only My Hands**: find both animals, then look down at the hands.
+13. **You Can Not Do a Circle**: follow the line from the stairs to the round thing. Is it ever broken?
+14. **The Trick Is to Miss**: from the front, does she read as a person with her arms out?
+15. **They Have Glued That One On**: look from the front. Do you see two eyes and a mouth?
+16. **Mind Your Fingers, Mind Your Tie**: fly between the two rollers.
+17. **Clack Clack Clack Clack Clack Clack**: go round it from the hand. Can you see where the turn has got to?
+18. **Please Sit Down, Miss**: go in by the flapping end and look out.
+19. **She Can Stop a Bus With That**: read the sign, then count the ducks.
+20. **It Says Where It Is, and That Is All**: go down the inside to the core, then out to the ships.
+21. **She Waves at Everybody on the Way Up**: fly up the stairs beside her.
+22. **He Is Not Saying Hello**: find all five of the others, then the kettle.
+23. **She Wanted to Get Down and He Did Not**: look along it from one end. Are the two people facing each other?
+24. **It Has Got a Fly in It and It Is Meant To**: find the dog on the front of it, and the wheel that is the bow.
+25. **It Only Wants to Go Round**: from the front, does it read as a beetle on two legs?
