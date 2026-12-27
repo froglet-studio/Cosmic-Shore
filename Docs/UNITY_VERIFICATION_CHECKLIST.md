@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 You Are Not Supposed to Be Round Here, Sit on the Lid, Everybody, It Is Our Turn to Have the Morning, Shut That, There Is a Draught, Keep the Receipt, He Is Home, You Can Hear the Curtains (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Are Not Supposed to Be Round Here, Sit on the Lid, Everybody, It Is Our Turn to Have the Morning, Shut That, There Is a Draught, Keep the Receipt, He Is Home, You Can Hear the Curtains". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Are Not Supposed to Be Round Here**: Fly over the front where it is lovely, then turn round at the edge and go home between the props.
+2. **Sit on the Lid, Everybody**: Fly in over the hinge, down between the folded hotels, and out by the handle.
+3. **It Is Our Turn to Have the Morning**: Fly in underneath, between the bars where they are pushing, and up through the middle by the stairs.
+4. **Shut That, There Is a Draught**: Fly round it first, there is nothing behind it. Then fly through.
+5. **Keep the Receipt**: Fly in under their noses, round between the world and the cardboard, and in among the bags.
+6. **He Is Home, You Can Hear the Curtains**: Fly in at the front door, round with the furniture, and out up the chimney.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Only for the Day, It Has to Be Back by Six, Do Not Lean on It, The House Is Coming on Thursday, Mind the Drips, Hold the Rain Up a Bit, Alan, I Only Want It for the Weekend (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Only for the Day, It Has to Be Back by Six, Do Not Lean on It, The House Is Coming on Thursday, Mind the Drips, Hold the Rain Up a Bit, Alan, I Only Want It for the Weekend". Never run in Unity. Toy Box, Cell Selector.

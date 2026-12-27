@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**You Are Not Supposed to Be Round Here, Sit on the Lid, Everybody, It Is Our Turn to Have the Morning, Shut That, There Is a Draught, Keep the Receipt, He Is Home, You Can Hear the Curtains** (2026-12-25), six cells:
+
+- **You Are Not Supposed to Be Round Here**: From the front it is a very nice view, with hills and a castle and a sun. From round the back it is planks and props, and arrows that say which way is up. The cows are flat too, all but one, and she is embarrassed. The crew are having their lunch behind the mountain, and somebody has left a ladder.
+- **Sit on the Lid, Everybody**: A seaside town that is taken down every winter and put away in one very large suitcase. The hotels go in flat, the pier rolls up, the lighthouse is wrapped in a towel and the donkeys go in the pocket. The band is still playing in one corner because nobody told them. Eleven people are sitting on the lid.
+- **It Is Our Turn to Have the Morning**: A town on a great wheel with teeth, and it is pushed round by hand to face the sun. Sixty people walk round and round underneath, leaning on the bars. The bread shop gets the morning first because of the bread. Everybody's shadow stays where it is.
+- **Shut That, There Is a Draught**: A very ordinary door, as high as a cliff, in the middle of the sea, and the tide goes through it. On this side it is six in the evening. On the other it is about eleven at night, and raining. The fish go through and come back in jumpers, the ships are asked to wipe their feet, and there is a dog behind it.
+- **Keep the Receipt**: This is the spare world, still in its box. It is exactly the same as the other one, but the sea has a cover on and the mountains have not been stuck up. The small pieces are in bags in the corners, the moon is taped to the side, and two people have taken off the lid to look.
+- **He Is Home, You Can Hear the Curtains**: The house where the wind lives when it is not working. Nothing in it is on the floor. The table is going round and so is the dinner, all the pictures are of flags, and the guests are holding on to the door. In the garden the trees lean away, and the letters come up the path by themselves.
+
 **It Is Only for the Day, It Has to Be Back by Six, Do Not Lean on It, The House Is Coming on Thursday, Mind the Drips, Hold the Rain Up a Bit, Alan, I Only Want It for the Weekend** (2026-12-25), six cells:
 
 - **It Is Only for the Day, It Has to Be Back by Six**: A mountain that had never seen the sea has been brought to it on wheels. It has kept its snow on, its hat is a marquee, and the goats have come too. The horses are having a sit down on the sand, somebody has put out a deckchair to be polite, and seven children are going up the mountain instead of on the beach.
