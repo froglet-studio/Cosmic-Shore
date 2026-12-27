@@ -213,6 +213,20 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Scarecrow | a scarecrow, and the crows it doesn't bother | fields, corn, crows |
 | Smallworld | a very small world with rings, a rose and rockets | stars, comets, planets |
 | Bathtime | a bath with too many bubbles, and the ducks | bubbles, soap, ponds, sponges |
+| Fairwheel | the big wheel, everybody in it, and the queue | fairs, piers, queues |
+| Hamsterwheel | a hamster, at five past three in the morning | mice, squirrels, small busy animals |
+| Paddlesteamer | a paddle steamer and the ducks who race it | rivers, boats, steam |
+| Spinningwheel | a spinning wheel, and a cat who is helping | wool, silk, thread, spiders |
+| Logrollers | two men on one log, and the log is winning | timber, rivers, otters |
+| Unicycle | a bear on one wheel on one wire, and eight sea lions | balancing, bears, seals |
+| Schoolglobe | the globe off the top of the cupboard, turning | worlds, maps, school |
+| Teacups | a teapot, and the ride nobody should go on after lunch | tea, cups, cakes |
+| Carpets | a palace at rush hour, for those who have carpets | palaces, deserts, gliders |
+| Piedpiper | a man with a tune, and everyone it is meant for | pipes, tunes, organs |
+| Krakenship | a ship, and what has hold of it | octopuses, squid, wrecks |
+| Wolfpack | the one who sings, and those who run | wolves, foxes, snow |
+| Henhouse | a house on legs, ten hens and a fox | hens, eggs, foxes |
+| Icecreamvan | a van playing a tune, and everybody running | streets, beaches, school |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |
@@ -918,7 +932,9 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 - **Motion is a wave that crosses the wall**, not each piece shaking by itself: near pieces lean nearly alike.
 - **A material colour is stored as the eye sees it.** Convert it to linear before giving it to the kit's renderer.
 
-- **Put one thing in the middle and send its company round it.** Bees and a hive, swifts and a church tower, vultures and a cactus: `parts/processions.py`, `parts/roundabouts.py` and `parts/callers.py`
+- **A wheel may stand up.** A part turns about any axle through the core, not only the upright one, so a big wheel, a hamster's wheel, a paddle steamer and a
+  log all work: `rolls` in `parts/fairground.py`. An open wheel seen from the side leaves the core in plain sight (0.8 of the views), and it is known at once.
+- **Put one thing in the middle and send its company round it.** Bees and a hive, swifts and a church tower, vultures and a cactus: `parts/processions.py`, `parts/roundabouts.py`, `parts/callers.py` and `parts/fairground.py`
   draws one figure, and `troop` stands a row of them on a circle, facing the way they go, tipped and banked, as one moving part. Two or three rows at
   different speeds and leans fill the ball; a single flat row leaves it a disc. 2026-12-27.
 - **Look at the whole set side by side now and then.** All 158 nuclei on four sheets took a minute, and four of the early ones (Masks, Moon, Clutch, Coral) stood out as
