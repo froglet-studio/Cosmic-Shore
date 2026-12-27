@@ -173,7 +173,7 @@ SHOTS = {
     "under": eye([-120, -960, -620], [0, -420, 40], 106),
     "book": eye([330, 1010, -420], [0, 720, 60], 96),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Museum", "cytoplasm": ("Catacomb", "clumps"), "sky": "Beacon"}
+PARTS = {"nucleus": "Microscope", "membrane": "Museum", "cytoplasm": ("Catacomb", "clumps"), "sky": "Beacon"}
 FLORA = [
     {"species": "Spirogyra", "element": "Time", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.7},
     {"species": "Micrasterias", "element": "Space", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.7},

@@ -241,6 +241,20 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Grindstone | a knife grinder at the wheel | claws, thorns, blades |
 | Catherinewheel | a catherine wheel, and children with sparklers | fire, sparks, flames |
 | Tractor | a tractor ploughing, and the gulls behind it | fields, worms, burrows |
+| Sandcastle | a sandcastle, and the crabs who are looking it over | beaches, sand, tides |
+| Igloo | an igloo with somebody in it, and bears going round | ice, snow, caves |
+| Treasurechest | a treasure chest an octopus has moved into | wrecks, treasure, the sea floor |
+| Cuckooclock | a cuckoo clock at four, with everybody out | clocks, time, clockwork |
+| Washingline | a washing line on a good drying day | washing, cloth, wind |
+| Stonecircle | standing stones on the longest day, and the procession | stones, columns, old places |
+| Birdbath | a birdbath, one at a time please | birds, nests, gardens |
+| Beetleball | the biggest dung ball anybody has seen, and the others | beetles, insects |
+| Anthill | an anthill, and the leaves coming home | ants, burrows, colonies |
+| Microscope | a microscope, and what was under it | one-celled things, spores, glass |
+| Heartbeat | a heart at work, and the blood going round | blood, organs, the body |
+| Waterhole | a waterhole at five o'clock, when nobody eats anybody | dry country, grass, herds |
+| Weddingcake | a wedding cake, and the mice who have found it | cakes, parties, kitchens |
+| Flowerpot | a sunflower in a pot, and the gnomes who look after it | flowers, seeds, gardens |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |
@@ -1041,7 +1055,7 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
   log all work: `rolls` in `parts/fairground.py`. An open wheel seen from the side leaves the core in plain sight (0.8 of the views), and it is known at once.
 - **Turn a piece with `yaw`, never with a matrix typed by hand.** A mirrored matrix (determinant -1) puts a piece in the right place inside out. The inside-out test in `cell_parts.py` adds up the whole nucleus, so a few mirrored bricks or fins
   pass it: add up the volume of each connected piece when in doubt.
-- **Put one thing in the middle and send its company round it.** Bees and a hive, swifts and a church tower, vultures and a cactus: `parts/processions.py`, `parts/roundabouts.py`, `parts/callers.py`, `parts/fairground.py` and `parts/pastimes.py`
+- **Put one thing in the middle and send its company round it.** Bees and a hive, swifts and a church tower, vultures and a cactus: `parts/processions.py`, `parts/roundabouts.py`, `parts/callers.py`, `parts/fairground.py`, `parts/pastimes.py` and `parts/visitors.py`
   draws one figure, and `troop` stands a row of them on a circle, facing the way they go, tipped and banked, as one moving part. Two or three rows at
   different speeds and leans fill the ball; a single flat row leaves it a disc. 2026-12-27.
 - **Look at the whole set side by side now and then.** All 158 nuclei on four sheets took a minute, and four of the early ones (Masks, Moon, Clutch, Coral) stood out as
