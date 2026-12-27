@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Wants to Go Round Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Wants to Go Round
+  Description: There is a beetle coming up the lane, and it has got two legs, and it is a man. He has got his boat on his back. It is only a basket. It is a basket with a cow on it, and tar, so that it does not come in. And he puts it in the river and he gets in the middle, very carefully, and he sits down. It is round, so it has not got a front. It does not mind which way it goes. If you do it like a normal boat then you just go round and round in the same place, and all of the ducks look at you. You have to do an eight with the paddle, over the front. Like stirring. And there are two of them, one on each side of the river, and there is a net in between, and they both go down in the dark and they do not say anything. That is how they get the salmon. They are only allowed twelve of those, now. When he has finished he puts it back on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6788cad1e196757173d64d7471693551, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8247c270b22a784c1c117af084569c6d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 54242200
+    RestlessExitVolume: 54239000
+    FrenzyEnterVolume: 54288600
+    FrenzyExitVolume: 54279000
