@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Goes Quiet if You Do It Up Tight, She Thinks They Are Coming On Nicely, The Bear Is Allowed an Hour, It Has Gone Off, So Nobody Move, It Has Never Had a Lesson, A Clear Round, Apart From the One It Ate, It Had Asked for the Aisle, They Had to Do It on a Guitar, He Has to Wait for Her to Finish, It Has Not Noticed There Is a Lorry (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Goes Quiet if You Do It Up Tight**: does it read as a bat, and do you see the blanket?
+2. **She Thinks They Are Coming On Nicely**: does it read as a hen, and do you see the kittens?
+3. **The Bear Is Allowed an Hour**: does it read as a bear, and do you see that it is a dustbin?
+4. **It Has Gone Off, So Nobody Move**: does it read as a wombat, and do you see that it is asleep on a lap?
+5. **It Has Never Had a Lesson**: does it read as a sheep, and do you see the skateboard?
+6. **A Clear Round, Apart From the One It Ate**: does it read as a rabbit, and do you see the fences?
+7. **It Had Asked for the Aisle**: does it read as a pig, and do you see that you are in an aeroplane?
+8. **They Had to Do It on a Guitar**: do they read as mice, and do you see the organ pipes and the bellows?
+9. **He Has to Wait for Her to Finish**: does it read as a hen, and do you see the steering wheel and the egg?
+10. **It Has Not Noticed There Is a Lorry**: does it read as a beetle, and do you see the lorry?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Was Only After a Worm, You Can Tell Nobody Taught It, It Cannot Remember Which Level, Nobody Has Liked to Say Anything, It Was All Right Till It Rained, They Have Eaten a Birthday Card, It Has Got a Better Board Than Him, Whose Is the Blue One With the Sausage In, He Had Only Come for the Quiet, You Are Not Allowed to Say Anything (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

@@ -18146,6 +18146,21 @@ And ten more, from a badger who dug up some Roman money to a keeper dressed as a
 
 They ask for a crack in a rock, a front room at night, one floor of a car park, the inside of a train, a small zoo with a fence, a village post box, a bay with a good wave in it, a baggage hall, a flat calm sea, and a marsh with reeds.
 
+And ten more, from a baby bat done up in a blanket to a beetle pulling a toy lorry:
+
+- **It Goes Quiet if You Do It Up Tight**: a baby bat wrapped in a blanket with the core inside it, its face and ears out of the top, and four more along the shelf.
+- **She Thinks They Are Coming On Nicely**: a hen sitting right over the core with her wings down, and three kittens looking out from under her.
+- **The Bear Is Allowed an Hour**: a bear lying over the top of a dustbin with both arms round it, the core inside, and a man with a clipboard.
+- **It Has Gone Off, So Nobody Move**: looking down on a wombat asleep on its back on somebody's knee, all the way round the core.
+- **It Has Never Had a Lesson**: a sheep standing on a skateboard going downhill over the core, and a boy without one at the bottom.
+- **A Clear Round, Apart From the One It Ate**: a rabbit jumping right over the core with its ears back, between two little striped fences.
+- **It Had Asked for the Aisle**: a pig in an aeroplane seat with its belt on and the core on its lap, looking down the inside of the aeroplane.
+- **They Had to Do It on a Guitar**: organ pipes round the back of the core, bellows with holes in round the front, three mice, and a man with a guitar.
+- **He Has to Wait for Her to Finish**: a hen behind the wheel of a lorry with the core for the horn, and an egg on the dashboard.
+- **It Has Not Noticed There Is a Lorry**: a rhinoceros beetle pulling a toy lorry with the core on the back, and a row of people watching along the table.
+
+They ask for a warm shelf in a hospital for bats, a barn with straw, a yard with a clock on the wall, an armchair, a road down a hill, a village hall laid out for show jumping, the inside of an aeroplane, a small church in the snow, the cab of a lorry, and a kitchen table.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
