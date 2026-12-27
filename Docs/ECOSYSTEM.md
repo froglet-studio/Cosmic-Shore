@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Never Late, but It Freezes, They Only Go Out in February, That Is Aunt's House, It Was a Big One, You May Whisper If It Is About a Book, He Has Been Up There Since Tuesday Four Years Ago, It Has to Be Flatter Than Flat** (2026-12-25), six cells:
+
+- **It Is Never Late, but It Freezes**: A wooden clock tower five floors high, worked by a water wheel inside it, with rows of little doors where wooden people come out to ring bells and bang drums, and a bronze globe on the roof
+- **They Only Go Out in February**: A shed full of giant paper heads on shelves, waiting for the carnival, all of them laughing. In the middle is a king as big as a house, and a woman on a ladder is glueing his ear
+- **That Is Aunt's House, It Was a Big One**: A village of round huts built out of the bones and tusks of mammoths, with a fire in every one, a drummer on a painted skull, and a line of mammoths walking past to look
+- **You May Whisper If It Is About a Book**: A round reading room under an enormous dome, with books up the wall for three floors, desks laid out like the spokes of a wheel with a lamp for everybody, and one person in the middle who can see them all
+- **He Has Been Up There Since Tuesday Four Years Ago**: A very long hall with a painter on a wooden bridge right up under the roof, and a ceiling full of giants with their arms and legs hanging over the edges. In the middle two hands are nearly touching
+- **It Has to Be Flatter Than Flat**: A telescope mirror as wide as a pond, lying on its back in a white dome, with people on boards hung over it, polishing. Underneath it there is all of that again, upside down
+
 **He Has Got a Crab in His Ear, You Did Ours, So We Will Do Yours, Hats On, It Is Going to Rain, Pass Me Another Chair, He Sang Better at Home, It Is Twenty Below Outside and I Have Lost a Flip-Flop** (2026-12-25), six cells:
 
 - **He Has Got a Crab in His Ear**: A stone king with a crown, a beard of weed and a crab in his ear, being lifted out of a harbour by a crane after two thousand years, with all the boats of the town come out to look

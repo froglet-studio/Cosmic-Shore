@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Never Late, but It Freezes, They Only Go Out in February, That Is Aunt's House, It Was a Big One, You May Whisper If It Is About a Book, He Has Been Up There Since Tuesday Four Years Ago, It Has to Be Flatter Than Flat (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Never Late, but It Freezes, They Only Go Out in February, That Is Aunt's House, It Was a Big One, You May Whisper If It Is About a Book, He Has Been Up There Since Tuesday Four Years Ago, It Has to Be Flatter Than Flat". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Never Late, but It Freezes**: Fly past the five rows of doors, in through the front and between the spokes of the wheel, and up past the ball of stars to the globe on the roof
+2. **They Only Go Out in February**: Fly along the shelves between the heads, in through the king's open mouth, round the inside of him, and out again past the ladder
+3. **That Is Aunt's House, It Was a Big One**: Fly in through the great door made of tusks, round the fire and up out of the top, and then along the trail beside the mammoths
+4. **You May Whisper If It Is About a Book**: Fly low over the desks and the lamps, round the galleries past the books, and up through the ribs of the dome to the round window at the top
+5. **He Has Been Up There Since Tuesday Four Years Ago**: Fly down the hall close under the ceiling, between the giants and the bridge, and through the gap between the two hands
+6. **It Has to Be Flatter Than Flat**: Fly low over the mirror under the people on their boards, and then under it, where everything is the other way up, and out through the slit in the dome past the moth
+7. Frame rate in each with the plants grown.
+
 ## 🔴 He Has Got a Crab in His Ear, You Did Ours, So We Will Do Yours, Hats On, It Is Going to Rain, Pass Me Another Chair, He Sang Better at Home, It Is Twenty Below Outside and I Have Lost a Flip-Flop (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Has Got a Crab in His Ear, You Did Ours, So We Will Do Yours, Hats On, It Is Going to Rain, Pass Me Another Chair, He Sang Better at Home, It Is Twenty Below Outside and I Have Lost a Flip-Flop". Never run in Unity. Toy Box, Cell Selector.

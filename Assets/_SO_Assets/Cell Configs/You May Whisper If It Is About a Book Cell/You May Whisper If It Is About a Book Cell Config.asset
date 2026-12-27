@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You May Whisper If It Is About a Book Cell Config
+  m_EditorClassIdentifier:
+  CellName: You May Whisper If It Is About a Book
+  Description: It is quite quiet. There are three hundred people in here and what you can hear is pages. The desks go out from the middle like the spokes of a wheel, and the person in the middle sits up a bit higher, inside a ring of drawers, and has been able to see everybody since 1857. The books go up the wall all the way round for three floors, on iron shelves, with little galleries, and above that it is windows, and then it is a dome as big as a hill, painted inside like the shell of an egg. Everybody has their own lamp, and a hook for a hat. Somebody at J has changed the world, and somebody at K is asleep. A pencil has just been dropped, on the far side, and it is rolling, and three hundred people are listening to it go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6365b22f81038e57786be63055a743ce, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7636b1df689e4f3b209204ae2a62df70, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 41820200
+    RestlessExitVolume: 41817000
+    FrenzyEnterVolume: 41867600
+    FrenzyExitVolume: 41858000
