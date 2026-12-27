@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**This Way Up, It Will Not Say Where It Lives, Leave Some for the Seagulls, Mind the Top One, It Creaks, That One Has Been Here Since Tuesday, Could You Pass That Up, Please** (2026-12-25), six cells:
+
+- **This Way Up**: A desert with nothing under it but a floor. The dunes hang down from the sky, ridge after ridge, and the pyramids hang from the dunes. Thirteen camels go along underneath and look at their feet. Every post has an arrow on it, and the sun has been put down the well to keep it safe.
+- **It Will Not Say Where It Lives**: A policeman takes a very small thunderstorm home on a piece of string. It is raining on the back of the policeman's boots, it has left puddles all down the street, and everybody has come out to look. Round the other side of the world its mother is as big as a hill and has not noticed yet.
+- **Leave Some for the Seagulls**: An island that is a pudding, three rounds high, with sauce down it and a cherry on top. People come from all over the sea with a spoon. They have eaten a great slice out of one side, so you can see the layers and the holes, and round the back there is a spring of hot custard.
+- **Mind the Top One, It Creaks**: A giant's staircase, nine steps high, with a town on every one and a different country on each: beans on the third, snow on the fifth. All the roads are on the carpet because it is warmer, there is a ladder up every step, and a railway runs up the banister. The giant is standing at the top in slippers and cannot remember why.
+- **That One Has Been Here Since Tuesday**: A car park for waves. They stand in two rows with a ticket on each, the big ones at the back, and one bay is empty because it has gone. On the far side of the barrier is the sea, which is quite flat.
+- **Could You Pass That Up, Please**: A house of eight rooms in a row with a floor at each end. One family lives on the floor and another on the ceiling, and they share the lamps in the middle. Somebody is having a bath above somebody's dinner, and the cat is fed twice. You can come in by whichever way up you like.
+
 **It Went Out This Way, They Started It, Mind Your Heads, Evening Coming In, It Has Got Another One Underneath, Mrs. Pike Is Still in There Somewhere, No Diving off the Tall Ones** (2026-12-25), six cells:
 
 - **It Went Out This Way**: A mountain stuck half way through a doorway, with its trees still on, and nine people pushing and somebody on the top saying to me.

@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 This Way Up, It Will Not Say Where It Lives, Leave Some for the Seagulls, Mind the Top One, It Creaks, That One Has Been Here Since Tuesday, Could You Pass That Up, Please (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "This Way Up, It Will Not Say Where It Lives, Leave Some for the Seagulls, Mind the Top One, It Creaks, That One Has Been Here Since Tuesday, Could You Pass That Up, Please". Never run in Unity. Toy Box, Cell Selector.
+
+1. **This Way Up**: Fly between the camels and the dunes, then up into a valley of the sand.
+2. **It Will Not Say Where It Lives**: Follow the puddles down the street, then go round and fly in under the mother.
+3. **Leave Some for the Seagulls**: Fly in at the slice, up past the layers, and out round the cherry.
+4. **Mind the Top One, It Creaks**: Fly up the carpet from the bottom, over the edge of every step, and out between the ankles.
+5. **That One Has Been Here Since Tuesday**: Fly along a row on the inside of the waves, under the curl of every one, and over the barrier to the sea.
+6. **Could You Pass That Up, Please**: Fly straight through all eight rooms with a dinner above you and a dinner below, then do it again upside down.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Went Out This Way, They Started It, Mind Your Heads, Evening Coming In, It Has Got Another One Underneath, Mrs. Pike Is Still in There Somewhere, No Diving off the Tall Ones (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Went Out This Way, They Started It, Mind Your Heads, Evening Coming In, It Has Got Another One Underneath, Mrs. Pike Is Still in There Somewhere, No Diving off the Tall Ones". Never run in Unity. Toy Box, Cell Selector.
