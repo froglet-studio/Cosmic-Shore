@@ -457,6 +457,18 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Rocklight | a lighthouse in a storm, and arms | still | storms, coasts, monsters |
 | Marblerun | a marble run | still | machines, toys, things that roll |
 | Talltale | eight animals and one biscuit | still | animals, jokes, balancing |
+| Flats | twenty one flats with the front off, at a quarter past seven | still | houses, colonies, anything in rooms |
+| Potholers | five people on one rope, and what is at the bottom | still | caves, ropes, holes |
+| Insidepyramid | the way in, the wrong way, and who is at the end | still | deserts, tombs, temples |
+| Livingcell | one living cell, with all its rooms | still | small worlds, cells, blood |
+| Dresser | a kitchen dresser, and a mouse on most of the shelves | still | cups, kitchens, cakes |
+| Skimountain | everybody coming down, and one who has gone wrong | still | snow, ice, mountains |
+| Firemountain | a fire mountain cut in half, to see where it keeps it | still | fire, lava, hot springs |
+| Webweaver | a web with the dew on, its maker, and the callers | still | spiders, moths, silk |
+| Bookstacks | books up to the ceiling, two ladders and a cat | still | books, letters, paper |
+| Clocktower | the works of a clock tower, and who winds it | still | clocks, bells, towers |
+| Familytree | everybody, all the way back | still | families, crowns, branches |
+| Kelpforest | a kelp forest from its feet to the otter on top | still | kelp, crabs, fish |
 
 Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop, Curtainup, Scenery, Cloister, Galleries, Undercroft, Heavysea, Movement, Controlroom, Blueprint, Letter, Library, Starchart) behind a wall drawn in lines: the two tangle and neither reads.
 
@@ -867,8 +879,11 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
   place is on the pole, so turning it carries it along the wall: a train, a caravan, a sea serpent. Six or eight copies close the band, five bands fill the wall,
   each smaller as it stands higher. `LOOPS` gives the seconds of one round; between 120 and 360 reads as walking pace. Draw what travels with a ground line that
   is the same all along, so only the figures seem to move.
-- **A wall can be one tall picture, floor to roof**, as in `parts/murals.py`: `tall` lays a drawing 2,000 units high on the ball itself, four to six times round. A
+- **A wall can be one tall picture, floor to roof**, as in `parts/murals.py` and `parts/storeys.py`: `tall` lays a drawing 2,000 units high on the ball itself, four to six times round. A
   beanstalk, the whole depth of the sea, a gorilla on a tower. It stands still and has one subject, so give it to a cell with open sky (`covered` under 60%).
+- **A thing cut open is the best tall picture**: flats with the front off, a mountain cut in half, a clock tower with one wall gone. Every room or shelf
+  is a small scene, so the wall goes on giving from near as well as far. Leave the middle of a net or a web open for whoever lives there, and leave out
+  the leaves behind an animal: a line figure on other lines is lost.
 - **A wall's piece turns but cannot travel**: its place is fixed and its turn is baked at 24 keys in a 12 second loop. So a moving wall is made of
   things that swing, tip, slew, spin or look, at most six swings in a loop. One cause for the whole wall (one wind, one sun, one thing to watch) reads better than
   a cause for each piece. Pieces of 100 to 250 units read from the core; at half that they were specks. A piece that swings out of the wall must stay inside
