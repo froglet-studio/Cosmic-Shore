@@ -29,13 +29,19 @@ BOX = {
     "aiRefuelWhenSilencedChance": (0.0, 1.0),
     "aiSilencedPreyFocus": (0.5, 4.0),
     "aiOvershoot": (0.0, 400.0),
+    "aiRunOutDistance": (0.0, 1200.0),
+    "aiRunOutSeconds": (3.0, 20.0),
+    "aiChargeSeconds": (2.0, 20.0),
 }
-# Per-AI-level ladders (Easy, Medium, Hard, Legendary); aiOvershoot is a scalar. aiHumanFocus is left alone.
+# Per-AI-level ladders (Easy, Medium, Hard, Legendary); the rest are scalars. aiHumanFocus is left alone.
+# The three run-out genes are NOT in BullrushSettings.asset (it was authored before JackstrawSettingsSO grew them), so
+# Bullrush flies them at the class defaults, which are the Thresher's.
 LADDERS = {"aiRetargetSeconds", "aiHuntRange", "aiLeadSeconds", "aiMissRadius", "aiRefuelWhenSilencedChance",
-           "aiSilencedPreyFocus"}
+           "aiSilencedPreyFocus", "aiRunOutDistance"}
 # The shipped Legendary numbers (author_bullrush_assets.py, index 3 of each ladder): where a search grows from.
 SHIPPED = {"aiRetargetSeconds": 0.5, "aiHuntRange": 1700.0, "aiLeadSeconds": 0.3, "aiMissRadius": 6.0,
-           "aiRefuelWhenSilencedChance": 1.0, "aiSilencedPreyFocus": 2.0, "aiOvershoot": 140.0}
+           "aiRefuelWhenSilencedChance": 1.0, "aiSilencedPreyFocus": 2.0, "aiOvershoot": 140.0,
+           "aiRunOutDistance": 200.0, "aiRunOutSeconds": 6.0, "aiChargeSeconds": 6.0}
 
 
 def to_settings(genes):

@@ -5,7 +5,7 @@ a candidate that doubled shipped on one seed fell below it on the next, so every
 Phases, each resumable (every match is appended to --state as it lands; a restart flies only what is missing):
 
     baseline   shipped, Legendary, I1-I4, seeds 1,2,3. The swing (highest minus lowest per-seed composite) is the bar.
-    sweeps     the one-gene sweeps, seed 1 first; a candidate below shipped's seed-1 composite is dropped there.
+    sweeps     the sweeps, seed 1 first; a candidate not above shipped's mean composite on it is dropped there.
     walk       --walk N seeded steps round the best, only if the best beats shipped's mean by more than the swing.
     confirm    the best and shipped on fresh seeds 101,102,103. A winner beats shipped by more than the swing on the
                composite and loses no rung.
@@ -37,9 +37,13 @@ import bullrush_search as bs  # noqa: E402
 DOC = os.path.join(ROOT, "Assets/_Scripts/Controller/Arcade/BULLRUSH.md")
 BEGIN, END = "<!-- bullrush-search:begin -->", "<!-- bullrush-search:end -->"
 LEVEL, RUNGS, SEEDS, FRESH, LIMIT = "Legendary", (1, 2, 3, 4), (1, 2, 3), (101, 102, 103), 300
-SWEEPS = [("aiMissRadius", 0.0), ("aiOvershoot", 60.0), ("aiOvershoot", 250.0), ("aiLeadSeconds", 0.0),
-          ("aiLeadSeconds", 0.8), ("aiRetargetSeconds", 0.25), ("aiRetargetSeconds", 1.0), ("aiHuntRange", 1000.0),
-          ("aiHuntRange", 2500.0)]
+# The run-out genes first: the baseline's gores all landed in the first 10 s (the straight run from the spawn) and
+# none in the 290 s after, and a gore needs a straight wind-up (BULLRUSH.md), which the run-out is.
+SWEEPS = [{"aiRunOutDistance": 500.0}, {"aiRunOutDistance": 900.0, "aiRunOutSeconds": 14.0}, {"aiChargeSeconds": 12.0},
+          {"aiRunOutDistance": 0.0}, {"aiChargeSeconds": 3.0},
+          {"aiMissRadius": 0.0}, {"aiOvershoot": 60.0}, {"aiOvershoot": 250.0}, {"aiLeadSeconds": 0.0},
+          {"aiLeadSeconds": 0.8}, {"aiRetargetSeconds": 0.25}, {"aiRetargetSeconds": 1.0}, {"aiHuntRange": 1000.0},
+          {"aiHuntRange": 2500.0}]
 TRAILER = ("\n\nPlan step: charge-arcade\n\nCo-authored-by: YsKhan61 <30847550+YsKhan61@users.noreply.github.com>\n"
            "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n"
            "Claude-Session: https://claude.ai/code/session_01KfX3PQsFZFnHkb5NDZz1rZ\n")
@@ -132,8 +136,8 @@ class Campaign:
         sw = self.swing()
         if sw is not None:
             lines += [f"Shipped's seed-to-seed swing on the composite: **{sw:.2f}** "
-                      f"({len(self.seeds_done('shipped', SEEDS))} seeds). A candidate flown on one seed only was below "
-                      f"shipped on that seed and dropped.", ""]
+                      f"({len(self.seeds_done('shipped', SEEDS))} seeds). A candidate flown on one seed only was not "
+                      f"above shipped's mean on that seed and was dropped.", ""]
         lines += block(FRESH, "Confirm on fresh seeds, shipped as the control")
         ended = [r for r in self.rows if r["ended"]]
         lines += [f"{len(self.rows)} matches scored; {len(ended)} reached the gore target"
@@ -165,10 +169,11 @@ class Campaign:
             self.publish(f"shipped seed {s}")
 
     def candidate(self, genes):
-        """Seed 1 first; the other two only when it is not below shipped on seed 1."""
+        """Seed 1 first; the other two only when it is above shipped's mean composite (shipped's own seed 1 can be 0,
+        which nothing is below)."""
         name = name_of(genes)
         first = self.fly(genes, SEEDS[0])
-        if first is not None and first >= self.composite("shipped", SEEDS[0]):
+        if first is not None and first > self.mean("shipped", SEEDS):
             for s in SEEDS[1:]:
                 self.fly(genes, s)
         self.publish(name)
@@ -189,8 +194,8 @@ class Campaign:
         return name and self.mean(name, SEEDS) > self.mean("shipped", SEEDS) + self.swing()
 
     def sweeps(self):
-        for k, v in SWEEPS:
-            self.candidate({k: v})
+        for genes in SWEEPS:
+            self.candidate(genes)
 
     def walk(self, n, seed):
         rng = random.Random(seed)
