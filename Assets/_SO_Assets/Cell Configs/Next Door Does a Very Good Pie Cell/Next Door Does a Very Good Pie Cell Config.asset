@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Next Door Does a Very Good Pie Cell Config
+  m_EditorClassIdentifier:
+  CellName: Next Door Does a Very Good Pie
+  Description: He does a very close shave. And it is a nice shop, and it has got a pole. And there is one chair, and it is a big one with arms, and it is right in the middle of the floor and it is screwed down. And he says, are you from round here. And you say, no, I have only just got off a boat. And he says, does anybody know that you are in town. And he puts the towel round you, and it is hot, and it is so nice that you shut your eyes. And there is something by his foot. And the floor goes round. The whole bit of floor, with the chair on. And there is another chair on the other side, the same, and it comes up, and it is empty, and it is all ready for the next one. And there is a hat on the peg. And there are a lot of hats. And next door but two there is a lady and she has got a shop, and she makes pies. And they come out at twelve o'clock, and there are people waiting right down the street, and lawyers. And you can smell it from the church. And there is a passage, under the ground, that goes from one to the other. And there was a dog who sat outside for a week. He had come with a sailor. And nobody could make him go home. And he would not have a bit of pie. And that was when somebody started to think about it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 75f823e850dcc93ccf9a1fe66e819eac, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9b10c2ab6346476d59c453b736463a76, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5cf16abe9213fd4f2e4968925bf45ed8, type: 3}
+  Sky: {fileID: 2100000, guid: 1a5ba32b5e4a216cbf03f1314ceac015, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8e97c584009d91bb5360059b416d4e61, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3565f0c611884ca82150359707864b01, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 79170200
+    RestlessExitVolume: 79167000
+    FrenzyEnterVolume: 79217600
+    FrenzyExitVolume: 79208000

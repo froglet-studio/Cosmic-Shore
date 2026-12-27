@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Supposed to Be an Ace Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Supposed to Be an Ace
+  Description: There was an old countess, and she knew three cards. If you put your money on them, one after the other, then you won. And she had never told her sons. And there was a man who never played, he only watched. He sat up all night and he watched, and he said, I can not risk what I need. And he heard about it and he could not think of anything else. So he pretended to be in love with the girl who lived there. And she told him where the door was. And he hid behind the stove. And the old lady came home from a ball, and they took her hair off, and her dress, and she was tiny, and she sat in the chair by herself and rocked. And he came out and he said, do not be frightened, tell me the three cards. And she said, it was a joke. And he got a gun out, and it had nothing in it. And she fell over backwards. And three nights after that somebody looked in at his window. And she came in, in her slippers. And she said, three, and seven, and ace. And he put it all on the three. And it won. And the next night he put it all on the seven. And the whole room stopped to look. And then it was the ace. And he turned his card over and he said, ace wins. And the man said, your queen has lost. And he looked, and it was the queen. And she winked at him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ea5fb797035d05827dc46836ea8e9f36, type: 3}
+  Sky: {fileID: 2100000, guid: 15cf69873c6e677aa62a41da84e71d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d33d85817a0732c0a8769db541b05634, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 061dc8d382b490f1b03fc1defd3c8bca, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 45351200
+    RestlessExitVolume: 45348000
+    FrenzyEnterVolume: 45397600
+    FrenzyExitVolume: 45388000

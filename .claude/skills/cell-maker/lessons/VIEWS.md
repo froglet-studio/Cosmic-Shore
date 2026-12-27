@@ -68,3 +68,9 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   it, and it is never covered.
 - **A solid thing is a stack of rows, not two leaning sticks.** The points of Ariadne's crown were scaffolding until each was four plates, then three, two, one.
 - **Turn a rolled thing's axis toward the camera** (Peter Schlemihl's shadow). A house in water is the same house upside down, a third darker (Usher).
+- **A road or a rail that comes towards the camera stays on the ground until it has passed the figures.** Waiting for Godot had
+  a road that rose too early and hid the boot. Keep it flat for the first two fifths of its length, and stand nobody behind it.
+- **A long body that coils has its head turned to the first view.** Work out where the coil ends before you draw the scales, or
+  the dragon looks away from everybody.
+- **Three of the same animal side by side need a team each, or two at least.** The troika in `theyareallverygoodworkers` was one
+  teal lump. With the middle horse teal and the outer two purple you can count them, and the floor under them goes pale.

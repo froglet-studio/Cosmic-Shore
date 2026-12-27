@@ -86,3 +86,7 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **Many colours are right when the things really differ** (books on a shelf): one team to a kind is for bodies, trees and buildings.
 - **Pale plates sprinkled over a team read as damage.** Put them in one line, or at one edge, or leave them out.
 - **Where a creature holds or bites part of itself, give the two parts that meet different teams** (lineup thread, Hold That Thought): in one colour the join cannot be seen.
+- **`W.BLUE` is a line, not a mark.** On a team's plate it draws as dark blue, so pips on a playing card, teeth and the edge of a
+  blade all vanish. Give a mark the third team and it reads at once (`nobodyknowsthefifthone`, `theyputthechildrenintheloft`).
+- **When one team weighs too much, look for its big plain thing first.** Thinning petals from 20 to 13 looks the same and takes a
+  third off. If that is not enough, give every other post of a frame or half of the floor to the lightest team.
