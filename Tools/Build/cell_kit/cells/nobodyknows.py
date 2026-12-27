@@ -323,7 +323,7 @@ SHOTS = {
     "days": eye(-Z * 480 + UP * 260 + X * 60, -Z * 1090 + UP * 190, UP, 100),
     "pool": eye(Z * 560 - UP * 420 + X * 420, -X * 200 - UP * 560 - Z * 100, UP, 104),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Kelp", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Meander", "membrane": "Kelp", "cytoplasm": ("Drop", "streams"), "sky": "Cavemouth"}
 FLORA = [
     {"species": "FallFern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.75},
     {"species": "LanternCap", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.9},

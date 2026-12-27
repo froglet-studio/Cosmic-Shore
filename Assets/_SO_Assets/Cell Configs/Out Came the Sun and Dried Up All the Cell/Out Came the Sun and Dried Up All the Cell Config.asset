@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Out Came the Sun and Dried Up All the Cell Config
+  m_EditorClassIdentifier:
+  CellName: Out Came the Sun and Dried Up All the
+  Description: It is a spider and she is going up the pipe. It is the pipe on the side of the house, and it is as big as a church to her, and she is nearly at the top. And it is raining. And it is raining on the whole of the roof! And all of it goes to the same place. All of it comes down here. So one drop is nothing, but there is a roof full of them, and they are all in a hurry. And down she goes. And then it is sunny. And then she does it again. She does not even look cross. And I said, why does she not go up the wall? The wall is right there. And my grandad said, it is dark in there and it is nice and there are flies, and it is only wet when it is wet. And we got a chair and we watched. And there was a king, and he was hiding in a cave, and he had lost six times, and there was a spider and she was doing it. She was trying to swing across. And she missed and she missed. And on number seven she got it. So he got up. And he said that is what made him, but I think he was only bored of the cave. And you can do her with your fingers. Your thumb goes on that finger and that thumb goes on that one, and you go up. And if there is a baby, it laughs at the same place every time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb8b97b93f39382c0d55af650f84aebc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c76c4135f038019c61c4f95e2fcf6f36, type: 3}
+  Sky: {fileID: 2100000, guid: 5d9dc63b4eaabc1f44679ed6cdc045fc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8914cbf0e0a730067bfddccbec9101b4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 999962bbb0015cc191b8d5968b813e3a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 24376200
+    RestlessExitVolume: 24373000
+    FrenzyEnterVolume: 24422600
+    FrenzyExitVolume: 24413000

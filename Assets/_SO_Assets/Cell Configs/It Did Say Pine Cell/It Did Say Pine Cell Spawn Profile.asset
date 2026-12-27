@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Did Say Pine Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: e12575815213c370337b85bbecc7c5f0, type: 2}
+  - {fileID: 11400000, guid: 3773500cf56e689f57414beab6d8ba10, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 2e35d1433e521c85d4c9a051536ee1e1, type: 2}
+  - {fileID: 11400000, guid: 02e7c62e5f4b7ccaa0105fadcae9b399, type: 2}
+  - {fileID: 11400000, guid: 824492891dc93d54cec94e35c2a558ae, type: 2}
+  - {fileID: 11400000, guid: 960cba8fae191c3991e20016fea9e520, type: 2}
+  - {fileID: 11400000, guid: 2f429cbd82586f05ea685269b7620246, type: 2}
+  - {fileID: 11400000, guid: 50ed612364e6b83fee5b6c648cb8b7de, type: 2}

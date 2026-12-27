@@ -17,7 +17,7 @@ KEY = "barnacles"
 SEED = 94
 NAME = "Barnacles"
 DESCRIPTION = "Ribbed craters crowd the whole core, and half of them have just opened. Dive into a well, burst out through the feathers, and weave the long stalks between."
-PARTS = {"nucleus": "DesertRose", "membrane": "Foam", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Divingbell", "membrane": "Ammonites", "cytoplasm": ("Tideline", "streams"), "sky": "Kelpbeds"}
 ORIGIN = {
     "maker": "a living crust of drifters that each chose a spot once, glued itself down by the head and never moved again",
     "today": "a hive opens and shuts for no one",
@@ -219,7 +219,7 @@ FLORA = [
     {"species": "Anemone", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.6},
     {"species": "TubeWorm", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.6},
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.6},
-    {"species": "VeilLantern", "element": "Time", "count": 6, "cap": 9, "sites": W.BASKET, "scale": 0.5},
+    {"species": "VeilLantern", "element": "Time", "count": 6, "cap": 9, "sites": W.BASKET, "scale": 0.6},
     {"species": "Radiolarian", "element": "Space", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (

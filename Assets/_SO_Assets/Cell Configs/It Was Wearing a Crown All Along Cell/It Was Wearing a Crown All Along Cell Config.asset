@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Wearing a Crown All Along Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Wearing a Crown All Along
+  Description: It is only a drop of milk, and it has gone plop. You have seen that. You have seen it a hundred times, and you never saw what it did, because it is too quick for you. It is too quick for anybody. So a man got a lamp that goes on and off again before it has properly come on, and he put a camera by it, and a red tin, and some milk. And he let one drop fall, and then he let another one fall into that. And there it was. It stands up all the way round, like a wall, and it goes into points, and there is a little ball on the end of every point, and it is a crown. It is the best crown that you ever saw. And then it has gone and there is a wet tin. He was very pleased, but he counted the points, and they were not quite even. So he did it again. He did it for twenty years. His friends said, it is lovely, stop. And there has been one of those every time that it rained, since there was rain, in every puddle, on every drop, and nobody had once been told.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 264dc0ee3280d36fbb6ed60a1501979f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9f2369a00b4a930e4a6e0165a8212974, type: 3}
+  Sky: {fileID: 2100000, guid: 33e5dfff4094fd51ff6a6a22ac36fd6b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f99132835fc3b85159f1136ba7cea1cb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4ac8d1e62d46c363011e636af3a560ee, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 11500
+    FrenzyExit: 10900
+    RestlessEnterVolume: 43657200
+    RestlessExitVolume: 43654000
+    FrenzyEnterVolume: 43703600
+    FrenzyExitVolume: 43694000

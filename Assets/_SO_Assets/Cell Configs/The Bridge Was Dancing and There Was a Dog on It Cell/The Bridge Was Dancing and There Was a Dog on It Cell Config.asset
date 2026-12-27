@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Bridge Was Dancing and There Was a Dog on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Bridge Was Dancing and There Was a Dog on It
+  Description: It had been open for four months. It was the third longest bridge in the world and it was very thin, because that was cheaper, and it looked nice. It had always moved about a bit. People drove a long way to go on it, because you could be behind a car and it would go down in front of you and disappear, and then come up again. That morning the wind was not even very strong. It just happened to be the right wind. The road began to twist, one side up and the other side down, and then the other way, in time, higher than a house, and it did not stop. A man had been driving over with a dog in the back. He got out and he crawled five hundred yards, holding on to the kerb, and his hands bled. The dog would not come. A professor who had been filming it walked out along the yellow line in the middle, because the line was the only part that was keeping still, with a pipe, to get the dog. It bit him. So he had to walk back. It went into the water at two minutes past eleven. Every bridge since then has been blown at in a tunnel first, as a model. The core is the wind. It was not trying to do anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 72dac0222c79b6828b78c37aa637acb7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 414d70869fe32d192714a1648f9230a6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e193582d2c044df61e3181a2a519d8f9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 23100
+    FrenzyExit: 22500
+    RestlessEnterVolume: 71904200
+    RestlessExitVolume: 71901000
+    FrenzyEnterVolume: 71963600
+    FrenzyExitVolume: 71954000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Not an Island Here on Monday Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Not an Island Here on Monday
+  Description: A dredger spraying sand over its bow, bulldozers pushing it flat, and somebody with a deck chair who has been here since ten.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: de576410bc1fb9d4c715de15643b25c1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c2d7613d950558624153e8a5f186705, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d93e6d16e3a4f86b7ecdb421845ce5a9, type: 3}
+  Sky: {fileID: 2100000, guid: 8190c032b8c546c337e6388dad219714, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3fb3416b3439d4706ed9cc5bd8c9acd7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2de4d9e6cc2665db337ea17974e82e59, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 40264200
+    RestlessExitVolume: 40261000
+    FrenzyEnterVolume: 40311600
+    FrenzyExitVolume: 40302000

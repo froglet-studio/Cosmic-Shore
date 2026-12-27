@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Counted Them Twice Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Counted Them Twice
+  Description: It was a wedding present. Most people would have put it in a cupboard. But she had it planted, right out at the edge, past where the sun goes down, and she asked three girls to look after it, and they ate one. So she got a dragon. He does not sleep. It is in the job. And he does not get a day off, and he has never been asked if he would like an apple. And he goes round, and he goes round again, and he puts his chin down, and he counts them. Thirty-nine. And he sits up. And there was one behind a leaf. It is nice, in the evenings, there is a very big man just along the way who holds the sky up, and they say good night. And then somebody came along with a club and a lion on his head, and he was very polite, and he said, would the big man mind just reaching up there for him. Fly in over his back, he knows that you are there, up through the leaves, once round the light, and count them. Tell him that it is forty. Say it is forty.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5986d8d0aa69893bfe99e164f3fcbe20, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 481610b85a74310749c2a18c5bd3a5cb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 697105c843f71e338c000083bb00d30f, type: 3}
+  Sky: {fileID: 2100000, guid: b692ea1294aca7d763fa614314ab6d46, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 82c8ecb172ea0e96a76eb56fc11109d7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cfa3a43712c3fc37abfdcb8266962c0e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 13700
+    FrenzyExit: 13100
+    RestlessEnterVolume: 10106200
+    RestlessExitVolume: 10103000
+    FrenzyEnterVolume: 10154600
+    FrenzyExitVolume: 10145000

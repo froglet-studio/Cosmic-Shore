@@ -218,12 +218,12 @@ SHOTS = {
     "pins": shot(2, 240, 0.2, 190, -120, 0.9, 120, 92),
     "dancer": {"pos": (F[:, 1] * 760 + F[:, 0] * 470 + F[:, 2] * 120).tolist(), "target": (F[:, 1] * 740).tolist(), "fov": 72, "up": F[:, 1].tolist()},
 }
-PARTS = {"nucleus": "Gears", "membrane": "Stitches", "cytoplasm": ("Note", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Waltz", "membrane": "Theatre", "cytoplasm": ("Ballgown", "streams"), "sky": "Nave"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 4, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "RockJasmine", "element": "Time", "count": 3, "cap": 5, "sites": W.LEDGE, "scale": 1.2},
-    {"species": "Fiddlehead", "element": "Time", "count": 3, "cap": 5, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 3, "cap": 5, "sites": W.CLIMB, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
     ("Cicada", "Time", 5), ("Silkmoth", "Space", 4), ("Beetle", "Mass", 4), ("Swallow", "Charge", 5))]

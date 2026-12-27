@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Tail Goes First Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Tail Goes First
+  Description: It was up in a tree. And she said, which way should I go, and it said, where do you want to get to, and she said that she did not mind. And it said then it does not matter then. And it kept on going and coming back, and she said could you not do it so quickly, it makes me giddy. So it did it slowly. It started at the end of the tail. And it went all the way up and the last bit was the grin, and that stayed for a bit after everything else had gone. And she said that she had seen lots of cats without a grin. And then it came back at the croquet, and it was only the head. And the king did not like how it was looking at him. And he said, off with its head. And the man who does it said, you can't. You have to have a body to cut it off from. And the king said that if it has got a head then it can be cut off. And they had a big row about it, and they had to fetch somebody out of prison. And by the time they had sorted it out it had gone. And that is a good way to win. And some people did it to a real thing. It was a very tiny one, a bit of an atom, and it went one way round and its spin went the other way round. So the cat was on one side and the grin was on the other. And they called it after him. And I can not tell you how. I have had it explained to me by two people.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 010289aec11144930fc78931a39a0fca, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f94f2f5834b3d7c7bba0785fb4719576, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c585751b7e0f2a2def1d7c81ab25a147, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 600c4bcd03b95a52729f3ac038b407e3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b9b2c324fe644d13b6ec99932735ff49, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 46485200
+    RestlessExitVolume: 46482000
+    FrenzyEnterVolume: 46532600
+    FrenzyExitVolume: 46523000

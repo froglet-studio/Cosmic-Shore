@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Is Keeping One Foot on the Floor Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 87a5bc15cbfa5ea18086a2fde5888f71, type: 2}
+  - {fileID: 11400000, guid: 0be80113c84a950e5e808535553c281c, type: 2}
+  - {fileID: 11400000, guid: 0f15e958669a31272c9e48c47e7893a6, type: 2}
+  - {fileID: 11400000, guid: 5231ee7cf56397db854fbe8131a957f6, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: ba0981c323a96d14fc776bc5be7cdf4f, type: 2}
+  - {fileID: 11400000, guid: e9cd5e24a37dca338302c40167224d61, type: 2}
+  - {fileID: 11400000, guid: 8d6181e83de0d3107432670cde40765d, type: 2}
+  - {fileID: 11400000, guid: 11b3d7dda18d063dc1931dbc3955a93e, type: 2}

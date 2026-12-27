@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Who Comes In Looks Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Who Comes In Looks Up
+  Description: It took twelve years. They made the feet first, and then they heaped up earth all round to stand on so that they could do the knees, and then more earth for the middle, and by the time they were doing his hat nobody had seen his feet since they were married. Then they dug him out. He has got a fire in one hand for the ships, and the other hand over his eyes. People come from all over the world to put their arms round his thumb, and they do not reach. He stood up for fifty-six years, and he is going to look just as good lying down. Fly in from the sea with the ships between his feet, up past the knees, and round by the fire to see his face
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d00a4f3246cb4130fc50afa925195b92, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3ac2fde35cbf9a0d53836483d5cc3598, type: 3}
+  Sky: {fileID: 2100000, guid: 312b2bd9399a21a8f6ebf6b68d038420, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f21405b3d4a619552a034c10c456a916, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a088029a4134be23447bc34d21143bc3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 52352200
+    RestlessExitVolume: 52349000
+    FrenzyEnterVolume: 52399600
+    FrenzyExitVolume: 52390000

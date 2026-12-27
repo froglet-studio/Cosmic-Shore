@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Will Not Tell You Where It Is Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Will Not Tell You Where It Is
+  Description: He was only out for a walk. He goes down holes on a rope, at the weekends, it is what he likes. And he got to the bottom of one that nobody had been down, and he had his sandwich, and there was a bit of a leaf on him. And he thought, that is a funny one. So he put it in his bag. And he showed it to a man who knows, and the man said it was a fern. And he showed him some more, and the man sat down. It had been gone for ninety million years. They had only ever got it as a mark on a rock. There were not even a hundred of them, all in the one crack, minding their own business. And when there was the big fire they sent aeroplanes, and people went down on ropes with hoses, in secret, and nobody said until it was over. Fly down between the walls, and in and out of the trunks, and round the light. And wipe your feet. And you have not seen anything. Seen what. Good.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 542d3f7357a384012e1bc9f704a484e4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0ce30b7a98642093e4f5fa27bda11fa2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1514b5207f82cc675564f61c884eae4b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 34402200
+    RestlessExitVolume: 34399000
+    FrenzyEnterVolume: 34449600
+    FrenzyExitVolume: 34440000

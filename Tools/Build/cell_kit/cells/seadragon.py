@@ -15,7 +15,7 @@ KEY = "seadragon"
 SEED = 523
 NAME = "Only Weed"
 DESCRIPTION = "There is nothing here but some weed that has drifted round the core. Fly along it from stem to stem, in and out of the leaves, until you come to the end that has an eye."
-PARTS = {"nucleus": "Chromatin", "membrane": "Foam", "cytoplasm": ("Leaf", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Longship", "membrane": "Foam", "cytoplasm": ("Minnow", "clumps"), "sky": "Kelpbeds"}
 ORIGIN = {
     "maker": "a living sea dragon, keeping quite still",
     "today": "every creature can be told from every plant at a glance",
@@ -161,7 +161,7 @@ SHOTS = {
 }
 FLORA = [
     {"species": "Halimeda", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
-    {"species": "GiantKelp", "element": "Charge", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.3},
+    {"species": "GiantKelp", "element": "Charge", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 1.0},
     {"species": "Elkhorn", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "MermaidCup", "element": "Space", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]

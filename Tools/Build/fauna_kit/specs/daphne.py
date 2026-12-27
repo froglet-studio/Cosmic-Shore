@@ -75,3 +75,6 @@ SPEC = {
                    "motion": {"kind": "pulse", "period": 1.2, "kick": 2.0, "glide": 0.45, "glide_turn": 10.0},
                    "feel": "Hop, sink, hop: every stroke of the great oars throws it forward, then it drifts and turns."},
 }
+
+
+K.solid(SPEC)          # drawn flat, then given its thickness

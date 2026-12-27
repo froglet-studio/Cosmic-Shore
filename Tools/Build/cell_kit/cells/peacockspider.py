@@ -17,7 +17,7 @@ KEY = "peacockspider"
 SEED = 211
 NAME = "The Dance"
 DESCRIPTION = "A spider no bigger than a grain of rice, dancing for his life. His fan stands up round the core. Slip through the slits between its bands, round his two raised legs, and under the four eyes that watch to see if it worked."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Waltz", "membrane": "Conga", "cytoplasm": ("Teahouse", "even"), "sky": "Curtainup"}
 ORIGIN = {
     "maker": "a living spider that has raised its fan, on a leaf some tree let fall",
     "today": "creatures find each other by being near",
@@ -234,7 +234,7 @@ FLORA = [
     {"species": "Clover", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.4},
     {"species": "Haircap", "element": "Mass", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.4},
     {"species": "AirPlant", "element": "Charge", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.6},
-    {"species": "VeilLantern", "element": "Mass", "count": 6, "cap": 9, "sites": W.BASKET, "scale": 0.6},
+    {"species": "VeilLantern", "element": "Mass", "count": 6, "cap": 9, "sites": W.BASKET, "scale": 0.7},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("PeacockSpider", "Time"), ("PeacockSpider", "Charge"), ("PeacockSpider", "Space"), ("LeafInsect", "Time"), ("Butterfly", "Mass"))]

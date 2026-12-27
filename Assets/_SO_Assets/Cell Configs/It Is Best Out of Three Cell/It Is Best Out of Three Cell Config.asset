@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Best Out of Three Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Best Out of Three
+  Description: Two people in tin suits galloping at each other with very long poles, on purpose, in front of everybody they know. There is a fence between them so that the horses do not have to be involved. He cannot see much, only a slot. He cannot hear either. What he can do is count, and it was four, and then it was three. Her scarf is on the end of the pole. A man is standing by with a hammer, to get him out again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1baec7624dcfd53e785d6f62f8117f30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b92cbd7741e2bcbb7af9bfe5353b43c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c72e58ed931952ac45946ff0f5fafd74, type: 3}
+  Sky: {fileID: 2100000, guid: 65be894ebbbdbb2879a2ddb6417931c1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1d4f14c132d5c87eb1af13f8b35fa1f2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 80df5717e90670a03aff905dfb4e464a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 51689200
+    RestlessExitVolume: 51686000
+    FrenzyEnterVolume: 51736600
+    FrenzyExitVolume: 51727000

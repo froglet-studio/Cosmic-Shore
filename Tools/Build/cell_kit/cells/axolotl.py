@@ -15,7 +15,7 @@ KEY = "axolotl"
 SEED = 457
 NAME = "Never Grew Up"
 DESCRIPTION = "An axolotl has curled itself round the core with its tail over the top, and is smiling, because its face is that shape. Fly in over its nose, between the six feathered gills that stand up round its head, and along the fin down its back."
-PARTS = {"nucleus": "Bud", "membrane": "Kelp", "cytoplasm": ("Drop", "layers"), "sky": "Murk"}
+PARTS = {"nucleus": "Ark", "membrane": "Kelp", "cytoplasm": ("Bubbles", "layers"), "sky": "Pleats"}
 ORIGIN = {
     "maker": "a living axolotl, at the bottom of the last clean canal",
     "today": "a creature that loses a part of itself goes without it",
@@ -160,7 +160,7 @@ SHOTS = {
 FLORA = [
     {"species": "WaterHyacinth", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Horsetail", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "Lotus", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Lotus", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.5},
     {"species": "Frogspawn", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Crew Are All Trees Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Crew Are All Trees
+  Description: She was only here to be broken up. They towed her in on a Thursday, and they took off the bell and the good taps, and then the price of iron went down, and they said, leave it till it comes back up. That is fifty years. So she sat there. And something floated in at one of the holes, a seed, about as big as a cigar, and it stuck in the mud in the bottom where the coal was. And then there was another one. And now she has got more people on her than she ever did. There is a very tall one up at the front, always looking where they are going. There is one that leans out over the side as if it is going to be sick. And they have got it all shipshape, there is a heron on watch, and when there is a wind all of them move at once, and she creaks, and you would swear that she had let go of the bottom. There is a man who goes round her in a small boat on Sundays. He used to be the cook. Fly in over the rail, down in the hold with the light and the roots, under the branches, and out at one of the rust holes. Mind the anchor.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c994e9e747b37653e4610ab1545a9e48, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4faebd08cd7df99b4e40a175f3c3d5b7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d09489e773943813e3281c0f2abfc5b0, type: 3}
+  Sky: {fileID: 2100000, guid: 16c09f19c233d86d2a361f7c23251be4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: da5e7cf09a2f3f31e41178fccc2bfb4f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 24fa8e40c2eddd9984be6900f1a2ce54, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 46995200
+    RestlessExitVolume: 46992000
+    FrenzyEnterVolume: 47042600
+    FrenzyExitVolume: 47033000

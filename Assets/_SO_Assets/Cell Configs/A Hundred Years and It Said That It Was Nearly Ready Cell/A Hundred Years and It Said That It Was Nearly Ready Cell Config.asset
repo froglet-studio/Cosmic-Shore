@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Hundred Years and It Said That It Was Nearly Ready Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Hundred Years and It Said That It Was Nearly Ready
+  Description: They said to come back in a bit. His grandfather had been told the same. It is on the top of a mountain, it is so high up that you can not boil an egg, there is nothing there, there is grass, and it is windy, and there is this. And it was a ball. It was a ball of knives, and it stood there. It was there when the Spaniards left. It did a leaf now and again. And sheep went up to it, to get out of the wind, and it kept hold of them. They have a hook on each side, one goes in and one goes out. And nobody could see what it was up to. And then one May there was a point. It was coming up out of the middle, and it had got a sort of a fur coat on, and it came up faster than a man could build it, and it went past the top of the man, and it went past the top of the church. And then it opened. All of it, eight thousand, green and silver, starting at the bottom. It had been saving up. It is going to put twelve million seeds in the wind, and then it is going to fall over, and that is all right. Fly up it, round and round, with the hummingbirds, and then right round the light, and do not ask it about the sheep.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1b092436f62a52f060ded47505b55304, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3b29f717444bb82a37047b6127583085, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 9091200
+    RestlessExitVolume: 9088000
+    FrenzyEnterVolume: 9138600
+    FrenzyExitVolume: 9129000

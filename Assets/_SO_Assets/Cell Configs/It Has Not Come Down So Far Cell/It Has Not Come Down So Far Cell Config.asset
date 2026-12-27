@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Not Come Down So Far Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Not Come Down So Far
+  Description: Nobody here has ever bought a tile. They found a place where the river had scooped out the bottom of the cliff, and they built a front on it, with a door and two windows and a geranium, and that was a house. The rock is as thick as four churches and it goes right out over the street and comes down on the other side, so the street is indoors as well. It is always the same temperature. People in the cafe look up, and then they look at their coffee. Everybody who has just arrived walks with a bit of a stoop. Fly along the street under the rock between the white house fronts, past the people having lunch, and up over the top, where there is an olive grove and a goat
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0cdf9207e7e0740507285516915c34b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: 5d5be448016dd989ad0e97a995520b16, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 89ad232978bfac0552afc042d5fd541e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3a0ebcf539b0d4513d60fb7cf5150cd0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 62030200
+    RestlessExitVolume: 62027000
+    FrenzyEnterVolume: 62077600
+    FrenzyExitVolume: 62068000

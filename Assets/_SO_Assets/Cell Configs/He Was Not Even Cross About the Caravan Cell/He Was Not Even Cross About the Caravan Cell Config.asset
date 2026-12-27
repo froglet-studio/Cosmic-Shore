@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Not Even Cross About the Caravan Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Not Even Cross About the Caravan
+  Description: They were going along with the horse, and it was nice, and there was a tiny noise a long way behind them. Like a bee. And then it was there. It went poop poop, and there was a lot of dust, and the horse went backwards, and the caravan went in the ditch, and it was brand new, it was yellow. And his friend was jumping up and down shouting about the police. And he was just sat there in the road. He was sat in the dust with his legs out, and he was looking where it had gone, and he said, poop poop. Very quietly. And that was it. He had seven of them, and he crashed all of them, and he had to go in the hospital three times. And they locked him in his bedroom, and he put the chairs in a row and he sat on the front one and he did the noises. And then he was somewhere having his lunch. And there was one outside, with nobody in it. And he thought, there is no harm in only looking at it. And he thought, I wonder if it starts easily. And it did. And I am allowed to sit in ours when it is on the drive. I am allowed to do the wipers.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 93864a45af71e6b691f9cfd0c6e14cce, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 76252d0fe409d5818c4197eb8f158c1a, type: 3}
+  Sky: {fileID: 2100000, guid: c476947d9f6a02603b8cb26a3843845e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 19428d9f68b85b5f72f064cc0794e1dc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 750dc6da3cfdb3bea8af8496feb09359, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 58757200
+    RestlessExitVolume: 58754000
+    FrenzyEnterVolume: 58804600
+    FrenzyExitVolume: 58795000

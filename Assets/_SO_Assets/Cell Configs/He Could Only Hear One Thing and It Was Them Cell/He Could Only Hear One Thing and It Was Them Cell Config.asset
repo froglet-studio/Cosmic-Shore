@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Could Only Hear One Thing and It Was Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Could Only Hear One Thing and It Was Them
+  Description: He had got a bump and he had got one eye, and somebody left him on the step. And he lived up there, and he rang them. And there were fifteen of them, and he loved them all, but there was a big one and she was called Marie and she was his best one. And it was them who made him deaf. He did not mind! They were the only thing that he could still hear. And when she got going he would wait until she came past and he would jump on. He got hold of her by the ears, and he put his knees round her, and he went right out over the whole town and he shouted. And they put him outside once with everybody throwing things, and he asked for a drink and they laughed. And one girl gave him one. And that was that. And so when they were going to hang her he came down on a rope and he got her, and he ran back in and he held her up. And everybody clapped. And it does not end well and I am not saying. But the church was falling down when he wrote it. They were going to knock it down! They had used it to keep food in. And everybody read it and they all went to look at it, and they said, oh, we had better mend that. So it was him who saved it, and he is not even real. And it burned a few years ago and the bells were all right. The bees were too, there are bees on the roof. They just got sleepy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 26ee06706aa04ca5828f20ef85b8d1af, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4025cf46a4d235309f52885ce9edf3a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 607ae420b9d3473763dad1efbd659cce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 45625200
+    RestlessExitVolume: 45622000
+    FrenzyEnterVolume: 45671600
+    FrenzyExitVolume: 45662000

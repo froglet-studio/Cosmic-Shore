@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-26-a-cell-s-shards-can-be-two-kinds-at-once-b0b935",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-26T11:18:11+00:00",
+  "area": "cells and ecology",
+  "summary": "A cell's shards can be two kinds at once (SnowChanger.companion), used by 182 cells, and 101 cells have one of ten new nuclei that move; plants, creatures and prisms unchanged",
+  "why": "more ways for a cell to be its own place",
+  "branch": "claude/cell-parts-14",
+  "commit": "b52652595",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/Cytoplasm/CytoplasmLayouts.cs",
+    "Assets/_Scripts/Controller/Environment/Cytoplasm/SnowChanger.cs",
+    "Docs/CELL_PARTS.md",
+    "Tools/Build/cell_kit/parts/working.py"
+  ]
+}

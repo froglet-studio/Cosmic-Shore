@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Starts Off on Tiptoe Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Starts Off on Tiptoe
+  Description: You know it, it is the one that goes dum dum dum dum dum dum dum. It starts off tiny. It is right down at the bottom and it is on tiptoe. He was running away, because he had been messing about at somebody's wedding, and he met a lady, and she was in green and she was riding on a pig. And she said that her dad was a king. So he said, well, I am a prince. And he was not. And she took him home, and it is the inside of a mountain. And they are trolls, all of them, and there are hundreds, and they have all got tails. And the king is on the throne. And he said, you can marry her, but you have to have a tail, and you have to drink this, and I have to scratch your eye so that you think it is nice in here. And he did have the tail. And he would not have the eye. And that is when it goes fast. They all come at him, and it gets louder, and it gets faster, and they are pulling his hair and they are biting. And then somebody rings a church bell and it all falls down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 13398a98fe50e57d05b9cb6a9d627656, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5fd6f84eaf9a18fbecabda32886e8db3, type: 3}
+  Sky: {fileID: 2100000, guid: 06a8ac0ac1ebc3757336d4facbb2bb72, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ba73a965c6c2f0341e13445b5f6eb64d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6e91b40678666c92d8bb4acf29c1d0f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 13400
+    FrenzyExit: 12800
+    RestlessEnterVolume: 61578200
+    RestlessExitVolume: 61575000
+    FrenzyEnterVolume: 61624600
+    FrenzyExitVolume: 61615000

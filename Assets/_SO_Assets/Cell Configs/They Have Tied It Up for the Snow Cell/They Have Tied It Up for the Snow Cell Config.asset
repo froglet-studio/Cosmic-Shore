@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Tied It Up for the Snow Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Tied It Up for the Snow
+  Description: The snow is very wet here. It comes in off the sea and it is as heavy as somebody sitting on you. And there is a pine that is a hundred and ninety, that a man grew from a cone, and it has got its arms out a long way. So on the first of November five men come, in blue, with split toes in their shoes. And they stand up a pole, right through the middle of it. And one of them goes up to the top with all of the ropes over his shoulder, and he lets them go. One after another. And they come down all the way round, eight hundred of them, and the others catch them, and there is a knot, and every branch gets one. And then you stand back. And it is not a tree with ropes on. It is a mountain, it is just the lines of a mountain, and the tree is standing in it. It might not even snow. Some years it does not. They do it anyway, and people come just to look at the ropes. Fly in between two of them, any two, go round under the pole, and come up along a line to the very top. It hums.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 88f0652b35352e775415ca001ff283fc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 45aa9d20bfaac5f3a4de802f1069919c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f893aee22ee2f838e7f9e75e76e25752, type: 3}
+  Sky: {fileID: 2100000, guid: 0e5d2db7aee8b1c32cee0b95196d3583, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e4c0f84b1d326cf782c5d8e0b778e1f5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 93fe5fe1cf97c6c0073f2845c72dfbf3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 34287200
+    RestlessExitVolume: 34284000
+    FrenzyEnterVolume: 34335600
+    FrenzyExitVolume: 34326000

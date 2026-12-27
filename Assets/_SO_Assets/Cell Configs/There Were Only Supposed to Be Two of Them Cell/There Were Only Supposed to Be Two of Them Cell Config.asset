@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Only Supposed to Be Two of Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Only Supposed to Be Two of Them
+  Description: It is a two person umbrella. It says so on the label. It was the two of them to start with, and then the boy from the chip shop said was there room for a small one. Then there was a lady with a cello. And that was all right, if everybody breathed in, until the dog came. The core is the dog. He does not belong to any of them. He has been in the pond, and he has come right in to the middle, and he has sat down on somebody's foot, and he is very glad to be here. He has weed on his head. He has not shaken himself yet. They have all just thought of that at the same time. One of the ribs has come away from the cloth at the end. A drip has found it, and it is going down the back of the boy. There is a frog on the handle, on the dry side. The bus is at four minutes past. It is always at four minutes past. It is only never said which hour.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9b0dc570c0fa42052967583d63528971, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1c2ed75547bf6be2d6ceab5ec6f330d5, type: 3}
+  Sky: {fileID: 2100000, guid: 33e5dfff4094fd51ff6a6a22ac36fd6b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 37ddbc8dc3de7e08aad5fd8b840a1b47, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 45fd56ea39b3d1e119307411e1afb6a2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 15000
+    FrenzyExit: 14400
+    RestlessEnterVolume: 119378200
+    RestlessExitVolume: 119375000
+    FrenzyEnterVolume: 119431600
+    FrenzyExitVolume: 119422000

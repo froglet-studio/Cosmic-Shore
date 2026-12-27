@@ -17,7 +17,7 @@ KEY = "nerves"
 SEED = 78
 NAME = "Nerves"
 DESCRIPTION = "Fly the way a thought does, in at one barrel and out at the next, faster and faster down the cable, then jump the gap where it ends and pick up the next one."
-PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Octopus", "membrane": "Livingcell", "cytoplasm": ("Spark", "streams"), "sky": "Laboratory"}
 ORIGIN = {
     "maker": "the core, while a cell was still small: it grew towards whatever it could feel",
     "today": "crystals and prisms do not know of one another; nothing in a cell passes a signal on",
@@ -210,7 +210,7 @@ FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.7},
     {"species": "Coral", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.6},
     {"species": "AirPlant", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.6},
-    {"species": "VeilLantern", "element": "Time", "count": 6, "cap": 9, "sites": W.BASKET, "scale": 0.5},
+    {"species": "VeilLantern", "element": "Time", "count": 6, "cap": 9, "sites": W.BASKET, "scale": 0.6},
     {"species": "Radiolarian", "element": "Mass", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "Horsetail", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
 ]

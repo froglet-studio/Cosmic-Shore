@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only a Hole Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only a Hole
+  Description: It is a biscuit tin, and it is black inside, and there is a hole in it made with a pin. And that is all there is. There is no glass, and there is no battery, and there is not even a button. And you put it on a wall, and you take the tape off, and you go and have a sandwich. And there is the whole street in there! It is on the back of the tin, and it is very small, and it is upside down. The church is standing on its head. And I said, how did it know? And she says, light only goes straight. So the light off the top of the church can only go through the hole and down, and the light off the bottom can only go up. They all have to cross over, in the hole, everybody, all at once, and nobody bumps. And if you make the hole bigger then you get more, but it is all mush. And everything is sharp. The wall next to it, and the moon. But there was nobody in the street. And there was! It was market day. There were hundreds. They did not stand still for long enough, that is all, so it did not believe in them. There was only one man. He was having his boots cleaned.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9c6c4f6cd7a7b787f5057fbf4a18c5bd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1e5fd82292a9a171e7b2a4aae539f27c, type: 3}
+  Sky: {fileID: 2100000, guid: 1513c825549d8bc753e308ed288c16fd, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ff7ecccdc661531d87cf0a34bf5bd3de, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1b456f7fbd2d70c27ec3543d83d9e337, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 17568200
+    RestlessExitVolume: 17565000
+    FrenzyEnterVolume: 17614600
+    FrenzyExitVolume: 17605000

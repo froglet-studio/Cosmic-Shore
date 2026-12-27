@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Pulled the Bucket Too Hard Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Pulled the Bucket Too Hard
+  Description: The core is the wall. It used to go round the outside, and now it is in the middle with the moss on, and the water is all round it. It was a good strong rope, and the bucket had got caught on something, and he put his foot against the side and he gave it a proper pull. There was a sort of a pop. He is still holding the handle. The frogs were at the bottom, and they are not at the bottom now, and nobody has told them what to call it. The dark that was down there has gone off across the field. You can get a drink from any side. The small round piece of sky, which was at the top, is very big, and it is underneath, and there is a cow looking up at it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9c33d904582917c409d435328f0982d1, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 30aee1ed44212456b6189b2c8c6de2e8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 55fa38aab8d25bf8e83ad976ca55eaf4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 73987200
+    RestlessExitVolume: 73984000
+    FrenzyEnterVolume: 74047600
+    FrenzyExitVolume: 74038000

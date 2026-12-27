@@ -119,10 +119,10 @@ SHOTS = {
     "four": eye(-Z * 1165 + X * 30, Z * 200, 104),
     "back": eye(-Z * 560 - X * 420 + UP * 120, X * 120 + UP * 20 + Z * BACK, 104),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Wicker", "cytoplasm": ("Grain", "layers"), "sky": "Lattice"}
+PARTS = {"nucleus": "Kangaroo", "membrane": "Wicker", "cytoplasm": ("Grain", "layers"), "sky": "Lattice"}
 FLORA = [
     {"species": "Bamboo", "element": "Space", "count": 4, "cap": 5, "sites": W.LEDGE, "scale": 0.3},
-    {"species": "Quill", "element": "Charge", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Quill", "element": "Charge", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.6},
     {"species": "Horsetail", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Could Never Find the One He Had Just Been Looking At Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Could Never Find the One He Had Just Been Looking At
+  Description: An engineer who worked for the king had thought about it. You are reading a book, and it says to look in another book, and so you get up. And then that one says to look in another one. By the evening you have walked four miles, and there are books on all of the chairs, and it is worse if you have gout. So he drew a wheel, like a water wheel, but for books. There were eight shelves on it, and a book lay open on each of them, and you sat still, and pulled, and the next one came up. And so that the books would not tip up and fall on you there were gears on the end of it, a great many gears, one inside another, so that every shelf stayed level all the way round. It would have stayed level anyway, if he had just hung it up, like a seat at a fair. He must have known that. But he did like gears. He put it in a book with nearly two hundred other machines, and most of those were for getting water up a hill. The core is the drum of the wheel. The cat is on number six.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d2bf04289f06ee58b34912531010d5c7, type: 3}
+  Sky: {fileID: 2100000, guid: b77ab5b072e1d3c6d580fca21150807f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dd30f96e83f8a5e8549e4d5302ad38a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e77789f0422d7f256a63a2d3a12a53fe, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 153310200
+    RestlessExitVolume: 153307000
+    FrenzyEnterVolume: 153371600
+    FrenzyExitVolume: 153362000

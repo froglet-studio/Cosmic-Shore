@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Not Go Back the Way It Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Not Go Back the Way It Was
+  Description: Somebody wanted to put it in the car. It has gone in half and in half again, and there is a hill where there was not one, and the river goes down into the crease and nobody knows where it comes out. People who live near a fold can lean out of the window and shake hands with a town that used to be forty miles off. Two giants have got hold of the edges and they are not agreeing about which way it goes. Fly along the inside of a fold with a village on both sides.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b1bd56871b173e20a5ddd816fb5e837f, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 573b5e45488f957cd85f947e1d400983, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 941448dd9cb270414b460a86e9bc0e62, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 62044200
+    RestlessExitVolume: 62041000
+    FrenzyEnterVolume: 62091600
+    FrenzyExitVolume: 62082000

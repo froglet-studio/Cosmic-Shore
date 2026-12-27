@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Kept the Stings Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 37aed6e709ba9e3aba5876746fc20854, type: 2}
+  - {fileID: 11400000, guid: 01731ed15e7f418e5e2a09d2da70f4fd, type: 2}
+  - {fileID: 11400000, guid: 1b825162e1d4cec04c735222a87fc199, type: 2}
+  - {fileID: 11400000, guid: ce040820bc777c29e1b278f4c6fcafee, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 7647d5b190e9d340f67a0a88ae9d3e4a, type: 2}
+  - {fileID: 11400000, guid: cfd12593c5a59a8767dd75d09bdc148a, type: 2}
+  - {fileID: 11400000, guid: 4cdf8126cb5aa2a435412b46d58f3900, type: 2}
+  - {fileID: 11400000, guid: 3e9dae4f6cdeda863e369bf6af023b11, type: 2}

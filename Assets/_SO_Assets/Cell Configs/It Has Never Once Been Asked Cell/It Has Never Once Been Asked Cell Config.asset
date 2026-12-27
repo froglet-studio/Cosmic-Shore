@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Never Once Been Asked Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Never Once Been Asked
+  Description: It has been up here for forty years, and it has pointed the right way the whole time. That is all it does. The core is the sun, going down at the end of the sock. There is one aeroplane at Little Haddle, and one man to fly it, and he is called Dennis. Every morning Dennis comes out of the hut, and he licks his finger, and he holds it up. He does this underneath the wind sock. He is standing next to the pole. He says, bit of a westerly, and he is quite often right. The sock has never said a word. It has stood straight out in a gale, with its whole heart, with every stripe it has got, and he has looked at some seaweed. There is a family of swallows in the second hoop. They ask it every day. They are off to Africa in the morning, and they want to know which way, and it has told them, and it has been practising.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 40fd8a83a67a0ee39ffc74491b3a49b1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dbbcdf533ddea3d3acf19fc2bc1277c5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 955041f04e01a504166c9a67694876ba, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eccd8cd89908c9b9618991d3ad2e30f8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 91b8fb0176ab44440e4834f3c56c4699, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 70311200
+    RestlessExitVolume: 70308000
+    FrenzyEnterVolume: 70365600
+    FrenzyExitVolume: 70356000

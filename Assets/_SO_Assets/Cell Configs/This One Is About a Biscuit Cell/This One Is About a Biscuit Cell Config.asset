@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: This One Is About a Biscuit Cell Config
+  m_EditorClassIdentifier:
+  CellName: This One Is About a Biscuit
+  Description: Nobody taught it. She used to practise in the evenings and it lay underneath, and then one day she was in the kitchen and somebody was playing the piano. It wasn't good. It was all down one end. And then it went up a bit, and there was somebody singing. She looked round the door. It was up on the stool. It had got both paws on the keys and its eyes shut and its nose right up, and it was giving it everything, plonk, plonk, oooooo, and then it'd stop, and have a think, and look at the music. There wasn't any music. It does it every night now, at about seven, and there's a sad bit in the middle that it always gets to. The man next door's knocked on the wall, but he does it in time. When it's finished it waits. You've got to clap.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7dccf0f9e07cb5d6c432359f8ed1b4ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: dc73c18628167793d6a5ddcf2435a65c, type: 3}
+  Sky: {fileID: 2100000, guid: 61e872f3477e9974ce652b6db865e503, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 39799b8d2f637a4c0a2b3195cea295a1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bf24e441372694a867b60eb1660cb71b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 40549200
+    RestlessExitVolume: 40546000
+    FrenzyEnterVolume: 40600600
+    FrenzyExitVolume: 40591000

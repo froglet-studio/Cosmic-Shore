@@ -264,11 +264,11 @@ SHOTS = {
     "beside": by(3, 3.9, -90, 210, 100, -190, 50),
     "over": by(2, 2.0, -200, -260, 280, 0, 0, 90),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Ladder", "membrane": "Nightmail", "cytoplasm": ("Departures", "streams"), "sky": "Nighttrain"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 7, "cap": 10, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},
-    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
     {"species": "RockJasmine", "element": "Time", "count": 3, "cap": 5, "sites": W.LEDGE, "scale": 1.2},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (

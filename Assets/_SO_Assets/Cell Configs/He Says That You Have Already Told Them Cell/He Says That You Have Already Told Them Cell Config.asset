@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Says That You Have Already Told Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Says That You Have Already Told Them
+  Description: There are two of you, and you are in two rooms. You both did it. They can't prove it, and they have been very nice, and there was a biscuit. If you say it was him, and he says nothing, then you can go home and he gets ten years. He is being told just the same about you. If neither of you says a word it is six months each, and that is nothing, you could do it standing on your head. So of course you will not say anything. You know him. You have known him since school. But then he knows you as well. He is through that wall now, and he is looking at his biscuit, and he is thinking about that business with the bicycle. If you both tell, it is five years. It is always the clever ones who get five years. The way to win at it was found out long after. Be nice first, and then do whatever he did last time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7480ecc3b69526a7c5f09da5e1b992f3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0de87b1ad58425079a86d536b2f30076, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 10561200
+    RestlessExitVolume: 10558000
+    FrenzyEnterVolume: 10607600
+    FrenzyExitVolume: 10598000

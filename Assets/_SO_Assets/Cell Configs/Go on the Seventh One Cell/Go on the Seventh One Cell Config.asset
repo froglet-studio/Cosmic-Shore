@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Go on the Seventh One Cell Config
+  m_EditorClassIdentifier:
+  CellName: Go on the Seventh One
+  Description: Young men jumping off a cliff into a crack in the rocks, which only has enough water in it when a wave comes in. So you have to jump when it is empty. You count. By the time you are down there it is full again, if you have counted right. There is a small church at the top, and they all go in there first. The people on the terrace opposite have got a drink with an umbrella in it, and have stopped drinking it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13576aa3603b3465161c540189ede60c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3d50f52324a9b62d112bf702db5e37fb, type: 3}
+  Sky: {fileID: 2100000, guid: 81a1e79d758360cfcb7b05c8f4758f4c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ccd7ccab4f9eedcbfb83c656451e8765, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c145b4597cb60fcca03692c82206df05, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 46206200
+    RestlessExitVolume: 46203000
+    FrenzyEnterVolume: 46253600
+    FrenzyExitVolume: 46244000

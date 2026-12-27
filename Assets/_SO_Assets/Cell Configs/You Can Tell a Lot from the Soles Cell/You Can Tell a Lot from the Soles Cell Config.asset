@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Tell a Lot from the Soles Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Tell a Lot from the Soles
+  Description: The floor is glass. It was the owner's idea, and nobody has told the dancers about downstairs. The core is the mirror ball. You see it between the shoes. Everybody up there looks very smart, and you can tell a lot from the soles. Those two have danced together for thirty years, and they never come apart by more than an inch. That one has got a hole in the left one, and he has put the seven of diamonds in it. Those are new, with the price still on. That one is standing on her foot, and he has not noticed, and she has not said. The one over there on his own is Leonard. He goes round the edge with nobody. He has got odd shoes on. He is easily the best dancer in the room, and you can only see it from here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7967dcf5bcbacb46479d09ca163db69b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5323765ba60ece080b97ec56aa35a5bb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 082dd95226c8341ec146ba9e0addfc88, type: 3}
+  Sky: {fileID: 2100000, guid: 61e872f3477e9974ce652b6db865e503, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ace5af2b009f25457eebd8566c676d8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9e5fbcc6f897a987b7c6c499b8717e79, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 20800
+    FrenzyExit: 20200
+    RestlessEnterVolume: 56939200
+    RestlessExitVolume: 56936000
+    FrenzyEnterVolume: 57022600
+    FrenzyExitVolume: 57013000

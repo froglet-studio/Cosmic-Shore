@@ -273,12 +273,12 @@ SHOTS = {
     "inn": shot(PITCH[0][2][0], 330, 210, 300, 60, 80),
     "pool": shot(POOLS[2], 300, -260, 250, 60, 88),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Marquees", "membrane": "Palmgrove", "cytoplasm": ("Tomb", "streams"), "sky": "Sundown"}
 FLORA = [
     {"species": "Palm", "element": "Mass", "count": 9, "cap": 12, "sites": W.BED, "scale": 1.0},
     {"species": "Marram", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},
     {"species": "RockJasmine", "element": "Time", "count": 2, "cap": 4, "sites": W.LEDGE, "scale": 1.0},
-    {"species": "Fiddlehead", "element": "Time", "count": 3, "cap": 5, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 3, "cap": 5, "sites": W.CLIMB, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
     ("Camel", "Mass", 6), ("Fennec", "Charge", 4), ("Jerboa", "Time", 5), ("Scarab", "Mass", 4))]

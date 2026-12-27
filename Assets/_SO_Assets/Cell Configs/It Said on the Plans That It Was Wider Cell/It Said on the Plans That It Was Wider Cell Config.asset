@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Said on the Plans That It Was Wider Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Said on the Plans That It Was Wider
+  Description: He has done nine thousand of these tonight, and this one goes in at the bend. It does not say that anywhere. There was a mince pie at the last house, and at the one before, and at all of the ones before that, and he did not like to say no. So he has stopped. His legs are down here, and the rest of him is up there, and the sack has come down beside him and it is stuck as well. A reindeer is looking in at the top. She has done this before. She is going to wait until he has stopped wriggling, and then she is going to pull. An owl has moved over. The core is the part of him that you would expect. There is a patch on it, in the shape of a star, which his wife sewed, and a robin's nest, with last year's feathers, is just by his left knee. Down at the bottom somebody has left out a carrot, and a small torch has gone on, on the stairs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a28716be8d9b180ca39ee84df1a2e2dd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8b4db21b77f261e1a4b3183caf3f9c36, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ecb9c10e3fb8ded6a3d3995e66b3fa46, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 146069200
+    RestlessExitVolume: 146066000
+    FrenzyEnterVolume: 146155600
+    FrenzyExitVolume: 146146000

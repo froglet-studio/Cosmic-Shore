@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Only One Who Got Off Was a Dog Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Only One Who Got Off Was a Dog
+  Description: There was a storm and everybody was up on the cliff watching. And a ship came in, and it had got all of its sails up, and that was mad. And it was going straight for the rocks, and then the wind went round and it came in between the walls like it had been posted. And they put the big light on it. And there was a man at the wheel, and his head was going from side to side. And he was dead. He had tied his own hands on. He had done the knots with his teeth. And a big dog jumped off the front and it ran up the hill to the church, and nobody saw it again. And he had got a bottle in his pocket with a bit of paper in. And it said that there had been nine of them. And one went, and then one went, and they thought that there was a tall thin man who they had not counted. And it was foggy all the way and they could never see a thing. And he stayed. And all that there was on it was some boxes, and it was just mud in them. And it was for a garden. And it was in the summer, and the man who made it up was only there on his holidays. And he went to the library, and he got the name out of a book there. And there was a real ship on that beach, it was a Russian one and it had got sand in it, and they all got off. He just took them out one at a time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b17687b30c162473a717cfeff3982db7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 81a1e79d758360cfcb7b05c8f4758f4c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2f36c101a0e49aea470bda88b2f50a23, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 409250508be68ad4f23ce6db08a812e6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 39846200
+    RestlessExitVolume: 39843000
+    FrenzyEnterVolume: 39893600
+    FrenzyExitVolume: 39884000

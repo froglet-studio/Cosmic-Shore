@@ -302,9 +302,9 @@ SHOTS = {
     "door": look(SITES[6] * (G0 + 90) + axes(SITES[6], 0.35 + 7.8)[0] * 260, SITES[6] * (G0 + 120), 92),
     "surface": look(_m(3, 8, 0.5) * (SEA + 46), _m(8, 9, 0.5) * (SEA + 60), 94),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Minnow", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Basalt", "membrane": "Swirl", "cytoplasm": ("Lamplight", "streams"), "sky": "Abyss"}
 FLORA = [
-    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.45},
     {"species": "SeaPen", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.5},
     {"species": "TubeWorm", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.5},
 ]

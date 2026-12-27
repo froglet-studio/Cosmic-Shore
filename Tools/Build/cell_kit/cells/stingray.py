@@ -15,7 +15,7 @@ KEY = "stingray"
 SEED = 547
 NAME = "That Is Not Its Face"
 DESCRIPTION = "A stingray is going up past the core with its pale side to you, smiling. Those are its nostrils. Fly up the middle over the gills, round the rippling edge of a wing and down the other side, where the eyes are, then follow the tail to the sting."
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Drop", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Submarine", "membrane": "Starfish", "cytoplasm": ("Jelly", "streams"), "sky": "Trench"}
 ORIGIN = {
     "maker": "a living stingray, getting up off the sand",
     "today": "a creature looks the same to its prey as it does to itself",
@@ -196,7 +196,7 @@ SHOTS = {
 }
 FLORA = [
     {"species": "Halimeda", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
-    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.3},
+    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 1.0},
     {"species": "SeaPen", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "SeaFan", "element": "Mass", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]

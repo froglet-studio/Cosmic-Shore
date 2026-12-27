@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Not Drill a Square Hole, He Said Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Not Drill a Square Hole, He Said
+  Description: I asked him for a square hole and he laughed. He said, a drill goes round, so the hole is round, that is what a drill is. And everybody in the shop laughed. So I went home. And there is a shape, it is like a triangle that has been eating. It is fat on every side. And it is the same width whichever way you hold it, so it can roll, you can put a book on three of them and push it and the book does not go up and down. And if you turn one in a square, it touches all of the sides, all of the time, and it goes right round, and it goes nearly in the corners. So I took it to him. He did not say anything. He went and got his glasses.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 256565b3a3f236417c52530d5ae1091a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 71d27da07b22429ca6a88f95e19f1cea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 825e0e1a6fbadc78cb928d853aa84558, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 43151200
+    RestlessExitVolume: 43148000
+    FrenzyEnterVolume: 43198600
+    FrenzyExitVolume: 43189000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Neither of Them Is Going to Go Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: Neither of Them Is Going to Go Back
+  Description: One of them was going over there for the grass. And the other one was coming over here, for the grass. And it is a tree that fell down, and it is about as wide as a goat, and they were both looking at their feet. So they met. And one of them said, excuse me. And the other one said, no, excuse me. And they both had a point. I was on it first. I am older than you. I have got further to go. And it is a long way down, you can hear the river but you cannot see it. And there are some more of them on the bank, and they have taken sides, and one has gone home for his mum. And you know how it is supposed to end. They both fall in. It is so that you will learn something. But there was an old lady who had goats, and she said that is not what they do at all. She said one of them lies down. And the other one walks over him. Fly along the log, under the two of them, once round the light, and up. She said it takes them about all day to think of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4e2477988662852c7e696e751cb9e12d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b377492594656953994e06c72e8cdf27, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f2c0e935c5f8af23bf4d69b6c67388eb, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 915d09fff4f3c9624b8847ca2acebe8e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6b3b1ac9bd3f3c2241973aef35913d2c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 17192200
+    RestlessExitVolume: 17189000
+    FrenzyEnterVolume: 17239600
+    FrenzyExitVolume: 17230000

@@ -138,12 +138,12 @@ SHOTS = {
     "slot": eye(Z * 860 + X * 520 + UP * 420, UP * 260, 100),
     "back": eye(-Z * 1040 + X * 380 + UP * 120, UP * 60, 104),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Cilia", "cytoplasm": ("Ring", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Helterskelter", "membrane": "Lightning", "cytoplasm": ("Bakersdozen", "even"), "sky": "Colony"}
 FLORA = [
     {"species": "Tendril", "element": "Charge", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Haircap", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Rosette", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.4},
-    {"species": "Diatom", "element": "Time", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.4},
+    {"species": "Diatom", "element": "Time", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
     ("Phage", "Charge", 4), ("Vorticella", "Time", 5), ("Tripos", "Space", 3), ("Tardigrade", "Mass", 3))]

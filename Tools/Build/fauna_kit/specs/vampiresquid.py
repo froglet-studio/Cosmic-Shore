@@ -104,3 +104,6 @@ SPEC = {
     "forms": FORMS,
     "possession": {"top_speed": 18.0, "mouth_reach": 18.0, "attack": "whip", "turn_rate": 3.6, "speed_ease": 1.4, "feel": "It floats more than it swims. Open the cloak, and close it over what you want."},
 }
+
+
+K.solid(SPEC, hoops=3, line=False)          # drawn flat, then given its thickness

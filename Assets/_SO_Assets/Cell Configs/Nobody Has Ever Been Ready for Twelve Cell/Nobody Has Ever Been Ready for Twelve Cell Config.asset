@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Ever Been Ready for Twelve Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Ever Been Ready for Twelve
+  Description: There are fifty one of them. The core is the one from the town hall, which only came in to be oiled. For most of the day they are a sort of rustle. People come in and say, doesn't it get on your nerves, and Mr Tibbs says, what. One o'clock is all right. Six is not very nice. Every one of them was sent here because it was wrong, and he has put them right, one after another, for thirty years, and nobody has ever come back for a single one. He did the last one this morning. So this is the first time that they have all been right at once. He has only just thought of it. He has taken off his glasses, and he has put a finger in each ear, and he has shut his eyes. The cat went and stood in the street at five to. There are eleven cuckoos behind eleven little doors, and every one of them has breathed in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c8c4b4ec4da064b83bb15e7d0355266, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4de9961049cb7d065e339d94a0bfb67f, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e124bc582be6597b407d356db7ee4953, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e714304f48f154c670945eb8477a4a39, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 77036200
+    RestlessExitVolume: 77033000
+    FrenzyEnterVolume: 77091600
+    FrenzyExitVolume: 77082000

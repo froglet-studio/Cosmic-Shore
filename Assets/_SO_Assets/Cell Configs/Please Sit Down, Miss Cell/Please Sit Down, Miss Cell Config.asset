@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Please Sit Down, Miss Cell Config
+  m_EditorClassIdentifier:
+  CellName: Please Sit Down, Miss
+  Description: It is under the cushion. You can not see it, you can only see a tiny bit of pink. And everybody knows, and nobody is allowed to look. You have to look at your book. She is coming over. She has got her tea. She has put her tea down. And there is one person who has already started, you can hear him trying not to, and it is coming out of his nose. It is only a bag. It is rubber, and it has got a flat neck, and when you squash it the air has got to come out, and there is not enough room, so the two sides go flap flap flap, and that is what it is. A trumpet does the same thing. So does your mouth. There was a Roman emperor who did it to all his guests, and he let them down so slowly that they finished up under the table. She has sat down. And she did not say anything. She just looked at us, and she did it again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b71397831e7f3ced9d9c5b1bf976805c, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 00089cab814ffe2f446e39ffd01fe5f1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 41705dc15af8fdf9e9a9bcc276a523c4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 135606200
+    RestlessExitVolume: 135603000
+    FrenzyEnterVolume: 135652600
+    FrenzyExitVolume: 135643000

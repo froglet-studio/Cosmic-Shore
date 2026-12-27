@@ -369,7 +369,7 @@ SHOTS = {
     "strip": eye(at(0.0, STRIP) * 480 + AXIS * 60, at(0.0, STRIP) * 945 + AXIS * -10, AXIS, 100),
     "curtain": eye(at(0.0, LENS + 2.2) * 620 + AXIS * -120, at(0.0, LENS + 3.0) * 900 + AXIS * -130, AXIS, 104),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Petal", "clumps"), "sky": "Nursery"}
+PARTS = {"nucleus": "Iris", "cytoplasm": ("Petal", "clumps"), "sky": "Nursery"}
 FLORA = [
     {"species": "Allium", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Poppy", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

@@ -211,10 +211,10 @@ SHOTS = {
     "fallen": by(8, 330, 130, 210, 40),
     "between": look(W.unit(SPOTS[1] + SPOTS[4]) * 610, W.unit(SPOTS[7] + SPOTS[4] * 0.4) * 640, 100, W.unit(SPOTS[1] + SPOTS[4])),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Splash", "membrane": "Ammonites", "cytoplasm": ("Gull", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "SeaPen", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.35},
-    {"species": "GiantKelp", "element": "Mass", "count": 3, "cap": 6, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "GiantKelp", "element": "Mass", "count": 3, "cap": 6, "sites": W.CLIMB, "scale": 0.95},
     {"species": "Lupin", "element": "Time", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (

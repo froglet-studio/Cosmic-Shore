@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Your Father Is Down There Somewhere Cell Config
+  m_EditorClassIdentifier:
+  CellName: Your Father Is Down There Somewhere
+  Description: It's three weeks old and it's about as big as an orange and it's lived all its life on a shelf. It's got no wings to speak of. It gets to about nine at night and there's a noise from the sea, it's four hundred feet down, and it's dark, and it's its father. He's shouting. There's a thousand fathers down there and they're all shouting. And it knows which one. It goes to the edge and has a look, and it goes back in. Then it goes to the edge. And then it's stepped off, it's got its feet out and its little arms out and it's coming down like something you'd drop. It bounces, sometimes. It gets up. And he's there, he comes over the water to it as fast as he can go, and they touch noses, and they turn round and swim to Norway. Its mother stays and tidies up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e202412468c3c9d4546f6536dbbb5af9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 58627e1306e664f7ae26bb26e4cca7d3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b49987681284889ec1d63a9a781d30db, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 16500
+    FrenzyExit: 15900
+    RestlessEnterVolume: 15264200
+    RestlessExitVolume: 15261000
+    FrenzyEnterVolume: 15313600
+    FrenzyExitVolume: 15304000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Let Go of Them Both Together Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Let Go of Them Both Together
+  Description: Everybody knows that a hammer falls faster than a feather. You can do it now, if you have got a feather. And there was an old man, hundreds of years ago, and he said, no. He said that it is only because the air gets in the way. If you took all the air away, then they would come down just the same. And they all said, well, we can not take the air away, can we. And he had to leave it there. So then some people went to the Moon. And they had a lot to do, and there was a car, and at the very end, when they had packed, one of them said, wait a minute. He had got a hammer in this hand. And he had got a feather in that one. It was off a falcon, and he had brought it all that way in his pocket. And he held them out, and he let go. It was slow. Everything is slow there. And they came down side by side, the hammer and the feather, and they landed at the same time, and there was not any noise. How about that, he said. The old man was right. There was somebody watching it at home on the television, and they said, well, I should hope so, that is how they got there. And then one of the others trod on the feather by mistake. So it is still there, but it is under some dust.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7e55b15b3ab72d58591f5807a6c83783, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e602d3fe46817bb84d700f35b738ae4f, type: 3}
+  Sky: {fileID: 2100000, guid: 20d8f5cb0706728aafac4bbe1a34e44d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 56c5e936b062fcefbbc7695df1ca4ea6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ad02698a1e7302462374224bfe56708c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 19470200
+    RestlessExitVolume: 19467000
+    FrenzyEnterVolume: 19516600
+    FrenzyExitVolume: 19507000

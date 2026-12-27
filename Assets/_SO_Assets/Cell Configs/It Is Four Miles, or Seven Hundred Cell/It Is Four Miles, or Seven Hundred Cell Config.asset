@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Four Miles, or Seven Hundred Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Four Miles, or Seven Hundred
+  Description: You can sail the whole way round, which is seven hundred miles and has rocks in it. Or you can take the ship out of the water and pull it over the hill. There is a road with two grooves, and a cart with sixteen wheels, and a hundred and eighty men who are paid at the other end. The captain is still at the steering oar. He has not touched it, but he feels that somebody ought to.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 24386a29b1d15575c443b73b789662c0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f12e5514ef70deaf7dc31175316bac4a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3febd86d32ed1301866f6795e1f3c06b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 43869200
+    RestlessExitVolume: 43866000
+    FrenzyEnterVolume: 43915600
+    FrenzyExitVolume: 43906000

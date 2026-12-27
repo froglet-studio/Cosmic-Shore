@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Asked Very Quietly Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Asked Very Quietly
+  Description: It was a hard one. The ice brought it, and could not be bothered to take it any further. They tried it with a hammer. They tried it with a bigger hammer, and there is a man down there now who has got a hammer with no end on it. They said that it would want dynamite. And one day a bird sat on the top, and had a think, and went, and it left a pip. The pip got into a crack that you could not have got a stamp in. It did not push. It just had a drink, and got a very small bit fatter, and said is that all right. And the next year it said is that all right. It has never raised its voice. It asked four hundred times. And one night in March there was a noise that they heard in the next valley, and in the morning it was in halves, and the tree was standing there with its feet apart, looking at something else. Fly in through the crack, it is quite wide now, once round the light, up between its toes, and out through the leaves. Say please.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 415883093b524b6ea28e42a0537b273f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a3a101e2a2e95f4f19cd11fb5c69d36, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f6cc2dbce5ce045e378f3c151f4e1391, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c1272d9d6fdf621cef96421dbbc220f1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 16500
+    FrenzyExit: 15900
+    RestlessEnterVolume: 91084200
+    RestlessExitVolume: 91081000
+    FrenzyEnterVolume: 91130600
+    FrenzyExitVolume: 91121000

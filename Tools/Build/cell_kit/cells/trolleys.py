@@ -220,7 +220,7 @@ SHOTS = {
     "over": look(at(0.69, 1.05, 420)[0], at(0.66, 1.65, 80)[0], 88),
     "end": look(Y * 1000 + X * 200, Y * 470, 76, X),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Rails", "cytoplasm": ("Coin", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Allium", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.35},

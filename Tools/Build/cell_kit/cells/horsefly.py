@@ -17,7 +17,7 @@ KEY = "horsefly"
 SEED = 77
 NAME = "The Horsefly"
 DESCRIPTION = "Two striped eyes the size of worlds, and you are inside the head behind them. Shoot out through the slot between two stripes, race along it like a gutter, and dive back in through the next. The blades below still cut."
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Burr", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Derby", "membrane": "Beetles", "cytoplasm": ("Burr", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living fly big enough to land on a cell; this is only its moulted face",
     "today": "small fliers are born and starve (Bee, Dragonfly); none is ever large enough to look back at a pilot",
@@ -271,7 +271,7 @@ FLORA = [
     {"species": "Haircap", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.6},
     {"species": "Sundew", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.7},
     {"species": "MapLichen", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.7},
-    {"species": "VeilLantern", "element": "Time", "count": 6, "cap": 9, "sites": W.BASKET, "scale": 0.5},
+    {"species": "VeilLantern", "element": "Time", "count": 6, "cap": 9, "sites": W.BASKET, "scale": 0.6},
     {"species": "Thistledown", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "Clover", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
 ]

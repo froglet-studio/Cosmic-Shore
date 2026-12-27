@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Not Hungry Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Not Hungry
+  Description: It lives in an aquarium in Japan, and it's a woodlouse as big as a shoe. On the second of January it had a mackerel. Then it stopped. They gave it another mackerel, and it went over and put its face on it, and thought, and went away again. They tried it with squid. It did that for five years and forty-three days. People came to see it not eating. Somebody made a hat. It was exactly the same weight at the end, and they never found out why. Down where it comes from there might be one whale in a lifetime, so it may only have been waiting for somebody to ask it properly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f498ba86933381bdf4133c68d38db8ca, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f41b7b8572630abbd5b948882524363, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: d572296e6f368d64c20cbe470985b551, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5c37791f5294bc4e261636926baf060f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5d01d398b325fc0dc0f86383dcf26322, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 23609200
+    RestlessExitVolume: 23606000
+    FrenzyEnterVolume: 23658600
+    FrenzyExitVolume: 23649000

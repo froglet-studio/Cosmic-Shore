@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Not Hurt At All Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Not Hurt At All
+  Description: He is looking to see how big it is. He has got his chin on the edge, and both his hands, and one of the hands has got a splinter in it. That is what all this is about. He has been told that it will not hurt at all. He has been told that before. He can see a hammer. He does not know that it is only for knees. He can see a pair of scissors that bend, and something with a light on the end, and a bottle with a skull on it, which has got cough drops in. The core is a lollipop. It is as big as his head. It has been at the bottom of the bag for eleven years, and it is for anybody who does not make a fuss. Nobody has ever had it. The doctor would very much like to give it to somebody. The doctor has had to buy a bigger bag.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ea93d45447327e90928be250741a8aea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66a340bb0d838f5e7532ebfdc906e2e2, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 88a49ff87b32591cb01ac66eeca704a4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c48416579ee26aa21ee6635966659191, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 144688200
+    RestlessExitVolume: 144685000
+    FrenzyEnterVolume: 144760600
+    FrenzyExitVolume: 144751000

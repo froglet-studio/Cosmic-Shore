@@ -16,7 +16,7 @@ KEY = "betta"
 SEED = 257
 NAME = "The Rival"
 DESCRIPTION = "A fighting fish has met its own reflection. Weave along the folds of the great fins, burst through the ripples where the glass is, and come out on the other side, where everything is the same and the other way round."
-PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Drop", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Boxingring", "membrane": "Netting", "cytoplasm": ("Reef", "layers"), "sky": "Pleats"}
 ORIGIN = {
     "maker": "a living fighting fish, and still water that shows it itself",
     "today": "a creature sees prey, danger and its own kind, and never itself",
@@ -173,7 +173,7 @@ FLORA = [
     {"species": "TubeWorm", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.4},
     {"species": "Anemone", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},
-    {"species": "GiantKelp", "element": "Space", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Space", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 1.0},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Koi", "Charge"), ("Koi", "Space"), ("Minnow", "Time"), ("WaterStrider", "Mass"))]

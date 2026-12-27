@@ -237,12 +237,12 @@ SHOTS = {
     "ramp": ride(1, 0.30, 10, 0, 150, 98),
     "ball": ride(2, 0.80, 130, 170, 120, 84),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Ring", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Dodgems", "membrane": "Marblerun", "cytoplasm": ("Pirouette", "layers"), "sky": "Bigwheel"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "RockJasmine", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 1.2},
-    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
     ("Beetle", "Mass", 5), ("Swift", "Charge", 5), ("Ladybird", "Mass", 4), ("Grasshopper", "Time", 5))]

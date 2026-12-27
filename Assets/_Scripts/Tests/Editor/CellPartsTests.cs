@@ -138,7 +138,35 @@ namespace CosmicShore.Tests
                 }
                 seen++;
             }
-            Assert.GreaterOrEqual(seen, 18);
+            Assert.GreaterOrEqual(seen, 37);
+        }
+
+        [Test]
+        public void EveryNumberASkyIsMadeOfIsInTheShaderAndTheSharedSkyHasTheNewOnesOff()
+        {
+            var shared = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat");
+            foreach (string strength in new[] { "_CurtainStrength", "_SisterStrength", "_ShaftStrength", "_CurrentStrength", "_RidgeStrength", "_HaloStrength",
+                "_TrunkStrength", "_RockStrength", "_TownStrength", "_CanvasStrength", "_DrapeStrength", "_SeaStrength", "_ArchStrength", "_ShelfStrength", "_CloudStrength", "_WheelStrength", "_PageStrength", "_StandStrength", "_PipeStrength", "_PaneStrength", "_GlobeStrength", "_GrassStrength" })
+            {
+                Assert.GreaterOrEqual(shared.shader.FindPropertyIndex(strength), 0, strength);
+                Assert.AreEqual(0f, shared.GetFloat(strength), $"{strength}: only a cell's own sky lights this");
+            }
+            Assert.IsFalse(UnityEditor.ShaderUtil.ShaderHasError(shared.shader));
+        }
+
+        /// <summary>Two kinds of shard: each kind's are numbered without gaps at every count, so each fills its own array
+        /// and a field that grows never moves one. An <c>every</c> below 2 is a field of one kind.</summary>
+        [Test]
+        public void TwoKindsOfShardEachFillTheirOwnArray([Values(0, 1, 2, 5)] int every)
+        {
+            int first = 0, second = 0;
+            for (int i = 0; i < 200; i++)
+            {
+                bool companion = CytoplasmKinds.IsCompanion(i, every);
+                Assert.AreEqual(companion ? second++ : first++, CytoplasmKinds.Slot(i, every), $"shard {i}, one in {every}");
+                Assert.AreEqual(second, CytoplasmKinds.Companions(i + 1, every), $"of {i + 1}, one in {every}");
+            }
+            Assert.AreEqual(every > 1 ? 200 / every : 0, second);
         }
 
         [Test]

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Worked It Out in Pounds Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Worked It Out in Pounds
+  Description: It was a brand new aeroplane and it ran on kilograms. Nobody had ever had one of those before. So somebody asked for twenty two thousand of them, and somebody else worked it out, and he worked it out in pounds, which are only about half as big, and everybody checked the sum and it was the same sum. It got to eight miles up in the middle of Canada. Then it made a noise that nobody on it had ever heard, which was no noise. All the screens went off. It is a hundred and thirty tons and it does not say in the book what you do. But the captain flew gliders at the weekend. And the other one said, I used to be in the air force near here, there was a runway. There was. They had turned it into a race track. It was family day. There were cars and tents and a lot of sausages, and two boys on bicycles in the middle of it, and nobody heard anything coming, because there was nothing to hear. He had to fly it sideways for a bit, to get it down, as you do with a glider. The boys pedalled as hard as they could. It stopped just short of the sausages. Everybody got off. The core is the aeroplane. It has got its nose on the ground and it is sorry about the noise.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: bdc821631ae16a4b098b09580205e65e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8473536e966fb573bb0c8ca2fdb1e965, type: 3}
+  Sky: {fileID: 2100000, guid: b77ab5b072e1d3c6d580fca21150807f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1f6ad8d84573f6f96491c4e5f6b59749, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 734f45056cb642f16118119bb47e1088, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 87220200
+    RestlessExitVolume: 87217000
+    FrenzyEnterVolume: 87279600
+    FrenzyExitVolume: 87270000

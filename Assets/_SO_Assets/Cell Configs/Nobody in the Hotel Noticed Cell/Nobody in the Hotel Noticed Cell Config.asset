@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody in the Hotel Noticed Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody in the Hotel Noticed
+  Description: They had built it on a swamp. The mud came over your boots, and then it came over the horse. There was a sign stuck in one hole that said the way down to China. You could not put the drains under the street, because there was not any under. So they put the drains on the top and covered them with earth, and then the street was higher than the front doors. So they thought, well, we shall have to lift the town. They dug out under a hotel, a brick one, with five floors, and they put in five thousand screws. There was one man to every ten. A man blew a whistle, and everybody gave each of their screws a quarter of a turn. Then he blew it again. It went up six feet in the end. The hotel did not close. The people in it went up and down the front steps, and it did cross the mind of one of them that there had been fewer steps on Monday. They did a whole street at once after that, shops and offices and a bank, thirty-five thousand tons, and the ladies went on looking at hats. Not one window broke. The core is a screw. It has got a bit more to go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dc80b20fbd4f09adf84d2d27172dc6c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2a52e9520ea6fb58992305754b30f536, type: 3}
+  Sky: {fileID: 2100000, guid: 1513c825549d8bc753e308ed288c16fd, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0660fa1e7c05e908e094dd6b6b9eb207, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 535a9c9de798793158f0bc1a1be464f5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 25600
+    FrenzyExit: 25000
+    RestlessEnterVolume: 143983200
+    RestlessExitVolume: 143980000
+    FrenzyEnterVolume: 144036600
+    FrenzyExitVolume: 144027000

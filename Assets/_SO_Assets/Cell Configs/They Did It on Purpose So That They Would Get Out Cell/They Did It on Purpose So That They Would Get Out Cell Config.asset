@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Did It on Purpose So That They Would Get Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Did It on Purpose So That They Would Get Out
+  Description: It is a pie, and it was for the king. And they cut it, and they all began to sing! And there are twenty-four of them, and they are black, and they have all got pastry on. And you would think that they were cross. And you would think that they were cooked. But they never were! It is real, my grandad told me, they really did it. They made the pie first, with flour in it, so that it would stand up. And when it was cold they cut a hole in the bottom, and they let the flour out, and they put the birds in. And they only did it just before. And then everybody would be sitting there, being very bored, with their collars on, and there was a knife, and then whoosh. And they all went for the candles, and it was dark, and everybody screamed, and that was a very good party. And sometimes it was frogs. And once there was a man in it, and he was in a suit of armour, and he was only as big as that, and he walked up and down the table. And there was a real little pie, as well, inside of it. That was so that you got something. And one of them went out in the garden, and there was a lady there with some pegs. And he remembered what they had said about gravy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 481610b85a74310749c2a18c5bd3a5cb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 386f0b31224988a25262d670cb478091, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f7954ef79e34f7e58f1492f7df6f458a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 49abbc27def0b5129d2eb487efa516f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 62197200
+    RestlessExitVolume: 62194000
+    FrenzyEnterVolume: 62243600
+    FrenzyExitVolume: 62234000

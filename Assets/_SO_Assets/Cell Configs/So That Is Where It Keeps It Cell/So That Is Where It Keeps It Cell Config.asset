@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: So That Is Where It Keeps It Cell Config
+  m_EditorClassIdentifier:
+  CellName: So That Is Where It Keeps It
+  Description: A woodpecker has a tongue that is far too long for it, and it has to be put somewhere. It goes out at the back of the mouth, down round the skull, up over the top and in again at one nostril, like a scarf. The core is what it is wrapped round. Go in at the side, follow the tongue the whole way, and come out along the bill.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 118c0804eafd81b361b960edd1dc001d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a0326dbb1fd3df55c841059bcca1c49, type: 3}
+  Sky: {fileID: 2100000, guid: be93bf65fef1b76eac767be9d314eb24, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 150191a1f29438a0761c185a8d91ec3d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c1404bf6b22b25042b10b4729d601ed8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 12700
+    FrenzyExit: 12100
+    RestlessEnterVolume: 37921200
+    RestlessExitVolume: 37918000
+    FrenzyEnterVolume: 37970600
+    FrenzyExitVolume: 37961000

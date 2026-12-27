@@ -241,7 +241,7 @@ SHOTS = {
     "between": eye(W.unit(FACE * 0.6 - SIDE * 0.7 - OVER * 0.35) * 860, W.unit(FACE * -0.2 - SIDE * 0.9 + OVER * 0.35) * 760, 104, OVER),
     "room": eye(W.unit(BIG + 0.62 * SIDE + 0.35 * FACE) * 1120, BIG * 720, 98, FACE),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Foam", "cytoplasm": ("Spore", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Ammonites", "cytoplasm": ("Spore", "streams"), "sky": "Shallows"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Charge", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

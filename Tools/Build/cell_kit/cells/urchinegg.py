@@ -196,10 +196,10 @@ SHOTS = {
     "under": eye(on(0.62, 0.3, 610), on(1.5, 0.3, 560), 104, on(0.62, 0.3, 1)),
     "edge": eye(on(EDGE - 0.25, 0.4, 860), on(EDGE + 0.35, 0.4, 500), 98, on(EDGE - 0.25, 0.4, 1)),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Eggtooth", "membrane": "Reefwall", "cytoplasm": ("Bubbles", "streams"), "sky": "Curlytails"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.35},
-    {"species": "Diatom", "element": "Charge", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.6},
     {"species": "Radiolarian", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.35},
     {"species": "Halimeda", "element": "Time", "count": 3, "cap": 5, "sites": W.LEDGE, "scale": 0.35},
 ]

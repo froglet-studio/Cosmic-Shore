@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had to Stop to See Where You Had Got To Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had to Stop to See Where You Had Got To
+  Description: It is the fastest thing on six legs, for its size it's about the fastest thing there is, and it has enormous eyes. Those two don't go together. When it gets going everything arrives too quickly for the eyes to do anything with, and it goes completely blind. So it runs at you flat out, and then it stops dead, and has a look, and you've moved, and it turns a bit and goes flat out again. It does this four or five times. It holds its feelers straight out in front so that it doesn't run into a wall. Then it stops, and has a look, and you're right there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5911a1deaf80f2a46b8ddc658a925ea5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f21aa3f1deefaa42f8b755908253c3a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 42fa3a8de72ff766aa293ef55844a7c9, type: 3}
+  Sky: {fileID: 2100000, guid: 0cadaf979a01759c08e3c5bb6130bded, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 347f98fbbec73376611c901f1c06dfa6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4d395c85d6e90828400a603fd109e8f5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 45455200
+    RestlessExitVolume: 45452000
+    FrenzyEnterVolume: 45504600
+    FrenzyExitVolume: 45495000

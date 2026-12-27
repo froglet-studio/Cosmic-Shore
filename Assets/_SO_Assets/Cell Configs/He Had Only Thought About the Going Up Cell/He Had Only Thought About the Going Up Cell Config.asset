@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Only Thought About the Going Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Only Thought About the Going Up
+  Description: He was nearly seventy, and he had already made a clock and some glasses and a room with thunder in it. And he had looked at birds for years and years. And he made some wings, and they were silk with real feathers sewn on, and there was a wooden bit for his arms, and he went up a hill, and he had told everybody, so they had all come out to look. And he said, I might be going to say goodbye. And he jumped. And it worked. He was up there for ten minutes. He went higher than the hill, and he went round, and he came back to nearly where he had started, and everybody was shouting. And then he had to get down. And he hit the ground really hard and he hurt his back. And he thought about it. He thought about it for twelve years. And it was because of the tail. When a bird lands, it sits down on its tail, and he had not made one. He had watched them do it every single day. And there is a bit of the moon that has got his name on it. And it is round the back, so you can not see it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: caba03dd1254792f99b388fb757a10a0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 95b1db1c3d98b9d22d22048b454d1b37, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 52210200
+    RestlessExitVolume: 52207000
+    FrenzyEnterVolume: 52256600
+    FrenzyExitVolume: 52247000
