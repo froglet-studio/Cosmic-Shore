@@ -37,9 +37,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY  # noqa: E402
 
-MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES})
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -76,6 +76,22 @@ ABOUT = {
     "Hearts": "plump hearts, some with an arrow through",
     "Padlocks": "padlocks, sprung and shut",
     "Candles": "candles alight in their saucers",
+    "Owlery": "owls on posts, all looking out",
+    "Pod": "small whales going round, blowing",
+    "Tortoises": "tortoises all over a small world",
+    "Frogchorus": "frogs on their leaves with their throats full",
+    "Huddle": "penguins, some with a chick on their feet",
+    "Fountains": "three-basin fountains playing outward",
+    "Waterlilies": "water lilies open on their pads",
+    "Sunheads": "sunflowers, faces out",
+    "Mills": "windmills, their sails at every angle",
+    "Showers": "small clouds raining",
+    "Beehives": "straw hives with their bees out",
+    "Hedgehogs": "hedgehogs, noses down",
+    "Elephants": "elephants, some with trunks up",
+    "Seahorses": "seahorses with their tails curled",
+    "Snailrace": "snails, all in the lead",
+    "Birdhouses": "bird boxes on poles, a bird at each",
     "Hats": "bowlers, top hats, sun hats, a witch's and a crown",
     "Books": "books fallen open, and piles of shut ones",
     "Gramophones": "gramophones, horns out, a record on each",
@@ -370,6 +386,24 @@ ABOUT = {
     "Thistles": "thistles gone over a hillside",
     "Swords": "two swords crossed behind a shield",
     "Buoys": "bell buoys in a swell",
+    "Stags": "stags on the skyline, listening",
+    "Monkeys": "monkeys swinging along a creeper by one arm",
+    "Crocodiles": "crocodiles, yawning now and then",
+    "Turtles": "sea turtles on their way back",
+    "Mantas": "mantas flying wing over wing",
+    "Dragonflies": "dragonflies holding still, then not",
+    "Squirrels": "squirrels sitting up with something",
+    "Flamingos": "flamingos on one leg each",
+    "Bison": "bison off a cave roof",
+    "Stalactites": "stone dripping down to stone growing up",
+    "Baretrees": "winter trees, every twig showing",
+    "Twisters": "twisters going round on their toes",
+    "Rainclouds": "rainclouds in a row, raining",
+    "Dandelions": "dandelion clocks, going",
+    "Oars": "rowing eights from above, pulling",
+    "Teapots": "teapots pouring and stopping",
+    "Alleycats": "cats along the top of a fence",
+    "Signals": "railway signals changing their minds",
     "Swings": "a chair swing at full speed",
     "Zoetrope": "a drum of slits, and birds flying on the spot in it",
     "Tumblers": "the wheels of a combination lock",
@@ -1068,7 +1102,7 @@ QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Br
          "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
-         "Stitches", *WL.WALLS, *KS.KEEPSAKES, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
 CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
 
 

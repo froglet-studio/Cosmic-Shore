@@ -16,7 +16,7 @@ KEY = "basilisk"
 SEED = 1033
 NAME = "Whatever You Do Do Not Stop"
 DESCRIPTION = "A basilisk gets away from things by running over water. It slaps a foot down, pushes against the hole it has made, and is gone before the hole fills in. This only works if nobody stops to think about it. The core is the next step. Fly along behind through the rings it has left, under its feet, and up past its chin."
-PARTS = {"nucleus": "Splash", "membrane": "Frogs", "cytoplasm": ("Reedbed", "streams"), "sky": "Rushes"}
+PARTS = {"nucleus": "Frogchorus", "membrane": "Frogs", "cytoplasm": ("Reedbed", "streams"), "sky": "Rushes"}
 ORIGIN = {
     "maker": "a living basilisk and the skin on still water",
     "today": "a creature either swims, walks or flies",

@@ -150,6 +150,22 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Hearts | plump hearts, some with an arrow through | love, blood, valentines |
 | Padlocks | padlocks sprung and shut, some with a key or a dial | safes, gates, lock and key |
 | Candles | candles alight in their saucers | night, birthdays, mirrors |
+| Owlery | owls on posts, all looking out | night woods, burrows, anything hunting in the dark |
+| Pod | small whales going round, blowing | whales, dolphins, ice, long calls |
+| Tortoises | tortoises all over a small world | slow things, islands, very old age |
+| Frogchorus | frogs on their leaves with their throats full | ponds, rain, bromeliads |
+| Huddle | penguins, some with a chick on their feet | ice, sea birds, keeping warm |
+| Fountains | three-basin fountains playing outward | plumbing, geysers, taps, squares |
+| Waterlilies | water lilies open on their pads | ponds, reeds, waders |
+| Sunheads | sunflowers, faces out | flowers, seeds, summer |
+| Mills | windmills, their sails at every angle | flat country, corn, wind |
+| Showers | small clouds raining | weather, tents, umbrellas |
+| Beehives | straw hives with their bees out | honey, wax, orchards |
+| Hedgehogs | hedgehogs, noses down | spines, burrows, gardens at night |
+| Elephants | elephants, some with trunks up | savannas, herds, remembering |
+| Seahorses | seahorses with their tails curled | reefs, sea grass |
+| Snailrace | snails, all in the lead | shells, slowness, wet gardens |
+| Birdhouses | bird boxes on poles, a bird at each | nests, gardens, small birds |
 
 **Where the middle is open, the nucleus is half the cell.** `cell_parts.py covered <key>` prints how much of the nucleus
 the cell's own prisms hide. Under 40% it is seen from everywhere: choose it with care and take a rare one. Over 65% only
@@ -299,6 +315,24 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Thistles | thistles gone over a hillside | nod in gusts | sheep, goats, moors, prickly plants |
 | Swords | two swords crossed behind a shield | still | castles, knights, kings |
 | Buoys | bell buoys in a swell | roll | harbours, ferries, lobsters |
+| Stags | stags on the skyline, listening | still | woods, moors, waterfalls |
+| Monkeys | monkeys swinging along a creeper by one arm | swing | jungles, great trees |
+| Crocodiles | crocodiles, yawning now and then | yawn | swamps, warm rivers |
+| Turtles | sea turtles on their way back | bank | beaches, islands |
+| Mantas | mantas flying wing over wing | flap | the deep, the sea floor |
+| Dragonflies | dragonflies holding still, then not | dart | ponds, reeds |
+| Squirrels | squirrels sitting up with something | nibble | acorns, autumn, bird tables |
+| Flamingos | flamingos on one leg each | sway and turn | salt, lagoons, long-legged birds |
+| Bison | bison off a cave roof | still | painted caves, anything very old |
+| Stalactites | stone dripping down to stone growing up | still | caves, dripping taps |
+| Baretrees | winter trees, every twig showing | creak | snow, February, dead lakes |
+| Twisters | twisters going round on their toes | spin | storms, whirlpools, anything that spins |
+| Rainclouds | rainclouds in a row, raining | rock | weather, umbrellas |
+| Dandelions | dandelion clocks, going | sway | grass, lawns, seeds |
+| Oars | rowing eights from above, pulling | pull | races, rivers |
+| Teapots | teapots pouring and stopping | pour | kitchens, breakfast, manners |
+| Alleycats | cats along the top of a fence | sway | cats, roofs, moonlight |
+| Signals | railway signals changing their minds | snap up and down | railways, exchanges, decisions |
 
 Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop, Curtainup, Scenery, Cloister, Galleries, Undercroft, Heavysea, Movement) behind a wall drawn in lines: the two tangle and neither reads.
 
