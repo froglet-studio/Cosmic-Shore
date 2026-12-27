@@ -127,6 +127,13 @@ namespace CosmicShore.Gameplay
                  "the preference can never make an AI aim at a pilot its blast cannot reach.")]
         [SerializeField, Min(1f)] float aiAimHumanFocus = 3f;
 
+        [Tooltip("How strongly the AI prefers aiming at a SILENCED rival (a bent pilot, whose own blast " +
+                 "harms nothing until the silence ends, so it cannot bend back): the rival reads as this " +
+                 "many times closer than it is. 1 = no preference. It multiplies with Human Focus. An AI " +
+                 "that is silenced ITSELF stops aiming at pilots until its silence ends (its blast would " +
+                 "harm nothing) and goes back to the platform's default aim.")]
+        [SerializeField, Min(1f)] float aiAimSilencedFocus = 2f;
+
         [Tooltip("Beyond this distance the AI does not bother aiming at a rival - the blast " +
                  "cannot reach, and pointing the nose at an unreachable pilot just stops it " +
                  "clearing forest. Past it the platform default (aim at a mass cluster) resumes, " +
@@ -354,6 +361,10 @@ namespace CosmicShore.Gameplay
                     if (selfTf == null) return null;
                     Vector3 selfPos = selfTf.position;
 
+                    // A silenced pilot's blast harms nothing (SILENCE.md), so a commit aimed at a rival
+                    // would spend the crystal for no bend. Hand the aim back until the silence ends.
+                    if (VesselSilence.IsSilenced(captured.Vessel.VesselStatus)) return null;
+
                     if (Time.time >= nextSample || !IsLiveOpponent(rival, captured))
                     {
                         nextSample = Time.time + aiAimRetargetSeconds;
@@ -423,13 +434,15 @@ namespace CosmicShore.Gameplay
         /// reads as <see cref="aiAimHumanFocus"/> times closer than it is, so the AI hunts
         /// people and only settles for another AI when no human is anywhere near the fight.
         /// The provider's range gate still tests TRUE distance, so the preference can never
-        /// point the nose at a pilot the blast cannot reach.
+        /// point the nose at a pilot the blast cannot reach. A SILENCED rival is preferred the same
+        /// way, by <see cref="aiAimSilencedFocus"/>: it cannot bend back until its silence ends.
         /// </summary>
         IPlayer FindNearestOpponent(IPlayer self, Vector3 from)
         {
             IPlayer best = null;
             float bestScore = float.MaxValue;
             float humanFocusSqr = aiAimHumanFocus * aiAimHumanFocus;
+            float silencedFocusSqr = aiAimSilencedFocus * aiAimSilencedFocus;
 
             var players = gameData.Players;
             for (int i = 0; i < players.Count; i++)
@@ -439,6 +452,7 @@ namespace CosmicShore.Gameplay
 
                 float score = (candidate.Vessel.Transform.position - from).sqrMagnitude;
                 if (!candidate.IsInitializedAsAI) score /= humanFocusSqr;
+                if (VesselSilence.IsSilenced(candidate.Vessel.VesselStatus)) score /= silencedFocusSqr;
                 if (score >= bestScore) continue;
                 bestScore = score;
                 best = candidate;

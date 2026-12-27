@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-27-on-a-pad-a-keyboard-and-for-the-ai-time-4f385e",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-27T12:49:11+00:00",
+  "area": "the Manta's Yawstery turn and Soar on PC",
+  "summary": "On a pad, a keyboard and for the AI, Time now speeds the Manta's trigger turn (60 to 90 degrees a second at Time 10, 75 at Time 5), as the Time card already says and as touch already did; the two mouse schemes now get the turn and Soar at all.",
+  "why": "The Time turn dial (turnRateMultiplier) was read only by the touch turn, and the PC executor named only the pad and the keyboard. Nothing new is designed; the PC path now reads the number that was already authored.",
+  "branch": "claude/ys-manta-1227-4febc7",
+  "commit": "5fe14386b",
+  "paths": [
+    "Assets/_Prefabs/Spacevessels/Manta.prefab",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/MantaAnalogTurnBoostExecutor.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Manta"
+    ],
+    "elements": [
+      "Time"
+    ],
+    "step": "1"
+  }
+}
