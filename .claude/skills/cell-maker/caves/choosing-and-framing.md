@@ -335,3 +335,12 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **Walls worth using again:** a lattice net with sky through it (a veil), a slanting stair that winds up a round wall (a lipstick), a sheet of paper with slots that comes over the roof (a pianola), curling cables on flat iron sides (a lamp post), two half shells with a gap (a spectacle case), rows of leaning rods under a flat roof (a broom), rings of rooms with deep walls (an ice tray).
 - **Keep (560, 0, 480) clear.** That is where the camera and the player come in, and one mint or one tower there fills the view.
 - **Search the place by every plain name it has**, not only the joke: froth as well as cuckoo spit, wind sock as well as sock. Four of these were drawn twice before the search found the first one, two of them in the same week.
+
+## Fifty more caves (2026-12-27, batches 681 to 706)
+
+- **On the core, the third size of a mark runs along the direction it is given.** For a ring give the angle plus a quarter turn, for a line give the line's own direction. With the wrong one a ring comes out as loose dashes, like spokes. At the rim, close together, the dashes pass for a beaded edge; in the middle of the core they do not.
+- **Round hollows with bright rims make the best cave wall so far** (the toffee). Pack circles of three sizes on the sphere, draw each one as rings that get deeper, and only then tile what is left between them. Colouring the squares of an even wall by the nearest hollow gives a muddle.
+- **Other walls worth using again:** a tube that runs away from you along the way in (a gun, a clarinet, a trouser leg); thin wavy layers one over the other, with a thick one now and then (pastry); one wall that winds round more than twice (a swiss roll); hoops and tapes in front of folds of cloth (a skirt); tiers of small pictures (a post card rack); a net in diamonds; two shells, one on each side.
+- **A round roof is easier along the way the cloth runs.** Count the rows up the curve, not by height, and there are no steps and no gaps at the top.
+- **Petals and letters:** petals want to be nearly as wide as the gap between them, in rows of two colours. A word can be nineteen squares wide, no more.
+- **Read the whole story of every cell in the same place, not only its name.** A stapler, a salon hair dryer, a globe, a snooker pocket, a wind sock and a duck were all given up because one was there. The search score of the worst of them was 0.21.
