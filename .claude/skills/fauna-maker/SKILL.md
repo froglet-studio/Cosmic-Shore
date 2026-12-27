@@ -968,6 +968,15 @@ from the `--in-game` picture, in two drafts at most):
 - **Glasses, masks and moustaches start on the centre line**, so the two halves join over the nose (spectacled bear, Inca tern).
 - **A part that is there for truth and not for the picture costs a guess**: a tail drawn on both sides was "arms" to everybody.
   Leave it off when the front view would not show it.
+- **A dark animal is drawn by its marks alone** (2026-12-27, the surest recipe so far: Dobermann, Bernese mountain dog, black
+  and white cat, both judges sure 4 or 5). The outline is one thin bright band (two `rib`s 3 u apart and a `K.web`), dark ears are
+  a rim with nothing in them, and only the light marks are filled: brow spots, blaze, muzzle, bib, boots. Tell the judges that
+  dark inside the outline means dark on the animal; that is what a player sees too.
+- **Breeds people know read at once from in front**: one part exaggerated (bat ears, folded ears, a ruff, an apple skull, a mop of
+  curls over a dark face). When both judges agree on the wrong one, make THAT one if the game lacks it (keeshond for pomeranian,
+  condor for king vulture).
+- **Teeth, tabs and fringes start on the gum or lip they hang from** (`near(gum, ...)`); rooted in the core, their fill runs to the
+  middle and the row becomes one block.
 - **Rings within rings, small eyes, no beak to speak of: that is how to tell one owl from another.** Two big ringed eyes are
   "an owl". Three thin bands round each small close-set eye, cut off where the two sets meet, are the great grey owl at once.
 - **A thing in the animal's place needs a line to hang on.** Eggs, pebbles and berries rooted one by one on the body turn into

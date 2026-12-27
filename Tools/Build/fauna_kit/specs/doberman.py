@@ -57,6 +57,10 @@ for k, a in enumerate(K.angles(N)):
     membranes.append(K.web(head, inner, 2, every=2.4))
     ear = shape(f"Horn{k}", head, [near(head, P(6.0, 1.4)), P(7.0, 10.0), P(11.0, 19.0), P(15.6, 25.0), P(18.0, 14.0), P(18.4, 4.0), near(head, P(16.0, -6.0))], (2.0, 1.6), 2.6, sway=BOB)
     limbs.append(ear)
+    cx = [sum(q[c] for q in ear["path"]) / len(ear["path"]) for c in range(3)]
+    rim = rib(f"Rim{k}", f"Horn{k}", [near(ear, ear["path"][0])] + [[cx[c] + (q[c] - cx[c]) * 0.62 for c in range(3)] for q in ear["path"][1:-1]] + [near(ear, ear["path"][-1])], (1.5, 1.2), 2.6, sway=BOB)          # dark ears: a rim, and nothing in it
+    limbs.append(rim)
+    membranes.append(K.web(ear, rim, 2, every=2.4))
     spot = shape(f"Bead{k}", inner, [P(3.0, -8.0), P(5.6, -5.6), P(9.0, -6.6), P(9.0, -9.4), P(5.6, -10.4)], (2.6, 2.0), 1.6, sway=BOB)
     limbs.append(spot)
     eye_ = shape(f"BeadLow{k}", inner, [near(inner, P(14.4, -14.0)), P(9.6, -12.6), P(6.0, -15.4), P(9.0, -17.6), near(inner, P(14.2, -16.6))], (3.0, 2.4), 1.6, sway=BOB)
@@ -76,7 +80,7 @@ for k, a in enumerate(K.angles(N)):
     limbs.append(boot)
     prisms += K.plates(head, (0.40,), (0.6, 1.8, 3.4)) + K.plates(out, (0.40, 0.56, 0.72), (0.6, 2.0, 3.8)) + K.plates(boot, (0.20, 0.34), (0.6, 1.8, 3.4))
 for k in range(N):
-    for part in (f"Horn{k}", f"Bead{k}", f"BeadLow{k}", f"Lip{k}", f"Nose{k}", f"Bib{k}", f"Fore{k}"):
+    for part in (f"Bead{k}", f"BeadLow{k}", f"Lip{k}", f"Nose{k}", f"Bib{k}", f"Fore{k}"):
         K.fill(part, limbs, membranes, prisms)
 prisms.append(K.sting(tail, -LONG - 16.4, 5.0))
 SKIN = ["Bead{k}", "BeadLow{k}", "Lip{k}", "Nose{k}"]
