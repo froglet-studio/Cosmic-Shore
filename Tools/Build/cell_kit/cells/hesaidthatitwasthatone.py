@@ -102,7 +102,7 @@ def ring(w, c, ax, r, n, size, dom, part, tilt=0.0, skip=None):
         fill(w, c + o * r, o + ax * tilt, ax - o * tilt, (math.tau * r / n * 0.88, size[0], size[1]), dom[i % len(dom)] if isinstance(dom, tuple) else dom, part)
 
 
-def tube(w, pts, radii, dom, part, n=12, step=46.0, bands=None):
+def tube(w, pts, radii, dom, part, n=12, step=46.0, bands=None, th=16):
     """A thick thing with a bend in it. bands says what colour it is, by how far along and which plate round."""
     P = [np.array(p, float) for p in pts]
     q = []
@@ -129,7 +129,7 @@ def tube(w, pts, radii, dom, part, n=12, step=46.0, bands=None):
         for e in range(n):
             g = math.tau * (e + 0.5 * (k % 2)) / n
             o = x * math.cos(g) + y * math.sin(g)
-            fill(w, p + o * r, o, ax, (math.tau * r / n * 0.88, 16, L[-1] / m * 0.88), dom if bands is None else bands(u, e), part, 448.0, 1150.0)
+            fill(w, p + o * r, o, ax, (math.tau * r / n * 0.88, th, L[-1] / m * 0.88), dom if bands is None else bands(u / (len(P) - 1), e), part, 448.0, 1150.0)
 
 
 def sit(w, c, f, dom, k, arms, part, face=True):

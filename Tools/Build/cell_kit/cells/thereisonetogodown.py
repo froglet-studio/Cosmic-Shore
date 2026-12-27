@@ -102,7 +102,7 @@ def ring(w, c, ax, r, n, size, dom, part, tilt=0.0, skip=None):
         fill(w, c + o * r, o + ax * tilt, ax - o * tilt, (math.tau * r / n * 0.88, size[0], size[1]), dom[i % len(dom)] if isinstance(dom, tuple) else dom, part)
 
 
-def tube(w, pts, radii, dom, part, n=12, step=46.0, bands=None):
+def tube(w, pts, radii, dom, part, n=12, step=46.0, bands=None, th=16):
     """A thick thing with a bend in it. bands says what colour it is, by how far along and which plate round."""
     P = [np.array(p, float) for p in pts]
     q = []
@@ -129,7 +129,7 @@ def tube(w, pts, radii, dom, part, n=12, step=46.0, bands=None):
         for e in range(n):
             g = math.tau * (e + 0.5 * (k % 2)) / n
             o = x * math.cos(g) + y * math.sin(g)
-            fill(w, p + o * r, o, ax, (math.tau * r / n * 0.88, 16, L[-1] / m * 0.88), dom if bands is None else bands(u, e), part, 448.0, 1150.0)
+            fill(w, p + o * r, o, ax, (math.tau * r / n * 0.88, th, L[-1] / m * 0.88), dom if bands is None else bands(u / (len(P) - 1), e), part, 448.0, 1150.0)
 
 
 def sit(w, c, f, dom, k, arms, part, face=True):
@@ -183,23 +183,23 @@ def build(w):
         for j in range(22):
             a = math.tau * j / 22; v = P(0, math.sin(a), math.cos(a)); 
             if v[2] < -0.28 and abs(math.sin(a)) < 0.80 and abs(i) < 5: continue
-            p = P(x, 0, 0) + v * R * P(1, 0.86, 0.80); fill(w, p, v, X, (math.tau * R / 22 * 0.80, 30, 98), W.BLUE if (j + i * 2) % 7 == 0 else HORSE, "it was made of black wood", 446, 1130)
+            p = P(x, 0, 0) + v * R * P(1, 0.86, 0.80); fill(w, p, v, X, (math.tau * R / 22 * 0.80, 9, 98), W.BLUE if (j + i * 2) % 3 == 0 else HORSE, "it was made of black wood", 446, 1130)
     for s in (-1, 1):
-        for r in range(4): R = 110 + 100 * r; k = round(math.tau * R / 92); [fill(w, P(s * (640 - 26 * r), math.sin(a) * R * 0.9, math.cos(a) * R * 0.8), P(s, 0, 0), P(0, math.cos(a), -math.sin(a)), (88, 28, math.tau * R / k * 0.86), W.BLUE if r == 1 else HORSE, "it was made of black wood", 446, 1130) for a in [math.tau * z / k for z in range(k)]]
-    nk = [P(600, 200, -40), P(760, 330, -90), P(850, 470, -130)]; tube(w, nk, [150, 118, 92], HORSE, "it was made of black wood", 14, 62, lambda t, k: W.BLUE if k % 3 == 2 else HORSE)      # a horse for the king
-    tube(w, [P(840, 540, -140), P(930, 430, -170), P(985, 290, -190)], [98, 84, 60], HORSE, "a horse for the king", 12, 50, lambda t, k: BRASS if k in (3, 4) else HORSE); [fill(w, P(800, 655, -140 + g * 44), P(0.4, 0, g), UP, (46, 22, 76), HORSE, "a horse for the king", 446, 1130) for g in (-1, 1)]; [disc(P(880, 510, -150 + g * 98), P(0.1, 0.1, g), 26, W.BLUE, "a horse for the king", 24, 14) for g in (-1, 1)]
-    for m in range(9): t = m / 8; p = P(520 + 200 * t, 350 + 290 * t, -40 - 90 * t); [fill(w, p + P(-52 - 40 * q, 26 - 18 * q, 0), Z, P(-0.8, 0.6, 0), (30, 26, 48), BRASS if q else W.BLUE, "a horse for the king", 446, 1130) for q in (0, 1) if np.linalg.norm(p) < 1060]
-    for x, z, kn, hf in ((520, -330, P(820, -520, -380), P(680, -760, -400)), (520, 330, P(700, -640, 380), P(900, -560, 400)), (-520, -330, P(-740, -500, -360), P(-900, -640, -360)), (-520, 330, P(-640, -640, 360), P(-840, -620, 380))): tube(w, [P(x, -330, z), P(x * 1.06, -430, z), kn, hf], [92, 80, 52, 44], HORSE, "it did not eat", 10, 54, lambda t, k: BRASS if t > 0.93 else W.BLUE if k % 5 == 4 else HORSE)
-    for q in range(5): tube(w, [P(-620, 220, -60 + 30 * q), P(-800, 330 + 20 * q, -90 + 45 * q), P(-940, 200 + 40 * q, -110 + 56 * q), P(-1010, -40 + 50 * q, -120 + 60 * q)], [22, 26, 22, 14], BRASS, "a horse for the king", 6, 46, lambda t, k, q=q: W.BLUE if (k + q) % 3 == 0 else BRASS)
+        for r in range(4): R = 110 + 100 * r; k = round(math.tau * R / 92); [fill(w, P(s * (640 - 26 * r), math.sin(a) * R * 0.9, math.cos(a) * R * 0.8), P(s, 0, 0), P(0, math.cos(a), -math.sin(a)), (88, 8, math.tau * R / k * 0.86), W.BLUE if r == 1 else HORSE, "it was made of black wood", 446, 1130) for a in [math.tau * z / k for z in range(k)]]
+    nk = [P(600, 200, -40), P(760, 330, -90), P(850, 470, -130)]; tube(w, nk, [150, 118, 92], HORSE, "it was made of black wood", 14, 62, lambda t, k: W.BLUE if k % 3 == 2 else HORSE, 8)      # a horse for the king
+    tube(w, [P(840, 540, -140), P(930, 430, -170), P(985, 290, -190)], [98, 84, 60], HORSE, "a horse for the king", 12, 50, lambda t, k: BRASS if k in (3, 4) else HORSE); [fill(w, P(800, 655, -140 + g * 44), P(0.4, 0, g), UP, (46, 11, 76), HORSE, "a horse for the king", 446, 1130) for g in (-1, 1)]; [disc(P(880, 510, -150 + g * 98), P(0.1, 0.1, g), 26, W.BLUE, "a horse for the king", 24, 14) for g in (-1, 1)]
+    for m in range(9): t = m / 8; p = P(520 + 200 * t, 350 + 290 * t, -40 - 90 * t); [fill(w, p + P(-52 - 40 * q, 26 - 18 * q, 0), Z, P(-0.8, 0.6, 0), (30, 54, 48), BRASS if q else W.BLUE, "a horse for the king", 446, 1130) for q in (0, 1) if np.linalg.norm(p) < 1060]
+    for x, z, kn, hf in ((520, -330, P(820, -520, -380), P(680, -760, -400)), (520, 330, P(700, -640, 380), P(900, -560, 400)), (-520, -330, P(-740, -500, -360), P(-900, -640, -360)), (-520, 330, P(-640, -640, 360), P(-840, -620, 380))): tube(w, [P(x, -330, z), P(x * 1.06, -430, z), kn, hf], [92, 80, 52, 44], HORSE, "it did not eat", 10, 54, lambda t, k: BRASS if t > 0.93 else W.BLUE if k % 5 == 4 else HORSE, 8)
+    for q in range(5): tube(w, [P(-620, 220, -60 + 30 * q), P(-800, 330 + 20 * q, -90 + 45 * q), P(-940, 200 + 40 * q, -110 + 56 * q), P(-1010, -40 + 50 * q, -120 + 60 * q)], [22, 26, 22, 14], BRASS, "a horse for the king", 6, 46, lambda t, k, q=q: W.BLUE if (k + q) % 3 == 0 else BRASS, 26)
     for c, S in ((P(560, 60, -480), 0.9), (P(-430, 330, -430), 0.5)):        # there is a peg, you just turn that
-        n = W.unit(P(-0.1, 0.25, -1)); rod(c, c + n * 130 * S, 44 * S, BRASS, "there is a peg", 44 * S); disc(c + n * 140 * S, n, 108 * S, BRASS, "there is a peg", 38 * S, 20, lambda t: W.BLUE if 0.3 < t < 0.8 else BRASS); [fill(w, c + n * 164 * S + W.unit(P(1, 0.6 * (1 if S > 0.8 else -1), 0)) * 40 * q * S, n, W.unit(P(1, 0.6 * (1 if S > 0.8 else -1), 0)), (30 * S, 24, 37 * S), CITY, "there is a peg", 446, 1130) for q in (-2, -1, 0, 1, 2)]
+        n = W.unit(P(-0.1, 0.25, -1)); rod(c, c + n * 130 * S, 44 * S, BRASS, "there is a peg", 44 * S); disc(c + n * 140 * S, n, 108 * S, BRASS, "there is a peg", 38 * S, 50, lambda t: W.BLUE if 0.3 < t < 0.8 else BRASS); [fill(w, c + n * 164 * S + W.unit(P(1, 0.6 * (1 if S > 0.8 else -1), 0)) * 40 * q * S, n, W.unit(P(1, 0.6 * (1 if S > 0.8 else -1), 0)), (30 * S, 24, 37 * S), CITY, "there is a peg", 446, 1130) for q in (-2, -1, 0, 1, 2)]
     c = P(40, 500, -30); sit(w, c + UP * 30, P(1, 0, -0.35), CITY, 2.0, ((1.1, 0.5), (1.2, 0.9)), "he did not ask me about down"); hd = c + UP * (30 + 248); [fill(w, hd + UP * (34 + 24 * h) + P(math.cos(a), 0, math.sin(a)) * (58 - 9 * abs(h - 1)), P(math.cos(a), 0.3 * h, math.sin(a)), UP, (36, 18, 24), W.BLUE if h == 1 else BRASS, "he did not ask me about down", 446, 1130) for h in range(4) for a in [math.tau * z / 9 for z in range(9)]]
     for x in range(-2, 3): [fill(w, P(x * 88, 505 - 5 * x * x - 30 * abs(z) ** 1.4, -20 + 92 * z), P(0, 1, 0.42 * z), X, (84, 20, 86), W.BLUE if (x + z) % 2 else CITY, "a horse for the king", 446, 1130) for z in (-2, -1, 0, 1, 2) if x * x + z * z > 1]
     for n in range(17):                                                       # and he got smaller, and there was a palace, and it was not his
         a = n * W.GOLDEN; r = 520 * math.sqrt((n + 0.5) / 17); c = P(math.cos(a) * r, -960 + 0.0002 * r * r * 0, math.sin(a) * r * 0.9 - 60); c = c * min(1, 1060 / np.linalg.norm(c)); H = 60 + 90 * ((n * 0.7549) % 1); R = 40 + 20 * ((n * 0.618) % 1)
-        [fill(w, c + UP * (H * (h + 0.5) / 2) + P(dx, 0, dz) * R, P(dx, 0, dz), UP, (R * 1.8, 15, H / 2 * 0.93), W.BLUE if (h + n) % 3 == 0 else CITY, "a palace, and it was not his", 446, 1130) for h in range(2) for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))]
-        ball(c + UP * (H + 10), (R, R * 1.15, R), BRASS if n % 3 == 0 else CITY, "a palace, and it was not his", 24, 12, lambda q: W.BLUE if q[1] > 0.85 else BRASS if n % 3 == 0 else CITY, lambda q: q[1] > -0.2); rod(c + UP * (H + R * 1.15 + 10), c + UP * (H + R * 1.15 + 50), 11, BRASS, "a palace, and it was not his", 36)
-    for i in range(110): a = i * W.GOLDEN; r = 600 * math.sqrt((i + 0.5) / 110); p = P(math.cos(a) * r, -985 + 0.00005 * r * r, math.sin(a) * r * 0.9 - 40); fill(w, p, UP, X, (84, 16, 84), W.BLUE if i % 3 == 0 else CITY, "they all watched and he got smaller", 446, 1130) if np.linalg.norm(p) < 1118 else None
+        [fill(w, c + UP * (H * (h + 0.5) / 2) + P(dx, 0, dz) * R, P(dx, 0, dz), UP, (R * 1.8, 28, H / 2 * 0.93), W.BLUE if (h + n) % 3 == 0 else CITY, "a palace, and it was not his", 446, 1130) for h in range(2) for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+        ball(c + UP * (H + 10), (R, R * 1.15, R), BRASS if n % 3 else CITY, "a palace, and it was not his", 24, 12, lambda q: W.BLUE if q[1] > 0.85 else BRASS if n % 3 else CITY, lambda q: q[1] > -0.2); rod(c + UP * (H + R * 1.15 + 10), c + UP * (H + R * 1.15 + 50), 11, BRASS, "a palace, and it was not his", 36)
+    for i in range(110): a = i * W.GOLDEN; r = 600 * math.sqrt((i + 0.5) / 110); p = P(math.cos(a) * r, -985 + 0.00005 * r * r, math.sin(a) * r * 0.9 - 40); fill(w, p, UP, X, (84, 26, 84), W.BLUE if i % 3 == 0 else CITY, "they all watched and he got smaller", 446, 1130) if np.linalg.norm(p) < 1118 else None
     for n, (cx, cy, cz) in enumerate(((-700, -330, -560), (760, -60, -560), (-560, 560, -520))): [ball(P(cx + 70 * q, cy + 20 * math.sin(q * 2), cz), 52 - 9 * abs(q), W.BLUE, "up there it was cold", 26, 12) for q in (-2, -1, 0, 1, 2) if np.linalg.norm(P(cx + 70 * q, cy, cz)) > 520]
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])

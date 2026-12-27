@@ -74,3 +74,7 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   the dragon looks away from everybody.
 - **Three of the same animal side by side need a team each, or two at least.** The troika in `theyareallverygoodworkers` was one
   teal lump. With the middle horse teal and the outer two purple you can count them, and the floor under them goes pale.
+- **Two arms that go round the core are the quickest way to say that somebody wants it.** The Miser is a hat, a long nose and two arms
+  round a box, and he reads from every side; two raised fingers with the core between them are a wall with a hole in it (Pyramus).
+- **Lay a wall or an arch before the bricks that cross it, and keep a fire low in front.** Fortunato's arch was clipped away whole by
+  its own bricks, and the Snow Maiden stood behind flames until the front ones came down to her knees.

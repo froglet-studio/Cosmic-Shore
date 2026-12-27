@@ -129,7 +129,7 @@ def tube(w, pts, radii, dom, part, n=12, step=46.0, bands=None):
         for e in range(n):
             g = math.tau * (e + 0.5 * (k % 2)) / n
             o = x * math.cos(g) + y * math.sin(g)
-            fill(w, p + o * r, o, ax, (math.tau * r / n * 0.88, 16, L[-1] / m * 0.88), dom if bands is None else bands(u, e), part, 448.0, 1150.0)
+            fill(w, p + o * r, o, ax, (math.tau * r / n * 0.88, 16, L[-1] / m * 0.88), dom if bands is None else bands(u / (len(P) - 1), e), part, 448.0, 1150.0)
 
 
 def sit(w, c, f, dom, k, arms, part, face=True):
@@ -183,7 +183,7 @@ def build(w):
     tube(w, path, rad, SCALE, "there was so much of it", 17, 58, lambda t, k: W.BLUE if k % 4 == 0 else SCALE)
     for m in range(26):                                                       # and it was going over him
         t = m / 25 * (len(path) - 1.001); i = int(t); u = t - i; p = path[i] * (1 - u) + path[i + 1] * u; R = rad[i] * (1 - u) + rad[i + 1] * u; v = W.unit(p * P(1, 1, 0.3)); d = W.unit(path[i + 1] - path[i]); [fill(w, p + v * (R + 26 + 38 * q), np.cross(v, d), v, (60 - 24 * q, 20, 40), GOLD if q else W.BLUE, "and it was going over him", 446, 1130) for q in range(2) if np.linalg.norm(p + v * (R + 60)) < 1110]
-        if 7 < m < 21: [fill(w, p - v * (R - 8 + 10) , -v, d, (150 - 34 * q, 20, 24), GOLD, "you could hear a heart", 446, 1130) for q in (0,)]
+        if 7 < m < 21: [fill(w, p - v * (R - 8 + 10) , -v, d, (150 - 34 * q, 34, 40), GOLD, "you could hear a heart", 446, 1130) for q in (0,)]
     hd = P(440, -560, -760); f = W.unit(P(-0.75, -0.35, -0.35)); s = W.unit(np.cross(UP, f)); u = np.cross(f, s)      # every morning he goes for a drink
     ball(hd, (108, 88, 104), SCALE, "he goes for a drink", 40, 15); tube(w, [hd + f * 70, hd + f * 170, hd + f * 260], [78, 60, 46], SCALE, "he goes for a drink", 11, 42, lambda t, k: W.BLUE if k == 2 else SCALE)
     for g in (-1, 1): fill(w, hd + s * g * 74 + u * 62 + f * 40, s * g + u * 0.4 + f * 0.4, f, (38, 24, 46), GOLD, "he goes for a drink", 446, 1130); tube(w, [hd + s * g * 60 + u * 70 - f * 40, hd + s * g * 110 + u * 160 - f * 120, hd + s * g * 100 + u * 250 - f * 130], [28, 20, 11], GOLD, "he goes for a drink", 6, 40, lambda t, k: W.BLUE if k % 2 else GOLD); [fill(w, hd + f * (150 + 34 * q) + s * g * 52 - u * 44, s * g, u, (15, 13, 36), W.BLUE, "he goes for a drink", 446, 1130) for q in range(4)]
@@ -194,10 +194,10 @@ def build(w):
         for z in range(-11, 9):
             p = P(x * 78, gy(x * 78, z * 78), z * 78)
             if any(math.hypot(p[0] - a, p[2] - b) < R for a, b, R in pits) or np.linalg.norm(p) > 1108: continue
-            fill(w, p, P(0.2 * math.sin(x * 2 + z), 1, 0.2 * math.cos(z * 3 + x)), X, (74, 26, 74), W.BLUE if (x * 2 + z * 3) % 9 == 0 else GROUND, "there was a groove", 446, 1130)
+            fill(w, p, P(0.2 * math.sin(x * 2 + z), 1, 0.2 * math.cos(z * 3 + x)), X, (74, 13, 74), W.BLUE if (x * 2 + z * 3) % 9 == 0 else GROUND, "there was a groove", 446, 1130)
     for a, b, R in pits: k = round(math.tau * R / 52); [fill(w, P(a + math.cos(q) * R, gy(a, b) + 14 - 58 * h, b + math.sin(q) * R), P(-math.cos(q), 0.6 if h == 0 else 0, -math.sin(q)), UP, (48, 20, 54), W.BLUE if h == 0 else GROUND, "you get in the hole", 446, 1130) for h in range(3) for q in [math.tau * z / k for z in range(k)]]
     c = P(0, -960, -440); k0 = 2.0; man(w, c, UP, P(0.1, 0, -1), GOLD, k0, ((0.35, 1.35), (0.35, 1.35)), 0.3, part="the third one went through the anvil"); sw = c + P(0, 420, -60); d = W.unit(P(0, 1, 0.10)); [fill(w, sw + X * 38 * q, -Z, X, (24, 24, 35), W.BLUE, "the third one went through the anvil", 446, 1130) for q in (-2, -1, 0, 1, 2)]; [fill(w, sw + d * (30 + 50 * m), -Z, d, (38 - 5 * max(0, m - 1) * 1.5, 15, 47), GOLD if m % 2 else W.BLUE, "the third one went through the anvil", 446, 1130) for m in range(5) if np.linalg.norm(sw + d * (30 + 50 * m)) > 452]
-    for i in range(150): a = i * W.GOLDEN; r = 330 * math.sqrt((i + 0.5) / 150); p = P(-430 + math.cos(a) * r * 1.2, gy(-430, 330) + 40 + 230 * (1 - r / 330), 430 + math.sin(a) * r * 0.9); fill(w, p, P(math.cos(a) * 0.6 + 0.4 * math.sin(i * 3), 1, math.sin(a) * 0.6 + 0.4 * math.cos(i * 2)), P(math.cos(i), 0, math.sin(i)), (46, 16, 46), W.BLUE if i % 7 == 0 else GOLD, "his dad got a lot of gold", 446, 1130) if np.linalg.norm(p) < 1100 else None
+    for i in range(150): a = i * W.GOLDEN; r = 330 * math.sqrt((i + 0.5) / 150); p = P(-430 + math.cos(a) * r * 1.2, gy(-430, 330) + 40 + 230 * (1 - r / 330), 430 + math.sin(a) * r * 0.9); fill(w, p, P(math.cos(a) * 0.6 + 0.4 * math.sin(i * 3), 1, math.sin(a) * 0.6 + 0.4 * math.cos(i * 2)), P(math.cos(i), 0, math.sin(i)), (46, 26, 46), W.BLUE if i % 7 == 0 else GOLD, "his dad got a lot of gold", 446, 1130) if np.linalg.norm(p) < 1100 else None
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "the third one went through the anvil", "he goes for a drink", "limb", "and it was going over him", "you could hear a heart", "his dad got a lot of gold")
