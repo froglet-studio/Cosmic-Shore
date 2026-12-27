@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went Up for a Thursday Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went Up for a Thursday
+  Description: Every day that is finished with goes up the ladder. They are stacked with the string still on. The Mondays are at the back. Somebody has gone up to look for a Thursday in June and has been up there since.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 935d67c0c9839eec02aa69aa993ac5a6, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 191118c4ecc75aaa4e193aeefd09d2a8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4a53d3380febe6ae892670067898ef3a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12600
+    RestlessExit: 12400
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 243636200
+    RestlessExitVolume: 243633000
+    FrenzyEnterVolume: 243683600
+    FrenzyExitVolume: 243674000

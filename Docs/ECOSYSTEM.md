@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Up a Bit From the Doorstep, It Is Only Another Four Hundred, Whose Is the Red One, There Is a Gap by the Bins, It Goes Up Here, He Went Up for a Thursday** (2026-12-25), six cells:
+
+- **It Is Up a Bit From the Doorstep**: They built it when the clouds were low and then the clouds went up. The front doors are at the bottom. You go home with a rope. Everybody downstairs has learned to walk with an umbrella up.
+- **It Is Only Another Four Hundred**: The promenade goes round and round and down and down. There is an ice cream van on each bend. By the time you get to the sea it is time to go home. They have all got very good legs.
+- **Whose Is the Red One**: It was a nice day and everybody had the same idea. Now there is one string, and it goes right round the sky, and nobody can go home for tea until somebody finds the end.
+- **There Is a Gap by the Bins**: It wants clipping twice a year. There is a man up the ladder doing a peacock. One or two always get out, by the gap, and you see them go.
+- **It Goes Up Here**: The tune is a road, and it goes up at the good bit. He is on his way home and he does not know that anybody lives in it. When he gets to his gate he stops, so they have learned to hold on to something.
+- **He Went Up for a Thursday**: Every day that is finished with goes up the ladder. They are stacked with the string still on. The Mondays are at the back. Somebody has gone up to look for a Thursday in June and has been up there since.
+
 **Everybody Move Along a Bit, It Comes Out in the Wash, That Is Morning, It Has Never Been This High, Stand Anywhere You Like, It Will Find You, He Is Mowing Again, You Are Not On Until Half Past** (2026-12-25), six cells:
 
 - **Everybody Move Along a Bit**: The street gets a bit longer each time he breathes. The houses are on the inside of the skin. They have moved the bus stop twice. Nobody is allowed a cactus.

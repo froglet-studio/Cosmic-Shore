@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Up a Bit From the Doorstep, It Is Only Another Four Hundred, Whose Is the Red One, There Is a Gap by the Bins, It Goes Up Here, He Went Up for a Thursday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Up a Bit From the Doorstep, It Is Only Another Four Hundred, Whose Is the Red One, There Is a Gap by the Bins, It Goes Up Here, He Went Up for a Thursday". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Up a Bit From the Doorstep**: Between the two streets, over the hats and under the doorsteps, and look up before you stop anywhere.
+2. **It Is Only Another Four Hundred**: Down the middle of the prom, round and round, and save some puff for coming back up.
+3. **Whose Is the Red One**: Over and under the string wherever it goes, and if you find an end shout.
+4. **There Is a Gap by the Bins**: Round the inside between the stars and the leaves, and if one goes for the gap just let it.
+5. **It Goes Up Here**: Along the tune from where it comes out to where it goes in, and hold on to something near the end.
+6. **He Went Up for a Thursday**: Round under the rafters past all the Mondays, and do not undo any string.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Everybody Move Along a Bit, It Comes Out in the Wash, That Is Morning, It Has Never Been This High, Stand Anywhere You Like, It Will Find You, He Is Mowing Again, You Are Not On Until Half Past (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Everybody Move Along a Bit, It Comes Out in the Wash, That Is Morning, It Has Never Been This High, Stand Anywhere You Like, It Will Find You, He Is Mowing Again, You Are Not On Until Half Past". Never run in Unity. Toy Box, Cell Selector.
