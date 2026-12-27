@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Built a Ballroom and He Did Not Ask Anybody to Come Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Built a Ballroom and He Did Not Ask Anybody to Come
+  Description: He was a duke, and he had got a very big house, and he lived in five of the rooms, and they were all pink. And there was nothing in them, there was only a toilet in the corner. And he did not like it if you looked at him. So he had a tunnel dug, and it went from the house to the station, and it was wide enough for two carriages, and it had got skylights in it, and he went along it with the blinds down. And they put the carriage on the train and he was still in it. And then he had some more done. He had a library, and it was under the ground. And he had a ballroom, and it was the biggest one in the country, and it was pink as well, and you came down to it in a lift. And there were two thousand people dancing in it, only there were not, he had not asked anybody. And he had fifteen hundred men digging. And every one of them got an umbrella and a donkey. And he had a letter box in his door, and you put it through and he put it back. And there was always a chicken roasting, all day and all night, in case he wanted a bit, and it came down on a little railway. And if you met him in the garden you had to pretend that he was a tree. And he had three coats on, and a very tall hat, and an umbrella to go behind. And when he was gone they opened the door and they all looked at the ballroom. And they said, it is ever so nice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: 386f0b31224988a25262d670cb478091, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7359b746e9477776b014c0b20fcd2ae3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d571b90c0a79cb651c556b8fed29c1fb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 62924200
+    RestlessExitVolume: 62921000
+    FrenzyEnterVolume: 62970600
+    FrenzyExitVolume: 62961000
