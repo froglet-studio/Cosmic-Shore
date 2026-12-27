@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 That Is the Fourth Glass of Water, You Said That You Would Look, It Has Been Running Since the Mountains, It Will Have to Go Round the Camel, You Are Mostly Leg, You Will Be Sleeping on That (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "That Is the Fourth Glass of Water, You Said That You Would Look, It Has Been Running Since the Mountains, It Will Have to Go Round the Camel, You Are Mostly Leg, You Will Be Sleeping on That". Never run in Unity. Toy Box, Cell Selector.
+
+1. **That Is the Fourth Glass of Water**: Go up the stairs with it, keep to the banister, and turn round on the landing.
+2. **You Said That You Would Look**: Go round the chair and look at both ends of the cloud. Mind the boots.
+3. **It Has Been Running Since the Mountains**: Follow it down from the hills, fly over it quietly, and see who is waiting further on.
+4. **It Will Have to Go Round the Camel**: Fly along under the roll that has not been let go yet, and then round the camel. Everybody else has to.
+5. **You Are Mostly Leg**: Dive through the sea, go down between the legs, and come up past the pins.
+6. **You Will Be Sleeping on That**: Fly low over the blanket between the crumbs, and go round the end of the bed.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Who Was the Trawler, Is Anybody Sitting There, Yours, Could You Do the Quiet One, I Have Just Done That Bit, It Said Something About Soup (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Who Was the Trawler, Is Anybody Sitting There, Yours, Could You Do the Quiet One, I Have Just Done That Bit, It Said Something About Soup". Never run in Unity. Toy Box, Cell Selector.

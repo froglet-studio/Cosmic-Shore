@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**That Is the Fourth Glass of Water, You Said That You Would Look, It Has Been Running Since the Mountains, It Will Have to Go Round the Camel, You Are Mostly Leg, You Will Be Sleeping on That** (2026-12-25), six cells:
+
+- **That Is the Fourth Glass of Water**: The tide has come up the stairs again in the night. It would like a glass of water. The moon has got up and is standing on the landing in its dressing gown. That is the fourth glass of water, it says.
+- **You Said That You Would Look**: There was a cloud on that chair. The mountain did not look. You said that you would look, says the rest of the cloud, which is coming out at both sides.
+- **It Has Been Running Since the Mountains**: The river has stopped for a minute. It has lain down on the grass with its hat over its face and its shoes off. It has been running since the mountains.
+- **It Will Have to Go Round the Camel**: They have come to fit the desert. It is the right size and it goes nicely into the corners. But there is a camel standing there and it will not move. It will have to go round the camel.
+- **You Are Mostly Leg**: The iceberg is having trousers made. The tailor started at the top and thought that it would be quick. You are mostly leg, says the tailor, from under the water.
+- **You Will Be Sleeping on That**: The hill has had its supper in bed. The crumbs have gone everywhere and they have all come on. You will be sleeping on that, says the moon.
+
 **Who Was the Trawler, Is Anybody Sitting There, Yours, Could You Do the Quiet One, I Have Just Done That Bit, It Said Something About Soup** (2026-12-25), six cells:
 
 - **Who Was the Trawler**: The iceberg has got five of them up one arm and it is coming out through the swing doors. Who was the trawler, it says. Nobody has moved. It is leaving a puddle at every table.
