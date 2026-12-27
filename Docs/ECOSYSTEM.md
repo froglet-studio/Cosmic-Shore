@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Do Not Mix Up the Feet, There Is Room for One More on the Handlebars, It Was Here Before the Road Was, The Sea Went Out and Did Not Say When, Nobody Is to Splash the King, They Did Not Bring Any Paint** (2026-12-25), six cells:
+
+- **Do Not Mix Up the Feet**: The biggest coloured window in the country being taken out one piece at a time and handed down ladders in baskets, with half of it already sky.
+- **There Is Room for One More on the Handlebars**: One ordinary motorbike with forty people on it in a pyramid, going round a parade square in front of a king.
+- **It Was Here Before the Road Was**: An oak tree as big as a church going down the street standing up in a box on wheels, with its rooks still in it and the whole town out on the steps.
+- **The Sea Went Out and Did Not Say When**: Fishing boats standing in a line in the desert where their harbour used to be, with camels asleep in the shade of them and dunes all round.
+- **Nobody Is to Splash the King**: A procession of long gold boats going down a river in rows round the world, with a swan's neck as high as a house on the king's, and every oar held up out of the water.
+- **They Did Not Bring Any Paint**: The dirty wall of a dam with a picture of a horse on it as high as a cathedral, made by four people on ropes who are only washing some of the dirt off.
+
 **The Driver Had to Decide Quite Quickly, He Has Not Been Down Since Breakfast, All Eleven of Them at Once, in Different Keys, You Can Smell It Before You Can See It, We Have Told It to Go and Do It Next Door, There Are Four Miles of Beds and One Lamp** (2026-12-25), six cells:
 
 - **The Driver Had to Decide Quite Quickly**: A red bus with two floors in the middle of the air, jumping the gap in a great bridge that has started to open with a ship waiting underneath.

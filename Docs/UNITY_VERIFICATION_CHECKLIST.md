@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Do Not Mix Up the Feet, There Is Room for One More on the Handlebars, It Was Here Before the Road Was, The Sea Went Out and Did Not Say When, Nobody Is to Splash the King, They Did Not Bring Any Paint (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Mix Up the Feet, There Is Room for One More on the Handlebars, It Was Here Before the Road Was, The Sea Went Out and Did Not Say When, Nobody Is to Splash the King, They Did Not Bring Any Paint". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Mix Up the Feet**: Fly down the church towards the window and out through the half that is gone.
+2. **There Is Room for One More on the Handlebars**: Circle the pyramid as it goes, climbing row by row to the very small one with the flag.
+3. **It Was Here Before the Road Was**: Fly in under the branches from the front, and up through the top among the rooks.
+4. **The Sea Went Out and Did Not Say When**: Fly down the line between the hulls, then out over the dunes to the boats that did not make it back.
+5. **Nobody Is to Splash the King**: Go up the river between two rows of oars to the swan, and round her neck.
+6. **They Did Not Bring Any Paint**: Look at it from the cafe across the bridge, then go right up close, where it stops being a horse.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 The Driver Had to Decide Quite Quickly, He Has Not Been Down Since Breakfast, All Eleven of Them at Once, in Different Keys, You Can Smell It Before You Can See It, We Have Told It to Go and Do It Next Door, There Are Four Miles of Beds and One Lamp (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Driver Had to Decide Quite Quickly, He Has Not Been Down Since Breakfast, All Eleven of Them at Once, in Different Keys, You Can Smell It Before You Can See It, We Have Told It to Go and Do It Next Door, There Are Four Miles of Beds and One Lamp". Never run in Unity. Toy Box, Cell Selector.
