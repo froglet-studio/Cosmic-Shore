@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Put a Wet Scarf Over Your Mouth, It Is Only Chalk, Everybody Out, Everybody In Again, There Is Nobody Up There, It Is Only Balloons, Sit Down Wherever There Is a Space, The Grapes Get to Ride** (2026-12-25), six cells:
+
+- **Put a Wet Scarf Over Your Mouth**: The inside of a volcano at night, with cyan flames standing all the way round a hot lake and smoke going up. People carry orange lumps of sulphur up a path of steps, in two baskets on a stick, over the rim and down the other side
+- **It Is Only Chalk**: A hole in the pavement that goes down in rings for a mile, with a bridge and two waterfalls in it, and it was all done in chalk. The artist is still on her knees with her box of chalks, a crowd is walking round the edge, and a dog will not go near it. There are seven more pictures of holes further on
+- **Everybody Out, Everybody In Again**: A canoe race over a wide river full of broken ice. Where there is water they paddle, and where there is ice they all jump out and run with the boat. A steam ferry is stuck in the middle with everybody on it cheering, and there are flags along both banks
+- **There Is Nobody Up There, It Is Only Balloons**: A city in the dark under fat balloons with fins, each held by a steel wire to a lorry in the street. Searchlights stand between the roofs, and one balloon has got away and is trailing its wire over the park
+- **Sit Down Wherever There Is a Space**: A kitchen that gives a hot dinner to a hundred thousand people a day for nothing. There are pots of lentils that you could park a car in, a hill of flour, a machine that throws out flat round bread, and people sitting on the floor in long rows
+- **The Grapes Get to Ride**: A river gorge that is all orange walls, one above the other, with a row of cyan vines on each. Little engines on one rail pull carts of purple grapes straight up the side, and boats wait on the river with barrels
+
 **It Is One of These, Take the Tub and Come Straight Home, They Walk Down So That It Comes Up** (2026-12-25), three cells:
 
 - **It Is One of These**: A street corner where every wire in the city goes through the same pole, in a knot bigger than the houses. The wires run away from it down nine streets in orange, purple and cyan, and somebody is up a ladder with a very long list, looking for the one that has stopped working

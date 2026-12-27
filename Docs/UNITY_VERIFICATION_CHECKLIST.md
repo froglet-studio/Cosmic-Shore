@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Put a Wet Scarf Over Your Mouth, It Is Only Chalk, Everybody Out, Everybody In Again, There Is Nobody Up There, It Is Only Balloons, Sit Down Wherever There Is a Space, The Grapes Get to Ride (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Put a Wet Scarf Over Your Mouth, It Is Only Chalk, Everybody Out, Everybody In Again, There Is Nobody Up There, It Is Only Balloons, Sit Down Wherever There Is a Space, The Grapes Get to Ride". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Put a Wet Scarf Over Your Mouth**: Fly in over the rim, down the path past the baskets, and between the flames along the edge of the lake
+2. **It Is Only Chalk**: Fly up the street to the two orange feet where you are meant to stand, and then go straight in, because one of them has turned out to be real
+3. **Everybody Out, Everybody In Again**: Fly over the ice between the boats, round the ferry, and up the bank under the flags
+4. **There Is Nobody Up There, It Is Only Balloons**: Fly in and out of the wires over the roofs, right round the biggest balloon, and then after the one that got away
+5. **Sit Down Wherever There Is a Space**: Fly over the pots through the steam, along the rows in the hall, and through the washing up
+6. **The Grapes Get to Ride**: Fly along the river, then up the rail between the rows behind the little train to the house at the top
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is One of These, Take the Tub and Come Straight Home, They Walk Down So That It Comes Up (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is One of These, Take the Tub and Come Straight Home, They Walk Down So That It Comes Up". Never run in Unity. Toy Box, Cell Selector.
