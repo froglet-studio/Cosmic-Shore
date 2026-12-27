@@ -65,6 +65,31 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Twenty more caves, from Keys, Money, Glasses to One of Them Has Come Down (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **Keys, Money, Glasses**: what is he looking for, and how many times has he looked?
+2. **It Is Still Too Hot**: what are the boats sailing on, and why is there a wind?
+3. **No, You Hang Up**: who is still on the line, and who cannot go home?
+4. **I Loosened It for You**: what will not open, and who has had a go?
+5. **Well, I Would Not Start from Here**: what have they all driven past?
+6. **It Was Working a Minute Ago**: what were they trying to do, and what is on every pen?
+7. **Do You Want the Receipt**: what is coming out of the machine, and where does it stop?
+8. **It Is Always on Two**: what has got to come off, quick or slow?
+9. **She Has Just Said His One**: what are they throwing, and what must you say?
+10. **He Has Pressed It as Well**: what does the button say, and who has pressed it?
+11. **There Is One More in There**: what is being flattened, and is there any in it?
+12. **I Was Watching That**: who is watching the television?
+13. **He Only Put Them In for a Minute**: what is the core, and what are the scouts for?
+14. **His Hand Knows It**: what does his hand know that he does not?
+15. **Whoever Had My Yoghurt**: what was taken, and who has written about it?
+16. **They Went for the Same One**: what are the two hands holding?
+17. **Now It Goes the Other Way**: what is wrong with the table, and what is under the leg?
+18. **It Only Does It When You Are Lying Down**: what are they all waiting for?
+19. **They Were Tied When He Left the House**: who undoes it, and when?
+20. **One of Them Has Come Down**: what has come down, and why can he not touch it?
+
 ### 🔴 Twenty-two more caves, from He Said Nine Minutes to It Is Full of Bags (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and

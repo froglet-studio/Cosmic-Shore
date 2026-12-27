@@ -47,3 +47,5 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 
 - **A handle or an arm that goes sideways** must show its broad face: give `w.plate` the normal Z, not the cross of its own direction with Z, or the pilot sees a line.
 - **An arrow head that touches its shaft loses its tip**, because the later prism yields. Stop the shaft short and draw the tip first.
+
+- **The three teams must come out within about five in a hundred of each other**, whatever the picture wants. Move one large plain surface (a floor, one wall stripe, a roof) to the lightest team. Never trim the picture to get there.
