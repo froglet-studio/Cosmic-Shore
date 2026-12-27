@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They All Tied a Pillow on Their Head and They Went Outside Cell Config
+  m_EditorClassIdentifier:
+  CellName: They All Tied a Pillow on Their Head and They Went Outside
+  Description: He was very clever, and he had written thirty seven books about everything, and he was in charge of the boats. And his sister came in and she said, there is a funny cloud. And it was like a tree. It went right up, and then it had branches. And he asked for his shoes. And he said to the boy, do you want to come. And the boy said, no thank you, I have got my homework. So he went. And everybody else was coming the other way. And there were hot stones coming down on the boat, and the man who was steering said that they should go back. And he said, no, keep going. And he had somebody next to him and he told him what it all looked like, and he wrote it down. And he got there, and his friend was in a terrible state. So he gave him a hug, and he said that he would like a bath. And then he had his dinner, and he was very jolly, and then he had a sleep, and you could hear him through the door, he had a big snore. And the stones were getting deep, and they had to go and wake him up. And they had a talk about it, and they all got a pillow, and they tied it on their head with a bit of string. And they went out. And it was day time, and it was the darkest night there ever was. And the boy did his homework. And then he wrote it all down, and that is how we know about the pillows.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 365a80b0e4bc914e3f4efcbfaae85a90, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c2d7613d950558624153e8a5f186705, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: ea5559ef44706edfaebd00dbf295f6d9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 16f40503696443359024e345f1359aec, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a4de5695199ba95b561aea9ea4bf39f1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 12200
+    FrenzyExit: 11600
+    RestlessEnterVolume: 35314200
+    RestlessExitVolume: 35311000
+    FrenzyEnterVolume: 35361600
+    FrenzyExitVolume: 35352000

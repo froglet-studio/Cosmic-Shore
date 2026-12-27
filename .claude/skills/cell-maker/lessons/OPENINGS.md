@@ -96,3 +96,7 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A fall of three hundred loose things needs a frame** (`hehadlettheceilingdownonthem`, rose petals). Two tall columns at the sides, open panels above, a deep drift below,
   and nothing at all within 330 of the line to the core. One team and a pale tip for every petal, or it is confetti.
 - **A broken window reads by its leading** (`hehadonlywantedthenoisetostop`). Lay the diamonds, leave them out near the core with a ragged edge, point the splinters inwards, and bring one arm through the hole.
+- **Bars or stems in front**: leave a gap of about 500 in the middle, stand them nearly straight, and give the floor other
+  teams than the bars. Nine wavy ones at even steps were a tangle (`itwasthepatternthatdidit`).
+- **Things that stand on a road round the core** need another team than the wall behind them, not only than the road
+  (`hehadgotridofthebitaboutthetea`).

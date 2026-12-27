@@ -55,3 +55,10 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **The core as a face under a load** (`itwasalittlebitmoreeachday`, a man with a bull on his shoulders). Pale eyes 450 in front of the middle, a beard below, a wreath above,
   then shoulders under the core and the load as an arch over it, its legs hanging down where the hands hold them. All of it is in the first view.
 - **A round person is a hollow ball with jointed arms** (`hisworkshadrundown`, `ithadhadhalfoftheladder`). One arm up and one down says who it is before the face does; the head may be small, a hat brim makes up for it.
+- **An animal that stands over the core** reads better than one beside it: the back along the top at about 600, four legs
+  down at x of plus and minus 500, the head turned back to look (`theywereinabasketandtheywerecold`). A long animal
+  across the front below the core does it too (`shehadthesamefaceasthepicture`).
+- **A pair facing each other over the core**, like the two beasts on a coat of arms, is read at once and leaves the core
+  clear (`theyhadalllearneditatparties`). Give the coat of each a second team so that the legs do not melt into it.
+- **A ring of faces**: one team for every skin and one other for all the hair, heads of 110 or more, arms low. With mixed
+  colours or heads of 90 they turned to lumps (`hehadonlygoneforthewater`).
