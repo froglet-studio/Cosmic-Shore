@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Left a Ring, So That Is Where the Other Comet Went, It Is Whatever Time You Like, We Find That It Was Behind a Cloud, We Only Had a Bit Left, Just the One Step, Then I Will See (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Left a Ring, So That Is Where the Other Comet Went, It Is Whatever Time You Like, We Find That It Was Behind a Cloud, We Only Had a Bit Left, Just the One Step, Then I Will See". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Left a Ring**: Fly in over the taps, along between its knees, round the duck, and down past the men with the towel.
+2. **So That Is Where the Other Comet Went**: Fly in along between the joists, over the stars that rolled, through the lines of light, and round the nest.
+3. **It Is Whatever Time You Like**: Fly along the beach between its legs, up round the face, over the bells on their donkeys, and through the hole where it was.
+4. **We Find That It Was Behind a Cloud**: Fly in past the box with the lamp, along the row of moons, and up in front of the comet.
+5. **We Only Had a Bit Left**: Fly in under the bell, along between the rolls, down round the barrel, and out after the sacks with the hole in.
+6. **Just the One Step, Then I Will See**: Fly up the middle of the part that is still trying, round the landing where it is sitting, and down past the basket.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Got Its Mouth Open Again, Which One Is the Plough, Which One Did You Want, It Said Ten Past, You Are Not Going Out on Just a Star, I Will Know It When I See It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Got Its Mouth Open Again, Which One Is the Plough, Which One Did You Want, It Said Ten Past, You Are Not Going Out on Just a Star, I Will Know It When I See It". Never run in Unity. Toy Box, Cell Selector.

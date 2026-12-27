@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Left a Ring, So That Is Where the Other Comet Went, It Is Whatever Time You Like, We Find That It Was Behind a Cloud, We Only Had a Bit Left, Just the One Step, Then I Will See** (2026-12-25), six cells:
+
+- **It Has Left a Ring**: A desert has got into the bath, and it has never had one. They had to ask it to take its camels off first. All the dunes have gone flat and it can feel its toes, which it did not know it had. It wants to know what the duck is for. Eleven men are waiting with a towel.
+- **So That Is Where the Other Comet Went**: This is under the floor of the sky, where everything that was dropped has gone. The light comes down in lines through the cracks. There are stars that rolled, an angel's slipper, half a biscuit and a letter to a sailor. A thunderstorm has made its nest in here.
+- **It Is Whatever Time You Like**: The town clock has gone to the seaside for a week. It has rolled its trousers up and has its hands behind its head, so nobody at home knows when to have lunch. The bells are having a donkey ride. Back in the square there is a hole with some sky in it, and a man with a gong who is guessing.
+- **We Find That It Was Behind a Cloud**: Twelve moons are sitting in a row to decide who was meant to be shining last Thursday. One is not all there, it is only a quarter. The judge is an old comet who can only come every seventy six years and would like it done today. The lamp has been in the box all morning and keeps going out. A dog is a witness.
+- **We Only Had a Bit Left**: They ran out of dark in June, and this is the shop where you can get some more. It comes on a roll or in lumps, and there is a barrel that you do yourself with a jug. An owl has got a list. You carry it home in a sack that always leaks, and that is what evening is.
+- **Just the One Step, Then I Will See**: A staircase has had enough of going up. It got as far as the ninth floor and sat down on its own landing. The banister has gone off by itself and everybody above is being let down in a basket. The first floor has brought it a cushion, and an escalator has come to talk to it.
+
 **It Has Got Its Mouth Open Again, Which One Is the Plough, Which One Did You Want, It Said Ten Past, You Are Not Going Out on Just a Star, I Will Know It When I See It** (2026-12-25), six cells:
 
 - **It Has Got Its Mouth Open Again**: A mountain has a cold and has been going to sneeze since Tuesday. They have put a scarf round it that took nine villages' knitting. All the slates in the street have been tied down, and everybody is standing with one hand on their hat. A cable car has stopped half way, looking right up.
