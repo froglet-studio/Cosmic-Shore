@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, He Knows Where They Are and He Has Not Told His Wife to There Is No Soil and Nobody Has Dared to Bring It Up (2026-12-27, `claude/forest-cells-151`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{chanterellewood,papyruswood,sealettucewood,grevilleawood,henbanewood,gardeniawood,damsonwood,lordsandladieswood,zinniawood,peacelilywood,stonecropwood,seakalewood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Knows Where They Are and He Has Not Told His Wife: up the folds on the outside, go over the edge, and have a look down the trumpet.
+- [ ] It Grew Up to Be a Letter and Somebody Drew a Duck: in between the rays, once round the middle, and down along the strip to see who is last.
+- [ ] The Sea Does Do a Salad but It Comes Already Dressed: in between the green and the purple, up the inside of the frills, and out over the red.
+- [ ] It Has Got Forty Arms and It Has Only Got the One Bird: along inside of the arms, under the curls, and mind that you do not come out yellow.
+- [ ] The Woman at Number Nine Has Got a Broom and No Carpet: in along a vein to the dark in the middle, and come out low, by the pots, and leave the lids.
+- [ ] It Went to the Dance and It Was the Only One That Did: in under the lapel, round with the petals, and stay for the last one.
+- [ ] Nobody in This House Has Ever Asked for Damson Jam: up through the boughs where they hang the thickest, and come back down along the shelf, and take one, please.
+- [ ] They Were Told to Dress for Dinner and They Overdid It: round the outside where they shine, and then in between two of them, and do not lick anything.
+- [ ] First Prize Went to a Marrow That Had Not Even Tried: up the steps of it, one row at a time, and look as if you would have given it first.
+- [ ] It Has Lived in the Waiting Room and It Has Heard It All: in under the hand, once round the spike, and sit down, you are next.
+- [ ] It Does Not Eat Much and It Will Be No Trouble at All: in through the gap, go round the inside where it hangs, and come up slowly past the cat.
+- [ ] There Is No Soil and Nobody Has Dared to Bring It Up: in over the stones with your head down, go up inside of the leaves where there is no wind, and do not bring it up.
+
 ## 🔴 Twelve forests, It Only Says the One Thing but It Does Mean It to Stand on the Right, Please, and Mind Your Roots at the Top (2026-12-27, `claude/forest-cells-150`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{speedwellwood,woodruffwood,eyebrightwood,campionwood,wildservicewood,celandinewood,shepherdspursewood,birdcherrywood,rushlightwood,jackhedgewood,coleuswood,escalatorwood}.py`.
