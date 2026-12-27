@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, South Is the Warm One, Is It to He Is All of the Sad Ones (2026-12-27, `claude/forest-cells-141`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{flyingsouthwood,waterpolowood,skatingwood,curtaincallwood,gorsewood,funnymirrorswood,teakwood,surfwood,tapawood,soapberrywood,nipawood,ebonywood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] South Is the Warm One, Is It: with them, in the string, tuck in behind an elm where it is easy, right round the light, and flap, flap, and glide, and is it this one, is this the warm one.
+- [ ] Has Anybody Seen the Ball: along the top of the water, under the arms, right round the light, and here, here, to me, and look up.
+- [ ] It Is Perfectly Safe, It Is Only Creaking: out on to it, on the one leg, along the lines, right round the light, and left, and glide, and do not, do not, do not look down.
+- [ ] Go On Then, Just One More: in through the curtain, along the line, right round the light, and take their hand, and wait for it, all together, and down, and up, and go on then, just one more.
+- [ ] Very, Very Carefully: in along the hedge, in between the yellow and the sharp, right round the light, and through the gate, and shut your eyes, and very, very carefully.
+- [ ] Oh, I Say, Is That What I Look Like: round in front of them all, slowly, right round the light, and move an arm, and see who moves it back.
+- [ ] Mind Your Head, There Is Another One: in between the trunks, with one eye up, right round the light, and mind your head, and flump.
+- [ ] I Thought That You Said a Beech: in under the curl, all the way along the green, right round the light, and bend your knees, and do not look behind you.
+- [ ] Tonk, Tonk, Tonk, and Then Tonk: along it, over the pattern, right round the light and then a bit more, and in time, tonk, tonk, tonk, and then tonk.
+- [ ] Have You Done Behind Your Ears: in through the bubbles, over the tubs and round the taps, right round the light, and do your neck, and do behind your ears.
+- [ ] We Did Not Bother With the Trunk: in along the river, under the roof that is not a roof yet, right round the light, and shut your eyes, only to listen, and plop.
+- [ ] He Is All of the Sad Ones: along the tops of them, white, white, black, white, black, right round the light, and tread on a sad one, and wait for it to stop.
+
 ## 🔴 Twelve forests, We Are Gaining on Them to Are We There Yet, It Says That We Are Not (2026-12-27, `claude/forest-cells-140`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{dragonboatwood,monkeybarwood,watermillwood,hosewood,bucketwood,wattlewood,identitywood,paternosterwood,redbudwood,wheelbarrowracewood,oneumbrellawood,stagecoachwood}.py`.
