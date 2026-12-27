@@ -16740,6 +16740,21 @@ And ten more, from two storks saying hello to an aardwolf at a termite hill:
 
 They ask for a hello from somebody with no voice, a thief who works from underneath, a dog that can only see forwards, and a noise you can fly through the rings of.
 
+And ten more, from a sheep on its back to two horses scratching each other's:
+
+- **Could Somebody Give It a Push**: a sheep stuck on its back with its legs in the air and the core on its stomach.
+- **Keep Hold of the One in Front**: straight down on nine spiny lobsters walking round the core in a queue.
+- **They Do Everything Like That**: eighteen razorfish hanging head down in a ring round the core.
+- **It Has Done the Front Up Nicely**: a burrowing owl standing over the core outside its own front door, which it has decorated.
+- **What Have You Got for Them**: a macaque in somebody's glasses with its arms round the core.
+- **If It Fits**: straight down on a cat in a cardboard box, which it fills.
+- **Do You Mind**: a cat sitting round the core with one leg straight up, having a wash.
+- **It Came Over to Do It Next to You**: a dog shaking itself dry, and the water going off in a pinwheel.
+- **It Can Have That**: a gecko going round the core on a wall, and its tail, which is not on it any more.
+- **Now You Have to Do Mine**: two horses nose to tail over the core, scratching each other's backs with their teeth.
+
+They ask for an animal that is no good upside down, a queue with nobody at the front, a shopkeeper with one thing in the shop, and an animal that comes in two parts.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

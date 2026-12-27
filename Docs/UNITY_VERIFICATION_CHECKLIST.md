@@ -3641,6 +3641,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Could Somebody Give It a Push, Keep Hold of the One in Front, They Do Everything Like That, It Has Done the Front Up Nicely, What Have You Got for Them, If It Fits, Do You Mind, It Came Over to Do It Next to You, It Can Have That, Now You Have to Do Mine (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Could Somebody Give It a Push**: does it read as a sheep the wrong way up, and do you find the crow?
+2. **Keep Hold of the One in Front**: do they read as lobsters, and do you see the feelers on the tails?
+3. **They Do Everything Like That**: do they read as fish, or as posts?
+4. **It Has Done the Front Up Nicely**: does it read as an owl, and do you find the beetles?
+5. **What Have You Got for Them**: do you see the glasses?
+6. **If It Fits**: does it read as a cat in a box from above?
+7. **Do You Mind**: does it read as a cat washing, and do you see its tongue?
+8. **It Came Over to Do It Next to You**: does it read as a dog, and does the water look thrown?
+9. **It Can Have That**: do you see that the tail has come off?
+10. **Now You Have to Do Mine**: do they read as horses?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 They Do This Every Time He Comes In, Not Before It Gets Dark, It Did Say Something About Cats, That One Was There a Minute Ago, She Leans on Him on Purpose, He Has Had a Little Operation, All Ears and No Eyes to Speak Of, Saint Peter Has Got Pigeon on Him, It Does It With Its Tail, It Is a Hyena, but Do Not Say So (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
