@@ -5562,6 +5562,16 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 KangarooJoey, LionRock, CamelOasis, WhaleFluke, HippoEgret, FoxDive (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WhaleFluke**: fly under the flukes. Does the water streaming off them read as water?
+2. **HippoEgret**: fly into the open mouth. Is there room, and do the two pairs of tusks show?
+3. **FoxDive**: does the mouse in its tunnel read from 250 units, or does the block of snow look like a brick wall?
+4. **LionRock**: does the mane read as a mane, not as a sunflower, from above and from below?
+5. **KangarooJoey, CamelOasis**: does the small head in the pouch show, and does the pool read as water?
+
 ## 🔴 FrogOnPad, SalmonRun, FlamingoNest, KoalaFork, SlothBough, SquirrelOak, GiraffeAcacia, PenguinChick, OtterKelp, SwanCygnets, PandaBamboo, ElephantShower (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

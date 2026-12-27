@@ -9,6 +9,7 @@ import math
 import sys
 
 import fungi_figures
+import nursery_figures
 from flora_figure import TAU, Figure
 from holdfast_figures import NEAR, RIGHT, cloud, string
 from wild_figures import ROOM, UP
@@ -40,10 +41,7 @@ def shell(f, c, x, y, z, a, b, d, rows, m, part, thick=2.6, lo=0.0, hi=1.0, skip
 
 
 def lit(f):
-    """The limb from the crystal goes to the nearest prism that stands clear of its room."""
-    d = np.linalg.norm(np.array(f.c), axis=1)
-    d[d < 24.0] = 1e9
-    f.first[int(np.argmin(d))] = True
+    nursery_figures.lit(f, clear=24.0)
 
 
 def leafcutters():

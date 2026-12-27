@@ -39,11 +39,19 @@ def shell(f, c, x, y, z, a, b, d, rows, m, part, thick=2.6, lo=0.0, hi=1.0, skip
             f.plate(p, o, np.cross(o, w), (max(2.0, wide * 0.94), thick, math.pi * (hi - lo) / rows * math.hypot(a * u, b * s) * 0.94), part)
 
 
-def lit(f):
-    """The limb from the crystal goes to the nearest prism that stands clear of its room."""
-    d = np.linalg.norm(np.array(f.c), axis=1)
-    d[d < 34.0] = 1e9
-    f.first[int(np.argmin(d))] = True
+def lit(f, clear=34.0, roots=3, far=84.0):
+    """The limbs from the crystal: one to the nearest prism that stands clear of its room, and up to two more to others
+    well round from it. A scene with one root dies whole when a vessel hits that one prism; with three it loses a part."""
+    c = np.array(f.c)
+    d = np.linalg.norm(c, axis=1)
+    way = c / np.maximum(d, 1e-6)[:, None]
+    d[d < clear] = 1e9
+    for _ in range(roots):
+        i = int(np.argmin(d))
+        if d[i] > (far if any(f.first) else 1e8):
+            return
+        f.first[i] = True
+        d[way @ way[i] > 0.42] = 1e9                              # the next one at least 65 degrees round
 
 
 def tile_block(f, n, h, wide, y0, y1, dug, part, jitter=1.5, edge=4.0):
