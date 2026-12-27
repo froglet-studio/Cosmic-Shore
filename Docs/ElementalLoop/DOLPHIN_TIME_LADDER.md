@@ -178,4 +178,5 @@ I1, I2 and I4 are identical to the digit, so nothing but I3 moved. Before, I3 wa
 sits between I2 and the gauntlet. All 96 races finish in both runs; Medium's misses at I3 go from 9 to 4. The step is
 smaller than the 1.16-1.21x measured in the real game on 2026-11-17: since then the rings after a hairpin face the sling
 (2026-12-01), and the model has always read the real game low. `run.sh tests`: 157 passed, 0 failed (it includes the two
-tests this change edits). Not run in the Unity editor.
+tests this change edits). The Amoebius player build compiles the game's scripts with the change (0 errors). Not run in
+the Unity editor.
