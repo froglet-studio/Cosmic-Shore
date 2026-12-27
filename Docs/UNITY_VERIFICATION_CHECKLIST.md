@@ -44810,3 +44810,114 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **He Asked Them if He Could Tip a Bit Out First**: can you find the chicken?
 31. **Nobody Would Go Near Him Until the Bird Did**: can you see the raven?
 32. **He Said That She Could Ask Him Anything but That**: does the swan read as pulling the boat?
+
+## 🔴 Thirty-two more small worlds: tales, plays, operas and true stories (2026-12-27, `claude/small-worlds-52`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **It Is Meant to Be a Funny One**: does the face read as a clown?
+2. **Perhaps It Was a Different Tree**: can you find the boot?
+3. **He Said That He Had Given Them to Him**: do they read as candlesticks?
+4. **They Will Come When They Are Ready**: do they read as cats?
+5. **He Had Forgotten About His Legs**: can you see that his legs are bare?
+6. **The Fire Was Still Warm**: can you find the fire?
+7. **She Had a Feeling About the Bump**: does it read as a ship?
+8. **He Asked If They Could Swap Chairs**: can you count the cards?
+9. **It Was in the Wrong Bottle**: can you see both of them?
+10. **It Is Only Until the Clock Goes**: does it read as dancing?
+11. **The Clock Stopped at Eight Minutes to Four**: does it read as an engine coming at you?
+12. **It Was Only Him That Was Asleep**: can you see her breath?
+13. **He Is Not Going to Eat It Though**: is the dog looking at you?
+14. **He Could See the Whole of It Coming**: can you find Merlin?
+15. **The King Wanted Him to Stay In**: do they read as wings?
+16. **Everybody Has Given Them Ten**: does it read as finger nails?
+17. **They Would Have Been Good Ones as Well**: can you see the bat from the first view?
+18. **Hold Still and Keep Smoking**: does the ring read as a mirror?
+19. **It Was His Idea to Have a Ring**: can you find the rabbits?
+20. **They Did Not Bury People There**: does it read as a sack?
+21. **It Turned Out That It Was Noise**: can you see the teeth?
+22. **She Said That She Would Go Instead**: do the scales read as scales?
+23. **He Slept with It on the Chair**: does it read as a coat?
+24. **He Grew Her Next to the Purple One**: can you find her in the flowers?
+25. **He Only Pretended to Be Silly**: does the big flower read as a flower?
+26. **Neither of Them Wanted To**: can you see both pistols?
+27. **It Was Supposed to Be an Ace**: can you see which eye is shut?
+28. **Now Do It the Other Way Up**: can you tell which of them is upside down?
+29. **She Has Not Sat Down Since Yesterday**: can you find the ship?
+30. **Everybody Had Said How Good It Was**: does the core read as ice cream in a glass?
+31. **Next Door Does a Very Good Pie**: can you find the other chair?
+32. **He Only Wants the Ones Who Have Died**: can you count the horses?
+
+## 🔴 Thirty-two more small worlds: tales, plays, operas and true stories (2026-12-27, `claude/small-worlds-53`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **They Were All Holding Hands**: can you find her in the flames?
+2. **It Is Not Every Day You Get to Do One**: does it read as a fence being painted?
+3. **He Had Already Had His Dinner**: does it read as a mouth?
+4. **There Is Only One Brick Left to Do**: can you see how many rows of bricks are left?
+5. **It Was the Heap That Saved Them**: can you count the men in the air?
+6. **The Rats Were the Ones Who Did It**: does the blade read as swinging?
+7. **He Said the Water Was Quite Nice**: can you find him in the water?
+8. **The Reeds Have Been Saying Things**: do they read as ears?
+9. **Do Not Breathe on That One**: can you find the short one?
+10. **They Said That It Might Settle**: does it read as a pillow?
+11. **He Did Not Ask Where Down Was**: can you find both pegs?
+12. **He Did It in All of His Armour**: can you see that the bridge is going?
+13. **They Let Him Have It Every Time**: does it read as a uniform?
+14. **It Was Getting Heavy Anyway**: can you find the goose?
+15. **He Coughs When He Hears the Stairs**: does it read as a bed?
+16. **It Goes Brekekekex and Then Two More**: does the great frog read as a frog?
+17. **He Said That It Would Look Bad**: does it read as a horn?
+18. **It Stopped for a Lie Down**: can you see both hammers?
+19. **That Is Six and There Is One Left**: can you find both boys?
+20. **He Never Asked How Much of Him There Was**: does it read as a dragon going over you?
+21. **He Is Carrying Her in His Feet**: does it read as a hawk with a nut?
+22. **The Horse Knew and It Went Anyway**: does the horse read as a horse?
+23. **They Did Say Sorry When They Came Back**: does it read as a foot?
+24. **He Promised Not to Take It Off**: can you find the other garters?
+25. **They Are Not Allowed Past the Middle**: can you see who has got the tail?
+26. **That Is Another One for Number Nine**: does it read as a stork?
+27. **It Was a Very Good Song, Everybody Says So**: can you follow her hair all the way down?
+28. **He Said That He Was a Wall, and They Said Right**: does it read as two fingers?
+29. **You Could Have Just Said**: does it read as a hand in a fire?
+30. **He Would Like Somebody to Hang Everybody**: does he read as holding on to it?
+31. **She Said That They Were in the Dance**: can you count the spiders?
+32. **She Said That His Chin Was Like a Beak**: can you see his chin?
+
+## 🔴 Thirty-two more small worlds: fables, plays, ballets and true stories (2026-12-27, `claude/small-worlds-54`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Said That There Must Be One Somewhere**: does it read as an onion being peeled?
+2. **He Said That It Could Go Slower Than That**: can you see the ropes on it?
+3. **He Made a Hook Out of the Torch**: does it read as a raft?
+4. **It Was Butch Who Went Under the Fence**: can you find both pigs?
+5. **He Had Not Blown That Far Since He Was Young**: can you find the candle?
+6. **He Did Not Even Take His Feet Down**: can you find his feet?
+7. **He Was the Last One in the Basket**: does the pigeon read as a pigeon?
+8. **He Was Going to Be Late as Well**: does it read as a beetle on its back?
+9. **He Had His Own Front Door and a Man to Answer It**: does the head read as a horse?
+10. **He Said That It Was Not His Fault That She Was Pretty**: can you tell which of the two horses is Loki?
+11. **He Wore It Round His Neck Like a Collar**: does it read as wearing the millstone?
+12. **They Asked for Two Thousand and Then for Fifteen Hundred**: can you find both kidnappers?
+13. **He Was Not to Comb His Hair for Seven Years**: does he read as a man in a skin?
+14. **She Asked Him Whether It Went Over or Under the Heel**: does it read as a shadow being sewn on?
+15. **She Said the Same as You Like Meat Likes Salt**: does it read as somebody in a hood?
+16. **They Said That He Must Not Move Any of His Arms**: does it read as a man in an armchair?
+17. **It Said Hiss When He Went In**: does he read as too big for it?
+18. **He Asked It What Its Name Was and That Was a Mistake**: can you find the raven?
+19. **She Was Not Allowed to Give Him a Clue**: can you find the picture?
+20. **He Said to Tell Him When to Stop**: does the frog read as about to burst?
+21. **It Was All Right Until He Said Something**: can you tell that it is not a lion?
+22. **The Next One Has Got to Be a Bit Smaller**: can you find the crow?
+23. **She Had Only Meant to Shake Her Head at Him**: does it read as milk going everywhere?
+24. **The Bed Had Been Screwed to the Floor**: does it read as a snake?
+25. **He Said That He Was Sorry She Was Not Hungry**: can you see that the fox cannot get in?
+26. **It Says Exit and Then It Says What Is After Him**: can you find the bear?
+27. **She Asked If It Could Be Something Difficult**: does it read as a fire?
+28. **He Said It Had Been Three Weeks at the Most**: does the horse read as a horse?
+29. **My Uncle Got the News on a Thursday and Lost by Tea**: do the boots read as boots?
+30. **His Mum Said That He Had Got His Uncle's Ears**: does he read as rather bigger than he was?
+31. **He Had Been Told That It Would Only Stop Her Flying**: can you follow the scarf all the way round?
+32. **He Had Been Brought Up Not to Ask Things**: can you find who should have asked?

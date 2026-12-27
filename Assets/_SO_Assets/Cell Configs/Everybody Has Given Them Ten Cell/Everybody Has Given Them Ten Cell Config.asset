@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Has Given Them Ten Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Has Given Them Ten
+  Description: It is not finished yet. That is the good news. And it is going to be the biggest one there has ever been, and it is for the end of everything, and the giants are coming on it. And there was a lot of wood, and they did not use any. And they are little and they are all the same shape, and they go on like tiles, and each one is about as big as your fingernail. And that is because. So when somebody dies, you have got to do their nails first. You have to cut them right down. Because if you forget then they get them. And that is another ten. And twenty if they get his shoes off. So your gran would do it, and she would count, and she would put them in the fire and stop there until they had gone. And they are up to the top row now. And there is a giant for steering it, and he has got his hand on the thing already. And then the sea is going to come up over everywhere, and it will float. And the wolf will be off his lead. And the snake will come up on the beach. And a cockerel will go, and it will be a red one, and that is how you will know. And it is only waiting for the last few. So it is up to you. It is not very often that you can put off the end of the world with some scissors.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5994c0b91feaf4a417e57e5d357d34c1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 81a1e79d758360cfcb7b05c8f4758f4c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 349930b6948364a61d4822204acd6ce3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e7ab94b188201eb6318a62ee2d8ced04, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 36262200
+    RestlessExitVolume: 36259000
+    FrenzyEnterVolume: 36308600
+    FrenzyExitVolume: 36299000
