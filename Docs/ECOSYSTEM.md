@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Came Down the Wrong One, It Is Only Out Until Six, Let It Out a Bit, Right Up to the Neck, Mind the Middle, It Drips, They Come in Pairs** (2026-12-25), six cells:
+
+- **It Came Down the Wrong One**: The sun was going down, and it came down the wrong one. It is stuck in the chimney of number nine. All of the windows are gold and the soup has boiled twice. They are pushing with a mop. The other side of the world has rung up to ask where it is.
+- **It Is Only Out Until Six**: The river is only out until six. Then a man comes and winds it all in, on a reel as high as a church, and he does it by hand. Mind the fish on the last bit. In the morning it goes out again, and there is always a kink in it by the bridge.
+- **Let It Out a Bit**: He has got a mountain on a string. It went up very well. Let it out a bit, says his father, and the snow comes off the top. There are some climbers on it who set off this morning and would like to know how much further it is.
+- **Right Up to the Neck**: It is going to be cold, so the lake has been done up. There is a row of buttons down the middle, each as big as a barn door, and it is done right up to the neck. Somebody has done them up one out. The ducks are on top and they are not pleased.
+- **Mind the Middle, It Drips**: They have washed the road. It is hanging over the wall to dry, with pegs on it, and people are still using it. Mind the middle, it drips. Going up is the hard part. Coming down the other side takes no time at all.
+- **They Come in Pairs**: The islands come in pairs, a left one and a right one. The sea leaves them outside the door at night and somebody gives them a polish. Do not live on the left one if your mother is on the right one. They have been known to go out.
+
 **He Has Gone for His Tea, Not Until It Has Warmed Up, Turn Out Your Pockets, Just to the End of the Chapter, Is Anybody In Yet, The Third One Is Flat** (2026-12-25), six cells:
 
 - **He Has Gone for His Tea**: The man who was mending the sky has gone for his tea. His ladder is still leaning on it, and there is a hole that goes right through, and a bucket. Two stars have already got out. A pigeon is holding the torch. He will not be long, says the pigeon, but he said that on Tuesday. Please do not put your head through.

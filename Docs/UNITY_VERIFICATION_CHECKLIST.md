@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Came Down the Wrong One, It Is Only Out Until Six, Let It Out a Bit, Right Up to the Neck, Mind the Middle, It Drips, They Come in Pairs (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Came Down the Wrong One, It Is Only Out Until Six, Let It Out a Bit, Right Up to the Neck, Mind the Middle, It Drips, They Come in Pairs". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Came Down the Wrong One**: Fly in at the front of number nine, look up the chimney, and then go round and see how dark it is.
+2. **It Is Only Out Until Six**: Fly along the river, round the kink, and up on to the reel with it.
+3. **Let It Out a Bit**: Fly up the string, round the mountain, and look down at the place where it was.
+4. **Right Up to the Neck**: Fly down the front, one button at a time, and then in at the neck with the ducks.
+5. **Mind the Middle, It Drips**: Fly up the road, over the pegs, down the other side, and back through under the wall.
+6. **They Come in Pairs**: Fly in between the left one and the right one, up to the door, and knock.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 He Has Gone for His Tea, Not Until It Has Warmed Up, Turn Out Your Pockets, Just to the End of the Chapter, Is Anybody In Yet, The Third One Is Flat (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Has Gone for His Tea, Not Until It Has Warmed Up, Turn Out Your Pockets, Just to the End of the Chapter, Is Anybody In Yet, The Third One Is Flat". Never run in Unity. Toy Box, Cell Selector.
