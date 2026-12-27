@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, For the Hand of a Lady Who Is Not Bothered to That Is the Only One Left and It Is Up There (2026-12-27, `claude/forest-cells-134`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{joustwood,fandance,swingboats,hopperwood,scarfwood,permwood,smoketree,gumtears,cottonwood,capstone,chorustrees,cherrylift}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] For the Hand of a Lady Who Is Not Bothered: down the fence as fast as you can, keep your head under the pole, right round the light, and bring her back a glove.
+- [ ] Nothing Whatever Behind the Fan: in behind the feathers, one after another after another, right round the light, and catch the leaf.
+- [ ] No Standing Up in the Boats: up with the boat, wait at the top where nothing weighs anything, come down past the light, and pull.
+- [ ] I Think That It Is Looking at Me: over the top of one and under the next one, all the way round the light, and do not look it in the eye.
+- [ ] Whose Neck Did You Say That It Was For: along the scarf, twice round the light, through the hole where she dropped one, and hold your hands out for the wool.
+- [ ] Going Anywhere Nice for the Winter: round behind the mirrors, right round the light, in under the dryers, and mind the wet bit.
+- [ ] I Am Not, I Always Look Like This: in through the smoke, right round the light, under the hose and up the ladder, and tell them it is all right.
+- [ ] It Only Cries If You Are Rude to It: in under the table, along the branches from one drop to another, right round the light, and do not touch, you will never get it off.
+- [ ] You Will Want a Shovel and a Sun Hat: up in the fluff, right round the light, in and out of the branches, and do not breathe in.
+- [ ] Mind Your Back, Eric: in between the legs, right round the light, up over the top through the thorns, and mind your back.
+- [ ] Do Not Go in There, They All Said: along the steps behind the masks, right round the light, out in front of everybody, and do not open the door.
+- [ ] That Is the Only One Left and It Is Up There: up the arm from elbow to elbow, over the top and right round the light, and be quick, it is looking at it.
+
 ## 🔴 Eleven forests, They Are Only Letting Somebody On to There Is Somebody in That One (2026-12-27, `claude/forest-cells-133`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{ferristrees,paratrees,bellringers,chestwood,platespin,crownwood,pinyonmesa,cloudpines,ipetree,liontamer,whistlethorn}.py`.
