@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Not Waving at You, Nothing Is on Fire, Somebody Has Taken My Slippers, She Had a Coat Made for the Rain, He Comes Up Out of the Floor, He Said They Were Planted** (2026-12-25), six cells:
+
+- **It Is Not Waving at You**: One enormous hand sticking up out of the desert, with people standing underneath it holding up their own, and a foot sticking out on the far side of the world.
+- **Nothing Is on Fire**: A great ship coming into a harbour for the first time, with fire boats on both sides squirting water over the top of it and a rainbow round the last funnel.
+- **Somebody Has Taken My Slippers**: A sleeping car train crossing a bridge in the middle of the night, with lamps lit, beds folded out of the walls and dinner on the tables.
+- **She Had a Coat Made for the Rain**: An enormous giraffe in a yellow coat walking through a town on its way to see a king, with three cows in front for the milk and people at every window.
+- **He Comes Up Out of the Floor**: A picture palace with a Spanish village along both sides and stars overhead, a gold curtain half open, and a man coming up through the floor playing an organ.
+- **He Said They Were Planted**: Ten long old cars stuck nose first in a row in a field, with their tail fins in the air and people painting them.
+
 **The One With the Horse in It Broke, Nobody Asked Them How They Took It, They Know What Time the Boat Is, They Are the Only Things That Are Straight, He Comes Right Through the Dinner, The Birds Think It Is for Them** (2026-12-25), six cells:
 
 - **The One With the Horse in It Broke**: Five steam engines having a race in a field in 1829, with ten thousand people in tall hats watching: the yellow winner under its long smoke, the blue one that keeps blowing up, the green one that is too heavy, and one with a horse inside it.

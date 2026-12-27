@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Not Waving at You, Nothing Is on Fire, Somebody Has Taken My Slippers, She Had a Coat Made for the Rain, He Comes Up Out of the Floor, He Said They Were Planted (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Not Waving at You, Nothing Is on Fire, Somebody Has Taken My Slippers, She Had a Coat Made for the Rain, He Comes Up Out of the Floor, He Said They Were Planted". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Not Waving at You**: Follow the road in and go straight up the palm and out between the fingers, then right round to the other side to find the foot.
+2. **Nothing Is on Fire**: Come in over the bow and fly along the deck under the crossing jets, past the three funnels and through the rainbow.
+3. **Somebody Has Taken My Slippers**: Go in at the back and fly through every carriage from end to end, then come out over the engine along its light.
+4. **She Had a Coat Made for the Rain**: Fly up the street between the houses, under the giraffe and out in front, then climb the neck and look in at the upstairs windows.
+5. **He Comes Up Out of the Floor**: Start at the back of the circle and fly down the beam of light to the screen, then round the organ and back over the seats.
+6. **He Said They Were Planted**: Weave in and out between the cars from the first to the last, then follow the road round the wheat.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 The One With the Horse in It Broke, Nobody Asked Them How They Took It, They Know What Time the Boat Is, They Are the Only Things That Are Straight, He Comes Right Through the Dinner, The Birds Think It Is for Them (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The One With the Horse in It Broke, Nobody Asked Them How They Took It, They Know What Time the Boat Is, They Are the Only Things That Are Straight, He Comes Right Through the Dinner, The Birds Think It Is for Them". Never run in Unity. Toy Box, Cell Selector.
