@@ -37,9 +37,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, borders as BD, ribbons as RB, murals as ML, storeys as SO, cutaways as CA, crosssections as XS, insides as IN, outsides as OT, whereabouts as WA, premises as PZ, excursions as EU, outings as OU  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, borders as BD, ribbons as RB, murals as ML, storeys as SO, cutaways as CA, crosssections as XS, insides as IN, outsides as OT, whereabouts as WA, premises as PZ, excursions as EU, destinations as DE, outings as OU  # noqa: E402
 
-MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES, **BD.BORDERS, **RB.RIBBONS, **ML.MURALS, **SO.STOREYS, **CA.CUTAWAYS, **XS.CROSSSECTIONS, **IN.INSIDES, **OT.OUTSIDES, **WA.WHEREABOUTS, **PZ.PREMISES, **EU.EXCURSIONS})
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES, **BD.BORDERS, **RB.RIBBONS, **ML.MURALS, **SO.STOREYS, **CA.CUTAWAYS, **XS.CROSSSECTIONS, **IN.INSIDES, **OT.OUTSIDES, **WA.WHEREABOUTS, **PZ.PREMISES, **EU.EXCURSIONS, **DE.DESTINATIONS})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -1045,6 +1045,16 @@ ABOUT = {
     "Sunkencity": "a city at the bottom of the sea and who lives there now",
     "Postroom": "a sorting office at Christmas",
     "Bazaar": "a market all the way up a hill, and a carpet that left",
+    "Grandhotel": "a grand hotel, and a lion in the bath of number twelve",
+    "Zoogarden": "a zoo, seen by the animals, who have come to look at the people",
+    "Departmentstore": "a department store by its moving stairs, and a bull among the china",
+    "Riceterraces": "rice terraces up a mountain, and a buffalo in no hurry",
+    "Firestation": "a fire station two seconds after the bell",
+    "Filmstudio": "five pictures being made at once, and an elephant bound for the wrong one",
+    "Iceage": "a glacier, mammoths going somewhere, and people indoors drawing them",
+    "Cliffmonastery": "a monastery on a cliff: nine hundred steps, or a basket",
+    "Fishingvillage": "a fishing village up its own hill, and what it is fishing for",
+    "Viaduct": "a viaduct across a valley, and the four o'clock train on time",
     "Observatory": "an observatory with its dome open and its wall off",
     "Museum": "a museum after closing, when the mummy goes for a walk",
     "Reefwall": "the wall of a reef, with somebody in every hole",
@@ -1850,7 +1860,7 @@ QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Br
          "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
-         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, *BD.BORDERS, *RB.RIBBONS, *ML.MURALS, *SO.STOREYS, *CA.CUTAWAYS, *XS.CROSSSECTIONS, *IN.INSIDES, *OT.OUTSIDES, *WA.WHEREABOUTS, *PZ.PREMISES, *EU.EXCURSIONS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, *BD.BORDERS, *RB.RIBBONS, *ML.MURALS, *SO.STOREYS, *CA.CUTAWAYS, *XS.CROSSSECTIONS, *IN.INSIDES, *OT.OUTSIDES, *WA.WHEREABOUTS, *PZ.PREMISES, *EU.EXCURSIONS, *DE.DESTINATIONS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
 PICTURES = (QUIET & set(MB.MEMBRANES)) - {"Veins", "Knitting", "Crazing", "Stitches", "Woodgrain", "Netting"}    # walls drawn a step lighter; these six cover too much for it
 CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
 

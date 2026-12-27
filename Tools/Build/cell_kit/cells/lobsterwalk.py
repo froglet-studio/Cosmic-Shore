@@ -17,7 +17,7 @@ SEED = 1637
 NAME = "It Is No More Ridiculous Than a Dog"
 DESCRIPTION = "There's a poet, he's got a bit of money this week, and he's coming through the gardens of the palace, very slowly. People go round him. He's got a hat on, and he's got a ribbon in his hand, it's blue, it's silk, and it goes down, and there's a lobster on the end. It's having a look at a pigeon. So they've come over. There's a man with a stick and he says, sir, really. And he says, why? He says, I like them. They're quiet, they're serious, they know what's at the bottom of the sea, and they don't bark. Well, there's no answer to that. He'd got it out of a net. He'd bought it, they were going to eat it. And it goes along, it goes tick tick tick on the gravel, it's got a lot of feet to think about. A little girl gave it a biscuit. Some people say it never happened, there wasn't any lobster. There's a lady wrote it down, though, and she said it was him and he held the ribbon ever so loosely."
 SUBJECT = "A living lobster walked on a blue ribbon in Paris by the poet Gerard de Nerval."
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Petal", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Peel", "membrane": "Fishingvillage", "cytoplasm": ("Petal", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a living lobster, and a poet with a bit of money",
     "today": "a man with a stick",

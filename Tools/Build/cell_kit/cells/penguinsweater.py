@@ -17,7 +17,7 @@ SEED = 1628
 NAME = "It Has Got a Bit of Room in the Shoulders"
 DESCRIPTION = "There'd been some oil. And they come in with it on them, the little ones, they're about a foot high, and they pick at it, and it isn't good for them. So somebody thought, well, if they'd got something on. And they put a pattern in a magazine. It said, could anybody do a few. It said size, small, no arms. Well. They came from everywhere. There was a man in Osaka. There was a school did ninety. There's a lady in the home, she's a hundred and nine, he's a hundred and nine, he'd learned it for his nephew and he's done hundreds. There's one with a bow tie. They've got forty thousand. They only ever needed about a hundred, and they've written to say, thank you, please stop, and it's no use at all. So they've put them on toy ones and they sell those for the hospital. But there was one, it was a very cold morning, and it came out along the boards in front of everybody. It'd got the reindeer. And it knew it looked nice."
 SUBJECT = "A living little penguin wearing a knitted jumper after an oil spill."
-PARTS = {"nucleus": "Walrus", "membrane": "Cilia", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Walrus", "membrane": "Zoogarden", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
 ORIGIN = {
     "maker": "a living penguin, and forty thousand jumpers",
     "today": "a man of a hundred and nine",

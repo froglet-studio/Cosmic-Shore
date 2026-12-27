@@ -17,7 +17,7 @@ SEED = 1595
 NAME = "It Knows Which Stop"
 DESCRIPTION = "There's about five hundred of them live down there, and there's twenty or so have worked out the trains. They live out at the end where it's quiet, and there's factories, and in the morning they come in with everybody else. They wait on the platform. They let people off. They like the front carriage or the back one, there's fewer feet. And it gets on, and it has a look round, and it lies down in the middle of the floor, and that's a full train, it's ten past eight, and everybody just stands round it. They read their paper over the top of it. It's fast asleep. It's got one ear up. And there's a lady says the name of the station, it's a lady going into town and a man coming home, they've got that sorted out, and it doesn't move, and it doesn't move, and then it gets up. That's the one. That's the one with the kebabs. It'll do the crowds till five. It looks sad at people. And then it goes home, and if it's nodded off and missed its stop, it gets out, and it crosses over."
 SUBJECT = "Moscow metro stray dog commuting by underground train, asleep on the carriage floor among passengers' shoes."
-PARTS = {"nucleus": "Kennel", "membrane": "Foam", "cytoplasm": ("Spark", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Kennel", "membrane": "Grandhotel", "cytoplasm": ("Spark", "streams"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a living dog, and a lot of commuters",
     "today": "somebody who lets people off first",

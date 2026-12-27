@@ -17,7 +17,7 @@ SEED = 1624
 NAME = "It Has Only Ever Wanted the Left One"
 DESCRIPTION = "It started with a sandal. You leave your shoes on the step, you've been in the garden, and in the morning you've got one. And you think, well, I must have. And then there's the lady at number nine, she's got one. There's a man lost a running shoe that he'd just bought and he put a notice on the lamp post, and somebody wrote on it, and me. It was all down the road. They thought it was a person. Well, it was a fox. They found it at the back of the allotments, it's a hundred and twenty shoes, it's got them all laid out. There's some crocs. It'd been carrying them home one at a time at night in its mouth, for months, ever so carefully, there wasn't a mark on them. Nobody's got any idea what it's for. It was asleep in the middle. And people came down with a carrier bag and they had a look, and they talked to each other, and there was a good few that said, no, it's all right, it can keep it."
 SUBJECT = "A living red fox in Berlin that stole more than a hundred shoes."
-PARTS = {"nucleus": "Kennel", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Kennel", "membrane": "Departmentstore", "cytoplasm": ("Leaf", "even"), "sky": "Moonrise"}
 ORIGIN = {
     "maker": "a living fox, and other people's shoes",
     "today": "a man who'd only just bought them",

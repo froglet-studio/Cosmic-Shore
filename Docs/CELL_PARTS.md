@@ -702,6 +702,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Sunkencity | a city at the bottom of the sea and who lives there now | still | the sea floor, ruins, whales, mermaids |
 | Postroom | a sorting office at Christmas | still | letters, pigeons, sorting, signals in a cell |
 | Bazaar | a market all the way up a hill, and a carpet that left | still | spice, deserts, lamps, camels, crowds |
+| Grandhotel | a grand hotel, and a lion in the bath of number twelve | still | beds, sleep, rooms, stairs, dinners |
+| Zoogarden | a zoo, seen by the animals | still | big animals, cages, monkeys, tortoises |
+| Departmentstore | a department store by its moving stairs, and a bull among the china | still | shops, hats, glass, china, scent |
+| Riceterraces | rice terraces up a mountain, and a buffalo in no hurry | still | leaves, grass, birds of the field, slow work |
+| Firestation | a fire station two seconds after the bell | still | fire, smoke, bells, ladders |
+| Filmstudio | five pictures being made at once, a wall apart | still | plays, pictures, music, things that pretend |
+| Iceage | a glacier, mammoths, and people indoors drawing them | still | snow, ice, caves, bones |
+| Cliffmonastery | a monastery on a cliff: nine hundred steps, or a basket | still | mountains, goats, towers, bells, climbing |
+| Fishingvillage | a fishing village up its own hill, and what it is fishing for | still | fish, boats, nets, crabs, gulls |
+| Viaduct | a viaduct across a valley, and the four o'clock train | still | trains, bridges, long things, cows, villages |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

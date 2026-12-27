@@ -17,7 +17,7 @@ SEED = 1623
 NAME = "After You, No, After You"
 DESCRIPTION = "There's a man gets off the train with a rucksack, he's come six thousand miles, and there's a deer. There are deer everywhere. They're in the road, they're in the bank. And there's a lady sells biscuits for them, they're ten in a paper band. So he's got one, and he holds it out, and the deer looks at him, and it puts its head right down. It bows. Well, he's never been bowed to, not in Swindon. So he bows back. And the deer thinks, oh, he's one of those, and it bows again. And he bows. There's a queue. There's been about twelve hundred years of this. There's a lot of people have said that they only do it because they know you'll give them the biscuit, and he thought about that. And he gave it the biscuit and he said, thank you very much. It had his map as well. And he found that he did it all day, then, he did it to the man at the noodle shop, he did it to a bus."
 SUBJECT = "A living sika deer bowing to a tourist for a rice cracker in Nara, Japan."
-PARTS = {"nucleus": "Parasols", "membrane": "Fronds", "cytoplasm": ("Moosecall", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Parasols", "membrane": "Iceage", "cytoplasm": ("Moosecall", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a living deer, and twelve hundred years of manners",
     "today": "a man from Swindon",

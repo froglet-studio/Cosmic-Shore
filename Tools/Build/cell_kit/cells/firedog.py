@@ -17,7 +17,7 @@ SEED = 1579
 NAME = "He Has Still Got the Hat"
 DESCRIPTION = "It used to be horses. There'd be a bell, and they'd bring the horses out, and the dog went first. That was the job. He ran down the road in front of them barking, so people would get out of the way, and when they got there he sat with the horses and told them it was only a fire. And then one day it was an engine. It had its own bell. And somebody said, well, what about the dog, and nobody could think who'd tell him. So he's still here. He's got a basket under the coats. He's got a hat. He's in the photograph. He goes round the schools, and he lies down on the floor and shows them how you crawl out under the smoke, he's very good at that. And when the bell goes he gets up. He's at the door before anybody. And they go off up the road without him, and he sits by the hose, and he counts them back in."
 SUBJECT = "Dalmatian fire station dog, carriage dog that ran ahead of the horse-drawn fire engine, wearing a helmet beside a coiled hose."
-PARTS = {"nucleus": "Kennel", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Kennel", "membrane": "Firestation", "cytoplasm": ("Drop", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a living dog, and a hose",
     "today": "somebody who used to run in front",
