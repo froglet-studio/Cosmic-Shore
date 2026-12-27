@@ -1122,6 +1122,26 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Hemming | buttons and sewing machines | Button, one in 4 a Stitcher |
 | Wonkywheel | tickets and shopping trolleys | Ticket, one in 4 a Shoppingtrolley |
 | Noongun | ash and cannons | Ash, one in 4 a Fieldgun |
+| Ancientgames | leaves and discus throwers | Leaf, one in 4 a Discusman |
+| Overthethird | darts and hurdlers | Dart, one in 4 a Hurdler |
+| Backwardsonpurpose | drops and scullers | Drop, one in 4 a Sculler |
+| Highkicks | splinters and people kicking | Splinter, one in 4 a Highkick |
+| Secondserve | stars and tennis players | Star, one in 4 a Overarm |
+| Kerbside | bolts and skateboarders | Bolt, one in 4 a Kickflip |
+| Longshipweather | snow and people in horned helmets | Snowflake, one in 4 a Norseman |
+| Elementary | splinters and detectives | Splinter, one in 4 a Sleuth |
+| Redskirts | petals and flamenco dancers | Petal, one in 4 a Flamenco |
+| Reared | dust and rearing horses | Grain, one in 4 a Stallion |
+| Noneofthese | bubbles and platypuses | Bubbles, one in 4 a Platypus |
+| Rolledup | ash and armadillos | Ash, one in 4 a Armadillo |
+| Nohurry | bones and vultures | Bone, one in 4 a Vulture |
+| Repeatafterme | feathers and parrots | Feather, one in 4 a Parrot |
+| Lastofafly | flies and chameleons | Fly, one in 4 a Tonguetip |
+| Knuckles | leaves and gorillas | Leaf, one in 4 a Gorilla |
+| Firstline | notes and typewriters | Note, one in 4 a Carriagereturn |
+| Topofthestairs | confetti and roller skates | Confetti, one in 4 a Oneskate |
+| Bathnight | bubbles and baths | Bubbles, one in 4 a Bathtub |
+| Lookup | sparks and anvils | Spark, one in 4 a Smithsblock |
 | Walkies | leaves and dachshunds | Leaf, one in 4 a Dachshund |
 | Trunkcall | dust and elephants | Grain, one in 4 a Elephant |
 | Longago | spores and dinosaurs | Spore, one in 4 a Dinosaur |
