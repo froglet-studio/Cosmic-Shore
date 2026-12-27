@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Are Having a Go at Sitting, It Has Got One Arm In, It Is Mostly Badgers, He Says He Has Got Some Soup On, Go Round Again, You Were Too Slow, It Is in the Way of the Piano** (2026-12-25), six cells:
+
+- **They Are Having a Go at Sitting**: Today the chairs are sitting on the people. It was only fair. There is a hall with four hundred folk on their hands and knees in rows, and a chair on every one, with its legs crossed. The piano has a man each. It is a very long concert and somebody at the back has got cramp.
+- **It Has Got One Arm In**: The morning is late. It is standing at the top of the hill with one arm in and one arm out, going round and round after the other sleeve. All the birds have breathed in. The milkman is holding its hat. A bit of it has got out at the bottom and is all over the pond.
+- **It Is Mostly Badgers**: A hill has gone to the doctor because it rumbles. It has been told to stand behind a big sheet of glass and keep still. You can see right into it. There is a train that nobody knew about, and a ring, and a piano. The doctor says it is mostly badgers.
+- **He Says He Has Got Some Soup On**: Two lighthouses have been on two rocks for a hundred years and they have only just thought of waving. They have got flags. Between them there are forty ships who think that it is for them, and have all turned left. He says that he has got some soup on.
+- **Go Round Again, You Were Too Slow**: They have put a revolving door in the mountain pass, to keep the draught out. The clouds go round in it one at a time. A flock of sheep has got in with a bus. Somebody's grandfather has been going round since Tuesday and has got to like it.
+- **It Is in the Way of the Piano**: They have brought the seaside in for the winter. It is in the front room, because it was too wide for the stairs. The pier goes out through the hall. There is sand in the sofa, and the tide comes in at tea time as far as the rug, and everybody lifts up their feet.
+
 **It Has Taken the Bishop's Garden, Whose Turn Is It to Do the Bins, Take Your Boots Off, Then, It Worked When We Put It Away, You Did Not Hear It from Me, It Has to Give Way to Prams** (2026-12-25), six cells:
 
 - **It Has Taken the Bishop's Garden**: A warm front and a cold front are playing chess, and they are using a county. The black squares are woods. Nobody who lives there has been told the rules. A castle was moved on Thursday, with a wedding in it, and somebody has just said check about a duck pond.

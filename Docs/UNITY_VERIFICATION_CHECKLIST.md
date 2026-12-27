@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Are Having a Go at Sitting, It Has Got One Arm In, It Is Mostly Badgers, He Says He Has Got Some Soup On, Go Round Again, You Were Too Slow, It Is in the Way of the Piano (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Are Having a Go at Sitting, It Has Got One Arm In, It Is Mostly Badgers, He Says He Has Got Some Soup On, Go Round Again, You Were Too Slow, It Is in the Way of the Piano". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Are Having a Go at Sitting**: Fly down the middle between the rows to the stage, and up over the piano.
+2. **It Has Got One Arm In**: Fly round after the empty sleeve, in at its cuff if you can catch it, and down over the pond.
+3. **It Is Mostly Badgers**: Fly in through the glass and down the tunnels, past the piano and the train, and out over the top of the hill.
+4. **He Says He Has Got Some Soup On**: Fly from one to the other between the flags, low over all the ships that have turned left.
+5. **Go Round Again, You Were Too Slow**: Wait for a gap, fly in, go round once with whoever is in there, and come out the other side.
+6. **It Is in the Way of the Piano**: Fly in over the sofa, along the pier and out through the hall door to the sea.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Taken the Bishop's Garden, Whose Turn Is It to Do the Bins, Take Your Boots Off, Then, It Worked When We Put It Away, You Did Not Hear It from Me, It Has to Give Way to Prams (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Taken the Bishop's Garden, Whose Turn Is It to Do the Bins, Take Your Boots Off, Then, It Worked When We Put It Away, You Did Not Hear It from Me, It Has to Give Way to Prams". Never run in Unity. Toy Box, Cell Selector.
