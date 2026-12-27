@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Will Do It if Nobody Looks, Try It Without the Church, Your Turn, I Think, It Is Only the Dark, Look, One Each, and Then There May Be Seconds, It Did Say It Was Moving House (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Will Do It if Nobody Looks, Try It Without the Church, Your Turn, I Think, It Is Only the Dark, Look, One Each, and Then There May Be Seconds, It Did Say It Was Moving House". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Will Do It if Nobody Looks**: Fly in over all the backs, up the tower into the bell, and out past the ringer to the cake.
+2. **Try It Without the Church**: Fly along the beam from the moon to the towns, and down round the church that has been taken off.
+3. **Your Turn, I Think**: Follow the canal to the low giant, up over the high one, and along the bridge at the top.
+4. **It Is Only the Dark, Look**: Fly up the rug, along the bed over the sun, past the small light, and in through the wardrobe doors.
+5. **One Each, and Then There May Be Seconds**: Fly along the line behind their backs, up over the pot, and round under the ladle.
+6. **It Did Say It Was Moving House**: Fly through the gap over the bath, down the road after the path, and in between the legs of the house.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Says Fine on the Label, It Had the Top One Last Ice Age, Has Somebody Got the Other End, It Is All Right as Long as It Does Not Look Down, Would She Like to See a Trout, The Bottom One Sticks (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Says Fine on the Label, It Had the Top One Last Ice Age, Has Somebody Got the Other End, It Is All Right as Long as It Does Not Look Down, Would She Like to See a Trout, The Bottom One Sticks". Never run in Unity. Toy Box, Cell Selector.

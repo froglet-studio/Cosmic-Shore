@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Will Do It if Nobody Looks, Try It Without the Church, Your Turn, I Think, It Is Only the Dark, Look, One Each, and Then There May Be Seconds, It Did Say It Was Moving House** (2026-12-25), six cells:
+
+- **It Will Do It if Nobody Looks**: There is a very big bell in the tower and it is shy. It has never rung in front of people. The whole town has turned round and is looking at the hills. The ringer has said take as long as you like. Somebody has got a cake ready for afterwards.
+- **Try It Without the Church**: They are weighing the moon. It is in one side of the scales, and on the other side they are putting towns until it balances. Three towns was not enough, and four was too many. Somebody has said try it without the church. The people in the church have come out to see.
+- **Your Turn, I Think**: There are two giants under this canal, back to back, and each one has got a bit of water on their head. When a boat comes one of them stands up and the other one sits down. They have been doing it since they were young. They do not look, but they always know.
+- **It Is Only the Dark, Look**: The sun has never seen the dark, because it is always gone when it comes. Tonight it woke up. The moon has come and sat on the edge of the bed, and put the small light on. They have looked in the wardrobe together. There was nothing in it but some more night, on hangers.
+- **One Each, and Then There May Be Seconds**: The planets have come round for their supper. They are standing in a line with their bowls, and the big one has been twice. There is a pot as big as a town with the light in it, and a lady with a ladle. The little one at the end is not sure if it is allowed.
+- **It Did Say It Was Moving House**: The house next door is moving, and it has not told anybody. It has got its skirts up and it is going down the road on its bricks. The path is running after it with the gate. There is a gap in the terrace like a tooth, and the bath is still in it.
+
 **It Says Fine on the Label, It Had the Top One Last Ice Age, Has Somebody Got the Other End, It Is All Right as Long as It Does Not Look Down, Would She Like to See a Trout, The Bottom One Sticks** (2026-12-25), six cells:
 
 - **It Says Fine on the Label**: There is a counter on the beach where you can bring weather back. A man has a Saturday with a hole in it. A lady wants to change a gale for something with less in it. It has to be in the box it came in, and they need to see the receipt. Nobody has ever brought back a rainbow.
