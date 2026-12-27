@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: How Long Has That Been There Cell Config
+  m_EditorClassIdentifier:
+  CellName: How Long Has That Been There
+  Description: The core is the chin, and there is one hair on it. It is as long as a finger. It was not there yesterday. She has looked in that glass every day of her life, and she has never seen it, and it has got a curl in the end. It did not come up in a night. Then who has known. Her sister has known, and so has the man in the bank, and there was that long lunch in June. Well, they have come now. They have got the big tweezers, and it takes two of them to each leg, and they have ropes, and a man on the top who holds the end and shouts a bit to the left. They only ever get it by the light of the car. It will be back on Friday, and it will have brought a friend.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e9e2499d7e6a82e0dcfa2e3bf7542902, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8fc4cf674e77ef824dcccb7be8418b3c, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: db6f662fa7362aff55290f289c77733e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 41b459d4754aa8d3250f2adf72be6dda, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 47598200
+    RestlessExitVolume: 47595000
+    FrenzyEnterVolume: 47650600
+    FrenzyExitVolume: 47641000

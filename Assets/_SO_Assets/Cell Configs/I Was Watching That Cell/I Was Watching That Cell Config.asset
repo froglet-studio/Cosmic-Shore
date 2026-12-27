@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Was Watching That Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Was Watching That
+  Description: The core is the television. Grandad is watching it. He has got his eyes shut and his mouth open, and he has not seen a hole since the seventh. Nobody in here likes golf. There are twenty two of them on the settees and they have got a film to see. The thing that you turn it over with is under his hand. They have tried it with a fishing rod. They have tried it with a magnet, and with the cat, and last week they let a cousin down from the ceiling on a wire. Now Uncle Ray has got hold of one end of it. He has got it out as far as the button for the sound. He breathes in, and Grandad breathes out, and the whole of the family holds on to the arm of the person next to them. Click, it goes. I was watching that, says Grandad.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 18ca9fb4531e5065cc101b704a59f111, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b8ec8a03f37c02d34a4c2d853382a6c2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 05bc4d8d6951bd0e0f70a7798fbdfeec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 179102200
+    RestlessExitVolume: 179099000
+    FrenzyEnterVolume: 179163600
+    FrenzyExitVolume: 179154000

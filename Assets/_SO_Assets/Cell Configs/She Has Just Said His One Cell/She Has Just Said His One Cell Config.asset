@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Just Said His One Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Just Said His One
+  Description: The core is the ball. You say your name when you have got it, and you say one interesting thing about yourself, and then you throw it to the next one. It is coming round this way. Hello, I am Denise, and I have got a canoe. He has not heard a word of it. He is trying to think of one. There are forty four people at the table, and there is a cloud over each of them with the thing in it. There is a fish, and there is a star, and one lady has got a twin. He can not think that he has ever done anything. Once he went to Belgium. He could say that. He has got it all ready now, and he feels quite well. The lady before him stands up and takes the ball, and she says hello, she is Pauline. She says that you will never guess, but once she went to Belgium.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f0e46e0eaa73bbfe00c47b24a75246, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3683eff09ff76df1a785225b4b983163, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2752c6abd3326b6a0e0787e828ddd344, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 131472200
+    RestlessExitVolume: 131469000
+    FrenzyEnterVolume: 131534600
+    FrenzyExitVolume: 131525000

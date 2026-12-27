@@ -229,3 +229,52 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **Rays, ears and hats in front of the core, not beside it.** At z 295 they start at 494 from the axis and show all round. At z 40 the core covers them up to 585.
 - **Words on a wall** hide behind the core past an angle of about 1.95. Split them, half on each side.
 - **A shop needs walls.** Shelves floating in the dark did not read as a room until boards stood behind them.
+
+## Nineteen small habits (2026-12-27, batches 470 to 479)
+
+- **The best vein so far: a small thing everybody does and nobody talks about.** Clapping too soon, the goodbye that takes two hours, looking at the numbers in a lift, the queue that is always quicker. Everyone knows the joke before the first line is read.
+- **Make the habit an institution.** Packed lunches get a stock exchange, a knee gets a weather office, a bedroom gets a stadium. The scale is the joke and it also fills the cell.
+- **The core is the object the habit is about** (bun, door knob, lift light, pouffe), in one plain team with one bold mark.
+- **People who all look at one thing** make the whole ring of the cell point at the core. One who looks the other way (the small girl in the lift) is the detail people remember.
+- **The one who does not know is the punch line, so keep them in view.** The dog in the lava lay below the frame at z 835; at z 655 he is the first thing seen.
+- **Search for the object as well as the habit.** "Oh No, You Have It" was finished before "Nobody Likes to Take the Last One" turned up at 0.18: the same biscuit and the same words. Read the first three answers whatever they score.
+
+## Twenty-two more small habits (2026-12-27, batches 480 to 490)
+
+- **A core with one picture-book mark is read before the name is.** A smile on the bag of bags, four holes in a button, a heart on the tin, a half that is hot and a half that is cold. If the mark needs the name to explain it, draw a plainer one.
+- **Wrinkles do not say cloth, a gathered edge does.** The fitted sheet was a ball with lines on it until it got a ring of elastic with folds running out from it.
+- **Half a core for each side of the choice** (hot and cold, soup and spoon) is quicker to read than any mark.
+- **One thing that goes all the way round** (a sheet held up by forty people, a receipt, a coat with its buttons) ties the cell together better than forty things that each stand alone.
+- **Hang something from the core to the person in front** (a string of bags, a curly cord). It leads the eye from the way in to the middle.
+
+## Twenty more small habits (2026-12-27, batches 491 to 500)
+
+- **Put the people who make the habit happen on show.** The laces do not come undone, forty-eight men with ropes undo them. The tap does not drip, an orchestra waits for it. The joke is then something the pilot can see all the way round, and not only in the words.
+- **Give two hands or two halves to a core about two people** (the two who went for the same piece of popcorn). One hand alone is only a hand.
+- **A soft or lumpy thing needs its lobes in the outline.** Popcorn was a plain ball until it got round lumps that stand out past the edge.
+- **Leather, quilts and padding** read as squares turned by 45 degrees with a button at each corner. Upright squares read as tiles.
+- **Letters and figures are seen from the front, and +x is on the left of the screen.** Lay a figure four or a Z out on paper as the pilot sees it, then change the sign of every x.
+
+## Eighteen more small habits (2026-12-27, batches 501 to 510)
+
+- **A figure or a letter on the core is a block of small squares, five rows by three, each about a tenth of the core's radius.** Seven long strokes with gaps can be read offline and break up in the flight. Gold on violet reads best.
+- **Blue on violet is one colour from a distance.** Every mark that has to be read goes gold on violet, violet on gold, or gold on blue. A roll of blanket striped blue and violet was a plain ball until it was gold with one violet line.
+- **Look at every flight again beside its offline picture**, not only at the flight: a mark that has broken up is only seen in the pair.
+- **The last search reads the first answer as a story, not as a score.** A gymnasium in January with coats on the bicycles and a room at the top of the stairs where nobody remembers were both there already, at 0.27 and 0.34, in cells with quite other names. Two flown caves went. Search for the place and the time of year as well as for the joke.
+- **When a word in the story names an animal (he sounds like a mouse), put that animal on the core.** It says the joke before anybody reads it.
+
+## Twenty-five more small habits (2026-12-27, batches 511 to 523)
+
+- **Before you draw a mark, name its two teams out loud.** Gold on violet, violet on gold and gold on white-blue were read in every flight. White-blue dots on violet, a violet print on blue glass and a jade ribbon on a blue towel were all there in the offline picture and gone in the flight. Five cores were recoloured for this, and no shape was changed.
+- **Letters and digits are drawn from the pilot's side: positive x is on the LEFT of the screen.** HAM was right the first time only because it was checked; a question mark came out backwards.
+- **A word or a number on the core tells the joke fastest** when it is the wrong one (Pam's cup says HAM). Three letters is the most that reads.
+- **A small thing that touches a person is crushed**: a towel round a neck, a purse in a hand, a hat brim under an arm, an iron held out. Give the front pair one big object that stands clear beside them.
+- **When the three teams are out of balance, move a big quiet surface** (the floor, the curtains, the inside of a wall), never the core or its mark.
+
+## Thirty-eight more small habits (2026-12-27, batches 524 to 542)
+
+- **Search for the thing as well as for the story.** The story search passed a smoke alarm and an orange peeled in one piece, because each told the same joke in other words. One look through the list of cells for the plain word (alarm, orange, picnic) found both, but only after they were drawn. Do it before.
+- **"TAKEN" beside your key means that somebody has made that very subject.** Open that cell and read it before you pick another key.
+- **One big digit or one sign fills a core better than a drawing** (a seven, a seventy, a tick, a question mark, a per cent sign). Two digits one over the other do not fit: the lower one runs under the ball.
+- **Let the thing that will not stop go right round the room**: the list that he agreed to, the spaghetti, a scarf, a queue. A ribbon that leaves a gap at the way in shows its whole length at one look.
+- **Look for a face you did not mean.** Two round marks over a third one is a face, whatever they are meant to be.

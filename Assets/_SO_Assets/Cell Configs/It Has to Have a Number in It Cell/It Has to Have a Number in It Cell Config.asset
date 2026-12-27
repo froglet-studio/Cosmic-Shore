@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has to Have a Number in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has to Have a Number in It
+  Description: The core is the padlock. It is his. He put it on himself. It was the name of the dog, and then they said that it had to have a number in it, so it was the dog and his age, but he has had a birthday since. That was not it, says the guard. It has to have a capital letter, and a sum, and one of those marks that you never use. It cannot be one that he has had before. He has had them all before. It must not be a word that anybody could guess, and he has done that part very well. There is a wall round it now, and there is another wall round that. What was the street that you grew up in, says the guard. He says it. No, says the guard. It is only the gas bill. There is a man in there who is him, sitting in the warm with his feet up, and he will not come to the window.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 74e25ae882c4f4ff7753180b921c33a8, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0f38b39df9642ff63c706585f5366f2f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2dd4251284f82f348055df498c1924e6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 81991200
+    RestlessExitVolume: 81988000
+    FrenzyEnterVolume: 82048600
+    FrenzyExitVolume: 82039000
