@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Hold Still, You, Pull It and Let Go, Can You See Now, Not Too Much for Me, It Seemed a Good Idea in the Rain, Knit One, Turn (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Hold Still, You, Pull It and Let Go, Can You See Now, Not Too Much for Me, It Seemed a Good Idea in the Rain, Knit One, Turn". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hold Still, You**: Fly down the queue between the hurdles, round the one that is being done, and up after the others.
+2. **Pull It and Let Go**: Fly in under the edge of the night, and see if it is still day on the other side.
+3. **Can You See Now**: Fly along with the parade, up past both of their faces, and look at it from the top.
+4. **Not Too Much for Me**: Fly down with the dark, round the hill that does not want any, and past the owls.
+5. **It Seemed a Good Idea in the Rain**: Fly in over the edge, round the streets in a ring, and up the handle to the hook.
+6. **Knit One, Turn**: Fly out along the scarf with the ships, and see whether it has got there yet.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Everybody to This End, Can We Keep It, Tell It That I Said So, All Aboard for the North, Blow on It First, This Is Not the One We Ordered (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Everybody to This End, Can We Keep It, Tell It That I Said So, All Aboard for the North, Blow on It First, This Is Not the One We Ordered". Never run in Unity. Toy Box, Cell Selector.

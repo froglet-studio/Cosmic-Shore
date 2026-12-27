@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Hold Still, You, Pull It and Let Go, Can You See Now, Not Too Much for Me, It Seemed a Good Idea in the Rain, Knit One, Turn** (2026-12-25), six cells:
+
+- **Hold Still, You**: They come down off the hill in September to be done. Hold still, you. It takes two people to hold one down and one to go round it with the clippers. The wool goes in sacks and the sacks have to be tied to the floor. They go back up very small and pink and rather cold.
+- **Pull It and Let Go**: The evening is on a roller. You pull it and let go. Tonight it has gone up again with a bang, and it is broad daylight at eleven o'clock, and all of the owls have had to go back in. A man is standing on a chair.
+- **Can You See Now**: The little mountain could not see, so it is up on its father's shoulders. Can you see now. It is a parade of clouds and it has been going past since nine. The little one has got hold of him by the trees, and he would like it not to.
+- **Not Too Much for Me**: It gets poured out at about six, from a jug, by somebody with a cloth over one arm. The valleys go first. Not too much for me, says the hill, and puts its hand over the top. If they spill it there is an owl on the lawn all day.
+- **It Seemed a Good Idea in the Rain**: The town got into the umbrella when it was raining, and the umbrella was the wrong way up. It seemed a good idea. They have been at sea since March. The handle is the church. If anybody finds the button they are not to press it.
+- **Knit One, Turn**: It has got two needles and it is knitting with the light. Knit one, turn. The scarf is eleven miles long, and it goes out over the sea, and the ships come in along it. It is for the one on the other side, who has always looked cold.
+
 **Everybody to This End, Can We Keep It, Tell It That I Said So, All Aboard for the North, Blow on It First, This Is Not the One We Ordered** (2026-12-25), six cells:
 
 - **Everybody to This End**: There are two villages on one plank. When the baker opens on this side, everybody comes over, and that side goes up. Everybody to this end, says the mayor. The church has had to be nailed down. On Sundays they sit still and it is level, and then somebody sneezes.
