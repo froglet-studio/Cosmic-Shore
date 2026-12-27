@@ -1,5 +1,10 @@
 # Slingshot (`GameModes.Slingshot = 64`)
 
+> **The controls today (2026-12-09 onward, `Docs/Stoat/CONTROLS_PLAN.md`):** the right stick (or the mouse) holds a
+> wireframe hole reticle up to 85 u ahead and 35 u to the side, RT (left mouse button) places a black hole there, the
+> left stick (WASD) flies, LT (right mouse button) is the Neck Bite. The paragraph below is the 2026-11-21 history:
+> where it says LT or RT lays a hole 150 u ahead, read the line above.
+
 > **Flown on the swing — the Stoat's only slingshot, for every pilot (2026-11-21, Yash: "make sure all AI uses our latest
 > slingshot mechanics, and delete all other old pathfinding and other mechanics").** Press LT or RT and one small black
 > hole is laid 150 u ahead and 35 u to that side; fly past beside it and it swings your heading toward itself until you
