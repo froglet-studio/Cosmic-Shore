@@ -60,3 +60,7 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A mark that has to be read gets a colour of its own.** The word on the Golem's forehead and the 7 on the tailor's belt
   were lost in the colour of what they sat on. In the third team, on a large plain surface, they read at once. Then keep
   them within about 500 of the middle's height, or the game's nearer camera cuts them off.
+- **Lay the batch's first pictures side by side before you ship it.** Twenty-two different stories looked like one cell,
+  because `A, B, C = W.TEAMS` had been filled the same way each time: the great thing first, so teal, and the floor last,
+  so orange. Give the great thing another team in each cell (`= W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]`). The volumes stay
+  even, so it costs one line and one `write`.

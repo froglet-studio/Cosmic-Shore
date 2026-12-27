@@ -42391,3 +42391,30 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 27. **You Only Had to Rub Out One Letter**: does the word read from right to left?
 28. **He Could Do Sums With Fractions**: does the splinter read?
 29. **Nobody Ever Asked Him Seven What**: count the flies.
+
+## 🔴 Twenty-two more small worlds: myths, monsters and famous old books (2026-12-27, `claude/small-worlds-46`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **She Should Have Done It a Bit Worse**: does she read as a spider and as a person?
+2. **One of Them Asked If He Could Stay**: can you tell the one who asked to stay?
+3. **He Went Home Without It**: does the arm read from the first camera?
+4. **He Is Very Strong and Very Polite**: does the dish on his head read?
+5. **He Told Her Where It Was in the End**: can you find the needle?
+6. **He Only Wanted the Lighter**: does the face read as a dog?
+7. **She Had Sat on It for So Long Already**: does the egg read as the odd one out?
+8. **The Only One Who Got Off Was a Dog**: can you find the captain, and the dog?
+9. **He Was Back in Time for His Dinner**: does the machine read as something to sit in?
+10. **It Was Something That We Had Already Had**: do the three legs read?
+11. **She Fell Asleep Because It Went on So Long**: does the funnel read from the side?
+12. **He Kept His End of It Dry**: can you follow the string from the kite to the key?
+13. **She Was Only Allowed to See It Backwards**: does the crack in the mirror read?
+14. **I Know What It Did but Not What It Was**: can you find the boy from the first camera?
+15. **Everybody Could Understand the Map**: does the empty map read as a map?
+16. **They Just Move Round When It Gets Dirty**: does the pot read?
+17. **The Tail Goes First**: is the grin the last thing you see?
+18. **He Could Only Hear One Thing and It Was Them**: does he read as sitting on the bell?
+19. **It Was Not Even Him Who Wanted It**: can you see Oliver from the first camera?
+20. **They Had to Tie Bacon to Their Feet**: do the skaters read?
+21. **They Went In at One and Came Out of Another**: can you tell the two monsters apart?
+22. **Twelve Pairs Every Single Morning**: do the holes in the shoes read? The stairs are thin.
