@@ -17,7 +17,7 @@ SEED = 1659
 NAME = "It Is Supposed to Be His Brother's Turn"
 DESCRIPTION = "There's a school, it's in the hills, it's a Saturday so there's nobody there. And there's three of them come out of the trees. And the mother's sat down by the fence, she's had enough, she's got her back against it. And they've had a look at the slide. One of them's gone up the steps, and he's sat at the top, and he's looked down it, and he's come back down the steps. And the other one's got on the swing. He got on it the wrong way round to start with. And he's got it now, he's got his bottom on it and he's got hold of the chains, and it goes. It only goes a bit. And he's got such a look on his face. And his brother's waiting. He's sat there, he's got his paws in his lap. He's given it a minute. And he's come round the back, and he gave him a push. I don't know if he meant to be nice. The caretaker had come to do the boiler. He sat in his van. He said he'd had the kids in that playground nine years and they'd never once taken turns."
 SUBJECT = "A living black bear cub sitting on a playground swing holding the chains."
-PARTS = {"nucleus": "Barrelorgan", "membrane": "Zoogarden", "cytoplasm": ("Leaf", "even"), "sky": "Swinging"}
+PARTS = {"nucleus": "Bearfishing", "membrane": "Zoogarden", "cytoplasm": ("Leaf", "even"), "sky": "Swinging"}
 ORIGIN = {
     "maker": "a living black bear cub, and a Saturday",
     "today": "a caretaker in his van",

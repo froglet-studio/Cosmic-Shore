@@ -423,6 +423,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Guitarist | a guitarist standing on the amplifiers, and everybody's hands in the air | strings, songs, noise, strings that nobody touches |
 | Bigtelescope | a big telescope with somebody at the eyepiece, and the planets | stars, lenses, looking, clocks |
 | Gargoyle | a gargoyle on its corner with its wings half open, and the roofs and bats | churches, bats, stone, bad weather |
+| Hangingten | a surfer in front of the curl of a wave, and the beach | waves, beaches, balance, things that slide |
+| Samurai | a samurai with his sword up because of a wasp, among gates and lanterns | blades, blossom, paper, ceremony |
+| Sloth | a sloth on its back under a bough, and the forest floor below | canopies, vines, sleep, no hurry |
+| Bearfishing | a bear in the river with a salmon in its mouth, and more on the way | bears, rivers, fish, camps |
+| Bigmantis | a mantis with its arms folded, and the grasshoppers and butterflies | leaves, insects, stems, waiting |
+| Weathervane | a cockerel turning on its pole over a roof, and all the weather there is | hens, roofs, villages, wind and rain |
+| Bullfighter | a bull and somebody with a cloth, and the crowd's hands up | cattle, horns, crowds, rings |
+| Cupid | a small person on a cloud with wings and a bow, and the people it was meant for | love, letters, weddings, near misses |
+| Narwhals | three narwhals up through the ice, and who lives on it | ice, whales, snow, tusks |
+| Hippopotamus | a hippopotamus with her mouth open and the birds doing her teeth | mud, teeth, reeds, ponds |
+| Skijumper | a ski jumper past the end of the hill, and the judges | slopes, snow, leaps, mountains |
+| Fortuneteller | a fortune teller at her table with the glass ball, the cards and the cat | magic, cats, candles, the future |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |
@@ -1591,6 +1603,9 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
   is the same all along, so only the figures seem to move.
 - **A wall can be one tall picture, floor to roof**, as in `parts/murals.py`, `parts/storeys.py`, `parts/cutaways.py`, `parts/crosssections.py`, `parts/insides.py`, `parts/outsides.py` and `parts/whereabouts.py`: `tall` lays a drawing 2,000 units high on the ball itself, four to six times round. A
   beanstalk, the whole depth of the sea, a gorilla on a tower. It stands still and has one subject, so give it to a cell with open sky (`covered` under 60%).
+- **The tall pictures told soonest hold one big thing** a person can name, floor to roof (a kraken, an owl, a hand), with small people doing something to it. A busy
+  scene with no big shape turns to texture. Between 60% and 78% `covered` it shows in part; over 78% it is lost. Never put a line wall in front of a line sky.
+- **Look at a new part in the cells that hide it least**, in two of them. Cells chosen by story alone hid about a dozen walls of one set (2026-12-27).
 - **A thing cut open is the best tall picture**: flats with the front off, a mountain cut in half, a clock tower with one wall gone. Every room or shelf
   is a small scene, so the wall goes on giving from near as well as far. Leave the middle of a net or a web open for whoever lives there, and leave out
   the leaves behind an animal: a line figure on other lines is lost.

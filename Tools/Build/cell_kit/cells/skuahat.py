@@ -17,7 +17,7 @@ SEED = 1537
 NAME = "It Goes for the Highest Bit"
 DESCRIPTION = "You're on the hill and there's a brown bird standing on a lump. That's all it's doing. You think you'll go round. It's got an egg somewhere, and it's not going to tell you where, and you're about to tread on it. So it goes up, and it goes a long way off, and you think that's that. And then there's a noise like a sheet being torn, and it's coming straight in at the height of your face with its feet down. It weighs as much as a bag of sugar and it isn't going to stop. It hits you on the hat. It goes for the highest bit. So everybody on that island walks about with a stick held up over their head, with a glove on it, and it hits the glove. The postman's got a very old broom. They're quite good friends now. It's had eleven hats."
 SUBJECT = "A great skua diving at a hat to defend its egg."
-PARTS = {"nucleus": "Shipinabottle", "membrane": "Fronds", "cytoplasm": ("Highkicks", "even"), "sky": "Elder"}
+PARTS = {"nucleus": "Skijumper", "membrane": "Fronds", "cytoplasm": ("Highkicks", "even"), "sky": "Elder"}
 ORIGIN = {
     "maker": "living skuas, and a hill with one egg on it",
     "today": "somebody who isn't going to tell you where it is",

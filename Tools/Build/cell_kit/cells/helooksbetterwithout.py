@@ -226,7 +226,7 @@ SHOTS = {
     "face": eye([-420, 860, -920], [0, 480, 0], 84),
     "porpoise": eye([1000, 160, -640], [300, -160, 0], 88),
 }
-PARTS = {"nucleus": "Ducks", "membrane": "Fishbones", "cytoplasm": ("Bubbles", "even"), "sky": "Seaside"}
+PARTS = {"nucleus": "Hangingten", "membrane": "Fishbones", "cytoplasm": ("Bubbles", "even"), "sky": "Seaside"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
