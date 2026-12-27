@@ -126,6 +126,30 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Traffic | toy cars, lorries and buses on three ring roads | roads, towns, machines |
 | Satellites | satellites going round a small striped world | dishes, telescopes, orbits |
 | Carousel | a fairground carousel of horses, two rows going round | fairs, toys, wheels |
+| Hats | bowlers, top hats, sun hats, a witch's and a crown | crowds, shows, things worn |
+| Books | books fallen open, and piles of shut ones | libraries, measuring, anything written down |
+| Gramophones | gramophones, horns out, a record on each | sound, sirens, speeches |
+| Luggage | suitcases, trunks and a hat box in the air | journeys, moving house, lost things |
+| Bells | bells with their clappers flying | churches, races, thresholds |
+| Peaks | a small world all mountains | hills, passes, quarries, volcanoes |
+| Viaducts | three viaducts going right round, arch after arch | bridges, borders, tunnels |
+| Bakes | loaves, plaits, buns, pretzels and long sticks | kitchens, ovens, meals |
+| Sheaves | corn in sheaves, ears out | farms, harvest, gardens |
+| Cattle | cows standing out all over | farmyards, plains, beasts of burden |
+| Signposts | signposts, no two agreed about the way | roads, crossings, the lost |
+| Chairs | kitchen chairs, ladder backs and stools | rooms, audiences, houses that move |
+| Cats | cats sitting up, walking, and one asleep | cats, houses, anything curious |
+| Dice | dice in the air, no two showing the same | chance, games, sums |
+| Post | letters shut and open, parcels, a pillar box now and then | messages, offices, copying |
+| Hands | hands: open, pointing, waving, a thumb up | people, helping, holding on |
+| Telephones | telephones with dials, some off the hook | calls, hearing, waiting |
+| Shears | scissors, blades out | hair, hedges, cloth, cutting |
+| Flasks | a chemist's flasks and tubes, some bubbling over | chemistry, kitchens, bright ideas |
+| Cakes | tiered cakes, slices and little ones in paper | parties, sharing, layers |
+| Ducks | ducks and their ducklings | ponds, baths, parks |
+| Hearts | plump hearts, some with an arrow through | love, blood, valentines |
+| Padlocks | padlocks sprung and shut, some with a key or a dial | safes, gates, lock and key |
+| Candles | candles alight in their saucers | night, birthdays, mirrors |
 
 **Where the middle is open, the nucleus is half the cell.** `cell_parts.py covered <key>` prints how much of the nucleus
 the cell's own prisms hide. Under 40% it is seen from everywhere: choose it with care and take a rare one. Over 65% only
@@ -137,6 +161,9 @@ for every cell) before drawing a set, and draw for the open cells.
 **A thing with a name beats a pattern.** A village, a laid table, a church's ribs are known at a glance and belong to one kind of cell; a lattice belongs to all of
 them and so to none. Peel, the plainest, was on 306 cells until `parts/places.py`. A closed shell (an egg was tried) is a dull lump from most sides: draw a thing by
 its ribs, or as many small copies standing out from the middle.
+
+Broad smooth bodies do not work: a ring of breaking waves (tried for `parts/belongings.py`) was a heap of domes from every side. Water reads by its
+drops, as in Splash. A bridge needs thick piers and a wide deck, or its arches look like the spokes of a wheel.
 
 **Thirty of them move**: Swings to Moire above, Lamp, Waterwheel, Flotilla, Railway, Jellies, Flutter, Marchers, Clocks, Atom, Traffic, Satellites, Carousel, and Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
 balls roll) and Peel (the inner ribbon winds). In `parts/working.py` (`WORKING`) and `parts/nuclei.py` such a nucleus is in `MOVING`: its function returns the still body
@@ -252,7 +279,7 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Moons | the moon's whole month in rows | still | nights, tides, calendars |
 | Spiders | spiders let down on their threads | swing and turn | webs, attics, silk |
 
-Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop) behind a wall drawn in lines: the two tangle and neither reads.
+Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop, Curtainup, Scenery, Cloister, Galleries, Undercroft, Heavysea) behind a wall drawn in lines: the two tangle and neither reads.
 
 A wall made of small solid shapes (Geese, Butterflies, Pinwheels, Bats) is dark violet: put a black sky behind it, never Dawn or Tissue,
 whose blue is as dark as the birds are and swallows them.
@@ -414,6 +441,20 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Skylights | a cavern whose roof has fallen in, in seven places | sinkholes, mines, digging |
 | Icecave | the northern lights through the way out | ice, hoards, anybody awake at night |
 | Lookout | mountains and a lake from a cave above them | ledges, watchers, old stones |
+| Rooftops | old streets all round, gables and chimneys, lamps in a few windows | towns, parades, postmen, burglars |
+| Downtown | tall blocks at night, floor on floor of windows | flats, building sites, neon, anything high up in a city |
+| Hamlet | a village on low hills, one light here and there | cottages, gardens, small railways, village affairs |
+| Bigtop | the inside of a striped tent, up to its ring | circuses, fairs, camping |
+| Parasol | one great sunshade seen from under it | beaches, picnics, anything that keeps the sun or the rain off |
+| Curtainup | stage curtains all round, folded and lit from below | theatres, music, magicians, animals that dance |
+| Scenery | painted flats and boards behind a curtain | the back of a stage, pictures, things that are not what they look like |
+| Library | a round library, some spines gilt, the night over the top shelf | books, archives, maps, writing |
+| Pantry | jars on every shelf, a few of them alight | kitchens, cellars, chemists, anything kept in a bottle |
+| Cloister | a covered walk of arches, three deep | churches, palaces, old halls |
+| Galleries | four storeys of arches with nobody in them | castles, stations, towers, big shops |
+| Undercroft | tall arches standing in black water | cisterns, crypts, tunnels, moats |
+| Moonroad | the open sea, a low moon and its road on the water | boats, fishing, islands, swimmers |
+| Heavysea | great swells one before another under torn cloud | storms, lighthouses, wrecks, whales that fight |
 
 **The last fourteen are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
 (`HyperSeaSkybox.shader`, 2026-12-26). Each is one `_...Strength` number, 0 in the shared sky, so nothing else in the game changed:
@@ -425,6 +466,11 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **Look for twins.** `cell_parts.py twins` names the cells that wear the same nucleus, wall and sky as another. Two parts that suit a subject suit its neighbours too, so a family dressed in one sitting comes out alike: change at least the sky and one more for each.
 - **A sky can be a near thing.** The shader stands four rows of tree trunks round the cell (`_TrunkStrength`, `_TrunkCount`, `_TrunkWidth`, `_TrunkSeed`), or makes the sky the inside of a cave with one to seven openings (`_RockStrength`, `_RockCount`, `_RockOpen`, `_RockSeed`, `_RockDirection`). They cover whatever else the sky draws, hills included, so a mouth of rock with a lake beyond it is two lines. Point the first opening where the cell is open. The trunks are the better of the two in play: they stand behind any cell that is open, forest or not. The rock suits a cell with gaps in it; a cell that is itself a cave hides it. Behind the trunks use a wall of small things, never one of level lines.
 - **A horizon turns a cell into a place.** The sky shader draws far hills (`_RidgeStrength`, `_RidgeHeight`, `_RidgeRise`, `_RidgeScale`, and `_RidgeMirror` for still water below) and rings of light round one point (`_HaloStrength`, `_HaloCount`, `_HaloSize`, `_HaloWidth`, `_HaloDirection`). Both cost one test when off. Put them behind a subject that stands on the ground; a microscopic cell or a deep-sea one loses by them.
+- **A sky can be a built place.** Streets of roofs with lit windows (`_Town...`), a tent roof of striped cloth (`_Canvas...`) and
+  stage curtains (`_Drape...`), 2026-12-26. Keep the windows dim: at 0.4 they are the brightest thing in the cell, at 0.17 they are a town.
+- **Rows make a room.** Shelves (`_Shelf...`), arches (`_Arch...`) and the sea (`_Sea...`), 2026-12-26: one shape drawn small and many
+  times, in rows that bend round the cell, reads at once and leaves the middle to the world. A few warm ones among the many (a gilt
+  spine, a jar alight) do more than making them all brighter. A thick wall (Columns, Masonry, Tracery) hides all of it.
 - **Lines before lines are a tangle.** Currents, Marbling and Barometer never go behind a wall that is lines itself (Strata, Contours,
   Swirl, Filings, Labyrinths, Orbits, Score, Ripples). Put them behind solid shapes or a net.
 - **What they cost.** The shader run as C++ on a processor, the shared sky being 1.00: Nursery 0.77, Abyss 0.83, Elder 0.87, Shafts 0.88,
