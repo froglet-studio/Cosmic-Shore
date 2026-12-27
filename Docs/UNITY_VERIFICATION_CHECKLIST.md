@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Are Only Letting Somebody On to There Is Somebody in That One (2026-12-27, `claude/forest-cells-133`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{ferristrees,paratrees,bellringers,chestwood,platespin,crownwood,pinyonmesa,cloudpines,ipetree,liontamer,trojantree,whistlethorn}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Are Only Letting Somebody On: round with the seats, right round the light, over the top and down the front, and do not rock it.
+- [ ] It Is Just the First Step: down through the strings, right round the light, and bend your knees.
+- [ ] Look to, Treble Is Going, She Is Gone: up through the ropes, right round the light, under the bells, and let go.
+- [ ] It Was the Same Age as Her: along the drawers, right round the light, up in between the flowers, and shut the third one down, it sticks.
+- [ ] It Is the One at the End You Want to Watch: in between the poles, right round the light, under the plates, and give one of them a twist.
+- [ ] The Trees Went Out to Choose a King: in under the fur, right round the light, up through the points, and do not say yes.
+- [ ] It Is Under the One Next to the Other One: under the arch, right round the light, up and along the red steps, and remember where you put it.
+- [ ] It Has Had Its Arm Out for a Thousand Years: in where it is showing you, right round the light, over the clouds and in between the fingers, and thank the man.
+- [ ] He Has Only Just Done That Bit: round under the flowers, right round the light, and go gently, you will only bring some more down.
+- [ ] You Never Turn Your Back on Gerald: in through the hoop, right round the light, past the drums, and look where Gerald is.
+- [ ] Ooh, Is That for Us: along the wall, right round the light, under the horse, and say that you did not see anybody.
+- [ ] There Is Somebody in That One: in between the thorns, right round the light, past all of the balls, and if one of them stops whistling, go.
+
 ## 🔴 Twelve forests, Smile, Marjorie to Over One and Under One (2026-12-27, `claude/forest-cells-132`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{synchroswim,trickwood,climbframe,karaokewood,paranapines,mossballs,gateau,yulelog,matchwood,trumpettree,spacewood,withybed}.py`.
