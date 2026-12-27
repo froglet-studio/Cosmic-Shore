@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Counts Even If He Falls Off, Then He Threw His Axe in the Lake, One Hand for the Ship and One for Yourself, They Could Not Afford Fireworks, It Is a Good Year if It Gets to the River, There Are Two Hundred People Inside That One** (2026-12-25), six cells:
+
+- **It Counts Even If He Falls Off**: Ten horses racing round a town square covered in orange earth, with nobody using a saddle and mattresses stacked on the corner. One horse has lost its rider and is still in it, the whole town is packed into the middle with the flags of ten streets, and there is a thin tower on one side
+- **Then He Threw His Axe in the Lake**: A tall orange log church on an island, with twenty-two purple domes like onions climbing up one above another. The one who built it is on the shore throwing the axe away, and there are rowing boats and a dark wood all round the lake
+- **One Hand for the Ship and One for Yourself**: A tall ship leaning over in a storm, with eleven sailors in a row on a rope high up the middle mast, rolling up a wet sail by hand. The youngest is at the very end. Three smaller ships are out in the same waves, and the gulls are enjoying it
+- **They Could Not Afford Fireworks**: Blacksmiths in straw hats throwing ladles of melted iron at a purple town wall in the snow, so that it bursts into tall trees of orange sparks. Behind them there are furnaces with people pumping the bellows, and the whole town has come out to watch
+- **It Is a Good Year if It Gets to the River**: Six wooden wheels taller than a house, stuffed with burning straw and rolling down a dark hill to a cyan river, each with an orange track behind it. The town runs along beside them with torches, there are holes in the hedge, and boats wait on the river
+- **There Are Two Hundred People Inside That One**: Giants made of dahlias being carried down a village street by people hidden inside them. There is one as high as three houses with its hand out, a fish, a crowned head, and something long with a lot of middle, and rows of feet are walking under every one
+
 **One Knot at a Time, You Are Not Allowed to Use Your Hands, Wait Until It Comes Up Again, The Rest of the Year They Put Out Fires, That Should Have Woken It Up, It Is Only White Where They Aimed It** (2026-12-25), six cells:
 
 - **One Knot at a Time**: An orange fishing net as big as a harbour, hung up over the masts, the chimneys and the church to be mended. The whole village sits on it with needles and balls of string, cats walk about on top, and there is one great hole that a porpoise made

@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Counts Even If He Falls Off, Then He Threw His Axe in the Lake, One Hand for the Ship and One for Yourself, They Could Not Afford Fireworks, It Is a Good Year if It Gets to the River, There Are Two Hundred People Inside That One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Counts Even If He Falls Off, Then He Threw His Axe in the Lake, One Hand for the Ship and One for Yourself, They Could Not Afford Fireworks, It Is a Good Year if It Gets to the River, There Are Two Hundred People Inside That One". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Counts Even If He Falls Off**: Fly round with the horses past the mattresses, low over the flags of the ten streets, and up the thin tower
+2. **Then He Threw His Axe in the Lake**: Fly round and round the church from the bottom dome to the top one, in under the porch, and out over the lake to look for the axe
+3. **One Hand for the Ship and One for Yourself**: Fly in between the masts under the yards, out along the row of boots to the end, and then down through the spray past the bow
+4. **They Could Not Afford Fireworks**: Fly along the wall in front of the trees of sparks, over the furnaces and the people pumping, and back through under the gate
+5. **It Is a Good Year if It Gets to the River**: Fly down the hill beside the first wheel, look through the middle of it between the spokes, and beat it to the water
+6. **There Are Two Hundred People Inside That One**: Fly down the street between the giants, up over the hand of the first one, and low past all of the feet
+7. Frame rate in each with the plants grown.
+
 ## 🔴 One Knot at a Time, You Are Not Allowed to Use Your Hands, Wait Until It Comes Up Again, The Rest of the Year They Put Out Fires, That Should Have Woken It Up, It Is Only White Where They Aimed It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "One Knot at a Time, You Are Not Allowed to Use Your Hands, Wait Until It Comes Up Again, The Rest of the Year They Put Out Fires, That Should Have Woken It Up, It Is Only White Where They Aimed It". Never run in Unity. Toy Box, Cell Selector.
