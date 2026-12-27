@@ -4232,6 +4232,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Can See You Perfectly Well, They Built It in the Way, It Was a Very Nice Boat, It Will Be the Man With the Sandwiches, It Took Four Goes, The Ground Has Gone Soft, It Flagged Down a Bicycle, They Are on the Wrong Side of the Wall, She Has Hurt Her Ankle, The Dog Says It Is All Right (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Can See You Perfectly Well**: does it read as a cow's face, and do you find the eyes?
+2. **They Built It in the Way**: does it read as an elephant indoors, and do you find the person at the desk?
+3. **It Was a Very Nice Boat**: does it read as a walrus, and do you see the boat under it?
+4. **It Will Be the Man With the Sandwiches**: do they read as pigs, and do you find the boat?
+5. **It Took Four Goes**: does it read as a bear lying in a hammock?
+6. **The Ground Has Gone Soft**: do they read as foxes in the air, and do you find their mother?
+7. **It Flagged Down a Bicycle**: does it read as a koala, and do you see the wheel and the bottle?
+8. **They Are on the Wrong Side of the Wall**: do they read as sheep, and do you find the one on the wall?
+9. **She Has Hurt Her Ankle**: does it read as a cow, and do you see what she is hanging from?
+10. **The Dog Says It Is All Right**: do you see which one is the dog?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Is Holding Its Breath, Wait for the Green Man, They Were All Wearing Them That Summer, There Is a Bit of a Breeze Getting Up, Do Not Look, Just Step Off, He Goes In Backwards, He Is Not Allowed, He Is at Work, It Was Only a Small Sneeze, Who Is a Good Boy, Come Here, He Has Still Got the Hat (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

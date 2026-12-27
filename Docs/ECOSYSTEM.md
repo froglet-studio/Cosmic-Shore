@@ -17351,6 +17351,21 @@ And ten more, from a bull in a china shop to a fire station dog:
 
 They ask for a shop's worth of plates, some small cars, a dead salmon, a coconut, a carrot, and a fire hose.
 
+And ten more, from a Highland cow's fringe to a cheetah and its dog:
+
+- **It Can See You Perfectly Well**: the face of a Highland cow, with the core for the middle of it and a fringe over the lot.
+- **They Built It in the Way**: an elephant walking through a hotel lobby over the core, with her calf behind her.
+- **It Was a Very Nice Boat**: a walrus asleep round the core in somebody's boat, seen from above.
+- **It Will Be the Man With the Sandwiches**: pigs swimming round the core in clear water, and a boat.
+- **It Took Four Goes**: a black bear lying back in a hammock, with its feet round the core.
+- **The Ground Has Gone Soft**: three fox cubs in the air over a trampoline, one the wrong way up, and their mother on the edge.
+- **It Flagged Down a Bicycle**: a koala standing up against a bicycle wheel with the core for its hub, drinking from a bottle.
+- **They Are on the Wrong Side of the Wall**: an island with a wall round it, and the sheep on the outside eating seaweed.
+- **She Has Hurt Her Ankle**: a cow with flowers round her neck, hanging under a helicopter over the mountains.
+- **The Dog Says It Is All Right**: a cheetah and a dog sitting either side of the core with their heads together.
+
+They ask for a reception desk, a small boat, a hammock, a trampoline, a bicycle, and a helicopter.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
