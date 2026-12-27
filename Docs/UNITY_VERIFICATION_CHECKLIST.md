@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 BeeDaisy, SnailLeaf, ChameleonFly, ScarabBall, ToucanFig, MeerkatWatch, CrocPlover, BearFloe, MoosePond, PelicanCatch, HermitShell, BeaverGnaw, AnteaterHill, WoodpeckerTrunk, SeahorseWeed (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Any of them**: shoot out ONE prism close to the crystal. Only a part of the scene should wither, not all of it (each has two or three roots).
+2. **CrocPlover**: fly between the open jaws. Is there room, and does the bird read as standing in there?
+3. **BeaverGnaw, WoodpeckerTrunk**: do the trunks read as wood, or as brick chimneys?
+4. **ToucanFig**: does the hole in its breast read as a pale bib, or as damage?
+5. **HermitShell**: does the coil read as a shell on its back, or as a ball it is rolling?
+6. **BearFloe**: do the head and short muzzle read as a bear's, not an anteater's?
+
 ## 🔴 KangarooJoey, LionRock, CamelOasis, WhaleFluke, HippoEgret, FoxDive (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

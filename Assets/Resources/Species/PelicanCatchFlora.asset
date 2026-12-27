@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: PelicanCatchFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 5c07f0118a2fe9b1bff1ad48617af500, type: 2}
+  - {fileID: 11400000, guid: 72bd58c7fd0388e2e2e0d530d4659881, type: 2}
+  - {fileID: 11400000, guid: a1c40de90a5cc81ec21202416c970783, type: 2}
+  - {fileID: 11400000, guid: da519b3ef4daed778ca59e8c6adc7d18, type: 2}

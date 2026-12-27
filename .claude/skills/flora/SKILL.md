@@ -949,6 +949,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **Turn the animal the way everybody knows it.** A sea otter seen from above, held upright, read as an owl on a branch; the same otter side on, afloat, read as an otter.
 * **Give a four-legged body a chest, a waist and hips.** A diving fox drawn as one even tube was read as a weasel, then as a wasp. A hip shell, a thinner middle and a deeper chest shell, with the brush narrow where it joins and whole inside the picture, was read as a fox by both judges.
 * **A face is cut along the line it is looked at from.** The holes go right through the head, so a head turned to one side shows no sky through them. Keep the face square to NEAR and turn the body instead.
+* **Give a scene two or three roots.** `nursery_figures.lit` picks up to three prisms well round from one another. In Amoebius one hit on a single root took a whole scene from 334 prisms to 1; with three the most that hangs on one root is commonly a half to two thirds.
+* **A shell worn by something is a flat coil seen side on.** A hermit crab under a pointed whelk read as a lump of bricks, and with a coil of separate ribs as a dung beetle and its ball. A close-tiled coil, both eyes on stalks apart against the sky, and a claw with open air between its fingers was named by both judges.
+* **Turn a flat tail to face the viewer.** A beaver's paddle seen edge on read as a rat's tail.
+* **A muzzle is as deep as half the head.** A polar bear with a tapering one read as an anteater; a square one 13 units in radius on a head of 16 did not.
+* **An eye hole or a nest hole goes through BOTH walls**, else the lit back wall shows in it and there is no hole.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

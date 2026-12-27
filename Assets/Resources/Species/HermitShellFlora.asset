@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: HermitShellFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 1f0707bcd6d4b6174fad8e085c9ec1a5, type: 2}
+  - {fileID: 11400000, guid: 49114a6cf878b22d6406f97018700d28, type: 2}
+  - {fileID: 11400000, guid: adccbe5967a2a03e0b9077166803a0d9, type: 2}
+  - {fileID: 11400000, guid: b1f8f2bb31b32d529f82dc0aa470c3e9, type: 2}
