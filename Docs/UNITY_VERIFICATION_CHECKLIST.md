@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Everything Off the Shelves, It Is Nearly Half Past, Do Not Put Your Hand in With the Fog, Mind My Step, I Have Just Done It, Has Anybody Got Any More Yellow, A Bit More at Your End, Sold, to the Lady Who Was Waving (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Everything Off the Shelves, It Is Nearly Half Past, Do Not Put Your Hand in With the Fog, Mind My Step, I Have Just Done It, Has Anybody Got Any More Yellow, A Bit More at Your End, Sold, to the Lady Who Was Waving". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Everything Off the Shelves, It Is Nearly Half Past**: Fly along the street from the middle to the end, back underneath, and in behind the numbers.
+2. **Do Not Put Your Hand in With the Fog**: Fly along between the cages, in with the thunder, and over the pool with the wave in it.
+3. **Mind My Step, I Have Just Done It**: Fly up the ladder past the chair and the tea, and round the back of the moon where the milk is left.
+4. **Has Anybody Got Any More Yellow**: Fly up the inside of the rainbow, over the sheep, and out where the red has gone.
+5. **A Bit More at Your End**: Fly along the line of the horizon, under the gulls, over the bump, and through the loop.
+6. **Sold, to the Lady Who Was Waving**: Fly in at the end over the hats, round the one on the string, and out through the roof.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Wants Another Inch Off the Bottom, To Me, To You, No, to Me, Hold That Till They Come Back, That Is Quite Dark Enough, Thank You, Please Do Not Fill the Exhibits, Sit Still, I Am Nearly at the Sea (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Wants Another Inch Off the Bottom, To Me, To You, No, to Me, Hold That Till They Come Back, That Is Quite Dark Enough, Thank You, Please Do Not Fill the Exhibits, Sit Still, I Am Nearly at the Sea". Never run in Unity. Toy Box, Cell Selector.

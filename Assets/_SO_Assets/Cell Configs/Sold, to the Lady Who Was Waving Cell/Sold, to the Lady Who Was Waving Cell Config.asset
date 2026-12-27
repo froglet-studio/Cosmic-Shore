@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Sold, to the Lady Who Was Waving Cell Config
+  m_EditorClassIdentifier:
+  CellName: Sold, to the Lady Who Was Waving
+  Description: They are led in one at a time on a string. The long flat one has never been any trouble. There is one that looks like a horse from the left and they are all sitting on the left. A farmer wants something that will rain, he does not mind what it looks like. The small one was not meant to be in the sale and has been crying on the carpet. There is a man at the back who buys fog. The hammer has got a dent in it from last year, when they sold the thunder. The ones who are sold go out through the roof. Fly in over the hats, round the one on the string, and out through the roof.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d59ea7a5f394d43d9cb01e61c7522797, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bd26a808890f1c5a7fc25b96e3f1d154, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 53b080cc73027857bead9bb23f47700c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 88723200
+    RestlessExitVolume: 88720000
+    FrenzyEnterVolume: 88770600
+    FrenzyExitVolume: 88761000

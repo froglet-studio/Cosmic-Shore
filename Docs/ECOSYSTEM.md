@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Everything Off the Shelves, It Is Nearly Half Past, Do Not Put Your Hand in With the Fog, Mind My Step, I Have Just Done It, Has Anybody Got Any More Yellow, A Bit More at Your End, Sold, to the Lady Who Was Waving** (2026-12-25), six cells:
+
+- **Everything Off the Shelves, It Is Nearly Half Past**: There are houses all along the minute hand, and every hour they are upside down. They nail the beds. The ones who live by the middle hardly notice. On the hour hand it is cheaper and nothing has ever happened, and in the seconds there is only one man, and he is holding on.
+- **Do Not Put Your Hand in With the Fog**: All the weather is kept in a zoo. The thunder has the big cage with the double doors, the hail is behind bars and you have to wear a hat, and a very old heat wave is asleep on a rock. The frost has pressed its hand on the glass. Some of the cages are open, and everybody is looking at the sky.
+- **Mind My Step, I Have Just Done It**: The moon has a window cleaner, a postman and a milkman, and this is the ladder they use. Somebody has put a chair about half way, and a woman sells tea at the cloud. There is a dog who can go up and not down. A boy is holding the bottom. He was only asked to do it for a minute.
+- **Has Anybody Got Any More Yellow**: A rainbow has come down across a farm, and seven men with a pot each are mending it by teatime. It is hollow, and there were sheep in it already. The red has come away at the join and gone down the lane. They are holding it up with chairs. One of the men is indigo and does not know which that is.
+- **A Bit More at Your End**: The horizon has had a kink in it since the storm, and six teams of men are pulling it straight. One end is tied round a hotel. A ship went over the bump and has come back for another go. The gulls sit on it in a row, and that does not help. They think it was the whale.
+- **Sold, to the Lady Who Was Waving**: A sale of clouds, led in one at a time on a string. There is one that looks like a horse from the left, and a small one that was not meant to be in the sale and has been crying on the carpet. A farmer wants something that will rain. The ones that are sold go out through the roof.
+
 **It Wants Another Inch Off the Bottom, To Me, To You, No, to Me, Hold That Till They Come Back, That Is Quite Dark Enough, Thank You, Please Do Not Fill the Exhibits, Sit Still, I Am Nearly at the Sea** (2026-12-25), six cells:
 
 - **It Wants Another Inch Off the Bottom**: The sky was dragging in the sea, so it is having its hem taken up. Dressmakers kneel all round the horizon with pins in their mouths, and the lighthouse is the pin cushion. One stretch has not been stitched yet, and it still has seaweed on it. They have told the sky to stand still.
