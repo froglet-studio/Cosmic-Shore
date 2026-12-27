@@ -954,6 +954,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **Turn a flat tail to face the viewer.** A beaver's paddle seen edge on read as a rat's tail.
 * **A muzzle is as deep as half the head.** A polar bear with a tapering one read as an anteater; a square one 13 units in radius on a head of 16 did not.
 * **An eye hole or a nest hole goes through BOTH walls**, else the lit back wall shows in it and there is no hole.
+* **Stripes are cut in a face, not in a body.** Stripes cut through a round trunk vanish, because the lit far wall shows in every slot. A tiger's face on a shallow curved shield one tile thick, with nothing behind it, keeps every stripe, both eyes and the mouth dark from any side.
+* **A fish is built along its length.** One tiled like a ball read as a flower at the end of a bill, and made a kingfisher a hummingbird. Lofted from nose to tail with a wide fork and a hole for the eye, both judges saw a fish.
+* **Leave the ground open under a small thing.** A mouse on tiles is one more lump of tiles.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

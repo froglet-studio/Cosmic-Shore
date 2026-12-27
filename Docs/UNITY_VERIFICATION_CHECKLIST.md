@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 HedgehogLeaves, HeronEdge, OstrichEggs, KingfisherRise, MantisStem, WalrusHaul, IbexCrag, OrangVine, DragonflyReed, TigerGrass, OwlPounce, TurtleJelly (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TigerGrass**: fly at it head on, then past it. It is a face with no body behind it: is that a good surprise or a cheat?
+2. **OwlPounce**: is the prey under the talons seen as a mouse?
+3. **OrangVine**: do the plates round the face read as cheeks, or as a lion's mane?
+4. **KingfisherRise**: from 250 units, kingfisher with a fish or hummingbird at a flower?
+5. **HedgehogLeaves**: 275 thin spines. Do they shimmer at a distance?
+6. **IbexCrag, WalrusHaul**: does the open tiling of the rock read as rock?
+
 ## 🔴 BeeDaisy, SnailLeaf, ChameleonFly, ScarabBall, ToucanFig, MeerkatWatch, CrocPlover, BearFloe, MoosePond, PelicanCatch, HermitShell, BeaverGnaw, AnteaterHill, WoodpeckerTrunk, SeahorseWeed (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
