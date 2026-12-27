@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Only Came for the Slow One to He Only Leant on It for a Second (2026-12-27, `claude/forest-cells-124`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{lyretrees,oakandlime,longbeard,applearrow,palmgale,skitracks,looroll,monkeychain,cherryhatchet,fallingwell,treelift,walkingstick}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Only Came for the Slow One: along with them round the light, in between the feet, and when it stops do not clap, just wait.
+- [ ] They Asked to Go at the Same Time: through under their arms, and round the light, and round the house, and the goose is still there and it still bites.
+- [ ] Is It Still Tuesday: along the beard, in between the trees on it, twice round the light, and do not touch the hat.
+- [ ] Can You Stop Breathing In: from the bow to the apple, all of the long way round the light, and go over the top of it, please, just over the top.
+- [ ] It Is Only a Bit of Wind: round with all of it, under the palms, with the wind right behind you, and if you can get in by the light it is quite nice in there.
+- [ ] How Did He Do That: down the hill along the lines, twice round the light, and when you get to the tree, well.
+- [ ] Somebody Has Been Round in the Night: in through the streamers, right round the light, and come out with some of it on you, and look as if you do not know.
+- [ ] Nobody Make Him Laugh: along under them, over the river and right round behind the light, and go gently, and whatever you do, do not make them laugh.
+- [ ] I Would Just Like to Say: in through the blossom while it is still coming down, under the trunk and right round the light, and if anybody asks you, you were not here.
+- [ ] They Are Not Flying, They Are Falling Very Well: down with them through the trunks, twice round the light, with everything stuck out, and land on something.
+- [ ] There Is Somebody Still in This One: up under it and go round the light with it, once, slowly, and wave to the squirrel, and see if you can explain.
+- [ ] He Only Leant on It for a Second: up round it through the flowers and over the bend, right round the light, and do not try to pull it out.
+
 ## 🔴 Twelve forests, It Is the Next One Along to Nothing Personal, It Is the Smell (2026-12-27, `claude/forest-cells-123`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{wrongtree,moneytree,dryad,ragtree,honeyfungus,larchgold,sandalwood,caratseeds,robinsleaves,standanddeliver,nowood,camphor}.py`.

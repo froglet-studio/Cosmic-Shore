@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Only Came for the Slow One Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Only Came for the Slow One
+  Description: He was not trying to do anything. He had lost somebody and he was sitting on a rock. And he played the slow one, and he got to the end, and he thought that it had gone a bit dark. And there was an oak. It had not been there. It was sort of looking the other way. And he played it again, and there was a poplar, and it was out of breath. They had never done it before. You would think that they would be in a muddle, with the feet, only they had been thinking about how you would do it for some time. There was a pine who had come eleven miles. There were some willows who were in a terrible state before he had even started. And a lion came, and sat down by a deer, and neither of them noticed. And there is a hill in the north of there with nothing on it at all. They never went home. They got as far as the sea, and it stopped, and they stood there, all in a curve, the way that you would stand if there was somebody in the middle. They are still there. You can see it on a map. Fly along with them round the light, in between the feet, and when it stops do not clap, just wait.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a1a52f55277674b3853c820ed8b1a23e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d5bbb932e0232ab7d7fa794cad0eb193, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 9191200
+    RestlessExitVolume: 9188000
+    FrenzyEnterVolume: 9238600
+    FrenzyExitVolume: 9229000
