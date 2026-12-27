@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nobody Tell Them That It Is a Boat, The Soup Is Leaning, The Empress Wants Another Go, It Is Much Better When Somebody Has Driven Over It, He Always Did Want to Go in an Aeroplane, It Was Bigger When We Set Off (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Tell Them That It Is a Boat, The Soup Is Leaning, The Empress Wants Another Go, It Is Much Better When Somebody Has Driven Over It, He Always Did Want to Go in an Aeroplane, It Was Bigger When We Set Off". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Tell Them That It Is a Boat**: Fly down the middle of the river, over the rafts and between the rowing boats that are towing them. Two cows went first. Some of the elephants are walking across on the bottom, with only their heads and noses out.
+2. **The Soup Is Leaning**: Fly under everybody's feet and between the wires, then along the table past the cook. The arm of the crane goes all the way down to its lorry in the street, and somebody's fork is half way.
+3. **The Empress Wants Another Go**: Go down one slope with the sledges, and at the bottom you are at the foot of the other one, so go up it. You can also fly underneath, in and out of the wooden legs, and along the front of the palace.
+4. **It Is Much Better When Somebody Has Driven Over It**: Fly low along the road over the patterns and round the lorries. At the sides there are more carpets rolled up in piles and hung on racks, and men on walls drinking tea.
+5. **He Always Did Want to Go in an Aeroplane**: Follow the fish and the shoe behind it, over the heads of the band. In the open workshop beside the street there are a bottle, an onion, a cocoa pod and an aeroplane, all nearly done.
+6. **It Was Bigger When We Set Off**: Fly through the tunnel that the sea has made in it, up over the penguins on the top, and down the ropes to the ships. The whole town is waiting on the sand with buckets.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Wake Him Up until We Have Finished, The Back Legs Cannot See Anything, Do Not Look Up for Your Own One, She Has Forgotten the Word, And It Was the Mouse That Did It, Please Do Not Sit on the Lamp (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nobody Wake Him Up until We Have Finished, The Back Legs Cannot See Anything, Do Not Look Up for Your Own One, She Has Forgotten the Word, And It Was the Mouse That Did It, Please Do Not Sit on the Lamp". Never run in Unity. Toy Box, Cell Selector.

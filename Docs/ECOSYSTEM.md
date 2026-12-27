@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Tell Them That It Is a Boat, The Soup Is Leaning, The Empress Wants Another Go, It Is Much Better When Somebody Has Driven Over It, He Always Did Want to Go in an Aeroplane, It Was Bigger When We Set Off** (2026-12-25), six cells:
+
+- **Nobody Tell Them That It Is a Boat**: Elephants crossing a wide river on big rafts covered with earth and grass, so that they will think that they are still on the bank.
+- **The Soup Is Leaning**: A dinner table with eighteen people strapped in their chairs round it, hanging from a crane a very long way above a city.
+- **The Empress Wants Another Go**: Two hills made of whole trees and ice in a palace garden, side by side and pointing opposite ways, with people sliding down both of them.
+- **It Is Much Better When Somebody Has Driven Over It**: New carpets are laid out edge to edge along a road that goes right round the world, with lorries, a goat herd and other traffic going over them.
+- **He Always Did Want to Go in an Aeroplane**: A funeral with a brass band, dancing down a street behind a coffin made in the shape of an enormous painted fish.
+- **It Was Bigger When We Set Off**: An iceberg as big as a town, with a cloth skirt on, being pulled up to a hot orange beach by six small ships.
+
 **Nobody Wake Him Up until We Have Finished, The Back Legs Cannot See Anything, Do Not Look Up for Your Own One, She Has Forgotten the Word, And It Was the Mouse That Did It, Please Do Not Sit on the Lamp** (2026-12-25), six cells:
 
 - **Nobody Wake Him Up until We Have Finished**: A man as long as a street is asleep on a beach in a purple coat, tied down with string by very small people with ladders.
