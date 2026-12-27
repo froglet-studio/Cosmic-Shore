@@ -17,7 +17,7 @@ SEED = 1458
 NAME = "Could Somebody Give It a Push"
 DESCRIPTION = "It lay down. It had an itch, in the middle, where you can't get at it, so it rolled, and it went a bit too far and now it's on its back with four legs in the air and it can't do anything about it. It's the wool. It's got a year's worth on, and it's rained, and it's a shape that a sheep can't get up from. The others have had a look. They've gone back to eating. If nobody comes it'll blow up like a balloon, and there's a crow on the wall who's got the time. So if you're out for a walk, and you see one, you go over and get hold of a good handful each side and heave. It'll stand there. It's got to have a lean on you for a minute, till its legs have come back. Then it'll go off without a word."
 SUBJECT = "A sheep stuck on its back (cast sheep), unable to get up."
-PARTS = {"nucleus": "Suds", "membrane": "Geese", "cytoplasm": ("Pappus", "even"), "sky": "Pleats"}
+PARTS = {"nucleus": "Mills", "membrane": "Tussock", "cytoplasm": ("Luck", "even"), "sky": "Parting"}
 ORIGIN = {
     "maker": "living sheep, and a hillside for them to fall over on",
     "today": "an animal that's no good upside down",

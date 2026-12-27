@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Should Have Woken It Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Should Have Woken It Up
+  Description: The winter will not go by itself, so somebody has to tell it. They put on a whole sheep each, a hat like a haystack with ribbons on, and two copper bells as big as buckets, and they walk through the snow in two lines with a hop every third step, so that every bell in the valley goes at once. You can feel it in your teeth. Behind them the snow is already going and there are crocuses in the footprints. Fly down the street between the two lines at bell height, over the hats, and out along the green side
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 26ee06706aa04ca5828f20ef85b8d1af, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: babdf43ed44a99c1ab359611a26b0b8b, type: 3}
+  Sky: {fileID: 2100000, guid: 033b00fa33c202254c71baf326e997d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 96aa4f56c77b25563c5de39e4f2622a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4a253e310851398dd25f5a3e409d274e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 45703200
+    RestlessExitVolume: 45700000
+    FrenzyEnterVolume: 45750600
+    FrenzyExitVolume: 45741000

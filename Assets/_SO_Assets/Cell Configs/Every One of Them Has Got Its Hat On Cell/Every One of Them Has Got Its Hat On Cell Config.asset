@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Every One of Them Has Got Its Hat On Cell Config
+  m_EditorClassIdentifier:
+  CellName: Every One of Them Has Got Its Hat On
+  Description: A volcano put it all down, first the soft sort and then a lid of the hard sort. Then it rained for a few million years. Wherever there was a bit of lid left it kept the rain off, so there is a tall stalk with a hat on, and there are thousands of them. You can dig it with a spoon. So somebody did, and put in a door, and a shelf, and then a bedroom for his mother, and when they had a baby they dug a bit further in. There are little square holes at the top for the pigeons, painted round the edges, because pigeons like red. The kitchen is always cool. If the hat ever falls off, they have to move. Slalom in and out between the stalks, go in at somebody's front door, up the stairs, and out where the pigeons live.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 142395c2e6a958a64483cd62638e7a8c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5bad7a374339172558016591cd5256d6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5819cf37d44383891c79581d250de2f5, type: 3}
+  Sky: {fileID: 2100000, guid: ea5559ef44706edfaebd00dbf295f6d9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dfb9b0fdc06c05789128f2e2463e7ab6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4d23ee6c2d5039a546b237e019d84088, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12500
+    RestlessExit: 12300
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 47960200
+    RestlessExitVolume: 47957000
+    FrenzyEnterVolume: 48006600
+    FrenzyExitVolume: 47997000

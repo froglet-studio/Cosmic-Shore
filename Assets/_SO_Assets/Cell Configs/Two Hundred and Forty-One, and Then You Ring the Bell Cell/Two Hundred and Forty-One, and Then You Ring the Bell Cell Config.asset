@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Two Hundred and Forty-One, and Then You Ring the Bell Cell Config
+  m_EditorClassIdentifier:
+  CellName: Two Hundred and Forty-One, and Then You Ring the Bell
+  Description: Somebody had to build it there. There was a perfectly good hill. But no, he wanted it out on the rock, where the waves come right through the holes underneath, and so there had to be a bridge, and then steps, and the only way to get the steps up was to go this way and that way and this way. Everybody counts them. Nobody gets the same number twice. At the top there is a little church with a red roof and a rope, and you ring it three times and you may have a wish. Fly up over the steps, in and out of the bends past everybody having a sit down, round the bell, and down through the arch where the sea goes in
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8a58f3c7bf639a034af7d85a3c0e852a, type: 3}
+  Sky: {fileID: 2100000, guid: 36d2772bd9cf36e341a6f022cc97cbec, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a992efba3f390a79594925906a795657, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b856d520965089279f1be0573b39e1cb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 18400
+    FrenzyExit: 17800
+    RestlessEnterVolume: 39893200
+    RestlessExitVolume: 39890000
+    FrenzyEnterVolume: 39939600
+    FrenzyExitVolume: 39930000

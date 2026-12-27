@@ -162,7 +162,7 @@ SHOTS = {
     "layers": eye([-860, -160, -760], [-300, -520, 0], 100),
     "above": eye([300, 1080, -340], [0, -200, 0], 106),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Swirl", "cytoplasm": ("Sherd", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Meander", "membrane": "Swirl", "cytoplasm": ("Sherd", "even"), "sky": "Trilithons"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

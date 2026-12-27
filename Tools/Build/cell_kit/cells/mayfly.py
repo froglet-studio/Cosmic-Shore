@@ -16,7 +16,7 @@ KEY = "mayfly"
 SEED = 1217
 NAME = "It Had Plans for Tomorrow"
 DESCRIPTION = "It has no mouth, because it was never going to need one. It came up through the water this afternoon and put on wings, and then, because it is the only insect that does this, it changed its mind about them and put on a better pair. There are about four thousand others here and they are all dancing, and it is the best evening any of them has ever had. Come up from the river, in between the wings, go round the core, over the enormous eyes, and away along one of the three long tails."
-PARTS = {"nucleus": "Flutter", "membrane": "Hourglasses", "cytoplasm": ("Spore", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Flutter", "membrane": "Hourglasses", "cytoplasm": ("Waiting", "even"), "sky": "Rushes"}
 ORIGIN = {
     "maker": "living mayflies over a river at dusk",
     "today": "a creature lives until something eats it",

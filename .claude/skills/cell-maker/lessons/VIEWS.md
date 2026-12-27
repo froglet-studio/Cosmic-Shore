@@ -18,3 +18,6 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **Draw all four pictures, then give the first place to the strongest.** The view that was planned as the opening was the weaker one in four cells out of eight.
 - **Put `EYES`, the places the pictures are taken from, in the cell and keep 200 to 380 clear round each.** One satellite in front of the camera spoils the first look at a cell.
 - **A picture that must be read goes below the core, tipped at the pilot.** A picture lying flat in a tray could not be made out. With its normal at about 0.6 up and 0.8 forward and its top edge just under the core, it looks at you.
+- **Stand the main figure 20 to 30 degrees to one side of the first view** (the forests). Dead ahead it hides the core; a quarter turn round, it is seen edge on.
+- **The game's camera stands closer than `look` does**: keep what matters between 450 above the middle and 450 below.
+- **A hat is seen from a little above.** From level with the face, the town crier's brim (`hehasgotabell`) was a stack of bars; from 300 up it was a hat, and the mouth still read.

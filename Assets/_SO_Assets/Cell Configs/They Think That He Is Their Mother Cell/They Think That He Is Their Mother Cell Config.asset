@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Think That He Is Their Mother Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Think That He Is Their Mother
+  Description: Somebody dressed as a bird, in a very small aeroplane with no sides, and forty young birds following it because they think it is their mother. Nobody had ever shown them the way. There were not any old ones left to do it. So he has got a white sheet on and a loudspeaker which goes honk, and he is doing thirty miles an hour. It is twelve hundred miles. In the spring they will come back by themselves, and he will have to go by train.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 699c0a50054e82f58daa16c1dd31419b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6cb49dd087dba043907a0feac3f4a834, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4c62945a93ba1e400030cd0cf1d5babd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 43550200
+    RestlessExitVolume: 43547000
+    FrenzyEnterVolume: 43596600
+    FrenzyExitVolume: 43587000

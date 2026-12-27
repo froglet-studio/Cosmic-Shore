@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only Till the Next Lake Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only Till the Next Lake
+  Description: Twelve people carrying a long boat over a hill, because the lake stops here and there is another one on the far side. All you can see of them is legs. The one in front is the only one who can see where they are going, and he is seven. Somebody has left a kettle in it. There are eleven more boats behind, and each has twenty-four legs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 896f3a11ba7b8757042d2efbe864881e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3a210ca29e4ae754e5024f75464dfd8b, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f918b44e7d99f7f05e0c60dc07af097a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 48abf9175fb9ca3cd4cc66a70b319f19, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 41199200
+    RestlessExitVolume: 41196000
+    FrenzyEnterVolume: 41246600
+    FrenzyExitVolume: 41237000

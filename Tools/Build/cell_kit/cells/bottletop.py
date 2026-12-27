@@ -242,7 +242,7 @@ SHOTS = {
     "bottletop": look(at(spot(1)[0] - 0.20, spot(1)[1] - 40, 220)[0], at(spot(1)[0] + 0.12, spot(1)[1], 170)[0], 88),
     "chests": look(at(spot(6)[0] - 0.45, 860, -240)[0], at(spot(6)[0], 700, -60)[0], 92, -Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bottles", "cytoplasm": ("Grain", "streams"), "sky": "Pantry"}
+PARTS = {"nucleus": "Peel", "membrane": "Bottles", "cytoplasm": ("Waiting", "streams"), "sky": "Pantry"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "SeaPen", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

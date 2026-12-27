@@ -16,7 +16,7 @@ KEY = "lonelywhale"
 SEED = 1294
 NAME = "Nobody Has Sung Back Yet"
 DESCRIPTION = "Somebody was listening for submarines and heard a whale. All the others sing down at the bottom, where you feel it more than hear it. This one sings a good bit higher, like the lowest note on a tuba. It has been round and round the same ocean for thirty years and more, and they've heard it every winter, and nobody has ever seen it. They don't know if the others can hear it and don't know what to say. But it's getting lower, a little bit every year. It's nearly there."
-PARTS = {"nucleus": "Pollen", "membrane": "Geese", "cytoplasm": ("Minnow", "even"), "sky": "Moonroad"}
+PARTS = {"nucleus": "Pod", "membrane": "Geese", "cytoplasm": ("Minnow", "even"), "sky": "Tallships"}
 ORIGIN = {
     "maker": "a living whale, and a long way off some others",
     "today": "a creature that calls and waits",

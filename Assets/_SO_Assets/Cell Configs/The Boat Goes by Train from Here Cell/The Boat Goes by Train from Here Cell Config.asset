@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Boat Goes by Train from Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Boat Goes by Train from Here
+  Description: There is a hill in the way. They could have dug a staircase of locks, but somebody had a better idea. The boat goes along the canal till the canal stops, and there is a cradle waiting for it there, under the water. Then a wire starts to pull, and the whole boat comes up out of the water, dripping, with everybody still sitting on it having their coffee, and goes off up the grass. Another one is coming down the other side to balance it. A water wheel does all of it. The cows do not even look round. Go up the rails behind a boat, over the top, and splash in at the other side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f894492dd059fdb6d4fb9e2ee7f45417, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9f90d56e6a7af14c1f36aa0c817096be, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ab78155e0185e87b51a906f853376dd4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 17700
+    FrenzyExit: 17100
+    RestlessEnterVolume: 47812200
+    RestlessExitVolume: 47809000
+    FrenzyEnterVolume: 47859600
+    FrenzyExitVolume: 47850000

@@ -17,7 +17,7 @@ SEED = 1444
 NAME = "Nobody Had Given Her a Hook"
 DESCRIPTION = "There were two bits of wire on the table, a hooked one and a straight one, and there was a small bucket with some meat in it down a tube. It was to see which one she'd pick. Then the other crow flew off with the hooked one. So she had a go with the straight one. It doesn't work, a straight one. She stopped, and she took it over to where some sticky tape was, and jammed the end in, and pulled, and it came out bent, and she went back and got the bucket. It was a Tuesday. Nobody'd ever shown her wire, it doesn't grow where she's from. They wrote it down and looked at each other. They did it again and she did it again, nine times out of ten, and once she just picked up the whole tube and shook it."
 SUBJECT = "A New Caledonian crow bending wire into a hook tool (Betty)."
-PARTS = {"nucleus": "Swings", "membrane": "Foam", "cytoplasm": ("Spark", "even"), "sky": "Gauze"}
+PARTS = {"nucleus": "Swings", "membrane": "Bottles", "cytoplasm": ("Fixings", "even"), "sky": "Controlroom"}
 ORIGIN = {
     "maker": "living crows, and something worth fishing for",
     "today": "a hook, made on purpose by somebody with no hands",

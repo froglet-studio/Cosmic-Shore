@@ -17,7 +17,7 @@ SEED = 1434
 NAME = "I Am Only Having the One"
 DESCRIPTION = "It isn't a monkey and it isn't a bear and it isn't a cat. It's got a tail that works as an arm, and it's hung itself up by it, and turned round so that its back feet are on backwards, that's something it can do, and let itself down. The flower only opens at night, and there's a good mouthful in each one, and it's got a tongue as long as a pencil for getting at the last bit. Now it's got yellow all over its face. It'll go to the next tree and put its yellow face in the next one. That's what the tree's been after. The tree thinks it's got a very cheap postman. It's had eleven. It says that it's only had the one, and it's got yellow in its eyebrows."
 SUBJECT = "A kinkajou hanging by its tail drinking nectar from a balsa flower."
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Petal", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Bud", "membrane": "Blossom", "cytoplasm": ("Teatime", "even"), "sky": "Skylights"}
 ORIGIN = {
     "maker": "living kinkajous, and living flowers that open at night",
     "today": "an animal that's a postman and doesn't know",

@@ -333,7 +333,7 @@ SHOTS = {
     "dunes": look(at(3.0, 0.9, 760), at(3.7, 0.25, 540), 104, UP),
     "far": look(at(4.4, -0.75, 1120), at(4.4, 0.0, 470), 104, UP),
 }
-PARTS = {"nucleus": "Gramophones", "membrane": "Ripples", "cytoplasm": ("Grain", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Gramophones", "membrane": "Ripples", "cytoplasm": ("Grain", "streams"), "sky": "Oasis"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

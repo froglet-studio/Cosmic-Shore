@@ -16,7 +16,7 @@ KEY = "proboscis"
 SEED = 1246
 NAME = "It Gets in the Way of Dinner"
 DESCRIPTION = "It grows all his life. When he is old it hangs down past his mouth and he has to push it to one side to get a leaf in. When he shouts it stands straight out. All the lady monkeys think that it is wonderful, and the bigger the better, so here it is, and the rest of him is only there to carry it. He can swim, too, and drops out of trees into the river from forty feet up, flat on his front. Come in over the top of the nose, between the eyes, round under it to the mouth, and out past the leaf."
-PARTS = {"nucleus": "Pumice", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Pumice", "membrane": "Monkeys", "cytoplasm": ("Tropics", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living proboscis monkey in a mangrove by a river",
     "today": "a creature has a nose for finding things",

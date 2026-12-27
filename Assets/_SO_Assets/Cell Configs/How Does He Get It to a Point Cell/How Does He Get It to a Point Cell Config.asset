@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: How Does He Get It to a Point Cell Config
+  m_EditorClassIdentifier:
+  CellName: How Does He Get It to a Point
+  Description: Red, yellow, orange, and a blue that makes your teeth hurt. It is all powder. He sits in the middle of it with a very small spoon. He will not say how he gets the top so sharp, and he does it again every time somebody buys some, and he will not start until you have looked away. You must not run in here. You must not sneeze. There is a cat asleep on the turmeric and she has been yellow since March. Overhead there are mats, with the sun coming through the gaps in stripes. Fly low down the lane between the points, under the mats, and round the biggest heap of all to look at the top of it
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f9a05f6e972121db8134259ad51efb3f, type: 3}
+  Sky: {fileID: 2100000, guid: 96df0cf645a53a9c1a1e20d8c8494d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 34ef7dd723d726cd05815bebccc616b6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9fb24a587c69f90f24799a16c55c7e0c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 49445200
+    RestlessExitVolume: 49442000
+    FrenzyEnterVolume: 49491600
+    FrenzyExitVolume: 49482000

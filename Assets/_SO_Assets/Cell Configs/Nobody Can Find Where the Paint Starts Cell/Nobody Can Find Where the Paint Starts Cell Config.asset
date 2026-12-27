@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Can Find Where the Paint Starts Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Can Find Where the Paint Starts
+  Description: You come up a dark stair in the middle and there you are, on top of a hill, with an army all the way round you. The picture is as long as a street and as high as a house and it has got no ends. In front of it there is real mud, a real cart with a wheel off and a real fence, and halfway along the fence turns into paint, and nobody has ever put their finger on the place. A child is trying. Come up the stair, go round over the real grass, and then get right up close to the wall and look along it
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1baec7624dcfd53e785d6f62f8117f30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fe6e15b8ec6a78016beb75cb4ca1c70d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 72d974b2f176198d652e26402c9009a6, type: 3}
+  Sky: {fileID: 2100000, guid: 156ec372bc424b2b783ed7b218471ba2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 99cd43973fc3604722d49bc79f2bb509, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: efa7fe321be86a57aa2ca6cfca01fadc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 81180200
+    RestlessExitVolume: 81177000
+    FrenzyEnterVolume: 81227600
+    FrenzyExitVolume: 81218000

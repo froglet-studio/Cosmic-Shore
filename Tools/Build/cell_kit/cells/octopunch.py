@@ -17,7 +17,7 @@ SEED = 1495
 NAME = "It Was Not Even Doing Anything"
 DESCRIPTION = "They go hunting together. It's true, the octopus goes along the bottom poking its arms down the holes, and there's four or five fish who come with it, all sorts, and whatever runs out one of them gets. It's a good arrangement. Everybody has dinner. There was somebody filming it. And they're all going along nicely, and there's a grouper there on the left, just swimming, and an arm comes out, quite slowly at first, and then it goes bop. Right on the side of the head. The fish goes over sideways. Then it comes back, and it goes to the other end of the queue. They watched all of it, eight times it did that. They could see why for some of them. One of them had been hogging. But there's two where nobody'd done a thing. They put in the paper that it might be spite."
 SUBJECT = "An octopus punching a fish."
-PARTS = {"nucleus": "Pumice", "membrane": "Roots", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Seahorses", "membrane": "Tendrils", "cytoplasm": ("Reef", "even"), "sky": "Kelpbeds"}
 ORIGIN = {
     "maker": "living octopuses, and fish to come along",
     "today": "somebody clever who's in a mood",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Go On, It Is Only Stones Cell Config
+  m_EditorClassIdentifier:
+  CellName: Go On, It Is Only Stones
+  Description: There are two rows of them across the river, and in between the plain ones somebody has carved turtles as big as a car, all swimming upstream. Schoolchildren go over without looking. A man with a cake box has got as far as the ninth turtle, where the gap is a bit wider, and he is thinking about it. A dog has gone over four times to show him. Herons stand on the ones that nobody uses. Fly low up the river between the two rows, round the biggest turtle, and through under the bridge that everybody else takes
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c4421e2b706d2ed2d1cac81e63e309fc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d7fdd4e20141fad9c40b1149453f54a7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c3c2a834071aeb857c7584a521c3b00d, type: 3}
+  Sky: {fileID: 2100000, guid: 60fa025dba82e8743c3eb6c06360098f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 00f7877e46ed36b2c6e46a0553470e79, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b3e55ac50b29c3a74fe152af6a428b56, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 45555200
+    RestlessExitVolume: 45552000
+    FrenzyEnterVolume: 45602600
+    FrenzyExitVolume: 45593000

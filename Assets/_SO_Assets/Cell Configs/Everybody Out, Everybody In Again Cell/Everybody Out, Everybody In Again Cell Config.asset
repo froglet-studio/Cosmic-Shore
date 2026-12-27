@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Out, Everybody In Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Out, Everybody In Again
+  Description: It used to be how the post got over. The river is a mile wide and it is full of ice that is going somewhere else, so you paddle where there is water, and where there is ice you all jump out and run with the boat, with one foot in it and one foot out. There are thirty boats, and nobody is going in a straight line. A steam ferry is stuck in the middle with everybody on it cheering. Fly over the ice between the boats, round the ferry, and up the bank under the flags
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 36b7ae8b9618891a569ef6d67b1f5349, type: 3}
+  Sky: {fileID: 2100000, guid: 033b00fa33c202254c71baf326e997d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2147816813ce533bfe1425176070c39f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 91bb03c77e867522f0cac1a4faf0b7ae, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 46056200
+    RestlessExitVolume: 46053000
+    FrenzyEnterVolume: 46103600
+    FrenzyExitVolume: 46094000

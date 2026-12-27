@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Keep Your Arms Still or It Is Cheating Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Keep Your Arms Still or It Is Cheating
+  Description: She has got her arms down by her sides, and her face is not doing anything at all, and underneath there is a riot. She has got wood on her shoes. And there is a whole line of them, and they all come down at the same time, and it is like somebody dropping a drawer. And the top half has not noticed! It is as if she is standing in a lift. And her hair is a wig, and it goes up and down, boing. My gran said that it was because of the kitchens. They were so small and there were so many people that you could only go up. And they took the door off, and they put it on the floor, to dance on, because the floor was only mud. That is why you need to keep it all on a door. And some of them put a horse's skull under it so that it was louder. And if you put a glass of water on her head then it is still there at the end. Only do not do that with my cousin.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d9fad907af1e3ab435b4c0be85a5e106, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a2fb0156e627fc227908d676e9e8208, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cec54e8fcfec89ee6bbd47ec5b150bff, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dde3a3613b4f8291f3b8863f2cfafbee, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 14357200
+    RestlessExitVolume: 14354000
+    FrenzyEnterVolume: 14403600
+    FrenzyExitVolume: 14394000

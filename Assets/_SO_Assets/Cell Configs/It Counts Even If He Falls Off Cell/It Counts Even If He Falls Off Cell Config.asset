@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Counts Even If He Falls Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Counts Even If He Falls Off
+  Description: Once in the summer they put earth down over the paving stones of the square and hang mattresses on the corner, and ten horses go round it three times for the ten streets of the town. It is over in ninety seconds. They talk about it for the rest of the year. There are no saddles, and a horse that comes in first with nobody on it has won just the same. The whole town stands in the middle and turns round as they go by. Fly round with the horses past the mattresses, low over the flags of the ten streets, and up the thin tower
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c483856e4415c5d991e2a636ab45e823, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 292917f8d5f5df43885c418c608b5d44, type: 3}
+  Sky: {fileID: 2100000, guid: 96df0cf645a53a9c1a1e20d8c8494d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b8e9303a7ef3fa05ee02485fbd9a6c90, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9ba068dce45c9c9d62f2c5b4c97b202c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 18400
+    FrenzyExit: 17800
+    RestlessEnterVolume: 57189200
+    RestlessExitVolume: 57186000
+    FrenzyEnterVolume: 57236600
+    FrenzyExitVolume: 57227000

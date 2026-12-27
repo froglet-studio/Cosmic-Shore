@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Knitted a Sock Since Tuesday Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Knitted a Sock Since Tuesday
+  Description: Shepherds who live on legs six feet long, because the whole of the country is a puddle. You strap them on when you get up in the morning, sitting on the window sill, and you take them off at night. There is a third one to lean on, so then you are a stool. From up there you can see all of your sheep and all of everybody else's. You can go as fast as a horse. You cannot pick anything up. So they stand there all day, leaning, and knit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1d96bf7ea8a3cc744f61e587caf049b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e9e2499d7e6a82e0dcfa2e3bf7542902, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 14b892fb688d9ed288d80e1741011ee3, type: 3}
+  Sky: {fileID: 2100000, guid: e756ed8d6ab5fd4b94c934c28e90781f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cb3910b2bf17af4ec44b0f1c5adc1840, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6a6a35a305ab9cb860017d3b67477ebc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 39491200
+    RestlessExitVolume: 39488000
+    FrenzyEnterVolume: 39537600
+    FrenzyExitVolume: 39528000

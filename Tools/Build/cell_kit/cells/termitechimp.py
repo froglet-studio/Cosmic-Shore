@@ -17,7 +17,7 @@ SEED = 1376
 NAME = "He Took the Leaves Off First"
 DESCRIPTION = "He was the one with a white beard, and he was the first who didn't run away. She was lying in wet grass with a pair of binoculars. He'd got his back to her. He picked a stem, and looked at it, and threw it away, and picked another one, and he pulled the leaves off down one side and then the other. He poked it down the hole, a long way, and waited, and drew it out very gently with his mouth ready, covered in termites, holding on. He did it for an hour. He licked it. When it got bent he turned it round. She sent a telegram. Up to then it had said in all the books that we were the only ones who made things, that was what we were. They'd have to change the word for tool, somebody wrote back, or the word for man, or let him in."
 SUBJECT = "David Greybeard, the chimpanzee Jane Goodall saw fishing for termites with a grass stem at Gombe."
-PARTS = {"nucleus": "Pumice", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Pumice", "membrane": "Monkeys", "cytoplasm": ("Foragers", "even"), "sky": "Savanna"}
 ORIGIN = {
     "maker": "living chimpanzees, and termites that hold on",
     "today": "a creature that makes a thing before it needs it",

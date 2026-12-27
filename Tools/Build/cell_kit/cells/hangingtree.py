@@ -220,7 +220,7 @@ SHOTS = {
     "above": {"pos": P(560, 700, 560).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(120, -660, 880).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Swirl", "cytoplasm": ("Drop", "even"), "sky": "Trench"}
+PARTS = {"nucleus": "Rootball", "membrane": "Swirl", "cytoplasm": ("Castaway", "even"), "sky": "Trench"}
 FLORA = [
     {"species": "RootCurtain", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Marram", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

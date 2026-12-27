@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Eighty Miles, and They Have All Got Boots On Cell Config
+  m_EditorClassIdentifier:
+  CellName: Eighty Miles, and They Have All Got Boots On
+  Description: Nine thousand geese walking to London in the autumn, and every one of them has got little boots on. It is tar and sand. You walk them through the warm tar, and then through the sand, and then it is dry and they have got boots. They go a mile in an hour and they eat whatever is at the side. It takes until October. The turkeys want to go up into the trees at four o'clock, and then that is that for the day, but a goose will walk by moonlight if you ask it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c3c2a834071aeb857c7584a521c3b00d, type: 3}
+  Sky: {fileID: 2100000, guid: c2b794ecd472d7b847f2a40c71dcc8d4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c8da11d6c342c6792645305834068ab3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d2aa35586e3b0760cf3b42c153af69dc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 47002200
+    RestlessExitVolume: 46999000
+    FrenzyEnterVolume: 47049600
+    FrenzyExitVolume: 47040000

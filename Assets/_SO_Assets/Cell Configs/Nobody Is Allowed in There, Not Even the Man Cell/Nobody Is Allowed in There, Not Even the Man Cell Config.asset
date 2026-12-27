@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Is Allowed in There, Not Even the Man Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Is Allowed in There, Not Even the Man
+  Description: You put your ticket in the slot. Far down at the bottom a thing like a tea tray on a stalk wakes up, turns round, and thinks about it. Then it goes up. There are three hundred and twenty cars on the shelves in there, all the way round and all the way to the top, with their noses to the middle, and not one person. It goes past every one of them very fast without touching anything. It stops, it puts out its tongue, and it brings one down as if it were a wedding cake. It is the wrong one. Fly straight up the middle of the tower with the cars all looking in at you, round behind the arm, and out over the top to the other tower
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 955ca764fefd63d64dd3885ba6ad246a, type: 3}
+  Sky: {fileID: 2100000, guid: e6f3eb43a9bacddc2c0ceea29bbe844b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e2706e4764cd4f6d4c4eb711fa59f19b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fd48f07718654ec197f36021fa8d62b4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 53848200
+    RestlessExitVolume: 53845000
+    FrenzyEnterVolume: 53895600
+    FrenzyExitVolume: 53886000

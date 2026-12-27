@@ -17,7 +17,7 @@ SEED = 1328
 NAME = "He Lets Go and She Turns Over"
 DESCRIPTION = "She has been on the nest since April, in the middle of the reeds, and she doesn't get out much. He comes over with the shopping. He doesn't land, because then everybody would know where it is. He calls, and she comes up under him, and he lets go of it, and just then she rolls right over on to her back in the air and puts up one foot. She doesn't look as if she's hurrying. Then she drops back into the reeds a good way off from the nest and walks the rest. He goes and gets another one. It's about eight times a day."
 SUBJECT = "Marsh harriers, a male making an aerial food pass to the female, who turns upside down to catch it."
-PARTS = {"nucleus": "SeedHead", "membrane": "Fronds", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Mills", "membrane": "Wheat", "cytoplasm": ("Threshing", "even"), "sky": "Longgrass"}
 ORIGIN = {
     "maker": "living harriers and a marsh with a nest in it",
     "today": "two creatures that hand a thing over in the air",

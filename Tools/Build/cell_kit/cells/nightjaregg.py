@@ -17,7 +17,7 @@ SEED = 1422
 NAME = "Mind Where You Put Your Feet"
 DESCRIPTION = "There isn't a nest. She's just put it down on the floor. She's put herself down on top of it and she's gone. She's bark and dead leaves and a bit of old fern, and she's shut her eyes, because that's the only part of her that shines, and she'll let you walk right up. She'll let you put your boot down next to her. If it's going to be on top of her she'll go off like a firework and flop about with a broken wing until you've followed her all the way over there, and then it'll be better. At night she opens her mouth and you see that it's most of her. She was supposed to milk goats with it. He's on a post somewhere making a noise like a small motorbike that's two fields away. He can do nineteen hundred notes a minute. She's heard them."
 SUBJECT = "A nightjar sitting on her egg on the ground, camouflaged among dead leaves."
-PARTS = {"nucleus": "Pollen", "membrane": "Cilia", "cytoplasm": ("Understorey", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Owlery", "membrane": "Autumn", "cytoplasm": ("Understorey", "even"), "sky": "Fairyring"}
 ORIGIN = {
     "maker": "living nightjars, and a wood with an untidy floor",
     "today": "a bird that has dressed as the floor",

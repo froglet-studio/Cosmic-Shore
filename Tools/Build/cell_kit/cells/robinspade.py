@@ -17,7 +17,7 @@ SEED = 1403
 NAME = "It Was Its Garden First"
 DESCRIPTION = "You've dug for ten minutes and you've gone in to look for a hat. It's on the spade before the door has shut. It's got the reddest front in the county and legs like two bits of wire, and it's looking into the hole that you've made with its head on one side, very much as a builder does. It thinks you're a pig. It isn't being rude. There used to be big pigs in the woods that turned the ground over, and robins went about behind them, and now there's you. There's a worm. It has had it. If another robin comes over the wall there'll be a fight and somebody may be killed, but it doesn't mind you at all, you're slow, and you do get the worms up. It's singing. That means get off."
 SUBJECT = "A European robin perched beside a gardener's spade, waiting for worms."
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Hedgehogs", "membrane": "Trellis", "cytoplasm": ("Kitchengarden", "even"), "sky": "Hamlet"}
 ORIGIN = {
     "maker": "living robins, and ground that somebody turns over",
     "today": "a very small landlord",
