@@ -72,6 +72,11 @@ match is appended to the log as it lands.
 Matches flown to an end: **0**. Candidates scored: **0**. The player builds in under a minute; it is the menu load that
 does not fit this machine (the process alone takes 10.6 GB of the 16 GB, with no swap).
 
+**The likely cause, measured by the parent session, not here:** on today's `Ys-work` the menu load parses the whole
+fauna and cell catalogue (lifeform assets went from 261 on 2026-12-19 to 3,337; about 2.2 GB of YAML), so the player
+does not reach the menu inside the judge's per-process limit (240 + 2 x `--limit` seconds). It is not Pod Hunt. Until
+that load is cut, give the process time with `--limit 600` (1,440 s a process).
+
 **Two candidates worth flying first, from reading `OrcaArcadeHelm`** (not measured):
 
 - `aiScanRange` 2000: with no rival inside the scan range `StandOff` steers to the centre and the hull hunts nobody,
@@ -79,13 +84,13 @@ does not fit this machine (the process alone takes 10.6 GB of the 16 GB, with no
 - `aiStandoff` 120 (shipped Legendary 170): the helm circles its rival at this range, swung 35 degrees; closer is a
   shorter missile flight. The Raid goal uses half of it, so watch that too.
 
-**To continue on a machine with 32 GB or more** (the search starts from the shipped numbers):
+**To continue** (more memory helps; one process at a time on 16 GB) (the search starts from the shipped numbers):
 
 ```
 export DOTNET_ROOT=$HOME/.dotnet10 PATH=$HOME/.dotnet10:$PATH REGATTA_JUDGE_BIN=/tmp/judge-bin REGATTA_JUDGE_WORKERS=1
 echo '[{}, {"aiScanRange": 2000}, {"aiStandoff": 120}, {"aiScanRange": 2000, "aiStandoff": 120}]' > c.json
-python3 Tools/Compute/evaluators/podhunt_search.py --candidates c.json --log s.jsonl --seeds 1,2 --limit 300
-python3 Tools/Compute/evaluators/podhunt_search.py --walk 12 --log s.jsonl --seeds 1,2 --limit 300
+python3 Tools/Compute/evaluators/podhunt_search.py --candidates c.json --log s.jsonl --seeds 1,2 --limit 600
+python3 Tools/Compute/evaluators/podhunt_search.py --walk 12 --log s.jsonl --seeds 1,2 --limit 600
 python3 Tools/Compute/evaluators/podhunt_search.py --report s.jsonl
 ```
 
