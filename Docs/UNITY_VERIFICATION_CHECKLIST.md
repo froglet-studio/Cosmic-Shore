@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Put Your Finger There, It Wants a Bit More Tail, It Will Not Go over the Knuckle, Whoa, He Says, to a Road, It Goes Flat in the Afternoon, It Would Rather Stand (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Put Your Finger There, It Wants a Bit More Tail, It Will Not Go over the Knuckle, Whoa, He Says, to a Road, It Goes Flat in the Afternoon, It Would Rather Stand". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Put Your Finger There**: Go in at the end that has not been folded yet, down the street between the trams, and come out over the bow.
+2. **It Wants a Bit More Tail**: Go up along the string, over the sheep, and all the way back down the tail.
+3. **It Will Not Go over the Knuckle**: Fly between its fingers, round the ring once, and out past the ladder.
+4. **Whoa, He Says, to a Road**: Get on the road at the gate and stay on it for as long as it will let you.
+5. **It Goes Flat in the Afternoon**: Fly round behind the icicles, all the way along, with the long ones in the middle.
+6. **It Would Rather Stand**: Get on at the front, squeeze past the hill, and get off at the back.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 The Hill Is Not at Home to Visitors, It Would All Come Down Otherwise, It Keeps Looking for Ships, That One Can Go Backwards, It Is Not Late, It Is Winter, The Small One Has Got Thunder in It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Hill Is Not at Home to Visitors, It Would All Come Down Otherwise, It Keeps Looking for Ships, That One Can Go Backwards, It Is Not Late, It Is Winter, The Small One Has Got Thunder in It". Never run in Unity. Toy Box, Cell Selector.

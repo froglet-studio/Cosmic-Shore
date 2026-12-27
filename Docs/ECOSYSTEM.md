@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Put Your Finger There, It Wants a Bit More Tail, It Will Not Go over the Knuckle, Whoa, He Says, to a Road, It Goes Flat in the Afternoon, It Would Rather Stand** (2026-12-25), six cells:
+
+- **Put Your Finger There**: It is a present. They are doing the last bit of string. Put your finger there, says somebody. You can hear trams in it. It says on the label that it is not to be shaken.
+- **It Wants a Bit More Tail**: It took all of the uncles to get it up. There is a hill on the end of the string, with sheep on it, and they do not mind. It wants a bit more tail, says Grandad. Do not let go when it pulls.
+- **It Will Not Go over the Knuckle**: It is a very big day on Saturday. The ring is lovely. It will not go over the knuckle. He has sent the boy for some soap. Everybody has said congratulations to the wrong planet.
+- **Whoa, He Says, to a Road**: It got out last night, and it has been all over the hills with its lines flying. Whoa, he says, to a road. He has got a rope round the end with the roundabout. There is a bus on it that was only going to the shops.
+- **It Goes Flat in the Afternoon**: He has been over all of the icicles with a spoon and he has found a tune. It goes flat in the afternoon when the sun gets round. He has got till about March. The big one at the end is not for hitting.
+- **It Would Rather Stand**: It got on at the church with two bags. Somebody has offered it a seat, and it would rather stand. It is only going three stops. The bus has gone very low at the back and nobody can see out.
+
 **The Hill Is Not at Home to Visitors, It Would All Come Down Otherwise, It Keeps Looking for Ships, That One Can Go Backwards, It Is Not Late, It Is Winter, The Small One Has Got Thunder in It** (2026-12-25), six cells:
 
 - **The Hill Is Not at Home to Visitors**: The hill has hung a notice on itself. It has pulled the path up like a ladder. There is somebody at the bottom with a cake, and he can hear that the wireless is on. It is a very good cake.
