@@ -413,6 +413,22 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Bigdipper | a big dipper with no way off | still | fairgrounds, girders, being high up |
 | Rooftops | the tops of houses, with cats | still | towns, night, chimneys |
 | Glyphs | a wall covered in writing that is all birds and eyes | still | tombs, writing, deserts |
+| Cavehunt | bison off a cave roof, and the hunt behind them | travels | caves, hunting, the first artists |
+| Bloodstream | the inside of a vein, with everything loose in it | travels | cells, bodies, medicine |
+| Woodside | the edge of a wood, deer in the gaps | still | woods, deer, dusk |
+| Undersoil | what is under a field: carrots, rabbits, a mole, a dinosaur | still | soil, roots, burrows, fossils |
+| Factory | a line that makes teapots | travels | machines, engines, tea |
+| Ascent | the ascent of somebody, ending in a chair | travels | museums, apes, very long times |
+| Towpath | a painted boat behind a horse | travels | canals, bridges, slow things |
+| Seabed | the bottom of the sea: a wreck, a diver, an octopus | still | reefs, wrecks, octopuses |
+| Beetlemarch | a stag beetle, ants with a leaf, a snail, a caterpillar | travels | insects, leaves, small places |
+| Balloonrace | hot air balloons of every size | travels | sky, clouds, height |
+| Highstreet | a street at half past five | travels | towns, traffic, shops |
+| Harvesthome | a hay cart, a windmill, a scarecrow with friends | still | fields, hay, autumn |
+| Hurdles | a hurdles race with no last hurdle | travels | races, jumping, games |
+| Minecarts | full tubs and tired miners, on the way out | travels | mines, quarries, crystals |
+| Danse | skeletons, dancing | travels | bones, graves, dancing |
+| Orchestra | the whole orchestra in a row | still | music, halls, instruments |
 
 Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop, Curtainup, Scenery, Cloister, Galleries, Undercroft, Heavysea, Movement) behind a wall drawn in lines: the two tangle and neither reads.
 

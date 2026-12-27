@@ -37,9 +37,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, outings as OU  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, borders as BD, outings as OU  # noqa: E402
 
-MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES})
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES, **BD.BORDERS})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -533,6 +533,22 @@ ABOUT = {
     "Bigdipper": "a big dipper with no way off",
     "Rooftops": "the tops of houses, with cats",
     "Glyphs": "a wall covered in writing that is all birds and eyes",
+    "Cavehunt": "bison off a cave roof, and the hunt behind them",
+    "Bloodstream": "the inside of a vein, with everything loose in it",
+    "Woodside": "the edge of a wood, deer in the gaps",
+    "Undersoil": "what is under a field: carrots, rabbits, a mole, a dinosaur",
+    "Factory": "a line that makes teapots",
+    "Ascent": "the ascent of somebody, ending in a chair",
+    "Towpath": "a painted boat behind a horse",
+    "Seabed": "the bottom of the sea: a wreck, a diver, an octopus",
+    "Beetlemarch": "a stag beetle, ants with a leaf, a snail, a caterpillar",
+    "Balloonrace": "hot air balloons of every size",
+    "Highstreet": "a street at half past five",
+    "Harvesthome": "a hay cart, a windmill, a scarecrow with friends",
+    "Hurdles": "a hurdles race with no last hurdle",
+    "Minecarts": "full tubs and tired miners, on the way out",
+    "Danse": "skeletons, dancing",
+    "Orchestra": "the whole orchestra in a row",
     "Swings": "a chair swing at full speed",
     "Zoetrope": "a drum of slits, and birds flying on the spot in it",
     "Tumblers": "the wheels of a combination lock",
@@ -1031,7 +1047,8 @@ def membrane_files(name):
     piece, at, _R, size, turn = parts
     still = turn is not None and not np.abs(turn(0.3)).any()
     frames = 2 if still else FRAMES
-    loop, hz = FZ.LOOPS.get(name, LOOP), 60 if name in FZ.LOOPS else 20    # a wall that travels is slow, and must not be seen to step
+    travels = {**FZ.LOOPS, **BD.LOOPS}
+    loop, hz = travels.get(name, LOOP), 60 if name in travels else 20    # a wall that travels is slow, and must not be seen to step
     q = np.stack([W.quaternion(MB.posed(parts, f / frames)) for f in range(frames)])
     for f in range(1, frames):                                 # neighbours on one side, so the blend takes the short way
         q[f] *= np.where((q[f] * q[f - 1]).sum(1, keepdims=True) < 0, -1, 1)
@@ -1248,7 +1265,7 @@ QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Br
          "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
-         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, *BD.BORDERS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
 PICTURES = (QUIET & set(MB.MEMBRANES)) - {"Veins", "Knitting", "Crazing", "Stitches", "Woodgrain", "Netting"}    # walls drawn a step lighter; these six cover too much for it
 CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
 
