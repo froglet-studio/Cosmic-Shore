@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Vicar Is in the Lead Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Vicar Is in the Lead
+  Description: It is the sack race, and the prize is the cake. The core is the cake. Mrs Pargeter makes it once a year, and it has got three kinds of jam in it, and people have moved to this village because of it. The vicar went off very fast. He has been practising on the stairs. The policeman is second, and he says that he is only trying to keep an eye on the vicar. The baker is third, and wants to know what she does to it. Nobody can say who number four is. He was in the sack already when they came to give them out, and he has got very round ears, and he has not paid his ten pence. He is not really in the race. He is going to the cake. The lady who started them off has just worked that out. She has got a megaphone, but she cannot think how to put it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d78b68567262c4a611ad650dffd74770, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2a98054e342541adbabf89c119d8b8af, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6f374e5686781a33776f338cf5f0eb55, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 91ea861d1972c9bc969f1f4f72447c94, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 21000
+    FrenzyExit: 20400
+    RestlessEnterVolume: 75438200
+    RestlessExitVolume: 75435000
+    FrenzyEnterVolume: 75492600
+    FrenzyExitVolume: 75483000

@@ -65,6 +65,101 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Twenty-four more caves, from You Can Tell Who Is Cheating to Somebody Has Fallen Asleep on the Low Note (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **You Can Tell Who Is Cheating**: can you find the one who walks before you look for him?
+2. **Do Not Lean on Anything**: can you follow the prints to the cat?
+3. **The Vicar Is in the Lead**: who is not in the race for the running?
+4. **They Are Not the Queen**: can you see who has got off the train?
+5. **He Only Rents the Ground Floor**: can you find who lives on each floor?
+6. **He Has Got Two Letters Left**: can you see that the postman is melting?
+7. **She Has Bought Her Own Hat**: can you see what the two ladies in front are pulling?
+8. **That Is Not Norman**: can you tell who has just come in?
+9. **He Says He Will Have the Salad**: can you see who has got the napkin on?
+10. **They Have All Taken Their Boots Off**: can you find the general?
+11. **The Hill Has Sat Up**: can you see that you are looking at somebody?
+12. **They Get Down at One**: can you see which stands are empty?
+13. **He Only Wanted Somewhere to Sit**: can you see whose hands those are?
+14. **Nobody Has Told the Conductor**: can you find the crab and the seal?
+15. **The Paintings Have Come to Look at Him**: can you see who they are all looking at?
+16. **It Has Been Red for Eleven Years**: can you tell that they have been here a long time?
+17. **She Says There Will Be Three at Once**: can you see the bus on the hill?
+18. **He Does Not Do the Voice**: which one is the real bear?
+19. **There Has Been a Complaint About the Bread**: which duck is the chairman?
+20. **He Only Said It Was a Bit Warm**: can you see where the bakery was?
+21. **He Is Taking It for a Walk Anyway**: can you say where the dog is, and how big?
+22. **He Is Going to Play It from There**: do you see the broken window?
+23. **He Has Been Asked to Wait by the Fire**: can you see the puddle?
+24. **Somebody Has Fallen Asleep on the Low Note**: who is bringing the cushion?
+
+### 🔴 Twenty-eight more caves, from It Is the Right Way Round From in Here to There Is a Wasp in His Helmet (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **It Is the Right Way Round From in Here**: do you find the four gargoyles who are dry?
+2. **It Has Gone On Ahead**: do you see the shadow let itself in, and is Mr Pugh looking for it?
+3. **There Is One Seat Left**: do you see who the empty seat is next to?
+4. **Mind the Cill**: does it feel deep, and do you find Nelson?
+5. **Everybody Get Behind Kevin**: do you see which one is Kevin?
+6. **They All Know Where to Stand**: can you read Doris and Mabel, and do you find the one who is not a cow?
+7. **Do Not Touch the Green Rope**: do you want to touch it?
+8. **They Are Not Allowed to Move Until Six**: do you see who is holding his own head?
+9. **He Has Dropped His Sandwich**: do you see the sandwich, and who is after it?
+10. **Somebody Has Got the Wrong Coat**: how long did it take you to see him?
+11. **Who Did That**: do you see that they have all turned round to look at you?
+12. **She Cannot Hear You Under There**: did you find the astronaut?
+13. **He Takes a Fifty of Each**: do you see which feet have no shoes on yet?
+14. **It Took Six of Them to Carry It**: do you see why it is so heavy?
+15. **A Quarter of the Ones at the Top**: can you find Mr Pocock?
+16. **Number Nine Has Been Let to a Walrus**: do you see who has got number nine?
+17. **They Have All Put Their Shoes Out**: whose are the ones outside number eight?
+18. **He Would Like to Pay This In**: what has he got in the box?
+19. **Nobody Has Ever Been Ready for Twelve**: what is Mr Tibbs doing with his fingers?
+20. **They Have Been Told to Wait Outside**: which of them is not a dog?
+21. **She Has Hung Him Up as Well**: what is hanging next to the long johns?
+22. **They Had to Put the Tent Up Round It**: do you see what the onion is doing to the tent?
+23. **The Third Swan Is a Goose**: do you see who has got the best neck?
+24. **He Has Brought It for Show and Tell**: what did the others bring?
+25. **His Mother Is Staying until Thursday**: what is she knitting?
+26. **He Says That It Was a Present**: whose suitcase is it, do you think?
+27. **He Is Going to Turn Them All Off**: who is at the front of the crowd?
+28. **There Is a Wasp in His Helmet**: can you find the elephant?
+
+### 🔴 Twenty-eight more caves, from Everybody Knows Not to Yodel to It Was in the Other Hand (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **Everybody Knows Not to Yodel**: do you see that the mountain is a face, and do you find the houses?
+2. **He Pulls It Up at Lunch**: does the elephant read at once between the two towers?
+3. **It Is Only a Rug**: does he look like a rug who is trying not to blink?
+4. **She Has Gone On in Her Slippers**: do you notice the slippers, and that she has not?
+5. **He Has Only Come to Borrow Some Sugar**: do you see that he is shy, and that he is far too big?
+6. **Everybody Can See That It Is Mr Bellows**: do you know at once what he does on the other days?
+7. **It Has Never Once Been Asked**: do you feel the tunnel pulling you to the sun?
+8. **He Is Only a Lion at Work**: do you see the curlers, the glasses and the toast?
+9. **It Is Always for Room Nine**: can you count eight arms with a telephone in each?
+10. **He Did Not Read the Bit About Rain**: do you see the robin's nest in his visor?
+11. **He Was Only Asked to Hold Them for a Minute**: do you hold your breath too?
+12. **She Has Been Given a Ticket**: do you find the ticket, and the warden?
+13. **He Is Here About the Night Job**: do you feel sorry for him, and lock the door?
+14. **She Always Cries at the Sad Bit**: do the tears read as tears, and do you see who has brought a boat?
+15. **He Has Worked Here Since April**: did you fly carefully?
+16. **Do You Have Anything Stronger**: do you see what is drawn on the bottle?
+17. **Everybody Turned Out for the Meeting**: how many times do you meet her?
+18. **It Was Eating My Potatoes**: can you tell what the war was about?
+19. **The Feathers All Agree**: can you name all five dreams?
+20. **The Big Ones Go at the Bottom**: do the bolts look sharp, and does the cage hold them?
+21. **Please Do Not Play Until They Have Flown**: do you see six beaks and a very proud mother?
+22. **He Saw It All After It Had Gone By**: do you notice what is in the two mirrors?
+23. **We Are Not Even Half Way Yet**: do you see Dad's eyes in the mirror?
+24. **Coo-ee, It Is Only Us**: do you see the cat on the sill, and the parrot in its cage?
+25. **He Has Not Had a Drink Since Tuesday**: do you see how full he is?
+26. **Grandfather Has the Thumb**: do you see a mouse in every finger, and the old one in the thumb?
+27. **Dinner Is Whenever You Like**: do you see the bow ties, and the menu with one thing on it?
+28. **It Was in the Other Hand**: do you see two hands, and the duck from below?
+
 ### 🔴 Thirty more caves, from Somebody Has Had an Ear to There Is No Rule About It (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and

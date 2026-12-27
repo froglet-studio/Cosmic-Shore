@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Paintings Have Come to Look at Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Paintings Have Come to Look at Him
+  Description: His name is Mr Pocock, and he has been looking after them for thirty-one years. He sits on the chair by the rope. Every night he goes round with the torch and has a good look at each of them, and says something nice, and then he sits down for a minute. The core is the big one at the end, with the sea in it. He is a very sound sleeper. When he starts to snore, they lean out. The lady with the fan has got her elbows on the frame. The horse has come out as far as the neck. The king has asked to have him moved a bit to the left. The sailors have let a ladder down, so as to see the back. They all agree that he is very well done. The hands are wonderful. There is some doubt about who he is by. They think that he is quite early. Somebody has made a little card for him, and stood it on the floor.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8b593c8318fc9b2df0d73abbcc14b4c8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5fdbc301a545c2aae44f450f5685267a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 932ed02becfd43bc54f58f6b6e9f3f67, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 71634200
+    RestlessExitVolume: 71631000
+    FrenzyEnterVolume: 71687600
+    FrenzyExitVolume: 71678000

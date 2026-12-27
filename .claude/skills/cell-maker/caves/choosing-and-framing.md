@@ -125,3 +125,42 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **The core can be blown into a shape that is not round**. A square sheet bent over the front of it, with a yard above and below, hides the ball altogether.
 - **A thing that opens towards the way in frames the heart** (book, The Library Comes on a Thursday). The covers and pages of an open book make two long walls that lead the eye to whoever is asleep in it, and the outside world still shows on both sides.
 - **Let the thing in the story hold the core**. Two limbs that come up at the sides and end in hands on the front of the core turn a tree beside a moon into a tree that will not let go of it. The hands have to end near the middle line, level with the nose; lower down they are hidden by the round of the core. A face on the core wants one team for the skin and one for all its lines (example, The Same Gnome Weighs Less in Lima).
+
+## Near frames that worked best (2026-12-27, batches 344 to 357)
+
+The way in is at z 1120. At depth z the screen shows 1.44 times the distance (1120 - z) up and down, and about 2.5 times to each side, so at the middle of the cell there is room out to 1,000 all round. A thing behind a frame moves outwards by the ratio of the two distances.
+
+- **Something the size of the screen that you look through.** Two spectacle rims of radius 262 at z 860, with a small mirror inside each lens (He Saw It All After It Had Gone By).
+- **A tent.** Two slopes of striped canvas from (0, 850, 500) to (830, -330, 500) on each side. People beside the core must stand low, or the canvas hides their heads (Dinner Is Whenever You Like).
+- **A window with somebody looking in.** Curtains at z 740 and x 480 to 690, bars at z 560, the sill at z 640, the face behind (Coo-ee, It Is Only Us).
+- **The back seat of a car.** The frame of the wind screen, a mirror with two eyes at the top, two seats with the backs of two heads, wipers across the moon (We Are Not Even Half Way Yet).
+- **Two gate towers** at x 600, z 690 (He Pulls It Up at Lunch), and **two staircases** with portraits that climb away (It Is Only a Rug).
+- **A row seen from behind** puts you on their side of the table, and makes the core the one who is looked at (He Is Here About the Night Job).
+
+After three or four animal faces in a row, change the use of the core: a water tank, a dish cover, a bar of soap, a stove, or an animal from the side with the core as its belly, where a wave between two colours shows how full it is.
+
+## Rooms, rows and the odd one out (2026-12-27, batches 358 to 371)
+
+- **A place beats a face** when it has walls that you know from the inside and that run away from you: the top deck of a bus, an empty lock, a corridor, a hall.
+- **One of these is not like the others.** A long row of the same thing (coats, sitters, dancers, jars) in which one is something else is a joke that the player finds alone. Give the odd one a colour that nothing else has, with nothing of that colour behind it. In a row that runs away from you it takes the front seat, because a wide sitter hides the second. In a row across the view the second place is good.
+- **A school photograph.** A crowd that should all be seen goes ACROSS the view, not down it: five or six at z 200 to 480 and x 400 to 860 on each side of the core, each turned to you. In two files down the sides the first pair hides the rest.
+- **Every face turned to the door.** An audience that should look at the front looks at the player instead. Give each head its own direction to the way in.
+- **Take the other side** of a scene that everybody knows: the bowling alley from behind the pins.
+- **Two people in front** stand at z 610 to 650, heads at y -170 to -270, x 300 to 350 to either side. Nearer than z 700 you look down on their hats, and one helmet can hide an elephant.
+- **A small important thing** (a wasp) goes against the dark, never in front of the core, and at 1.6 times its size.
+- **One thing in its own colour**, near, from the top of the screen to the bottom (a rope), is found at once and can carry the title.
+- **Footprints** up the middle of a carpet lead the eye from you to the thing.
+- **Flat things one behind another** on ropes (clouds, a sun, waves) give more depth than any wall.
+
+## Giants, crowds and things nobody can see (2026-12-27, batches 372 to 383)
+
+- **The core as the head of somebody as big as the cell** was the strongest cell of these: round eyes with gold rings, a nose of rock, trees for hair, two arms of rings that come forwards, two knees like hills at the bottom of the screen and small people on one knee.
+- **Two very big hands** that come in from both sides and hold one tiny thing say giant with no face at all.
+- **Somebody who cannot be seen** is drawn by what is near them: a big empty collar that faces you, a lead that is taut, paw prints twice life size, and every other animal looking at the same empty place.
+- **Sound** is drawn by what it moves: candles that all lean one way, dust, open rings round the bell.
+- **Frames on the side walls** with somebody who leans out of each and looks at ONE point join a whole room in one look. The leaners stand 200 nearer than the wall, at 1.35 times life.
+- **Somebody seen from behind** at x 95, z 690 stands where the player stands, and everybody else looks at him.
+- **Two people who pull one thing** between them across the front are a whole story for a hundred prisms, and leave the core free.
+- **A race that comes at you**: six side by side like a school photograph, each hopping to its own height.
+- **Statues** are pale from head to foot with only the thing in their hands coloured. A bright chequered floor or dome hides everything in front of it: use pale and cyan, or wide stripes.
+- **Who stands low in front is seen from above**: turn the whole head up (face along f + 0.52 up) and put the cap BEHIND the top of the head.

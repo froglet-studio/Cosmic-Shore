@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They All Know Where to Stand Cell Config
+  m_EditorClassIdentifier:
+  CellName: They All Know Where to Stand
+  Description: Nobody has to tell them. The core is the big churn. It holds seventeen gallons, and it will be full by six, and it will be in the town before anybody there is awake. There is a place for each of them, and their names are up over the top, and they come in out of the dark and they go straight to it. Doris is on the left. Mabel is across from her, because of what happened. Mr Tuck goes along the row with his stool and his cap on the wrong way round, and he sings to them, and they do not mind. The cat is sitting under the drip. In the second place on the left there is a sheep. She is standing on a box. She has seen how well they are looked after, and she has thought about it all winter, and she has got her own bell. Mr Tuck has nearly finished with Doris. He is going to have to say something, or he is going to have to put up a name.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4207bc415ad5c6aec97bb12812bee62, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3d6f6fc024b0313a7f02433328d041cf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 62187828f86c2bfed1f99ca40c6d91d0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 99873200
+    RestlessExitVolume: 99870000
+    FrenzyEnterVolume: 99927600
+    FrenzyExitVolume: 99918000

@@ -198,3 +198,28 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **Ribs that get smaller towards the back make a room out of nothing** (hangar, You Could See It from Your Own Garden). Seven rings, each as wide as the cell allows at its depth, with lamps on them, read as one long building, and a plain ball inside it looks a hundred feet high because a car stands under it.
 - **A square funnel is the strongest frame there is**. Four sloping walls of plain plates, one row in every four in another team, and a thick rim in a third, draw every eye to the core. Keep the inside nearly empty and put the jokes on the rim and underneath.
 - **A room needs two things that go away from you** (example, It Has Been Following Us Since Crewe). Two rows of seats, two racks and a floor all run to one window, and the eye goes down them to the core without being told. Strings or bars across the hole (example, He Only Knows Three of Them) have to leave the middle free, or they cut the face in half.
+
+## Streets, fronts and cases (2026-12-27, batches 358 to 371)
+
+- **A street of houses** is walls of plates at x 700 from z 520 back, three rows of lit windows, doors, steps and chimneys, and a floor of stones.
+- **A brick wall** is plates 82 by 115, each row moved by half, in three colours by a rule. Three teams in the bricks also settle the balance of the colours.
+- **A rose window** is twelve pointed petals of pale bars with coloured glass between, a ring of small circles and a gold rim.
+- **A vault door** is a good front for the core: a gold wheel with handles, a ring of round bolts, plates in rings.
+- **A case with its lid open**: front side at z 530, the lid behind, and the core sits IN it. Straps and labels on the front are the best place for a joke.
+- **Huts in a row**: a flat colour for each roof, a pointed front, somebody in every doorway; the odd one is bigger than the doorway.
+- **A striped ball** (humbug, beach ball) is six or eight wide wedges about a TILTED axis with the same number of tiles in every ring.
+- **A line of washing** at z 560, 500 high at its ends and 74 lower in the middle, hangs just over the core; put two more behind it.
+
+## Round things for a core (2026-12-27, batches 372 to 383)
+
+- **The earth**: land flat in one colour, sea in another, six short streaks of cloud laid 30 further out.
+- **A bell**: ten rows of plates down a line of radii, a band of two colours near the top and one above the lip.
+- **Fire**: tongues of three plates, wide, less wide and thin, that lean by turns, gold below and violet above, in an iron basket whose bars stand 50 out.
+- **A golf ball**: 150 rings on a spiral with a small plate in each. **An orange**: 210 square plates on a spiral, a little too large.
+- **A heap of clothes**: 300 plates in which each of 26 centres owns its colour and its direction of stripes, with sleeves that hang out.
+- **A flat star**: five arms of plates that narrow to the point and a ring in the same colour where they meet.
+- **Knitting**: plates that lean left and right by turns in bands of colour. **A painting**: three flat colours, sea, sky and one gold ship.
+- **An engine from the front**: rings of plates in two colours, a gold rim, a chimney, two buffers and a number.
+- **Organ pipes**: a row of rings each, tallest in the middle, gold and pale by turns, one ring in the third colour for the mouths.
+- **Letters** are gold on pale boards. Violet on gold or on pale cannot be read.
+- **A bouncy castle**: fat rings, 37 high and 30 thick, two to a stripe.

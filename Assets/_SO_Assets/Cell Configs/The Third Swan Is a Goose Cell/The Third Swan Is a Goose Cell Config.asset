@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Third Swan Is a Goose Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Third Swan Is a Goose
+  Description: The core is the moon. It is plywood, and it comes down on a rope. There were meant to be six swans, and one of them had a cold. So Madame went out to the stage door in rather a state, and somebody was standing there. She did ask, have you danced before, and there was a honk. It was taken for a yes. And it has to be said that the goose has not put a foot wrong. She has got the neck for it. She came in on the beat, she keeps the line, and when they all go up on their toes she goes up on hers, and they are the only real ones on the stage. The others have been at it since they were four. They are very tired, and their feet hurt. They are doing it beautifully, and they are all looking sideways. It is not the steps. It is that she so obviously means it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6c781f413b3f592cc266172afb2f1465, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6b9ab706ee38a50447dc7c9bf59615cc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 39430f1aeb43550cbc63dbaec09bc017, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 66810200
+    RestlessExitVolume: 66807000
+    FrenzyEnterVolume: 66871600
+    FrenzyExitVolume: 66862000
