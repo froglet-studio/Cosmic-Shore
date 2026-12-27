@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, Has Anybody Seen Thomas to There Are Eleven of Them in the World (2026-12-27, `claude/forest-cells-127`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{figroots,weepbeech,osagehedge,eldermother,lamppostwood,bracketstair,teaslope,treecensus,relaytrees,treewave,zipwood,whitebeam}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Has Anybody Seen Thomas: along between the roots, in and out, right round the light, and do not say if you see him.
+- [ ] Come In and Shut It Behind You: in through the gap, round the light, under the ceiling, and go out again backwards, and shut it.
+- [ ] Nobody Told the Tree: round the hedge, over the thorns, and leave the fruit where it is, because you never know.
+- [ ] You Have to Ask Her First: round under them, right round the light, and slow down when you come by the front, and say please.
+- [ ] It Is on the List: along the footprints, right round the light, and come back to the lamp, and mind the ladder.
+- [ ] Mind the Third One From the Top: round and round it, up the stairs, under the shelves, and mind the third one from the top.
+- [ ] Two Leaves and the Bit in the Middle: up the rows, round and round the light, between the thin trees, and if anybody says is there any more in the pot, there is.
+- [ ] Would You Mind Keeping Still: round with the list, right round the light, behind the trees, and when he looks up, keep still.
+- [ ] Do Not Look Round, Just Take It: round the track, in lane three, right round the light, and put your hand out.
+- [ ] Ready, Here It Comes: round with it, right round the light, just in front, and do not let it catch you up.
+- [ ] I Knew It Was Under There Somewhere: along the inside, right round the light, between the teeth, and if you can reach, undo his top button.
+- [ ] There Are Eleven of Them in the World: along under the cliff, right round the light, slowly, and tell her, very quietly, that there are two.
+
 ## 🔴 Twelve forests, It Has Eaten Everything It Can Reach to I Do Not Think That Is What They Meant (2026-12-27, `claude/forest-cells-126`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{barometz,frankincense,paperbark,pillowfight,arborist,treecinema,bushboots,babybush,elmrow,neemtree,scoutcamp,forestbath}.py`.
