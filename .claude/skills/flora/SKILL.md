@@ -980,6 +980,12 @@ Each of these was wrong in the first picture and right after the change named.
 * **A flat animal is drawn from above, over ground seen from the side.** The axolotl face on was a boulder among ferns. From above, with its plumes and finned tail in clear sky, it was itself.
 * **Do not lend an animal another's prop.** The pangolin at a termite hill was an anteater to both judges. Without the hill it was a pangolin.
 * **Look in the scene list first.** A moose in a pond and a pelican with a fish were drawn a second time before anybody looked. `figure_index.py` reads every scene.
+* **A perch in the same colour swallows the climber.** The gecko was lost on bark, then its legs ran on into the vines. On nothing at all, toes against the sky, it was certain. Give a climber no wall.
+* **Turn a pair until both show.** Two sabres seen side on were one trunk. With the head turned to the viewer there were two, and it was a sabre-toothed cat.
+* **Whatever stands behind an eye fills it.** The tarsier's stem showed through its eye. Move it between the eyes and thin it behind the head.
+* **A fan in front of the body hides its stripes.** Start the lionfish's side fin low and send it down and back, so the banded flank stays in view.
+* **Stripes on one colour are strips left out, on both sides.** The hoopoe's wing bars vanished against its body until the body behind them was cut away too.
+* **Young stand clear of the parent's feet.** Three chicks in a heap were a tangle. Two ahead and one behind, each against the sky or bare ground, read at once.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

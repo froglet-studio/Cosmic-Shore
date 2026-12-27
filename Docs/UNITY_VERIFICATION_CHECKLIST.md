@@ -5562,6 +5562,19 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 HammerheadSand, LionfishFins, TarsierNight, MantaTurn, GeckoPane, SabreRock, CassowaryChicks, GrasshopperStem, HoopoeDoor (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TarsierNight**: the stem is thin behind the head on purpose. From the side, does the head hide that?
+2. **GeckoPane**: it holds on to nothing. Does it read as pressed on glass, or as falling?
+3. **HammerheadSand, MantaTurn**: seen from above over ground seen from the side. Fly round them.
+4. **SabreRock**: from in front, are both blades apart from the lower jaw?
+5. **LionfishFins**: hit one ribbon of a fan. Does only that ribbon go?
+6. **HoopoeDoor**: the round hole goes right through the trunk. Does it read as a nest, or as a broken tube?
+7. **CassowaryChicks**: the chicks have gaps for stripes. Do they look striped, or hollow?
+8. **GrasshopperStem**: hit the big hind leg at the hip. Does the whole leg go?
+
 ## 🔴 FrilledLizard, PorcupineQuills, PlatypusDive, PangolinPup, LemurSun, ScorpionBrood, MammothSnow, AxolotlDrift, HornbillFig (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
