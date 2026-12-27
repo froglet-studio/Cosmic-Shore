@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Only Hot in the Middle, Breakfast Is Until He Wakes Up, You Can Leave Your Umbrella Up, Not During the Slow Bit, Quick, It Is Nearly Over Us, It Must Be Down Here Somewhere** (2026-12-25), six cells:
+
+- **It Is Only Hot in the Middle**: It goes round and round until eleven. Mind the middle, it is hot, says the big one, and they all go a little bit nearer.
+- **Breakfast Is Until He Wakes Up**: It is very warm and there is a lift. Breakfast is until he wakes up, it says on the door, and everybody has theirs early.
+- **You Can Leave Your Umbrella Up**: It has been coming down since they built it. You can leave your umbrella up, says the verger, and the organ is mostly gutters.
+- **Not During the Slow Bit**: They can put the bins out in the loud part. Not during the slow bit, says the baker, with one foot in the air.
+- **Quick, It Is Nearly Over Us**: They have got all the chairs out. Quick, it is nearly over us, says somebody on the ninth ring, and it is gone by the time he has found his glasses.
+- **It Must Be Down Here Somewhere**: They passed the elbow at nine. It must be down here somewhere, says the driver, and there is a button at the end and it is shut.
+
 **After Three, Not On Three, Has It Got Nuts in It, And She Is Away, Other Side, There Is a Glacier In There, Heels Down** (2026-12-25), six cells:
 
 - **After Three, Not On Three**: They have been practising since the morning. There are eight of them and one is always early. After three, says the big one, not on three.

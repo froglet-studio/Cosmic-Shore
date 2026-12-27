@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Only Hot in the Middle, Breakfast Is Until He Wakes Up, You Can Leave Your Umbrella Up, Not During the Slow Bit, Quick, It Is Nearly Over Us, It Must Be Down Here Somewhere (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Only Hot in the Middle, Breakfast Is Until He Wakes Up, You Can Leave Your Umbrella Up, Not During the Slow Bit, Quick, It Is Nearly Over Us, It Must Be Down Here Somewhere". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Only Hot in the Middle**: Go round with the dancers and get in between two of them. Then out through one of the holes in the shade and back in underneath.
+2. **Breakfast Is Until He Wakes Up**: Go down the middle from the tail to the teeth, along the balconies, and once up the lift shaft if it is not in use.
+3. **You Can Leave Your Umbrella Up**: Go up the nave between the pillars and then straight through one. It is only water.
+4. **Not During the Slow Bit**: Come in through one of the holes in the top, go round the post and along under the bar, and out before the bow gets there.
+5. **Quick, It Is Nearly Over Us**: Go down with the stairs all the way round, and then straight up the middle to see if you can catch the moon.
+6. **It Must Be Down Here Somewhere**: Get in at the shoulder and follow the rails. There is a train in front of you, and there is another one behind.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 After Three, Not On Three, Has It Got Nuts in It, And She Is Away, Other Side, There Is a Glacier In There, Heels Down (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "After Three, Not On Three, Has It Got Nuts in It, And She Is Away, Other Side, There Is a Glacier In There, Heels Down". Never run in Unity. Toy Box, Cell Selector.
