@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-27-the-boost-ring-cooldown-now-reads-the-re-95ebcf",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-27T13:04:30+00:00",
+  "area": "the Squirrel's Boost Ring cooldown on Time (PR 2789)",
+  "summary": "The Boost Ring cooldown now reads the replicated Time level (whole levels, a Time deficit reads as rest) instead of the live local level, so every machine agrees on whether a ring was laid. Single-player timing is unchanged at whole levels.",
+  "why": "A press is replicated by re-execution and element levels do not replicate; with the live level a replica at a lower Time level kept a longer cooldown and refused a ring its owner had laid.",
+  "branch": "claude/ys-squirrel-1227-2ce8b3",
+  "commit": "5fe14386b",
+  "paths": [
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/SquirrelTubeActionExecutor.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Squirrel"
+    ],
+    "elements": [
+      "Time"
+    ],
+    "step": "1"
+  }
+}
