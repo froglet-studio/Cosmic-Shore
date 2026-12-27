@@ -67,9 +67,23 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ### 🔴 Five vessels on PC: the hand flight the per-vessel sections leave out (`Ys-work`, 2026-12-27, Yash) — NOT FLOWN
 
-Hand checks only, no code. They sit beside the Squirrel, Dolphin, Manta, Stoat and Scarab sections of the same day.
-One mouse flies only the Stoat and the Scarab (`InputController.UseSingleStickMouse` needs `IsSingleStickControls`), with left
-mouse as RT and right mouse as LT. The Squirrel, Dolphin and Manta fly by keyboard: Left Shift is LT, Right Shift is RT.
+These checks sit beside the Squirrel, Dolphin, Manta, Stoat and Scarab sections of the same day. Fly them on a controller first (Yash,
+2026-12-27: "we're gonna use controller mostly"). The game reads a pad that Unity lists as a Gamepad in Window > Analysis > Input
+Debugger; a stick listed only as a Joystick is ignored.
+
+Without a pad, Left Shift is LT, Right Shift is RT and Space is A. One mouse flies only the Stoat and the Scarab
+(`InputController.UseSingleStickMouse` needs `IsSingleStickControls`), with left mouse as RT and right mouse as LT.
+
+One small change came with the controller pass (its C# has no error in `unity_refcompile`; not compiled in Unity, not seen on a HUD): the Manta's Time card named LT
+alone, though either trigger turns it and both Soar. It now names the pair, and the two-trigger control has a pad name
+(`ControlGlyphSet.asset`: LT+RT), because its placeholder art reads L1+R1. The Jacks and Swordfish cards that use that control
+show the same name. The card still lights only while LT is held alone.
+
+- [ ] Controller, Toy Box, Manta: the Time card reads LT+RT on a pad and L+R SHIFT on a keyboard, and the text fits its keycap.
+- [ ] Controller, Toy Box: every move answers on the pad. Squirrel LT drift, RT Boost Ring. Dolphin LT drift, RT Echo Sight.
+      Manta LT or RT turn, both Soar at Time 5. Stoat left stick flies, right stick moves the reticle, RT hole, LT bite, A holds
+      still. Scarab left stick steers, RT throttle, LT drift, right stick to its rim dashes and Shoves, A places the Switch ring.
+- [ ] Controller: move the mouse or press a key, then the pad again. The hints and the flight both follow the device in use.
 
 - [ ] Toy Box, Vessel Changer, each of Squirrel, Dolphin, Manta, Stoat, Scarab: four ability cards lower right in the order
       Charge, Mass, Space, Time; each hint names the device in use; the petal flowers grow on a crystal.
@@ -81,7 +95,7 @@ mouse as RT and right mouse as LT. The Squirrel, Dolphin and Manta fly by keyboa
 - [ ] Squirrel, Joust I1, one AI: it lays a Boost Ring on a straight chase and lands a joust.
 - [ ] Dolphin, Rampage I1 to I4 with AI: each match starts, the AI breaks prisms, the match ends.
 - [ ] Manta, Corona I2 and Bloomrush I2 with AI: each match starts, the AI plays, the match ends.
-- [ ] Stoat, Toy Box: right mouse with a creature or rival in the ring lunges and bites, and the Charge card shows the cooldown.
+- [ ] Stoat, Toy Box: LT with a creature or rival in the ring lunges and bites, and the Charge card shows the cooldown.
 - [ ] Stoat, Slingshot I1 to I4 and Shockfront I1 to I4 with AI: each match starts, the AI finishes or bites, the match ends.
 - [ ] Scarab, Scarab Rally I1 to I4, Undertow I2, Tollway I2 and Wrecking Ball I2 with AI: each match starts, the AI plays, the
       match ends.
