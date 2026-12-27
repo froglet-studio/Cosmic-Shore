@@ -14,7 +14,7 @@ reads in the game; a patch is a solid shape, which is how LIGHT reads. So draw o
   patches  name -> (parent, points); parent is "head", "front", "hem", or None for a patch on the centre line
            a WING patch must have "front" or "hem": rooted on the centre it is stretched to the middle of the body
            names: Nose Mask Dome Rim Cheek Cheek0 Band Band0 Band1 Band2 (a name with Wing in it breaks law L9)
-  tail     the light part of the tail; "dark_tail": True leaves it as line
+  tail     the light part of the tail; "dark_tail": True leaves it dark, with an edge
   fingers  spread wing-tip feathers of a soaring bird, or long thin tail feathers: (parent, root, tip);
            "stout_fingers": True makes them wide enough to see in the game (a tail needs it, wing tips do not)
 
@@ -177,7 +177,7 @@ def write(bird):
         marks += f'    limbs.append(rib(f"Claw{j}{{k}}", {parent}["name"], [near({parent}, P{tuple(root)}), P{middle}, P{tuple(tip)}], (2.0, 1.2), 1.8))\n'
     solid = [f'f"{n}{{k}}"' for n in bird["patches"]] + ([] if bird.get("dark_tail") else ['f"Hind{k}"'])
     f = [quoted(x) for x in bird["forms"]]
-    stout = ['f"Pad{k}"', 'f"Side{k}"', 'f"Fan{k}"'] + [f'f"Claw{j}{{k}}"' for j in range(len(bird.get("fingers", ()))) if bird.get("stout_fingers")]
+    stout = ['f"Pad{k}"', 'f"Side{k}"', 'f"Fan{k}"'] + [f'f"Claw{j}{{k}}"' for j in range(len(bird.get("fingers", ()))) if bird.get("stout_fingers")] + (['f"Hind{k}"'] if bird.get("dark_tail") else [])
     return SPEC.format(
         doc=bird["doc"].strip(), long=float(bird["long"]), body=float(bird.get("body", 9.0)), head=points(bird["head"]),
         front0=tuple(bird["front"][0]), front=points(bird["front"][1:]), hem0=tuple(bird["hem"][0]), hem=points(bird["hem"][1:]),

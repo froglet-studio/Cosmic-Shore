@@ -63,7 +63,7 @@ for k, a in enumerate(K.angles(N)):
     limbs.append(shape(f"Band{k}", core, [P(0.6, -29.0), P(2.6, -30.0), P(3.6, -38.0), P(4.4, -47.0), P(6.0, -54.0), P(4.0, -57.0), P(0.6, -58.0), P(0.6, -44.0)], (1.4, 1.1), 1.7))
     limbs.append(shape(f"Cheek{k}", body, [near(body, P(11.6, -31.0)), P(8.6, -30.0), P(7.4, -36.0), P(8.0, -43.0), P(10.6, -46.6), near(body, P(12.4, -38.6))], (1.4, 1.1), 1.6))
     limbs.append(shape(f"Hind{k}", core, [P(0.6, -63.0), P(6.0, -62.4), P(8.0, -69.0), P(0.6, -71.4)], (1.5, 1.2), 1.6))
-    K.stout([f"Pad{k}", f"Side{k}", f"Fan{k}"], limbs, membranes, a, (1.3, 0.9), every=2.6)
+    K.stout([f"Pad{k}", f"Rim{k}", f"Side{k}", f"Fan{k}"], limbs, membranes, a, (1.3, 0.9), every=5.0)
     prisms += K.plates(front, (0.30, 0.44, 0.58, 0.72, 0.86), (0.5, 1.5, 2.8)) + K.plates(body, (0.72,), (0.5, 1.4, 2.6))
 for k in range(N):
     for part in (f"Mask{k}", f"Dome{k}", f"Band{k}", f"Cheek{k}", f"Hind{k}"):
