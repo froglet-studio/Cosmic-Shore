@@ -6392,6 +6392,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a5e42328267056165a60cc4b700a47e7, type: 2}
     - {fileID: 11400000, guid: 4b563ea5e92ffa35b37943312802b651, type: 2}
     - {fileID: 11400000, guid: 83bf73a054c8f07126ef7f2521004891, type: 2}
+  - Name: RoundAgain
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4a20ff8318bb8c2e55afdce8302dc72b, type: 2}
+    - {fileID: 11400000, guid: b7490f637c0971df7bd6594a3166cbbe, type: 2}
+    - {fileID: 11400000, guid: e17cb32164a7349363aac4640ca28f97, type: 2}
+    - {fileID: 11400000, guid: 0e14256498fe1678dd8c1d302e990a97, type: 2}
+  - Name: ReadsTheTape
+    ElementConfigs:
+    - {fileID: 11400000, guid: 422169cd833ea6d6c30022bad239a73b, type: 2}
+    - {fileID: 11400000, guid: 0fb37aeb2660ac26a8b95200e48f2e20, type: 2}
+    - {fileID: 11400000, guid: 3059ae9a81d1164f10df009528a16874, type: 2}
+    - {fileID: 11400000, guid: d49bf516d69f42f3023678451ffae433, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8555,6 +8567,10 @@ MonoBehaviour:
     Description: "Nobody thanks it. It speaks up about once a day. Each element is its own plant."
   - Species: BendHere
     Description: "It was only ever meant to go one way. Each element is its own plant."
+  - Species: RoundAgain
+    Description: "You have drunk this one before. So has everybody. Each element is its own plant."
+  - Species: ReadsTheTape
+    Description: "Three letters, one bead, and do not lose your place. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
