@@ -351,6 +351,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Longneck | a giraffe with birds round her head | grassland, leaves, tall things |
 | Rhino | a rhinoceros and the people it has surprised | grassland, horns, mud, herds |
 | Clawmachine | a claw machine that has nearly got him | claws, toys, machines, catching |
+| Tugboat | a tug, its smoke and the gulls that go with it | harbours, ships, the sea, pulling |
+| Cementmixer | a cement mixer and the people waiting for it | building, roads, mud, turning |
+| Kennel | a dog asleep on the wrong part of his kennel | dogs, gardens, bones, naps |
+| Onemanband | a one-man band and everybody dancing | music, streets, drums, crowds |
+| Conjuror | a rabbit coming out of a hat, with the cards still in the air | magic, rabbits, tricks, hats |
+| Walrus | a walrus on the ice, with his neighbours | ice, seals, the far north, whiskers |
+| Ostrich | an ostrich with its head in the sand | deserts, big birds, eggs, hiding |
+| Moonlander | a moon lander with its ladder down | space, craters, dust, far away |
+| Jukebox | a jukebox and two people who like this one | music, dancing, cafes, records |
+| Grandpiano | a grand piano, its player and her pages | concerts, music, keys, ballrooms |
+| Racingcar | a racing car and the crowd round the track | speed, engines, roads, winning |
+| Stagecoach | a stagecoach, its horses and everybody aboard | horses, deserts, journeys, inns |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |

@@ -220,7 +220,7 @@ SHOTS = {
     "knight": eye([820, 160, -1180], [360, 0, 0], 78),
     "bank": eye([260, -520, -1320], [120, -420, 0], 78),
 }
-PARTS = {"nucleus": "Feast", "membrane": "Swans", "cytoplasm": ("Feather", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Tugboat", "membrane": "Swans", "cytoplasm": ("Feather", "even"), "sky": "Moonrise"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

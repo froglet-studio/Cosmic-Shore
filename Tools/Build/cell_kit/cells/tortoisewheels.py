@@ -17,7 +17,7 @@ SEED = 1479
 NAME = "It Is Twice as Fast Now"
 DESCRIPTION = "A rat had its front legs in the winter, while it was asleep. It was ninety. The vet didn't know what to say. It was going to be a hundred pounds, or it was going to be thousands, and there was a son who did model aeroplanes, and he had a look in his box. So it's got wheels now, two of them, with tyres, stuck on underneath with something very strong. It thought about it for a day. Then it pushed off with the back, and it went right across the kitchen. It's never been so quick. It goes twice as fast as the other tortoises. You've got to mind it on the slope. If they wear out then there's another pair, and the vet says there's nothing the matter with it and it might go on for another fifty years."
 SUBJECT = "A tortoise with model aeroplane wheels instead of front legs."
-PARTS = {"nucleus": "Tortoises", "membrane": "Bicycles", "cytoplasm": ("Repairs", "streams"), "sky": "Glasshouse"}
+PARTS = {"nucleus": "Racingcar", "membrane": "Bicycles", "cytoplasm": ("Repairs", "streams"), "sky": "Glasshouse"}
 ORIGIN = {
     "maker": "living tortoises, and somebody who's good with glue",
     "today": "the slowest thing there is, with an engine at the back",

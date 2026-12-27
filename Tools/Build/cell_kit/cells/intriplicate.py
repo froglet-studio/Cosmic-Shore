@@ -155,7 +155,7 @@ SHOTS = {
     "pad": eye(X * 1060 + Y * 160 + Z * 200, -Y * 300, 106),
     "above": eye(Y * 760 + Z * 720 - X * 330, -Y * 330, 104),
 }
-PARTS = {"nucleus": "Nutcracker", "membrane": "Keys", "cytoplasm": ("Parade", "layers"), "sky": "Circuitboard"}
+PARTS = {"nucleus": "Moonlander", "membrane": "Keys", "cytoplasm": ("Parade", "layers"), "sky": "Circuitboard"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "PricklyPear", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

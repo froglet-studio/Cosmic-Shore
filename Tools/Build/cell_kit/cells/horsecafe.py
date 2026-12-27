@@ -17,7 +17,7 @@ SEED = 1596
 NAME = "He Has It With Two Sugars"
 DESCRIPTION = "They live next door to the stables. And one morning she's got the door open and she's having her breakfast, and there's a horse, and it's walked up the path, and it's put its head in her cup. It's drunk it. It's licked the inside. So she got it one of its own. It's a big one, it's got a handle, it's a pint. And that's every day now, he'd not go to work until he's had it. He's a police horse, he's got a job to go to. He gets off his mark and he stops at her window, and he waits, and you can put a saddle on him and you can shout at him and he'll look at the window. It's got to have milk in. She tried him on the other sort, the posh one, and he blew it all over the curtain. He's got a moustache of it. There's a queue behind him of people who only want a bacon roll, and nobody says anything, because he was first. He's a regular."
 SUBJECT = "Jake the police horse in Liverpool who has a pint of tea every morning, head through a cafe window, mug."
-PARTS = {"nucleus": "Swings", "membrane": "Dollshouse", "cytoplasm": ("Bubbles", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Jukebox", "membrane": "Dollshouse", "cytoplasm": ("Bubbles", "even"), "sky": "Window"}
 ORIGIN = {
     "maker": "a living horse, and a pint of tea",
     "today": "somebody who had her door open",

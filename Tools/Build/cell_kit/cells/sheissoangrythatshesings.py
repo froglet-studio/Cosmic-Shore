@@ -239,7 +239,7 @@ SHOTS = {
     "bird": eye([-900, -420, -1000], [-260, -500, -260], 84),
     "snake": eye([1020, -360, -760], [300, -420, -160], 90),
 }
-PARTS = {"nucleus": "Moon", "membrane": "Score", "cytoplasm": ("Star", "even"), "sky": "Curtainup"}
+PARTS = {"nucleus": "Moonlander", "membrane": "Score", "cytoplasm": ("Star", "even"), "sky": "Curtainup"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

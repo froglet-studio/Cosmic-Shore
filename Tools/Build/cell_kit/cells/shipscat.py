@@ -16,7 +16,7 @@ KEY = "shipscat"
 SEED = 1304
 NAME = "Nobody Would Have Him on a Fourth One"
 DESCRIPTION = "There were two thousand men on the big ship and when it went down they found a cat on a plank. So they took him on board and gave him a name. Five months later that one went down, and there he was. They put him on the aircraft carrier, which was famous for being lucky. It lasted three weeks. He was sitting on a bit of a motor launch and the man who picked him up said that he was angry but quite all right. After that they gave him a job on land. He lived in a sailors' home in Belfast, by the fire, and nobody there could be sure that it was true."
-PARTS = {"nucleus": "Fireengine", "membrane": "Alleycats", "cytoplasm": ("Sawmill", "streams"), "sky": "Tallships"}
+PARTS = {"nucleus": "Tugboat", "membrane": "Alleycats", "cytoplasm": ("Sawmill", "streams"), "sky": "Tallships"}
 ORIGIN = {
     "maker": "a living cat a long way from land",
     "today": "a creature that is always the one that gets out",

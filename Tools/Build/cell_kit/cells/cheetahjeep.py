@@ -17,7 +17,7 @@ SEED = 1603
 NAME = "Has It Gone"
 DESCRIPTION = "It's flat, there's nothing to get up on. There used to be a termite hill. So there's a car stops, and it's green, and it's got a nice flat roof, and it's warm. And it just gets up. It doesn't ask. It has a good look round, there's some gazelles over there, there's one with a limp. And underneath there's three people from Leicester. Nobody's breathing. She's got a sandwich halfway. He's been saving up for eleven years, he's got a camera round his neck with a lens like a drainpipe and he can't use it, it's too close, it's all just spots. And the driver says, very quiet, don't anybody touch the tail. Because it's hanging down. It's in the car. It's tapping him on the hat. And then there's a face comes over the edge, the wrong way up. It looks at her. It looks at the sandwich. And you could hear it purr, they do purr, it comes right down through the roof. It was up there forty minutes. She's still got the sandwich."
 SUBJECT = "Cheetah lying on the roof of a safari jeep looking in at tourists in the Maasai Mara."
-PARTS = {"nucleus": "Gears", "membrane": "Fronds", "cytoplasm": ("Grain", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Racingcar", "membrane": "Fronds", "cytoplasm": ("Grain", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living cheetah, and three people from Leicester",
     "today": "somebody who'd parked",
