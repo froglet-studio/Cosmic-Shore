@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Only Ever the Under-Gardener Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Only Ever the Under-Gardener
+  Description: The core is a turnip. He grew it. It won second prize at the Michaelmas fair in 1642, and he has never got over it. There are nine ghosts in this castle, and they are all somebody. There is a queen who goes through a wall. There is a drummer, and a monk, and a very sad lady in green, and there are always twenty people round each of them with their telephones up. And then at the end there is him. He was only ever the under-gardener. He has not got chains. He has got a wheelbarrow, and it squeaks, and he did hope that they might like the squeak. He has got his cap in his hand. He has polished the turnip. Every night he hears them come round the corner, and he stands up straight, and the guide says, and that is the end of the tour, mind the step. But tonight there is a small girl who has let go of a hand. She has got an allotment. She has walked right up to it, and she has put her head on one side, and she has said, did you use horse.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a9d6aaf4d3c7063846b9325c06f20ee, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 131e852489ccff3eaa916d31e92fd350, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6ff54a2bda5f7ea7dc26f9cfcc3a5361, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 99765200
+    RestlessExitVolume: 99762000
+    FrenzyEnterVolume: 99818600
+    FrenzyExitVolume: 99809000

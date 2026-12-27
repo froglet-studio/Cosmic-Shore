@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Not Lost Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Not Lost
+  Description: The core is a rock. They have seen it before. The first time, the little one said that it looked like a potato, and she made a chalk mark on it. There are five marks on it now. Father says that they are not lost. He says that it is a different rock, and that there are a lot of rocks like that round here, and that it is on the map. He has got the map the right way up, he says, it is just that north is at the bottom. Mother has not said anything since the third time. She is carrying the bag. There is a line of footprints that goes round and round the cave, and it crosses itself, and it is all the same four pairs of boots. The rock has got very fond of them. It has never had anybody come back before. It has started to look forward to it. It has moved over a bit, so that there is room to sit down, and it is wondering if it ought to have something in, next time, like a biscuit. The way out is just behind it. It would only have to say.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 94105d937d422672968fe9651cf0c49c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1b76520ae9365b96938e33dbfc71451a, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5123723ce57740449654ab08bcd57951, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8fbb7e7f795b6ac56a30e61842441fde, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 131344200
+    RestlessExitVolume: 131341000
+    FrenzyEnterVolume: 131399600
+    FrenzyExitVolume: 131390000
