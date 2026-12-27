@@ -5562,6 +5562,19 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 GoatsTree, SquidGiant, SawfishSand, WarthogKneel, FlyingFishWaves, GharialYoung, ArchaeopteryxLimb, CuttlefishHover, MudskipperFlag (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **GoatsTree**: hit a bough at the trunk. Do its goat and its leaves go with it, and only those?
+2. **SquidGiant**: hit one long tentacle. Does only that one go?
+3. **SawfishSand, GharialYoung**: seen from above. Which way up do they stand in the cell?
+4. **WarthogKneel**: the tusks are thick and stand up. From in front, are they tusks or horns?
+5. **ArchaeopteryxLimb**: do the claws at the bend of the wing show, and does the bony tail hang clear of the branch?
+6. **CuttlefishHover**: is the W in its eye seen, and do the bands look dark or like holes?
+7. **MudskipperFlag**: hit the sail. Does the fish stay?
+8. **FlyingFishWaves**: is there clear sky between the fish and the waves?
+
 ## 🔴 ZebraStand, CentipedeClutch, TurkeyFan, FiddlerWave, RattlerCoil, StriderRings, DodoFruit, TrilobiteTrack, PterosaurWalk (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

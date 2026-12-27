@@ -996,6 +996,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **A claw is one thick piece with a gap.** Two thin fingers were a hare's ears. Fat fingers that taper, held level over the body, were a fiddler crab.
 * **Leave a dark place behind a head that stands before a fan.** The turkey's head was lost on its own tail until the lower feathers behind it were left out.
 * **Rings tell the ground.** Water needs no tiles: rings where the feet touch are enough.
+* **Whatever stands under a floating animal is its legs.** Weed below a cuttlefish made it a tapir. Open water and a few small fry made it a cuttlefish.
+* **Bank a flier so both its wings show.** Level, the flying fish's wings were an edge. Rolled about forty degrees toward the eye there were four, and it was certain.
+* **A long low animal is drawn from above.** From the side the gharial was a plank with a stick. Tip the whole scene toward the eye by turning UP and NEAR once, at the top of its function.
+* **Tusks curl in the plane of the picture.** Sticking out sideways they were hidden or were horns.
+* **The unlikely true thing is sure.** Three goats standing in a tree were named at once by both judges, tree and country too.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
