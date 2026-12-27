@@ -617,3 +617,17 @@ least one options round; together they are the pre-send review in SKILL.md §3 s
     snout socket the bill grows out of, with no clearance cut into it. A part that moves with live state gets its own
     straight-line centre (the Space prism sits on the bill's line, not the card's), and a rate is drawn as a tapered
     swoosh, never an arc with a needle, which reads as a speedometer.
+
+## 2026-12-27 - the Stoat's Charge card: the ability changed and the card did not
+
+94. **When an ability is replaced, its card is redrawn in the same change; a view that hides the old parts is not a
+    redraw.** The Stoat's Charge became the Neck Bite on 2026-12-10. The view stopped painting the hole pair and lit
+    the ripple's arcs "as the lock ring", so for 17 days the card showed a Stoat, three arcs spreading from nothing and
+    a fish: no pilot could read a bite in it. Yash, 2026-12-27: "fix the Charge card icon". The redraw kept every file,
+    guid and view field (parts only), so nothing in the prefab or the C# moved. Run `element_ability_table.py <Hull>`
+    against the spec's docstring whenever a kit changes: on the Stoat the Mass, Space and Time cards and the omni
+    sprite had gone stale the same way.
+95. **A reticle round the prey is four arcs with a gap on each axis, never a closed ring.** A closed ring round a body
+    reads as a skimmer (the Dolphin's Time card). The gaps also give the hull a way in: the Stoat crosses the upper
+    left arc, cut clear of it by 3 px, and the lunge runs left to right, shallow (20 degrees), so it stays clear of
+    the plate's fill line (lesson 55).

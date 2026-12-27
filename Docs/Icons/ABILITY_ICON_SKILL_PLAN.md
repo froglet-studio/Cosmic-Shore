@@ -419,6 +419,14 @@ the orbit; Accretion pulls a rival prism in), Timed Slingshot (the orbit, the 90
 Stoat off the tangent; Foresight's dashed rival path). Omni: Fulmen, a zigzag bolt from an omni crystal. The Time
 card's window colour is the domain, not the lime. Sheets: `Docs/Icons/sheets/stoat_{ripple,launch,orbit,sling,omni}.png`.
 
+**The Stoat's Charge card (2026-12-27, Yash: "fix the Charge card icon"):** the card still drew the ripple, retired on
+2026-12-10 when Charge became the Neck Bite. It now draws the bite: the Stoat (domain, side-on) lunging left to right
+onto the neck of its prey (danger) inside the lock ring (white, four arcs, bright while a prey is locked); Big Game
+(Charge 5) puts a school in the ring. Parts only: the files, guids, prefab and `StoatHUDView` fields keep the ripple's
+names. Sheet: `Docs/Icons/sheets/stoat_bite.png`. Picked by the session, not reviewed by a person and not seen on the
+HUD. **Still the old kit:** the Mass card (Heavy Launch), the Space card (the hole pair and its orbit), the Time card
+(the orbit and its 90-degree window) and the omni sprite (Fulmen) draw abilities the Stoat no longer has.
+
 **The Shrike (2026-11-07, the roster pass; picks made by the session on Garrett's go-ahead to choose):** the four
 glyphs drew a generic chevron; every card now draws the real hull from above (`Shrike.fbx`) in parts
 `ShrikeHUDView.RefreshParts` paints. Targeting Array: the Shrike paints a rival prism inside a reticle (a ring with four

@@ -65,6 +65,27 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Five vessels on PC: the hand flight the per-vessel sections leave out (`Ys-work`, 2026-12-27, Yash) — NOT FLOWN
+
+Hand checks only, no code. They sit beside the Squirrel, Dolphin, Manta, Stoat and Scarab sections of the same day.
+One mouse flies only the Stoat and the Scarab (`InputController.UseSingleStickMouse` needs `IsSingleStickControls`), with left
+mouse as RT and right mouse as LT. The Squirrel, Dolphin and Manta fly by keyboard: Left Shift is LT, Right Shift is RT.
+
+- [ ] Toy Box, Vessel Changer, each of Squirrel, Dolphin, Manta, Stoat, Scarab: four ability cards lower right in the order
+      Charge, Mass, Space, Time; each hint names the device in use; the petal flowers grow on a crystal.
+- [ ] The same five with each element raised to 5 (Element Charger): the card shows its upgrade and the upgrade works.
+- [ ] Squirrel: the Space card shows the Steal icon with its reach ring and a count (it is generated at run time).
+- [ ] Squirrel, Skim Race I1, laps 2 and 3: you can pass the rings without hitting your own trail (in the race simulator the AI
+      hit its own about 15 times a race).
+- [ ] Squirrel, Skim Race I2 with AI: the AIs finish.
+- [ ] Squirrel, Joust I1, one AI: it lays a Boost Ring on a straight chase and lands a joust.
+- [ ] Dolphin, Rampage I1 to I4 with AI: each match starts, the AI breaks prisms, the match ends.
+- [ ] Manta, Corona I2 and Bloomrush I2 with AI: each match starts, the AI plays, the match ends.
+- [ ] Stoat, Toy Box: right mouse with a creature or rival in the ring lunges and bites, and the Charge card shows the cooldown.
+- [ ] Stoat, Slingshot I1 to I4 and Shockfront I1 to I4 with AI: each match starts, the AI finishes or bites, the match ends.
+- [ ] Scarab, Scarab Rally I1 to I4, Undertow I2, Tollway I2 and Wrecking Ball I2 with AI: each match starts, the AI plays, the
+      match ends.
+
 ### 🔴 Nineteen more caves, from She Would Like Hers Back, Please to Pieces of String Too Short to Use (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
@@ -1727,6 +1748,10 @@ button bites (LT), Space holds still.
    on the other seats. Nobody has flown the Stoat here and nothing was measured. Say: does a hole placed in the nucleus
    eat rival mass there, does the stone it leaves count toward your claim, and at Space 5 do the stolen prisms count
    as yours? Can a Stoat team win a brood, and do AI Stoats do anything useful for their team?
+6. **The Charge card is redrawn as the Neck Bite (2026-12-27; art only, never seen on the HUD).** Fly the Stoat and look at
+   the Charge card (first of the four): the Stoat in your colour lunging onto a red fish inside a ring of four white
+   arcs. The arcs are faint with nothing in your lock ring and bright while a creature or rival is locked. At Charge 5
+   two more small fish appear in the ring. Say whether it reads as a bite at HUD size, on PC and on a phone.
 
 ### 🔴 Stoat: the feel pass - slower, a smaller aim area, a gentler bend (`claude/stoat-feel-pass`, 2026-12-10, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
 
@@ -44341,7 +44366,7 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 (`ElementalScaling.ReplicatedMultiplier`), as the ring's size already was. Checked: the Amoebius live compile and the
 python gates only. Not run in Unity, and not run on two machines.
 
-1. **One machine, Skim Race I1** (Time 0): lay a ring (pad RT, keyboard Right Shift, mouse right button). The ring icon
+1. **One machine, Skim Race I1** (Time 0): lay a ring (pad RT, keyboard Right Shift). The ring icon
    refills in 20 s.
 2. **One machine, Skim Race I2** (the hull starts at Time 5): the ring icon refills in about 15 s.
 3. **Two machines, Skim Race I2, both on the Squirrel**: each pilot lays a ring as soon as the icon is full, five times
