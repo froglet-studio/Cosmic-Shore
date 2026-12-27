@@ -57,8 +57,9 @@ BRIGHT = (0.36976376, 0.39671606, 0.9559748, 1)                      # the spind
 DEEP = (0, 0.015686275, 0.25, 1)                                        # and two dark blues the game already draws with
 SHADE = (0.0060816035, 0.13338894, 0.38679248, 1)
 # face, edge, rim, chosen in the real game. The nucleus's face is the bright blue because NucleusControlTint paints
-# the holder's colour there; a wall is dark all through, because it fills the view behind a world that must stand out
-PAINT = {"Nucleus": (BLUE, NAVY, LAVENDER), "Membrane": (DEEP, DEEP, SHADE), "Shard": (NAVY, BRIGHT, BRIGHT)}
+# the holder's colour there; a wall is dark all through, because it fills the view behind a world that must stand out;
+# a wall of thin open drawings (PICTURES) is mostly empty and is there to be read, so it is a step lighter
+PAINT = {"Nucleus": (BLUE, NAVY, LAVENDER), "Membrane": (DEEP, DEEP, SHADE), "Picture": (SHADE, SHADE, LAVENDER), "Shard": (NAVY, BRIGHT, BRIGHT)}
 
 BUDGET = {"Nucleus": 16000, "Membrane": 320000, "Shard": 80}         # triangles: a nucleus, a whole wall, one mote
 OPEN = 0.40                                   # share of the lines through a nucleus that must be clear: play goes on in it
@@ -899,7 +900,7 @@ def layers(parts, folder, crystal=(0, 0, 0), phase=0.0):
     if "nucleus" in parts:
         add("Nucleus", nucleus(parts["nucleus"]) * NUCLEUS_RADIUS)
     if "membrane" in parts:
-        add("Membrane", MB.laid(MB.MEMBRANES[parts["membrane"]](), phase))
+        add("Picture" if parts["membrane"] in PICTURES else "Membrane", MB.laid(MB.MEMBRANES[parts["membrane"]](), phase))
     if "cytoplasm" in parts and parts["cytoplasm"][0] != "Dust":
         add("Shard", SH.laid(*parts["cytoplasm"], crystal=crystal))
     return out
@@ -1052,7 +1053,7 @@ def membrane_files(name):
         f"  subdivisions: {s['subdivisions']}\n  radius: {s['radius']}\n"
         f"  capsuleMesh: {{fileID: 4300000, guid: {guid(f'Membrane {name} Piece')}, type: 2}}\n  capsuleScale: {{x: 1, y: 1, z: 1}}\n"
         f"  placementJitter: 0\n  radialJitter: 0\n  seed: 0\n  noiseFrequency: 0\n  noiseAmplitude: 0\n  pulseSpeed: 0\n"
-        f"  membraneMaterial: {{fileID: 2100000, guid: {guid('CellPartMembrane')}, type: 2}}\n  renderingLayerMask: 1\n"
+        f"  membraneMaterial: {{fileID: 2100000, guid: {guid('CellPartPicture' if name in PICTURES else 'CellPartMembrane')}, type: 2}}\n  renderingLayerMask: 1\n"
         f"  matrixUpdateHz: {hz}\n  animationPreset: {{fileID: 11400000, guid: {guid(f'Membrane {name} Motion')}, type: 2}}\n"
         f"  loopDuration: {loop}\n  bakeFps: {s['bakeFps']}\n")
     return mesh_asset(f"Membrane {name} Piece", piece), motion, prefab
@@ -1248,6 +1249,7 @@ QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Br
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
          "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+PICTURES = (QUIET & set(MB.MEMBRANES)) - {"Veins", "Knitting", "Crazing", "Stitches", "Woodgrain", "Netting"}    # walls drawn a step lighter; these six cover too much for it
 CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
 
 

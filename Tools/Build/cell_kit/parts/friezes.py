@@ -68,7 +68,7 @@ def band(strokes, times, bands=BANDS, still=False):
         q = np.concatenate(cut)
         q = q[:-1] if closed else q
         q = q[np.r_[True, np.linalg.norm(np.diff(q, axis=0), axis=1) > 0.2]]
-        tubes.append(M.tube(np.column_stack([q, 0 * q[:, 0]]), w, w, up=(0, 0, 1), sides=3 if closed or w < 4 else 4, closed=closed))
+        tubes.append(M.tube(np.column_stack([q, 0 * q[:, 0]]), 1.35 * w, 1.35 * w, up=(0, 0, 1), sides=3 if closed or w < 4 else 4, closed=closed))
     flat = M.join(*tubes).reshape(-1, 3)
     a, r = flat[:, 0] / R, R + flat[:, 2]
     piece = np.column_stack([r * np.sin(a), flat[:, 1], r * np.cos(a)]).reshape(-1, 3, 3)

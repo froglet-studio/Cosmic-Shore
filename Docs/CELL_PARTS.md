@@ -816,6 +816,9 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 - **Colours** are ones the game already draws with, to the digit, so every colour set repaints them. The nucleus keeps its face
   colour bright because `NucleusControlTint` paints the holder's colour there.
 
+- **A wall somebody drew has to be light enough to read.** Until 2026-12-27 every wall wore the same near-black blue, right for one that covers everything
+  (Honeycomb, Masonry) and wrong for owls, trams and teapots, which nobody could see. `PICTURES` wear `CellPartPicture`, a step lighter; a new thin wall joins it
+  by being in `QUIET`. Look at a wall in the real game before saying it is done: the offline sheet shows it far brighter than it is.
 - **A wall can be one long picture that goes round**, as in `parts/friezes.py`. The piece is drawn at the wall's radius instead of about its own middle, and its
   place is on the pole, so turning it carries it along the wall: a train, a caravan, a sea serpent. Six or eight copies close the band, five bands fill the wall,
   each smaller as it stands higher. `LOOPS` gives the seconds of one round; between 120 and 360 reads as walking pace. Draw what travels with a ground line that
