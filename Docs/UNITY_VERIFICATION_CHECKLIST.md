@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 We Have It Till Four, It Said Magnolia on the Lid, Nobody Sits There Twice, Nobody Is to Sneeze Before Lisbon, It Goes Back to the Roses, He Will Be a Minute, He Is Looking for a Scarf (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "We Have It Till Four, It Said Magnolia on the Lid, Nobody Sits There Twice, Nobody Is to Sneeze Before Lisbon, It Goes Back to the Roses, He Will Be a Minute, He Is Looking for a Scarf". Never run in Unity. Toy Box, Cell Selector.
+
+1. **We Have It Till Four**: Once round with the cow, then down on the lawn to see who is nearest, and be out of it by four.
+2. **It Said Magnolia on the Lid**: In at the outside end of a colour and follow it right round to the middle, and do not cross over.
+3. **Nobody Sits There Twice**: Through the folds one at a time, close in on the side where they open, and mind the straps.
+4. **Nobody Is to Sneeze Before Lisbon**: Along the keel between the bags with your boots off, up by the ladders, and hold it if you feel one coming.
+5. **It Goes Back to the Roses**: In where the stripes have come up, past the boats, and stop when you get to roses.
+6. **He Will Be a Minute, He Is Looking for a Scarf**: Round with the scarf, once along the doves, and be back by the rabbit when the glove comes down.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Ooh, Do Not Ask Me to Come and Look, I Should Have Gone Round by the Moon, Do Not Make That Noise At the End, That Is Not Your Marble, It Is Pointing at the Sofa (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Ooh, Do Not Ask Me to Come and Look, I Should Have Gone Round by the Moon, Do Not Make That Noise At the End, That Is Not Your Marble, It Is Pointing at the Sofa". Never run in Unity. Toy Box, Cell Selector.

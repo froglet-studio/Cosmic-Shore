@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**We Have It Till Four, It Said Magnolia on the Lid, Nobody Sits There Twice, Nobody Is to Sneeze Before Lisbon, It Goes Back to the Roses, He Will Be a Minute, He Is Looking for a Scarf** (2026-12-25), six cells:
+
+- **We Have It Till Four**: It is very nice in the middle. There is a lawn. Everything going round is somebody's, and if you see yours you just put your hand up. They have only got the middle till four.
+- **It Said Magnolia on the Lid**: There is a stick as big as a church going round. The blue lot were on that side this morning, and the orange lot over there, and now look. Everybody has been told to keep to their own stripe.
+- **Nobody Sits There Twice**: It goes in on the one side and it goes out on the other. There is a town that lives in the folds. They know all of the corners by name, and there is a roundabout on a Thursday.
+- **Nobody Is to Sneeze Before Lisbon**: There are sixteen bags, each one as big as a church, and a street that goes between them. They have got felt on their boots. Down underneath it is dinner and a piano made of tin.
+- **It Goes Back to the Roses**: There is the one with stripes, there is the one with boats, and behind that it is all roses. Each lot thinks they are the front. They can hear somebody in the room, with a bucket and a scraper.
+- **He Will Be a Minute, He Is Looking for a Scarf**: It is all silk in here and there is a shelf for the doves. He will be a minute, says the rabbit, looking up, he is looking for a scarf.
+
 **Ooh, Do Not Ask Me to Come and Look, I Should Have Gone Round by the Moon, Do Not Make That Noise At the End, That Is Not Your Marble, It Is Pointing at the Sofa** (2026-12-25), six cells:
 
 - **Ooh**: From down there it is a flower. In here it is Mrs Ogden and nine hundred other people all setting out in different directions, holding a light. They said they would write.
