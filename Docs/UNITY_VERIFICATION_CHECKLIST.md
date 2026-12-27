@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Has Waited Four Hundred Bars to Come In and It Sneezed to They Are Not on the List and She Is Standing in the Way (2026-12-27, `claude/forest-cells-155`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{petuniawood,chrysanthwood,hyacinthglasswood,kohlrabiwood,cornflowerwood,carnationwood,echinaceawood,corncobwood,raggedrobinwood,parsnipwood,salviawood,marigoldwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Has Waited Four Hundred Bars to Come In and It Sneezed: down the trumpet, round behind the core, and be out of there by bar three hundred and ninety.
+- [ ] He Has Judged Them for Fifty Years and Never Had a Touch: round with the swirl, in at the front, and mind that you do not touch it.
+- [ ] Put It in the Dark and Do Not Look Until It Has Said So: down past the roots, round in the water, and up by the flower, and shut the door after you.
+- [ ] It Was Only Meant to Be Soup and It Has Been Round Twice: round it with your lights off, in at the hatch, and give the dog a biscuit.
+- [ ] He Has Got It in Water and He Is Reading to It Until Four: in past the teeth, round from trumpet to trumpet, and open the door.
+- [ ] She Used the Wrong Scissors and Said That It Was Meant: round the ruffles, one behind another, and do not ask to see the back.
+- [ ] They Named It After Him and So He Went and Lived in It: in under the skirt, up through the spikes, and do not wake him.
+- [ ] He Eats It Along and When He Gets to the End It Goes Ding: along the row, right to the end, and say it.
+- [ ] He Came Out of a Hedge and You Should See the Hedge: through between the strips, there are twenty, and not one of them is straight.
+- [ ] It Has to Have a Frost on It and Then It Is a Nice Person: down beside him, ring by ring, to the thin end, it is a long way and he would like the company.
+- [ ] She Has Been Stamped on the Back and Now She Can Go In: in over the lip, under the hood, and keep your head down for the arm.
+- [ ] They Are Not on the List and She Is Standing in the Way: round the ruffles, and in, and you had better be on the list.
+
 ## 🔴 Twelve forests, The Gladiators Have Come and It Is Only a Flower Show to The Enchanter Said It Twice and Now There Are Two of Those (2026-12-27, `claude/forest-cells-154`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{gladioluswood,pomanderwood,cosmoswood,lantanawood,hooppinewood,gypsophilawood,serviceberrywood,spekboomwood,begoniawood,feverfewwood,wallflowerwood,enchanterwood}.py`.
