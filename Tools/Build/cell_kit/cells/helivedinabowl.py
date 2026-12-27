@@ -241,7 +241,7 @@ SHOTS = {
     "bowl": eye([-900, -400, -1060], [-200, -480, -200], 84),
     "mallet": eye([1060, 140, -760], [200, 0, -100], 92),
 }
-PARTS = {"nucleus": "Shears", "membrane": "Starbursts", "cytoplasm": ("Cherries", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Shears", "membrane": "Starbursts", "cytoplasm": ("Cherries", "even"), "sky": "Seamstress"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

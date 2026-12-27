@@ -1252,6 +1252,16 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Jugglers | jugglers, each on one wheel | circuses, balls, balance, tricks |
 | Lamplighters | the people who light the lamps | streets, lamps, evenings, old towns |
 | Gondolas | people being taken home by boat | canals, boats, bridges, still water |
+| Toedancers | dancers, each on the tip of one toe | dances, music, swans, ribbons |
+| Lookouts | octopuses up on their arms to look round | the deep, arms, suckers, wrecks |
+| Eyepieces | people looking at the stars through the proper thing | stars, lenses, planets, night |
+| Kiteflyers | people running with kites | wind, kites, clouds, birds |
+| Swinging | swings under trees, at the top of the swing | trees, summer, childhood, ropes |
+| Anglers | people fishing, with something on the line | ponds, rivers, fish, patience |
+| Settled | butterflies, stopped for a moment | butterflies, moths, meadows, flowers |
+| Errantry | knights, going somewhere on horses | castles, dragons, horses, quests |
+| Seamstress | sewing machines, half way along a seam | thread, cloth, quilts, workshops |
+| Moosemorning | moose, up to their knees in the morning | the north, antlers, marshes, frost |
 | Blackboard | sums and drawings in chalk | puzzles, physics, chance |
 | Blueprint | a drawing office's sheet | inventions, bridges, machines, anything about to be built |
 | Circuitboard | tracks, pads and chips | computers, tape, telephones, rules that run by themselves |
@@ -1287,7 +1297,7 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A long chain of `else if` in a shader breaks without a word.** Each one is an `if` inside an `else`. With 86 outlines in one chain every sky from the
   78th on came out blank and washed over in the game, though it compiled and the offline pictures were right. The outlines now stand sixteen to a function
   (`standPart0` on); when the last is full, start another, 2026-12-27.
-- **A row along the horizon names the country.** A hundred and six outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
+- **A row along the horizon names the country.** A hundred and sixteen outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
   a far one. An outline is read at once, from any distance, through prisms and a line wall, and says where the cell is without taking room from it. The best
   value of anything in the sky so far. To draw another, add its shape to the last `standPart` as distances to a few lines and ovals: ten lines, no new number,
   2026-12-27. Things a pilot could hold (a teapot, a chessman, a candle) read as well as trees do, and make the pilot small. Write a comparison and never `step()`:
