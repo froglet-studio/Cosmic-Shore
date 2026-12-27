@@ -22,6 +22,7 @@ namespace CosmicShore.Core
         static QualityPresetSetting? s_preset;
         static QualityPresetCutsSO s_asset;
         static bool s_loaded;
+        static bool? s_builtInGpu;
 
         /// <summary>Enter Play Mode runs without a domain reload: drop the last session's preset.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -30,6 +31,8 @@ namespace CosmicShore.Core
             s_preset = null;
             s_asset = null;
             s_loaded = false;
+            s_builtInGpu = null;
+            SkyOnceOverride = null;
         }
 
         /// <summary>The quality preset whose cuts are in force, or null before settings applied.</summary>
@@ -116,6 +119,18 @@ namespace CosmicShore.Core
         /// <summary>One view on the screen at a time (the preset's <c>singleView</c>): no crew vessel's
         /// picture-in-picture, and the person starts in the cheaper seat (<c>CrewSingleView</c>).</summary>
         public static bool SingleView => Current?.SingleView ?? false;
+
+        /// <summary>This machine's GPU is built into its CPU (<see cref="SettingsAutoDetector.IsIntegratedGpu"/>).</summary>
+        public static bool BuiltInGpu =>
+            s_builtInGpu ??= SettingsAutoDetector.IsIntegratedGpu(SystemInfo.graphicsDeviceName);
+
+        /// <summary>A tester's word for this Play session (console <c>sky once|live|auto</c>); null = the preset's.</summary>
+        public static bool? SkyOnceOverride { get; set; }
+
+        /// <summary>The procedural sky is drawn once into a cubemap instead of on every frame (<see cref="SkyCubeBake"/>):
+        /// a GPU built into the CPU, on a preset that asks for it.</summary>
+        public static bool DrawsSkyOnce =>
+            SkyOnceOverride ?? (BuiltInGpu && (Current?.DrawSkyOnceOnBuiltInGpu ?? false));
 
         /// <summary>The sky drawn in place of <paramref name="authored"/>, or null to keep it: the tier's
         /// replacement first, then the preset's bake when the preset in force asks for one.</summary>

@@ -86,6 +86,11 @@ namespace CosmicShore.ScriptableObjects
                  "stars stop drifting and twinkling.")]
         [SerializeField] bool bakedSky;
 
+        [Tooltip("On a GPU built into the CPU, draw the cell's own procedural sky once into a cubemap and show that " +
+                 "(SkyCubeBake): one texture sample per pixel, in the worn colours, but the drift and the twinkle " +
+                 "stand still. A graphics card always draws the sky live. A preset with 'Baked Sky' on wins.")]
+        [SerializeField] bool drawSkyOnceOnBuiltInGpu;
+
         [Tooltip("Turn the URP asset's HDR off: an LDR colour buffer is half the bandwidth of an HDR " +
                  "one, and lets MSAA sit in a tile GPU's on-chip memory. Values above 1 clamp, so " +
                  "emissive highlights bloom less.")]
@@ -123,6 +128,7 @@ namespace CosmicShore.ScriptableObjects
         public int MaxRenderScalePercent => maxRenderScalePercent;
         public UpscalingSetting UpscalingWhenScaled => upscalingWhenScaled;
         public bool BakedSky => bakedSky;
+        public bool DrawSkyOnceOnBuiltInGpu => drawSkyOnceOnBuiltInGpu;
         public bool DisableHdr => disableHdr;
         public bool BloomAtQuarterResolution => bloomAtQuarterResolution;
         public int BloomMaxIterations => bloomMaxIterations;
