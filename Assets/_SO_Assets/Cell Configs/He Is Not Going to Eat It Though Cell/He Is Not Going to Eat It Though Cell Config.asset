@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Not Going to Eat It Though Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Not Going to Eat It Though
+  Description: It is hay. It is for the cows. They have been out all day, and they did all the pulling, and it got dark and they came home and they were thinking about it all the way up the lane. And there is a dog in it. He got in it at dinner time because it was warm and it was in the sun. And it has got a dent in it now, that is his shape. And the big one put her nose over the edge and he went for it. And she said, are you having that. And he said, no. And she said, are you going to have it later on. And he said, I am a dog. And she said, so can we. And he showed her all of his teeth. And they stood there. There were three of them and they were each as big as a car, and he was about as big as one of their heads. And they could smell it. And one of them tried round the back. And he can turn round very quickly. And the hen said, somebody should tell the man. And he was hungry as well, he had not had his dinner. It was in the house. It was in a bowl and it was on the step and he could see it from there. And he was not going to go and get it, because then they would have the hay. And that was how it was still, when it got light.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 715c37dda904dcd7d49c728596489181, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2553853294da216a290f9d38a41d2242, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 243ff6fe3bd5e91120838a2397f5dbdd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9ece42a7b28b48c2d6746e9abb250040, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 38691200
+    RestlessExitVolume: 38688000
+    FrenzyEnterVolume: 38737600
+    FrenzyExitVolume: 38728000
