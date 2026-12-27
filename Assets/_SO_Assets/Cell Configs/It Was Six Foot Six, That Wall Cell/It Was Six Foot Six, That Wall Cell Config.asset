@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Six Foot Six, That Wall Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Six Foot Six, That Wall
+  Description: There's an aquarium in Tokyo, and there's a wall, it's two metres. And there's a hundred and thirty five penguins. And they've counted them, and there's a hundred and thirty four. And they've counted them again. And there's a man on a boat, he does the harbour, and he's seen a penguin. He's rung up, he's said, have you lost a penguin. And they've gone, no. And then they've gone, what did it look like. It'd got over the wall, and then it'd got over a fence, and it's one year old, it's only that big. It doesn't know how to get its own dinner. It's always come in a bucket. And they've given it a week. And it was eighty two days. It was up and down the bay. It was under the big bridge. It had its picture took. And they got it in the end, in a river, it was having a lie down. And they weighed it. It'd put weight on. They've put a bit more on the wall. It looks at it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 09e2ba09dc5ec6ae8cd18cd8f39d380f, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cca43c094dd4f9f6bc16c0cc237cbde5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 01f48e5c2cd6a556af97b32519f3b23a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 15200
+    FrenzyExit: 14600
+    RestlessEnterVolume: 63710200
+    RestlessExitVolume: 63707000
+    FrenzyEnterVolume: 63757600
+    FrenzyExitVolume: 63748000
