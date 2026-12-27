@@ -898,6 +898,7 @@ Each of these was wrong in the first picture and right after the change named.
 * **A net needs one piece to a mesh, not two.** The short cut through space went from 1,188 pieces to 652 and looked better.
 * **A net bag is a net bag.** The history of the universe, drawn as the observatories' bell, was named a fishing net and a glass sponge; its small spirals could not be seen against the mesh.
 * **A process has a picture too.** The moment of coming apart (the ladder unzipping, a cell sharing out, noise piling up behind a dart) is as well known as the thing at rest, and leaves a gap for the crystal.
+* **A fine line wants one thin layer.** The Koch curve at two layers deep was a rope with bumps; one thin layer, a little larger, and every small point stood out.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

@@ -4910,6 +4910,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 EndlessCoast, ForAMoment, MostlyMiddle (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. EndlessCoast: the crystal hangs alone in the open middle on three long wires
+2. ForAMoment: the crystal hangs in the round loop
+3. MostlyMiddle: the crystal hangs between the last row of pegs and the top of the hill
+
 ## 🔴 Outrun, WayThrough, Undone (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

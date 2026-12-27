@@ -6278,6 +6278,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d3beeb4b728a34a944dc8ac3cadb5e8f, type: 2}
     - {fileID: 11400000, guid: 6ebc579fa733710bc4782f4663259c98, type: 2}
     - {fileID: 11400000, guid: 603b7b98563c10f6a20ad713af6c877c, type: 2}
+  - Name: EndlessCoast
+    ElementConfigs:
+    - {fileID: 11400000, guid: 41896208d76475fe3c6da29373b420b1, type: 2}
+    - {fileID: 11400000, guid: ea1ceecc53e09175d71a21522b766656, type: 2}
+    - {fileID: 11400000, guid: 4188be64b9329d1f786be2498be38ba5, type: 2}
+    - {fileID: 11400000, guid: 54e9ed561e704b66918fc40b6953e283, type: 2}
+  - Name: ForAMoment
+    ElementConfigs:
+    - {fileID: 11400000, guid: 19402b88e1a41d75ba86f8dd8c3eefd4, type: 2}
+    - {fileID: 11400000, guid: 78f1a51efece4a69c8cc51549f370b4c, type: 2}
+    - {fileID: 11400000, guid: 9db7f0ecb8ec17c318fec76f248b1442, type: 2}
+    - {fileID: 11400000, guid: efde0c5945adbe43ecb31dd4eb52e50b, type: 2}
+  - Name: MostlyMiddle
+    ElementConfigs:
+    - {fileID: 11400000, guid: 79ffb8111c7164b74728513d52bd117b, type: 2}
+    - {fileID: 11400000, guid: e7472e8a17cdb01200a71fbb925f38e8, type: 2}
+    - {fileID: 11400000, guid: 2caa37c564e24bda4f35656f5aac82f5, type: 2}
+    - {fileID: 11400000, guid: bd6165e0679f06cebbf0ed3010f3e65b, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8403,6 +8421,12 @@ MonoBehaviour:
     Description: "Everything alive is on one side of this or the other. Here is the way through. Each element is its own plant."
   - Species: Undone
     Description: "One of it, about to be two. Each element is its own plant."
+  - Species: EndlessCoast
+    Description: "It is longer than anything, and you can see all of it from here. Each element is its own plant."
+  - Species: ForAMoment
+    Description: "It was never quite there, and everything depends on it. Each element is its own plant."
+  - Species: MostlyMiddle
+    Description: "Left or right, left or right. And then this, every time. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
