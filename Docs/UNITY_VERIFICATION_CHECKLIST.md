@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, Smile, Marjorie to Over One and Under One (2026-12-27, `claude/forest-cells-132`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{synchroswim,trickwood,climbframe,karaokewood,paranapines,mossballs,gateau,yulelog,matchwood,trumpettree,spacewood,withybed}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Smile, Marjorie: over the middle, right round the light, in between the legs, and out along the shallow end, and smile.
+- [ ] What Have You All Come As: up the path, right round the light, between the pumpkins, and say thank you anyway.
+- [ ] You Have to Go All the Way Round: along it hand over hand, right round the light, and do not touch the floor.
+- [ ] This One Is for Anybody Who Has Ever Been Pruned: round with the little lights, right round the light, over all of the tables, and join in with the last bit, everybody knows the last bit.
+- [ ] Somebody Is Coming Who Is Very Tall: up in between the candles, right round the light, just under the table, and do say that you are not them.
+- [ ] You Get It Wet and Then You Tie It Up: in between the hills, right round the light, and give one of them a little push.
+- [ ] Who Has Been at the Trees: in at the slice, right round the light, along the cream, between the firs, and put your finger in it, everybody else has.
+- [ ] He Will Only Go and Blunt It: in at the swirl, right round the light, round and round and round, and mind the robin, it is only plastic, it is older than you are.
+- [ ] Average Contents: in under the lid, right round the light, up and down the rows, and do not brush against anything.
+- [ ] She Is Coming Down for the Toilet: up among the big hands, right round the light, past all of the flats, and go slower than that, you have only just missed her.
+- [ ] It Did Not Know Which Way to Grow: along the hose, right round the light, over and over, and catch the spanner.
+- [ ] Over One and Under One: in through the sticks, right round the light, over one, and under one, and tuck the end in.
+
 ## 🔴 Twelve forests, He Is Always Like That to You Are Not a Hedge, Dear (2026-12-27, `claude/forest-cells-131`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{hickory,blackthorn,honeytree,tipipoles,eggspoonrace,treechoir,teawood,punchwood,tandemwood,lonecypress,pleachedlimes,treebarre}.py`.
