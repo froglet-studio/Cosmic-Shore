@@ -70,11 +70,11 @@ for k, a in enumerate(K.angles(N)):
     limbs.append(belly)
     foot = shape(f"Fore{k}", core, [P(7.0, -79.4), P(12.0, -80.0), P(16.0, -83.0), P(17.0, -87.0), P(12.0, -88.6), P(7.0, -87.0)], (1.8, 1.5), 1.8)
     limbs.append(foot)
-    tail = shape(f"Tail{k}", core, [P(0.5, -80.0), P(2.4, -83.0), P(3.4, -93.0), P(5.4, -101.0), P(3.6, -107.0), P(0.5, -108.6)], (1.8, 1.5), 2.4, sway=SWING)
-    limbs.append(tail)
+    plume = shape(f"Fan{k}", core, [P(0.5, -80.0), P(2.4, -83.0), P(3.4, -93.0), P(5.4, -101.0), P(3.6, -107.0), P(0.5, -108.6)], (1.8, 1.5), 2.4)
+    limbs.append(plume)
     prisms += K.plates(crown, (0.36, 0.60), (0.6, 1.6, 3.2)) + K.plates(arm, (0.40, 0.56, 0.72), (0.6, 1.8, 3.4)) + K.plates(foot, (0.50,), (0.5, 1.4, 2.6))
 for k in range(N):
-    for part in (f"Bead{k}", f"Dome{k}", f"Cheek{k}", f"Neck{k}", f"Fore{k}", f"Tail{k}"):
+    for part in (f"Bead{k}", f"Dome{k}", f"Cheek{k}", f"Neck{k}", f"Fore{k}", f"Fan{k}"):
         K.fill(part, limbs, membranes, prisms)
 prisms.append(K.sting(tail, -LONG - 16.4, 5.0))
 SKIN = ["Lamp{k}", "Bead{k}", "Dome{k}"]
