@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went Bang at One, More or Less Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went Bang at One, More or Less
+  Description: The core is the ball. It has been in there since 1740 and nobody has ever got it out, so they only use powder. They fire it at one. It has not ever been late, there is a whole town that puts its watch right by it, and the bank does, and the trams do. It is Sergeant Mackie. He has got white gloves. And on the Monday he bent down to have a look along it, and there was somebody looking back. There were five of them. They had not got their eyes open. She was a grey one with one ear, and she gave him such a look. And it was two minutes to. He looked at his watch. He looked at the town, and it was all down there, with its hand on its winder. So he shut the little door, ever so gently. He stood up on the wall, and he took his hat off, he filled himself right up. And he shouted bang. They got it in the bank. They got it on the ferry. There was a lady in Inverleith who said that it had a bit of a cold. He did it for nine weeks. He had honey in his tea. And on the tenth Monday they had gone, there was only a bit of fur, and he polished it out, and he fired it. And they all jumped out of their skins. There were letters in the paper. They want to know what has happened to the old one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2ba59dae04e79d8bd551629a49652f5a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd6cccf7ac0b1e7baaaac21a2dd464e6, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8daa47d1062f352cb25b7641ef1847aa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: de839bf4f542062b7ec66adbc00f77d0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 111896200
+    RestlessExitVolume: 111893000
+    FrenzyEnterVolume: 111950600
+    FrenzyExitVolume: 111941000

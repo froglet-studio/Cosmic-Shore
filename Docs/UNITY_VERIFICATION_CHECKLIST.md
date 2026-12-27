@@ -65,6 +65,61 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Fifty more caves, from Would Room Eleven Please Keep Still to Check Out Is at Seven (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **Would Room Eleven Please Keep Still**: do the deep square rooms read as an ice tray?
+2. **She Puts It Down to Practice**: does the sheet of paper come over from the roof?
+3. **There Were Two Straws in the One Glass**: do the red stripes wind round the walls?
+4. **They Are Waiting for Miss C**: is MISC the right way round?
+5. **He Thinks That It Is a Race**: does it look like a boat you are sitting in?
+6. **It Is Still August in Here**: do the wide stripes meet at the stopper?
+7. **Would He Mind Going Round Just the Once**: does the lime hang and stand like a real cave?
+8. **She Had the Right Money**: can you see the cough sweet and what is lost round it?
+9. **There Is No Polite Way to Do It**: do the folds of pastry wind round and round?
+10. **The Wind Does Not Like to Make a Fuss**: does the fan of tail feathers show behind the compass?
+11. **Do Not Spend It All at Once**: is the 7 on the badge the right way round?
+12. **That Is How She Likes Him**: do the rings get smaller and smaller?
+13. **He Has Been Told to Be a Castle**: do the flutes read as copper?
+14. **Is There Room for Another One**: does the shaft go up and up with small lit doors?
+15. **He Passes On What He Thinks They Said**: does the drum read as the end of the ear?
+16. **It Was Wool and They Have Not Touched It**: do the walls go in at a waist and out at the shoulders?
+17. **He Is Only a Wood Worm**: can you follow the round tunnels through the wall?
+18. **Somebody Had Got There First**: do the thick plates of chocolate close over the top?
+19. **She Closes at Six**: do the six petals meet at the top?
+20. **It Is the Wettest Village in the Country**: do the lines and numbers read as a gauge?
+21. **He Has Got a Kind Sort of a Cough**: does the tube run away from you to a small light?
+22. **It Is a Very Quiet Regiment**: does the zig zag of rope go all the way round?
+23. **It Is Signed by His Mum**: do the walls look like cloth in folds?
+24. **Nobody Had Said So All Day**: does the tall mirror show behind the puff?
+25. **You Get Three Visitors and One of Them Is a Thumb**: is it plain that the core is a thumb?
+26. **It Was a Long Sermon and a Warm Day**: does the slot of light show at the top?
+27. **Somebody Is Eleven Pence Over**: do the ranks of levers climb all round?
+28. **Auntie Vi Makes It Go Dark**: do the bars stand clear of the cloth?
+29. **It Went Bang at One, More or Less**: do the grooves wind away down the barrel?
+30. **He Held It until She Had Turned the Page**: do bars of light come in at the holes?
+31. **It Has Been Nearly Twelve Since 1987**: does the net read as string in diamonds?
+32. **He Is the Last One in the Scuttle**: do the lines on the lump join up into faces?
+33. **There Was Only Enough for One More Letter**: do the ribbons of icing twist up the walls?
+34. **Nobody Wants the Bus Station**: can you tell the pictures apart?
+35. **It Is Only Its First Day**: does the leg run away from you and fill with wind?
+36. **They Only Ever Meet Very Briefly**: do you see one shell on each side?
+37. **Nobody Has Told Them What the Party Is For**: do the beans look as though they are dancing?
+38. **It Is for Umbrellas**: does the dragon wind along the wall?
+39. **It Is July and She Moved**: do the four slots of light end in round holes?
+40. **They Tap on Him Every Morning**: are the letters on the boards the right way round?
+41. **She Has Got Twenty Two Feet**: do the hoops and the feet show all the way round?
+42. **Everybody Has Got Their Hands over Their Ears**: do the creases make flat faces, like blown up paper?
+43. **It Unscrews**: can you tell the things on the shelves apart?
+44. **She Tells the Lion Everything**: do the teeth and the mane show round the way in?
+45. **He Has Been Telling Everybody It Is Chicken**: do the layers look like thin pastry?
+46. **There Is Only the One Corridor**: does the wall wind round more than two times?
+47. **She Was Taken Home before the End**: do the scoops stand out in rings?
+48. **It Takes Two and You Have to Be Quick**: are the bubbles round, with bright rims, and is MIND the right way round?
+49. **The Dot Is Always the Last to Go**: do the rings of light go in to the middle?
+50. **Check Out Is at Seven**: do the walls go up to a round hole?
+
 ### 🔴 Fifty more caves, from They Can Hear the Band to Mr. Frobisher Has Never Been to the Top (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and

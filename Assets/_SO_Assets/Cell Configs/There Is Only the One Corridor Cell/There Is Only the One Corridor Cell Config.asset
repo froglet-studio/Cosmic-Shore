@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Only the One Corridor Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Only the One Corridor
+  Description: The core is the middle. Everybody has heard about it. They say that there is more jam there than you have ever seen. It is a very long way. It goes round and it goes round, it is all the one corridor, it is sponge on the one side and it is jam on the other. There is a beetle called Mr. Loomis and he set off on Tuesday, with a bag. He has been past that bubble. He has been past one that was very like it. And on Wednesday, he put his bag down, and he heard somebody put their bag down. It was the other side of the wall. He gave it a tap. And it gave him a tap. Well, he had thought that he was the only one. So he went on and it went on. If he stopped then it stopped. He told it all about his brother. He sang it the one song that he has got, and it did the low bit. It was two days. And he came round the bend by the big hole, and there was a lady there with a hat on. She was going the other way. She had been to the middle. He said, what is it like, and she had a think about it. She said, do you know, it is just jam. She said that the wall was the best part of it. So they have stopped there. It is as good a place as any. They have got a chair each. They knock, now and then, for old times.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 256565b3a3f236417c52530d5ae1091a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0259873fd988e872e6ea7c8d39605d12, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a6e5eeac43872fee8b18fabb8731fa08, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 56c63c10cb403f6f08b1522902770cb4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 342418200
+    RestlessExitVolume: 342415000
+    FrenzyEnterVolume: 342473600
+    FrenzyExitVolume: 342464000

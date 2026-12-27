@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Spend It All at Once Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Spend It All at Once
+  Description: The core is a badge. It says 7. It is pinned on the card, and there is a sailor on the card, and he is waving. It was posted in good time. It was on the Tuesday, and it was only that somebody opened a window. And it went down behind there, and it was dark, and it was very warm in the winter. He has kept on waving. He thinks about him. He will be seven by now. He will have had his tea. There is a ten shilling note in here as well, it is folded in four, and there is some writing on it, it is his nan's. And then they took out the radiator. There was a man with a broom. He looked at the stamp and he sat down on a box, and then he went himself, he went on the bus with it. And it was a flap, and it was a thumb, and it was a big face with a beard. The sailor looked at him. He looked past him, for the boy. And the man read it. He took a long time. He had to take off his glasses and put them on again. There was a cake, it had got candles all over it like a fire. And he took off the badge and he held it, and he said to somebody, have you got a pen? And he put a nought. And then he read what it said on the note. And he had not.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e5e43cc8fac2d36b5ec00bbfdce1a8bc, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf637b98f352861f9c605850c8164f7b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 924df13479ec68f3c3fa626bff8b43e3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 98921200
+    RestlessExitVolume: 98918000
+    FrenzyEnterVolume: 98976600
+    FrenzyExitVolume: 98967000
