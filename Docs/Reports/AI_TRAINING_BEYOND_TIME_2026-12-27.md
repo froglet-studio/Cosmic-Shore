@@ -14,7 +14,8 @@ memory while loading the menu**, then waited for a menu that never came. It pars
 at menu load, and that catalogue grew from 261 lifeform assets on December 19 to 3,337 today, with 24,748 fauna mesh
 files (2.2 GB of text). One player now holds about 10 GB. **Three .NET memory settings, now in the shared judge, get it
 to the menu in about 150 seconds, and matches fly again**: one at a time on a 16 GB machine, about 3 minutes a match.
-The first Charge matches outside Sentry flew today (Bullrush and Undertow, shipped AIs, baselines only). No AI number
+The first Charge matches outside Sentry flew today (Undertow, Bullrush, Jackstraw and Pod Hunt, shipped AIs,
+baselines only). No AI number
 was changed. What is left is machine time, not a missing tool: about 44 AIs at one match at a time, with Froglet
 Compute paused. The loader's cost (10 GB and a 150 s boot for every match) is still Shombith's engine meeting the
 December creature and cell growth, and fixing it would make every search about three times faster.
@@ -98,17 +99,18 @@ cloud machine, bring that to about 3 days. With Compute running, or the loader f
 
 ## 6. What the parallel sessions returned
 
-All four first met the boot wall (blocker 1 before the fix). No AI number was changed by any of them.
+All four first met the boot wall (blocker 1 before the fix); all four flew a shipped baseline once they had the three settings. No AI number was changed by any of them.
 
 | Session | Branch (pushed, no PR) | What it has | Matches flown |
 |---|---|---|---|
 | Rhino, Bullrush (Charge) | `claude/ai-train-bullrush-1227` | `bullrush_judge.py`, `bullrush_search.py` (Bullrush launches through the Jackstraw path with its own card, no C# change), a write-up in `BULLRUSH.md`. **Found the three .NET settings** | **Shipped baseline, Legendary, 60 s, one seed a rung: I1 0.25, I2 0.50, I3 0.25, I4 0.50 gores a seat a minute, composite 0.50. No petal taken in any match.** One gore moves a rung by 0.25, so it is a floor, not a score to compare candidates on |
-| Thresher, Jackstraw (Charge) | `claude/ai-train-jackstraw-1227` | `jackstraw_judge.py`, `jackstraw_search.py` with a 28-candidate one-gene sweep, a write-up in `JACKSTRAW.md` | None before the fix (menu at 890 s, `scene-not-ready`, 13 out-of-memory exceptions). Told of the fix at about 18:26 UTC and asked for the baseline |
-| Orca, Pod Hunt (Charge) | `claude/ai-train-podhunt-1227` | `podhunt_search.py`, `podhunt_judge.py` takes the AI level, a write-up in `PODHUNT.md`, two candidates to fly first (`aiScanRange` 2000, `aiStandoff` 120, from reading the helm, not measured) | None before the fix (two matches hit the 600 s limit). Told of the fix at about 18:26 UTC |
-| Scarab, Tollway and Wrecking Ball (Mass-Space) | `claude/ai-train-scarab-massspace-1227` | Write-ups in `TOLLWAY.md` and `WRECKING_BALL.md`. Two findings: the earlier search in `Docs/AI_SYSTEM/massspace_ai.json` marks the Scarab `"ship": false` because timing, aggression and throttle do not move either game, so the Scarab needs different genes; and `massspace_ai_search.py` records a baseline with no rates when a match times out and carries on | None before the fix (menu at 608 s, no seats). Told of the fix at about 18:26 UTC |
+| Thresher, Jackstraw (Charge) | `claude/ai-train-jackstraw-1227` | `jackstraw_judge.py`, `jackstraw_search.py` with a 28-candidate one-gene sweep, a write-up in `JACKSTRAW.md` | None before the fix (menu at 890 s, `scene-not-ready`, 13 out-of-memory exceptions). **With it, the shipped baseline, Legendary, 120 s, one seed: I1 0.37, I2 0.50, I3 0.37, I4 0.75 strikes a seat a minute (petals 0, 0.25, 0.12, 0.50), composite 0.687.** No match reached its target; a match holds 3 to 6 strikes, so one seed cannot rank candidates. A second seed and a first candidate were flying at 18:45 UTC |
+| Orca, Pod Hunt (Charge) | `claude/ai-train-podhunt-1227` | `podhunt_search.py`, `podhunt_judge.py` takes the AI level, a write-up in `PODHUNT.md`, two candidates to fly first (`aiScanRange` 2000, `aiStandoff` 120, from reading the helm, not measured) | None before the fix (three matches, out of memory each time). **With it, the shipped baseline, Legendary, 120 s, one seed: I1 0.125, I2 0.875, I3 0.5, I4 0.125 blasts a seat a minute, composite 0.469. No petal taken on any seat**, and no match near its 15-blast target |
+| Scarab, Tollway and Wrecking Ball (Mass-Space) | `claude/ai-train-scarab-massspace-1227` | Write-ups in `TOLLWAY.md` and `WRECKING_BALL.md`. Two findings: the earlier search in `Docs/AI_SYSTEM/massspace_ai.json` marks the Scarab `"ship": false` because timing, aggression and throttle do not move either game, so the Scarab needs different genes; and `massspace_ai_search.py` records a baseline with no rates when a match times out and carries on | None before the fix (menu at 608 s, no seats). **With it, shipped AI, I2, one seed, 200 s: Tollway 290.3 and 290.5, Wrecking Ball 293.8 and 290.2 volume a second a seat, volume destroyed about zero in both.** Tollway I2 is 1,381 in the earlier search file: no toll monument volume landed on the books in today's match, not explained. I1, I3 and I4 were flying at 18:35 UTC |
 
-The Bullrush baseline's zero petals matter: the plan scores Charge on petals taken, and Bullrush's gores took none in
-four matches, while Undertow's one match took four. Which score each game is trained on is one of Garrett's open
+The zero petals matter: the plan scores Charge on petals taken. Bullrush's gores took none in four matches and Pod
+Hunt's blasts none in four, while Jackstraw took a few and Undertow's one I2 match took four. Bullrush also scored a
+gore at I1 with Charge 0, which `BULLRUSH.md` says should not happen. Which score each game is trained on is one of Garrett's open
 decisions (blocker 5).
 
 ## 7. Not done, not checked
