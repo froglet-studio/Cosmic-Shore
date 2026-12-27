@@ -16,7 +16,7 @@ KEY = "tearturtle"
 SEED = 1284
 NAME = "They Only Come for the Salt"
 DESCRIPTION = "There is no salt here. The sea is two thousand miles off and the rain has had all the rest of it. But a turtle has some, and it keeps it in its eyes. So when it climbs out on a log to get warm they come down out of the trees, yellow and orange, and sit all over its face, and drink. It can't see a thing. It puts up with it for an hour or so. Then it gets back in, and everybody has to go and find another one."
-PARTS = {"nucleus": "Moths", "membrane": "Fronds", "cytoplasm": ("Rain", "even"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Moths", "membrane": "Reefwall", "cytoplasm": ("Firstswim", "even"), "sky": "Upwelling"}
 ORIGIN = {
     "maker": "a living river turtle on a log, in company",
     "today": "a creature that has something everybody wants, and doesn't mind",

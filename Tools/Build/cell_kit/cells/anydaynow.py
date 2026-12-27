@@ -266,7 +266,7 @@ SHOTS = {
     "wing": eye(spine(0.60) * 1.10 + axes(0.60)[3] * 420, spine(0.58) * 1.10, W.unit(spine(0.6)), 88),
     "tail": eye(spine(0.06) * 1.45 - axes(0.06)[1] * 260, spine(0.12), W.unit(spine(0.1)), 88),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Ash", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Fryup", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},
