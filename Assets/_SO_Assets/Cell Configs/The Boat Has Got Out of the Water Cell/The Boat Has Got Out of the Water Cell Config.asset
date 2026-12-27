@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Boat Has Got Out of the Water Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Boat Has Got Out of the Water
+  Description: It is a boat, and it starts off like all of the other boats, with its tummy in the water. And it goes faster, and it goes faster, and then it stands up. It really does! It gets right up out of the sea on three little legs, and you can see underneath it. And everything goes quiet, and the bumps stop. It is because it has got wings. They are only small and they are under there, and they work just the same as an aeroplane, only water is much thicker, and so you do not need very much wing. So it is flying. It is flying in the sea. It does not like the water, that is the thing, water is slow, so it has taken all of itself out except for the bit that is holding it up. And when he slows down, it sort of sits. Like my gran. Everybody goes ooh, and their tea goes along the table. There was one to France, and it hit a whale, and they had to put a noise on it to say excuse me.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ebea8653f26fcd74cc4a5bd09501ef19, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e54fc234c7efaed64e17f810dade1855, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 59878200
+    RestlessExitVolume: 59875000
+    FrenzyEnterVolume: 59925600
+    FrenzyExitVolume: 59916000

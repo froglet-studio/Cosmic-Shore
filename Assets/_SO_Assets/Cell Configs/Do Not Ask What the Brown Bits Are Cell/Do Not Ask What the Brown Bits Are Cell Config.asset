@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Ask What the Brown Bits Are Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Ask What the Brown Bits Are
+  Description: First you bash all of the apples up, and there is a stone as big as a table that goes round in a ditch, and there is a horse who does that. And then you get some straw, or it is a sort of a blanket with holes in, and you put the apples in and you fold it up like a parcel. And then another one on top. And another one. They call it a cheese and it is not. And there are ten of them, and it is as tall as my dad. And before you have even done anything it starts to dribble! Just from sitting on itself. And then there is the screw. It is a whole tree, with a twist cut in it, and four of them push it round, and it comes down very, very slowly, and it creaks. And it all runs out of the sides, brown, and there are about a thousand wasps. They do not sting you, they are too happy. And you can drink it with a straw, just there. And in the spring it wakes up. My uncle's barrel took the door off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9b8df3cc2e80842fc214eac52075c10c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 496c64fbb81f46ea8fec182ba3b2ebf3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1404a06e50026d9c87021fd3c0e3b0d7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 77460200
+    RestlessExitVolume: 77457000
+    FrenzyEnterVolume: 77506600
+    FrenzyExitVolume: 77497000
