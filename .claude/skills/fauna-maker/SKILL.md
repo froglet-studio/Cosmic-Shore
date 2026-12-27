@@ -947,6 +947,13 @@ for the game's own lace on the spindle shader; it is not ported and is not meant
 
 **Six drawn solid from the start** (2026-12-27: `gypaetus`, `heteroconger`, `antennarius`, `bipes`, `heterocephalus`, `amphioctopus`; both judges named each one
 from the `--in-game` picture, in two drafts at most):
+- **One animal from in front, doing the one thing it is known for** (2026-12-27: thirteen drawn, thirteen named by both judges,
+  twelve of them on the first picture). Two mirrored halves (N = 2), head at the top with the heart on its brow, body, two
+  arms, two feet, a bough or the ground under them. Then exaggerate the ONE odd part and pose it: a slow loris with both arms
+  up, a sifaka in mid leap, a marmoset's ear fans, a sun bear's tongue lying across the dark crescent on its chest, a gelada's
+  hourglass cut out of its mane, an aye-aye's one long finger down on the wood, a howler's round open mouth. When a judge
+  wavers between two species, make that part larger, not the whole drawing finer. Check the pose for a rude gesture: a long
+  middle finger points down. A tail hangs straight down or is wrapped along the feet, never to one side (law L6).
 - **An eye is a HOLE with a light in it** (2026-12-27; photographed in Amoebius). A bright eye drawn on a bright, solid head
   cannot be seen in the game: the rounded head swallows the flat ring. The builder now cuts a round hole through the head at
   every limb named `Lamp...` and leaves a small light in it (`Tools/Build/fauna_kit/sockets.py`), so draw the eye as a closed
