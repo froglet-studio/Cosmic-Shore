@@ -368,6 +368,35 @@ SKIES.update({
     "Controlroom": {**SHEET, "_PageKind": 7.0, "_PageCount": 36.0},
 })
 
+# ---- more countries ----
+SKIES.update({
+    # stone heads with their backs to the sea
+    "Moai": {**OUT, "_StandKind": 12.0, "_StandCount": 10.0, "_StandTall": 0.42, "_StandWarm": 0.7, "_StandFull": 0.9},
+    # five roofs each
+    "Pagodas": {**OUT, "_StandKind": 13.0, "_StandCount": 7.0, "_StandTall": 0.62, "_StandLamps": 0.7, "_StandWarm": 0.6},
+    # a church to every village
+    "Steeples": {**OUT, "_StandKind": 14.0, "_StandCount": 7.0, "_StandTall": 0.50, "_StandLamps": 0.8, "_StandWarm": 0.4},
+    # lights on rocks, each looking the other way
+    "Lighthouses": {**OUT, "_StandKind": 15.0, "_StandCount": 5.0, "_StandTall": 0.62, "_StandLamps": 1.0, "_StandWarm": 0.2, "_StandGround": 0.0,
+                    "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.5, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    # everything ready but the weather
+    "Launchpads": {**OUT, "_StandKind": 16.0, "_StandCount": 6.0, "_StandTall": 0.70, "_StandLamps": 1.0, "_StandWarm": 0.5},
+    # tents with a fire in each
+    "Tipis": {**OUT, "_StandKind": 17.0, "_StandCount": 10.0, "_StandTall": 0.36, "_StandLamps": 0.9, "_StandWarm": 0.7, "_StandFull": 0.9},
+    # weed as tall as a wood
+    "Kelpbeds": {**SKIES["Murk"], "_StandStrength": 1.0, "_StandKind": 18.0, "_StandCount": 16.0, "_StandTall": 1.0, "_StandWarm": 0.0, "_StandFull": 0.9, "_StandGlow": 0.6},
+    # toadstools, and you are very small
+    "Fairyring": {**OUT, "_StandKind": 19.0, "_StandCount": 8.0, "_StandTall": 0.6, "_StandLamps": 0.6, "_StandWarm": 0.4, "_StandFull": 0.9},
+    # firs on snow
+    "Snowfirs": {**OUT, "_StandKind": 20.0, "_StandCount": 20.0, "_StandTall": 0.5, "_StandWarm": 0.1, "_StandFull": 1.0},
+    # nodding, all night, with nobody there
+    "Pumpjacks": {**OUT, "_StandKind": 21.0, "_StandCount": 9.0, "_StandTall": 0.38, "_StandLamps": 1.0, "_StandWarm": 1.0},
+    # a very long time ago
+    "Longnecks": {**OUT, "_StandKind": 22.0, "_StandCount": 6.0, "_StandTall": 0.55, "_StandWarm": 0.7, "_StandFull": 0.9},
+    # four of them, all awake
+    "Volcanoes": {**OUT, "_StandKind": 23.0, "_StandCount": 4.0, "_StandTall": 0.75, "_StandLamps": 0.9, "_StandWarm": 0.6, "_StandFull": 1.0},
+})
+
 
 def material(text, name, sky):
     """The shared sky's .mat with this sky's numbers in it."""
