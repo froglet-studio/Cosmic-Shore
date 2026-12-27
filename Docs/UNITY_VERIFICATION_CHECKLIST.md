@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, He Has Asked Them Nicely to It Is Not You, It Is the Wood (2026-12-27, `claude/forest-cells-121`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{hatmonkeys,mastyear,hedgelaying,headlessrider,jackstraws,tuliptreecanoe,cucumbertrees,coraltrees,breadcrumbs,kauritree,treefarm,wildgarlic}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Has Asked Them Nicely: in along the boughs, in between the monkeys, and once round the light, and if you have got a hat you should hold on to it.
+- [ ] He Can Not Possibly Bury All This: in under the boughs with a hat on, round the light, and out over the top of the heap, and if you see a small hole you can help him.
+- [ ] It Is Supposed to Look Like That: up along the plait, all the way round the light, to where the wild bit is, and do not say that it looks sore.
+- [ ] He Only Wants to Know if Anyone Has Seen It: down the lane, under the claws, over the pumpkin, and round the light, and if you do find it, it is probably quite cross by now.
+- [ ] Which One Is Holding Up Which One: in through the gaps, under and over, once round the light, and out where you came in, and keep your elbows to yourself.
+- [ ] Nobody Had Ever Looked Up: up by the trunk, and out among the cups, and all the way round the light, and do say something nice.
+- [ ] It Is Actually a Cucumber: in between the big fat legs, round the light, and out over the hair, and do not say salad.
+- [ ] She Has Come Without a Stitch On: in under the red arms, round the light, and out through the birds, and mind the prickles.
+- [ ] The Plan Has One Small Problem: up the path behind the birds, in between the trees, and all the way round the light, and do not tell him yet.
+- [ ] Everyone Stops Talking at the Same Place: round the trunk, up along the grey side of it, in through the arms, round the light and out over the top.
+- [ ] They Have Been Round Twice: up the rows, round the light, and down again, and do not say which one you like.
+- [ ] It Is Not You, It Is the Wood: in low, through all of the stars, round the light, and up between the bare trunks, and you will have it on your coat until about Thursday.
+
 ## 🔴 Twelve forests, Somebody Has to Go Up There Eight Times to It Was the Best Three Weeks of His Life (2026-12-27, `claude/forest-cells-120`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{datepalm,candletree,polesandwires,planetree,flametrees,corkscrewhazel,ghostintree,mothsheet,peachboy,bunyan,briarcastle,januarytrees}.py`.
