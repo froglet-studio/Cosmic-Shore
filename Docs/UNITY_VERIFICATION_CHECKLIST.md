@@ -4910,6 +4910,12 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 WhoGoesThere, TheLongNote, NobodysCat (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WhoGoesThere**, **TheLongNote** and **NobodysCat** are each a round, slightly domed moon with a dark shape cut right through it: an owl on a bough, a howling wolf on a hill and a cat on a wall. The crystal is inside the shape, and you can fly through it.
+
 ## 🔴 BigFeet, SomebodyPassed, FishInStone (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
