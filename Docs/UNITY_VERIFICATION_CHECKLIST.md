@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, He Has Licked All of Them and It Is Not Any Flavour to It Is So Blue That He Has Had to Get Off His Bicycle (2026-12-27, `claude/forest-cells-158`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{burnetwood,lemongrasswood,cardamomwood,ironwoodwood,caperwood,figwortwood,lisianthuswood,galangalwood,sealavenderwood,jarrahwood,pieriswood,ceanothuswood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Has Licked All of Them and It Is Not Any Flavour: in between the sticks, and duck, and leave the one on the end.
+- [ ] He Is Having a Day to Himself and Nobody Is to Scream: up the middle, over the top, and come down with the blades, slowly.
+- [ ] They Opened It to See and Now It Is All Over the Harbour: in at the crack, between the rows, and out at the next one, and declare it.
+- [ ] He Has Broken Nine Axes on It and It Said Come In: up round the three of them, like a rope, and knock.
+- [ ] He Cut a Caper and It Has Been in Vinegar Ever Since: out along the whiskers, all of them, and click your heels at the end.
+- [ ] It Is the Only Place Where They Are Pleased to See a Wasp: in under the ears, and right round the bar, and mind your hat.
+- [ ] It Gets Into Weddings by Saying That It Is a Rose: round with the frills, in under one and out over the next, and say that you are a cousin.
+- [ ] It Is Not Ginger and They Say Yes Ginger: round on its back, from ring to ring, and get the name right.
+- [ ] It Has Been Dead for Nine Years and Nobody Has Told It: round it, out to the tips and in again, and do not say a word.
+- [ ] They Laid Him Flat in London and He Still Thinks It Is Hot: in along the boughs, round the back of the trunk, and out up the middle of the road, on your toes.
+- [ ] If He Rings It Then Somebody Has to Bring Him His Dinner: in through the strings, along the row, and ring as many as you can carry.
+- [ ] It Is So Blue That He Has Had to Get Off His Bicycle: up under the hood, right into the hum, and leave your bicycle at the wall.
+
 ## 🔴 Twelve forests, It Came Out in a Hurry and It Has Forgotten Its Leaves to It Went as a Pineapple and There Was One There Already (2026-12-27, `claude/forest-cells-157`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{forsythiawood,mimosawood,corncocklewood,rosemarywood,stephanotiswood,chickpeawood,ranunculuswood,totarawood,candytuftwood,mahoniawood,watercresswood,pineappleweedwood}.py`.
