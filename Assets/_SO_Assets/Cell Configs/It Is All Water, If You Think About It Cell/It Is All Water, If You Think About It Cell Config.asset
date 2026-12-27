@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is All Water, If You Think About It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is All Water, If You Think About It
+  Description: There are long green pipes and there is a lift in each one. It is always up. Somebody has put it in some blue ink, for school. All the ground floor is blue now, and it is coming up the stairs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: dff016f239e6dce9f4ce3bd27d208488, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bc3d4a5bc589263e5abba7b286b81023, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f332008beb5cda485a6562d2089e4be7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12800
+    RestlessExit: 12600
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 254836200
+    RestlessExitVolume: 254833000
+    FrenzyEnterVolume: 254882600
+    FrenzyExitVolume: 254873000

@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Somebody Is Coming With Soup, Please Follow the Spots, Nobody Has Ever Moved the Papers, It Is All Water, If You Think About It, She Said That She Had Left It by the Taps, It Says Not Until Friday** (2026-12-25), six cells:
+
+- **Somebody Is Coming With Soup**: It is all bright and it is all bent. There is a face in the sky and it is the wrong way up and it has got a very big nose. They have learned to do the shopping between mouthfuls.
+- **Please Follow the Spots**: It is a long pink room and it has got spots painted on the floor to tell you which way. There is a bee coming the other way in a big coat. It is only wide enough for one, so somebody has got to go back.
+- **Nobody Has Ever Moved the Papers**: It is round, and it is glass, and it is always the same spring. There are nine bubbles, and people live in them. The table is very big from in here. It has been holding down one bill since 1931.
+- **It Is All Water, If You Think About It**: There are long green pipes and there is a lift in each one. It is always up. Somebody has put it in some blue ink, for school. All the ground floor is blue now, and it is coming up the stairs.
+- **She Said That She Had Left It by the Taps**: There is a bend, and there is a pool in it, and there is a wedding ring as big as a gate. They have had two weddings through it. There is a light coming down and it is a man with a spanner.
+- **It Says Not Until Friday**: It is brown in here and there is a lot of straw. They know that they are a present and they do not know what sort. Someone shook it on Tuesday. There is a corner where the paper has torn, and there is an eye there.
+
 **He Needs a Four, The Sky Has Got Feet On It, It Is Mostly Vests, She Carried It All the Way Home, That Is Tuesday's Wind, Do Not Let the Weather In** (2026-12-25), six cells:
 
 - **He Needs a Four**: There are twenty one round windows and they are not shared out fairly. Everybody has run to one side. Now they have all run to the other side. It has gone up on a corner. Nobody breathe.

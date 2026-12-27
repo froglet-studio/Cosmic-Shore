@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Somebody Is Coming With Soup, Please Follow the Spots, Nobody Has Ever Moved the Papers, It Is All Water, If You Think About It, She Said That She Had Left It by the Taps, It Says Not Until Friday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Somebody Is Coming With Soup, Please Follow the Spots, Nobody Has Ever Moved the Papers, It Is All Water, If You Think About It, She Said That She Had Left It by the Taps, It Says Not Until Friday". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Somebody Is Coming With Soup**: Round the inside of the bowl as fast as you like, and out before the soup.
+2. **Please Follow the Spots**: Follow the spots all the way up, and breathe in when you meet the bee.
+3. **Nobody Has Ever Moved the Papers**: Round the flower from bubble to bubble, and do not knock it off the bill.
+4. **It Is All Water, If You Think About It**: Up inside a pipe past the lifts, and see if you can get out before the ink does.
+5. **She Said That She Had Left It by the Taps**: Through the ring twice for luck, and then up the pipe before the man looks.
+6. **It Says Not Until Friday**: Once round the string, and past the tear quickly, and do not rattle.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 He Needs a Four, The Sky Has Got Feet On It, It Is Mostly Vests, She Carried It All the Way Home, That Is Tuesday's Wind, Do Not Let the Weather In (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Needs a Four, The Sky Has Got Feet On It, It Is Mostly Vests, She Carried It All the Way Home, That Is Tuesday's Wind, Do Not Let the Weather In". Never run in Unity. Toy Box, Cell Selector.
