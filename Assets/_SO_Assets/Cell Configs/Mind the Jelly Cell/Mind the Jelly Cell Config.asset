@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mind the Jelly Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mind the Jelly
+  Description: The core is the jelly. It is a raspberry one and it is in there to set. The house has only got three walls, because the hill was there already, and there is a door at the back of the kitchen with a hook on it, and that is the cave. It has never once been warm in there. So there is the butter on a ledge, and eggs, and a ham, and there is half a pie with a plate over it. It has worked very well since 1740. You do have to remember which stalagmite is the milk. It goes back a long way, and so do some of the jars. There is a pickle that nobody has got an aunt to go with. They all say goodnight, and it all goes quiet, and at about ten past one there is somebody in the cave in a nightcap, with a candle and a spoon. He goes round the corner. And there they all are, and his grandmother has got the pie.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deeb31c205de14f443b39515387ede69, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f05188e25c1879c0e23ac0ef2df1e4d0, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 744c2264312a7fa063ca027654683273, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3a48e63d3f860310be9c92837051157c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 118694200
+    RestlessExitVolume: 118691000
+    FrenzyEnterVolume: 118753600
+    FrenzyExitVolume: 118744000

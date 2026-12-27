@@ -65,6 +65,58 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Forty-seven more caves, from It Likes You to It Is Mostly the Back of a Head (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **It Likes You**: what is the core, and whom does the smoke follow?
+2. **The Picture Will Go Over That**: what is the core, and what is wrong with the picture?
+3. **I Think That It Is Filming**: what is everybody waiting for?
+4. **Six out of Ten for the Arms**: do the arms read as one person who is slipping?
+5. **It Is Too Late to Tell Him Now**: what letter is on the parcel?
+6. **There Is Some on It**: what is the core, and what goes round the room?
+7. **Your Call Is Important to Us**: what is the core, and how long have they been there?
+8. **He Has Filled It Too Full**: what is the core, and what runs down it?
+9. **He Did See Her**: whose eyes are they, and where do they look?
+10. **The Bag Has Got the Seat**: what is the core, and who has to stand?
+11. **It Goes Up About an Inch**: what is the core, and why are they all in here?
+12. **It Has Started on the Folder**: what is the core, and what is on it?
+13. **Could He Just Try That One**: what lies across the core?
+14. **It Has Never Once Been Biscuits**: what should be in it, and what is?
+15. **Nobody Move Their Feet**: what is the core, and what are they all doing on the floor?
+16. **It Is More of a Comment**: what is the core, and does anybody want to look?
+17. **There Is a Whole Lunch in There**: what is the core, and what comes down round it?
+18. **She Has Saved Forty Pounds**: what is the core, and what have they come for?
+19. **One Corner Has Let Go**: what is the core, and what has let go?
+20. **They Are Only Having a Look**: what is the core, and what kind of a shop is it?
+21. **Start from the Outside**: what is the core, and what stands all round it?
+22. **It Touched His Hand and Went Away**: what is he trying to find?
+23. **The Next One Is Free**: what is on the core, and how many has he got?
+24. **He Has Got Them On in Bed**: what is the core, and where is he really?
+25. **The Birds Get Up First**: what is the core, and which way do the birds go?
+26. **They Come Once a Year with Tweezers**: what is the core made of, and what are they doing?
+27. **It Has Only Ever Seen the Lamp**: what grows there, and round what?
+28. **J. Ward Was Here and It Was Damp**: what is the core, and what is on the walls?
+29. **It Has Not Landed Yet**: what are they all listening for?
+30. **The Post Goes at Four**: what is the core, and how does the post get out?
+31. **You Come Out Through the Shop**: what is it that he has kept in his coat?
+32. **He Lights It Behind the Elephant**: what animal is the core, and where does the light come from?
+33. **He Was Only Going to Put Some Wine in It**: what was he looking for room for?
+34. **He Says He Is Only Having a Rest**: what is the core, and where is the rest of him?
+35. **They Are a Finger Apart**: what is the core, and what is it about to do?
+36. **Everybody Has to Say It Quietly**: who else says I do?
+37. **She Has Got as Far as Green**: what is missing from its face?
+38. **It Has Got as Far as the Bathroom**: what is the core, and what goes up the walls?
+39. **Mind the Jelly**: what is the core, and what is on the ledges?
+40. **He Has Drawn on the Wall Again**: what is on the core, and who drew it?
+41. **It Used to Take Four of Them**: what is round the core?
+42. **They Come On Better If You Do Not Look**: what is the core, and why has he turned his back?
+43. **The Number Nine Has Never Come**: what number is on the core?
+44. **Somebody Has Painted It Again**: what is the core, and how would you get to it?
+45. **One of Them Is a Mint**: what is he doing, and why?
+46. **They Did Laugh at the Umbrella**: what is the core, seen from below?
+47. **It Is Mostly the Back of a Head**: what is the core, and what will be on the photographs?
+
 ### 🔴 Thirty-eight more caves, from It Is Only the One Line of It to There Are Eleven on the Bed (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and

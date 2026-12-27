@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is More of a Comment Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is More of a Comment
+  Description: The core is the microphone. Has anybody got any questions, says the lady. There are six hundred people, and it is as if she had asked which one of them did it. They look at their shoes. Somebody has started to do up a bag, very slowly, one tooth of the zip at a time. The speaker has a drink of water, and he has another one. He looks so hopeful. It was a whole hour about moss. And then at the back a hand goes up. Oh, good, says the lady. They pass him the microphone, from hand to hand to hand, all the way round. He stands up. He says who he is. He says that it is more of a comment. It has got three parts, and it goes back to when he was at school, and it is not about moss. He is still on the first part. They have turned off the lights at the front. The man with the bag has got it all done up, and he undoes it, to have something to do.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12827fc1fc9c9975b50c4b5eb9c02096, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d9fad907af1e3ab435b4c0be85a5e106, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66a340bb0d838f5e7532ebfdc906e2e2, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d136223f64c4f6a76495c098a8b58cc1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f2e783beac6a44aae0344eb8f826cd41, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 79478200
+    RestlessExitVolume: 79475000
+    FrenzyEnterVolume: 79533600
+    FrenzyExitVolume: 79524000
