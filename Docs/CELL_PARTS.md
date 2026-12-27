@@ -673,6 +673,26 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Nesting | feathers and nests | Feather, one in 5 a Nest |
 | Mirage | sand and cactuses | Grain, one in 5 a Cactus |
 | Scrumping | leaves, and ladders to reach them | Leaf, one in 5 a Ladder |
+| Migration | feathers and swallows | Feather, one in 4 a Swallow |
+| Icefloe | bubbles and penguins | Bubbles, one in 4 a Penguin |
+| Firstswim | bubbles and small turtles | Bubbles, one in 4 a Hatchling |
+| Inkcloud | spores and squid | Spore, one in 4 a Squid |
+| Leaflitter | leaves and stag beetles | Leaf, one in 4 a Beetle |
+| Shelling | fern ends and pea pods | Sprig, one in 3 a Peapod |
+| Bulbfield | petals and tulips | Petal, one in 3 a Tulip |
+| Advent | snow and holly | Snowflake, one in 4 a Holly |
+| Blowyday | leaves and kites | Leaf, one in 5 a Kite |
+| Folding | petals and paper cranes | Petal, one in 4 a Papercrane |
+| Liftoff | sparks and rockets | Spark, one in 4 a Rocket |
+| Overhead | stars and satellites | Star, one in 4 a Satellite |
+| Toasting | bubbles and wine glasses | Bubbles, one in 4 a Wineglass |
+| Fryup | salt and frying pans | Salt, one in 5 a Skillet |
+| Woodcutting | shavings and axes | Shaving, one in 4 a Axe |
+| Digging | sand and spades | Grain, one in 4 a Shovel |
+| Lastpiece | buttons and pieces of a jigsaw | Button, one in 2 a Jigsaw |
+| Recital | notes and violins | Note, one in 3 a Violin |
+| Catacomb | ash and skulls | Ash, one in 4 a Skull |
+| Airdrop | dandelion seeds and parachutes | Pappus, one in 4 a Parachute |
 
 | Sky | What it is | Good for |
 |---|---|---|
@@ -953,6 +973,8 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
   motes, they were dressed in one sitting with four twins left to fix: the table shows a repeat that a cell at a time hides.
 - **Look for the weather everybody wears.** On 2026-12-27 eight plain motes (Snowflake, Drop, Feather, Petal, Ash, Leaf, Splinter, Grain) drifted in 1,095 cells. Keep the plain mote as the
   weather and pair it with the one thing the cell's story has in it: a boat yard's drops carry anchors, a stone forest's sand carries ammonites. The pair costs one draw call.
+- **A mote is a speck from more than a few hundred units off (judged by eye in pictures from the game).** Named shapes (swallows, paper cranes, kites: `parts/flotsam.py`) read as themselves only near by, and from its side: the ones straight ahead show the pilot their narrow end. So the common mote sets the
+  weather of the cell, and the rare one is a reward for flying close. Give it one wide flat outline (wings, a pan, a kite); a thin or lumpy shape stays a speck.
 - **A mote can be a known thing.** Quavers, paper planes and shells were read at once in the game, at a few units long; a
   mote of the world's own subject says more than a neutral chip.
 - **Motion is a wave that crosses the wall**, not each piece shaking by itself: near pieces lean nearly alike.
