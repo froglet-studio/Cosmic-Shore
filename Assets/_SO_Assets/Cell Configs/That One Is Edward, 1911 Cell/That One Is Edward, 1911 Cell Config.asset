@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That One Is Edward, 1911 Cell Config
+  m_EditorClassIdentifier:
+  CellName: That One Is Edward, 1911
+  Description: The core is the pip. There is not one, it is only painted. It is all wax. There is an earwig in here who is called Mr. Lumley, he put all that he had into it, he had been told that it was a pear. He has been eleven years looking for the soft part. But you do get a very good light. It is the bites. There is one from every child who ever came to the house. They are left by themselves in the front room for one minute, and there is a crunch, and then they do not say anything all through tea. And she knows them all, the aunt does. She will turn it round for you. That one is Edward, 1911, he had a gap. That one is the twins. She has never told anybody off for it. And last week they all came because she was ninety nine, and there was a small one, and there was a crunch. And when they had gone she got it down and she had her glasses on, and she found the new one. It was a very good one. And then she turned it over, to where the stalk is. There is one up there that she does not show to people. It is very small. She got her teeth out of the glass, and she tried them in it. They are nowhere near. She had a good laugh. Mr. Lumley heard it. It goes all round the wax.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ab21a891e8cf4198a7ba239ddfd68f0a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7aad5065b6dda4f73ef3816afb5074a5, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1423fd950f4c8ce6351741307e776e54, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b5de4a8082f09c8eecf34c71763f0dd4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 120470200
+    RestlessExitVolume: 120467000
+    FrenzyEnterVolume: 120521600
+    FrenzyExitVolume: 120512000
