@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Dogs Did Not Say a Word, It Does Not Go to the Other Side, Every One of Them Came Back, Nobody Asked the Elephants, He Has Lost the Instructions, The Lions Came Twenty Five Years Later** (2026-12-25), six cells:
+
+- **The Dogs Did Not Say a Word**: A temple on top of a steep cliff at night, with an army going up the back of it on ladders, the guards and the dogs asleep, and one enormous goose who is awake
+- **It Does Not Go to the Other Side**: A long stone bridge with four arches that stops in the middle of a wide river, with a chapel on it and everybody dancing in rings on top and on the island underneath
+- **Every One of Them Came Back**: A white church by the sea with a hundred model ships hanging from its roof, all sailing towards the door, and a very big one in the middle
+- **Nobody Asked the Elephants**: An army going round the world on a narrow mountain path in the snow, with thirty six elephants in a line and one as big as a castle standing at the top of the pass with its trunk in the air
+- **He Has Lost the Instructions**: A monastery that came in eleven thousand boxes, being put together with some of it upside down, and the very rich man who bought it standing in the middle with the plan
+- **The Lions Came Twenty Five Years Later**: A big square with a very tall column in the middle, an admiral on top of it, four great lions lying at the corners, two fountains, and pigeons going round and round and up
+
 **It Is Never Late, but It Freezes, They Only Go Out in February, That Is Aunt's House, It Was a Big One, You May Whisper If It Is About a Book, He Has Been Up There Since Tuesday Four Years Ago, It Has to Be Flatter Than Flat** (2026-12-25), six cells:
 
 - **It Is Never Late, but It Freezes**: A wooden clock tower five floors high, worked by a water wheel inside it, with rows of little doors where wooden people come out to ring bells and bang drums, and a bronze globe on the roof

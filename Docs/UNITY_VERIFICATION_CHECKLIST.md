@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Dogs Did Not Say a Word, It Does Not Go to the Other Side, Every One of Them Came Back, Nobody Asked the Elephants, He Has Lost the Instructions, The Lions Came Twenty Five Years Later (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Dogs Did Not Say a Word, It Does Not Go to the Other Side, Every One of Them Came Back, Nobody Asked the Elephants, He Has Lost the Instructions, The Lions Came Twenty Five Years Later". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Dogs Did Not Say a Word**: Fly up the cliff beside the ladders, over the edge under the wings of the goose, and straight down the middle of the temple
+2. **It Does Not Go to the Other Side**: Fly along the top between the dancers and off the broken end, then turn back and go through the arches one after another
+3. **Every One of Them Came Back**: Go in by the open door over the aisle, climb in among the hanging ships, and look straight up into the ribs of the roof
+4. **Nobody Asked the Elephants**: Follow the orange path under the snowy side of the mountain, over the backs of the elephants, and between the legs of the big one at the top
+5. **He Has Lost the Instructions**: Fly round the arcade and in under its arches, past the man with the plan, and then down through the piles of boxes that go round the rest of the world
+6. **The Lions Came Twenty Five Years Later**: Go up the column in the same direction as the pigeons, turn round over the admiral's hat, and come down between the paws of a lion
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Never Late, but It Freezes, They Only Go Out in February, That Is Aunt's House, It Was a Big One, You May Whisper If It Is About a Book, He Has Been Up There Since Tuesday Four Years Ago, It Has to Be Flatter Than Flat (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Never Late, but It Freezes, They Only Go Out in February, That Is Aunt's House, It Was a Big One, You May Whisper If It Is About a Book, He Has Been Up There Since Tuesday Four Years Ago, It Has to Be Flatter Than Flat". Never run in Unity. Toy Box, Cell Selector.
