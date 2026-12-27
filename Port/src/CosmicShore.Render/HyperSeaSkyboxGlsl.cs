@@ -1690,7 +1690,8 @@ uniform float _DriftSpeed;
     }
 
     // x: how far outside one standing thing a point is, the thing being one tall. y: its lamps. a and b make each one differ.
-    vec3 standShape(float kind, float x, float y, float a, float b)
+    // Sixteen to a part: an else-if is an if inside an else, and past about seventy deep a compiler gives up without a word
+    vec3 standPart0(float kind, float x, float y, float a, float b)
     {
         float s = abs(x);
         float d = 9.0;
@@ -1904,7 +1905,15 @@ uniform float _DriftSpeed;
             float beam = abs(y - 0.86 - (b - 0.5) * 0.16 * s) / (0.012 + 0.10 * s);
             lamp = exp(-sqrt(x * x + (y - 0.86) * (y - 0.86)) / 0.025) + 0.34 * exp(-beam * beam) * exp(-s * 1.8) * (1.0 - smoothstep(0.45, 0.92, s)) * (x * (a - 0.5) > 0.0 ? 1.0 : 0.25);
         }
-        else if (kind < 16.5)
+        return vec3(d, lamp, 0.0);
+    }
+
+    vec3 standPart1(float kind, float x, float y, float a, float b)
+    {
+        float s = abs(x);
+        float d = 9.0;
+        float lamp = 0.0;
+        if (kind < 16.5)
         {
             // A rocket and its tower
             float nose = max(y - 0.72, 0.0) / 0.24;
@@ -2128,7 +2137,15 @@ uniform float _DriftSpeed;
             d = min(d, max(abs(x - 0.105) - 0.022, abs(y - 0.965) - 0.012));
             lamp = exp(-sqrt((x - 0.105) * (x - 0.105) * 2.0 + (y - 1.01) * (y - 1.01)) / 0.024) * (0.4 + b);
         }
-        else if (kind < 32.5)
+        return vec3(d, lamp, 0.0);
+    }
+
+    vec3 standPart2(float kind, float x, float y, float a, float b)
+    {
+        float s = abs(x);
+        float d = 9.0;
+        float lamp = 0.0;
+        if (kind < 32.5)
         {
             // A mill with its chimneys going
             x = x * (a > 0.5 ? 1.0 : -1.0);
@@ -2355,7 +2372,15 @@ uniform float _DriftSpeed;
             d = min(d, min(standLine(c, y, -0.12, 0.17, -0.03, 0.09), standLine(c, y, -0.03, 0.09, 0.10, 0.30)) - 0.011);
             lamp = 0.35 * (0.0 >= max(standOval(p, q - 0.60, 0.330, 0.295), 0.645 - hang - q) ? 1.0 : 0.0) * (fract(rib * 0.5 + 0.25) >= 0.5 ? 1.0 : 0.0);
         }
-        else if (kind < 48.5)
+        return vec3(d, lamp, 0.0);
+    }
+
+    vec3 standPart3(float kind, float x, float y, float a, float b)
+    {
+        float s = abs(x);
+        float d = 9.0;
+        float lamp = 0.0;
+        if (kind < 48.5)
         {
             // A teapot, just made
             d = max(standOval(x, y - 0.33, 0.300, 0.270), 0.06 - y);
@@ -2586,7 +2611,15 @@ uniform float _DriftSpeed;
             d = min(d, max(standOval(p - 0.060, y - 0.030, 0.170, 0.040), -y));
             lamp = 0.8 * exp(-max(sqrt((p - 0.150) * (p - 0.150) + (y - 0.630) * (y - 0.630)) - 0.012, 0.0) / 0.006) + 0.22 * (0.0 >= standOval(p + 0.050 - 0.040 + 0.200 * (y - 0.830) - 0.060, y - 0.830, 0.014, 0.130) ? 1.0 : 0.0);
         }
-        else if (kind < 64.5)
+        return vec3(d, lamp, 0.0);
+    }
+
+    vec3 standPart4(float kind, float x, float y, float a, float b)
+    {
+        float s = abs(x);
+        float d = 9.0;
+        float lamp = 0.0;
+        if (kind < 64.5)
         {
             // An owl on a post, who has the rest of the night
             d = max(s - 0.050 - 0.012 * sin(y * 31.0), abs(y - 0.200) - 0.200);
@@ -2820,7 +2853,15 @@ uniform float _DriftSpeed;
             q = sin(x * 47.0 + a * 40.0) * sin(y * 53.0 + b * 40.0);
             lamp = lamp + 0.55 * (q >= 0.86 ? 1.0 : 0.0) * (-d >= 0.012 ? 1.0 : 0.0) * (y >= 0.390 ? 1.0 : 0.0) * (0.780 >= y ? 1.0 : 0.0);
         }
-        else if (kind < 80.5)
+        return vec3(d, lamp, 0.0);
+    }
+
+    vec3 standPart5(float kind, float x, float y, float a, float b)
+    {
+        float s = abs(x);
+        float d = 9.0;
+        float lamp = 0.0;
+        if (kind < 80.5)
         {
             // A diver, on the end of a long pipe
             d = standLine(x, y, 0.0, 0.830, 0.0, 0.830) - 0.128;
@@ -2922,6 +2963,16 @@ uniform float _DriftSpeed;
             lamp = 0.8 * exp(-max(standLine(p, y, 0.335, 0.920, 0.335, 0.920) - 0.008, 0.0) / 0.006) + 0.32 * exp(-abs(q) / 0.12) * (0.0 >= standOval(p + 0.130 + 0.500 * (y - 0.400), y - 0.400, 0.220, 0.140) ? 1.0 : 0.0) + 0.5 * exp(-max(standLine(p, y, 0.370, 0.890, 0.440, 0.852) - 0.010, 0.0) / 0.005);
         }
         return vec3(d, lamp, 0.0);
+    }
+
+    vec3 standShape(float kind, float x, float y, float a, float b)
+    {
+        if (kind < 15.5) return standPart0(kind, x, y, a, b);
+        if (kind < 31.5) return standPart1(kind, x, y, a, b);
+        if (kind < 47.5) return standPart2(kind, x, y, a, b);
+        if (kind < 63.5) return standPart3(kind, x, y, a, b);
+        if (kind < 79.5) return standPart4(kind, x, y, a, b);
+        return standPart5(kind, x, y, a, b);
     }
 
     vec4 computeStand(vec3 dir)
