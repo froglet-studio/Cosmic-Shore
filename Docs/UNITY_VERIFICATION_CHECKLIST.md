@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Everybody Has Gone to the Left-Hand Side, He Did Not Own a Ruler, How Does He Get It to a Point, They Clap Hands All Day, Nobody Is Allowed in There, Not Even the Man, Now Blow It Out and Do It Again (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Everybody Has Gone to the Left-Hand Side, He Did Not Own a Ruler, How Does He Get It to a Point, They Clap Hands All Day, Nobody Is Allowed in There, Not Even the Man, Now Blow It Out and Do It Again". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Everybody Has Gone to the Left-Hand Side**: Fly in and out through the arches like a needle, along beside the carriage windows, and back through the steam
+2. **He Did Not Own a Ruler**: Fly along the dragon's back between the twisted chimneys, down the front past the masks, and up the tiled well in the middle
+3. **How Does He Get It to a Point**: Fly low down the lane between the points, under the mats, and round the biggest heap of all to look at the top of it
+4. **They Clap Hands All Day**: Fly out along the sand to the very end, then on down the line between the two seas under the jumping water
+5. **Nobody Is Allowed in There, Not Even the Man**: Fly straight up the middle with the cars all looking in at you, round behind the arm, and out over the top to the other tower
+6. **Now Blow It Out and Do It Again**: Fly in between the pillars, straight up into the biggest dome, and round the candle to watch the stars move
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Used to Be a Mountain, Do Not Roll Over in the Night, He Is Only Holding It for a Minute, Everybody Breathe In, Please, We Came In by One of These, Two Hundred and Forty-One, and Then You Ring the Bell (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Used to Be a Mountain, Do Not Roll Over in the Night, He Is Only Holding It for a Minute, Everybody Breathe In, Please, We Came In by One of These, Two Hundred and Forty-One, and Then You Ring the Bell". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Everybody Has Gone to the Left-Hand Side, He Did Not Own a Ruler, How Does He Get It to a Point, They Clap Hands All Day, Nobody Is Allowed in There, Not Even the Man, Now Blow It Out and Do It Again** (2026-12-25), six cells:
+
+- **Everybody Has Gone to the Left-Hand Side**: A railway that crosses a glen on twenty-one tall thin arches, bent like a horseshoe, with a steam train on it. Everybody is leaning out to look at the engine, and a stag down below does not look up
+- **He Did Not Own a Ruler**: A house in a street without one straight line in it. The front is stuck over with broken plates, the balconies look like masks, the pillars are knees and there is a dragon asleep along the roof. The people next door keep their curtains shut
+- **How Does He Get It to a Point**: A market where powder is sold in heaps taller than you are, and every heap comes to a perfect point. There are mats overhead, sellers with very small spoons, and a cat asleep on the turmeric
+- **They Clap Hands All Day**: A long thin point of sand where two seas of different colours run into each other head on. Their waves meet along one line and go straight up like hands clapping, and somebody stands on the last bit of sand with one foot in each
+- **Nobody Is Allowed in There, Not Even the Man**: A tower twenty floors high and hollow in the middle, with three hundred and twenty cars on its shelves, noses to the middle. An arm on a stalk goes up and fetches the wrong one
+- **Now Blow It Out and Do It Again**: A round room in a palace with bits of mirror all over its walls and ceiling, none of them quite level, and one person holding up one candle. Everybody has their mouth open
+
 **It Used to Be a Mountain, Do Not Roll Over in the Night, He Is Only Holding It for a Minute, Everybody Breathe In, Please, We Came In by One of These, Two Hundred and Forty-One, and Then You Ring the Bell** (2026-12-25), six cells:
 
 - **It Used to Be a Mountain**: An enormous hole where a copper mine has taken a whole mountain away. One road goes round and round down into it past every step, with lorries as big as houses going up full and down empty, and one of the steps is being blown up
