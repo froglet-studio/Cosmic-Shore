@@ -31,3 +31,11 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   vanished behind her own dress. Make it a steep bell no wider than the core and lift the person above its edge.
 - **Fan out from behind the core.** The Hydra's nine necks rise behind it and open like a hand, so all nine heads read at once. The same necks in front fused
   into one mass (Scylla).
+- **Give the core a job in the face.** Odin's core is his one eye, with two rings of eyelid round it, and it is the clearest face of all: one eye, a nose
+  to one side, and a hat that hides the rest. The Canterville Ghost's core is his open mouth. Build the socket first and the head round it.
+- **Roll it up, and look in at the end.** A carpet, a scroll or a leaf rolled along the line of the camera shows its whole spiral round the core.
+- **Nothing pale in front of the core.** King Alfred's smoke hid the fire until only two of eleven cakes smoked, one on each side.
+- **A post never stands at the front.** With six posts in a ring, start the ring at 0 degrees, so that the camera looks between two of them (Guy Fawkes).
+- **Anything flat that floats must lean** (from the cell parts, PR 3953). Each floating piece turns to face the crystal with its top up, so flat petals,
+  coins and stars hung level and a pilot flying level saw only a dash. Lean the drawing 30 to 50 degrees. To check any small thing cheaply, crop a fifth of
+  a picture from the game and enlarge it.
