@@ -220,6 +220,14 @@ means 0.74 against the shipped 0.53 over three, with a rung moving by as much as
 rung (2 to 8 strikes in all) cannot tell them apart. A real search here needs longer matches (300 s or to the target)
 and three or more seeds a candidate. 20 matches were scored in all (12 shipped, 8 the candidate).
 
+**The long search (started 2026-12-27 on Yash's go-ahead; `jackstraw_campaign.py`, table rewritten after every
+unit).** 300 s matches, seeds 1-3; the shipped level first (its seed swing is the bar), then the one-gene sweep; a
+candidate below shipped on seed 1 is dropped. A winner must then confirm on seeds 101-103 against shipped.
+
+<!-- jackstraw-campaign:begin -->
+(no unit finished yet)
+<!-- jackstraw-campaign:end -->
+
 **To continue** (with the three `DOTNET_` variables above on a 16 GB machine, one worker; or more workers on a bigger one):
 
     export DOTNET_ROOT=$HOME/.dotnet10 PATH=$HOME/.dotnet10:$PATH REGATTA_JUDGE_BIN=/tmp/judge-bin REGATTA_JUDGE_WORKERS=<RAM GB / 11, rounded down>
