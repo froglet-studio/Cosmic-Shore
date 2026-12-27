@@ -17486,6 +17486,21 @@ And ten more, from an octopus and its jar to a beach donkey:
 
 They ask for a glass jar, an open car, a parade ground, a cage, a heat lamp, a knitted coat, a dog parlour, a keyboard, seeds, and a beach.
 
+And ten more, from a penguin with a rucksack to ducks in a rice field:
+
+- **She Is Allowed One Fish on the Way Home**: the back of a penguin walking up the road, and the core is its rucksack.
+- **They Said They Would Send a Car**: a sheep on an island hill with a camera strapped to its back, standing over the core.
+- **It Was Put There to Keep Her Off**: a magpie on a nest made of the spikes that are meant to keep birds away, with the core in the nest.
+- **He Comes In a Bit Early**: an elephant with a drumstick in its trunk, and the core is the gong.
+- **Nobody Pushed Her, She Just Went**: a white horse diving off a tower past the core, with a rider, into a tank of water.
+- **It Has Done Seven and It Is Not Doing Eight**: a cormorant on a bamboo raft with a fisherman, and the core is the lantern.
+- **It Has Got as Far as the Skirting Board**: a goldfish going round the core in a tank on wheels.
+- **Whoever Gets It Past Him Gets a Bean**: two pigeons playing ping pong, and the core is the ball.
+- **Everything Is a Lovely Colour Now**: a hen in pink glasses sitting on the core.
+- **They Are In at Eight and Out by Five**: straight down on seven ducks going round the core in a terraced rice field.
+
+They ask for a rucksack, a grass-roofed cottage, bird spikes, a gong, a high tower and a tank, a bamboo raft, a tank on wheels, a table tennis table, glasses for a hen, and rice.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
