@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Arms Out, and Do Not Look Down, He Does Leave One On for the Ships, It Is Only the Post Office to Go, It Was Like That When I Got There, Everybody Duck, There Is Always Some Behind the Station** (2026-12-25), six cells:
+
+- **Arms Out, and Do Not Look Down**: The flakes are learning to fall. There is a tower, and a ladder, and an instructor with a megaphone. Arms out, and do not look down. The rain is watching from the side and being rude.
+- **He Does Leave One On for the Ships**: He comes round just before it gets light, with a ladder and a very long pole. He puts them out one at a time. He does leave one on for the ships.
+- **It Is Only the Post Office to Go**: The city came in a bag. It is nearly all up. Six people are on the foot pump, and the cathedral has got a slow leak. It is only the post office to go.
+- **It Was Like That When I Got There**: There was a field between them and now there is not. The judge is a dam. One of the rivers has got the field in its pocket, and you can see a cow sticking out.
+- **Everybody Duck**: The lighthouse has got hay fever. It has a hanky as big as a mainsail. When it goes, all of the ships lean over together, and the light goes on for a fortnight in the wrong place.
+- **There Is Always Some Behind the Station**: In the morning somebody has to get the night out of the corners. There is a very long hose. There is always some behind the station, and it does not want to come.
+
 **You Have to Jump In on the Ice, You Can Have the Bits Round the Edge, They Are All Out There, It Has Only Been There Five Minutes, No, Like This, Somebody Has Left the Back Open** (2026-12-25), six cells:
 
 - **You Have to Jump In on the Ice**: The north pole has one end and the south pole has the other. They are turning the equator. A line of countries is waiting to run in, and one of them has left its islands behind.

@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Arms Out, and Do Not Look Down, He Does Leave One On for the Ships, It Is Only the Post Office to Go, It Was Like That When I Got There, Everybody Duck, There Is Always Some Behind the Station (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Arms Out, and Do Not Look Down, He Does Leave One On for the Ships, It Is Only the Post Office to Go, It Was Like That When I Got There, Everybody Duck, There Is Always Some Behind the Station". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Arms Out, and Do Not Look Down**: Go up the ladder and come down with the good ones. They go round and round.
+2. **He Does Leave One On for the Ships**: Follow the pole up to the one that is just going, then go round the back to the one that is not.
+3. **It Is Only the Post Office to Go**: Go down the street, and do not touch anything with a sharp bit on it.
+4. **It Was Like That When I Got There**: Come up either of the rivers into the court. Then have a look at that pocket.
+5. **Everybody Duck**: Go up it, round behind the hanky, and then out over the ships before it goes again.
+6. **There Is Always Some Behind the Station**: Follow the hose from the machine to the end, and then go in where it is still dark.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 You Have to Jump In on the Ice, You Can Have the Bits Round the Edge, They Are All Out There, It Has Only Been There Five Minutes, No, Like This, Somebody Has Left the Back Open (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "You Have to Jump In on the Ice, You Can Have the Bits Round the Edge, They Are All Out There, It Has Only Been There Five Minutes, No, Like This, Somebody Has Left the Back Open". Never run in Unity. Toy Box, Cell Selector.
