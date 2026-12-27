@@ -16800,6 +16800,21 @@ And ten more, from a giraffe having a drink to a goose with a postman:
 
 They ask for a neck that doesn't reach, a friend who can't open his mouth, somebody who hits people at dinner, and a bird that can do bins.
 
+And ten more, from a dog on a surfboard to a marmot on watch:
+
+- **All Four Feet, and Then You Lean**: a dog on a surfboard inside a wave, with the core in the barrel of it.
+- **There Is Another Log Over There**: terrapins piled on each other in an arch over the core, on one log.
+- **It Happens at About Six O'Clock**: lambs racing in a ring round the core.
+- **This One Is About a Biscuit**: a dog with its nose up, howling at a piano that's bent round the core.
+- **She Only Wanted a Go**: a cow stuck in a baby's swing over the core.
+- **He Never Once Got One Wrong**: a baboon in a signal box with one hand on a lever. It's a true story.
+- **It Has to Be That Stone**: a song thrush with a snail in its beak, and the core is the stone it hits it on.
+- **Your Father Is Down There Somewhere**: guillemots in rows on a cliff round the core, and the chicks stepping off.
+- **It Says That This Is Its Roof**: a blackbird singing on an aerial over the core, with the roofs underneath.
+- **Everybody In, There Is a Man in a Hat**: a marmot standing up on watch, and the rest of them lying flat on the rocks.
+
+They ask for a board to stand on, a turn on the swing, a train that whistles four times, and somebody to look out while the others lie down.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
