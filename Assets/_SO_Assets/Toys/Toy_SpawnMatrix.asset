@@ -6194,6 +6194,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 8e273b0bcf2f566f0f7cb658737522b6, type: 2}
     - {fileID: 11400000, guid: 9541f0b1ab6cc7add5e59f486692d26e, type: 2}
     - {fileID: 11400000, guid: a24b37667b871b7246d9ca9aa44205a6, type: 2}
+  - Name: GlowInACan
+    ElementConfigs:
+    - {fileID: 11400000, guid: 6c40dacab0621c99dbe18cfda3a78f33, type: 2}
+    - {fileID: 11400000, guid: 856d0ac06b8883207e84c91854b98836, type: 2}
+    - {fileID: 11400000, guid: b9b040f178c97de087b51aaa27dead22, type: 2}
+    - {fileID: 11400000, guid: 062098e198598d8370fc0f447c861d44, type: 2}
+  - Name: TownBelow
+    ElementConfigs:
+    - {fileID: 11400000, guid: ecebdc1077160b97e890d2358d0f95ed, type: 2}
+    - {fileID: 11400000, guid: 283c5c9c3d94d3c8462d8ac71bd698ed, type: 2}
+    - {fileID: 11400000, guid: 5c1ac4f5785ab3216852efc7facb7dd7, type: 2}
+    - {fileID: 11400000, guid: e5012bea8cddbf6c535b3a556d50e820, type: 2}
+  - Name: SixBySix
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0c7061b614a7b184beb2a84e33cc3904, type: 2}
+    - {fileID: 11400000, guid: 4d1e063252e56af7a43e709fe25aad0a, type: 2}
+    - {fileID: 11400000, guid: 0d367906a5b802d07f66b4c09c5b6716, type: 2}
+    - {fileID: 11400000, guid: 6ff54172fdcd3441caa5688dfc8c3903, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8291,6 +8309,12 @@ MonoBehaviour:
     Description: "You will think you have found the pattern. Each element is its own plant."
   - Species: AllLinked
     Description: "Pull on one and you have them all. Each element is its own plant."
+  - Species: GlowInACan
+    Description: "Take away the can and the light goes out. Each element is its own plant."
+  - Species: TownBelow
+    Description: "Nobody drew the plans. Nobody has ever got lost. Each element is its own plant."
+  - Species: SixBySix
+    Description: "The reason a snowflake never has five arms. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
