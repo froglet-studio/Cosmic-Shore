@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Eight Seconds Is All It Is, and He Has Done Six of Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: Eight Seconds Is All It Is, and He Has Done Six of Them
+  Description: He is a pine, he is quite a small one, he has come on the bus. He saw it on a poster. And they said, what have you ridden. And he said, I had a pigeon. And they looked at each other and they gave him a number. And there was a gate, and behind the gate it was breathing. It was an elm once. It came down in a gale, and it lay in a field for forty years, and it got cross. It has got horns, it has got a root for a tail. And he got on. He got hold of the rope, and he pulled his hat down, and he said, all right. And the gate went. And it was one. It went straight up and it came down on its front feet. And it was two, and it was looking at him, it had got its head right round. And it was three and four, and he had come off, and he had come on again. And he could see his mother. She was at the rail, she had her branches over her face. And there was a sort of a quiet place in it, somewhere about five. It was all going round, and there was the lamp, and it was the one thing that was not moving. And he thought, oh. He thought, I see. You go with it. And he put his hand up. Fly up over the horns, along the back, under his arm and round the lamp, and do not look at the clock, he has done six.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 85283fc972f8105c654af02a3b20973c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: baca3040f8744228f0be08f8e6227910, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 7284200
+    RestlessExitVolume: 7281000
+    FrenzyEnterVolume: 7332600
+    FrenzyExitVolume: 7323000

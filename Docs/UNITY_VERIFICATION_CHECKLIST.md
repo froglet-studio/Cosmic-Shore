@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, He Was on His Day Off and the Wood Went and Smiled at Him to It Has Been Right Every Day Since Seventeen Fifty Two (2026-12-27, `claude/forest-cells-148`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{toothwortwood,aspidistrawood,foxtailwood,ribwortwood,macadamiawood,towerwood,delphiniumwood,caladiumwood,lungwortwood,rodeowood,woodanemonewood,pimpernelwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Was on His Day Off and the Wood Went and Smiled at Him: in between the top and the bottom, mind the gums, go once round the light and look at the back ones, and rinse.
+- [ ] It Has Been in the Hall Since Before the Hall Light: in under the big dark leaves, round behind them, where nobody will look, past the gas and round the light, and stay until it is quiet.
+- [ ] He Has Counted Ten Tails and He Can Only Remember Nine: along inside the ring, from the red to the white and on to the next one, round the light and out over the top, and count them, and do not count him.
+- [ ] It Is Only a Weed but Look What It Has Got On: in through the ring, under the threads, round the light and up out of the middle, and see if it is on straight.
+- [ ] They Took a Hammer to It, and It Was the Hammer That Went: in at the crack, round between the shell and the light, and out again, past the saw and the hammer, and do not say anything to the brother.
+- [ ] Everybody Hold Still, the Little One Is Going Up Now: in at the gap, round the light, and up inside the tower, row by row, to where she has got her hand up, and give her a wave.
+- [ ] They Are Seven Feet Tall and They Have Got No Backbone: in between them, up from the big ones to the little ones at the top, round the light and out over the string, and put a finger in, and see that it is not too tight.
+- [ ] He Had Some Pink Left Over and He Did Not Like to Waste It: in through the hearts, close, where the paint is, once round the light and back past the plain one, and tell it that he has only gone to get some more.
+- [ ] It Has Never Cured Anybody but It Is Very Good Company: in with the breath, down the big pipe and along the little ones, among the spots, round the light, and out again, slowly, there is no hurry.
+- [ ] Eight Seconds Is All It Is, and He Has Done Six of Them: up over the horns, along the back, under his arm and round the lamp, and do not look at the clock, he has done six.
+- [ ] It Only Came In to Get Out of the Wind and They All Looked: in low, over the white faces, right down in the middle of them, and turn round, and look up, and do not say a word to it about the other one.
+- [ ] It Has Been Right Every Day Since Seventeen Fifty Two: round the dial, past fair and past change to where the needle is, in between the petals and round the light, and if it is shutting, go home.
+
 ## 🔴 Twelve forests, It Cannot Stand Up, So It Has Got Hold of Everybody to It Has Gone Round Eleven Times and Has Not Slipped Once (2026-12-27, `claude/forest-cells-147`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{bryonywood,comfreywood,peonywood,goosegrasswood,pasqueflowerwood,ragwortwood,guelderrosewood,arrowheadwood,frogbitwood,holmoakwood,thriftwood,spirographwood}.py`.
