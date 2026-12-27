@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Said Ten Thousand Years, Sharp, You Can Have the Half with the Tree, And It Just Comes Down, Does It, It Said Not to Be Woken Before Six, It Will Not Match but It Will Be Warm, It Is Just Until It Clouds Over (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Said Ten Thousand Years, Sharp, You Can Have the Half with the Tree, And It Just Comes Down, Does It, It Said Not to Be Woken Before Six, It Will Not Match but It Will Be Warm, It Is Just Until It Clouds Over". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Said Ten Thousand Years, Sharp**: Fly down the valley over its back, round by the toast, through the door, and on to the bus.
+2. **You Can Have the Half with the Tree**: Fly through the cut under the saw, up past the teapot, and along the blade from one of them to the other.
+3. **And It Just Comes Down, Does It**: Fly in over the rows with the light from the projector, up to the screen and round it, and back to the cactus.
+4. **It Said Not to Be Woken Before Six**: Fly through the ships in the hall, up the stairs over the carpet, through the bedroom door and along the bed to the pillow.
+5. **It Will Not Match but It Will Be Warm**: Fly along the thread to the needle, down under the corner that is not sewn yet, and round to see its face.
+6. **It Is Just Until It Clouds Over**: Fly in under the roof along the front row, out at the far end past the bus stop, and up round the sun.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Will Go in One More Time, I Was in All the Papers, It Went Down There, It Says It Has Booked, It Tickles at the Knee, They Have Been There Since Easter (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Will Go in One More Time, I Was in All the Papers, It Went Down There, It Says It Has Booked, It Tickles at the Knee, They Have Been There Since Easter". Never run in Unity. Toy Box, Cell Selector.

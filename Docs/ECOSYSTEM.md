@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Said Ten Thousand Years, Sharp, You Can Have the Half with the Tree, And It Just Comes Down, Does It, It Said Not to Be Woken Before Six, It Will Not Match but It Will Be Warm, It Is Just Until It Clouds Over** (2026-12-25), six cells:
+
+- **It Said Ten Thousand Years, Sharp**: A glacier is late. It has got its rocks in a bag and toast in its mouth, and it is going as fast as it can, which is a yard a week. The valley is holding the door. A man with a stopwatch was a boy when he started. There is a bus waiting at the bottom with ivy on it.
+- **You Can Have the Half with the Tree**: Two people cannot agree about an island, so it is being sawn in half. It is a very long saw and they have to be polite to do it. The line goes through the middle of a teapot. The palm tree has moved over twice. The crab is staying on the half with the crab on it.
+- **And It Just Comes Down, Does It**: A desert is being shown some slides of rain. It has put all its dunes in rows and turned the sun down. There is one slide in upside down and nobody has said. At the back a cactus is crying, very carefully, so as not to waste any.
+- **It Said Not to Be Woken Before Six**: The sea has gone upstairs to lie down. It has left its boots on the bottom step and all the ships in the hall. There is a wet mark up the stair carpet and one starfish that could not keep up. The landing is full of fish waiting outside a bedroom door, being very quiet.
+- **It Will Not Match but It Will Be Warm**: The moon has got a hole in the elbow, where it leans. It is having a patch sewn on, and the only stuff they had was a bit of somebody's curtains. The needle is as long as a street. It has been told to keep still and it is trying to look at it.
+- **It Is Just Until It Clouds Over**: The rain has been caught out in the sun without anything on its head. It is sheltering under a bus shelter with all its drops squashed up at the back. It is just until it clouds over. A woman with an umbrella has moved up to make room, and she has lent it the umbrella.
+
 **It Will Go in One More Time, I Was in All the Papers, It Went Down There, It Says It Has Booked, It Tickles at the Knee, They Have Been There Since Easter** (2026-12-25), six cells:
 
 - **It Will Go in One More Time**: Two giants are wringing out a cloud, one at each end. It has been twisted up like a towel and all of the rain is coming out of the middle at once onto one man who had just come out. There is a heap of dry ones, folded. There is one that has shrunk.
