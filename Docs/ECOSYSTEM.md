@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Not You, It Is the Sky, He Is Still on Saturn, We Were in Kansas on Tuesday, It Is Nearly Twelve, Hold Your Cups, Shoes Off, and No Pointing, Do Not Start, You Will Set Us All Off** (2026-12-25), six cells:
+
+- **It Is Not You, It Is the Sky**: There is a sky inside the sky, and another inside that. It is not you, it is the sky, says the guide, and hands round the handkerchiefs.
+- **He Is Still on Saturn**: They have all combed their rings. He is still on Saturn, says the usher, and Neptune sits down again and picks up a magazine.
+- **We Were in Kansas on Tuesday**: The post goes round and round until it finds the right door. We were in Kansas on Tuesday, says the postmistress, and stamps it anyway.
+- **It Is Nearly Twelve, Hold Your Cups**: It is a lovely quiet place for fifty nine minutes. It is nearly twelve, hold your cups, says everybody, and looks at the clapper.
+- **Shoes Off, and No Pointing**: The band has been told about the trombone. Shoes off, and no pointing, says the footman, and a duchess puts away her brooch.
+- **Do Not Start, You Will Set Us All Off**: The birds that do his teeth have stopped for a minute. Do not start, you will set us all off, says one, and it is too late.
+
 **It Is Only Hot in the Middle, Breakfast Is Until He Wakes Up, You Can Leave Your Umbrella Up, Not During the Slow Bit, Quick, It Is Nearly Over Us, It Must Be Down Here Somewhere** (2026-12-25), six cells:
 
 - **It Is Only Hot in the Middle**: It goes round and round until eleven. Mind the middle, it is hot, says the big one, and they all go a little bit nearer.

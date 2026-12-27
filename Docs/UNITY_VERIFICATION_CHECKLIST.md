@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Not You, It Is the Sky, He Is Still on Saturn, We Were in Kansas on Tuesday, It Is Nearly Twelve, Hold Your Cups, Shoes Off, and No Pointing, Do Not Start, You Will Set Us All Off (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Not You, It Is the Sky, He Is Still on Saturn, We Were in Kansas on Tuesday, It Is Nearly Twelve, Hold Your Cups, Shoes Off, and No Pointing, Do Not Start, You Will Set Us All Off". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Not You, It Is the Sky**: Go in where the knife went, and then stay between two of the skies and see how far round you can get.
+2. **He Is Still on Saturn**: Come in at the glass end, over the rings, and stop in front of the eye. Wave, if you like.
+3. **We Were in Kansas on Tuesday**: Go round the way it is going and you will keep up with the cow. Go the other way and you will meet the post.
+4. **It Is Nearly Twelve, Hold Your Cups**: Come up in under the rim, take the ring road once round, and be out again before the hand gets to the top.
+5. **Shoes Off, and No Pointing**: Go round with the dancing, not against it, and duck for the chandeliers.
+6. **Do Not Start, You Will Set Us All Off**: In between the two long teeth, over the birds, round the wobbly bit at the back, and out while it is still open.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Only Hot in the Middle, Breakfast Is Until He Wakes Up, You Can Leave Your Umbrella Up, Not During the Slow Bit, Quick, It Is Nearly Over Us, It Must Be Down Here Somewhere (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Only Hot in the Middle, Breakfast Is Until He Wakes Up, You Can Leave Your Umbrella Up, Not During the Slow Bit, Quick, It Is Nearly Over Us, It Must Be Down Here Somewhere". Never run in Unity. Toy Box, Cell Selector.
