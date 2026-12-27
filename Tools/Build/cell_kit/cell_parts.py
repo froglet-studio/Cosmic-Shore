@@ -37,9 +37,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, borders as BD, murals as ML, outings as OU  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, borders as BD, murals as ML, storeys as SO, outings as OU  # noqa: E402
 
-MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES, **BD.BORDERS, **ML.MURALS})
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES, **BD.BORDERS, **ML.MURALS, **SO.STOREYS})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -577,6 +577,18 @@ ABOUT = {
     "Rocklight": "a lighthouse in a storm, and arms",
     "Marblerun": "a marble run",
     "Talltale": "eight animals and one biscuit",
+    "Flats": "twenty one flats with the front off, at a quarter past seven",
+    "Potholers": "five people on one rope, and what is at the bottom",
+    "Insidepyramid": "the way in, the wrong way, and who is at the end",
+    "Livingcell": "one living cell, with all its rooms",
+    "Dresser": "a kitchen dresser, and a mouse on most of the shelves",
+    "Skimountain": "everybody coming down, and one who has gone wrong",
+    "Firemountain": "a fire mountain cut in half, to see where it keeps it",
+    "Webweaver": "a web with the dew on, its maker, and the callers",
+    "Bookstacks": "books up to the ceiling, two ladders and a cat",
+    "Clocktower": "the works of a clock tower, and who winds it",
+    "Familytree": "everybody, all the way back",
+    "Kelpforest": "a kelp forest from its feet to the otter on top",
     "Swings": "a chair swing at full speed",
     "Zoetrope": "a drum of slits, and birds flying on the spot in it",
     "Tumblers": "the wheels of a combination lock",
@@ -1293,7 +1305,7 @@ QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Br
          "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
-         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, *BD.BORDERS, *ML.MURALS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, *BD.BORDERS, *ML.MURALS, *SO.STOREYS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
 PICTURES = (QUIET & set(MB.MEMBRANES)) - {"Veins", "Knitting", "Crazing", "Stitches", "Woodgrain", "Netting"}    # walls drawn a step lighter; these six cover too much for it
 CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
 

@@ -365,7 +365,7 @@ SHOTS = {
     "lap": look(UP * (LEV + 215) + F * 215 - S * 330, UP * (LEV + 170) + F * 90 + S * 180, 104, UP),
     "far": look(F * 980 - S * 420 + UP * 280, UP * 420, 104, UP),
 }
-PARTS = {"nucleus": "Bismuth", "membrane": "Casements", "cytoplasm": ("Waiting", "even"), "sky": "Pyramids"}
+PARTS = {"nucleus": "Bismuth", "membrane": "Insidepyramid", "cytoplasm": ("Waiting", "even"), "sky": "Pyramids"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
