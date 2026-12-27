@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, There Were No Trees Yet, So It Had a Go to It Has to Go Right Over the Block, Sir (2026-12-27, `claude/forest-cells-138`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{prototaxites,hundredhorses,photofinish,firsttree,quininewood,treasurepalms,tablewood,striptwillow,toothbrushtree,iceforest,tincanwood,hooplawood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] There Were No Trees Yet, So It Had a Go: in and out of the posts, over the heads of nobody at all, right round the light, and wipe your feet, that is a forest.
+- [ ] There Was Room for the Horses as Well: in through the side, between the ropes, right round the light, and move up, there is a horse.
+- [ ] It Will Have to Go to the Leaves: round the last bend with them, along by the flags, right round the light, and stick your nose out.
+- [ ] It Was the First One and There Was Nobody to Tell: in under the very first bough, along it to the end, right round the light, and tell it that it was a very good idea.
+- [ ] It Is Supposed to Taste Like That: in between the long noses, round under the strips of bark, right round the light, and drink up, all of it.
+- [ ] Ten Paces From the Tree, It Says, Which Tree: in over the edge, in among the gold, right round the light, and tap him on the shoulder.
+- [ ] It Has Started to Come Into Leaf: over the cloth, between the candles and the boughs, right round the light, and mind the gravy.
+- [ ] Strip the Willow and Mind the Cow: in under the arms, right down the middle, round and round the light, and off you go again, and mind the cow.
+- [ ] Up and Down, Not Side to Side: in between the teeth, over the bottom ones and under the top ones, right round the light, and try not to tickle.
+- [ ] It Used to Be Quite Nice Here: down through the hole, in among the tongues, right round the light, and come up again, and shut the lid.
+- [ ] Can You Hear Me, Over: in under the strings, over and under and through the star, right round the light, and do not lean on anything.
+- [ ] It Has to Go Right Over the Block, Sir: in through the hoops, one two three and four, right round the light, and everyone a winner.
+
 ## 🔴 Twelve forests, He Said That He Would Not Get Up Until He Knew to It Is Not Going to Rain, Is It (2026-12-27, `claude/forest-cells-137`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{botree,doumpalm,lipstickpalm,zombiepalm,elephantsfoot,candlenut,bubblegumtree,fireeater,hulawood,sedanchair,gondolawood,umbrellastand}.py`.
