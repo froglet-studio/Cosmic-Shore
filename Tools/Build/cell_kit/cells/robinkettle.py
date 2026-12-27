@@ -169,7 +169,7 @@ def kettle(w):
         n = int(math.tau * R / 88)
         for i in range(n):
             a = i / n * math.tau; o = X * math.cos(a) + Z * math.sin(a)
-            if o[2] > 0.72 and -400 < y < 400:                             # there's a robin in it
+            if o @ Z > 0.62 and -400 < y < 400:                             # there's a robin in it
                 continue
             p = o * R + Y * y; w.part = "side"
             if np.linalg.norm(p) > 490:
@@ -192,7 +192,7 @@ def kettle(w):
 def shed(w):
     for q in range(120):                                                   # she's got it all done out with moss
         a = q * W.GOLDEN; r = 470 + 110 * ((q * 0.7549) % 1); y = -420 + 130 * ((q * 0.5698) % 1); p = at(r * math.cos(a), y, r * math.sin(a)); w.part = "moss"
-        if 500 < np.linalg.norm(p) and p[2] > 80:
+        if 500 < np.linalg.norm(p) and p @ Z > 80:
             w.plate(p, W.unit(at(math.cos(a), 0.6, math.sin(a))), W.unit(at(-math.sin(a), 0.3 * math.sin(q), math.cos(a))), (22, 26, 84), W.BLUE if q % 4 == 0 else SHED)
     for j in range(6):
         for i in range(17):

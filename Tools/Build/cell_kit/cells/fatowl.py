@@ -173,7 +173,7 @@ def ditch(w):
         n = 26 - 2 * t
         for q in range(n):
             a = (q + 0.5 * (t % 2)) / n * math.tau; o = X * math.cos(a) + Z * math.sin(a)
-            if y > 300 and o[2] > 0.1 or -300 < y < 300 and o[2] > 0.86:
+            if y > 300 and o @ Z > 0.1 or -300 < y < 300 and o @ Z > 0.86:
                 continue
             Q = [o * r + Y * (y - 0.16 * r - 0.00012 * r * r + 60) for r in range(150, R0, 46)]; Q = [p for p in Q if 490 < np.linalg.norm(p) < 1100]
             if len(Q) > 2:
@@ -185,7 +185,7 @@ def voles(w):
     n = 46                                                                 # that field is full of them
     for i in range(n):
         t = i / n; a = t * math.tau * 4.2 + 0.6; y = -700 + 1380 * t; R = min(930 - 640 * t, math.sqrt(max(0, 1040 ** 2 - y * y))); p = at(R * math.cos(a), y, R * math.sin(a))
-        if np.linalg.norm(p) > 540 and not (y > 340 and p[2] > 0):
+        if np.linalg.norm(p) > 540 and not (y > 340 and p @ Z > 0):
             d = W.unit(X * -math.sin(a) + Z * math.cos(a)); o = W.unit(p); lump(w, p, d, o, np.cross(d, o), (62, 42, 44), 24, 30, lambda k, d, i=i: W.BLUE if k % 6 == 0 else VOLES, "vole", 44); w.part = "voletail"; rd(w, [p - d * (78 + 24 * k) + o * 5 * k * k for k in range(4)], 16, 34, 23, VOLES)
             for m in (-1, 1):
                 w.part = "voleear"; w.plate(p + d * 34 + o * 50 + np.cross(d, o) * 24 * m, d, o, (28, 28, 28), W.BLUE)
