@@ -197,7 +197,7 @@ SHOTS = {
     "holly": eye([560, 860, -480], [0, 300, 0], 104),
     "table": eye([-880, -480, 480], [0, -200, 0], 110),
 }
-PARTS = {"nucleus": "Fruitbowl", "membrane": "Flames", "cytoplasm": ("Spark", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Catherinewheel", "membrane": "Flames", "cytoplasm": ("Spark", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

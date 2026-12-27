@@ -11,7 +11,7 @@ import numpy as np
 
 import world as W
 from . import mesh as M
-from . import belongings, callers, creatures, fairground, gatherings, household, places, plainview, processions, redrawn, roundabouts, toybox, wild, working
+from . import belongings, callers, creatures, fairground, gatherings, household, pastimes, places, plainview, processions, redrawn, roundabouts, toybox, wild, working
 from .membranes import thicket, tree
 
 
@@ -1098,7 +1098,7 @@ def rest(make):
 # Those with working parts. Each function returns the still body and its parts, [(the part it hangs from or None, the axis
 # through the centre, degrees a second, triangles)]: NucleusMotion turns them in the game. A part stays inside the ball.
 MOVING = {"Peel": peel, "Armillary": armillary, "Gears": gears, "PuzzleBall": puzzleball, "Turbine": turbine,
-          "Iris": iris, "Storm": storm, "Orrery": orrery, **working.WORKING, **places.WORKING_PLACES, **wild.WORKING_WILD, **household.WORKING_HOUSEHOLD, **toybox.WORKING_TOYBOX, **processions.WORKING_PROCESSIONS, **roundabouts.WORKING_ROUNDABOUTS, **callers.WORKING_CALLERS, **fairground.WORKING_FAIRGROUND}
+          "Iris": iris, "Storm": storm, "Orrery": orrery, **working.WORKING, **places.WORKING_PLACES, **wild.WORKING_WILD, **household.WORKING_HOUSEHOLD, **toybox.WORKING_TOYBOX, **processions.WORKING_PROCESSIONS, **roundabouts.WORKING_ROUNDABOUTS, **callers.WORKING_CALLERS, **fairground.WORKING_FAIRGROUND, **pastimes.WORKING_PASTIMES}
 
 NUCLEI = {"Radiolarian": radiolarian, "Gyroid": gyroid, "SeedHead": seedhead, "Windings": windings, "Bud": bud, "Druse": druse,
           "Chromatin": chromatin, "DesertRose": desertrose, "Peel": lambda: rest(peel), "Meander": meander,
@@ -1110,4 +1110,4 @@ NUCLEI = {"Radiolarian": radiolarian, "Gyroid": gyroid, "SeedHead": seedhead, "W
           "Bismuth": bismuth, "Pumice": pumice, "Agate": agate, "Nautilus": nautilus, "Husk": husk, "Croziers": croziers, "Pollen": pollen,
           "Linked": linked, "Antlers": antlers, "Shields": shields,
           **{name: functools.partial(rest, make) for name, make in (working.WORKING | places.WORKING_PLACES | wild.WORKING_WILD
-                                                                         | household.WORKING_HOUSEHOLD | toybox.WORKING_TOYBOX | processions.WORKING_PROCESSIONS | roundabouts.WORKING_ROUNDABOUTS | callers.WORKING_CALLERS | fairground.WORKING_FAIRGROUND).items()}, **places.PLACES, **wild.WILD, **household.HOUSEHOLD, **toybox.TOYBOX, **belongings.BELONGINGS, **plainview.PLAINVIEW, **creatures.CREATURES, **gatherings.GATHERINGS, **redrawn.AGAIN}
+                                                                         | household.WORKING_HOUSEHOLD | toybox.WORKING_TOYBOX | processions.WORKING_PROCESSIONS | roundabouts.WORKING_ROUNDABOUTS | callers.WORKING_CALLERS | fairground.WORKING_FAIRGROUND | pastimes.WORKING_PASTIMES).items()}, **places.PLACES, **wild.WILD, **household.HOUSEHOLD, **toybox.TOYBOX, **belongings.BELONGINGS, **plainview.PLAINVIEW, **creatures.CREATURES, **gatherings.GATHERINGS, **redrawn.AGAIN}

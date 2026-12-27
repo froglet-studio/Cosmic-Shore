@@ -161,7 +161,7 @@ SHOTS = {
     "tail": eye([-1010, 330, -520], [-420, 330, 0], 104),
     "above": eye([360, 1040, -330], [0, 100, 0], 106),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Webs", "cytoplasm": ("Splinter", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Snowglobe", "membrane": "Webs", "cytoplasm": ("Splinter", "even"), "sky": "Beacon"}
 FLORA = [
     {"species": "Banksia", "element": "Mass", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},
     {"species": "PricklyPear", "element": "Charge", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
