@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Due Back on the Third, Under the Sofa, Mostly, Just the Left Side Tonight, Mind the Moth, They Will Be Stiff in the Morning, It Takes the Chair Down Now** (2026-12-25), six cells:
+
+- **It Is Due Back on the Third**: All of the waves are kept here when they are not out. They are in order of height. You can take three. It is due back on the third, says the librarian, and she stamps it, and it goes down the steps by itself. Some people bring them back wet, which is a good sign.
+- **Under the Sofa, Mostly**: It is a very good town and it is under the sofa, mostly. There is a button for the square. The big light goes out at eleven. Once a week there is the noise, and everybody holds on to the leg of the table.
+- **Just the Left Side Tonight**: The moon is in the chair with a towel round its neck. Just the left side tonight, it says. They do it with a very big powder puff, and there are bulbs all round the mirror. Full moons take four hours. For the new one it just stays in the chair and has a sandwich.
+- **Mind the Moth**: The houses go on hangers for the winter, or they crease. The church has a wooden one. Mind the moth. It is a nice moth, but it has had two streets and the end of the pier, and it is looking at the station.
+- **They Will Be Stiff in the Morning**: The northern lights got wet, and they have been put over the radiator. They will be stiff in the morning. You can walk about underneath and it is all green and it drips. Do not touch the knob, it comes off.
+- **It Takes the Chair Down Now**: The river is not as young as it was, and it takes the chair down now. It has got a rug over its knees and it waves. The fish go down the old way and wait for it at the bottom. There is a button for stop.
+
 **Hold Still, You, Pull It and Let Go, Can You See Now, Not Too Much for Me, It Seemed a Good Idea in the Rain, Knit One, Turn** (2026-12-25), six cells:
 
 - **Hold Still, You**: They come down off the hill in September to be done. Hold still, you. It takes two people to hold one down and one to go round it with the clippers. The wool goes in sacks and the sacks have to be tied to the floor. They go back up very small and pink and rather cold.

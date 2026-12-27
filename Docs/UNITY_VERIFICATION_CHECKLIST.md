@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Due Back on the Third, Under the Sofa, Mostly, Just the Left Side Tonight, Mind the Moth, They Will Be Stiff in the Morning, It Takes the Chair Down Now (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Due Back on the Third, Under the Sofa, Mostly, Just the Left Side Tonight, Mind the Moth, They Will Be Stiff in the Morning, It Takes the Chair Down Now". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Due Back on the Third**: Fly up the aisle between the shelves, round the desk, and down the steps with the waves.
+2. **Under the Sofa, Mostly**: Fly in under the fringe, round the button, and out before the noise gets here.
+3. **Just the Left Side Tonight**: Fly through the mirror, round behind the ears, and along the rest of the month.
+4. **Mind the Moth**: Fly in between the doors, along the rail past the church, and do not annoy the moth.
+5. **They Will Be Stiff in the Morning**: Fly along the pleats, over the top, and round the airers where the rest of the sky is.
+6. **It Takes the Chair Down Now**: Fly down the steps beside the chair, with the fish, and then along the flat.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Hold Still, You, Pull It and Let Go, Can You See Now, Not Too Much for Me, It Seemed a Good Idea in the Rain, Knit One, Turn (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Hold Still, You, Pull It and Let Go, Can You See Now, Not Too Much for Me, It Seemed a Good Idea in the Rain, Knit One, Turn". Never run in Unity. Toy Box, Cell Selector.
