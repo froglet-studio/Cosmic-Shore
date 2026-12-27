@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Somebody Is Sitting on the Bottom One, There Is a Signal at Red and Nobody Minds, Yours Is the One Next to That One, You Are Going Up Because He Is Going Down, You Are the One Waving, The Rest of the Village Is Under the Boats (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Somebody Is Sitting on the Bottom One, There Is a Signal at Red and Nobody Minds, Yours Is the One Next to That One, You Are Going Up Because He Is Going Down, You Are the One Waving, The Rest of the Village Is Under the Boats". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Somebody Is Sitting on the Bottom One**: Fly in through the hole between the legs and out at the back.
+2. **There Is a Signal at Red and Nobody Minds**: Fly down the inside of the train between the beds, then out over the poppies.
+3. **Yours Is the One Next to That One**: Fly up from the crowd through the lanterns, then turn round and look down.
+4. **You Are Going Up Because He Is Going Down**: Fly up the rails between the two carriages and over the wheel at the top.
+5. **You Are the One Waving**: Fly in under the arch and look up, then out over the back.
+6. **The Rest of the Village Is Under the Boats**: Fly down the outside of the tower, along the street and through the church.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 They Have Got as Far as His Nose, They Were Quite Smooth When They Went In, Who Has Eaten the Bananas, They Get Their Eyes on Friday, That Would Have Been the Real One, He Has Painted Everything but the Tyres (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Have Got as Far as His Nose, They Were Quite Smooth When They Went In, Who Has Eaten the Bananas, They Get Their Eyes on Friday, That Would Have Been the Real One, He Has Painted Everything but the Tyres". Never run in Unity. Toy Box, Cell Selector.

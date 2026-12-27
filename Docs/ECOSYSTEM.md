@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Somebody Is Sitting on the Bottom One, There Is a Signal at Red and Nobody Minds, Yours Is the One Next to That One, You Are Going Up Because He Is Going Down, You Are the One Waving, The Rest of the Village Is Under the Boats** (2026-12-25), six cells:
+
+- **Somebody Is Sitting on the Bottom One**: A street with one house missing, and the gap filled up to the roofs on both sides with hundreds of wooden chairs thrown in anyhow but quite flat at the front, with people looking and a cart that has brought some more.
+- **There Is a Signal at Red and Nobody Minds**: A long hospital train stopped at a signal between fields of poppies that go all the way round the world, with beds two high along both sides, nurses in the gangway, a doctor asleep on the roof and patients out among the flowers.
+- **Yours Is the One Next to That One**: A field at night where a great crowd has just let go of its paper lanterns, all at the same moment, round a tall pagoda with rice terraces and houses on legs below.
+- **You Are Going Up Because He Is Going Down**: A cliff between a town on the beach and a town on the top, with two carriages on one cable that go up and down it by the weight of water in a tank under the floor.
+- **You Are the One Waving**: A polished steel bean in the middle of a square, with the whole city, the sky and the paving stones bent round it, and people walking about underneath with an arm in the air.
+- **The Rest of the Village Is Under the Boats**: A lake with the top of a church tower standing up out of it and boats going round, and under the water the rest of the village, with fish in the street and in the church.
+
 **They Have Got as Far as His Nose, They Were Quite Smooth When They Went In, Who Has Eaten the Bananas, They Get Their Eyes on Friday, That Would Have Been the Real One, He Has Painted Everything but the Tyres** (2026-12-25), six cells:
 
 - **They Have Got as Far as His Nose**: A mountain being carved into a rider pointing over the head of his horse, with only the face and half the arm out of the rock, the horse still a line of white paint, and people working on ropes down his cheek.
