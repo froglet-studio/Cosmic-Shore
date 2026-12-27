@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Has Still Got His Boots, and It Is Keeping Them Nice to They Could Not Remember What It Was and They Felt Silly (2026-12-27, `claude/forest-cells-149`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{kingcupwood,swissrollwood,potatoprintwood,boragewood,gaslightwood,polypodywood,scabiouswood,goldenrodwood,yellowrattlewood,wayfaringwood,samphirewood,loosestrifewood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Has Still Got His Boots, and It Is Keeping Them Nice: in over the boots, up the inside of the big gold petal, and go once round the lamp.
+- [ ] He Went to Count the Rings and It Was One Long One: in at the loose end, go round and round between the jam and the sponge, and come out where the light is.
+- [ ] He Can Do You a Whole Forest out of the One Potato: at the potato, go in at the bottom of the tree and up through the middle of it, and look at the faint ones round the back.
+- [ ] He Had a Sip of It and He Went Straight Up and Told Her: up past the small knight, in between two of the blue points, and round behind the lamp where the hairs are.
+- [ ] He Goes Round at Dusk with a Ladder and Lights the Trees: up the ladder, go in at the window of the lamp, and go once round the flame before he shuts the door.
+- [ ] It Has Got All Its Money Sewn into the Lining: along the bough, in and out of the green, and turn over on your back to see the money.
+- [ ] He Bit the End off It out of Spite and It Said Thank You: up past the end of the root, go in over the frills, and mind the pins.
+- [ ] It Was Not It, It Was Never It, It Was Next Door: in over the man with the hanky, go up the middle of the fountain, and come down along the gold on whichever side you like.
+- [ ] It Is Not Very Big but It Has Got the Grass Sat Down: in over the flat grass, go round the ring from purse to purse, and give every one of them a knock.
+- [ ] It Has Been Down Every Road There Is and It Likes This One: along the road behind it, all the way round, and do not hurry it.
+- [ ] It Is a Dreadful Trade but You Cannot Beat the View: in under the man, go along the green bunches as close as you like, and come out over the sea.
+- [ ] They Could Not Remember What It Was and They Felt Silly: in between the two noses, up through the purple, and come back down the middle.
+
 ## 🔴 Twelve forests, He Was on His Day Off and the Wood Went and Smiled at Him to It Has Been Right Every Day Since Seventeen Fifty Two (2026-12-27, `claude/forest-cells-148`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{toothwortwood,aspidistrawood,foxtailwood,ribwortwood,macadamiawood,towerwood,delphiniumwood,caladiumwood,lungwortwood,rodeowood,woodanemonewood,pimpernelwood}.py`.
