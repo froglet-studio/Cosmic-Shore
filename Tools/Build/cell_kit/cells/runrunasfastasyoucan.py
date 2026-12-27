@@ -160,7 +160,7 @@ def build(w):
                     fill(w, q, P(0, 1, -0.5 * e), X, (56, 16, 50), BANK, "the bank", 424, 1172)
     for k in range(7):
         x = -330 + 125 * k
-        man(w, P(x, -195, 770 + 0.25 * x), UP, W.unit(P(-0.5, 0, -0.8)), BANK if k % 2 else RIVER, 1.35, ((1.2, 0.8), (0.5, 0.4)), 0.6, hat=k % 3 == 0, part="you can't catch me")
+        man(w, P(x, -195, 770 + 0.25 * x), UP, W.unit(P(-0.5, 0, -0.8)), BANK if k % 2 else RIVER, 1.35, ((1.2, 0.8), (0.5, 0.4)), 0.6, hat=W.BLUE if k % 3 == 0 else None, part="you can't catch me")
     for i in range(13):                                                      # and he is swimming
         a = P(-860 + 20 * abs(i - 6), wave(-800, -560) + 30, -590 + 45 * i)
         fill(w, a, UP + X * -0.6, Z, (40, 20, 40), W.BLUE, "a ripple", 424, 1172)

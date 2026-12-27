@@ -161,7 +161,7 @@ def build(w):
                 fill(w, c + q * 84, q + W.tangent_pair(q)[1] * 0.35, W.tangent_pair(q)[0], (44, 9, 44), W.BLUE if q[1] < -0.6 else SOUP, "a cabbage", 424, 1172)
         if abs(a[0]) < 0.5 and a[2] < 0:
             continue
-        man(w, a * 850 - UP * 740, UP, -a, THEM, 1.75, ((0.4, 1.25), (0.6, 1.2)), 0.35, hat=k % 2 == 0, part="everybody")
+        man(w, a * 850 - UP * 740, UP, -a, THEM, 1.75, ((0.4, 1.25), (0.6, 1.2)), 0.35, hat=W.BLUE if k % 2 == 0 else None, part="everybody")
     c = P(-660, 60, -470)                                                    # and there is a man, and he is stirring
     f = W.unit(P(0.8, 0, 0.45))
     for i in range(9):

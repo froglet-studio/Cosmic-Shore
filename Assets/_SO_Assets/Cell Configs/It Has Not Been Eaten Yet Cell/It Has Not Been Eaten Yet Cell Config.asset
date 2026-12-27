@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Not Been Eaten Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Not Been Eaten Yet
+  Description: It is a pancake and it has got out. It was in the pan, and there was a mother and there were seven children, and they were all looking at it. And they all said, oh please, and they said, oh please, dear nice good mother. And it heard. And it did a jump, and it stood up on its edge, and it went out of the door. And it is rolling down the road like a wheel. And here is a man, and it went past him. And here is a hen, and a duck, and a goose. And it has got a bit of grass stuck in it. And it is ever so fast, because it is thin, and it is downhill, and it never has to stop and turn round. If you roll it slowly it falls over. And if you roll it fast then it only leans, and then it goes round the corner that way, and it is up again. It mends itself! That is what a bicycle does. And nobody is steering it. And there is a pig at the bottom, and there is a stream. And they have got as far as the stream. And I know what happens next, and I have got my finger in the page. And I have not turned it over. And my nan said, are you not going to? And I said, no. It is still going. He has only just said get on my snout.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 09a57da9f84a080d8dd64e2760d0ac60, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b28c8efd6e8c4d23692bcce24e2d1352, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: c476947d9f6a02603b8cb26a3843845e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cac4a3ed80380e26adc6d167b26ff7d9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0954cdcd42a05af2757ddffc3597923c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 20800200
+    RestlessExitVolume: 20797000
+    FrenzyEnterVolume: 20846600
+    FrenzyExitVolume: 20837000

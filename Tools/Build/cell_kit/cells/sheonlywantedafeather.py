@@ -141,7 +141,7 @@ def build(w):
         t = W.unit(tr(u + 0.02) - tr(u - 0.02))
         lean = W.unit(UP - t * (0.10 + 0.05 * k) if k else UP)
         boy = k == 0
-        man(w, c, lean, -t, THEM if k % 3 != 2 else SKY, 1.85 + 0.12 * (k % 2), ((1.35, 0.35), (0.3, 1.35)) if not boy else ((0.5, 0.2), (1.2, 0.9)), 0.7, hat=k in (3, 5, 6), part="stuck")
+        man(w, c, lean, -t, THEM if k % 3 != 2 else SKY, 1.85 + 0.12 * (k % 2), ((1.35, 0.35), (0.3, 1.35)) if not boy else ((0.5, 0.2), (1.2, 0.9)), 0.7, hat=W.BLUE if k in (3, 5, 6) else None, part="stuck")
         for i in range(-2, 3):
             fill(w, c + lean * 100 * 1.8 + P(0, 0, 0) - t * 0 + np.cross(t, UP) * 0 + t * 62 + lean * 24 * i, t, lean, (74 - 8 * abs(i), 12, 22), W.BLUE, "a cardigan", 424, 1172)
     sh = P(330, -560, -760)                                                  # he had one shoe

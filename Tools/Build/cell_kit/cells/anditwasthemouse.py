@@ -175,7 +175,7 @@ def build(w):
         c = way(a)
         t = W.unit(P(math.sin(a), 0, -math.cos(a)))                          # along the line, away from the leaf
         lean = W.unit(UP + t * 0.55)
-        man(w, c, lean, -t, THEM if k != 1 else SOIL, (2.0, 1.85, 1.5)[k], ((0.35, 0.0), (0.35, 0.0)), 0.9, hat=k == 0, part=names[k])
+        man(w, c, lean, -t, THEM if k != 1 else SOIL, (2.0, 1.85, 1.5)[k], ((0.35, 0.0), (0.35, 0.0)), 0.9, hat=W.BLUE if k == 0 else None, part=names[k])
         if k:
             for m in range(4):
                 r = 88 - 15 * m
