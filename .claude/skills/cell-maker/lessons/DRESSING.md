@@ -33,3 +33,8 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A room is a frame for another sky.** A room with windows (Bedroom, Chapel, Glasshouse, Office) gives a household subject its place at once: the candle
   clock came alive in the Chapel and the rocking horse in the Bedroom. Never put a Casements or Columns wall in front of one.
 - **Run `cell_parts.py twins` after every merge of bleeding-edge**, not only after a batch: the other threads dress cells at the same time.
+- **A sky that is a surface** (Blackboard, Blueprint, Tiles, Patchwork, Letter and their kind) suits a cell with no country. Give it a wall of a few solid
+  things, never a wall of lines and never a second copy of itself (the cell parts thread).
+- **Keep the plain mote as the weather and pair it with the one thing the story has in it.** Eight plain motes were drifting in 1,095 cells.
+- **Name the country first, then take the rarer sky.** New cells kept arriving in the same dozen soft skies (Dawn, Afterglow, Hearth, Shafts, Moonrise,
+  Upwelling), and that is what makes twins.
