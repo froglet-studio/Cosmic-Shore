@@ -19,6 +19,9 @@ reads in the game; a patch is a solid shape, which is how LIGHT reads. So draw o
   fingers  spread wing-tip feathers of a soaring bird, or long thin tail feathers: (parent, root, tip);
            "stout_fingers": True makes them wide enough to see in the game (a tail needs it, wing tips do not)
 
+  feelers  a butterfly's or a moth's: (root, tip, knob), drawn on the head as one thin solid strip. knob is the half width at
+           the tip: 1.5 is a butterfly's club, 0.5 a moth's plain thread. A finger here reads as a feathery moth's comb.
+
 What the blind judges taught: a long bill and a crest settle a species that patches alone leave open; a big patch on the
 lower back is read as a belly seen from below; broad round wings read as a moth or an owl, so keep them long and narrow;
 no neck between head and body turns a songbird into a duck.
@@ -170,14 +173,26 @@ def problems(bird):
     return out
 
 
+def feeler(root, tip, knob, thin=0.5):
+    """The outline of one feeler: thin all the way, `knob` wide at the end."""
+    long = ((tip[0] - root[0]) ** 2 + (tip[1] - root[1]) ** 2) ** 0.5
+    along = ((tip[0] - root[0]) / long, (tip[1] - root[1]) / long)
+
+    def at(v, side):
+        return (round(root[0] + along[0] * long * v - along[1] * side, 2), round(root[1] + along[1] * long * v + along[0] * side, 2))
+    return [root, at(0.76, thin), at(0.9, knob), at(1.0, 0.0), at(0.9, -knob), at(0.76, -thin)]
+
+
 def write(bird):
     marks = ""
+    for j, (root, tip, knob) in enumerate(bird.get("feelers", ())):
+        marks += f'    limbs.append(shape(f"Probe{j}{{k}}", head, [{points(feeler(root, tip, knob))}], (0.7, 0.5), 2.4))\n'
     for name, (parent, line) in bird["patches"].items():
         marks += f'    limbs.append(shape(f"{name}{{k}}", {parent or "core"}, [{points(line)}]))\n'
     for j, (parent, root, tip) in enumerate(bird.get("fingers", ())):
         middle = ((root[0] + tip[0]) / 2, (root[1] + tip[1]) / 2 + 0.6)
         marks += f'    limbs.append(rib(f"Claw{j}{{k}}", {parent}["name"], [near({parent}, P{tuple(root)}), P{middle}, P{tuple(tip)}], (2.0, 1.2), 1.8))\n'
-    solid = [f'f"{n}{{k}}"' for n in bird["patches"]] + ([] if bird.get("dark_tail") else ['f"Hind{k}"'])
+    solid = [f'f"{n}{{k}}"' for n in list(bird["patches"]) + [f"Probe{j}" for j in range(len(bird.get("feelers", ())))]] + ([] if bird.get("dark_tail") else ['f"Hind{k}"'])
     f = [quoted(x) for x in bird["forms"]]
     stout = ['f"Pad{k}"', 'f"Side{k}"', 'f"Fan{k}"'] + [f'f"Claw{j}{{k}}"' for j in range(len(bird.get("fingers", ()))) if bird.get("stout_fingers")] + (['f"Hind{k}"'] if bird.get("dark_tail") else [])
     return SPEC.format(
