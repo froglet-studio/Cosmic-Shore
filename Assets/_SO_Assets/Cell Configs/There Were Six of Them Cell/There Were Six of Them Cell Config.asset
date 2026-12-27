@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Six of Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Six of Them
+  Description: They are sisters, and they have been standing here for two thousand four hundred years with a roof on their heads. A man came and took one away in a ship, and she is in London. In the town they say that you can hear the others at night. Somebody has put in a pole where she was. It is not the same.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8ee5e61c80e071d28668a6520bdd8697, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c0c83325b7fda92e755e9dfa528f0a0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 54397200
+    RestlessExitVolume: 54394000
+    FrenzyEnterVolume: 54444600
+    FrenzyExitVolume: 54435000

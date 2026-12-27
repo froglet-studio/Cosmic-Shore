@@ -163,7 +163,7 @@ SHOTS = {
     "talkers": eye([-560, 60, -900], [-700, -230, -100], 104),
     "above": eye([60, 1050, -60], [0, -300, 0], 110),
 }
-PARTS = {"nucleus": "Flock", "membrane": "Score", "cytoplasm": ("Note", "streams"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Flock", "membrane": "Symphony", "cytoplasm": ("Note", "streams"), "sky": "Afterglow"}
 FLORA = [
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

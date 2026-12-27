@@ -17,7 +17,7 @@ SEED = 1528
 NAME = "Somebody Has Ordered Forty Light Bulbs"
 DESCRIPTION = "She came home and the lights were off and there was music on, it was slow music, and the parrot was dancing. She'd got a thing on the shelf that you talk to. She thought nothing of it. Then she had a look at what was on order. There was a kite. There was strawberries, and ice cream, and a kettle, and forty light bulbs, and a watermelon. She lives on her own. And she sat there, very quiet, and from the other room she heard her own voice, it was exactly her voice, asking for raisins. And a lady said, very politely, that she'd add raisins. He was grey with a red tail and he'd been asked to leave the last place for swearing. He's called Rocco. He tells it jokes now. He tells it to turn the lights off and he sits there in the dark with it. She's put a lock on the shopping. He's working on that."
 SUBJECT = "Rocco, an African grey parrot who ordered shopping from a smart speaker."
-PARTS = {"nucleus": "MusicBox", "membrane": "Foam", "cytoplasm": ("Spark", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "MusicBox", "membrane": "Rainforest", "cytoplasm": ("Spark", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "living grey parrots, and something on a shelf that listens",
     "today": "somebody who lives with somebody who's out all day",

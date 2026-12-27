@@ -16,7 +16,7 @@ KEY = "parrotfish"
 SEED = 1254
 NAME = "It Makes Its Own Bed Every Night"
 DESCRIPTION = "All day it bites lumps off the reef with a beak like a parrot's and eats them, and what comes out at the other end is a white beach. When it gets dark it wedges itself in and starts to blow. The bubble comes out of its mouth and goes back over its head and shuts behind its tail. It is there to keep the smell in, so that the eel does not find out who is at home, and to keep out the small things that bite. It snores with its eyes open. Come in through the hole that it leaves at the front for breathing, along its side, round the core, and out where the bubble has not quite shut."
-PARTS = {"nucleus": "Turtlereef", "membrane": "Kelpforest", "cytoplasm": ("Bubbles", "even"), "sky": "Shafts"}
+PARTS = {"nucleus": "Turtlereef", "membrane": "Kelpforest", "cytoplasm": ("Firstswim", "even"), "sky": "Fancorals"}
 ORIGIN = {
     "maker": "a living parrotfish on a coral reef at night",
     "today": "a creature that sleeps goes and hides",

@@ -418,6 +418,18 @@ SKIES.update({
     "Scarecrows": {**OUT, "_StandKind": 38.0, "_StandCount": 9.0, "_StandTall": 0.42, "_StandWarm": 0.8, "_StandFull": 0.9},
     "Gateways": {**OUT, "_StandKind": 39.0, "_StandCount": 8.0, "_StandTall": 0.42, "_StandWarm": 0.6, "_StandLamps": 0.8, "_StandFull": 0.9, "_StandGround": 0.0,
                  "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Sunflowers": {**OUT, "_StandKind": 40.0, "_StandCount": 15.0, "_StandTall": 0.60, "_StandWarm": 1.0, "_StandLamps": 0.7, "_StandFull": 1.0},
+    "Candlelight": {**OUT, "_StandKind": 41.0, "_StandCount": 11.0, "_StandTall": 0.62, "_StandWarm": 0.6, "_StandLamps": 1.1, "_StandFull": 1.0, "_StandGlow": 0.5},
+    "Flukes": {**OUT, "_StandKind": 42.0, "_StandCount": 6.0, "_StandTall": 0.50, "_StandWarm": 0.4, "_StandLamps": 0.7, "_StandFull": 0.8, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Chessmen": {**OUT, "_StandKind": 43.0, "_StandCount": 9.0, "_StandTall": 0.80, "_StandWarm": 0.4, "_StandFull": 1.0},
+    "Streetlamps": {**OUT, "_StandKind": 44.0, "_StandCount": 10.0, "_StandTall": 0.66, "_StandWarm": 0.4, "_StandLamps": 1.1, "_StandFull": 1.0, "_StandEven": 0.8, "_StandGlow": 0.6},
+    "Dandelions": {**OUT, "_StandKind": 45.0, "_StandCount": 11.0, "_StandTall": 0.68, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandGlow": 0.7},
+    "Fancorals": {**OUT, "_StandKind": 46.0, "_StandCount": 9.0, "_StandTall": 0.60, "_StandWarm": 0.0, "_StandLamps": 0.7, "_StandFull": 1.0, "_StarBrightness": 0.1},
+    "Parasols": {**OUT, "_StandKind": 47.0, "_StandCount": 9.0, "_StandTall": 0.44, "_StandWarm": 0.9, "_StandLamps": 0.7, "_StandFull": 0.9},
+    "Teapots": {**OUT, "_StandKind": 48.0, "_StandCount": 8.0, "_StandTall": 0.56, "_StandWarm": 0.7, "_StandLamps": 0.9, "_StandFull": 1.0},
+    "Skeps": {**OUT, "_StandKind": 49.0, "_StandCount": 8.0, "_StandTall": 0.46, "_StandWarm": 1.0, "_StandLamps": 0.9, "_StandFull": 0.9},
+    "Headstones": {**OUT, "_StandKind": 50.0, "_StandCount": 13.0, "_StandTall": 0.36, "_StandWarm": 0.1, "_StandLamps": 0.9, "_StandFull": 1.0},
 })
 
 

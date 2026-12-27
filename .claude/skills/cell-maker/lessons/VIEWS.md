@@ -54,3 +54,5 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   bunched its ribs together and lost 230 of its 301 plates to each other.
 - **A beard, a mane or a fringe needs something solid behind it.** Blackbeard's plaits were crumbs until there were nine, set wide, in front of one panel.
 - **A skull or a mask goes in profile, with the core for its eye** (the Mari Lwyd). A floating island is a wide flat plate with the core on top (Laputa).
+- **For a shot inside a street or a hall, stand on its middle line and look a long way down it**, a little above the heads. Try fifty places near the one that you want by sum before drawing,
+  and keep the one whose nearest prism is 30 or more away. A camera moved by eye usually lands in somebody's hat.
