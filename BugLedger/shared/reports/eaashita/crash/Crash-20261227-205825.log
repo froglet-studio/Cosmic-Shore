@@ -1,0 +1,514 @@
+==== Cosmic Shore editor crash report ====
+written:        2026-12-27 20:58:25 (next editor launch after the abnormal exit)
+session:        20261227-145615575  (pid 16932, Unity 6000.3.17f1)
+started:        2026-12-27T14:56:15.580Z UTC
+last heartbeat: 2026-12-27T15:17:03.184Z UTC
+last state:     EditMode
+main thread:    unresponsive for ~401s at the last heartbeat — likely a hang / freeze that was then killed
+hang dump:      C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Logs\CrashDetector\HangDump-20261227-145615575.dmp — open in Visual Studio / WinDbg; the main thread's stack names the deadlock
+
+---- Captured errors (crash-detector journal) ----
+==== Cosmic Shore crash-detector journal ====
+session: 20261227-145615575
+started: 2026-12-27T14:56:15.580Z UTC
+unity:   6000.3.17f1
+pid:     16932
+Errors, exceptions and asserts land here as they happen; a background thread
+flushes after every entry so the tail survives a hard crash.
+
+[20:27:01.313] ---- main thread unresponsive ~45s — wrote hang dump: C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Logs\CrashDetector\HangDump-20261227-145615575.dmp (open in Visual Studio or WinDbg; the main thread's stack names the deadlock) ----
+[20:29:01.594] [EditMode] Error: Blender could not be found.
+Make sure that Blender is installed and the .blend file has Blender as its 'Open with' application!
+        0x00007ffdec8d4e2e (Unity) StackWalker::ShowCallstack
+        0x00007ffdee10f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ffdee10fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ffdec88587f (Unity) DebugStringToFile
+        0x00007ffdef02fc94 (Unity) ImportToObjects
+        0x00007ffdef02e712 (Unity) ImportAsset
+        0x00007ffdef0522d9 (Unity) AssetImportWorker::Import
+        0x00007ffdef084b1a (Unity) AssetImportManager::ImportInProcess
+        ...
+[20:38:43.125] ---- main thread stalled ~747s and RECOVERED — slow, not hung ----
+[20:39:06.414] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ffdec8d4e2e (Unity) StackWalker::ShowCallstack
+        0x00007ffdee10f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ffdee10fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ffdec88587f (Unity) DebugStringToFile
+        0x00007ffdec741b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000001bba4b070bd (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000001bba4b06f73 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000001bba4b06b8b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[20:39:07.693] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ffdec8d4e2e (Unity) StackWalker::ShowCallstack
+        0x00007ffdee10f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ffdee10fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ffdec88587f (Unity) DebugStringToFile
+        0x00007ffdec741b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000001bba4b070bd (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000001bba4b06f73 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000001bba4b06b8b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[20:40:22.764] [EditMode] Error: Could not allocate memory: System out of memory!
+Trying to allocate: 2622480B with 16 alignment. MemoryLabel: DynamicArray
+Allocation happened at: Line:163 in C:\build\output\unity\unity\Modules\NativeKernel\Include\NativeKernel\Core\Containers\Allocators.h
+Memory overview
+
+[ ALLOC_MEMORYPROFILER ] used: 64705720B &s| reserved: 208799683696B 
+[ ALLOC_TEMP_TLS ] used: 64B &s| reserved: 208799683696B 
+[ ALLOC_DEFAULT ] used: 1755751336B &s| reserved: 208799683696B 
+[ ALLOC_TEMP_JOB_1_FRAME ] used: 0B &s| reserved: 208799683696B 
+[ ALLOC_TEMP_JOB_2_FRAMES ] used: 0B &s| reserved: 208799683696B 
+[ ALLOC_TEMP_JOB_4_FRAMES (JobTemp) ] used: 0B &s| reserved: 208799683696B 
+[ ALLOC_TEMP_JOB_ASYNC (Background) ] used: 87B &s| reserved: 208799683696B 
+[ ALLOC_GFX ] used: 1093391480B &s| reserved: 208799683696B 
+[ ALLOC_CACHEOBJECTS ] used: 796408788B &s| reserved: 208799683696B 
+[ ALLOC_TYPETREE ] used: 24984544B &s| reserved: 208799683696B 
+[ ALLOC_PROFILER ] used: 1707200B &s| reserved: 208799683696B 
+[ ALLOC_PROFILER_EDITOR ] used: 0B &s| reserved: 208799683696B 
+
+        0x00007ffdec8d4e2e (Unity) StackWalker::ShowCallstack
+        0x00007ffdee10f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ffdee10fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ffdec88587f (Unity) DebugStringToFile
+        0x00007ffdee0f3c49 (Unity) MemoryManager::OutOfMemoryError
+        0x00007ffdee0ec6f8 (Unity) MemoryManager::Allocate
+        0x00007ffdee0f57fb (Unity) MemoryManager::ReallocateFallbackToAllocateDeallocate
+        0x00007ffdee0f56d4 (Unity) MemoryManager::Reallocate
+        ...
+
+---- Tail of Unity's own log (Editor-prev.log) ----
+(...truncated...)
+[Worker7] (ScriptedImporter)
+[Worker7]  -> (artifact id: 'da2008d850e25e00357138628be853e8') in 0.0101427 seconds
+[Worker6] Start importing Assets/Resources/Channels/NotificationChannel.asset using Guid(c0e5a1bc573bd134d983dafd4b1ccadd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] (ScriptedImporter)
+[Worker6]  -> (artifact id: 'd3c4716bfeeae99c8eb29bfc2aac218a') in 0.0107157 seconds
+[Worker7] Start importing Assets/Resources/PrismLayouts/SpawnableBoneyard_83a6b693f4030234.bytes using Guid(2c12c9b30652f7ed5a55a07b415465b0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker7] (ScriptedImporter)
+[Worker7]  -> (artifact id: '96cdc681a75e9b15b8d4131eb254e45e') in 0.0107093 seconds
+[Worker6] Start importing Assets/_Graphics/UniversalRenderPipelineGlobalSettings.asset using Guid(69a6d76128d739c419c5277b28888b44) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] (ScriptedImporter)
+[Worker7] Start importing Assets/_Prefabs/MorningStar.prefab using Guid(1879640c84d114c8cb589a2667304cd2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker7] (ScriptedImporter)
+[Worker7]  -> (artifact id: '45871892185ff3b7b2780302477ba440') in 0.0323852 seconds
+[Worker6]  -> (artifact id: '254d7dcf59a0ec0c28dc649d389c3d04') in 0.129524 seconds
+[Worker7] Start importing Assets/_Graphics/Commander PostProcessing Profile.asset using Guid(15ac2cbabb3209c46888205d4104c86f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker7] (ScriptedImporter)
+[Worker7]  -> (artifact id: '5f8978f5efc03296445499b0eff3a1de') in 0.0097866 seconds
+[Worker6] Start importing Assets/Resources/BallTrail.mat using Guid(68ceadd522d84c4aa57c8edef427c129) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] (ScriptedImporter)
+[Worker6]  -> (artifact id: '180a2d9e7776fbd6cb131c2c664d87a6') in 0.0092515 seconds
+[Worker7] Start importing Assets/NiceVibrations/readme.txt using Guid(f629a42fca5db4f09809be83dcae7217) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker7] (ScriptedImporter)
+[Worker7]  -> (artifact id: 'a8f9063689e2d23e8815f0ea547fc15a') in 0.0130425 seconds
+[Worker6] Start importing Assets/Resources/PlayerReportConfig.asset using Guid(1362ceb63b76479a96f5c238cdbb74bb) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] (ScriptedImporter)
+[Worker6]  -> (artifact id: '0393d6bb6bc93d34cfbcd116134c7ceb') in 0.0101272 seconds
+[Worker7] Start importing Assets/Resources/DisplayNameValidationConfig.asset using Guid(a845b07707d04849b96d1cf5363238e4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker7] (ScriptedImporter)
+[Worker7]  -> (artifact id: '2d1b48ab432e671ebdf0cc0339f58bce') in 0.0129598 seconds
+[Worker6] Start importing Assets/Resources/QuasicrystalPhasonDriftConfig.asset using Guid(81dcb93ca99e41429d43b1ba0565dfbc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] (ScriptedImporter)
+[Worker6]  -> (artifact id: '274dee9ebe91d45073c17c6a711f2c31') in 0.0110829 seconds
+[Worker7] Start importing Assets/_Models/Sparrow Missile.fbx using Guid(98d8cb0114a1ad04e9682869849be719) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker7] (ScriptedImporter)
+[Worker7]  -> (artifact id: '549534b0e9fca1d12faaf21b121afd72') in 0.0476451 seconds
+[Worker6] Start importing Assets/Resources/EchoSightHalo.mat using Guid(8b5f1c3e9a2d44f7b6e0d813a45c9f27) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] (ScriptedImporter)
+[Worker6]  -> (artifact id: 'de350dd70def68acdcf5ce146824a558') in 0.0071675 seconds
+[Worker7] Start importing Assets/Resources/BreathingCrystalTable_Mass.bytes using Guid(b07e75a22f3e3239686da94a701a9e5e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker7] (ScriptedImporter)
+[Worker7]  -> (artifact id: '0a8feec0c6b763a45387e4a123dd05b9') in 0.0099101 seconds
+[Worker6] Start importing Assets/NiceVibrations/HapticSamples/HapticPackCClicense.txt using Guid(d29397b1c70b8433ea66ffae8dc717af) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] (ScriptedImporter)
+[Worker6]  -> (artifact id: '518a9a5c2e28677ff4781c360ba9fbc4') in 0.0082849 seconds
+[Worker7] Start importing Assets/NiceVibrations/3RD-PARTY-LICENSES.md using Guid(4b3f143aea55e4a959182995e3626981) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker7] (ScriptedImporter)
+[Worker7]  -> (artifact id: 'a1d48510a9114b1436ba9db8c8b5d1b0') in 0.0079175 seconds
+[Worker6] Start importing Assets/Resources/TouchControlProfiles.asset using Guid(a8f12c18f05f86c77afa921677e8f2ff) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] (ScriptedImporter)
+[Worker6]  -> (artifact id: 'e917836d623ae534ed5e986d6da07224') in 0.0345973 seconds
+[Worker7] Start importing Assets/Resources/UnityPlayerAccountSettings.asset using Guid(24df060103d440c408b41ff3fc74a8d1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker7] (ScriptedImporter)
+[Worker7]  -> (artifact id: '82421b40f3f0a1a2ec1601831b3fd482') in 0.0155422 seconds
+[Worker6] Start importing Assets/Editor/DeviceSimulator/Apple iPhone 15 Pro.device using Guid(d672c83e8eea496880b46e1a1d52ff06) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] (ScriptedImporter)
+[Worker6]  -> (artifact id: '4cab7a8f2875028793bef34c67babf27') in 0.0198909 seconds
+[Worker7] Start importing Assets/Resources/FairPlayNoticeConfig.asset using Guid(6ce10887ddeb4fc7a3c48b0e5f4bb057) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker7] (ScriptedImporter)
+[Worker7]  -> (artifact id: '1d1d0ea0d21e765cd7288c4e5033347d') in 0.0126007 seconds
+[Worker6] Start importing Assets/_Models/TimeCrystalExport.fbx using Guid(2ba95de60da486749bc7cb7a7a421a4e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] (ScriptedImporter)
+Worker ready: AssetImportWorker10 10
+[Worker7] Start importing Assets/_Models/SkyboxModel.fbx using Guid(1e7ae0bba29bbcb458df71b746f73646) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6]  -> (artifact id: '08a5393a9768d975e94c6e931844f768') in 0.0447254 seconds
+[Worker7] (ScriptedImporter)
+[Worker7]  -> (artifact id: '7551adb38e973d7fd499e16e47e0bec9') in 0.0143241 seconds
+[Worker6] Start importing Assets/Resources/SkimRaceAIConfig_I2.asset using Guid(57efd7ad65d44ddeae3e429386186a2a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker7] Start importing Assets/Resources/AIBoostPolicies/SparrowAIBoostPolicy_Regatta.asset using Guid(54a75c74c8cadfcc22ce674210be016c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] (ScriptedImporter)
+[Worker7] (ScriptedImporter)
+[Worker6]  -> (artifact id: 'd3a3570f21bbd19cdd7c83bf96b66665') in 0.0179965 seconds
+[Worker7]  -> (artifact id: '541a911a9e4632d9456fb3cbb5c911ef') in 0.0275288 seconds
+[Worker6] Start importing Assets/_Prefabs/NotificationUI.prefab using Guid(e17ca3a74376a224ea8f25428f22a78c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] (ScriptedImporter)
+[Worker7] Start importing Assets/_SO_Assets/Vessel Prefab Container.asset using Guid(05f8f1205bd90e14b8e59cf78da1a6f2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker7] (ScriptedImporter)
+[Worker6]  -> (artifact id: 'e303e205c0c67219a7f429464e8c445a') in 0.069883 seconds
+[Worker6] Start importing Assets/_Scripts/AssemblyInfo.cs using Guid(5f11c84ef5fd495489ab3411d2afe197) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] (ScriptedImporter)
+[Worker6]  -> (artifact id: 'd04aa03cf9e9d3417f81bb5b0159ced7') in 0.016164 seconds
+Worker ready: AssetImportWorker11 11
+[Worker6] Start importing Assets/_Scenes/Authentication.unity using Guid(e55a168e79a17c64398aea2ea409923c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] (ScriptedImporter)
+[Worker6]  -> (artifact id: 'd4c0636239978eecec2fb301187e3903') in 0.078518 seconds
+[Worker6] Start importing Assets/Resources/PrismRenderConfig.asset using Guid(bebf3ce2908a86849bcc757db683acb6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] (ScriptedImporter)
+[Worker6]  -> (artifact id: 'd99562fb6e52719ce8627660235d5ee8') in 0.012139 seconds
+[Worker6] Start importing Assets/_SO_Assets/SO_DefaultProfileIcons.asset using Guid(3e6cb5b838253c7468480627fd86af5f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] (ScriptedImporter)
+[Worker7]  -> (artifact id: 'bca3e8d09a25eb505f7d80813f051179') in 2.8322613 seconds
+[Worker6]  -> (artifact id: '038d1b4d30ea8477316d93946a6a6e95') in 1.4540786 seconds
+[Worker7] Start importing Assets/_SO_Assets/NotificationSettings.asset using Guid(92ab3454163c1494da6d79004d90f0c7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] Start importing Assets/Plugins/Android/settingsTemplate.gradle.DISABLED using Guid(46c46de1a82a4ea4f8d862a113c23ce7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker7] (ScriptedImporter)
+[Worker6] (ScriptedImporter)
+[Worker6]  -> (artifact id: 'cab3d9313c32899ac8dd830749e8d0f0') in 0.0321899 seconds
+[Worker7]  -> (artifact id: '32a4cfeee9ae6ed52b9593f3912089d1') in 0.0343027 seconds
+[Worker6] Start importing Assets/Resources/PilotSwapIndicatorConfig.asset using Guid(5a92c2965d5749de812989a6c39983a3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker7] Start importing Assets/Resources/SteamConfig.asset using Guid(118febc8b20a4ed091444bc4701748b2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker6] (ScriptedImporter)
+[Worker7] (ScriptedImporter)
+[Worker7]  -> (artifact id: '42a57969e90a06fa319b6d7709002c45') in 0.0186563 seconds
+[Worker7] Start importing Assets/_Models/DenemTriBlock.fbxbak using Guid(c681838a864ba0c468cb35d2d2eaed09) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker7] (ScriptedImporter)
+[Worker7]  -> (artifact id: '7aab481843031f78d141aeccf43a00b8') in 0.0135386 seconds
+[Worker7] Start importing Assets/Resources/ColorGrades/NacreColorSetSO_world.bytes using Guid(089b56117c649b715233aef6d6845129) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker7] (ScriptedImporter)
+[Worker7]  -> (artifact id: '97aedac468c5faa24b79bf36d45c8fd6') in 0.0117021 seconds
+[Worker7] Start importing Assets/Plugins/Android/gradleTemplate.properties.DISABLED using Guid(633dacd606c25e545894c908ce32ed4f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) 
+[Worker7] (ScriptedImporter)
+[Worker7]  -> (artifact id: 'd37b40bda741675e14bfd9bd883154b3') in 0.0091882 seconds
+[Worker6]  -> (artifact id: 'a9c19dd1e5a72c4561daddd45bc2f18b') in 0.5658293 seconds
+Scanning for USB devices : 3.023ms
+Scanning for USB devices : 1.437ms
+Scanning for USB devices : 1.132ms
+Crash!!!
+SymInit: Symbol-SearchPath: '.;C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore;C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT;C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor;C:\Windows;C:\Windows\system32;', symOptions: 534, UserName: 'eaashita'
+OS-Version: 10.0.0
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\Unity.exe:Unity.exe (00007FF69B8C0000), size: 290816 (result: 0), SymType: 'PDB', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\Unity_exe_x64.pdb', fileVersion: 6000.3.17.850
+C:\Windows\SYSTEM32\ntdll.dll:ntdll.dll (00007FFF16830000), size: 2539520 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\ntdll.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\KERNEL32.DLL:KERNEL32.DLL (00007FFF145D0000), size: 831488 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\KERNEL32.DLL', fileVersion: 10.0.26100.10248
+C:\Windows\System32\KERNELBASE.dll:KERNELBASE.dll (00007FFF13DB0000), size: 4222976 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\KERNELBASE.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\USER32.dll:USER32.dll (00007FFF146A0000), size: 1961984 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\USER32.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\win32u.dll:win32u.dll (00007FFF14280000), size: 159744 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\win32u.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\GDI32.dll:GDI32.dll (00007FFF16330000), size: 176128 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\GDI32.dll', fileVersion: 10.0.26100.8328
+C:\Windows\System32\gdi32full.dll:gdi32full.dll (00007FFF139B0000), size: 1216512 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\gdi32full.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\msvcp_win.dll:msvcp_win.dll (00007FFF13BA0000), size: 667648 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\msvcp_win.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\ucrtbase.dll:ucrtbase.dll (00007FFF13C50000), size: 1359872 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\ucrtbase.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\IMM32.DLL:IMM32.DLL (00007FFF15610000), size: 200704 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\IMM32.DLL', fileVersion: 10.0.26100.9818
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\Unity.dll:Unity.dll (00007FFDEC120000), size: 92164096 (result: 0), SymType: 'PDB', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\Unity_x64.pdb', fileVersion: 6000.3.17.850
+C:\Windows\System32\CRYPT32.dll:CRYPT32.dll (00007FFF142B0000), size: 1564672 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\CRYPT32.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\ADVAPI32.dll:ADVAPI32.dll (00007FFF15540000), size: 770048 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\ADVAPI32.dll', fileVersion: 10.0.26100.10068
+C:\Windows\System32\msvcrt.dll:msvcrt.dll (00007FFF14520000), size: 692224 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\msvcrt.dll', fileVersion: 7.0.26100.10248
+C:\Windows\System32\sechost.dll:sechost.dll (00007FFF15DA0000), size: 688128 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\sechost.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\RPCRT4.dll:RPCRT4.dll (00007FFF15E50000), size: 1146880 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\RPCRT4.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\ole32.dll:ole32.dll (00007FFF159C0000), size: 1675264 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\ole32.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\combase.dll:combase.dll (00007FFF15F80000), size: 3821568 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\combase.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\SETUPAPI.dll:SETUPAPI.dll (00007FFF16360000), size: 4751360 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\SETUPAPI.dll', fileVersion: 10.0.26100.10068
+C:\Windows\System32\SHELL32.dll:SHELL32.dll (00007FFF14D50000), size: 8175616 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\SHELL32.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\SHLWAPI.dll:SHLWAPI.dll (00007FFF15C40000), size: 425984 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\SHLWAPI.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\WS2_32.dll:WS2_32.dll (00007FFF15650000), size: 524288 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\WS2_32.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\OLEAUT32.dll:OLEAUT32.dll (00007FFF158E0000), size: 892928 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\OLEAUT32.dll', fileVersion: 10.0.26100.9974
+C:\Windows\System32\WINTRUST.dll:WINTRUST.dll (00007FFF14440000), size: 536576 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\WINTRUST.dll', fileVersion: 10.0.26100.10248
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\libfbxsdk.dll:libfbxsdk.dll (00007FFE68DA0000), size: 8019968 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\libfbxsdk.dll', fileVersion: 2020.3.7.0
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\ispc_texcomp.dll:ispc_texcomp.dll (00007FFF0CFF0000), size: 1826816 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\ispc_texcomp.dll'
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\etccompress.dll:etccompress.dll (00007FFE8E940000), size: 5070848 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\etccompress.dll'
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\s3tcompress.dll:s3tcompress.dll (00007FFF0D470000), size: 180224 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\s3tcompress.dll'
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\WinPixEventRuntime.dll:WinPixEventRuntime.dll (00007FFF0F650000), size: 57344 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\WinPixEventRuntime.dll', fileVersion: 1.0.2403.8001
+C:\Windows\SYSTEM32\bcrypt.dll:bcrypt.dll (00007FFF13890000), size: 172032 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\bcrypt.dll', fileVersion: 10.0.26100.10248
+C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.10248_none_ea67dd6de0a52d58\COMCTL32.dll:COMCTL32.dll (00007FFEF7B50000), size: 2691072 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.10248_none_ea67dd6de0a52d58\COMCTL32.dll', fileVersion: 6.10.26100.10248
+C:\Windows\SYSTEM32\d3d11.dll:d3d11.dll (00007FFF0E8F0000), size: 2486272 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\d3d11.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\d3d12.dll:d3d12.dll (00007FFECBAB0000), size: 143360 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\d3d12.dll', fileVersion: 10.0.26100.10068
+C:\Windows\SYSTEM32\dwmapi.dll:dwmapi.dll (00007FFF101F0000), size: 188416 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\dwmapi.dll', fileVersion: 10.0.26100.10068
+C:\Windows\SYSTEM32\dxgi.dll:dxgi.dll (00007FFF10080000), size: 1318912 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\dxgi.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\HID.DLL:HID.DLL (00007FFF11C90000), size: 61440 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\HID.DLL', fileVersion: 10.0.26100.1150
+C:\Windows\SYSTEM32\IPHLPAPI.DLL:IPHLPAPI.DLL (00007FFF121D0000), size: 208896 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\IPHLPAPI.DLL', fileVersion: 10.0.26100.9818
+C:\Windows\SYSTEM32\OPENGL32.dll:OPENGL32.dll (00007FFEF8300000), size: 1097728 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\OPENGL32.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\WINHTTP.dll:WINHTTP.dll (00007FFF0BC60000), size: 1191936 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\WINHTTP.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\WINMM.dll:WINMM.dll (00007FFF10330000), size: 221184 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\WINMM.dll', fileVersion: 10.0.26100.10068
+C:\Windows\SYSTEM32\GLU32.dll:GLU32.dll (00007FFF0CDD0000), size: 229376 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\GLU32.dll', fileVersion: 10.0.26100.10068
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\umbraoptimizer64.dll:umbraoptimizer64.dll (00007FFEDA480000), size: 1187840 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\umbraoptimizer64.dll'
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\compress_bc7e.dll:compress_bc7e.dll (00007FFED9A80000), size: 1433600 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\compress_bc7e.dll'
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\FreeImage.dll:FreeImage.dll (0000000180000000), size: 5332992 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\FreeImage.dll', fileVersion: 3.18.0.0
+C:\Windows\SYSTEM32\VERSION.dll:VERSION.dll (00007FFF09050000), size: 45056 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\VERSION.dll', fileVersion: 10.0.26100.1150
+C:\Windows\SYSTEM32\WSOCK32.dll:WSOCK32.dll (00007FFEE3BD0000), size: 40960 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\WSOCK32.dll', fileVersion: 10.0.26100.1
+C:\Windows\SYSTEM32\MSVCP140.dll:MSVCP140.dll (00007FFEF3160000), size: 643072 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\MSVCP140.dll', fileVersion: 14.51.36247.0
+C:\Windows\SYSTEM32\VCRUNTIME140.dll:VCRUNTIME140.dll (00007FFEF30D0000), size: 180224 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\VCRUNTIME140.dll', fileVersion: 14.51.36247.0
+C:\Windows\SYSTEM32\VCRUNTIME140_1.dll:VCRUNTIME140_1.dll (00007FFEF3100000), size: 49152 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\VCRUNTIME140_1.dll', fileVersion: 14.51.36247.0
+C:\Windows\SYSTEM32\powrprof.dll:powrprof.dll (00007FFF124A0000), size: 385024 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\powrprof.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\dxcore.dll:dxcore.dll (00007FFF10D90000), size: 303104 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\dxcore.dll', fileVersion: 10.0.26100.10068
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\NativeProxyHelper.dll:NativeProxyHelper.dll (00007FFEBD890000), size: 1789952 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\NativeProxyHelper.dll'
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\SketchUpAPI.dll:SketchUpAPI.dll (00007FFE53420000), size: 8990720 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\SketchUpAPI.dll', fileVersion: 23.0.0.0
+C:\Windows\SYSTEM32\Secur32.dll:Secur32.dll (00007FFF0F7F0000), size: 53248 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\Secur32.dll', fileVersion: 10.0.26100.7705
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\SketchUpCommonPreferences.dll:SketchUpCommonPreferences.dll (00007FFF09870000), size: 499712 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\SketchUpCommonPreferences.dll', fileVersion: 23.0.0.0
+C:\Windows\SYSTEM32\SSPICLI.DLL:SSPICLI.DLL (00007FFF12A30000), size: 303104 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\SSPICLI.DLL', fileVersion: 10.0.26100.10248
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\OpenRL.dll:OpenRL.dll (000001B8BF300000), size: 12779520 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\OpenRL.dll', fileVersion: 1.5.0.2907
+C:\Windows\SYSTEM32\MSVCP100.dll:MSVCP100.dll (000000005E7E0000), size: 622592 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\MSVCP100.dll', fileVersion: 10.0.40219.325
+C:\Windows\SYSTEM32\MSVCR100.dll:MSVCR100.dll (000000005E700000), size: 860160 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\MSVCR100.dll', fileVersion: 10.0.40219.325
+C:\Windows\SYSTEM32\cfgmgr32.DLL:cfgmgr32.DLL (00007FFF13620000), size: 335872 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\cfgmgr32.DLL', fileVersion: 10.0.26100.10068
+C:\Windows\SYSTEM32\MSWSOCK.DLL:MSWSOCK.DLL (00007FFF12D30000), size: 438272 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\MSWSOCK.DLL', fileVersion: 10.0.26100.10068
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\embree.dll:embree.dll (00007FFE23890000), size: 16711680 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\embree.dll', fileVersion: 2.14.0.0
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\tbb.dll:tbb.dll (00007FFF0CD80000), size: 303104 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\tbb.dll', fileVersion: 2020.3.2022.1111
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\OpenRL_pthread.dll:OpenRL_pthread.dll (000001B8BDD00000), size: 61440 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\OpenRL_pthread.dll', fileVersion: 2.9.0.0
+C:\Windows\SYSTEM32\UMPDC.dll:UMPDC.dll (00007FFF12480000), size: 86016 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\UMPDC.dll', fileVersion: 10.0.26100.9818
+C:\Windows\SYSTEM32\MSASN1.dll:MSASN1.dll (00007FFF130A0000), size: 77824 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\MSASN1.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\bcryptprimitives.dll:bcryptprimitives.dll (00007FFF141C0000), size: 704512 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\bcryptprimitives.dll', fileVersion: 10.0.26100.10248
+C:\Windows\system32\apphelp.dll:apphelp.dll (00007FFF0F740000), size: 659456 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\apphelp.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\kernel.appcore.dll:kernel.appcore.dll (00007FFF12760000), size: 110592 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\kernel.appcore.dll', fileVersion: 10.0.26100.10248
+C:\Windows\system32\uxtheme.dll:uxtheme.dll (00007FFF0FF70000), size: 696320 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\uxtheme.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\windows.storage.dll:windows.storage.dll (00007FFF113C0000), size: 9191424 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\windows.storage.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\SHCORE.dll:SHCORE.dll (00007FFF14AE0000), size: 1015808 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\SHCORE.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\profapi.dll:profapi.dll (00007FFF138C0000), size: 167936 (result: 0), SymType: '-nosymbols-', PDB: 'C:\Windows\SYSTEM32\profapi.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\clbcatq.dll:clbcatq.dll (00007FFF15B60000), size: 716800 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\clbcatq.dll', fileVersion: 2001.12.10941.16384
+C:\Windows\SYSTEM32\CRYPTSP.dll:CRYPTSP.dll (00007FFF13020000), size: 110592 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\CRYPTSP.dll', fileVersion: 10.0.26100.10248
+C:\Windows\system32\wbem\wbemprox.dll:wbemprox.dll (00007FFF01DA0000), size: 73728 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\wbem\wbemprox.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\wbemcomn.dll:wbemcomn.dll (00007FFF01CF0000), size: 548864 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\wbemcomn.dll', fileVersion: 10.0.26100.9974
+C:\Windows\system32\rsaenh.dll:rsaenh.dll (00007FFF126C0000), size: 241664 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\rsaenh.dll', fileVersion: 10.0.26100.10248
+C:\Windows\system32\IconCodecService.dll:IconCodecService.dll (00007FFF0F6F0000), size: 45056 (result: 0), SymType: '-nosymbols-', PDB: 'C:\Windows\system32\IconCodecService.dll', fileVersion: 10.0.26100.1
+C:\Windows\SYSTEM32\WindowsCodecs.dll:WindowsCodecs.dll (00007FFF0DC20000), size: 2351104 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\WindowsCodecs.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\CRYPTBASE.dll:CRYPTBASE.dll (00007FFF13040000), size: 49152 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\CRYPTBASE.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\netprofm.dll:netprofm.dll (00007FFF0C820000), size: 450560 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\netprofm.dll', fileVersion: 10.0.26100.9818
+C:\Windows\System32\imagehlp.dll:imagehlp.dll (00007FFF14AA0000), size: 131072 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\imagehlp.dll', fileVersion: 10.0.26100.4202
+C:\Windows\System32\npmproxy.dll:npmproxy.dll (00007FFF0AF90000), size: 102400 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\npmproxy.dll', fileVersion: 10.0.26100.9711
+C:\Windows\system32\wbem\wbemsvc.dll:wbemsvc.dll (00007FFF08C60000), size: 86016 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\wbem\wbemsvc.dll', fileVersion: 10.0.26100.10248
+C:\Windows\system32\wbem\fastprox.dll:fastprox.dll (00007FFEFF8D0000), size: 1007616 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\wbem\fastprox.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\amsi.dll:amsi.dll (00007FFEFF6F0000), size: 118784 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\amsi.dll', fileVersion: 10.0.26100.9818
+C:\Windows\SYSTEM32\USERENV.dll:USERENV.dll (00007FFF12DD0000), size: 208896 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\USERENV.dll', fileVersion: 10.0.26100.10068
+C:\Program Files\McAfee\wps\1.40.161.1\mc-sec-plugin-x64.dll:mc-sec-plugin-x64.dll (00007FFEF9380000), size: 1196032 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\McAfee\wps\1.40.161.1\mc-sec-plugin-x64.dll', fileVersion: 1.140.263.0
+C:\Windows\SYSTEM32\gpapi.dll:gpapi.dll (00007FFF12DA0000), size: 151552 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\gpapi.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\cryptnet.dll:cryptnet.dll (00007FFF09010000), size: 241664 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\cryptnet.dll', fileVersion: 10.0.26100.9818
+C:\Windows\SYSTEM32\WINNSI.DLL:WINNSI.DLL (00007FFF10C40000), size: 57344 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\WINNSI.DLL', fileVersion: 10.0.26100.10248
+C:\Windows\System32\NSI.dll:NSI.dll (00007FFF158D0000), size: 40960 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\NSI.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\MSCTF.dll:MSCTF.dll (00007FFF14BE0000), size: 1429504 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\MSCTF.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\TextShaping.dll:TextShaping.dll (00007FFEEE550000), size: 1044480 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\TextShaping.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\Windows.Globalization.dll:Windows.Globalization.dll (00007FFEDC220000), size: 2342912 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\Windows.Globalization.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\globinputhost.dll:globinputhost.dll (00007FFEBDA50000), size: 208896 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\globinputhost.dll', fileVersion: 10.0.26100.9818
+C:\Windows\SYSTEM32\Bcp47Langs.dll:Bcp47Langs.dll (00007FFEDC6A0000), size: 385024 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\Bcp47Langs.dll', fileVersion: 10.0.26100.9818
+C:\Windows\SYSTEM32\NInput.dll:NInput.dll (00007FFEEA0B0000), size: 520192 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\NInput.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\textinputframework.dll:textinputframework.dll (00007FFF02C00000), size: 1331200 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\textinputframework.dll', fileVersion: 10.0.26100.10068
+C:\Windows\SYSTEM32\CoreMessaging.dll:CoreMessaging.dll (00007FFF0F2F0000), size: 1232896 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\CoreMessaging.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\CoreUIComponents.dll:CoreUIComponents.dll (00007FFF01250000), size: 3067904 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\CoreUIComponents.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\wintypes.dll:wintypes.dll (00007FFF0B010000), size: 1495040 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\wintypes.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\dhcpcsvc6.DLL:dhcpcsvc6.DLL (00007FFF0C1C0000), size: 118784 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\dhcpcsvc6.DLL', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\dhcpcsvc.DLL:dhcpcsvc.DLL (00007FFF0C110000), size: 151552 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\dhcpcsvc.DLL', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\DNSAPI.dll:DNSAPI.dll (00007FFF12210000), size: 1359872 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\DNSAPI.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\DSPARSE.dll:DSPARSE.dll (00007FFF12AC0000), size: 53248 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\DSPARSE.dll', fileVersion: 10.0.26100.10068
+C:\Windows\system32\napinsp.dll:napinsp.dll (00007FFED0790000), size: 98304 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\napinsp.dll', fileVersion: 10.0.26100.1150
+C:\Windows\System32\winrnr.dll:winrnr.dll (00007FFED0710000), size: 77824 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\winrnr.dll', fileVersion: 10.0.26100.9818
+C:\Windows\system32\nlansp_c.dll:nlansp_c.dll (00007FFED06E0000), size: 159744 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\nlansp_c.dll', fileVersion: 10.0.26100.9818
+C:\Windows\system32\wshbth.dll:wshbth.dll (00007FFEDC950000), size: 90112 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\wshbth.dll', fileVersion: 10.0.26100.9818
+C:\Windows\System32\fwpuclnt.dll:fwpuclnt.dll (00007FFF0C600000), size: 548864 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\fwpuclnt.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\rasadhlp.dll:rasadhlp.dll (00007FFF0B240000), size: 45056 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\rasadhlp.dll', fileVersion: 10.0.26100.9711
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\AMDUnityPlugin.DLL:AMDUnityPlugin.DLL (00007FFE52BB0000), size: 8843264 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\AMDUnityPlugin.DLL'
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\NVUnityPlugin.DLL:NVUnityPlugin.DLL (00007FFEB4080000), size: 1646592 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\NVUnityPlugin.DLL'
+C:\Windows\system32\explorerframe.dll:explorerframe.dll (00007FFEDEB70000), size: 3403776 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\explorerframe.dll', fileVersion: 10.0.26100.10248
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\Data\Tools\astcenc-avx2.dll:astcenc-avx2.dll (00007FFF04BE0000), size: 352256 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\Data\Tools\astcenc-avx2.dll'
+C:\Windows\SYSTEM32\mfplat.dll:mfplat.dll (00007FFF0B410000), size: 2277376 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\mfplat.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\RTWorkQ.DLL:RTWorkQ.DLL (00007FFF0B3D0000), size: 241664 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\RTWorkQ.DLL', fileVersion: 10.0.26100.8972
+C:\Windows\SYSTEM32\mfreadwrite.dll:mfreadwrite.dll (00007FFEEE430000), size: 868352 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\mfreadwrite.dll', fileVersion: 10.0.26100.10068
+C:\Windows\SYSTEM32\Mf.dll:Mf.dll (00007FFEEE370000), size: 655360 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\Mf.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\MFCORE.DLL:MFCORE.DLL (00007FFEEBEC0000), size: 4304896 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\MFCORE.DLL', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\CompPkgSup.DLL:CompPkgSup.DLL (00007FFF07BC0000), size: 217088 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\CompPkgSup.DLL', fileVersion: 10.0.26100.9818
+C:\Windows\System32\Windows.Media.dll:Windows.Media.dll (00007FFED9380000), size: 6922240 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\Windows.Media.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\Windows.ApplicationModel.dll:Windows.ApplicationModel.dll (00007FFF07820000), size: 880640 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\Windows.ApplicationModel.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\AppXDeploymentClient.dll:AppXDeploymentClient.dll (00007FFF0B250000), size: 1523712 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\AppXDeploymentClient.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\Windows.StateRepositoryPS.dll:Windows.StateRepositoryPS.dll (00007FFF0CE40000), size: 835584 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\Windows.StateRepositoryPS.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\windows.staterepositoryclient.dll:windows.staterepositoryclient.dll (00007FFF07900000), size: 290816 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\windows.staterepositoryclient.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\windows.staterepositorycore.dll:windows.staterepositorycore.dll (00007FFF0D610000), size: 118784 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\windows.staterepositorycore.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\MMDevApi.dll:MMDevApi.dll (00007FFF08670000), size: 630784 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\MMDevApi.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\DEVOBJ.dll:DEVOBJ.dll (00007FFF135E0000), size: 221184 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\DEVOBJ.dll', fileVersion: 10.0.26100.10068
+C:\Windows\SYSTEM32\AUDIOSES.DLL:AUDIOSES.DLL (00007FFF079D0000), size: 1785856 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\AUDIOSES.DLL', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\resourcepolicyclient.dll:resourcepolicyclient.dll (00007FFF11050000), size: 81920 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\resourcepolicyclient.dll', fileVersion: 10.0.26100.9974
+C:\Windows\SYSTEM32\directxdatabasehelper.dll:directxdatabasehelper.dll (00007FFF0C8E0000), size: 393216 (result: 0), SymType: '-nosymbols-', PDB: 'C:\Windows\SYSTEM32\directxdatabasehelper.dll', fileVersion: 10.0.26100.10248
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\D3D12\D3D12Core.dll:D3D12Core.dll (00007FFE8FE00000), size: 4780032 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\D3D12\D3D12Core.dll', fileVersion: 1.618.1.0
+C:\Windows\SYSTEM32\wldp.dll:wldp.dll (00007FFF13120000), size: 454656 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\wldp.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\drvstore.dll:drvstore.dll (00007FFF0AB50000), size: 1548288 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\drvstore.dll', fileVersion: 10.0.26100.10248
+C:\Windows\system32\nvspcap64.dll:nvspcap64.dll (00007FFE82C10000), size: 1339392 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\nvspcap64.dll', fileVersion: 11.0.5.238
+C:\Windows\SYSTEM32\ntmarta.dll:ntmarta.dll (00007FFF128B0000), size: 221184 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\ntmarta.dll', fileVersion: 10.0.26100.7019
+C:\Windows\System32\DriverStore\FileRepository\nvam.inf_amd64_d76542f06f8c8565\nvppex.dll:nvppex.dll (00007FFE82A50000), size: 1798144 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\DriverStore\FileRepository\nvam.inf_amd64_d76542f06f8c8565\nvppex.dll', fileVersion: 32.0.15.9191
+C:\Windows\SYSTEM32\D3DSCache.dll:D3DSCache.dll (00007FFE5F7D0000), size: 929792 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\D3DSCache.dll', fileVersion: 10.0.26100.10068
+C:\Windows\System32\DriverStore\FileRepository\nvam.inf_amd64_d76542f06f8c8565\nvldumdx.dll:nvldumdx.dll (00007FFEA55B0000), size: 802816 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\DriverStore\FileRepository\nvam.inf_amd64_d76542f06f8c8565\nvldumdx.dll', fileVersion: 32.0.15.9191
+C:\Windows\System32\DriverStore\FileRepository\nvam.inf_amd64_d76542f06f8c8565\nvgpucomp64.dll:nvgpucomp64.dll (00007FFE18BE0000), size: 80736256 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\DriverStore\FileRepository\nvam.inf_amd64_d76542f06f8c8565\nvgpucomp64.dll', fileVersion: 32.0.15.9191
+C:\Windows\System32\DriverStore\FileRepository\nvam.inf_amd64_d76542f06f8c8565\Display.NvContainer\NvMessageBus.dll:NvMessageBus.dll (00007FFF02240000), size: 3551232 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\DriverStore\FileRepository\nvam.inf_amd64_d76542f06f8c8565\Display.NvContainer\NvMessageBus.dll', fileVersion: 3.15.3538.9611
+C:\Windows\System32\DriverStore\FileRepository\nvam.inf_amd64_d76542f06f8c8565\NvMemMapStoragex.dll:NvMemMapStoragex.dll (00007FFEA4F30000), size: 1245184 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\DriverStore\FileRepository\nvam.inf_amd64_d76542f06f8c8565\NvMemMapStoragex.dll'
+C:\Windows\System32\DriverStore\FileRepository\nvam.inf_amd64_d76542f06f8c8565\nvwgf2umx.dll:nvwgf2umx.dll (00007FFDD2AB0000), size: 84860928 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\DriverStore\FileRepository\nvam.inf_amd64_d76542f06f8c8565\nvwgf2umx.dll', fileVersion: 32.0.15.9191
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\DirectML.dll:DirectML.dll (00007FFE20790000), size: 14061568 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\DirectML.dll', fileVersion: 1.13.1.0
+C:\Windows\SYSTEM32\d3d11on12.dll:d3d11on12.dll (00007FFF03B50000), size: 688128 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\d3d11on12.dll', fileVersion: 10.0.26100.10068
+C:\Windows\SYSTEM32\opencl.dll:opencl.dll (00007FFF03850000), size: 483328 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\opencl.dll', fileVersion: 3.0.6.0
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\radeonrays.dll:radeonrays.dll (00007FFF09810000), size: 344064 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\radeonrays.dll'
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\Data\MonoBleedingEdge\EmbedRuntime\mono-2.0-bdwgc.dll:mono-2.0-bdwgc.dll (00007FFE1FD40000), size: 10756096 (result: 0), SymType: 'PDB', PDB: 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\mono-2.0-bdwgc.pdb'
+C:\Windows\SYSTEM32\PROPSYS.dll:PROPSYS.dll (00007FFF0D640000), size: 1007616 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\PROPSYS.dll', fileVersion: 7.0.26100.10248
+C:\Windows\System32\Windows.System.Launcher.dll:Windows.System.Launcher.dll (00007FFEE1370000), size: 1576960 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\Windows.System.Launcher.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\thumbcache.dll:thumbcache.dll (00007FFECA4F0000), size: 552960 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\thumbcache.dll', fileVersion: 10.0.26100.10248
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\PackageCache\com.unity.burst@6bb9aca3ef38\.Runtime\MonoDebuggerHandling.dll:MonoDebuggerHandling.dll (00007FFF0D240000), size: 368640 (result: 0), SymType: '-exported-', PDB: 'C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\PackageCache\com.unity.burst@6bb9aca3ef38\.Runtime\MonoDebuggerHandling.dll'
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Core\Platform\Windows\Plugins\x64\AppUINativePlugin.dll:AppUINativePlugin.dll (00007FFF0D540000), size: 61440 (result: 0), SymType: '-exported-', PDB: 'C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Core\Platform\Windows\Plugins\x64\AppUINativePlugin.dll'
+C:\Windows\System32\Windows.UI.dll:Windows.UI.dll (00007FFF03260000), size: 1417216 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\Windows.UI.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\Windows.UI.Immersive.dll:Windows.UI.Immersive.dll (00007FFEDCAE0000), size: 1384448 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\Windows.UI.Immersive.dll', fileVersion: 10.0.26100.10248
+C:\Windows\System32\twinapi.appcore.dll:twinapi.appcore.dll (00007FFF0A220000), size: 2424832 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\twinapi.appcore.dll', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\dbghelp.dll:dbghelp.dll (00007FFF10800000), size: 2408448 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\dbghelp.dll', fileVersion: 10.0.26100.9818
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\PackageCache\com.unity.burst@6bb9aca3ef38\.Runtime\burst-llvm-19.dll:burst-llvm-19.dll (00007FFDBBE70000), size: 59863040 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\cfa7e483f07f6e74ab7e4c4006492c94.dll:cfa7e483f07f6e74ab7e4c4006492c94.dll (00007FFF0D4A0000), size: 20480 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\553a8442e00a4d8afaa68be506fa614c.dll:553a8442e00a4d8afaa68be506fa614c.dll (00007FFF0D2F0000), size: 20480 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\4c9101fe0e1494d65366602b0d282499.dll:4c9101fe0e1494d65366602b0d282499.dll (00007FFF0D2E0000), size: 20480 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\46023323078128b7862c64e1c184e4c3.dll:46023323078128b7862c64e1c184e4c3.dll (00007FFF0D220000), size: 24576 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\039ed1758e7dba1bc2824ba7319ccbc2.dll:039ed1758e7dba1bc2824ba7319ccbc2.dll (00007FFF0D200000), size: 49152 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\69248dd6b3cd080baff66a2341fb5812.dll:69248dd6b3cd080baff66a2341fb5812.dll (00007FFF0D1F0000), size: 20480 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\7955e445d2e699839ddf1699f47b0b5d.dll:7955e445d2e699839ddf1699f47b0b5d.dll (00007FFF0D1E0000), size: 32768 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\2279c2b04570d5386a19ab2bb30a59a9.dll:2279c2b04570d5386a19ab2bb30a59a9.dll (00007FFF0CFE0000), size: 40960 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\142b6355b31583aabafac9582458bbbe.dll:142b6355b31583aabafac9582458bbbe.dll (00007FFF0CD10000), size: 32768 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\0e3b1982c76400c9d0e9b3654e652672.dll:0e3b1982c76400c9d0e9b3654e652672.dll (00007FFF0CD00000), size: 49152 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\0a64f803f2b1c721c8bbee5eabaeafd5.dll:0a64f803f2b1c721c8bbee5eabaeafd5.dll (00007FFF0CCF0000), size: 53248 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\2c4e7bf7e95b2536f694d5ae368b9312.dll:2c4e7bf7e95b2536f694d5ae368b9312.dll (00007FFF0CCE0000), size: 57344 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\53ab8e7f34da7a93946fef30f658a090.dll:53ab8e7f34da7a93946fef30f658a090.dll (00007FFF09EA0000), size: 69632 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\8c0ff863369724bf68fe945d85d3ace3.dll:8c0ff863369724bf68fe945d85d3ace3.dll (00007FFF09B30000), size: 53248 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\5717c75ec8117faa86bfd12e0d49c467.dll:5717c75ec8117faa86bfd12e0d49c467.dll (00007FFF09B20000), size: 53248 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\51f07b81a9c06efcea11b08c896ebbdd.dll:51f07b81a9c06efcea11b08c896ebbdd.dll (00007FFF097F0000), size: 110592 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\257efe3bd23366e00b5e29c00399b2a8.dll:257efe3bd23366e00b5e29c00399b2a8.dll (00007FFF04BB0000), size: 159744 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\85082484bfdb1b4cdf428f145245f545.dll:85082484bfdb1b4cdf428f145245f545.dll (00007FFF04690000), size: 139264 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\4e7fc1689924b02caf77a1dd05885750.dll:4e7fc1689924b02caf77a1dd05885750.dll (00007FFF042C0000), size: 147456 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\1ff971529ec28091a9f80e90358305dc.dll:1ff971529ec28091a9f80e90358305dc.dll (00007FFF03A80000), size: 249856 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\96587e66423a4cbb7e715b002506da02.dll:96587e66423a4cbb7e715b002506da02.dll (00007FFF03810000), size: 221184 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\be461f2996cc4908d5f1d88f433c5868.dll:be461f2996cc4908d5f1d88f433c5868.dll (00007FFF03200000), size: 172032 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\SYSTEM32\policymanager.dll:policymanager.dll (00007FFF0EDA0000), size: 741376 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.26100.10068
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\a0f30ec1517941756c721f872f87965c.dll:a0f30ec1517941756c721f872f87965c.dll (00007FFF02D80000), size: 212992 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\1e4f575951afc372d74abe14f3c2efbb.dll:1e4f575951afc372d74abe14f3c2efbb.dll (00007FFEF0CC0000), size: 376832 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\0c26786fed80607ed317edc19680a7a6.dll:0c26786fed80607ed317edc19680a7a6.dll (00007FFEDFEC0000), size: 438272 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\2383e489f25b0c96a98807d33a79adda.dll:2383e489f25b0c96a98807d33a79adda.dll (00007FFEDA8D0000), size: 409600 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\d46d56ce1f1e0877545354450461ed92.dll:d46d56ce1f1e0877545354450461ed92.dll (00007FFEDA850000), size: 503808 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\SYSTEM32\dbgcore.DLL:dbgcore.DLL (00007FFF0CF80000), size: 241664 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.26100.9818
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\eeea58dfd7383c6e55574642b786e058.dll:eeea58dfd7383c6e55574642b786e058.dll (00007FFED8E60000), size: 503808 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\b97aa77be9c39d5cf1aff16a9ead73f7.dll:b97aa77be9c39d5cf1aff16a9ead73f7.dll (00007FFECEF10000), size: 602112 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\ab2486d36d8c7a0d68a14b84c776e97a.dll:ab2486d36d8c7a0d68a14b84c776e97a.dll (00007FFEDEFC0000), size: 270336 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\BurstCache\JIT\093173c3c77433ab2b21402ee245d378.dll:093173c3c77433ab2b21402ee245d378.dll (00007FFEC08E0000), size: 774144 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\PackageCache\com.unity.services.vivox@c9029deeec82\Plugins\x86_64\VivoxNative.dll:VivoxNative.dll (00007FFED8DA0000), size: 757760 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Library\PackageCache\com.unity.services.vivox@c9029deeec82\Plugins\x86_64\vivoxsdk.dll:vivoxsdk.dll (00007FFE1ED10000), size: 16936960 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 5.28.0.34030
+C:\Windows\SYSTEM32\SensApi.dll:SensApi.dll (00007FFF0D350000), size: 45056 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.26100.1
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Assets\NiceVibrations\Plugins\Windows\x64\nice_vibrations_editor_plugin.dll:nice_vibrations_editor_plugin.dll (00007FFF058C0000), size: 339968 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\System32\mfmp4srcsnk.dll:mfmp4srcsnk.dll (00007FFE5F080000), size: 2445312 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\capauthz.dll:capauthz.dll (00007FFF07960000), size: 413696 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.26100.10248
+C:\Windows\System32\msmpeg2vdec.dll:msmpeg2vdec.dll (00007FFE313E0000), size: 2494464 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.26100.10248
+C:\Windows\System32\mfperfhelper.dll:mfperfhelper.dll (00007FFE73A30000), size: 1245184 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.26100.1150
+C:\Windows\System32\msvproc.dll:msvproc.dll (00007FFED0AE0000), size: 1617920 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.26100.10248
+C:\Windows\System32\colorcnv.dll:colorcnv.dll (00007FFF046F0000), size: 278528 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.26100.9818
+C:\Windows\System32\msdmo.dll:msdmo.dll (00007FFEEE350000), size: 57344 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.26100.1150
+C:\Windows\System32\MSAudDecMFT.dll:MSAudDecMFT.dll (00007FFEBD790000), size: 991232 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.26100.10068
+C:\Windows\System32\mfh264enc.dll:mfh264enc.dll (00007FFE76E10000), size: 741376 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.26100.9818
+C:\Windows\System32\mfAACEnc.dll:mfAACEnc.dll (00007FFE76980000), size: 1634304 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.26100.9818
+C:\Windows\system32\dataexchange.dll:dataexchange.dll (00007FFEE5BA0000), size: 372736 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.26100.10248
+C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_f0d92eb9246e18de\igd10iumd64.dll:igd10iumd64.dll (00007FFF00A90000), size: 5353472 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 32.0.101.7088
+C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_f0d92eb9246e18de\igd10um64xe.DLL:igd10um64xe.DLL (00007FFEFFC20000), size: 13045760 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 32.0.101.7088
+C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_f0d92eb9246e18de\IntelControlLib.dll:IntelControlLib.dll (00007FFEFF820000), size: 720896 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 1.2.269.269
+C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_f0d92eb9246e18de\igdgmm2_64.dll:igdgmm2_64.dll (00007FFF08C80000), size: 339968 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 32.0.101.7088
+C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_f0d92eb9246e18de\igdgmm64.dll:igdgmm64.dll (00007FFEFF2A0000), size: 4505600 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 32.0.101.7088
+C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_f0d92eb9246e18de\igc64.dll:igc64.dll (00007FFEF9FE0000), size: 86720512 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 32.0.101.7088
+C:\Windows\SYSTEM32\dcomp.dll:dcomp.dll (00007FFF0EB60000), size: 2310144 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\Microsoft.Internal.WarpPal.dll:Microsoft.Internal.WarpPal.dll (00007FFF0DC00000), size: 106496 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\System32\Windows.Gaming.Input.dll:Windows.Gaming.Input.dll (00007FFEF9750000), size: 892928 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.26100.10068
+C:\Windows\SYSTEM32\inputhost.dll:inputhost.dll (00007FFF01F30000), size: 2113536 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.26100.10248
+C:\Windows\SYSTEM32\dxilconv.dll:dxilconv.dll (00007FFEB3670000), size: 1458176 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 101.9.2602.1360
+C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Assets\Plugins\FMOD\platforms\win\lib\x86_64\fmodstudioL.dll:fmodstudioL.dll (00007FFE2F240000), size: 4661248 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 0.2.3.13
+
+========== OUTPUTTING STACK TRACE ==================
+
+0x00007FFF13E756CA (KERNELBASE) RaiseException
+0x00007FFDED75BAA6 (Unity) LaunchBugReporter
+0x00007FFDED8C809F (Unity) EditorMonoConsole::LogToConsoleImplementation
+0x00007FFDED8C8BC0 (Unity) EditorMonoConsole::LogToConsoleImplementation
+0x00007FFDEC886A3D (Unity) DebugStringToFilePostprocessedStacktrace
+0x00007FFDEC885DB9 (Unity) DebugStringToFile
+0x00007FFDEE0F3C49 (Unity) MemoryManager::OutOfMemoryError
+0x00007FFDEE0EC6F8 (Unity) MemoryManager::Allocate
+0x00007FFDEE0F57FB (Unity) MemoryManager::ReallocateFallbackToAllocateDeallocate
+0x00007FFDEE0F56D4 (Unity) MemoryManager::Reallocate
+0x00007FFDEE0F8F0F (Unity) realloc_internal
+0x00007FFDEC23334A (Unity) core::vector<char,core::allocator<char,0> >::reserve_impl
+0x00007FFDEC23249A (Unity) core::vector<unsigned char,core::allocator<unsigned char,0> >::assign
+0x00007FFDEF01A5F3 (Unity) GlobalResolverCacheTxn::FindAssetCachedInfo
+0x00007FFDEF079F2D (Unity) GetAssetCachedInfoV2
+0x00007FFDEF01A047 (Unity) AssetDatabasePropertyV2::FetchAssetMetaInfo
+0x00007FFDEF0197F7 (Unity) AssetDatabasePropertyV2::DoNext_Internal
+0x00007FFDEF01E720 (Unity) AssetDatabasePropertyV2::Next
+0x00007FFDED3AA545 (Unity) HierarchyIterator_CUSTOM_Next_internal
+0x000001BBA5C61228 (Mono JIT Code) (wrapper managed-to-native) UnityEditor.HierarchyIterator:Next_internal_Injected (intptr,UnityEngine.Bindings.ManagedSpanWrapper&,bool)
+0x000001BBA5C6112B (Mono JIT Code) UnityEditor.HierarchyIterator:Next_internal (UnityEngine.EntityId[],bool)
+0x000001BBA5C60F93 (Mono JIT Code) UnityEditor.HierarchyIterator:Next (UnityEngine.EntityId[])
+0x000001BBA42BF7DB (Mono JIT Code) UnityEditor.AssetDatabase/<FindEverywhere>d__43`1<T_REF>:MoveNext ()
+0x000001BB8FDA03AE (Mono JIT Code) UnityEditor.AssetDatabase/<FindAllAssets>d__40:MoveNext ()
+0x000001BB8FDA00AD (Mono JIT Code) System.Linq.Enumerable/SelectEnumerableIterator`2<TSource_REF, TResult_REF>:MoveNext ()
+0x000001BB603DDBDA (Mono JIT Code) System.Linq.Set`1<TElement_REF>:UnionWith (System.Collections.Generic.IEnumerable`1<TElement_REF>)
+0x000001BB603DDADB (Mono JIT Code) System.Linq.Enumerable/DistinctIterator`1<TSource_REF>:FillSet ()
+0x000001BB603DD9CB (Mono JIT Code) System.Linq.Enumerable/DistinctIterator`1<TSource_REF>:ToArray ()
+0x000001BB0011AAC7 (Mono JIT Code) System.Linq.Enumerable:ToArray<TSource_REF> (System.Collections.Generic.IEnumerable`1<TSource_REF>)
+0x000001BB8FD9FB83 (Mono JIT Code) UnityEditor.AssetDatabase:FindAssets (UnityEditor.SearchFilter)
+0x000001BB8FD9D953 (Mono JIT Code) UnityEditor.AssetDatabase:FindAssets (string,string[])
+0x000001BBA4AA0C8B (Mono JIT Code) UnityEditor.AssetDatabase:FindAssets (string)
+0x000001BF1FA18E5B (Mono JIT Code) [C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Assets\_Scripts\Editor\Diagnostics\TestPurposePicker.cs:88] CosmicShore.Editor.TestPurposePicker:Profile (CosmicShore.Editor.TestPurpose) 
+0x000001BF1FA18CB3 (Mono JIT Code) [C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Assets\_Scripts\Editor\Diagnostics\TestPurposePicker.cs:82] CosmicShore.Editor.TestPurposePicker:get_BadgeLine () 
+0x000001BF1FA13693 (Mono JIT Code) [C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Assets\_Scripts\Editor\Diagnostics\BugHuntPerfBadge.cs:276] CosmicShore.Editor.BugHuntPerfBadge:DrawCard (single,single) 
+0x000001BF1FA1260B (Mono JIT Code) [C:\Users\eaash\OneDrive\Documents\GitHub\Cosmic-Shore\Assets\_Scripts\Editor\Diagnostics\BugHuntPerfBadge.cs:223] CosmicShore.Editor.BugHuntPerfBadge:OnSceneGui (UnityEditor.SceneView) 
+0x000001BB5A5BF08D (Mono JIT Code) (wrapper delegate-invoke) System.Action`1<T_REF>:invoke_void_T (T_REF)
+0x000001BF1FA11D5F (Mono JIT Code) UnityEditor.SceneView:CallOnSceneGUI ()
+0x000001BF1FA107B3 (Mono JIT Code) UnityEditor.SceneView:HandleSelectionAndOnSceneGUI ()
+0x000001BF16B6E65B (Mono JIT Code) UnityEditor.SceneView:DoOnGUI ()
+0x000001BF16B6CADB (Mono JIT Code) UnityEditor.SceneView:OnSceneGUI ()
+0x000001BF13B6165F (Mono JIT Code) UnityEngine.UIElements.IMGUIContainer:DoOnGUI (UnityEngine.Event,UnityEngine.Matrix4x4,UnityEngine.Rect,bool,UnityEngine.Rect,System.Action,bool)
+0x000001BF13B6043B (Mono JIT Code) UnityEngine.UIElements.IMGUIContainer:HandleIMGUIEvent (UnityEngine.Event,UnityEngine.Matrix4x4,UnityEngine.Rect,System.Action,bool)
+0x000001BF13B5DE33 (Mono JIT Code) UnityEngine.UIElements.IMGUIContainer:DoIMGUIRepaint ()
+0x000001BF13B5C414 (Mono JIT Code) UnityEngine.UIElements.UIR.RenderChainCommand:ExecuteNonDrawMesh (UnityEngine.UIElements.UIR.DrawParams,single,System.Exception&)
+0x000001BF13B590AB (Mono JIT Code) UnityEngine.UIElements.UIR.UIRenderDevice:EvaluateChain (UnityEngine.UIElements.UIR.RenderChainCommand,UnityEngine.Material,UnityEngine.Texture,UnityEngine.Texture,System.Nullable`1<UnityEngine.Rect>,single,bool,UnityEngine.UIElements.TextureSlotCount,bool,System.Exception&)
+0x000001BF13B56CC3 (Mono JIT Code) UnityEngine.UIElements.UIR.RenderTreeManager:RenderSingleTree (UnityEngine.UIElements.UIR.RenderTree,UnityEngine.RenderTexture,UnityEngine.RectInt,UnityEngine.Rect)
+0x000001BF13B55C6B (Mono JIT Code) UnityEngine.UIElements.UIR.RenderTreeManager:RenderRootTree ()
+0x000001BF13B5599B (Mono JIT Code) UnityEngine.UIElements.UIRRepaintUpdater:Render ()
+0x000001BF13B55916 (Mono JIT Code) UnityEngine.UIElements.BaseVisualElementPanel:Render ()
+0x000001BF13B5579B (Mono JIT Code) UnityEngine.UIElements.Panel:Render ()
+0x000001BF1E05ED33 (Mono JIT Code) UnityEngine.UIElements.UIElementsUtility:DoDispatch (UnityEngine.UIElements.BaseVisualElementPanel)
+0x000001BF1E05EACB (Mono JIT Code) UnityEngine.UIElements.UIElementsUtility:UnityEngine.UIElements.IUIElementsUtility.ProcessEvent (int,intptr,bool&)
+0x000001BF1E05E80F (Mono JIT Code) UnityEngine.UIElements.UIEventRegistration:ProcessEvent (int,intptr)
+0x000001BF1E05E72B (Mono JIT Code) UnityEngine.UIElements.UIEventRegistration/<>c:<.cctor>b__1_2 (int,intptr)
+0x000001BF1E05DEDA (Mono JIT Code) UnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)
+0x000001BF1E05E006 (Mono JIT Code) (wrapper runtime-invoke) <Module>:runtime_invoke_void_int_intptr_intptr& (object,intptr,intptr,intptr)
+0x00007FFE1FFC6C0E (mono-2.0-bdwgc) [C:\build\output\Unity-Technologies\mono\mono\mini\mini-runtime.c:3445] mono_jit_runtime_invoke 
+0x00007FFE1FF08984 (mono-2.0-bdwgc) [C:\build\output\Unity-Technologies\mono\mono\metadata\object.c:3068] do_runtime_invoke 
+0x00007FFE1FF08A70 (mono-2.0-bdwgc) [C:\build\output\Unity-Technologies\mono\mono\metadata\object.c:3115] mono_runtime_invoke 
+0x00007FFDED10FDD4 (Unity) scripting_method_invoke
+0x00007FFDED116C93 (Unity) ScriptingInvocation::Invoke
+0x00007FFDED112235 (Unity) ScriptingInvocation::Invoke<void>
+0x00007FFDEE0A69DD (Unity) Scripting::UnityEngine::GUIUtilityProxy::ProcessEvent
+0x00007FFDEDE672F4 (Unity) GUIView::ProcessRetainedMode
+0x00007FFDED769E79 (Unity) GUIView::OnInputEvent
+0x00007FFDEDE67223 (Unity) GUIView::ProcessInputEventFromAPI
+0x00007FFDEDE670B1 (Unity) GUIView::ProcessInputEvent
+0x00007FFDED765CB1 (Unity) GUIView::DoPaint
+0x00007FFDEDE5E5FA (Unity) NativeWindowManager::ExecuteRepaintOnViews
+0x00007FFDED94CA93 (Unity) PlayerLoopController::InternalUpdateScene
+0x00007FFDED94E78F (Unity) PlayerLoopController::UpdateSceneIfNeededFromMainLoop
+0x00007FFDED94866D (Unity) Application::TickTimer
+0x00007FFDED729F7C (Unity) MainMessageLoop
+0x00007FFDED731A12 (Unity) UnityMain
+0x00007FF69B8C2F2A (Unity) __scrt_common_main_seh
+0x00007FFF145FDDA7 (KERNEL32) BaseThreadInitThunk
+0x00007FFF168F9C6C (ntdll) RtlUserThreadStart
+
+========== END OF STACKTRACE ===========
+
+A crash has been intercepted by the crash handler. For call stack and other details, see the latest crash report generated in:
+ * C:/Users/eaash/AppData/Local/Temp/Unity/Editor/Crashes
+[INFO ] [relay] log Client disconnected - blocking and caching for recovery
+[WARN ] [relay] connection.lost clientId=null
+[WARN ] [relay] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[INFO ] [relay] log Auto-shutdown timer started due to client disconnection
+[INFO ] [relay] log Auto-shutdown timer fired after 180s inactivity, shutting down: Dedicated client disconnected
+[INFO ] [relay] log Shutdown: Initiating graceful shutdown: Dedicated client disconnected
+
