@@ -65,6 +65,16 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Pod Hunt AI search (`claude/ai-train-podhunt-1227`, 2026-12-27, Yash) — NOT FLOWN, NOTHING TUNED
+
+`podhunt_search.py` and the `--difficulty` option of `podhunt_judge.py` are new; `PodHuntSettings.asset` is unchanged.
+Two headless matches were started (shipped ladder, Legendary, I1 and I2, seed 1) and neither reached the match: the
+Amoebius player ran out of memory or stalled loading `Menu_Main` on a 16 GB machine (PODHUNT.md, "AI (step 3)").
+- [ ] On a 32 GB machine, fly the baseline with the commands in PODHUNT.md and check that a match row shows blasts,
+      petals and a time to win.
+- [ ] In Unity: Pod Hunt, Orcas 2v2 with AI seats at Legendary, I1 and I4: the AI helms hunt and score (the shipped
+      ladder has never been measured).
+
 ### 🔴 Five vessels on PC: the hand flight the per-vessel sections leave out (`Ys-work`, 2026-12-27, Yash) — NOT FLOWN
 
 Hand checks only, no code. They sit beside the Squirrel, Dolphin, Manta, Stoat and Scarab sections of the same day.

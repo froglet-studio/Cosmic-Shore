@@ -45,6 +45,61 @@ human weighted by `aiHumanFocus`), swung 35 degrees to one side, at the rung's `
 under `aiRefuelBelowMissiles` it flies to the nearest omni crystal instead. Its ladders key on the seat's AI
 difficulty, never the intensity.
 
+## AI (step 3), 2026-12-27: the search is built, no match was flown
+
+Elemental loop step 3 for the Orca's Charge (AI plan step `charge-arcade`), in Yash's session, on a hard clock
+(about 40 minutes). Mode settings only: no Orca file is read or changed by the search. **Nothing was written into
+`PodHuntSettings.asset`: the shipped ladder stands, untested.** No match finished, so there is no shipped-against-winner
+table, and step 3 is not marked `built`.
+
+**The judge.** Amoebius headless, the race judge's combat path (`"mode": "PodHunt"`), four Orcas 2v2 (Jade against
+Ruby), every seat the mode's own helm at one AI level. `podhunt_judge.py` now passes the AI level (`--difficulty`,
+`"difficulty"` in the spec, as `sentry_judge.py` does; the default is still Legendary).
+`Tools/Compute/evaluators/podhunt_search.py` (new, in the shape of `sentry_search.py`) scores one set of genes on
+I1-I4 at once: blasts (CombatPoints) a seat a minute, fitness = the mean over the rungs + half the worst rung; it also
+logs petals taken a seat a minute (SILENCE.md section 6) and the time to win. A ladder gene (`aiRetargetSeconds`,
+`aiScanRange`, `aiStandoff`, `aiLeadSeconds`) is written to all four indices in memory; `aiRefuelBelowMissiles`,
+`aiShelfLoopRadius` and `aiShelfLoopPoints` are scalars; `aiHumanFocus` is left alone. `{}` is the shipped asset. Every
+match is appended to the log as it lands.
+
+**What ran** (a 4-core, 16 GB cloud machine, one player process at a time, engine built from this branch):
+
+| Run | Rung | Seed | Result | Wall |
+|---|---|---|---|---|
+| shipped, Legendary | I1 | 1 | no result: `OutOfMemoryException` in `SceneInstantiator` while loading `Menu_Main`; the judge then waited its 300 s of game time for a menu (582 s wall) and the process hit the 600 s limit | 600 s |
+| shipped, Legendary | I2 | 1 | no result: the process held 10.6 GB, never got past `Authentication` to `Menu_Main` in 600 s | 600 s |
+
+Matches flown to an end: **0**. Candidates scored: **0**. The player builds in under a minute; it is the menu load that
+does not fit this machine (the process alone takes 10.6 GB of the 16 GB, with no swap).
+
+**Two candidates worth flying first, from reading `OrcaArcadeHelm`** (not measured):
+
+- `aiScanRange` 2000: with no rival inside the scan range `StandOff` steers to the centre and the hull hunts nobody,
+  so a longer range at I3-I4 (bigger cells) should keep the helm on a rival.
+- `aiStandoff` 120 (shipped Legendary 170): the helm circles its rival at this range, swung 35 degrees; closer is a
+  shorter missile flight. The Raid goal uses half of it, so watch that too.
+
+**To continue on a machine with 32 GB or more** (the search starts from the shipped numbers):
+
+```
+export DOTNET_ROOT=$HOME/.dotnet10 PATH=$HOME/.dotnet10:$PATH REGATTA_JUDGE_BIN=/tmp/judge-bin REGATTA_JUDGE_WORKERS=1
+echo '[{}, {"aiScanRange": 2000}, {"aiStandoff": 120}, {"aiScanRange": 2000, "aiStandoff": 120}]' > c.json
+python3 Tools/Compute/evaluators/podhunt_search.py --candidates c.json --log s.jsonl --seeds 1,2 --limit 300
+python3 Tools/Compute/evaluators/podhunt_search.py --walk 12 --log s.jsonl --seeds 1,2 --limit 300
+python3 Tools/Compute/evaluators/podhunt_search.py --report s.jsonl
+```
+
+**Not done**
+
+- The baseline (shipped ladder, Legendary, I1-I4), the search, the confirm on fresh seeds and the negative control:
+  none ran to a result.
+- `podhunt_search.py` has not scored a finished match: its match rows, fitness and report were exercised only on
+  "no-result" rows. Read the first real row before trusting the table.
+- Whether the levels order Easy < Medium < Hard < Legendary is not measured.
+- The out-of-memory failure in `SceneInstantiator` on `Menu_Main` is not diagnosed (one run threw it, the next did not
+  and stalled instead).
+- Not flown in Unity.
+
 ## Platform changes (all additive)
 
 - `GameModes.PodHunt = 99` and `GameToastSituation.PodHuntHint = 174`, the ids the game kit roster reserved;
