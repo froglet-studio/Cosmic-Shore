@@ -870,6 +870,26 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Tether | stars and somebody in a space suit | Star, one in 4 an Astronaut |
 | Broomcupboard | ash and broomsticks | Ash, one in 4 a Broomstick |
 | Catflap | feathers and cats | Feather, one in 4 a Cat |
+| Chimneys | snow and cottages | Snowflake, one in 4 a Cottage |
+| Highfive | confetti and hands | Confetti, one in 3 a Hand |
+| Digdeep | broken bits and pickaxes | Sherd, one in 4 a Pickaxe |
+| Nightshift | dust and miners' hats | Dust, one in 4 a Hardhat |
+| Cartload | shavings and cartwheels | Shaving, one in 4 a Cartwheel |
+| Milking | petals and cows | Petal, one in 4 a Cow |
+| Billygoat | splinters and goats | Splinter, one in 4 a Goat |
+| Afterdark | leaves and foxes | Leaf, one in 4 a Fox |
+| Sty | drops and pigs | Drop, one in 4 a Pig |
+| Thereshe | bubbles and whales | Bubbles, one in 4 a Whale |
+| Smile | bubbles and crocodiles | Bubbles, one in 4 a Crocodile |
+| Saltroad | sand and camels | Grain, one in 4 a Camel |
+| Downhillfast | leaves and bicycles | Leaf, one in 4 a Bicycle |
+| Threeatonce | rain and buses | Rain, one in 4 a Bus |
+| Ballgown | feathers and frocks | Feather, one in 4 a Dress |
+| Dryingday | thistledown and trousers | Pappus, one in 4 a Trousers |
+| Tenpastten | thistledown and clocks | Pappus, one in 4 a Shopclock |
+| Wardrobe | buttons and coat hangers | Button, one in 3 a Coathanger |
+| Waterside | drops and herons | Drop, one in 4 a Heron |
+| Treeline | snow and fir trees | Snowflake, one in 4 a Firtree |
 | Walkies | leaves and dachshunds | Leaf, one in 4 a Dachshund |
 | Trunkcall | dust and elephants | Grain, one in 4 a Elephant |
 | Longago | spores and dinosaurs | Spore, one in 4 a Dinosaur |

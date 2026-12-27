@@ -17,7 +17,7 @@ SEED = 1517
 NAME = "One of Them Has Got to Stay Up"
 DESCRIPTION = "You're sitting by the fireplace with a book and a stick comes down. You look at it. Then there's another one. Up on the roof there's a jackdaw with a twig that's longer than it is, and it's walking round the pot, trying it this way and that way, and it gets it over the hole and lets go. It listens. It's got its head on one side. It goes all the way down. So it goes and gets another one. The idea is that one of them will go across and stay there, and then you put one on that. It's done two hundred and there's a wheelbarrow full in your front room. Its wife's come. She's got some sheep. She looks down the hole with one eye, that very pale eye, and she looks at him. And she drops the wool down. And about the ninth of April, somewhere past the bend, there's a click."
 SUBJECT = "Jackdaws dropping sticks down a chimney to build a nest."
-PARTS = {"nucleus": "Beaverlodge", "membrane": "Foam", "cytoplasm": ("Ash", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Beaverlodge", "membrane": "Foam", "cytoplasm": ("Chimneys", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "living jackdaws, and a chimney that goes a long way down",
     "today": "a married couple with a plan",
