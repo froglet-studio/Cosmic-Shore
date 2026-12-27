@@ -92,10 +92,12 @@ a time on a 16 GB machine.
 7. **Make the player light again** (blocker 1's real fix; Shombith's engine, with whoever owns the catalogues). Not
    needed to start, but it turns one match at a time into three and removes the 150 s boot's memory risk.
 
-What it costs today: one match is about 3 minutes (2.5 of them the boot). One candidate on I1-I4 with two seeds is 8
-matches, about 25 minutes. One game's search (a baseline, about 20 candidates, a confirm) is about 9 hours on one
-16 GB machine. Forty-four AIs are about 17 machine-days one after another; six sessions side by side, each on its own
-cloud machine, bring that to about 3 days. With Compute running, or the loader fixed, it is a night or two.
+What it costs today: one 60 s match is about 3 minutes (2.5 of them the boot). But the Jackstraw candidate above
+shows 60 to 120 s matches on one or two seeds cannot rank candidates: a lead of twice the shipped score vanished on a
+fresh seed. A search needs matches of 300 s (or to the game's target) and three seeds or more a candidate. That is
+about 20 minutes a candidate a seed on I1-I4, an hour a candidate, and about a day for one game's search of 20
+candidates on one 16 GB machine. Forty-four AIs are then about six machine-weeks one after another; six sessions side
+by side bring that to about a week. With Compute running, or the loader fixed, it is a few nights.
 
 ## 6. What the parallel sessions returned
 
@@ -104,7 +106,7 @@ All four first met the boot wall (blocker 1 before the fix); all four flew a shi
 | Session | Branch (pushed, no PR) | What it has | Matches flown |
 |---|---|---|---|
 | Rhino, Bullrush (Charge) | `claude/ai-train-bullrush-1227` | `bullrush_judge.py`, `bullrush_search.py` (Bullrush launches through the Jackstraw path with its own card, no C# change), a write-up in `BULLRUSH.md`. **Found the three .NET settings** | **Shipped baseline, Legendary, 60 s, one seed a rung: I1 0.25, I2 0.50, I3 0.25, I4 0.50 gores a seat a minute, composite 0.50. No petal taken in any match.** One gore moves a rung by 0.25, so it is a floor, not a score to compare candidates on |
-| Thresher, Jackstraw (Charge) | `claude/ai-train-jackstraw-1227` | `jackstraw_judge.py`, `jackstraw_search.py` with a 28-candidate one-gene sweep, a write-up in `JACKSTRAW.md` | None before the fix (menu at 890 s, `scene-not-ready`, 13 out-of-memory exceptions). **With it, the shipped baseline, Legendary, 120 s, one seed: I1 0.37, I2 0.50, I3 0.37, I4 0.75 strikes a seat a minute (petals 0, 0.25, 0.12, 0.50), composite 0.687.** No match reached its target; a match holds 3 to 6 strikes, so one seed cannot rank candidates. A second seed and a first candidate were flying at 18:45 UTC |
+| Thresher, Jackstraw (Charge) | `claude/ai-train-jackstraw-1227` | `jackstraw_judge.py`, `jackstraw_search.py` with a 28-candidate one-gene sweep, a write-up in `JACKSTRAW.md` | None before the fix (menu at 890 s, `scene-not-ready`, 13 out-of-memory exceptions). **With it, the shipped baseline, Legendary, 120 s, one seed: I1 0.37, I2 0.50, I3 0.37, I4 0.75 strikes a seat a minute (petals 0, 0.25, 0.12, 0.50), composite 0.687.** Three shipped seeds: composite 0.687, 0.812, 0.656. **One candidate flown, `aiRunOutDistance` 80 (shipped 200): 1.366 on seed 1, then 0.562 on a fresh seed, below shipped on that seed. Not confirmed, nothing written.** The lead was seed luck: a 120 s match holds 2 to 8 strikes and a rung moves by up to 0.72 between seeds. 20 matches scored |
 | Orca, Pod Hunt (Charge) | `claude/ai-train-podhunt-1227` | `podhunt_search.py`, `podhunt_judge.py` takes the AI level, a write-up in `PODHUNT.md`, two candidates to fly first (`aiScanRange` 2000, `aiStandoff` 120, from reading the helm, not measured) | None before the fix (three matches, out of memory each time). **With it, the shipped baseline, Legendary, 120 s, one seed: I1 0.125, I2 0.875, I3 0.5, I4 0.125 blasts a seat a minute, composite 0.469. No petal taken on any seat**, and no match near its 15-blast target |
 | Scarab, Tollway and Wrecking Ball (Mass-Space) | `claude/ai-train-scarab-massspace-1227` | Write-ups in `TOLLWAY.md` and `WRECKING_BALL.md`. Two findings: the earlier search in `Docs/AI_SYSTEM/massspace_ai.json` marks the Scarab `"ship": false` because timing, aggression and throttle do not move either game, so the Scarab needs different genes; and `massspace_ai_search.py` records a baseline with no rates when a match times out and carries on | None before the fix (menu at 608 s, no seats). **With it, the shipped baseline, I1-I4, one seed, 200 s, eight matches: Tollway 290 to 292 and Wrecking Ball 290 to 297 volume a second a seat on every rung, all within 2.4%.** Volume destroyed is 0 to 149 a seat against 58,000 or more created, and Wrecking Ball's AI pressed nothing: both are trail only at every rung, so the rungs and the AI change nothing the score reads. Tollway I2-I4 is 1,205 to 1,381 in the earlier search file; today's matches do not show it, not explained |
 
