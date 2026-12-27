@@ -127,7 +127,7 @@ SHOTS = {
     "under": eye([-620, 380, -830], [150, 560, 60], 96),
     "back": eye([780, 800, 760], [-60, 560, 0], 100),
 }
-PARTS = {"nucleus": "Tortoises", "membrane": "Compasses", "cytoplasm": ("Scallop", "even"), "sky": "Hollowtree"}
+PARTS = {"nucleus": "Mummycase", "membrane": "Compasses", "cytoplasm": ("Scallop", "even"), "sky": "Hollowtree"}
 FLORA = [
     {"species": "Cholla", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.5},
     {"species": "Acacia", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.5},

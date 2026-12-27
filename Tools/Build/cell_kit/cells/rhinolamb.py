@@ -17,7 +17,7 @@ SEED = 1657
 NAME = "They Each Think the Other One Is the Same as Them"
 DESCRIPTION = "He was four months, he was found stood next to her, he wouldn't leave. So they'd got him in a barn with a heat lamp, and he wouldn't have the bottle. He just walked round and round and he cried. It's a squeak. You wouldn't think it, it's like a door. And somebody's got a lamb, it's lost its mum as well, it's called Lammie. So they've put her in. And she went straight up to him and bit him on the ear. And that was that. He had the bottle. They'd both have it at once, there's milk all up the walls. And he does what she does. She jumps, they do, they go straight up in the air off all four feet. So he's had a go. He's twenty-two stone. The whole barn went. And at night she gets on top, because he's warm, and he's got his chin on the straw, and there's a girl sat in the corner with a flask, she's on till six. And one of them has a dream and all eight feet go."
 SUBJECT = "A living orphan white rhinoceros calf, Gertjie, asleep with a lamb."
-PARTS = {"nucleus": "Chromatin", "membrane": "Fronds", "cytoplasm": ("Rightofway", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Wrestlers", "membrane": "Fronds", "cytoplasm": ("Rightofway", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living white rhino calf, and a lamb",
     "today": "a girl in the corner with a flask",

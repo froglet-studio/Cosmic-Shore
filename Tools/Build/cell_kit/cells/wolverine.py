@@ -17,7 +17,7 @@ SEED = 1385
 NAME = "There Are Only Two of Them"
 DESCRIPTION = "It found this. It was a caribou, it's been dead since Christmas and it's as hard as a piano. It can bite through that, it has got a tooth at the back that goes sideways. It smells of something nobody has a word for. And along come some wolves, and wolves can count, and they look at it and see a small wide angry bath mat. There are two of them, and they've got friends. They come a bit closer. It gets up on top. It puts its ears back and makes a noise like a chain saw being started in a church. It's been known to do this to bears. It hasn't thought about how it's going to end, it never does. One of the wolves remembers something that he'd left on the other side of the hill."
 SUBJECT = "A wolverine defending a frozen carcass from two wolves."
-PARTS = {"nucleus": "Huddle", "membrane": "Sleddogs", "cytoplasm": ("Snowmen", "even"), "sky": "Snowfirs"}
+PARTS = {"nucleus": "Wrestlers", "membrane": "Sleddogs", "cytoplasm": ("Snowmen", "even"), "sky": "Snowfirs"}
 ORIGIN = {
     "maker": "living wolverines, and wolves with good manners",
     "today": "a small creature that can't be told",

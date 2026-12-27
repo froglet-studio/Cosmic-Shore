@@ -17,7 +17,7 @@ SEED = 1459
 NAME = "Keep Hold of the One in Front"
 DESCRIPTION = "There was a storm on Tuesday and it got cold, and they all came out. They don't discuss it. Somebody sets off and somebody else puts a feeler on her tail, and there's somebody on theirs, until there are sixty of them going across the bottom of the sea in single file, day and night, like a school trip. It's easier, behind. The one in front does the work, and when she's tired she drops back and it's the next one's go. If a triggerfish comes they all turn into a circle, tails in, prickles out, and wait till it's gone away. Then there's the business of who's in front. This lot met their own back end, about an hour ago. They're making very good time."
 SUBJECT = "Spiny lobsters migrating in single file, a queue on the sea floor."
-PARTS = {"nucleus": "Snailrace", "membrane": "Netting", "cytoplasm": ("Seabed", "even"), "sky": "Kelpbeds"}
+PARTS = {"nucleus": "Pirate", "membrane": "Netting", "cytoplasm": ("Seabed", "even"), "sky": "Kelpbeds"}
 ORIGIN = {
     "maker": "living lobsters who can form a queue",
     "today": "a school trip with nobody in charge",

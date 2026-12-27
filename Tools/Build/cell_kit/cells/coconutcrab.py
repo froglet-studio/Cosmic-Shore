@@ -16,7 +16,7 @@ KEY = "coconutcrab"
 SEED = 1230
 NAME = "It Is Not Sharing That"
 DESCRIPTION = "It is as wide across as a car door and it lives on land and climbs trees. It started life in a borrowed shell like any other hermit crab, and then it grew out of that one and out of the next one, and in the end it was bigger than anything that anybody had left lying about, and it had to manage without. It can open a coconut with its hands. It takes the husk off first, one string at a time, and it is in no hurry. Come up the trunk, round the core, under the strings, between the claws, and out over its back into the leaves."
-PARTS = {"nucleus": "Crabs", "membrane": "Palmgrove", "cytoplasm": ("Rockpool", "fountain"), "sky": "Parasols"}
+PARTS = {"nucleus": "Pirate", "membrane": "Palmgrove", "cytoplasm": ("Rockpool", "fountain"), "sky": "Parasols"}
 ORIGIN = {
     "maker": "a living coconut crab in a palm tree",
     "today": "a creature needs a shell to live in",

@@ -387,6 +387,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Campervan | a camper van with its roof up, and the tents | holidays, deserts, roads, woods |
 | Barrelorgan | a barrel organ, a man to turn it, and a monkey | streets, dancing, tricks, clockwork |
 | Shoptill | an old shop till with the drawer open, and the shoppers | shops, sums, queues, keys |
+| Pirate | a pirate with a wooden leg, among the chests and palms | seas, beaches, birds, anything buried |
+| Ballelephant | an elephant on a ball with a parasol, and the clowns | tricks, balance, circuses, big things made light |
+| Whitebear | a white bear and two cubs on the last big floe | ice, snow, cold seas, last ones left |
+| Nestingdolls | a nesting doll with her top half lifted off, and the rest in a ring | things inside things, families, seeds, layers |
+| Gnome | a garden gnome fishing from a toadstool | gardens, moss, cabbages, small ponds |
+| Mummycase | a mummy on the way out of the case, among the cats and jars | deserts, very old things, bandages, tombs |
+| Highstriker | a try-your-strength machine and a man with the mallet | fairs, hammers, weights, near misses |
+| Snailhouse | a snail with a house on its shell and the washing out | shells, burrows, homes, slow things |
+| Wrestlers | two heavy wrestlers under a hanging roof, and the crowd | fights, grips, horns, very large friends |
+| Washer | a washing machine with everything coming out, and a cat on top | washing, water, stripes, odd socks |
+| Tuktuk | a three-wheeled taxi with everybody in it and a goat on the roof | streets, crowds, crossings, hot places |
+| Hummingtop | a humming top going round among the other toys | spinning, circles, toys, balance |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |

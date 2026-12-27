@@ -17,7 +17,7 @@ SEED = 1350
 NAME = "It Hasn't Sat Down Since August"
 DESCRIPTION = "It left the nest one morning by falling out of it, and it hasn't touched anything since. That was two years ago. It eats up there, and drinks the rain, and it gets its feathers for the nest up there as well, out of the wind. At night they all go up together, screaming, round and round, until they are too high to hear, and then they stop flapping, and they go to sleep. One half at a time. They drift. In the morning they are somewhere else. If one of them did land on the ground it couldn't get up again, because its legs are too short, and it has never needed to find that out."
 SUBJECT = "A flock of common swifts sleeping on the wing at night, high over a town."
-PARTS = {"nucleus": "Mills", "membrane": "CityLights", "cytoplasm": ("Feather", "streams"), "sky": "Cloudtops"}
+PARTS = {"nucleus": "Hummingtop", "membrane": "CityLights", "cytoplasm": ("Feather", "streams"), "sky": "Cloudtops"}
 ORIGIN = {
     "maker": "living swifts, going up at dusk",
     "today": "a creature that never lands, and sleeps in turns with itself",
