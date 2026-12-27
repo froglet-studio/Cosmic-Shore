@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is With the Council Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is With the Council
+  Description: There were monkeys in the ministry. They were the small red ones, they'd been in the files, they'd had the wires down, and one of them had taken somebody's lunch out of a drawer with a lock on it. So the city of Delhi took on some staff. He came to work on the back of a bicycle. He's grey, with a black face and a tail as long as a bus queue, and he didn't do anything. He sat on the wall. And every small red monkey in the street stopped what it was doing and remembered it had to be somewhere. That was the job. He got it done by nine, and then he had bananas. It was a proper post, he was paid by the month. And then there was a rule brought in that you couldn't employ a langur. So now there's forty men who do the noise. They're very good. One or two of the monkeys have been to listen.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2a3fba24cac743bacc881c866c002066, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 149b0880f0a543c4028403eafe68ca68, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 16335200
+    RestlessExitVolume: 16332000
+    FrenzyEnterVolume: 16382600
+    FrenzyExitVolume: 16373000

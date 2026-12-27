@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Somebody Thin in There Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Somebody Thin in There
+  Description: You sit it up on its bottom like somebody in a barber's. And it gives up. It's got four feet and none of them's on the floor, so there's nothing to be done, and it leans back on the man's knees and looks at the ceiling. He goes down the front, and round, and it all comes away in one go like a coat with the lining showing. It's cream inside. It's very clean in there. It takes him two minutes and he doesn't look up. And then he lets go, and something gets up that nobody's seen since last June. It's got a neck. It's half the size and it's pink, and it goes out of the door sideways, it jumps over nothing at all. And its lamb's outside, and its lamb looks at it, and shouts, and goes straight past it to look for its mother.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 923100e1036515e7f2883101c02cb656, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 26c06e9adea783313b1c483885c84179, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 50645200
+    RestlessExitVolume: 50642000
+    FrenzyEnterVolume: 50694600
+    FrenzyExitVolume: 50685000
