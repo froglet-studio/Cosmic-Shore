@@ -4910,6 +4910,12 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 OffTheCane, DownToTheCore, EndOfSummer (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OffTheCane** is a picked raspberry: a cup of round beads you can fly into, with the crystal at the bottom of the hollow. **DownToTheCore** is an apple core with a stalk and one leaf. **EndOfSummer** is a bitten half slice of watermelon, with the crystal in the bite.
+
 ## 🔴 UnderTheLotus, CoffeeBean (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

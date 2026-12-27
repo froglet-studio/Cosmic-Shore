@@ -6416,6 +6416,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: cf88c0560f3c075b9b153dd54dd25171, type: 2}
     - {fileID: 11400000, guid: 4ae91c0286f67daebf085f47a71e3e66, type: 2}
     - {fileID: 11400000, guid: ea4558d669a3a1d34f739810e7b1e6fd, type: 2}
+  - Name: OffTheCane
+    ElementConfigs:
+    - {fileID: 11400000, guid: 074f36304954527d9ceb55775eb9d174, type: 2}
+    - {fileID: 11400000, guid: 4afa9a1289d05810233736d04d9dd8a9, type: 2}
+    - {fileID: 11400000, guid: 778b6f8a4acd7654710de9b4933fee54, type: 2}
+    - {fileID: 11400000, guid: 3fa18dbc874f1417b226365ea5093961, type: 2}
+  - Name: DownToTheCore
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2508b0b3db359176e850cf45809f0868, type: 2}
+    - {fileID: 11400000, guid: 9cd1b981bea7153b8a330ef1fda8b837, type: 2}
+    - {fileID: 11400000, guid: 295a8e63b6a427cd8de52d196677daee, type: 2}
+    - {fileID: 11400000, guid: b05333d525e49aea7e3fe00eff1495f5, type: 2}
+  - Name: EndOfSummer
+    ElementConfigs:
+    - {fileID: 11400000, guid: 37ee12cf43a30b4c95e2416b963ceba2, type: 2}
+    - {fileID: 11400000, guid: 339e867bc8d0d004ce00172a85e8ac8b, type: 2}
+    - {fileID: 11400000, guid: 2d3bf22c8de19dedfbdd3eb7bd9d8303, type: 2}
+    - {fileID: 11400000, guid: dc52822302fdd704c8e2b4fc5e4826f2, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8587,6 +8605,12 @@ MonoBehaviour:
     Description: "It breathes through the mud, one tunnel at a time. Each element is its own plant."
   - Species: CoffeeBean
     Description: "It is a seed. It had other plans. Each element is its own plant."
+  - Species: OffTheCane
+    Description: "The middle stayed on the bush. That is how you know it is ripe. Each element is its own plant."
+  - Species: DownToTheCore
+    Description: "Somebody was hungry and stopped just in time. Each element is its own plant."
+  - Species: EndOfSummer
+    Description: "Lean forward when you bite it. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
