@@ -379,7 +379,7 @@ Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (aft
 
 - [ ] Open the project on `Ys-work`: the Console shows no red compile error after the import (the first open after the `bleeding-edge` merge `5fe14386b6` imports about 87,000 changed files).
 - [ ] Test Runner, EditMode, `PartyInviteSystemTests`: all pass, the two new ones included (`FriendsInitializer_ListensForSignOut_FromStartToDestroy`, `FriendsServiceFacade_SignOutBeforeTheServiceWasWired_ResetsAndDoesNotThrow`).
-- [ ] Friends after an expired sign-in (`629dfe2893`): Play, reach the menu signed in, open the friends list. No "Friends Service is not initialized" error in a normal session. The expiry itself takes a long pause to reach by hand (Bidipta's was a 31 minute freeze); if one happens, the list works again after the next sign-in, with no restart.
+- [ ] Friends after an expired sign-in (`629dfe2893`): Play, reach the menu signed in, open the friends list. No "Friends Service is not initialized" error in a normal session. The expiry itself takes a long pause to reach by hand (Bidipta's was a 31 minute freeze); if one happens, the errors do not repeat; the list itself comes back only at the next sign-in, which today still means a restart (`Docs/Reports/BUG_HUNT.md` section 4, 2026-12-27).
 - [ ] Ecology (`71dade76a1`): fly any cell with creatures for a few minutes and kill some limbs. No "Index was outside the bounds of the array" from `Fauna.RearmourBody`, no "Quaternion To Matrix conversion failed" from `SnowChanger`; a dying limb leaves its shard, and the shards look as they did.
 
 ## 🔴 Dolphin: Switchback I3 rung, The Bends AI reads silence, Drift Charge text (`claude/ys-dolphin-1227-98674d`, 2026-12-27, Yash)
@@ -1457,6 +1457,23 @@ A pilot who joined a party saw only themselves and the host for 17-20 s. Both jo
 - [ ] Two PCs in one party (A hosts, B joined), then a third (C) presses Join on A's row. Expect: C's party tree shows A and B at once. In `net_logs.py show`, C has `partyAdd` for itself, A and B within 2 s of its `party JoiningParty->InParty`; no `partyAdd` of a member arrives 17-20 s later.
 - [ ] The same with an invite: A invites C, C accepts. Expect the same marks on C.
 - [ ] C leaves and joins again. Expect no member listed twice and no `partyRemove` of a member who is still there.
+
+### 🔴 Stoat: the audit pass on Ys-work - Mass gauge, Slingshot I1 beacon, card text (`claude/ys-stoat-1227-4332f5`, 2026-12-27, Yash) — NOT COMPILED OR FLOWN IN UNITY
+
+Ran: the Amoebius live compile of `Assets/_Scripts` (0 errors); the Stoat and Slingshot edit-mode tests in a scratch
+NUnit project against the Amoebius engine (186 of 188; the two that fail need Unity's `Resources.Load` and a
+GameObject); `author_stoat_assets.py --check`, `orrery_port.py --check`. Not run: a Unity compile, Unity's test runner,
+any flight. On PC: WASD flies, the mouse moves the hole reticle, left mouse button places a hole (RT), right mouse
+button bites (LT), Space holds still.
+
+1. Toybox, Vessel Changer, Stoat. Place a hole on a trail so it swallows prisms: the **Mass card's gauge** fills as the
+   hole swallows (full at 3 prisms) and a stone is left when the hole dies. Before this change it never moved.
+2. Slingshot at I1: the "press here" beacon before a moon sits where the reticle can reach (85 u ahead, 35 u to the
+   side). Pressing with the reticle on the beacon lays the hole on the moon, not short of it.
+3. Hangar or the vessel card: the Stoat's description names one black hole on the right stick and right trigger and the
+   bite on the left trigger (no ripple, no two triggers). The Space card says a hole at rest throws you straight on and
+   a tilt bends the swing; Space 5 (Accretion) says rival prisms are stolen; the Time card says x2.2 to x3.7.
+4. Run the EditMode tests `StoatSlingTests`, `SlingshotOrreryTests`, `StoatLatchTests`, `StoatOmniHuntTests`: all green.
 
 ### 🔴 Stoat: the feel pass - slower, a smaller aim area, a gentler bend (`claude/stoat-feel-pass`, 2026-12-10, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
 
