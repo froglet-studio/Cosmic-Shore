@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Get Up, We Are Only Passing Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Get Up, We Are Only Passing
+  Description: It stops for a minute in each. There is a bell. They have been told to carry on with their tea. Some of them have put a cushion out for it. A boy has gone through three hundred front rooms with his nose on the glass and says they have all got the same clock. The man who works it says good evening every time, and mind the dog. In one of them there was an argument and it has had to be finished on the platform. They dust more than they did. Fly along the rails through wall after wall, over the tea, and out by the chimney of the last one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4348f823b02aa4aac0bcb7afc319c330, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 585c65989623a37d1825e0511204337c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: df32c1c8f20e14783c6600ccd814ed47, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 60974200
+    RestlessExitVolume: 60971000
+    FrenzyEnterVolume: 61021600
+    FrenzyExitVolume: 61012000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Look Down, That Is What Did It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Look Down, That Is What Did It
+  Description: It was doing very well. It had its front feet out and then somebody waved. It has shut its eyes. There is a queue behind it with a horse in and they are all being nice. The other side is only just there and people are holding out a biscuit. The river has stopped making a noise. An older bridge has been sent for and has come up the valley to talk to it. It says to look at one tree. Its knees are going and you can feel it in the lamp posts. A man has gone out along its neck with a blanket. Fly along its back past the queue, down under its chest, and across the gap to the other side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 713b75620abd60f8041dbf1b39b2a270, type: 3}
+  Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bcef48d71d83e23714b7c02d10bcee57, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 30a035406fe7c59601c28582e5c41493, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 53425200
+    RestlessExitVolume: 53422000
+    FrenzyEnterVolume: 53472600
+    FrenzyExitVolume: 53463000

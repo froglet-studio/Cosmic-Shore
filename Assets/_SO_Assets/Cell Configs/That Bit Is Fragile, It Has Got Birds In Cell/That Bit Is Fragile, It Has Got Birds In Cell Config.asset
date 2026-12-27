@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Bit Is Fragile, It Has Got Birds In Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Bit Is Fragile, It Has Got Birds In
+  Description: They have done the hills and most of the lake. The lake is in tea chests. Everything has a number chalked on it and the woods have been rolled up in a blanket. One man is carrying a waterfall and wishes he had gone first. The lorry is very full. Somebody has wrapped every cow in newspaper. They have left the light on. A piano is on the stairs, and it is always on the stairs. There is a lady who is going to sit on the last hill until it is time. Fly up the ramp, along the lorry between the things that are roped down, and out at the front.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d2ce40ba0894b510a7d85bda44a663ae, type: 3}
+  Sky: {fileID: 2100000, guid: 9287623278d220c8ac06aa1eddbf53cb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9d8990f88f17cb324224e1ae7d936b05, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0993006f4921a3fbffca565715605445, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 37339200
+    RestlessExitVolume: 37336000
+    FrenzyEnterVolume: 37385600
+    FrenzyExitVolume: 37376000

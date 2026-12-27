@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are on Top of Your Head Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are on Top of Your Head
+  Description: It has come in from the sea with both hands out in front of it. It has said good morning to a pillar box. It has been into the bank twice. It is patting all the roofs one at a time and saying sorry to the church. A boy has found the glasses and nobody can work out how to tell it. They are as big as two ponds. Fly between the fingers, along the roofs it has not got to yet, and through both lenses.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 132dc8241347ab5d548796889219b3a4, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cab7ca0bf9b0fcf8db718791258a4399, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4c68b9fa79d93ce08acccf857f19c8f9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 48906200
+    RestlessExitVolume: 48903000
+    FrenzyEnterVolume: 48953600
+    FrenzyExitVolume: 48944000

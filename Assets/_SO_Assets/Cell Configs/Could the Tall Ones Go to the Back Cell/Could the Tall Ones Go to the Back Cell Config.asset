@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Could the Tall Ones Go to the Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: Could the Tall Ones Go to the Back
+  Description: It is for the front of a calendar. They have been told to look natural. The big one has got snow on for it, and it is August, and the little one at the front keeps moving, and somebody has put a village on in case it helps. The man goes under his cloth, and holds up his hand, and says a thousand years, please, nice and still. Then a cloud comes. They have been at it since before there were any cameras. Fly between them, along the row, and look at the man.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16587289746cf00ab706b98d3a2c072d, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b97a9baa9770d71bb6d4ccc9a046a3c4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c1d56f12f9a6909580454405ba1d2dc3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 53418200
+    RestlessExitVolume: 53415000
+    FrenzyEnterVolume: 53465600
+    FrenzyExitVolume: 53456000

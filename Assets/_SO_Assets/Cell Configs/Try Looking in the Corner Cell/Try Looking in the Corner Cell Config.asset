@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Try Looking in the Corner Cell Config
+  m_EditorClassIdentifier:
+  CellName: Try Looking in the Corner
+  Description: It is all here. There are nine thousand hats, and a bandstand with the band. Three kites have made friends. A field has come with the scarecrow still saying no. It has sorted itself out by weight, the way it does, with the feathers on the top. People come on Sundays with a list. A bicycle is going round and round on its own. Somebody's washing has got into a yacht. The corner was only ever a corner and is doing its best. Fly in low where it all comes from, up the drift of hats, and round and round at the top.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 03e6e7a5944c7d78ecad8c9d30398271, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 87d7a69ab4832f5f51da63bf861af031, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 72321200
+    RestlessExitVolume: 72318000
+    FrenzyEnterVolume: 72367600
+    FrenzyExitVolume: 72358000

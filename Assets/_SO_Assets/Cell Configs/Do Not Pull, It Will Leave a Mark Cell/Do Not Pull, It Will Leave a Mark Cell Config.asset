@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Pull, It Will Leave a Mark Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Pull, It Will Leave a Mark
+  Description: It only leaned over a little. Now it is in up to the ears. The tide does not know where to go and is standing in the road. They have got a rope round it and a tractor and nine geese. A man says butter. Somebody rows out and tells it that everybody has done it once. The back of it is very dusty and nobody had ever seen, and there is a deck chair. The owls have been sent home. When it came out it went pop and there was a hole in the lake the same shape, with a fish looking up. Fly round the back where nobody has been, down along the rope, and under it where the face is, lit up and very cross.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd27973dd19aa69e63060fdf94508168, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6ca2ace3fa12349e0beedb199bb37ebb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 707e5765f6868a7b55c4afcac5972227, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 59956200
+    RestlessExitVolume: 59953000
+    FrenzyEnterVolume: 60003600
+    FrenzyExitVolume: 59994000
