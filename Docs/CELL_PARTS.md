@@ -278,6 +278,24 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Bottles | shelves of bottles and flasks | still | kitchens, chemists, jars |
 | Moons | the moon's whole month in rows | still | nights, tides, calendars |
 | Spiders | spiders let down on their threads | swing and turn | webs, attics, silk |
+| Washing | washing out on its lines | blow and sag | houses, streets, anything with clothes in it |
+| Starbursts | shells bursting, each at another moment | still | fireworks, parties, explosions |
+| Chandeliers | chandeliers on their chains, two tiers alight | a few swing | palaces, ballrooms, theatres |
+| Birdcages | birdcages, a bird on the perch in each | turn on their hooks | parrots, canaries, anything shut in |
+| Hourglasses | hourglasses, turned over before the sand is out | turn over | waiting, being late, very old things |
+| Fiddles | fiddles and their bows, hung up to dry | sway a little | music, dances, workshops |
+| Rungs | ladders put up against nothing | still | climbing, building, orchards, deep holes |
+| Casements | the windows across the street, flowers under each | still | streets, flats, rooms, towns |
+| Gaslights | a street's lamps, going away round the corner | still | nights, last trains, fog |
+| Swans | swans on still water, each over its reflection | rock | lakes, canals, boats |
+| Paperdolls | chains of paper dolls, hand in hand | flutter | children, schools, things folded or cut |
+| Grapes | a vine on its wires, bunches under the leaves | still | vineyards, cellars, picnics |
+| Horseshoes | horseshoes nailed up, a few the wrong way round | still | horses, donkeys, smiths, luck |
+| Penguins | penguins in rows, keeping warm | shuffle from foot to foot | ice, zoos, queues |
+| Skulls | skulls over crossed bones, on shelves | still | tombs, crypts, pirates |
+| Thistles | thistles gone over a hillside | nod in gusts | sheep, goats, moors, prickly plants |
+| Swords | two swords crossed behind a shield | still | castles, knights, kings |
+| Buoys | bell buoys in a swell | roll | harbours, ferries, lobsters |
 
 Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop, Curtainup, Scenery, Cloister, Galleries, Undercroft, Heavysea, Movement) behind a wall drawn in lines: the two tangle and neither reads.
 
@@ -289,7 +307,7 @@ Confetti, Dart (a paper plane), Star, Note (a quaver), Button, Whelk, Bee, Spark
 Bubbles, Rain (a handful of long threads), Jelly (a small jellyfish), Tadpole, Rod (a microbe and its whips), Gull,
 Butterfly, Key, Coin, Spoon, Bolt, Boat (a folded paper boat), Diatom, Needles (pine), Krill, Salt (three cubes), Sherd (a piece of a pot), Bone,
 Shaving (a curl of wood), Copepod, Acorn, Sprig (the end of a fern),
-Fly, Eggshell, Tooth, Fishbone, Toadcap, Ladybird, Dragonfly, Trio (a water molecule), Umbrella, Envelope, Balloon, Teacup, Paw (a print), Scallop, Duckling, Gingerbread, Mitten, Brick, Pawn, Cherries, Pip, Amphora, Candle, Seahorse, Sock, Emmet (an ant), Tumbleweed, Pumpkin, Snowman, Moth, Ghost, Bulb (a light bulb), Froglet, Cog, Chilli, Die, Phage, Antibody, Corpuscle (a red blood cell), Skyrocket, Pencil, Mouse, Bat, and `Dust` for the shared one.
+Fly, Eggshell, Tooth, Fishbone, Toadcap, Ladybird, Dragonfly, Trio (a water molecule), Umbrella, Envelope, Balloon, Teacup, Paw (a print), Scallop, Duckling, Gingerbread, Mitten, Brick, Pawn, Cherries, Pip, Amphora, Candle, Seahorse, Sock, Emmet (an ant), Tumbleweed, Pumpkin, Snowman, Moth, Ghost, Bulb (a light bulb), Froglet, Cog, Chilli, Die, Phage, Antibody, Corpuscle (a red blood cell), Skyrocket, Pencil, Mouse, Bat, Peg, Nail, Fishhook, Shoe (a horseshoe), Cork, Arrow, Quill, Popcorn, Clover, Rose, Shuttlecock, Carrot, Lantern, Firefly, Ticket, and `Dust` for the shared one.
 Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs), and eight that draw one
 figure across the whole cell: `rings` (three leaning hoops), `rays` (beams from the core), `braid` (one great plaited ring),
 `whorl` (two arms winding out, like a galaxy's), `disc` (a flat ring with gaps, like a planet's),
@@ -373,6 +391,21 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Schoolroom | shavings and pencils | Shaving, one in 4 a Pencil |
 | Pantry | crumbs and mice | Grain, one in 5 a Mouse |
 | Roost | splinters and bats | Splinter, one in 4 a Bat |
+| Linen | petals and clothes pegs | Petal, one in 4 a Peg |
+| Joinery | shavings and nails | Shaving, one in 3 a Nail |
+| Angling | drops and fish hooks | Drop, one in 4 a Fishhook |
+| Farriery | sparks and horseshoes | Spark, one in 4 a Shoe |
+| Uncorked | bubbles and corks | Bubbles, one in 4 a Cork |
+| Volley | splinters and arrows | Splinter, one in 3 a Arrow |
+| Scriptorium | sand for the ink, and quills | Grain, one in 4 a Quill |
+| Matinee | salt and popcorn | Salt, one in 3 a Popcorn |
+| Luck | sprigs and four-leaved clovers | Sprig, one in 4 a Clover |
+| Valentine | petals and whole roses | Petal, one in 4 a Rose |
+| Rally | feathers and shuttlecocks | Feather, one in 3 a Shuttlecock |
+| Kitchengarden | soil and carrots | Grain, one in 4 a Carrot |
+| Procession | sparks and lanterns | Spark, one in 5 a Lantern |
+| Glowflies | spores and fireflies | Spore, one in 3 a Firefly |
+| Fare | what the clippers cut out, and tickets | Confetti, one in 3 a Ticket |
 
 | Sky | What it is | Good for |
 |---|---|---|
@@ -480,6 +513,8 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
   spine, a jar alight) do more than making them all brighter. A thick wall (Columns, Masonry, Tracery) hides all of it.
 - **Scale tells you how big you are.** Grass (`_Grass...`) higher than the cell makes a beetle of the pilot; cloud tops (`_Cloud...`)
   below the horizon make a bird of them; a wheel (`_Wheel...`) wider than the view puts them inside the watch, 2026-12-26.
+- **A generic wall is a wall nobody chose.** Ask what would hang on the walls of this place (washing, ladders, fiddles, horseshoes) and draw that
+  before reaching for strata or ripples again: a flat piece of 15 thin bars, hung level in crowds or rows, takes ten lines, 2026-12-27.
 - **Lines before lines are a tangle.** Currents, Marbling and Barometer never go behind a wall that is lines itself (Strata, Contours,
   Swirl, Filings, Labyrinths, Orbits, Score, Ripples). Put them behind solid shapes or a net.
 - **What they cost.** The shader run as C++ on a processor, the shared sky being 1.00: Nursery 0.77, Abyss 0.83, Elder 0.87, Shafts 0.88,

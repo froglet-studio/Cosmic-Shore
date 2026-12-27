@@ -37,9 +37,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS  # noqa: E402
 
-MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY})
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -131,6 +131,21 @@ ABOUT = {
     "Pencil": "a pencil, sharp end first",
     "Mouse": "a mouse, tail out",
     "Bat": "a bat, wings out",
+    "Peg": "a clothes peg, jaws first",
+    "Nail": "a nail, point first",
+    "Fishhook": "a fish hook with its barb",
+    "Shoe": "a horseshoe",
+    "Cork": "a champagne cork",
+    "Arrow": "an arrow, three feathers to it",
+    "Quill": "a goose quill, nib first",
+    "Popcorn": "a piece of popcorn",
+    "Clover": "a clover with four leaves",
+    "Rose": "a rose on a short stem",
+    "Shuttlecock": "a shuttlecock, cork first",
+    "Carrot": "a carrot, point first",
+    "Lantern": "a lantern with its handle up",
+    "Firefly": "a firefly, lamp behind",
+    "Ticket": "a ticket with a corner clipped",
     "Cobweb": "down, and now and then a fly",
     "Hatchery": "feathers and eggshell",
     "Feeding": "fish bones and teeth",
@@ -174,6 +189,21 @@ ABOUT = {
     "Schoolroom": "shavings and pencils",
     "Pantry": "crumbs and mice",
     "Roost": "splinters and bats",
+    "Linen": "petals and clothes pegs",
+    "Joinery": "shavings and nails",
+    "Angling": "drops and fish hooks",
+    "Farriery": "sparks and horseshoes",
+    "Uncorked": "bubbles and corks",
+    "Volley": "splinters and arrows",
+    "Scriptorium": "sand for the ink, and quills",
+    "Matinee": "salt and popcorn",
+    "Luck": "sprigs and four-leaved clovers",
+    "Valentine": "petals and whole roses",
+    "Rally": "feathers and shuttlecocks",
+    "Kitchengarden": "soil and carrots",
+    "Procession": "sparks and lanterns",
+    "Glowflies": "spores and fireflies",
+    "Fare": "what the clippers cut out, and tickets",
     "Clutch": "a clutch of speckled eggs, points inward",
     "Moon": "a small moon's crater rims, open between",
     "Coral": "staghorn coral forking outward",
@@ -262,6 +292,24 @@ ABOUT = {
     "Bottles": "shelves of bottles and flasks",
     "Moons": "the moon's whole month in rows",
     "Spiders": "spiders let down on their threads",
+    "Washing": "washing out on its lines",
+    "Starbursts": "shells bursting, each at another moment",
+    "Chandeliers": "chandeliers on their chains, two tiers alight",
+    "Birdcages": "birdcages, a bird on the perch in each",
+    "Hourglasses": "hourglasses, turned over before the sand is out",
+    "Fiddles": "fiddles and their bows, hung up to dry",
+    "Rungs": "ladders put up against nothing",
+    "Casements": "the windows across the street, flowers under each",
+    "Gaslights": "a street's lamps, going away round the corner",
+    "Swans": "swans on still water, each over its reflection",
+    "Paperdolls": "chains of paper dolls, hand in hand",
+    "Grapes": "a vine on its wires, bunches under the leaves",
+    "Horseshoes": "horseshoes nailed up, a few the wrong way round",
+    "Penguins": "penguins in rows, keeping warm",
+    "Skulls": "skulls over crossed bones, on shelves",
+    "Thistles": "thistles gone over a hillside",
+    "Swords": "two swords crossed behind a shield",
+    "Buoys": "bell buoys in a swell",
     "Swings": "a chair swing at full speed",
     "Zoetrope": "a drum of slits, and birds flying on the spot in it",
     "Tumblers": "the wheels of a combination lock",
@@ -906,7 +954,7 @@ QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Br
          "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
-         "Stitches", *WL.WALLS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+         "Stitches", *WL.WALLS, *KS.KEEPSAKES, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
 CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
 
 
