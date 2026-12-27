@@ -17441,6 +17441,21 @@ And ten more, from an elephant listening to a piano to a fox on an escalator:
 
 They ask for an upright piano, a car engine, a lift, a helmet, an aeroplane engine, a space capsule, a blue ribbon, a gold frame, and an escalator.
 
+And ten more, from starlings on a clock to a spaniel finding bees:
+
+- **It Went On Being a Quarter to Three**: the front of a big clock, the core for its middle, and starlings sitting on the hands.
+- **It Has Got as Far as the Church**: a floating house with only the roof showing, the core in the attic window, and a cow on top.
+- **It Has Come In for the Quiet**: a stag standing over the core at the front of a church, with pews down both sides.
+- **It Has Got the Rings**: a barn owl with its wings out, carrying a wedding ring, and the core is the stone in it.
+- **Nobody Has Ever Got Past Them**: the end of a whisky barrel round the core, with a goose on guard each side.
+- **It Will Have the Same Again**: a pony with its nose in a pint, and the core is in the glass.
+- **He Does Tuesdays and Thursdays**: a llama leaning over a hospital bed, with the core under the blanket.
+- **It Is the Usual for Him**: a grey seal going up round the core to a man with a mackerel.
+- **It Does Not Know There Is Another Way**: a piglet over the core, with a set of wheels where its back legs should go.
+- **He Has Found Them and He Has Stopped**: a spaniel with its nose on the core, its ears down both sides, and bumblebees round it.
+
+They ask for a clock face, a slate roof, church pews, a wedding ring, a whisky barrel, a pint glass, a hospital bed, a shop front, a pair of wheels, and a tennis ball.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
