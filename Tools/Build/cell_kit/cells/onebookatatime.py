@@ -307,7 +307,7 @@ SHOTS = {
     "reader": look(line_at(0.72) * 590, line_at(0.86) * 530, 104, line_at(0.8)),
     "far": look(S * -820 + UP * 760 + L * 420, UP * 430, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Stitches", "cytoplasm": ("Leaf", "streams"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Books", "membrane": "Bookstacks", "cytoplasm": ("Reading", "streams"), "sky": "Stormfront"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

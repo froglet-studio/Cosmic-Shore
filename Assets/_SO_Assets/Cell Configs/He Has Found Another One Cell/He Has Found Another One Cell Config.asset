@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Found Another One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Found Another One
+  Description: He's a very large rat from Tanzania and he can smell a teaspoon of it through a foot of earth. He goes along a rope, up and back, up and back, and when he stops, and scratches, everybody else stops too. Then he looks round for his banana. A person with a machine would do a tennis court in four days, because of all the nails and bottle tops, and he does it before breakfast. He doesn't care about bottle tops. He found a hundred, more or less, in Cambodia, and people have got a school there now, and some goats. They gave him a gold medal, a real one, a very small one, on a ribbon. He tried to eat it. He retired when he was seven, he was getting slow, and he had earned it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd26432521af33cf4e44fa72365bcc64, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6174e4fbac9073f0b4f0e2dc97b205d6, type: 3}
+  Sky: {fileID: 2100000, guid: 12e78b35e47d2436d4e885fedb3f3c14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: da6e8f5ac167ac4b7d303fbda2765dd6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: de01fe45f895a0ccaadebcafcf0d2166, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 16078200
+    RestlessExitVolume: 16075000
+    FrenzyEnterVolume: 16126600
+    FrenzyExitVolume: 16117000

@@ -350,7 +350,7 @@ SHOTS = {
     "shelves": look(spot(3.6, 0.0) * 650, spot(4.0, 0.16) * 560, 104, spot(3.8, 0)),
     "far": look(-spot(0.6, 0.45) * 1190, UP * 0, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Grain", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Allotment", "membrane": "Dominoes", "cytoplasm": ("Grain", "even"), "sky": "Moai"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

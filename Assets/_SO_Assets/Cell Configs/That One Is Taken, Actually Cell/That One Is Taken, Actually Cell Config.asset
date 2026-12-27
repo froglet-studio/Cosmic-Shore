@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That One Is Taken, Actually Cell Config
+  m_EditorClassIdentifier:
+  CellName: That One Is Taken, Actually
+  Description: There's a dry place at the edge of the path where nothing grows. It's covered in little bowls. A sparrow gets in one, it fits, it's made it with its front, and it puts its head down and kicks and throws dust over its own back and goes round in it, and shuts its eyes, and shakes, and it all comes off in a cloud. It's for the fleas. Then it lies there on its side with one leg out as if it's been shot. Next to it there's another one doing it, and there's nine, and there's always one who hasn't got a bowl. It stands on the edge and shouts. There's a hundred yards of path. It doesn't want any of that. It wants the one with somebody in it. And they have a proper bath after that, in the puddle, all of them, in the same order.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9b10c2ab6346476d59c453b736463a76, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 55b660f592434f133ac258ecb0728b65, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6128535e4dd1fb609a5b9dc24c38395c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f59431f876d10c576badb2d3d20f3fcf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 21970200
+    RestlessExitVolume: 21967000
+    FrenzyEnterVolume: 22018600
+    FrenzyExitVolume: 22009000

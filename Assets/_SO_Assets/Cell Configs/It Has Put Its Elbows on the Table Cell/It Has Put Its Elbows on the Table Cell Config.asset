@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Put Its Elbows on the Table Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Put Its Elbows on the Table
+  Description: It is not a tall tree. People are quite surprised, they have come a long way, and they get out of the car and say, oh. And then they go on looking, because it is still going. It starts here and it goes over to there, and there is a bit behind the shop. It used to hold them all up. It did that for about three hundred years, straight out sideways, with nothing under them, which you try, with a bag of shopping. And then one afternoon it was very hot and there was nobody about, and it just let one down. Only on the elbow. Only for a minute. The ground was lovely. It has got eight of them down now, and not one of them has got up, and the ends have all gone off up again into the light as if nothing had happened. There is a man who goes round it in the evening and asks people not to sit on the arms. Everybody has sat on the arms. Fly in under one, there is a lot of room, mind the moss, once round the light, and out by whichever elbow you like. No need to get up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0043ce559b3e92a893b7a7602ac9da7d, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 649e90d3f9d850cc03f1b1d420c93e90, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6b2b2452b4b2df7d76d2e5e140321728, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 15800
+    FrenzyExit: 15200
+    RestlessEnterVolume: 52726200
+    RestlessExitVolume: 52723000
+    FrenzyEnterVolume: 52774600
+    FrenzyExitVolume: 52765000

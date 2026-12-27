@@ -16,7 +16,7 @@ KEY = "leatherback"
 SEED = 1126
 NAME = "She Thinks It Is Dinner"
 DESCRIPTION = "She is the size of a small car and she is made of jellyfish. She has to eat a great many, because they are mostly water, and she cries the salt out as she goes. If it is round and pale and has bits hanging off it she shuts her eyes and swallows. The core is round and pale. Fly along the ridges on her back, under a flipper as it comes down, and out through the bits hanging off."
-PARTS = {"nucleus": "Radiolarian", "membrane": "Cilia", "cytoplasm": ("Drop", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Turtlereef", "membrane": "Whales", "cytoplasm": ("Hatchery", "layers"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living leatherback far out over deep water",
     "today": "a creature eats whatever it touches",
@@ -161,7 +161,7 @@ SHOTS = {
 }
 FLORA = [
     {"species": "Sargassum", "element": "Mass", "count": 4, "cap": 6, "sites": W.BASKET, "scale": 0.4},
-    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.BASKET, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.BASKET, "scale": 1.0},
     {"species": "SeaGrapes", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Anemone", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.4},
 ]

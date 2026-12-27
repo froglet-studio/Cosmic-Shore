@@ -258,7 +258,7 @@ FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.3},
     {"species": "Haircap", "element": "Space", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
-    {"species": "Radiolarian", "element": "Space", "count": 4, "cap": 6, "sites": W.BASKET, "scale": 0.25},
+    {"species": "Radiolarian", "element": "Space", "count": 4, "cap": 6, "sites": W.BASKET, "scale": 0.35},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Wisp", "Charge"), ("Spore", "Mass"), ("Glasscud", "Time"), ("Isopod", "Mass"), ("Wisp", "Space"))]

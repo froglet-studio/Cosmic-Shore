@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Meant to Paint the One Wall Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Meant to Paint the One Wall
+  Description: There had been twelve hundred houses, for old soldiers who had come over the sea with nothing and could not go back. By the end there were eleven. Everybody else had taken the money and gone to live in a flat. He was eighty six, and he was the last one in his street, and a letter came to say that he should go too. He could not sleep. So he got up in the night, and he got some paint, and he painted a bird on the wall of his bedroom. He had not painted anything since his father showed him how when he was five. Then he did a cat. Then he did the outside. He went on getting up at three every morning, and he did the house next door, and all down the street, and the ground as well, and a dog, and some people he had known, and an aeroplane. Some students came by and saw it, and told everybody. Then eighty thousand people wrote to the mayor about it. A million people come every year now, and nobody is going to knock it down. He was still painting it when he was a hundred. If you had asked him he would have said that he had a bit more to do. The core is the wall of his bedroom. That is the first bird, there in the middle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b974f7a757a1786055ab89da1b5a396b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59e3d066979f38e321b1496c585ede2b, type: 3}
+  Sky: {fileID: 2100000, guid: 60fa025dba82e8743c3eb6c06360098f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 016e8e06647495815b7e9d6a7722e8a6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: da0253712196096c927b71a5c6a8bf26, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11900
+    RestlessExit: 11700
+    FrenzyEnter: 27400
+    FrenzyExit: 26800
+    RestlessEnterVolume: 73864200
+    RestlessExitVolume: 73861000
+    FrenzyEnterVolume: 73928600
+    FrenzyExitVolume: 73919000

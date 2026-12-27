@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That One Was There a Minute Ago Cell Config
+  m_EditorClassIdentifier:
+  CellName: That One Was There a Minute Ago
+  Description: You're in the garden and there's a row of carrots, and one of them gives a sort of a nod. Then it goes down. It doesn't fall over, it goes straight down, the way that somebody would in a lift, and the leaves go last and shut behind them. There's a small person underneath. It's got fur-lined pockets on the outside of its cheeks, that go right back to the shoulder, and it can turn them inside out to clean them. It can shut its lips behind its teeth, so it can dig with its teeth and not get any in. It's got a larder and a bedroom and a lavatory. It runs backwards as fast as forwards, it feels the way with its tail. The next one's gone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1db1951cbabb36804203c52b15830a85, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f1732a5928263679649b56fc8fa37d5a, type: 3}
+  Sky: {fileID: 2100000, guid: 7a08236f1fbd4e46a321a9e8bd24e1da, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0d04e2d0ca3821a73ec0f3248eb0e1e1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: edd9645c5b8bf4e15eb8c59960d88672, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 15384200
+    RestlessExitVolume: 15381000
+    FrenzyEnterVolume: 15431600
+    FrenzyExitVolume: 15422000

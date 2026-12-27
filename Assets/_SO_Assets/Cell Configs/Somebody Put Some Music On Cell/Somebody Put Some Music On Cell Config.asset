@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Put Some Music On Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Put Some Music On
+  Description: They were all put in on the same day, in rows, by a man with a bit of string. They were going to be a proper wood. And for about a year it was. Then one of them went round. It was near the end of a row and it might have been an accident. And then the one next to it did, and it was better at it. There have been people in, with tape measures. They have said it is the wind. They have said that it is a caterpillar. They have said that it is something under the ground, and they looked, and it was sand. If you ask the trees there is a bit of a silence, and somebody coughs. But the man with the string lived in that hut, with the window open, and he had a gramophone, and he only had the one record. It was a waltz. He has been gone for a long time now. They still know it. Fly in low, and go through every one, there are a good many, one two three, once round the light with the big one, and out over the sea. Do not clap. They think that nobody knows.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 36d2772bd9cf36e341a6f022cc97cbec, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 939c1b7d023c9e2f94e675bf1ac29d54, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1b69f7ee52860e88130da4805ce1e7ec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 36302200
+    RestlessExitVolume: 36299000
+    FrenzyEnterVolume: 36349600
+    FrenzyExitVolume: 36340000

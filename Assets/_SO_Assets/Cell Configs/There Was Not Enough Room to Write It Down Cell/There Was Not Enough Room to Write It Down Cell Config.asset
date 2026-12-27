@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Not Enough Room to Write It Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Not Enough Room to Write It Down
+  Description: He was a lawyer, and he did sums in the evenings. He had a big old book, and he used to write in the edges of it, very small. And there was a bit in the book about how you can take a square and cut it up into two squares. He wrote beside it, you cannot do that with a cube. You cannot do it with anything past a square, not ever. And he wrote, I have got a really wonderful reason, but there is not enough room for it here. And then he died. His son found it. And that was that, for three hundred and fifty-eight years. They all had a go. There was a prize. There was a lady who had to pretend that she was a man so as to have a go. There was a boy of ten who found it in a library, and he said to himself that he would do that, and he grew up, and he went up into his attic and he shut the door for seven years, and he only told his wife. It came to a hundred and thirty pages. So he was quite right about the room. But I do not think that he had got it. I think he had thought that he had.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e7cf19ba745b885242d7b5f505f4d7d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3a5de24d42ad40e63e6e664ac332b089, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3f781fd89e20564992f6b4034fce708, type: 3}
+  Sky: {fileID: 2100000, guid: aa7e8e321d49048fe00fcc590529a44f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 66e2cb95461fdcd70a4043b0f13a8d39, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7d7b0d605c50231989d49374ff517a33, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 19291200
+    RestlessExitVolume: 19288000
+    FrenzyEnterVolume: 19338600
+    FrenzyExitVolume: 19329000

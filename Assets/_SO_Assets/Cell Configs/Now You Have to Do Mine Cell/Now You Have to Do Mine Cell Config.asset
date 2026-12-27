@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Now You Have to Do Mine Cell Config
+  m_EditorClassIdentifier:
+  CellName: Now You Have to Do Mine
+  Description: It's got an itch and it's on the top, just behind the neck, and there's nothing that a horse can do about that. It hasn't got the arms. So it goes over to its friend and has a nibble at the same place on him, and he thinks, oh, that's nice, and starts on hers. It's how you ask. They'll do it for twenty minutes, with their eyes half shut and their top lips going out sideways. If he moves along a bit then she moves along a bit. Their hearts slow down, somebody's measured it. It isn't just anybody, they've each got about one or two that they'll do it with. She'll do it with you, if you scratch her there, and you've got to remember to stand to one side, she's got teeth like piano keys and she means it kindly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 02c6e521461acd15da2247839ae0587f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 775664f57de3d4fc29350c7e99778267, type: 3}
+  Sky: {fileID: 2100000, guid: c2b794ecd472d7b847f2a40c71dcc8d4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 165871f68b4848ff62e53a6e44e0fb16, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 643033a07fd88306830a826d6b8c5cd7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 21000
+    FrenzyExit: 20400
+    RestlessEnterVolume: 70088200
+    RestlessExitVolume: 70085000
+    FrenzyEnterVolume: 70135600
+    FrenzyExitVolume: 70126000

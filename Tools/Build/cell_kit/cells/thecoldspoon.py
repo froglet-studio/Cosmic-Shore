@@ -161,7 +161,7 @@ SHOTS = {
     "handle": eye([260, 420, -1100], [600, 100, 0], 100),
     "above": eye([300, 900, -560], [0, -300, 0], 100),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Lace", "cytoplasm": ("Snowflake", "layers"), "sky": "Frost"}
+PARTS = {"nucleus": "Crockery", "membrane": "Scrollwork", "cytoplasm": ("Thaw", "layers"), "sky": "Frost"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

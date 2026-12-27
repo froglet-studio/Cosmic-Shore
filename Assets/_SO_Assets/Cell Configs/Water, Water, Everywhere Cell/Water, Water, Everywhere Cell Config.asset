@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Water, Water, Everywhere Cell Config
+  m_EditorClassIdentifier:
+  CellName: Water, Water, Everywhere
+  Description: It lives in the sea, and catches eels in it, and has a tail like an oar, and there is nothing whatever there to drink. If it drinks the sea it gets ill, the same as you would. So it waits for rain. When it rains hard the fresh water lies on the top of the salt for a while, very thin, and it comes up and drinks the top off the sea. If it doesn't rain it comes up the beach and looks for a puddle. It is about the most poisonous thing on the island, and it's so polite about it that nobody has moved their towel. It would just like a glass of water.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 43d2c94503f8f0d9293041e7011c1815, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2909fb3c9d751fa193a23a02fca8ac54, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3f3255237bc796556b3dcdb5fabcf643, type: 3}
+  Sky: {fileID: 2100000, guid: 3a3eda96430e3c4cdb88fd478a5fad87, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 133c0c04d029437af5dd72e6797e07bb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 804fb2841e12b2a268cc6f8236989a02, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 40329200
+    RestlessExitVolume: 40326000
+    FrenzyEnterVolume: 40379600
+    FrenzyExitVolume: 40370000

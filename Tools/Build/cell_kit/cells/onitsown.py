@@ -126,7 +126,7 @@ SHOTS = {
     "landing": eye(at(1040, 60, 360), at(420, 60, 0), 106),
     "top": eye(at(-860, 700, 330), at(60, 100, 0), 106),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Wicker", "cytoplasm": ("Ring", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Reels", "membrane": "Wicker", "cytoplasm": ("Ring", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Mistletoe", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

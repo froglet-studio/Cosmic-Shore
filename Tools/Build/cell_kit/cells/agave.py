@@ -184,7 +184,7 @@ SHOTS = {
     "above": {"pos": P(420, 900, 440).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(330, -300, 1010).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Strata", "cytoplasm": ("Spore", "streams"), "sky": "Twilight"}
+PARTS = {"nucleus": "Cactus", "membrane": "Strata", "cytoplasm": ("Spore", "streams"), "sky": "Twilight"}
 FLORA = [
     {"species": "BarrelCactus", "element": "Mass", "count": 2, "cap": 3, "sites": W.WATER, "scale": 0.4},
     {"species": "Lithops", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

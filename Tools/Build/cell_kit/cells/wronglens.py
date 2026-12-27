@@ -142,7 +142,7 @@ SHOTS = {
     "lashes": eye(at(330, 330, 1040), at(-100, 560, 260), 100),
     "back": eye(at(-300, 260, -1060), at(0, 0, 0), 110),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Kelp", "cytoplasm": ("Spark", "even"), "sky": "Tissue"}
+PARTS = {"nucleus": "Sails", "membrane": "Kelp", "cytoplasm": ("Spark", "even"), "sky": "Tissue"}
 FLORA = [
     {"species": "Hibiscus", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Space", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

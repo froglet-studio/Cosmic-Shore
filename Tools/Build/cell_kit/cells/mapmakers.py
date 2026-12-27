@@ -320,7 +320,7 @@ SHOTS = {
     "lines": look(W.unit(HILLS[TRIANGLES[9][0]] + HILLS[TRIANGLES[9][1]] + HILLS[TRIANGLES[9][2]]) * 800, HILLS[TRIANGLES[9][1]] * 560, 104, UP),
     "far": look(-X * 900 - UP * 330 - Z * 520, UP * 0, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Pappus", "clumps"), "sky": "Lattice"}
+PARTS = {"nucleus": "Signposts", "membrane": "Constellation", "cytoplasm": ("Pappus", "clumps"), "sky": "Lattice"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

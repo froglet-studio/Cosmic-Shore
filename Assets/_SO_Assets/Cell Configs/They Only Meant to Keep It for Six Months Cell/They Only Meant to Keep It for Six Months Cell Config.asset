@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Only Meant to Keep It for Six Months Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Only Meant to Keep It for Six Months
+  Description: Other people had built a tower for theirs. An engineer said that they could have one crystal of iron. It is only nine atoms, one at each corner of a box and one in the middle, and you would have to make it a hundred and sixty five thousand million times bigger. So they did. It stands on one corner. The balls are as big as houses and there are tubes from each one to the next, and there are escalators in the tubes, and there was the fastest lift in the world up the middle one, and a restaurant at the top, where you had soup inside an atom. He had wanted it to stand on the one corner and nothing else. Then somebody tried a small one in a wind, and it fell over, and so it has got some legs. It was very shiny. It was going to come down when the fair was over, but nobody quite got round to it, and people had begun to use it to find their way home. Children can stay the night in one of the balls now. The core is the one in the middle, which has got all of the others to talk to.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 823d4bd86f61d99510602a5faa6f6c4e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ad385eeae609b6545990264ae17064dc, type: 3}
+  Sky: {fileID: 2100000, guid: 9be25f7ef5bdc6daf077e4bd6ac8a6fc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0b7e925005717b7c5453662471f1b9f8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 14e5d498e34597774e0169382f81fe44, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 64202200
+    RestlessExitVolume: 64199000
+    FrenzyEnterVolume: 64256600
+    FrenzyExitVolume: 64247000

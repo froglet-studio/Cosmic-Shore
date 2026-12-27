@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Does Not Shut, It Is Not Meant To Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Does Not Shut, It Is Not Meant To
+  Description: The top half goes one way and the bottom half goes the other. The first time you see it you think that somebody ought to be told. Then it hangs upside down off a cone that's locked tight, puts its beak in between two scales, and bites, and because the ends cross it opens the door instead of shutting it. Out comes the seed. Everybody else has to wait until spring. It has its babies in the snow, since there's always something in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dceb8abd2eff99c2243b4fa7dea8efdc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 985f00584131226dfb17d35a06d08c7d, type: 3}
+  Sky: {fileID: 2100000, guid: 033b00fa33c202254c71baf326e997d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ec7403699358b1b05994db6292f74d86, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8eec414bdc94708fb0842be0f0c5c620, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 55960200
+    RestlessExitVolume: 55957000
+    FrenzyEnterVolume: 56008600
+    FrenzyExitVolume: 55999000

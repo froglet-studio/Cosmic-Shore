@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Thought That It Had Been Three Days Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Thought That It Had Been Three Days
+  Description: There were some boys and they had got a turtle and they were being horrible to it. So he made them stop, and he put it back in the sea. And it came back the next day and it said, get on. And there was a palace under there, and there was a princess and there were fish that danced. And he stayed for three days. And then he thought, my mum will be wondering. And she gave him a box. It was a nice black one with string on. And she said, never open that. And he got home, and it was his beach, but there was a road. And there was nobody that he knew. And he asked somebody, and they said, oh, him. That is an old story. He went out fishing and he did not come back, it was three hundred years ago. And so he sat on the sand. And he had only got the box. And it was his age! It was all in there, she had been keeping it for him. It came out like smoke. And she had told him not to, but she had not told him why. I think that you should always say why. And there is a shark that lives where it is nearly ice. And they looked at its eye and they could tell how old it was. And it was about that. It could have been swimming about when he went, and it is still going, very slowly, it does about one mile in an hour. And nobody has told it what year it is either. It is all right as long as you do not go home.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1be655522b35b4e425c99ecbb4bf0d72, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2b5913da05ee67a2d8ddfc5bfb76c8a, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b5e52a9808100ac75e7472fe5752348f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 259bc0844a0aac82a6a1c5cd04aa0dbc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 35920200
+    RestlessExitVolume: 35917000
+    FrenzyEnterVolume: 35966600
+    FrenzyExitVolume: 35957000

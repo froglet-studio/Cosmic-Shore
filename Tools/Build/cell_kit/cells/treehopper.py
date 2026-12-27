@@ -16,7 +16,7 @@ KEY = "treehopper"
 SEED = 827
 NAME = "Nobody Has Liked to Ask"
 DESCRIPTION = "A treehopper is sitting on a stem with that on its head. There are four small ones on stalks, and a long one behind, and the big one in the middle is the core. They are hollow. Fly out along each stalk and round the ball at the end, then down the neck to the face, which does not seem to think there is anything to explain."
-PARTS = {"nucleus": "SeedHead", "membrane": "Cilia", "cytoplasm": ("Pappus", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Marchers", "membrane": "Beetles", "cytoplasm": ("Pappus", "even"), "sky": "Overhang"}
 ORIGIN = {
     "maker": "a living treehopper, for reasons of its own",
     "today": "every part of a creature is for something",

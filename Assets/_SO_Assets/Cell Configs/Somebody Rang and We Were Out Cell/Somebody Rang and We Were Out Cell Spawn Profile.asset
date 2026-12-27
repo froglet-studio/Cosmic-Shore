@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Somebody Rang and We Were Out Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: b429d5539b33ba3d61bd1411268719ea, type: 2}
+  - {fileID: 11400000, guid: 74812dd707251fc119178939c896134d, type: 2}
+  - {fileID: 11400000, guid: c65ed9fdb586f921e3fe01c5d273512b, type: 2}
+  - {fileID: 11400000, guid: f25b13550949e50eb5a4a6f0a35c0262, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 3f903e64fac6bab5b986c2419f3d1b9a, type: 2}
+  - {fileID: 11400000, guid: b5c61171524e4c237cd2c37b09e82099, type: 2}
+  - {fileID: 11400000, guid: f1b477b00742debc531985bd421dc4d3, type: 2}
+  - {fileID: 11400000, guid: 4c64eab2c49e3a6995119d63fc8b0e12, type: 2}

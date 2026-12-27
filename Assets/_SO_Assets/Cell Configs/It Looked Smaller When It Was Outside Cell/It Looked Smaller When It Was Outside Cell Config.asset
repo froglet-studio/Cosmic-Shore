@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Looked Smaller When It Was Outside Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Looked Smaller When It Was Outside
+  Description: You have to go and choose it. You go on a Sunday, and it is freezing, and there is a field with about a thousand of them, and your mum says, a little one, this year. And you walk about. And your dad stands next to one, and he puts his arm up, and he says, that is about right, isnt it. It is about right for a field. And the man puts it through a hoop, and it comes out in a net, like a sausage. And it goes on the roof, and it goes on, and on, and the front of it is out over the front, and there is a branch across the window, and he drives home like that at eleven miles an hour, looking through a gap, with his arm out, holding on to it. As if that would help. There were nineteen cars behind you. One of them was singing. Fly along underneath it, from the stump to the star, over the little car, once round the light, and out through the net. They had to saw the top off to get it in. It is in the hall. It is in the hall as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cfe13783e8f2f2f57a7764aca6408ba2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 70c722102fc8a4b36a22fc7e2b2d9d81, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 13687200
+    RestlessExitVolume: 13684000
+    FrenzyEnterVolume: 13735600
+    FrenzyExitVolume: 13726000

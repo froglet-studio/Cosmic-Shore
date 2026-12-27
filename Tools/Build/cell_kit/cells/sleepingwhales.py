@@ -16,7 +16,7 @@ KEY = "sleepingwhales"
 SEED = 1082
 NAME = "Mind You Do Not Wake Them"
 DESCRIPTION = "They sleep standing up, heads towards the light, all together and perfectly still, like stones that somebody has set in a ring. It lasts about ten minutes, and that is all the sleep they get before they have to breathe. The core is in the middle with them. There is a small one. Go round slowly, close to the heads, and down past the tails, and try not to bump into anybody."
-PARTS = {"nucleus": "Radiolarian", "membrane": "Cilia", "cytoplasm": ("Drop", "layers"), "sky": "River"}
+PARTS = {"nucleus": "Whalewatch", "membrane": "Whaleinside", "cytoplasm": ("Drop", "layers"), "sky": "Moonroad"}
 ORIGIN = {
     "maker": "living sperm whales, and the squid that they were up all night with",
     "today": "a creature is always doing something",
@@ -158,7 +158,7 @@ SHOTS = {
     "tails": {"pos": at(120, -640, 860).tolist(), "target": at(0, 40, 0).tolist(), "fov": 114},
 }
 FLORA = [
-    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 1.0},
     {"species": "SeaPen", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "TubeSponge", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "SeaFan", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},

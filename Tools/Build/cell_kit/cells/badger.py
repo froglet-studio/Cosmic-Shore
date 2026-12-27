@@ -16,7 +16,7 @@ KEY = "badger"
 SEED = 653
 NAME = "It Had Just Swept"
 DESCRIPTION = "Something round has rolled down the hill and stopped in a badger's front door, just after it had swept. It has both paws on the core and is looking at you. Fly in past the claws, over the stripes from nose to neck, and round the tunnel behind, where the clean straw is."
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Moon", "membrane": "Autumn", "cytoplasm": ("Tracks", "even"), "sky": "Longgrass"}
 ORIGIN = {
     "maker": "a living badger, its hundred year old front door, and somebody at the top of the hill",
     "today": "no creature has a place that is its own",
@@ -159,7 +159,7 @@ SHOTS = {
     "straw": {"pos": at(420, -480, 1000).tolist(), "target": at(-120, -700, 200).tolist(), "fov": 98},
 }
 FLORA = [
-    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Foxglove", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Ivy", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Earthstar", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},

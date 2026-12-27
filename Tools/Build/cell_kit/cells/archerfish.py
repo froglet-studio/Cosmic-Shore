@@ -16,7 +16,7 @@ KEY = "archerfish"
 SEED = 593
 NAME = "It Was Only Sitting There"
 DESCRIPTION = "An archerfish has just put its nose out of the water and shot a beetle off a leaf, right over the top of the core. Fly up the jet from the fish to the leaf, drop with the beetle, and come home under the water. You can see the surface from both sides."
-PARTS = {"nucleus": "Gyroid", "membrane": "Kelp", "cytoplasm": ("Drop", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Koi", "membrane": "Kelp", "cytoplasm": ("Reedbed", "even"), "sky": "Lattice"}
 ORIGIN = {
     "maker": "a living archerfish, a leaf that hangs over a creek, and a beetle",
     "today": "a hunter must touch what it eats, or loose a danger prism at it",

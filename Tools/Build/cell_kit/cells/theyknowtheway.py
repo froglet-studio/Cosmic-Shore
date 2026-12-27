@@ -411,7 +411,7 @@ SHOTS = {
     "oxen": look(spot(0.45, 1.02) * (R + 330), spot(math.pi / 4, 0.80) * (rise(spot(math.pi / 4, 0.80)) + 60), 104, UP),
     "far": look(-F * 900 + S * 420 + UP * 520, UP * 300, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Grain", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Camels", "membrane": "Horseshoes", "cytoplasm": ("Bailing", "streams"), "sky": "Cameltrain"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

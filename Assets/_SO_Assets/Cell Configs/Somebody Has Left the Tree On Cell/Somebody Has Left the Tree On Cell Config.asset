@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Left the Tree On Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Left the Tree On
+  Description: It is a perfectly ordinary mulberry. It is a hundred and something. It is hollow, but at that age who is not. And under that field there is a lot of water, going about in the dark, minding its own business, and when it rains hard for three days the water comes up to see what is happening. It comes up through the roots. It comes up the inside of the tree, all the way, and there is a hole there, at about the height of a man, where a branch came off in his grandfather's time. And out it comes. Like a tap. It goes on for a day, or two days, and then it stops, and the tree just stands there with a wet front and does not say anything about it. A man came out to look at it, with his sheep. He has seen it before. He looked for a while. He said, somebody has left the tree on. Fly in at the hole with the water, out over the light with it, down on to the grass, and round through the sheep. You will want a towel.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5121f0a794ad8520b79a17e0fbbe0bb6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b1d03c24e5a3bd02f1deee58b335238b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 20038200
+    RestlessExitVolume: 20035000
+    FrenzyEnterVolume: 20085600
+    FrenzyExitVolume: 20076000

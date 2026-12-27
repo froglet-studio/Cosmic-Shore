@@ -16,7 +16,7 @@ KEY = "woodpecker"
 SEED = 1067
 NAME = "So That Is Where It Keeps It"
 DESCRIPTION = "A woodpecker has a tongue that is far too long for it, and it has to be put somewhere. It goes out at the back of the mouth, down round the skull, up over the top and in again at one nostril, like a scarf. The core is what it is wrapped round. Go in at the side, follow the tongue the whole way, and come out along the bill."
-PARTS = {"nucleus": "Meander", "membrane": "Roots", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Autumn", "cytoplasm": ("Haunting", "streams"), "sky": "Woodland"}
 ORIGIN = {
     "maker": "a living woodpecker and the trunk that it has been at since six this morning",
     "today": "what a creature has inside it is nobody's business",
@@ -159,7 +159,7 @@ FLORA = [
     {"species": "BeardLichen", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "OakSprig", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "GreatCap", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
-    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Beetle", "Mass"), ("Ant", "Time"), ("Hornet", "Charge"), ("Squirrel", "Space"))]

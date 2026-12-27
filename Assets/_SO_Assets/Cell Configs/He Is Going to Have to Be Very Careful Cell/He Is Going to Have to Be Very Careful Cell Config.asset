@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Going to Have to Be Very Careful Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Going to Have to Be Very Careful
+  Description: She weighs as much as a piano, and she's gone. It is his job. He is a lot smaller, but he's not small, he is the size of a big dog, on stilts. And the egg is as big as a football and the shell is so thin that you could put your thumb through it. Nobody has told him this. He has been walking round it since the morning. If he sits, there is a noise that he doesn't want to hear. If he doesn't sit it'll get cold. There were birds that had no wings at all, not even little ones, and this was one, so he can't even put his arms out. He bends his knees a bit. He stops. He stands up again. There's all day.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fe638fd4d4fa62aabe72ba140e004518, type: 3}
+  Sky: {fileID: 2100000, guid: be93bf65fef1b76eac767be9d314eb24, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2cf14f4dc6ea08ffb5829d26190907e1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1300c83ad66feaa48d4fc16a23e03257, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 37781200
+    RestlessExitVolume: 37778000
+    FrenzyEnterVolume: 37829600
+    FrenzyExitVolume: 37820000

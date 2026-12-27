@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Take Out a Country and Put In a New One Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Take Out a Country and Put In a New One
+  Description: If you want to look at the whole world then a globe is no good, because half of it is always round the back. So an architect made one that you go inside. It is as high as a house, and it is made of six hundred and eight pieces of coloured glass with lamps behind them, and you walk in on a bridge, and there it all is, all round you, the right way round, and everything is the same distance away. Every country was a piece of glass, and the clever part was that if a country changed then you could take it out and put in another one. In a few years there were a great many changes. They thought about it, and they left it, and now half of those countries are only there. Nobody had thought about the sound. If you stand at one end of the bridge and whisper, then somebody at the other end hears it as if you had said it in their ear. People find this out by accident. They have usually just said something about their aunt. The core is the lamp in the middle, where all of the melted rock ought to be.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: bcc8eea880ffde95908164da3a98a00d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 348af441008fae57934845fb37fe9e12, type: 3}
+  Sky: {fileID: 2100000, guid: 72dac0222c79b6828b78c37aa637acb7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 927fbfd930ad66f6aeb54fd45a43d3e7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e563d30af0b48bb7029524ba32e97ff6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 134627200
+    RestlessExitVolume: 134624000
+    FrenzyEnterVolume: 134690600
+    FrenzyExitVolume: 134681000

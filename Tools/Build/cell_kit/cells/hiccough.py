@@ -167,7 +167,7 @@ SHOTS = {
     "tadpole": eye([120, -420, -1090], [-160, -620, -600], 96),
     "lung": eye([-900, 330, -560], [-460, 300, 120], 104),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Crazing", "cytoplasm": ("Tadpole", "streams"), "sky": "Vigil"}
+PARTS = {"nucleus": "Cauldron", "membrane": "Keys", "cytoplasm": ("Tadpole", "streams"), "sky": "Vigil"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

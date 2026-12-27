@@ -214,7 +214,7 @@ SHOTS = {
     "chase": look(W.unit(hose(0.5)) * 600 + Y * 330, hose(0.56) * 0.9, 98, W.unit(hose(0.5))),
     "bin": look(BIN * 640 + W.tangent_pair(BIN)[1] * 270, BIN * 530, 84, BIN),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Roots", "cytoplasm": ("Boat", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Roots", "cytoplasm": ("Boat", "streams"), "sky": "Stormfront"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Calla", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

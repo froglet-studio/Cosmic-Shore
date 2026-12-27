@@ -175,7 +175,7 @@ SHOTS = {
     "above": {"pos": P(-330, 980, 380).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-420, -420, 930).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Knot", "membrane": "Foam", "cytoplasm": ("Splinter", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Tuft", "membrane": "Foam", "cytoplasm": ("Splinter", "even"), "sky": "Starfield"}
 FLORA = [
     {"species": "ElephantEar", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},
     {"species": "Maidenhair", "element": "Time", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},

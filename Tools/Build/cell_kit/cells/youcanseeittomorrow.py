@@ -437,7 +437,7 @@ SHOTS = {
     "wagons": look(at(420, TRACK - 4, 142), at(60, TRACK - 30, 120), 104, UP),
     "far": look(-F * 760 - S * 820 + UP * 460, UP * 380, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Grain", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Turbine", "membrane": "Harvesthome", "cytoplasm": ("Threshing", "streams"), "sky": "Windfarm"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

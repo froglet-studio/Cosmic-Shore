@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Would Like to Eat Off Your Plate Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Would Like to Eat Off Your Plate
+  Description: It is a well, and there is a gold ball at the bottom of it. And there is a girl, and she is crying. And there is a frog, and he says, what will you give me? And she says you can have my pearls. And he does not want the pearls. He says I want to sit next to you, and I want to eat off your little plate, and I want to sleep on your pillow. And she says yes yes yes. She did not mean it! And he got the ball, and she ran off home. And now it is dinner. And there is something coming up the stairs. It goes splish and it goes splash. And it is on the table. And her dad has got his crown on, and he says, did you promise? And that is all he says. So there is a frog on her plate and he is having a very nice time. And everybody thinks that she kissed him. She never did! In the real one she picked him up and she threw him at the wall as hard as she could. And that is what did it. And I said to my mum that is not a very good lesson. And she said no. But there was a man outside, and he had been so sad that he had put three iron bands round his heart so that it did not break. And they are going home, and there is a bang, and there is a bang. And it was not the wheel.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 448af861723d799f66b7531d6e9ca701, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 15c60c8c544d4d3fcee2eb505bec554d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aba323bc022b884081117d5299498c67, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 166ab1d4d2bbef28b3f1a80babd5bfbf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 60030200
+    RestlessExitVolume: 60027000
+    FrenzyEnterVolume: 60077600
+    FrenzyExitVolume: 60068000

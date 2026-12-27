@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Looking for the Three Big Squares Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Looking for the Three Big Squares
+  Description: It is a square, and it is full of little squares, and they are black or they are not. It looks as if somebody dropped it. But hold it up, and the telephone goes ping, and there is a menu. It looks for the three big ones first, in the corners, and then it knows which way up you have got it. There is a little one in the fourth corner, and that is so it can tell if you are holding it crooked. Then it goes up and down in stripes like somebody mowing a lawn, and it reads them off, yes, no, no, yes. And you can spill something on it. You can lose nearly a third. It was all said more than once, in a clever way, and it works out what must have been under the jam. The man who thought of it was playing a game at his lunch, with black stones and white stones on a board. They let everybody have it for nothing. This one says that the lift is out of order.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 07fb15012143c5fd987c032b922aea61, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e5fb77d8e2d444879cb7fb70b7989c3e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1f7fea024055be3827c3b0461ccb44b5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 18716200
+    RestlessExitVolume: 18713000
+    FrenzyEnterVolume: 18763600
+    FrenzyExitVolume: 18754000

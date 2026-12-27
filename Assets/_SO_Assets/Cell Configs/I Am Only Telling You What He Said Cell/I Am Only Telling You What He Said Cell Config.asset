@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Am Only Telling You What He Said Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Am Only Telling You What He Said
+  Description: It goes all the way up and it goes all the way down. There is an eagle on the top, and he has been there from the start. And there is a dragon at the bottom, chewing on a root, and he has been there from the start as well. And they have never met. They would probably have got on. But there is a squirrel. And the squirrel comes down, and he is out of breath, and he says, I do not like to say this, I really do not, but he called you a worm. And the dragon says, he said what. And the squirrel says, I am only telling you what he said. And up he goes. He has not got a nut. Nobody has ever asked him what he does all winter. And it is all resting on this, you understand, the sea, and the ice, and the giants, and us. It has been shaking a bit lately. Fly in where the trunk divides, once round the light, up with the squirrel to the big bird, and then all the way down to the teeth. And if either of them says anything to you, do not pass it on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 748dfcd1c99e17c8eda64709f96203d5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7362d838a5443053ed6e787fd210c916, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 13400
+    FrenzyExit: 12800
+    RestlessEnterVolume: 36644200
+    RestlessExitVolume: 36641000
+    FrenzyEnterVolume: 36692600
+    FrenzyExitVolume: 36683000

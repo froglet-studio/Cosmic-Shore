@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the Pudding That Did It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the Pudding That Did It
+  Description: It was a tank, and it was as high as five houses, and it was full of treacle. It leaked. The children used to go with a cup. And somebody told the man that it leaked, so he had it painted brown, and then you could not see. And it was January, and there was one warm day, and everybody was out having their dinner in the sun. And there was a noise like a train. And it all came out. It was a wave, of treacle, and it was as high as two people, and it went faster than you can run. You would not think so. It picked up a lorry. It picked up the firemen's house, with the firemen in, and they had been playing cards. It bent the railway in the sky. And when it stopped it got cold, and then it was thick, and nobody could get out of it, not horses or anybody. The sailors came and pulled. There were twenty one people who never did get home. It took them months to wash it off, they used the sea. And everybody trod it all over the town, it was on the trams and on the telephones, and everywhere you sat down you stuck. And the men said that somebody must have put a bomb. And the judge said no, it was you. And that is why somebody has got to do the sums first, and sign them. And they do say that on a hot day you can still smell it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b0c07e951e655680bb0953497570f3ac, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 08f80a82851f33fc4ea8f94ff062752b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6366b086d5d7bf1fc4e7dbffa869cc73, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 12200
+    FrenzyExit: 11600
+    RestlessEnterVolume: 32519200
+    RestlessExitVolume: 32516000
+    FrenzyEnterVolume: 32565600
+    FrenzyExitVolume: 32556000

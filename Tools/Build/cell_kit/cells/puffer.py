@@ -16,7 +16,7 @@ KEY = "puffer"
 SEED = 179
 NAME = "Held Breath"
 DESCRIPTION = "A pufferfish has blown itself up round the core. Weave through its spines, slip in at the mouth, circle the core inside the round room, and leave by a gill."
-PARTS = {"nucleus": "Druse", "membrane": "Crazing", "cytoplasm": ("Bubbles", "streams"), "sky": "Shallows"}
+PARTS = {"nucleus": "Hedgehogs", "membrane": "Crazing", "cytoplasm": ("Bubbles", "streams"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living fish that swallowed the core in a fright and has not dared to let it go",
     "today": "creatures flee or fight, and none makes itself bigger",
@@ -204,7 +204,7 @@ FLORA = [
     {"species": "Coral", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Anemone", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.4},
     {"species": "AirPlant", "element": "Time", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.5},
-    {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 0.5},
+    {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 0.6},
     {"species": "Radiolarian", "element": "Space", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (

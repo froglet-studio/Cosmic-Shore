@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said She Was Only Going Down There Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said She Was Only Going Down There
+  Description: It's nine days old and it's as white as it will ever be. She feeds it for twelve days, on something like mayonnaise, and it goes from thin to a cushion, it gets four pounds heavier every day and it can't do anything about it. Every so often she goes down the hole. There's a ring of black water there and she's gone. It lies beside it and waits. The wind makes a noise. When anything comes up it looks with the whole of both eyes, they've got tears frozen round them, but they aren't crying, it's how they keep them clean. It's you. It's quite pleased anyway. One day she'll go down there and that'll be that, and it'll wait for about six weeks, and get thinner, and then it'll be hungry enough to go and have a look.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 32fee3a6848bba047ef0aebab580ad0b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6c65fa904baaafd56eed12649b431dc4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 31cd62f4c61657d50c930cb858bd9e29, type: 3}
+  Sky: {fileID: 2100000, guid: 8712e35a6bb95adc2b61cc53a8949341, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0ba7bacbe4ee9b8119819aa18c310f41, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a581a6fd58f3f52a22a942068c09a7eb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 16900
+    FrenzyExit: 16300
+    RestlessEnterVolume: 62821200
+    RestlessExitVolume: 62818000
+    FrenzyEnterVolume: 62872600
+    FrenzyExitVolume: 62863000

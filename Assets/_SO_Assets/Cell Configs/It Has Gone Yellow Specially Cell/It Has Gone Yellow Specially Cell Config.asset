@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Gone Yellow Specially Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Gone Yellow Specially
+  Description: It hasn't made a web. It thinks webs are a lot of work. It found a yellow daisy and got in it and went yellow, it took about ten days, and it's put its arms out and it's going to wait. If the daisy had been white it'd have gone white, which only takes six. It walks sideways, like a crab, and holds its two front pairs of arms like somebody about to catch a beach ball. Here's a bee. The bee can't see it. What's rather clever is that the bee can see something, it's a bit brighter than the rest of the flower, and bees like that, so it's come to this flower and not the one next to it. There's a very small husband standing on her back. He's been there since Sunday. She hasn't noticed him either.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dd7b02d8d7c1bdd9b47d5459aa04b763, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 37e5b1b609fb86b077132de53bc3c85b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c0da82477dea05365228232229953bdf, type: 3}
+  Sky: {fileID: 2100000, guid: 6ed987d91ee85494aa41556671fe7f4f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 85fff38f18ce23cdc3146949a46ea813, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 347040ed5497bdc5971760c3ee0f2049, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 33786200
+    RestlessExitVolume: 33783000
+    FrenzyEnterVolume: 33835600
+    FrenzyExitVolume: 33826000

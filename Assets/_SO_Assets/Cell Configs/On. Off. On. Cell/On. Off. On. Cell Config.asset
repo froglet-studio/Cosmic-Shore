@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: On. Off. On. Cell Config
+  m_EditorClassIdentifier:
+  CellName: On. Off. On.
+  Description: He turned the engine off about a mile back. You do not need to be told to be quiet. There are the trees, on both sides, with their feet in the water, and you can not see a thing. And then you can. All of it. Every tree, every leaf, right down the river, for about as long as it takes to say it. And then it is black. And then all of it. Nobody is in charge. A man said once that it could not be happening, he said that it was his own eyelids. They start off all over the place, when it is just getting dark, everybody blinking away, whenever they like. And each of them has a look at the one next door, and goes a little bit sooner, or a little bit later. That is all they do. And by eight o clock there are ten thousand of them and it is one thing. And it is in the river as well. Fly in with the boat, low, round the light between the two lots of trees, and out up the middle. On. Off. On. You will find that you are breathing with it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4faebd08cd7df99b4e40a175f3c3d5b7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 47120547964a0fe963f2ae65d3bb9d84, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d8b67b70886fa6653f700f94a38a078e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5533615e5be9d2a523b35bfe642c31b2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 21554200
+    RestlessExitVolume: 21551000
+    FrenzyEnterVolume: 21601600
+    FrenzyExitVolume: 21592000

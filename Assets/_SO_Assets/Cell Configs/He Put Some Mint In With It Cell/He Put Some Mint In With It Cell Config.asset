@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Put Some Mint In With It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Put Some Mint In With It
+  Description: If you put a candle under a glass it goes out. And if you put a mouse under a glass it goes out as well, sort of. The air gets used up. He knew that, because he had done it. And then he put some mint in, only to see. It was just a bit of mint, out of the garden, in a cup. And he thought that would go off as well, but it did not, it grew. And ten days after he put the candle back in, and it lit. And he put the mouse in, and it sat there, and it had a wash. So something was coming out of the mint. He did not know what it was, but he wrote to everybody. It is why you are all right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5218cf7faeae3c90e2311dbcf4a2bb19, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f6af806d3440e70f8eee062c7b3a0de9, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 66a514d88d5a0e44a9b1453aef756d47, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 804fe5bdb2630390ba1fd06d5718e064, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 51099200
+    RestlessExitVolume: 51096000
+    FrenzyEnterVolume: 51146600
+    FrenzyExitVolume: 51137000

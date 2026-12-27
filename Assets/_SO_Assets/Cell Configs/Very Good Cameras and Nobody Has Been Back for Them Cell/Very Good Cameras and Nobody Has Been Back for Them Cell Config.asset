@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Very Good Cameras and Nobody Has Been Back for Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: Very Good Cameras and Nobody Has Been Back for Them
+  Description: There was a sum to do. If you want to come home from the Moon then every single thing that you take off with has got to be weighed. They wanted to bring as many stones as they could. So they took the film out, and they put the cameras down on the ground, and they left them there. There are twelve. They are some of the best cameras that anybody ever made, and there is no rain, and no rust, and nobody to walk off with one. That is not all of it. There are three cars. They have still got the keys in, or they would have, if they had keys. There is a hammer and there is a feather, next to each other, because somebody had wanted to see which would land first, and neither of them did. There are two golf balls. There are a lot of boots. There is a photograph of a family on a bench, in a plastic bag, that one of them left there on his way back to the ladder. On the back of it they had all written their names. It will have gone white by now. The Sun does that. The footprints are all still there. The core is what they are all pointing at.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 59e7ea6085e0b182eac50d36910e0641, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: 4a2da3640ff69911574cb8511a4d2b52, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 648fd164777dbeedb483d3f23a0d1ab4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4a6a1c905bbd2dddf3fe102ced5735ae, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 63453200
+    RestlessExitVolume: 63450000
+    FrenzyEnterVolume: 63590600
+    FrenzyExitVolume: 63581000

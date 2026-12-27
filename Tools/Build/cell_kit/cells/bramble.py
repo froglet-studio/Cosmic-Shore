@@ -135,7 +135,7 @@ SHOTS = {
     "cane": {"pos": (W.unit(A + UA * .35) * 860).tolist(), "target": (W.unit(A - VA * .25) * 760).tolist(), "fov": 80},
     "crown": {"pos": (W.unit(A + VA * .5) * 540).tolist(), "target": (A * 520).tolist(), "fov": 86, "up": A.tolist()},
 }
-PARTS = {"nucleus": "Knot", "membrane": "Roots", "cytoplasm": ("Hedgerow", "streams"), "sky": "Tissue"}
+PARTS = {"nucleus": "Web", "membrane": "Roots", "cytoplasm": ("Hedgerow", "streams"), "sky": "Tissue"}
 FLORA = [
     {"species": "Rose", "element": "Time", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 1.2},
     {"species": "Fiddlehead", "element": "Time", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.4},

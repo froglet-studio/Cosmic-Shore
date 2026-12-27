@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Never Late Before That Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Never Late Before That
+  Description: He was in charge of the men who were making a railway. He was a very nice man, everybody said. You would put some powder down a hole in the rock, and then sand, and then you would tap it down with an iron bar. And he looked round, because somebody had said something. And there had not been any sand. The bar went in under his cheek and came out of the top of his head, and it came down a good way off, with a ting. It was longer than your leg. And he sat up. He rode into the town in a cart, writing in his book. He said to the doctor, here is business enough for you. And he got better. But he was rude. He had never been rude. He would make a plan and then he would not do it, and he would not wait, and his friends said that it was not him any more. So that was how they found out that there is a place for being nice in, and it is just behind your forehead. They always leave out the end. He went and drove a coach, with six horses, in Chile, for years, and you cannot do that unless you are very patient. He had the bar with him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 07fb15012143c5fd987c032b922aea61, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4e66b2d2a962cc9b81a1b2b6655a02a5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5ce0c12f19f0fdc66e59053a5d63e6dd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 112360200
+    RestlessExitVolume: 112357000
+    FrenzyEnterVolume: 112406600
+    FrenzyExitVolume: 112397000

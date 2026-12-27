@@ -265,12 +265,12 @@ SHOTS = {
     "slide": tower_shot(2, 330, 800, 720),
     "tower": tower_shot(0, 460, 900, 760, 72),
 }
-PARTS = {"nucleus": "Swings", "membrane": "Bunting", "cytoplasm": ("Parade", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Fairwheel", "membrane": "Bigdipper", "cytoplasm": ("Parade", "even"), "sky": "Switchback"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.5},
     {"species": "RockJasmine", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 1.2},
-    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
     ("Firefly", "Charge", 6), ("Silkmoth", "Space", 4), ("Hare", "Time", 5), ("Beetle", "Mass", 4))]

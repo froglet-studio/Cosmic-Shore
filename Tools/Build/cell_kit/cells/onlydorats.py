@@ -219,7 +219,7 @@ SHOTS = {
     "round": eye(X * 640 + Z * 40 + UP * 100, X * 260 - Z * 900 - UP * 60, UP, 112),
     "back": eye(-X * 560 - Z * 420 + UP * 60, X * 500 - Z * 860 - UP * 100, UP, 112),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Strata", "cytoplasm": ("Feather", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Knot", "membrane": "Paperdolls", "cytoplasm": ("Feather", "streams"), "sky": "Nursery"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

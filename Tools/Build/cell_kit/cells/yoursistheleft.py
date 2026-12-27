@@ -139,7 +139,7 @@ SHOTS = {
     "above": eye([200, 1010, -520], [0, 0, 0], 110),
     "back": eye([-300, 200, 1080], [0, 0, 0], 112),
 }
-PARTS = {"nucleus": "Kusudama", "membrane": "Beads", "cytoplasm": ("Star", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Hands", "membrane": "Beads", "cytoplasm": ("Star", "streams"), "sky": "Lookout"}
 FLORA = [
     {"species": "Honesty", "element": "Charge", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Fuchsia", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

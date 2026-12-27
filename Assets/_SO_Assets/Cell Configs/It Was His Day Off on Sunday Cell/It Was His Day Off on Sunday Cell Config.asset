@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was His Day Off on Sunday Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was His Day Off on Sunday
+  Description: There was a fire, and there was a big piece of beef in front of it on a stick, and it has got to go round, or it is black on one side. And somebody has to turn it, and it takes three hours. So there was a wheel up on the wall, like the one that a hamster has, and there was a dog in it. He was a special sort. He was long, and he had bendy legs, and one of his eyes was a different colour. When he walked, the beef went round. And there were two of them, and they took turns, and they knew whose turn it was. On Sunday they went to church, and they lay on everybody's feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a6451df9481358c8d02b3e7726e11dfc, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e6dd0f7866c0b406055c87c9d4d9fba9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 95664aeaaef20ba951da3a218f025194, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 67426200
+    RestlessExitVolume: 67423000
+    FrenzyEnterVolume: 67473600
+    FrenzyExitVolume: 67464000

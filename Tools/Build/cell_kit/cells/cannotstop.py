@@ -303,7 +303,7 @@ SHOTS = {
     "stage": look(UP * 545 + X * 205 + Z * 130, UP * 580, 104, UP),
     "far": look(X * 900 + UP * 420 - Z * 500, UP * 60, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bunting", "cytoplasm": ("Petal", "clumps"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Luggage", "membrane": "Danse", "cytoplasm": ("Petal", "clumps"), "sky": "Rooftops"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

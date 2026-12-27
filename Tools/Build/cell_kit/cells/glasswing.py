@@ -226,7 +226,7 @@ SHOTS = {
     "under": {"pos": _n(_a.p(640, UP0 - 110, 220)), "target": _n(_a.p(180, UP0 + 60, -60)), "fov": 86},
     "tail": {"pos": _n(_a.p(330, 330, -760)), "target": _n(_a.p(-20, 260, -480)), "fov": 82},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Butterflies", "cytoplasm": ("Splinter", "streams"), "sky": "Vigil"}
+PARTS = {"nucleus": "Sails", "membrane": "Butterflies", "cytoplasm": ("Splinter", "streams"), "sky": "Vigil"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 1.0},
     {"species": "BeardLichen", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.9},

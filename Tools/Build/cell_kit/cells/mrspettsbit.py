@@ -407,7 +407,7 @@ SHOTS = {
     "cushions": look(on(-240, 800, 150), on(0, 620, 150), 104, UP),
     "far": look(-F * 880 - S * 560 + UP * 620, UP * 380, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Stitches", "cytoplasm": ("Feather", "clumps"), "sky": "Dawn"}
+PARTS = {"nucleus": "Tortoises", "membrane": "Stitches", "cytoplasm": ("Linen", "clumps"), "sky": "Patchwork"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

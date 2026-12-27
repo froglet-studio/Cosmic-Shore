@@ -172,7 +172,7 @@ SHOTS = {
     "slice": eye([120, 40, -900], [0, 0, 0], 104),
     "top": eye([-430, 960, -430], [120, 820, -60], 98),
 }
-PARTS = {"nucleus": "PuzzleBall", "membrane": "Lightning", "cytoplasm": ("Spark", "layers"), "sky": "Beacon"}
+PARTS = {"nucleus": "PuzzleBall", "membrane": "Lightning", "cytoplasm": ("Croaking", "layers"), "sky": "Pantry"}
 FLORA = [
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are No Gloves in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are No Gloves in It
+  Description: There never have been. The core is the tin of travel sweets. It came with the car. They are all one sweet now, and the powder has set. A light comes on when the flap comes down, and everybody in here sits up. He wants the map. It is not that map. That is a map of Belgium. The children have been told that they are nearly there four times, and one of them has gone a funny colour, and he has asked for the tin. That is what it is for. Mother has said that they should have turned left at the sheep. He has said that there were a lot of sheep. There is a banana behind the handbook, and it has been to Cornwall. The torch does not work. The other torch is for finding that torch. The dog is the only one who knows the way, and he is asleep.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 06a3704c41c27f9ca887f555c38757ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1aff52fb108a60499455df2a9662922f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66a340bb0d838f5e7532ebfdc906e2e2, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 898aefd99efb6d724432683883318462, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 36dfaf11ef79583578a66060be362cc8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 54578200
+    RestlessExitVolume: 54575000
+    FrenzyEnterVolume: 54631600
+    FrenzyExitVolume: 54622000

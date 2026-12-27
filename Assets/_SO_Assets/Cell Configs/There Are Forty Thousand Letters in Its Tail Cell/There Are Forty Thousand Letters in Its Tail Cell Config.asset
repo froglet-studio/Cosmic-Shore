@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are Forty Thousand Letters in Its Tail Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are Forty Thousand Letters in Its Tail
+  Description: There were soldiers all the way round, and nobody could get in, and nobody could get out, and there was nothing to eat but the elephants. They could get letters out. They put them in a balloon and let go. But you can not steer a balloon, so nothing could come back in, and nobody knew if their mum was all right. And then they thought, the pigeons live here. So they put the pigeons in the balloon as well. And there was a man who could make a photograph so small that you could not see that it was one. So people wrote their letters, and they stuck them all up on a wall, as big as a door, and he took a picture of the wall, and it came out as big as a stamp. And they rolled up the stamps, and they put them in a bit of goose feather, and they tied it on her tail. She does not know. She thinks that she is only going home. There was snow, and there were hawks, they had sent for hawks specially. Three hundred of them set off, and only about sixty got in. And when one did they rang a bell. They put it in a magic lantern, and it came up as big as the wall again, and there was a row of ladies who wrote it all down, and somebody ran round with them. Dear Henri, it says. We are all quite well. The cat has had kittens.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cafc4ea936f5f5454b8f98652f3dafef, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e6e8a35b7670ddc53861e7eca39f6db3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5759a27b9d50cc232d6a213ab752ffde, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7879982cd8f1b40ab56500add7056c00, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 10085fe8b37f2c65b7d7f39e422f8e78, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 24668200
+    RestlessExitVolume: 24665000
+    FrenzyEnterVolume: 24714600
+    FrenzyExitVolume: 24705000

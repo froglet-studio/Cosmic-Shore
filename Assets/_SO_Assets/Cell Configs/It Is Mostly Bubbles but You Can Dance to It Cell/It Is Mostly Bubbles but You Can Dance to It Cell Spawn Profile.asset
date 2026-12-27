@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Is Mostly Bubbles but You Can Dance to It Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 774b5e6fcdd37d27f57ec599c2760273, type: 2}
+  - {fileID: 11400000, guid: a1746e178d4aeeac30b0f7ce5ea5a805, type: 2}
+  - {fileID: 11400000, guid: dc57123527011670818e2112435b9e93, type: 2}
+  - {fileID: 11400000, guid: db83dd15c48549d7c5f4dbde5c98e187, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: ff802be94e3844cd60aa6173bfae60a8, type: 2}
+  - {fileID: 11400000, guid: ba00e3e1c2eb72a3b9a5396f08af8f61, type: 2}
+  - {fileID: 11400000, guid: 089048a4d8258aa134bc71321f4a4576, type: 2}
+  - {fileID: 11400000, guid: e6013f4dd236d87b30bb4813d04a4a4f, type: 2}

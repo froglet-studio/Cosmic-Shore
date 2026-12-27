@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Please Write in Pencil Cell Config
+  m_EditorClassIdentifier:
+  CellName: Please Write in Pencil
+  Description: It is a proper post office. It has a counter, and it opens at ten. When there is a flag up on the float, there is somebody in. You buy a card on the beach, and it is made of something that does not mind, and you write it with a pencil, because of the ink. Then you put on your mask and swim down. The postman is wearing a mask as well, and a cap, and lead in his belt so that he does not float away from the counter. There is no use putting a wet stamp on a wet card, so he has a thing like a pair of pliers that bites it, and that is your postmark. He nods. Nobody has ever complained about the queue. He had to be taught to dive, and the fish had to be taught that cards are not for eating. It has been hit by a cyclone, and it was closed for a time, while they looked for it. The core is the postman. He would like to ask you if there is anything of value in the parcel, but he can only make bubbles.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 43d2c94503f8f0d9293041e7011c1815, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: d556a0fbedfd364c8faa86e7f24647aa, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2edab28ec45fa375427f1198688e022d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c1e8e3fc8fc9c86f670daae4d5787515, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 23900
+    FrenzyExit: 23300
+    RestlessEnterVolume: 46715200
+    RestlessExitVolume: 46712000
+    FrenzyEnterVolume: 46770600
+    FrenzyExitVolume: 46761000

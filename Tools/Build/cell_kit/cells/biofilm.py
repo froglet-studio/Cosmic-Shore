@@ -196,10 +196,10 @@ SHOTS = {
     "roof": eye(W.unit(G0[0] + 0.32 * SIDE) * 1130, G0[0] * (G0[1] - 60), 88, SIDE),
     "inside": eye(G0[0] * 480, G0[0] * 900, 104, SIDE),
 }
-PARTS = {"nucleus": "Meander", "membrane": "CityLights", "cytoplasm": ("Culture", "streams"), "sky": "Colony"}
+PARTS = {"nucleus": "Phagehunt", "membrane": "Livingcell", "cytoplasm": ("Culture", "streams"), "sky": "Downtown"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "Diatom", "element": "Charge", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},
+    {"species": "Diatom", "element": "Charge", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.6},
     {"species": "Radiolarian", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.35},
     {"species": "Halimeda", "element": "Time", "count": 3, "cap": 5, "sites": W.LEDGE, "scale": 0.4},
 ]

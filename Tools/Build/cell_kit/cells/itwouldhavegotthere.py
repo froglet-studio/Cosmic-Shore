@@ -184,7 +184,7 @@ SHOTS = {
     "sounder": eye([-420, 780, -860], [40, 660, -120], 88),
     "wire": eye([1040, 200, 420], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Orbits", "cytoplasm": ("Snowflake", "layers"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Satellites", "membrane": "Mobiles", "cytoplasm": ("Waiting", "layers"), "sky": "Clockface"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

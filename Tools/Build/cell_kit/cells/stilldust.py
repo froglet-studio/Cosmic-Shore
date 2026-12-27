@@ -134,7 +134,7 @@ SHOTS = {
     "lane": eye([-300, 620, 560], [260, 0, 160], 100),
     "under": eye([300, -860, -560], [0, 0, 0], 112),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Beads", "cytoplasm": ("Grain", "rings"), "sky": "Beacon"}
+PARTS = {"nucleus": "Smallworld", "membrane": "Beads", "cytoplasm": ("Grain", "rings"), "sky": "Listeners"}
 FLORA = [
     {"species": "Aurora", "element": "Charge", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Dahlia", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

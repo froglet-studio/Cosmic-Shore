@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Are Not Allowed to Stop Now Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Are Not Allowed to Stop Now
+  Description: You put the cream in there, and you put the lid on, and there is a stick coming out of the lid with a cross on the bottom. And you go up and down. Up and down. And nothing happens. You do it for the whole of a song and you look, and it is still all cream. You do it for all of the songs that you know. And then just when you can not do it any more, it goes heavy. And then it goes flop. And you look in there, and there are some yellow bits, and they are all holding on to each other. It was in there all the time! It was only that it was all in tiny drops, with a coat on, and you have knocked their coats off. And if you stop too soon then you have got nothing, only a wet cat. They used to say that it was a witch when it would not come. They put a hot poker in. My great gran put sixpence under it. She said it was mostly your arms, though.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cb24aaf8fccfa8e58287089232a05f20, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8d991cfcb47fe44a035645e3ce26df2f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 56339fddfe13b3317dba0d2db94475df, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 85083200
+    RestlessExitVolume: 85080000
+    FrenzyEnterVolume: 85129600
+    FrenzyExitVolume: 85120000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Scratched His Nose Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Scratched His Nose
+  Description: You do not shout here. He shouts. If you want it then you do something small, and he sees. One man pulls his ear. There is a lady who has bought a ton of herring every day since she was twenty by looking at the ceiling. It goes along like a train, do I hear ten, do I hear ten, ten and a half at the back, and nobody has said anything and nobody has moved, and it is gone, and there is a ticket on it. The floor is wet and the lamps are yellow. The porters go by with eleven baskets on their heads. There are fish here in rows, red ones and striped ones, and flat ones with a surprised look, and there is an octopus who has been going, one arm at a time, towards the door since about three. The core is the auctioneer. He has got a voice like a gate. He has stopped. He is pointing at you. Everybody has turned round, and they are smiling, and somebody takes off his hat. You only scratched your nose. You are the owner of a shark. It is four metres long, and it has to be out of here by six.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e6c79ad742cf5b1419c141b48e55c575, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c71556387a285ea2207aa8d87b07221d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 24200
+    FrenzyExit: 23600
+    RestlessEnterVolume: 99414200
+    RestlessExitVolume: 99411000
+    FrenzyEnterVolume: 99473600
+    FrenzyExitVolume: 99464000

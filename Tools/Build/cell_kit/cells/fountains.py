@@ -246,7 +246,7 @@ SHOTS = {
     "sheaf": by(2, 3.4, 0.60, 780, 650),
     "fan": by(3, 2.2, 0.62, 760, 640),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Drizzle", "cytoplasm": ("Ring", "streams"), "sky": "Trench"}
+PARTS = {"nucleus": "Waterwheel", "membrane": "Drizzle", "cytoplasm": ("Ring", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "Lotus", "element": "Space", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Calla", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},

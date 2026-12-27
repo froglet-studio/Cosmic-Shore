@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Put Another Beer Mat Under It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Put Another Beer Mat Under It
+  Description: He noticed it with the soup. It was all up one side. So he put a beer mat under the leg of the table, and that was in May. And then the marbles began. You put one down, on the floor, and it would think about it, and then it would go, quite fast, and stop under the bed. He has used up all of the beer mats. He has sawn a bit off one chair. He went out to have a look at the trees, because at least a tree is straight, and he came in again and lay down. The ground here has been hard since before there were people. There is some in it that still had the tusk on. And it has only got to be a bit warm, that is all, just the once, and the whole lot goes like a pudding. Nobody has fallen over yet. They are all holding each other up. Fly in where the slab has gone, round the light, out through a crack past the ice, mind the tusk, and up between the trees with your head on one side. That is it. That is straight.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 32fee3a6848bba047ef0aebab580ad0b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 033b00fa33c202254c71baf326e997d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f921623fb6c2fceb2d19c51467f677c4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ad5817f1dd03f4e07e078bb3502a4b32, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 43322200
+    RestlessExitVolume: 43319000
+    FrenzyEnterVolume: 43369600
+    FrenzyExitVolume: 43360000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Followed Them for Twenty Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Followed Them for Twenty Years
+  Description: There are some in the ditch, and they are as long as your arm, and nobody has ever found one with an egg in it. People had wondered. One of them said they came out of the mud, and one said it was dew, and one said if you cut up a horse's tail. There was a young man who cut up four hundred to look, and he gave it up and did dreams instead. And then somebody caught a thing in the sea like a willow leaf made of glass, with a face. And it was a baby one. So a man got in a boat. He thought, if I find a smaller one then I must be nearer. And he let down a net, and he measured them, and he went the way that they got little. He did it for years and years. There was a war in the middle, and a ship sank under him. He went right across the whole ocean. And they were as small as an eyelash. It was a warm place with no wind, and no land to it at all, only weed going round. It was there. He never saw a big one. Nobody ever has, not to this day. They go off down the river on a wet night when there is no moon, and they stop eating, and their eyes get big. And that is all that we know.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 33f343d26028b6a4a231cead91960364, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1233efae875291d6913290cb96bd96cd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6e6a4e96267a81603e266176893120a5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 8042200
+    RestlessExitVolume: 8039000
+    FrenzyEnterVolume: 8088600
+    FrenzyExitVolume: 8079000

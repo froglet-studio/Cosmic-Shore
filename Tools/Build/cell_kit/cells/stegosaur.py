@@ -16,7 +16,7 @@ KEY = "stegosaur"
 SEED = 1104
 NAME = "Nobody Knows What the Plates Are For"
 DESCRIPTION = "It has seventeen plates and four spikes. Everybody is sure about the spikes. The plates might be for keeping warm, or for keeping cool, or for looking twice as big from the side, and it has never said, because the part of it that would have to say so is very small and a long way down at the front. The core is its middle. Fly in at the ribs, or go up and slalom through the plates."
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Leaf", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Leaf", "streams"), "sky": "Sunburst"}
 ORIGIN = {
     "maker": "a living stegosaur, and the ferns it is getting through",
     "today": "a creature shows what each part of it is for",

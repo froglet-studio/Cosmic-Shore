@@ -155,7 +155,7 @@ SHOTS = {
     "hose": eye([-60, -560, -1100], [-160, -640, -600], 92),
     "side": eye([1020, 260, -420], [200, 60, 60], 104),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Steam", "cytoplasm": ("Rain", "streams"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Steam", "cytoplasm": ("Bloodstream", "streams"), "sky": "Moonring"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

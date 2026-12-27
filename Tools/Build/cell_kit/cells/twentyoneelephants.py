@@ -339,7 +339,7 @@ SHOTS = {
     "cable": look(L * -210 + UP * 960 + S * 150, L * 170 + UP * 680, 104, UP),
     "far": look(L * 860 - S * 560 + UP * 520, UP * 680, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Petal", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Viaducts", "membrane": "Elephantwalk", "cytoplasm": ("Coronation", "even"), "sky": "Longbridge"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

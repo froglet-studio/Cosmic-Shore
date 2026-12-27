@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Isn't Really Looking at the Stars Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Isn't Really Looking at the Stars
+  Description: It is the only fish with its face on top. It wriggles itself backwards into the sand till there's nothing left out but the eyes and the mouth, both pointing straight up, and somebody saw one lying there gazing at the sky and gave it a beautiful name. It's waiting for somebody to swim over. It has a bit of its lip that looks like a worm, and it wags that. If you tread on it there are two poisonous spines, and if that isn't enough it can give you an electric shock out of its eyes, and it doesn't smile, it has just got that sort of mouth. The stars are very nice. It has never mentioned them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f396e53c67dcb2e69a02f88f8c2e761, type: 3}
+  Sky: {fileID: 2100000, guid: fdf763ce6a05fd8b83cc2eeffd95928c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a0d4f467eb813688f4c9ff10cd589f9b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 89bec2314d7aaf643622bdc2e65aee20, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 34779200
+    RestlessExitVolume: 34776000
+    FrenzyEnterVolume: 34828600
+    FrenzyExitVolume: 34819000
