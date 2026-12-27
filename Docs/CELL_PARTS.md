@@ -198,6 +198,22 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Cheeseboard | a cheese with holes in it, and mice | mice, cheese, larders |
 | Haunted | a house and its ghosts | ghosts, empty places |
 | Whalewatch | an iceberg and the whales round it | whales, ice |
+| Phagehunt | a bacterium and a great many phages | bacteria, viruses, medicine |
+| Spacewalk | a space station with everybody outside | space, telescopes, weightless things |
+| Belfry | a bell and the bats it wakes | bells, churches, towers, bats |
+| Minehead | a seam of crystal and the mine tubs going round it | mines, crystals, salt |
+| Waltz | a grand piano and the last dance | music, dancing, parties |
+| Pearldive | a giant clam, its pearl and the submarines | shells, reefs, submarines |
+| Pterosaurs | a volcano and the pterosaurs who live on it | lava, craters, old bones |
+| Sauropods | one tall tree and everybody who can reach it | ferns, long necks, old bones |
+| Cauldron | something on the boil, and nine cats | cooking, toads, ravens, spells |
+| Rushhour | a statue on a roundabout, and the traffic | streets, cars, towns |
+| Eights | an island with the eights rowing round it | rivers, lakes, boats |
+| Toadstool | a house in a toadstool, and snails | fungi, snails, gardens |
+| Scarecrow | a scarecrow, and the crows it doesn't bother | fields, corn, crows |
+| Smallworld | a very small world with rings, a rose and rockets | stars, comets, planets |
+| Bathtime | a bath with too many bubbles, and the ducks | bubbles, soap, ponds, sponges |
+| Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |
 | Skaters | skaters round a fire, both ways | ice, rinks |
@@ -873,7 +889,7 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 - **Motion is a wave that crosses the wall**, not each piece shaking by itself: near pieces lean nearly alike.
 - **A material colour is stored as the eye sees it.** Convert it to linear before giving it to the kit's renderer.
 
-- **Put one thing in the middle and send its company round it.** Bees and a hive, swifts and a church tower, vultures and a cactus: `parts/processions.py` and `parts/roundabouts.py`
+- **Put one thing in the middle and send its company round it.** Bees and a hive, swifts and a church tower, vultures and a cactus: `parts/processions.py`, `parts/roundabouts.py` and `parts/callers.py`
   draws one figure, and `troop` stands a row of them on a circle, facing the way they go, tipped and banked, as one moving part. Two or three rows at
   different speeds and leans fill the ball; a single flat row leaves it a disc. 2026-12-27.
 - **Look at the whole set side by side now and then.** All 158 nuclei on four sheets took a minute, and four of the early ones (Masks, Moon, Clutch, Coral) stood out as
