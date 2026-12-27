@@ -959,6 +959,15 @@ from the `--in-game` picture, in two drafts at most):
 - **Leave a dark gap round the odd part, and hollow the body to make room for it** (2026-12-27). A bag, a balloon or a bib laid
   over a solid body vanishes: both are one bright sheet. Draw the body's inner edge as a second line 2 to 3 units outside the
   part, web body to that line, and the part stands alone in the dark (siamang's throat bag, hooded seal's balloon, husky's bib).
+- **Fur is a jagged edge with a sheet behind it: two `rib`s and a `K.web`, never one closed `shape`** (2026-12-27). `K.fill`
+  keeps nine points a side, so every tuft on a closed outline is smoothed away. Draw the outer edge as one rib with teeth 8 to 12
+  units deep, the edge round the face as another, and web them (baboon's cloak, mountain goat's trousers, papillon's ears).
+- **A patterned coat is separate patches with the dark between them**, each rooted on the one before (African wild dog). A
+  hollow ring where the pattern should be reads as a horn or a bone. **Folds are the same idea across**: a stack of thick
+  crescents, dark under each (shar pei; with split jowls the same dog was a bulldog to both judges, so the muzzle is one pad).
+- **Glasses, masks and moustaches start on the centre line**, so the two halves join over the nose (spectacled bear, Inca tern).
+- **A part that is there for truth and not for the picture costs a guess**: a tail drawn on both sides was "arms" to everybody.
+  Leave it off when the front view would not show it.
 - **Rings within rings, small eyes, no beak to speak of: that is how to tell one owl from another.** Two big ringed eyes are
   "an owl". Three thin bands round each small close-set eye, cut off where the two sets meet, are the great grey owl at once.
 - **A thing in the animal's place needs a line to hang on.** Eggs, pebbles and berries rooted one by one on the body turn into
