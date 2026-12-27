@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the Heap That Saved Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the Heap That Saved Them
+  Description: There were some men in a castle and they were having a meeting, and it was about church. And some other men came up the stairs, and there were a lot of them, and they had boots on. And they said, did you write this letter. And he said, can I think about it until Friday. And they said no. And they had a very big window, and it had a nice view. And they put one of them out of it, and then they put the other one. And there was a man who had only come to do the writing down, and he said, I am just the secretary, and he went as well. And it was seventy feet. And somebody looked out to see, and he said, well I never, he is getting up. And one lot of people said that it was angels. They said that they had come and got them under the arms. And the other lot of people said that it was not angels, it was a heap, and it was what they had been tipping out of the window for years. And they both wrote it down. And there was a war about it and it was thirty years. And the secretary went to see the emperor, all smelling, and he told him, and the emperor made him a lord. And he had to pick a name. And it was Lord High Fall.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1547608fb067f13e78a696593cf709bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 62b3039a643b1c8a2046a1f8063775c8, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ba5fc781724771eacc9e9b288d858ee5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e4c9b9db53454b140c73e54558bfadfd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 51549200
+    RestlessExitVolume: 51546000
+    FrenzyEnterVolume: 51596600
+    FrenzyExitVolume: 51587000

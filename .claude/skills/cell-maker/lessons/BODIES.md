@@ -45,3 +45,6 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **Somebody beside a big box stands further out than its front corner looks.** The chairmen (`acupboardwithaladyin`) stood level with the middle of the chair and the chair hid them both.
   Bring them towards the camera as well as out to the side.
 - **A long neck goes over the core, not in front of the sky.** With the head at y 560 the game cut it off; bent over the core and down to y 340, the goose (`itisagoose`) is all in the first view.
+- **A horse is read from its head in profile** (`heisonlystandingforoneseat`, `hehadonlyleantoverabit`). From the front, or with the neck curling back over the body, it was a snail and then an elephant.
+  Neck straight up, muzzle two and a half times as long as the head is wide and pointing away from the body, tall ears, a row of mane in another team down the back of the neck. The body stays thinner than feels right, or it is a bear.
+- **A flat black shape with the core in a hole through it** reads at once (`hehadtriedwithsoap`, a shadow being sewn on). Cut the outline first; no round body is needed.

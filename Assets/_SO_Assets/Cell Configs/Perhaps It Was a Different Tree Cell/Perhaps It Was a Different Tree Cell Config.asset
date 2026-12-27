@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Perhaps It Was a Different Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: Perhaps It Was a Different Tree
+  Description: They are waiting for somebody. And he said by the tree. And there is only the one. And they do not know what he looks like, and they do not know what he wants them for, and one of them is not sure that it was today. And the other one can not get his boot off. And he pulls it and he looks in it, and there is nothing in there. And his friend looks in his hat. And they had a carrot. And they thought about going, but they can not. And a man came past with another man on a rope, and he was carrying all of the bags, and a stool, and a chicken. And they said, why does he not put them down. And they put a hat on him, and he started thinking, out loud, and he could not stop, so they had to take it off him again. And then a boy came. And he said, he is not coming tonight. But he will come tomorrow. And the moon came up all at once. And the next day the tree had got some leaves on it. Four or five. And they swapped hats, for something to do. And the man came back on the rope and now he could not see. And the boy came, and he said that it was not him who came before. And one of them said, well, shall we go. And the other one said yes. And they did not move.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9836fcb8878a95a584e174bfce4ab409, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d336c6b6e6f9af97bd5cc12eb0cfbd04, type: 3}
+  Sky: {fileID: 2100000, guid: 904e11b4eddf523906362c864caedfe9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ec4de40f070685825461fb419d048468, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6f33c8737bd414a844ac12393039246f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 30142200
+    RestlessExitVolume: 30139000
+    FrenzyEnterVolume: 30189600
+    FrenzyExitVolume: 30180000

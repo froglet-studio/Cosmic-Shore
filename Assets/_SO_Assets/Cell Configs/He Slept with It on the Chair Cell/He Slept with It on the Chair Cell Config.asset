@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Slept with It on the Chair Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Slept with It on the Chair
+  Description: He copied things out. That was his job, and he liked it. He had some letters that he liked best and when he got to one he used to smile. And nobody spoke to him, except to put bits of paper on his head and say that it was snowing. And his coat was so old that you could see through it. And he went to a tailor with one eye, and he said, can you put a patch on it. And he held it up to the window, and he said, there is nothing to sew it to. You want a new one. And it was eighty roubles. And he had not got eighty roubles. So he stopped having tea in the evening. And he did not light the candle. And he walked on his toes to save his shoes. And it was six months, and he was hungry, and he was so happy. He thought about it all day long. It was as if he had got married. And they went and they chose the cloth. And it had a collar, and it was cat, but if you were a long way off it was marten. And he wore it once. And there was a party for it at work. And he came home across a big square in the dark, and two men with moustaches said, that is my coat. And he went to see an important person, and he shouted at him. And he got ill. And after that there was a ghost on the bridge. And it had everybody's coats off them. And it had the important one's.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f242d6a1725a68e0f1210b7617d2ee83, type: 3}
+  Sky: {fileID: 2100000, guid: 5a09aaa87577ed8e5a8a2c687049990a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 23365a00102068db501036ddadd23994, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3300cee8bcbc005981d8d6e40d9e5480, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 65034200
+    RestlessExitVolume: 65031000
+    FrenzyEnterVolume: 65080600
+    FrenzyExitVolume: 65071000
