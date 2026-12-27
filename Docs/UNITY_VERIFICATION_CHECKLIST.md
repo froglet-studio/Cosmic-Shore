@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Is Not Even for Itself, Somebody Threw It and It Never Came Back, He Will Only Be Little, They Said, There Is Only the One Biscuit, I Would Not Use That One, Said Nobody, It Has Asked for Quiet From the Violins, He Knew When to Stop, Which Is the Hard Part, They Did Not Like to Beep, It Did Not Think Much of the Trees, She Said Stay, So It Brought the Chair (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Not Even for Itself**: does it read as a cat, and do you see that it is gloves on the line?
+2. **Somebody Threw It and It Never Came Back**: does it read as a seal, and do you see the ring round its neck?
+3. **He Will Only Be Little, They Said**: does it read as a goldfish, and do you see that it is in a bag?
+4. **There Is Only the One Biscuit**: do they read as piglets, and do you find the one going the wrong way?
+5. **I Would Not Use That One, Said Nobody**: does it read as a llama, and do you see the golf clubs?
+6. **It Has Asked for Quiet From the Violins**: does it read as a cat, and do you see that it is a piano?
+7. **He Knew When to Stop, Which Is the Hard Part**: does it read as a chimpanzee, and do you see the brush and the fan of paint?
+8. **They Did Not Like to Beep**: does it read as a lioness, and do you see that it is a car she is on?
+9. **It Did Not Think Much of the Trees**: does it read as a beaver, and do you see that they are Christmas trees?
+10. **She Said Stay, So It Brought the Chair**: does it read as a dog, and do you find the chair?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 He Has Had a Look at All of Them, It Is Coming Down When It Is Ready, There Is a Large Area of Something Coming In From the Left, Do Not Wind the Window Up, It Has Been Told to Go Round the Garden Twice, It Has Only Knocked the One, She Went In at the Shallow End, It Has Got Trainers On So It Will Not Slip, It Was Only After a Drink of Water, He Goes for the Slow Ones (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

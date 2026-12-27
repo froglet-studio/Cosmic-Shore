@@ -18026,6 +18026,21 @@ And ten more, from a squirrel at the beer taps to a turkey in a rose garden:
 
 They ask for a bar with pumps on it, a telegraph pole, a weather map as big as the world, a jeep with the top off, kitchen scales, a floor of dominoes, a swimming pool, the edge of a road, a bath, and a rose garden.
 
+And ten more, from a cat who steals gloves to a dog who brought its chair:
+
+- **It Is Not Even for Itself**: a cat stretched up the side of the core to a washing line of gloves and socks, with more of them in a box.
+- **Somebody Threw It and It Never Came Back**: a seal curled under the core with a plastic ring stuck round its neck, and a man with some big scissors.
+- **He Will Only Be Little, They Said**: a goldfish going round the core inside a clear plastic bag, with a hand holding it by the knot.
+- **There Is Only the One Biscuit**: looking down on five piglets in numbered coats going round a track, one of them the wrong way, and the core for the biscuit.
+- **I Would Not Use That One, Said Nobody**: a llama standing over the core on a striped golf course with two bags of clubs on it, and a man reaching up.
+- **It Has Asked for Quiet From the Violins**: a cat sitting over the core at a round piano with a paw on the keys, and an orchestra waiting behind.
+- **He Knew When to Stop, Which Is the Hard Part**: a chimpanzee sitting round the core with a loaded brush in its hand and a fan of paint on the paper behind.
+- **They Did Not Like to Beep**: a lioness asleep along the bonnet of a car, with the core for the engine and four people in the front.
+- **It Did Not Think Much of the Trees**: a beaver in a shop holding the core like a bauble, with plastic Christmas trees down both sides.
+- **She Said Stay, So It Brought the Chair**: a dog running over the core with a cafe chair coming after it on a long lead.
+
+They ask for a washing line of odd gloves, a beach, a plastic bag as big as the world, a race track, a golf course, a round piano, a sheet of paper with a fan of paint on it, the front of a car, a shop full of plastic trees, and a high street.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
