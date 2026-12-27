@@ -17,7 +17,7 @@ SEED = 1482
 NAME = "Then It Struck One"
 DESCRIPTION = "It's dark in the hall. There's a mouse on the clock. It's come up inside, up the string that the weights are on, there's a hole by the seven where somebody's finger goes, and now it's out on the front, on the big hand, holding on. It wanted to see. You can see all the way along the hall from here, there's a coat, there's a crumb under the table by the leg. The hand goes round so slowly that you'd say it didn't. It was going up when it got on. It's nearly at the top. The mouse has got its tail round the six, or it had, and behind its feet there's something winding itself up, it goes whirr, very quietly, like somebody breathing in. There's a cathedral with a door cut for the cat, for this. It got through eighteen of them."
 SUBJECT = "A mouse that ran up the clock, hickory dickory dock, on the minute hand of a grandfather clock face."
-PARTS = {"nucleus": "Cheeseboard", "membrane": "Clockwork", "cytoplasm": ("Horology", "even"), "sky": "Clockface"}
+PARTS = {"nucleus": "Cheeseboard", "membrane": "Talltale", "cytoplasm": ("Horology", "even"), "sky": "Clockface"}
 ORIGIN = {
     "maker": "living mice, and a clock that still goes",
     "today": "somebody who's got a good view and one minute",
