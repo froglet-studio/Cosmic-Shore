@@ -18221,6 +18221,21 @@ And ten more, from a walrus asleep on a submarine to a hippo looking in shop win
 
 They ask for the deck of a submarine, a vineyard, an office block, a kitchen in Queensland, a front door in Florida, a bathroom, a front garden on a cold morning, a camp site in the rain, a path in Texas, and a high street at night.
 
+And ten more, from a reindeer kept awake by its own antlers to a python in a grand piano:
+
+- **It Cannot Get to Sleep for Its Own Head**: a reindeer looking up at you with its shining antlers right round the core, and a man with a pot of paint.
+- **It Has Not Chewed It, It Is Just Minding It**: a tiger sitting behind the core with both arms round it and a boot hanging from its mouth by the lace.
+- **They Get In in November and That Is That Till March**: a capybara up to its chin in a hot bath with the core on its head, one on each side with a fruit on theirs, and more fruit bobbing about.
+- **Do Not Do the Back, It Likes to Do Its Own Back**: a white hen with the core for its front, a hairdryer pointing at it, and all its feathers blown over to one side.
+- **It Wants to Know What You Think About the Leaves**: an elephant with a brush in its trunk, and nine petals painted round the core.
+- **They Are Not Heavy, They Are Just All Talking at Once**: a donkey coming straight at you over the core with two lambs' heads out of the coat on each side, and a shepherd.
+- **It Will Wake Up There and It Will Not Know How**: a rhinoceros upside down under a helicopter with the core between its legs and a sock on its eyes.
+- **Breathe In, and Do Not Move, It Has Got Comfortable**: a goat standing over the core, on the back of a man lying on a mat, and people behind with their arms up.
+- **It Weighs the Same as a Loaf, Not Counting the Bear**: a teddy with the core for its tummy and one ear, and a baby sloth's face over its shoulder with both arms round it.
+- **He Said It Was Flat and He Did Not Say What Was**: looking down into a grand piano with a python going round the core and out over the keys.
+
+They ask for a road in Finland in the dark, a forest in India, a hot bath at a zoo in winter, a kitchen the day before a show, a bit of shade in Thailand, a mountain in Italy in the spring, a mountain with no road, a barn with yoga in it, a hospital for sloths, and a front room in Queensland.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

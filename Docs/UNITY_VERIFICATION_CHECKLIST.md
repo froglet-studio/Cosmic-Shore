@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Cannot Get to Sleep for Its Own Head, It Has Not Chewed It, It Is Just Minding It, They Get In in November and That Is That Till March, Do Not Do the Back, It Likes to Do Its Own Back, It Wants to Know What You Think About the Leaves, They Are Not Heavy, They Are Just All Talking at Once, It Will Wake Up There and It Will Not Know How, Breathe In, and Do Not Move, It Has Got Comfortable, It Weighs the Same as a Loaf, Not Counting the Bear, He Said It Was Flat and He Did Not Say What Was (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Cannot Get to Sleep for Its Own Head**: does it read as a reindeer, and do you see that the antlers go round the core?
+2. **It Has Not Chewed It, It Is Just Minding It**: does it read as a tiger, and do you see the boot?
+3. **They Get In in November and That Is That Till March**: does it read as a capybara, and do you see that it is in a bath?
+4. **Do Not Do the Back, It Likes to Do Its Own Back**: does it read as a hen, and do you see that it is being blow-dried?
+5. **It Wants to Know What You Think About the Leaves**: does it read as an elephant, and do you see the flower?
+6. **They Are Not Heavy, They Are Just All Talking at Once**: does it read as a donkey, and do you see the lambs?
+7. **It Will Wake Up There and It Will Not Know How**: does it read as a rhinoceros, and do you see that it is upside down?
+8. **Breathe In, and Do Not Move, It Has Got Comfortable**: does it read as a goat, and do you see that it is standing on somebody?
+9. **It Weighs the Same as a Loaf, Not Counting the Bear**: does it read as a sloth, and do you see the teddy?
+10. **He Said It Was Flat and He Did Not Say What Was**: does it read as a snake, and do you see that it is in a piano?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Permission to Come Aboard Was Not Asked For, They Clock On at Ten and They Do Not Stop for Lunch, It Has Got an Appointment with Itself, It Can See That You Have Got a Pear, It Has Rung Twice, They Must Be Out, It Has Not Even Got Its Feet Wet, Do Not Bring It in the House, It Will Thaw, They Have Asked It Nicely and It Has Zipped It Up, Somebody Said Good Morning to It, It Was Only Looking and It Has Not Touched Anything (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
