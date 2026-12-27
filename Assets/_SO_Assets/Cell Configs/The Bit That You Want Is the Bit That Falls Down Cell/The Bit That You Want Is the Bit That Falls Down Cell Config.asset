@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Bit That You Want Is the Bit That Falls Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Bit That You Want Is the Bit That Falls Down
+  Description: It is two sticks, and there is a bit of an eel in the middle. It really is, it is eel skin, because it does not wear out. You hold on to the long one and the short one flies round, and it comes down flat. And there are four of them, and they stand round in a ring, and they do it one after the other, one, two, three, four, like bells. And if you do it on the wrong go then it is somebody's head. It took all of the winter. And it is for knocking the wheat out of its coat. And then you have got the wheat and the coat all in a heap together. And so they open both of the doors of the barn, and they wait for a wind, and they throw it all up in the air with a big flat basket. And the coats blow out of the door. And the wheat is too heavy and it comes back to you. So nobody had to pick anything out! And then a man made a machine that did it in a day, and they were so angry that they set fire to it. It was their winter.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 435fee683185892a3591d2f12cfc88b3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e9e2499d7e6a82e0dcfa2e3bf7542902, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2299a26b96b2c9b19be6c550cddf8538, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 61e746f6981b0a8ac81bac462144b1b6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 36850200
+    RestlessExitVolume: 36847000
+    FrenzyEnterVolume: 36897600
+    FrenzyExitVolume: 36888000
