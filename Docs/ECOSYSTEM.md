@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Shut on Windy Days, Everybody Sits Down and Then He Turns the Tap, South, in Every Direction, They Are Still Doing His Ear, If You Are Late You Hit Somebody's Hammer, Everybody Wants to Come Down It Last** (2026-12-25), six cells:
+
+- **It Is Shut on Windy Days**: A flower made of polished steel, as high as a six floor house, opening its petals over a pond in a city park with one petal late.
+- **Everybody Sits Down and Then He Turns the Tap**: A bishop's garden where the water comes out of the chairs, with a dinner table for ten, a stag with jets in its antlers, a crown held up by a fountain and a little town of moving figures.
+- **South, in Every Direction**: A black submarine that has just pushed up through the ice at the top of the world, with polar bears looking at it and some of the crew playing football.
+- **They Are Still Doing His Ear**: The end wall of a row of flats being painted with the face of the old man who sells fruit in front of it, by four people hanging on ropes.
+- **If You Are Late You Hit Somebody's Hammer**: Twenty blacksmiths stand in a ring in a harbour shed and hit one white-hot anchor in turn, so that the hammers go round like a wave.
+- **Everybody Wants to Come Down It Last**: The marble staircase of an opera house on the night of a masked ball, with a chandelier over it and two people on the landing who will not go first.
+
 **He Only Does It on Wednesdays Now, The One on the Top Has Not Eaten Since Tuesday, That Is Eight Hundred and Four Rings, He Has Had a Very Big Breakfast, This Train Is Not in Service, You Have to Wait for the Varnish** (2026-12-25), six cells:
 
 - **He Only Does It on Wednesdays Now**: A golden peacock in a golden tree, with its tail wide open in feathers of blue and gold, an owl in a round cage, a cockerel, and a clock inside a mushroom.

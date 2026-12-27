@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Shut on Windy Days, Everybody Sits Down and Then He Turns the Tap, South, in Every Direction, They Are Still Doing His Ear, If You Are Late You Hit Somebody's Hammer, Everybody Wants to Come Down It Last (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Shut on Windy Days, Everybody Sits Down and Then He Turns the Tap, South, in Every Direction, They Are Still Doing His Ear, If You Are Late You Hit Somebody's Hammer, Everybody Wants to Come Down It Last". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Shut on Windy Days**: Go in between two petals and round the four stamens in the middle, then out underneath and look up at the back of them.
+2. **Everybody Sits Down and Then He Turns the Tap**: Fly down the long table between the jets to the bishop, then round past the stag and the little town to the floating crown.
+3. **South, in Every Direction**: Fly along the crack beside the hull and over the tall fin, then follow the bears' footprints right round it.
+4. **They Are Still Doing His Ear**: Climb the wall close under his nose and out between the ropes, then come down over the awning to the man himself.
+5. **If You Are Late You Hit Somebody's Hammer**: Look straight down on the anchor from the open roof, then fly in under the hammers to the fire.
+6. **Everybody Wants to Come Down It Last**: Fly up the middle of the stairs, choose left or right at the landing, and come back along the gallery under the painted roof.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 He Only Does It on Wednesdays Now, The One on the Top Has Not Eaten Since Tuesday, That Is Eight Hundred and Four Rings, He Has Had a Very Big Breakfast, This Train Is Not in Service, You Have to Wait for the Varnish (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Only Does It on Wednesdays Now, The One on the Top Has Not Eaten Since Tuesday, That Is Eight Hundred and Four Rings, He Has Had a Very Big Breakfast, This Train Is Not in Service, You Have to Wait for the Varnish". Never run in Unity. Toy Box, Cell Selector.
