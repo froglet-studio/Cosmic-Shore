@@ -246,3 +246,11 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **Half a core for each side of the choice** (hot and cold, soup and spoon) is quicker to read than any mark.
 - **One thing that goes all the way round** (a sheet held up by forty people, a receipt, a coat with its buttons) ties the cell together better than forty things that each stand alone.
 - **Hang something from the core to the person in front** (a string of bags, a curly cord). It leads the eye from the way in to the middle.
+
+## Twenty more small habits (2026-12-27, batches 491 to 500)
+
+- **Put the people who make the habit happen on show.** The laces do not come undone, forty-eight men with ropes undo them. The tap does not drip, an orchestra waits for it. The joke is then something the pilot can see all the way round, and not only in the words.
+- **Give two hands or two halves to a core about two people** (the two who went for the same piece of popcorn). One hand alone is only a hand.
+- **A soft or lumpy thing needs its lobes in the outline.** Popcorn was a plain ball until it got round lumps that stand out past the edge.
+- **Leather, quilts and padding** read as squares turned by 45 degrees with a button at each corner. Upright squares read as tiles.
+- **Letters and figures are seen from the front, and +x is on the left of the screen.** Lay a figure four or a Z out on paper as the pilot sees it, then change the sign of every x.

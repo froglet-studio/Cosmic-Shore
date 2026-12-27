@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Loosened It for You Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Loosened It for You
+  Description: The core is the lid. It is on a jar of beetroot. Everybody has had a go. The Mighty Bruno went first, and he has gone to lie down. They have run it under the hot tap. They have tapped it all round with a spoon, and they have tried a tea towel, and a rubber glove, and the door. Eleven strong men have pulled one way and an elephant has pulled the other. The band has played the bit with the drums so many times that the drummer has asked for a chair. Give it here, says a very small old lady in the second row, and she puts down her bag. It goes pop. It is the best thing that has ever been seen in a tent. There is one moment when nobody says anything at all, and in that moment, from under a blanket, in a small voice, Bruno says it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59cd606cff93e2e7fa89cf65357010b6, type: 3}
+  Sky: {fileID: 2100000, guid: 6b7227e12ae275a4b2d8a079e7d71b04, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 28477b29eaf4edf5ff2875bfc24ec860, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 263eaacebd2212d66f05b4f31e09d3fe, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 20600
+    FrenzyExit: 20000
+    RestlessEnterVolume: 113291200
+    RestlessExitVolume: 113288000
+    FrenzyEnterVolume: 113346600
+    FrenzyExitVolume: 113337000
