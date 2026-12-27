@@ -56,3 +56,15 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A skull or a mask goes in profile, with the core for its eye** (the Mari Lwyd). A floating island is a wide flat plate with the core on top (Laputa).
 - **For a shot inside a street or a hall, stand on its middle line and look a long way down it**, a little above the heads. Try fifty places near the one that you want by sum before drawing,
   and keep the one whose nearest prism is 30 or more away. A camera moved by eye usually lands in somebody's hat.
+- **Anything that has to be seen stands under 600 above the middle.** The angel on Tosca's castle, at 760 to 1,050, was cut off by the first camera. When a
+  tall thing cannot come down, put the second half of the story on the rim beside it (Tosca on the wall) and give one shot from the rim's own height.
+- **A cup, a cradle or a boat holds the core only if its near side is low.** Socrates' cup hid the core until its rim came down to 20 under the middle; the
+  cradle of Finn McCool has its front cut away; Lohengrin's boat shows because it rises only at its two ends.
+- **An arc over the core tells a thing in order.** Deucalion's stones leave the hand round, go soft at the top and come down as people. Two arcs, one to each
+  side and at different depths, never cross.
+- **A sound is an outline said three times.** The Tell-Tale Heart beats as three hearts, each larger and further from the core, in front of it and behind it.
+  An outline in front of the core needs to clear it in depth only, so it may be as small as you like.
+- **Lay threads along the line of the camera.** The warp of Silas Marner's loom runs from back to front above and below the core: thin lines that all point at
+  it, and it is never covered.
+- **A solid thing is a stack of rows, not two leaning sticks.** The points of Ariadne's crown were scaffolding until each was four plates, then three, two, one.
+- **Turn a rolled thing's axis toward the camera** (Peter Schlemihl's shadow). A house in water is the same house upside down, a third darker (Usher).
