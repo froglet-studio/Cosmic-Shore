@@ -168,7 +168,7 @@ A creature's limbs are thinner than a pixel from a normal distance, so open outl
 5. Kill one: the body withers as before and the crystal is free to take.
 6. Six new ones, drawn solid from the start: Gypaetus (a vulture with a bone), Heteroconger (garden eels), Antennarius (frogfish), Bipes, Heterocephalus, Amphioctopus. Each is named at a glance, in all four elements.
 7. `claude/solid-creatures-110`: 47 animals and birds that stand side on (horses, camels, dogs, rhinos, dinosaurs, waders) have legs with some width, and 18 more bodies are solid. Release an Equus, a Dromedary, a Giraffa and a Curlew: the body stands on its legs instead of floating above them, and the legs swing whole, with no gap at the hip or tear at the knee.
-8. Four new pairs on the same branch: Turdus (two robins, one worm), Sula (boobies, one foot up), Ectophylla (white bats under a leaf), Ciconia (storks on a nest). Each is named at a glance, in all four elements, and the worm does not come away from the bills when they pull.
+8. Seven new pairs on the same branch: Turdus (two robins, one worm), Sula (boobies, one foot up), Ectophylla (white bats under a leaf), Ciconia (storks on a nest), Pygoscelis (penguins with a pebble), Gymnothorax (morays in a rock), Sapajus (capuchins with a nut). Each is named at a glance, in all four elements, and the worm does not come away from the bills when they pull.
 
 ## 🔴 Nuclei with working parts (`claude/cell-parts-5`, 2026-12-25, Garrett) — FILMED IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
