@@ -49,6 +49,7 @@ void main(){
             "_ShelfStrength", "_ShelfCount", "_ShelfRise", "_ShelfTop", "_ShelfJars", "_ShelfSeed", "_ArchStrength", "_ArchCount", "_ArchRise", "_ArchTiers", "_ArchHeight", "_ArchMirror",
             "_SeaStrength", "_SeaHeight", "_SeaRise", "_SeaScale", "_SeaGlint",
             "_GlobeStrength", "_GlobeSize", "_GlobeBands", "_GlobeStone", "_GlobeWarm", "_GlobeRing", "_GlobeCrown",
+            "_PaneStrength", "_PaneCount", "_PaneRise", "_PaneHeight", "_PaneWidth", "_PaneTall", "_PaneTiers", "_PaneShape", "_PaneBars", "_PanePaper", "_PaneCloth", "_PaneRoof",
             "_CloudStrength", "_CloudHeight", "_CloudRise", "_CloudScale", "_CloudGlow", "_WheelStrength", "_WheelCount", "_WheelSize", "_WheelFace", "_WheelSeed", "_GrassStrength", "_GrassCount",
             "_GrassRise", "_GrassHeight", "_GrassLean", "_GrassBloom", "_GrassSeed",
         };

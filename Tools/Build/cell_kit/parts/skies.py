@@ -269,6 +269,34 @@ SKIES = {
                 "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
 }
 
+# ---- a room with windows, and something outside them ----
+SKIES.update({
+    # lying awake with the curtains not quite shut
+    "Bedroom": {**ALONE, "_PaneStrength": 1.0, "_PaneCloth": 1.0, "_GlobeStrength": 0.8, "_GlobeSize": 0.15, "_GlobeStone": 1.0, "_GlobeWarm": 0.10, "_GlobeLight": (0.75, 0.35, 0.10), "_GlobeDirection": (-0.383, 0.02, 0.924),
+                "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # the front room of a house by the sea
+    "Seaside": {**ALONE, "_PaneStrength": 1.0, "_PaneCount": 6.0, "_PaneWidth": 0.62, "_PaneRise": 1.1, "_PaneBars": 3.0, "_PaneCloth": 1.0, "_SeaStrength": 1.0, "_SeaHeight": -0.12, "_SeaScale": 3.2, "_SeaGlint": 0.6, "_SeaDirection": (0.0, 0.0, 1.0),
+                "_CoreBrightness": 0.7, "_CoreSize": 0.004, "_CoreHaloSize": 0.10, "_CoreDirection": (0.0, 0.30, 1.0), "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # tall windows and nobody in the pews
+    "Chapel": {**ALONE, "_PaneStrength": 1.0, "_PaneCount": 12.0, "_PaneShape": 1.0, "_PaneRise": 1.7, "_PaneWidth": 0.46, "_PaneTall": 0.86, "_PaneBars": 3.0, "_PanePaper": 0.0, "_PaneHeight": -0.2,
+               "_ShaftStrength": 0.40, "_ShaftScale": 5.0, "_ShaftFalloff": 1.6, "_ShaftDirection": (0.25, 1.0, -0.15), "_StarBaseProb": 0.02, "_StarBrightness": 0.6},
+    # two rows of round windows, under water
+    "Portholes": {**SKIES["Murk"], "_PaneStrength": 1.0, "_PaneCount": 12.0, "_PaneShape": 2.0, "_PaneRise": 0.62, "_PaneTiers": 2.0, "_PaneWidth": 0.62, "_PaneTall": 0.72, "_PaneBars": 1.0, "_PanePaper": 0.0, "_PaneHeight": -0.45},
+    # a glasshouse in a wood
+    "Glasshouse": {**SKIES["Woodland"], "_PaneStrength": 1.0, "_PaneCount": 16.0, "_PaneRise": 0.75, "_PaneTiers": 4.0, "_PaneWidth": 0.94, "_PaneTall": 0.95, "_PanePaper": 0.0, "_PaneHeight": -0.4, "_PaneRoof": 0.0},
+    # the same glass with nobody to cut anything back
+    "Overgrown": {**SKIES["Rushes"], "_PaneStrength": 1.0, "_PaneCount": 14.0, "_PaneRise": 1.5, "_PaneTiers": 2.0, "_PaneShape": 1.0, "_PaneWidth": 0.90, "_PaneTall": 0.95, "_PaneBars": 3.0, "_PanePaper": 0.0, "_PaneHeight": -0.4, "_PaneRoof": 0.0,
+                  "_GrassCount": 40.0, "_GrassRise": 1.1, "_GrassBloom": 0.12},
+    # the ninth floor, after everybody has gone home
+    "Office": {**SKIES["Downtown"], "_PaneStrength": 1.0, "_PaneCount": 10.0, "_PaneRise": 0.8, "_PaneTiers": 2.0, "_PaneBars": 1.0, "_PaneWidth": 0.88, "_PanePaper": 0.0, "_PaneHeight": -0.35},
+    # round windows under the roof, and old paper
+    "Attic": {**ALONE, "_PaneStrength": 1.0, "_PaneCount": 5.0, "_PaneShape": 2.0, "_PaneRise": 0.8, "_PaneWidth": 0.42, "_PaneHeight": -0.2, "_StarBaseProb": 0.05, "_StarBrightness": 1.0},
+    # mountains, from indoors
+    "Winterroom": {**SKIES["Sierra"], "_PaneStrength": 1.0, "_PaneCount": 9.0, "_PaneBars": 3.0, "_PaneWidth": 0.6, "_PaneHeight": -0.2},
+    # the top of a lighthouse in bad weather
+    "Lanternroom": {**SKIES["Heavysea"], "_PaneStrength": 1.0, "_PaneCount": 14.0, "_PaneRise": 1.6, "_PaneWidth": 0.94, "_PaneTall": 0.94, "_PaneBars": 2.0, "_PanePaper": 0.0, "_PaneHeight": -0.45},
+})
+
 
 def material(text, name, sky):
     """The shared sky's .mat with this sky's numbers in it."""

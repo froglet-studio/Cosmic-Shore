@@ -703,12 +703,98 @@ def _globe(m, d):
     return light, show
 
 
+def _panes(m, d):
+    """(their light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_PaneStrength"] < 0.001:
+        return light, show
+    level = np.maximum(np.hypot(d[:, 0], d[:, 2]), 0.02)
+    slope = d[:, 1] / level - m["_PaneHeight"]
+    around = np.arctan2(d[:, 2], d[:, 0]) / 6.2831853 + 0.5
+    many = np.floor(m["_PaneCount"] + 0.5)
+    lot, rise = 6.2831853 / many, m["_PaneRise"]
+    row = np.clip(np.floor(slope / rise), 0, max(m["_PaneTiers"] - 1, 0))
+    p = around * many
+    x, y = (p - np.floor(p) - 0.5) * lot, slope - row * rise
+    half, tall = 0.5 * lot * m["_PaneWidth"], rise * m["_PaneTall"]
+    # how far outside this window
+    up = np.maximum(y - (tall - half), 0)
+    square = np.maximum(np.abs(x) - half, np.maximum(-y, y - tall))
+    arched = np.maximum(np.sqrt(x * x + up * up) - half, -y)
+    round_ = np.sqrt(x * x + (y - 0.5 * tall) ** 2) - min(half, 0.5 * tall)
+    out = square if m["_PaneShape"] < 0.5 else arched if m["_PaneShape"] < 1.5 else round_
+    soft = 0.0008
+    glass = 1 - step(-soft, soft, out)
+    # its bars
+    wide = 2 * half / m["_PaneBars"]
+    a, b = (x + half) / wide, y / (wide * 1.35)
+    bar = np.minimum(np.abs(a - np.clip(np.floor(a + 0.5), 1, max(m["_PaneBars"] - 1, 1))) * wide + 9 * (m["_PaneBars"] < 1.5), np.abs(b - np.maximum(np.floor(b + 0.5), 1)) * wide * 1.35 + 9 * (m["_PaneBars"] < 1.5))
+    thick = 0.0022 + 0.020 * wide
+    bars = (1 - step(thick - soft, thick + soft, bar)) * glass
+    barline = np.exp(-np.abs(bar - thick) / 0.0012)
+    # curtains, tied back a third of the way up
+    gather = np.where(y >= tall * 0.34, 0.50 - 0.42 * step(0.0, 1.0, (y / tall - 0.34) / 0.60), 0.50 + 0.30 * step(0.0, 1.0, (0.34 - y / tall) / 0.34))
+    s = np.abs(x) / half
+    t = (s - gather) / (1.16 - gather)
+    cloth = m["_PaneCloth"] * step(0.0, 0.02, t) * (1 - step(1.14, 1.16, s)) * (y > -0.05 * tall) * (y < 1.04 * tall)
+    fold = 0.5 + 0.5 * np.sin(t * 22.0)
+    tie = np.exp(-((y / tall - 0.34) / 0.016) ** 2)
+    weave = cloth * ((0.006 + 0.036 * fold * fold + 0.036 * np.exp(-np.maximum(t, 0) * 16)) * (0.45 + 0.55 * np.clip(1 - y / tall, 0, 1)) + 0.07 * tie)
+    dark = cloth * 0.05 * fold
+    # the wall: paper above the rail, panels under it
+    q = around * many * 8
+    stripe = q - np.floor(q) - 0.5
+    line = np.exp(-np.abs(np.abs(stripe) - 0.40) * lot / 8 / 0.0012)
+    high = slope / (lot / 8)
+    v = high + 0.5 * np.mod(np.floor(q), 2)
+    v = v - np.floor(v) - 0.5
+    r, turn = np.sqrt(stripe * stripe + v * v), np.arctan2(v, stripe + 1e-6)
+    leaf = 0.24 + 0.09 * np.cos(4 * turn)
+    print_ = np.exp(-np.abs(r - leaf) * lot / 8 / 0.0014) + 0.7 * np.exp(-r * r * 160)
+    paper = m["_PanePaper"] * (0.26 * print_ + 0.12 * line) * (slope > -0.10 * rise)
+    lit = np.exp(-np.maximum(out, 0) / (0.30 * half))
+    rim = np.exp(-np.maximum(out, 0) / 0.0016) + 0.6 * np.exp(-np.abs(out - 0.12 * half) / 0.0014)
+    rail = np.exp(-np.abs(slope + 0.10 * rise) / 0.0018) + 0.6 * np.exp(-np.abs(slope + 0.13 * rise) / 0.0014)
+    panel = np.maximum(np.abs(x) - 0.40 * lot, np.abs(slope + 0.13 * rise + 0.24) - 0.18)
+    panel = np.exp(-np.abs(panel) / 0.0018) * (slope < -0.13 * rise)
+    wall = 0.010 + 0.05 * lit + paper * (0.5 + 0.5 * lit) + 0.55 * rim + 0.40 * rail + 0.24 * panel
+    # the top of the wall, and the floor
+    top = m["_PaneTiers"] * rise
+    over = step(-soft, soft, slope - top) if m["_PaneRoof"] < 0.5 else 0.0 * slope
+    roof = step(-soft, soft, slope - top) * m["_PaneRoof"]
+    wall = wall + 0.22 * np.exp(-np.abs(slope - top) / 0.002)
+    foot = -0.13 * rise - 0.48
+    floor = 1 - step(-soft, soft, slope - foot)
+    away = np.minimum(np.abs(foot + m["_PaneHeight"]), 9) / np.maximum(np.abs(d[:, 1]), 1e-3)
+    fx, fz = d[:, 0] * away * 9, d[:, 2] * away * 2.2 
+    board = np.floor(fx)
+    plank = np.exp(-np.abs(fx - np.floor(fx + 0.5)) / 0.03)
+    grain = hash31(np.stack([board, 0 * board + 3, 0 * board + 7], -1))
+    sheen = np.exp(-np.abs(slope - foot) * 2.2) * np.exp(-(x / half) ** 2 * 1.2)
+    boards = 0.012 + 0.030 * grain + 0.07 * plank + 0.16 * sheen * (0.5 + 0.5 * grain)
+    wall = wall * (1 - floor) + boards * floor
+    beam = np.minimum(1.0 / np.maximum(np.abs(d[:, 1]), 1e-3) * top, 40.0)
+    c = d[:, 0] * beam * 2.0
+    joist = np.abs(c - np.floor(c) - 0.5)
+    joist = 0.008 + 0.05 * step(0.34, 0.36, joist) + 0.12 * np.exp(-np.abs(joist - 0.35) / 0.02)
+    wall = wall * (1 - roof) + joist * roof
+    glass = glass * (1 - floor) * (1 - roof) * (1 - over)
+    open_ = np.maximum(glass * (1 - bars), over)
+    cloth = cloth * (1 - floor) * (1 - roof) * (1 - over)
+    pane = 0.010 + 0.03 * step(0.80, 1.0, np.sin((x + y) / half * 2.6 + np.floor(p) * 1.7))
+    cool = (wall * (1 - glass) * (1 - over) + (0.02 + 0.45 * barline) * bars + pane * glass * (1 - bars)) * (1 - cloth) + dark * (1 - floor) * (1 - roof) * (1 - over)
+    warm = weave * (1 - floor) * (1 - roof) * (1 - over)
+    seen = open_ * (1 - cloth)
+    s = m["_PaneStrength"]
+    return s * (cool[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"]), 1 + (seen - 1) * min(s, 1.0)
+
+
 def _over(m, d, soft):
     """The soft part of the sky at the directions `d`, with all that is drawn finely laid in it."""
     back, dust, front = soft
     light, show = _sisters(m, d)
     sky = ((back + _stars(m, d)) * dust + front + _net(m, d) + _currents(m, d)) * show[:, None] + light + _halos(m, d)
-    for before in (_globe, _ridges, _clouds, _sea, _town, _trunks, _rock, _arches, _shelf, _wheels, _grass, _canvas, _drapes):
+    for before in (_globe, _ridges, _clouds, _sea, _town, _trunks, _rock, _panes, _arches, _shelf, _wheels, _grass, _canvas, _drapes):
         light, show = before(m, d)
         sky = sky * show[:, None] + light
     return sky

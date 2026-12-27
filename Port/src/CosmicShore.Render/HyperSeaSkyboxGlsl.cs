@@ -143,6 +143,18 @@ uniform float _GrassBloom;
 uniform float _GrassSeed;
 uniform vec4 _CloudDirection;
 uniform vec4 _WheelDirection;
+uniform float _PaneStrength;
+uniform float _PaneCount;
+uniform float _PaneRise;
+uniform float _PaneHeight;
+uniform float _PaneWidth;
+uniform float _PaneTall;
+uniform float _PaneTiers;
+uniform float _PaneShape;
+uniform float _PaneBars;
+uniform float _PanePaper;
+uniform float _PaneCloth;
+uniform float _PaneRoof;
 uniform float _GlobeStrength;
 uniform float _GlobeSize;
 uniform float _GlobeBands;
@@ -1482,6 +1494,89 @@ uniform float _DriftSpeed;
     }
 
     // ================================================================
+    // A ROOM WITH WINDOWS
+    // A papered wall right round, with windows in it: square, arched or round, in one storey or several, curtained or not.
+    // The rest of the sky is what is seen through the glass. rgb is its light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    vec4 computePanes(vec3 dir)
+    {
+        if (_PaneStrength < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+        float level = max(sqrt(dir.x * dir.x + dir.z * dir.z), 0.02);
+        float slope = dir.y / level - _PaneHeight;
+        float many = floor(_PaneCount + 0.5);
+        float lot = 6.2831853 / many;
+        float rise = _PaneRise;
+        float p = (atan(dir.z, dir.x) / 6.2831853 + 0.5) * many;
+        float x = (p - floor(p) - 0.5) * lot;
+        float y = slope - min(max(floor(slope / rise), 0.0), max(_PaneTiers - 1.0, 0.0)) * rise;
+        float wing = 0.5 * lot * _PaneWidth;
+        float tall = rise * _PaneTall;
+        // How far outside this window
+        float arch = max(y - (tall - wing), 0.0);
+        float beside;
+        if (_PaneShape < 0.5) beside = max(abs(x) - wing, max(-y, y - tall));
+        else if (_PaneShape < 1.5) beside = max(sqrt(x * x + arch * arch) - wing, -y);
+        else beside = sqrt(x * x + (y - 0.5 * tall) * (y - 0.5 * tall)) - min(wing, 0.5 * tall);
+        float soft = 0.0008;
+        float glass = 1.0 - smoothstep(-soft, soft, beside);
+        // Its bars
+        float pane = 2.0 * wing / _PaneBars;
+        float a = (x + wing) / pane;
+        float b = y / (pane * 1.35);
+        float bar = 9.0;
+        if (_PaneBars > 1.5) bar = min(abs(a - min(max(floor(a + 0.5), 1.0), _PaneBars - 1.0)) * pane, abs(b - max(floor(b + 0.5), 1.0)) * pane * 1.35);
+        float thick = 0.0022 + 0.020 * pane;
+        float bars = (1.0 - smoothstep(thick - soft, thick + soft, bar)) * glass;
+        // Curtains, tied back a third of the way up
+        float at = y / tall;
+        float gather = at >= 0.34 ? 0.50 - 0.42 * smoothstep(0.0, 1.0, (at - 0.34) / 0.60) : 0.50 + 0.30 * smoothstep(0.0, 1.0, (0.34 - at) / 0.34);
+        float s = abs(x) / wing;
+        float t = (s - gather) / (1.16 - gather);
+        float cloth = _PaneCloth * smoothstep(0.0, 0.02, t) * (1.0 - smoothstep(1.14, 1.16, s)) * (at > -0.05 && at < 1.04 ? 1.0 : 0.0);
+        float fold = 0.5 + 0.5 * sin(t * 22.0);
+        float weave = (0.006 + 0.036 * fold * fold + 0.036 * exp(-max(t, 0.0) * 16.0)) * (0.45 + 0.55 * sat(1.0 - at)) + 0.07 * exp(-(at - 0.34) * (at - 0.34) / 0.000256);
+        // The wall: paper above the rail, panels under it
+        float q = p * 8.0;
+        float figure = lot / 8.0;
+        float across = q - floor(q) - 0.5;
+        float odd = floor(q) - 2.0 * floor(floor(q) * 0.5);
+        float v = slope / figure + 0.5 * odd;
+        v = v - floor(v) - 0.5;
+        float r = sqrt(across * across + v * v);
+        float leaf = 0.24 + 0.09 * cos(4.0 * atan(v, across + 1e-6));
+        float paper = 0.26 * exp(-abs(r - leaf) * figure / 0.0014) + 0.18 * exp(-r * r * 160.0) + 0.12 * exp(-abs(abs(across) - 0.40) * figure / 0.0012);
+        paper *= _PanePaper * (slope > -0.10 * rise ? 1.0 : 0.0);
+        float lit = exp(-max(beside, 0.0) / (0.30 * wing));
+        float rim = exp(-max(beside, 0.0) / 0.0016) + 0.6 * exp(-abs(beside - 0.12 * wing) / 0.0014);
+        float rail = exp(-abs(slope + 0.10 * rise) / 0.0018) + 0.6 * exp(-abs(slope + 0.13 * rise) / 0.0014);
+        float panel = max(abs(x) - 0.40 * lot, abs(slope + 0.13 * rise + 0.24) - 0.18);
+        panel = exp(-abs(panel) / 0.0018) * (slope < -0.13 * rise ? 1.0 : 0.0);
+        float top = max(_PaneTiers, 1.0) * rise;
+        float wall = 0.010 + 0.05 * lit + paper * (0.5 + 0.5 * lit) + 0.55 * rim + 0.40 * rail + 0.24 * panel + 0.22 * exp(-abs(slope - top) / 0.002);
+        // Boards under it, and beams over it or the open sky
+        float foot = -0.13 * rise - 0.48;
+        float ground = 1.0 - smoothstep(-soft, soft, slope - foot);
+        float above = smoothstep(-soft, soft, slope - top);
+        float board = dir.x * abs(foot + _PaneHeight) / max(abs(dir.y), 1e-3) * 9.0;
+        float grain = hash31(vec3(floor(board), 3.0, 7.0));
+        float sheen = exp(-abs(slope - foot) * 2.2) * exp(-s * s * 1.2);
+        float boards = 0.012 + 0.030 * grain + 0.07 * exp(-abs(board - floor(board + 0.5)) / 0.03) + 0.16 * sheen * (0.5 + 0.5 * grain);
+        float joist = dir.x * min(top / max(abs(dir.y), 1e-3), 40.0) * 2.0;
+        joist = abs(joist - floor(joist) - 0.5);
+        float beams = 0.008 + 0.05 * smoothstep(0.34, 0.36, joist) + 0.12 * exp(-abs(joist - 0.35) / 0.02);
+        float side = (1.0 - ground) * (1.0 - above);
+        glass *= side;
+        bars *= side;
+        cloth *= side;
+        float shine = 0.010 + 0.03 * smoothstep(0.80, 1.0, sin((x + y) / wing * 2.6 + floor(p) * 1.7));
+        float cool = (wall * side + boards * ground) * (1.0 - glass) + (0.02 + 0.45 * exp(-abs(bar - thick) / 0.0012)) * bars + shine * (glass - bars);
+        cool = cool * (1.0 - cloth) + 0.05 * fold * cloth + beams * above * _PaneRoof;
+        float seen = (glass - bars) * (1.0 - cloth) + above * (1.0 - _PaneRoof);
+        return vec4((_CellOverlayColor.rgb * cool + _CoreColor.rgb * weave * cloth) * _PaneStrength, 1.0 + (seen - 1.0) * sat(_PaneStrength));
+    }
+
+    // ================================================================
     // SHARED FRAGMENT
     // ================================================================
 
@@ -1544,6 +1639,8 @@ uniform float _DriftSpeed;
         color = color * trunks.w + trunks.rgb;
         vec4 rock = computeRock(dir);
         color = color * rock.w + rock.rgb;
+        vec4 panes = computePanes(dir);
+        color = color * panes.w + panes.rgb;
         vec4 arches = computeArches(dir);
         color = color * arches.w + arches.rgb;
         vec4 shelves = computeShelves(dir);
