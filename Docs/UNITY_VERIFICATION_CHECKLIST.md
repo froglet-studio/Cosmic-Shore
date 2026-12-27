@@ -4312,7 +4312,7 @@ Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
 10. **He Likes His Done on Both Sides**: do you see the stick and the marshmallow?
 11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
 
-## 🔴 Everybody Take a Direction, It Could Do This All Day, It Is a Snake, and That Is That, She Gets Off at the Trough, It Is Not Speaking to Anybody, He Has Been Told About the Sun, There Is a Whole Field Either Side of It, One of Them Has Got to Stay Up, You Go and Tell It, It Has Never Been Up a Tree in Its Life (2026-12-25)
+## 🔴 Everybody Take a Direction, It Could Do This All Day, It Is a Snake, and That Is That, She Gets Off at the Trough, It Is Not Speaking to Anybody, He Has Been Told About the Sun, There Is a Whole Field Either Side of It, One of Them Has Got to Stay Up, You Go and Tell It (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
 
@@ -4325,8 +4325,7 @@ Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
 7. **There Is a Whole Field Either Side of It**: do the cars read as cars?
 8. **One of Them Has Got to Stay Up**: does it read as a chimney with birds round it?
 9. **You Go and Tell It**: does it read as a horse asleep?
-10. **It Has Never Been Up a Tree in Its Life**: do you find the partridge, and do the pears read as pears?
-11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+10. In each: does the round start with every pilot in clear air, with one pilot and with nine?
 
 ## 🔴 All Four Feet, and Then You Lean, There Is Another Log Over There, It Happens at About Six O'Clock, This One Is About a Biscuit, She Only Wanted a Go, He Never Once Got One Wrong, It Has to Be That Stone, Your Father Is Down There Somewhere, It Says That This Is Its Roof, Everybody In, There Is a Man in a Hat (2026-12-25)
 

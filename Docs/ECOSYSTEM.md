@@ -17247,7 +17247,7 @@ And ten more, from a dog on a surfboard to a marmot on watch:
 
 They ask for a board to stand on, a turn on the swing, a train that whistles four times, and somebody to look out while the others lie down.
 
-And ten more, from quail asleep in a ring to a partridge in a pear tree:
+And nine more, from quail asleep in a ring to a horse asleep on its feet:
 
 - **Everybody Take a Direction**: quail asleep in a ring round the core, with their tails together and their heads out.
 - **It Could Do This All Day**: a gazelle bouncing over the core on four straight legs, while a cheetah looks the other way.
@@ -17258,7 +17258,6 @@ And ten more, from quail asleep in a ring to a partridge in a pear tree:
 - **There Is a Whole Field Either Side of It**: a pheasant running round a lane in front of three cars, with the core in the middle.
 - **One of Them Has Got to Stay Up**: jackdaws round the top of a chimney, dropping sticks down it past the core.
 - **You Go and Tell It**: a carthorse asleep on its feet over the core, with one hoof tipped up.
-- **It Has Never Been Up a Tree in Its Life**: a partridge on top of a pear tree, with the core in the fork of it.
 
 They ask for a gap in the ring, a towel by the boiler, a gate that's open, and one stick that goes across and stays there.
 
