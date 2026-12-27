@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Are Not a Hedge, Dear Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Are Not a Hedge, Dear
+  Description: And one. And two. And you are not a hedge, dear, you are a swan. Tummy in. And she bangs the stick. They are up on their toes, and there is dust coming down, and there are some of them who have never had to pick a foot up before and it has got half of the garden on it. The cypresses are good at it. They were born like that. And the elder can get her leg right up behind her ear but it does not come down again. And there is an oak. Its mother wanted it to. It is nine foot across, and they had to let the skirt out, and then they had to send off for some more skirt. Everybody goes a bit quiet when it does its jump. It does not come down where it went up. And Madame has got a face like a shut door, and she is about four hundred, and she danced it herself in front of a king. And she walks all the way along. And she stops. And she looks at the oak. And it has got its eyes tight shut, and it has let go. It has let go of the rail. It is up on the one toe with its arms round nothing, and it is not even wobbling. And she does not say one word. She puts the stick down. Fly along the rail, right round the light, and turn your feet out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6f7da00df4383d0382dc115672252687, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8b471a19a0573da8f0d940608bcd11fe, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 10258200
+    RestlessExitVolume: 10255000
+    FrenzyEnterVolume: 10305600
+    FrenzyExitVolume: 10296000

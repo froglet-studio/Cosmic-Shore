@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Actually a Cucumber Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Actually a Cucumber
+  Description: There was a family do. There were melons there, and pumpkins, there was an uncle who is a loofah, and they were all lying about. That is what they do. They put one leg out and they go along the floor. And somebody said, what about you, what are you doing now. And he said, I am a tree. And it went a bit quiet. They said, you mean you are up a tree. He said no. And you can see what he did, look, he went and lived on an island, where nobody knew him, and he stood up. It was not easy. He has not got any wood in him, it is all water, he is about as hard as a turnip. He just held his stomach in for forty million years. And he has got a lovely head of hair, for him. And the island is full of peculiar people, there is a tree that bleeds, nobody says a word. And then this goat comes. And it looks him up and down, and he can see it thinking. Fly in between the big fat legs, round the light, and out over the hair, and do not say salad.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 93cc5fabad71c57e6f1ae6c1304af076, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 968471696170b1b74958df179d950d7b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 15797200
+    RestlessExitVolume: 15794000
+    FrenzyEnterVolume: 15844600
+    FrenzyExitVolume: 15835000

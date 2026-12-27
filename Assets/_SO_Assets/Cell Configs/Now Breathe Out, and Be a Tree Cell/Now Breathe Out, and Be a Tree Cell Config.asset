@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Now Breathe Out, and Be a Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: Now Breathe Out, and Be a Tree
+  Description: Feet on the ground, she says, and then she says, now the other one off it. And hands up. And you are a tree. Feel your roots going down. And you can hear eleven people not feeling their roots. And do not hold your breath, a tree does not hold its breath. And look at something that is not moving, that will help. So they all look at the trees. And the trees have moved. They have been watching this every Tuesday since Easter, and they thought it looked nice. And the oak has got his foot up. He has never had it out before, it is all muddy. He has put his arms out sideways. He is being a man who is waiting for a bus. The birch is being a lady who has left something on the stove, and it is really very good. And there is one down. There is always one down. He has taken the mat with him. Fly in under the hands, round one leg after another, in and out, and once round the light, and breathe. Keep it there. And change legs. And that was the trees falling over.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1daa2c83d9b9e0e38fa806a7b06dded0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ef7fac2802e524fb26ded69281d59002, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 19731200
+    RestlessExitVolume: 19728000
+    FrenzyEnterVolume: 19779600
+    FrenzyExitVolume: 19770000
