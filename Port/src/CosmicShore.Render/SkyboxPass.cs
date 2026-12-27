@@ -52,6 +52,7 @@ void main(){
             "_PaneStrength", "_PaneCount", "_PaneRise", "_PaneHeight", "_PaneWidth", "_PaneTall", "_PaneTiers", "_PaneShape", "_PaneBars", "_PanePaper", "_PaneCloth", "_PaneRoof",
             "_PipeStrength", "_PipeRings", "_PipeStaves", "_PipeBond", "_PipeTwist", "_PipeRibs", "_PipeRough", "_PipeSeams", "_PipeLong", "_PipeWarm", "_PipeWater",
             "_StandStrength", "_StandHeight", "_StandKind", "_StandCount", "_StandTall", "_StandFar", "_StandEven", "_StandFull", "_StandGlow", "_StandWarm", "_StandGround", "_StandLamps", "_StandSeed",
+            "_PageStrength", "_PageHeight", "_PageKind", "_PageCount", "_PageTall", "_PageWarm", "_PageSeed",
             "_CloudStrength", "_CloudHeight", "_CloudRise", "_CloudScale", "_CloudGlow", "_WheelStrength", "_WheelCount", "_WheelSize", "_WheelFace", "_WheelSeed", "_GrassStrength", "_GrassCount",
             "_GrassRise", "_GrassHeight", "_GrassLean", "_GrassBloom", "_GrassSeed",
         };

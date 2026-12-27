@@ -347,6 +347,27 @@ SKIES.update({
     "Balloons": {**OUT, "_StandKind": 11.0, "_StandCount": 7.0, "_StandTall": 0.95, "_StandLamps": 0.9, "_StandWarm": 0.9, "_StandFull": 1.0},
 })
 
+# ---- not a place at all: something somebody wrote, drew, sewed or wired, all the way round ----
+SHEET = {**ALONE, "_PageStrength": 1.0, "_StarBaseProb": 0.06, "_StarBrightness": 1.1}
+SKIES.update({
+    # a board that has been written on for years and never quite wiped
+    "Blackboard": {**SHEET, "_PageKind": 0.0, "_PageCount": 14.0},
+    # a drawing office's sheet
+    "Blueprint": {**SHEET, "_PageStrength": 0.8, "_PageKind": 1.0, "_PageCount": 12.0},
+    # tracks, pads and chips
+    "Circuitboard": {**SHEET, "_PageStrength": 0.8, "_PageKind": 2.0, "_PageCount": 96.0},
+    # the stars, and the lines people draw between them
+    "Starchart": {**SHEET, "_PageStrength": 0.8, "_PageKind": 3.0, "_PageCount": 24.0, "_PageTall": 6.0},
+    # a kitchen, or a swimming bath, or a station
+    "Tiles": {**SHEET, "_PageStrength": 0.8, "_PageKind": 4.0, "_PageCount": 36.0},
+    # everybody's old shirts
+    "Patchwork": {**SHEET, "_PageStrength": 0.55, "_PageKind": 5.0, "_PageCount": 30.0},
+    # a long letter
+    "Letter": {**SHEET, "_PageStrength": 0.85, "_PageKind": 6.0, "_PageCount": 36.0},
+    # dials, lamps, and nobody sure which one matters
+    "Controlroom": {**SHEET, "_PageKind": 7.0, "_PageCount": 36.0},
+})
+
 
 def material(text, name, sky):
     """The shared sky's .mat with this sky's numbers in it."""

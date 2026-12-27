@@ -69,7 +69,7 @@ Shader "CosmicShore/HyperSeaSkybox"
         _AtmosphereHeight ("Atmosphere Height Bias", Range(-1, 1)) = -0.3
         _AtmosphereFalloff ("Atmosphere Falloff", Range(0.5, 8)) = 2.5
 
-        // Twenty-one things only a cell's own sky lights (Docs/CELL_PARTS.md). Each is off at a strength of 0, and then costs one test.
+        // Twenty-two things only a cell's own sky lights (Docs/CELL_PARTS.md). Each is off at a strength of 0, and then costs one test.
         // They draw in colours the sky already has, so a colour set repaints them with the rest.
         [Header(Curtains)]
         _CurtainStrength ("Curtain Strength", Range(0, 3)) = 0
@@ -241,6 +241,15 @@ Shader "CosmicShore/HyperSeaSkybox"
         _StandGround ("Ground Under Them", Range(0, 1)) = 1
         _StandLamps ("Their Lamps", Range(0, 2)) = 0
         _StandSeed ("Seed", Range(0, 50)) = 3
+
+        [Header(A Sky That Is A Surface)]
+        _PageStrength ("Surface Strength", Range(0, 3)) = 0
+        _PageHeight ("Middle Height", Range(-1, 1)) = 0
+        [IntRange] _PageKind ("0 Blackboard 1 Blueprint 2 Circuit 3 Star Chart 4 Tiles 5 Patchwork 6 Letter 7 Control Room", Range(0, 7)) = 0
+        _PageCount ("Squares Round The Sky", Range(4, 160)) = 14
+        _PageTall ("How Far It Goes Up And Down", Range(0.1, 8)) = 1.6
+        _PageWarm ("Warm Light On It", Range(0, 2)) = 1
+        _PageSeed ("Seed", Range(0, 50)) = 3
 
         [Header(Rings Of Light)]
         _HaloDirection ("Rings Centre Direction", Vector) = (0.4, 0.5, 0.75, 0)
@@ -417,6 +426,13 @@ Shader "CosmicShore/HyperSeaSkybox"
     float _GrassSeed;
     float4 _CloudDirection;
     float4 _WheelDirection;
+    float _PageStrength;
+    float _PageHeight;
+    float _PageKind;
+    float _PageCount;
+    float _PageTall;
+    float _PageWarm;
+    float _PageSeed;
     float _StandStrength;
     float _StandHeight;
     float _StandKind;
@@ -2234,6 +2250,272 @@ Shader "CosmicShore/HyperSeaSkybox"
     }
 
     // ================================================================
+    // A SKY THAT IS A SURFACE
+    // One sheet all the way round, open to the stars above and below: a blackboard, a drawing office's sheet, a circuit board, a star chart,
+    // tiles, patchwork, a letter, a control room. rgb is its light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    // How far a point is from a line of joined writing a unit high that runs along x
+    float pageWriting(float x, float y, float seed)
+    {
+        float hand = floor(seed);
+        // No two rows break in the same place
+        x += 3.4 * hash31(float3(hand, 0.0, 3.0));
+        float word = floor(x / 3.4);
+        float reach = 1.2 + 1.8 * hash31(float3(word, hand, 1.0));
+        if (x - word * 3.4 >= reach) return 9.0;
+        float k = floor(x * 1.6);
+        float h = hash31(float3(k, hand, 2.0));
+        float t = (x * 1.6 - k) * 6.2831853;
+        // Some letters stand up, some hang down
+        float high = 0.15 + 0.38 * smoothstep(0.62, 0.80, h) - 0.36 * (1.0 - smoothstep(0.12, 0.26, h));
+        float slope = high * 0.5 * abs(sin(t)) * 10.05;
+        return abs(y + 0.10 - high * (0.5 - 0.5 * cos(t))) / sqrt(1.0 + slope * slope);
+    }
+
+    // How far a point is from one of the figures people draw on a board
+    float pageFigure(float pick, float x, float y, float a)
+    {
+        float r = sqrt(x * x + y * y);
+        if (pick < 0.5)
+        {
+            // Two axes and a hill
+            float d = min(standLine(x, y, -0.40, -0.34, 0.42, -0.34), standLine(x, y, -0.34, -0.40, -0.34, 0.42));
+            float p = (x - 0.02) * 4.2;
+            float hill = 0.62 * exp(-p * p);
+            float slope = hill * 35.3 * (x - 0.02);
+            return abs(x) < 0.36 ? min(d, abs(y + 0.30 - hill) / sqrt(1.0 + slope * slope)) : d;
+        }
+        if (pick < 1.5)
+            return min(abs(r - 0.36), min(standLine(x, y, 0.0, 0.0, 0.36 * cos(a * 6.0), 0.36 * sin(a * 6.0)), standLine(x, y, -0.42, 0.0, 0.42, 0.0)));
+        if (pick < 2.5)
+        {
+            float tip = -0.2 + 0.5 * a;
+            float d = min(standLine(x, y, -0.40, -0.30, 0.40, -0.30), standLine(x, y, 0.40, -0.30, tip, 0.36));
+            return min(d, min(standLine(x, y, tip, 0.36, -0.40, -0.30), standLine(x, y, tip, 0.36, tip, -0.30)));
+        }
+        if (pick < 3.5)
+        {
+            // A box seen from one corner
+            float d = abs(max(abs(x + 0.06), abs(y + 0.06)) - 0.27);
+            if (x > -0.33 && y > -0.33) d = min(d, abs(max(abs(x - 0.09), abs(y - 0.09)) - 0.27));
+            return min(d, min(standLine(x, y, 0.21, 0.21, 0.36, 0.36), min(standLine(x, y, -0.33, 0.21, -0.18, 0.36), standLine(x, y, 0.21, -0.33, 0.36, -0.18))));
+        }
+        // Three orbits
+        float px = x * 0.5 + y * 0.866;
+        float py = y * 0.5 - x * 0.866;
+        float qx = x * 0.5 - y * 0.866;
+        float qy = y * 0.5 + x * 0.866;
+        float d = min(abs(sqrt(x * x + 7.0 * y * y) - 0.38), min(abs(sqrt(px * px + 7.0 * py * py) - 0.38), abs(sqrt(qx * qx + 7.0 * qy * qy) - 0.38))) * 0.6;
+        return min(d, max(r - 0.05, 0.0));
+    }
+
+    // Where the star of one square of the chart stands, and how big it is
+    float3 pageStar(float i, float j, float many)
+    {
+        float k = i - many * floor(i / many);
+        return float3(i + 0.5 + 0.7 * (hash31(float3(k, j + _PageSeed, 1.0)) - 0.5), j + 0.5 + 0.7 * (hash31(float3(k, j + _PageSeed, 2.0)) - 0.5), hash31(float3(k, j + _PageSeed, 3.0)));
+    }
+
+    half4 computePage(float3 dir)
+    {
+        if (_PageStrength < 0.001) return half4(0.0, 0.0, 0.0, 1.0);
+        float ground = max(sqrt(dir.x * dir.x + dir.z * dir.z), 1e-3);
+        float up = dir.y / ground - _PageHeight;
+        float many = floor(_PageCount + 0.5);
+        float u = (atan2(dir.x, dir.z + 1e-6) / 6.2831853 + 0.5) * many;
+        float v = up * many / 6.2831853;
+        float edge = 1.0 - smoothstep(_PageTall - 0.02, _PageTall, abs(up));
+        float rim = 0.25 * exp(-abs(abs(up) - _PageTall) / 0.012);
+        if (edge < 0.001) return half4(_CellOverlayColor.rgb * (rim * _PageStrength), 1.0);
+        // It shrinks so, above and below
+        float far = 1.0 / (1.0 + up * up);
+        // The width of a line, in squares
+        float pen = 0.0022 * many / 6.2831853 / max(far, 0.15);
+        float cu = floor(u);
+        float cv = floor(v);
+        float x = u - cu - 0.5;
+        float y = v - cv - 0.5;
+        cu -= many * floor(cu / many);
+        float r1 = hash31(float3(cu, cv + _PageSeed, 1.0));
+        float r2 = hash31(float3(cu, cv + _PageSeed, 2.0));
+        float r3 = hash31(float3(cu, cv + _PageSeed, 3.0));
+        float ax = abs(x);
+        float ay = abs(y);
+        float g = 0.5 - max(ax, ay);
+        float cool = 0.0;
+        float warm = 0.0;
+        float dark = 1.0;
+        if (_PageKind < 0.5)
+        {
+            // A blackboard, never quite wiped
+            float row = floor(v * 4.0);
+            float d = ax < 0.47 ? pageWriting(u * 6.0, (v * 4.0 - row - 0.5) * 1.3, row + 40.0 * floor(u / 3.0) + _PageSeed) / 5.2 : 9.0;
+            if (r1 < 0.45) d = pageFigure(floor(r2 * 5.0), x * 1.12, y * 1.12, r3) / 1.12;
+            float dust = valueNoise(float3(u * 1.3, v * 2.6, 5.0)) * 0.6 + valueNoise(float3(u * 5.0, v * 9.0, 8.0)) * 0.4;
+            float chalk = exp(-d / (pen * 1.1)) * (0.45 + 0.9 * valueNoise(float3(u * 60.0, v * 60.0, 2.0)));
+            cool = 0.035 + 0.10 * max(dust - 0.35, 0.0) + 0.40 * chalk;
+            warm = (r3 > 0.75 ? 0.32 : 0.10) * chalk;
+        }
+        else if (_PageKind < 1.5)
+        {
+            // A drawing office's sheet, ruled fine and coarse
+            float fine = min(abs(x * 8.0 - floor(x * 8.0 + 0.5)), abs(y * 8.0 - floor(y * 8.0 + 0.5))) / 8.0;
+            float ruled = exp(-g / (pen * 0.7));
+            cool = 0.10 + 0.05 * exp(-fine / (pen * 0.6)) + 0.10 * ruled;
+            warm = 0.03 * ruled;
+            if (r1 < 0.75)
+            {
+                float ink = exp(-pageFigure(floor(r2 * 5.0), x * 1.12, y * 1.12, r3) / 1.12 / (pen * 1.1));
+                float cross = min(ax < 0.47 ? ay : 9.0, ay < 0.47 ? ax : 9.0);
+                cool += 0.42 * ink + (sin((x + y) * 90.0) > -0.3 ? 0.10 * exp(-cross / (pen * 0.7)) : 0.0);
+                warm += 0.20 * ink;
+            }
+        }
+        else if (_PageKind < 2.5)
+        {
+            // A circuit board: tracks from square to square, pads, and chips six squares apart
+            float run = min(ax, ay);
+            if (r1 < 0.36) run = min(standLine(x, y, -0.5, 0.0, 0.0, 0.5), standLine(x, y, 0.5, 0.0, 0.0, -0.5));
+            else if (r1 < 0.72) run = min(standLine(x, y, -0.5, 0.0, 0.0, -0.5), standLine(x, y, 0.5, 0.0, 0.0, 0.5));
+            float r = sqrt(x * x + y * y);
+            float pad = 0.0;
+            if (r2 > 0.80)
+            {
+                pad = exp(-max(abs(r - 0.20) - 0.06, 0.0) / pen);
+                if (r < 0.20) run = 9.0;
+            }
+            float U = floor(u / 6.0);
+            float V = floor(v / 6.0);
+            float X = abs(u - (U + 0.5) * 6.0);
+            float Y = v - (V + 0.5) * 6.0;
+            float left = u - (U + 0.5) * 6.0;
+            U -= floor(many / 6.0) * floor(U / floor(many / 6.0));
+            float track = 0.26 * exp(-max(run - 0.05, 0.0) / pen);
+            float clear = 1.0;
+            cool = 0.035;
+            if (hash31(float3(U, V + _PageSeed, 5.0)) >= 0.55)
+            {
+                float c2 = hash31(float3(U, V + _PageSeed, 6.0));
+                float w = 0.9 + 1.2 * c2;
+                float h = 0.9 + 1.2 * hash31(float3(U, V + _PageSeed, 7.0));
+                float body = max(X - w, abs(Y) - h);
+                float pins = max(max(X - w - 0.45, abs(Y) - h), abs(Y * 2.0 - floor(Y * 2.0) - 0.5) / 2.0 - 0.10);
+                clear = smoothstep(0.4, 0.6, body);
+                cool += 0.20 * exp(-max(pins, 0.0) / pen) * smoothstep(-0.01, 0.01, body) + 0.30 * exp(-abs(body) / pen) + (body < 0.0 ? 0.02 : 0.0);
+                float light = sqrt((left + w - 0.25) * (left + w - 0.25) + (Y - h + 0.25) * (Y - h + 0.25));
+                if (c2 > 0.4) warm = 0.9 * exp(-max(light - 0.06, 0.0) / (pen * 2.0));
+            }
+            cool += (track + 0.35 * pad) * clear;
+            warm += 0.12 * pad * clear;
+        }
+        else if (_PageKind < 3.5)
+        {
+            // A chart of the stars, with somebody's lines between them
+            float drawn_ = 9.0;
+            float star = 9.0;
+            float U = floor(u);
+            for (float i = -1.0; i < 1.5; i += 1.0)
+            for (float j = -1.0; j < 1.5; j += 1.0)
+            {
+                float3 a = pageStar(U + i, cv + j, many);
+                if (a.z < 0.62)
+                {
+                    float3 b = pageStar(U + i + 1.0, cv + j, many);
+                    drawn_ = min(drawn_, standLine(u, v, a.x, a.y, b.x, b.y));
+                }
+                if (a.z > 0.42 && a.z < 0.80)
+                {
+                    float3 c = pageStar(U + i, cv + j + 1.0, many);
+                    drawn_ = min(drawn_, standLine(u, v, a.x, a.y, c.x, c.y));
+                }
+                star = min(star, sqrt((u - a.x) * (u - a.x) + (v - a.y) * (v - a.y)) - 0.03 - 0.05 * a.z);
+            }
+            float net = min(abs(u / 3.0 - floor(u / 3.0 + 0.5)), abs(v / 3.0 - floor(v / 3.0 + 0.5))) * 3.0;
+            float drawn = exp(-drawn_ / (pen * 0.9)) * smoothstep(0.10, 0.16, star);
+            star = max(star, 0.0);
+            cool = 0.02 + 0.10 * exp(-net / (pen * 0.7)) + 0.45 * drawn + 0.25 * exp(-star / (pen * 2.5));
+            warm = 0.75 * exp(-star / pen) + 0.10 * drawn;
+            dark = 0.75;
+        }
+        else if (_PageKind < 4.5)
+        {
+            // Tiles, a few with a pattern on
+            float q = sqrt((ax - 0.5) * (ax - 0.5) + (ay - 0.5) * (ay - 0.5));
+            float shine = max((dir.z * 0.85 - dir.x * 0.5) * 0.5 + 0.5, 0.0);
+            shine = shine * shine * shine;
+            float flower = r2 > 0.72 ? exp(-min(abs(q - 0.36), abs(ax + ay - 0.16)) / (pen * 1.6)) : 0.0;
+            float bevel = exp(-g / 0.05) * (x + y > 0.0 ? 1.0 : 0.25);
+            float tile = smoothstep(0.012, 0.030, g);
+            cool = ((0.04 + 0.07 * r1) * (0.5 + 1.2 * shine) + 0.16 * bevel * (0.35 + shine)) * tile + 0.22 * flower * (0.5 + shine);
+            warm = (0.06 * r1 * shine + 0.05 * bevel * shine) * tile + 0.10 * flower;
+        }
+        else if (_PageKind < 5.5)
+        {
+            // Patchwork, and the stitches that hold it
+            float side = (r2 > 0.5 ? x + y : x - y) > 0.0 ? 1.0 : 0.0;
+            if (r3 >= 0.85) side = ax + ay < 0.36 ? 1.0 : 0.0;
+            else if (r3 >= 0.6) side = x * y < 0.0 ? 1.0 : 0.0;
+            float tone = 0.05 + 0.20 * pow(max(abs(side - r1), 1e-6), 1.5);
+            if (hash31(float3(cu, cv + _PageSeed, 4.0)) > 0.5) tone *= 1.0 + 0.35 * sin((x + y * 0.5) * 60.0) * sin((y - x * 0.5) * 60.0);
+            tone *= 0.75 + 0.5 * smoothstep(0.0, 0.10, g);
+            float along = (ax > ay ? y : x) * 14.0;
+            float stitch = exp(-abs(g - 0.05) / (pen * 0.9));
+            cool = tone + (abs(along - floor(along) - 0.5) < 0.30 ? 0.32 * stitch : 0.0);
+            warm = (hash31(float3(cu, cv + _PageSeed, 7.0)) > 0.70 ? 0.30 * tone : 0.0) + 0.08 * stitch;
+        }
+        else if (_PageKind < 6.5)
+        {
+            // A letter, in sheets side by side
+            float row = floor(v * 2.0);
+            float y2 = v * 2.0 - row - 0.5;
+            float sheet = floor(u / 12.0);
+            float gap = u / 12.0 - sheet;
+            float ink = gap > 0.08 && gap < 0.90 ? exp(-pageWriting(u * 3.0, y2 * 1.25, row * 3.0 + sheet * 7.0 + _PageSeed) / 2.6 / (pen * 1.2)) : 0.0;
+            cool = 0.05 + 0.03 * valueNoise(float3(u * 2.0, v * 2.0, 4.0)) + 0.05 * exp(-abs(y2 + 0.18) / 2.0 / (pen * 0.6)) + 0.46 * ink + 0.10 * exp(-max(min(gap, 1.0 - gap) * 12.0 - 0.02, 0.0) / pen);
+            warm = 0.16 * exp(-abs(gap - 0.055) * 12.0 / (pen * 0.8)) + 0.13 * ink;
+        }
+        else
+        {
+            // A control room: dials, lamps, screens and sliders
+            float thin = 0.0;
+            float i = floor(x * 5.0);
+            if (r1 < 0.3)
+            {
+                float r = sqrt(x * x + y * y);
+                float t = (hash31(float3(cu, cv + _PageSeed, 4.0)) - 0.5) * 4.0;
+                float a = atan2(x, y + 1e-6) / 6.2831853 * 20.0;
+                thin = 0.32 * exp(-min(abs(r - 0.34), standLine(x, y, 0.0, 0.0, 0.30 * sin(t), 0.30 * cos(t))) / pen);
+                if (r > 0.27 && r < 0.34 && abs(a) < 7.0) thin += 0.2 * exp(-abs(a - floor(a + 0.5)) / 20.0 * 6.2831853 * 0.3 / (pen * 0.8));
+            }
+            else if (r1 < 0.6)
+            {
+                float j = floor(y * 5.0);
+                float lx = x * 5.0 - i - 0.5;
+                float ly = y * 5.0 - j - 0.5;
+                float lamp = ax < 0.4 && ay < 0.4 ? sqrt(lx * lx + ly * ly) / 5.0 : 9.0;
+                thin = 0.12 * exp(-abs(lamp - 0.055) / (pen * 0.8));
+                if (hash31(float3(cu * 5.0 + i, cv * 5.0 + j, 9.0 + _PageSeed)) > 0.80 - 0.35 * r2) warm = (0.35 + 0.6 * r3) * exp(-max(lamp - 0.040, 0.0) / (pen * 1.4));
+            }
+            else if (r1 < 0.8)
+            {
+                thin = 0.22 * exp(-abs(max(ax - 0.40, ay - 0.30)) / pen);
+                if (ax < 0.38 && ay < 0.28) thin += 0.42 * exp(-abs(y - 0.16 * sin(x * (14.0 + 30.0 * r2)) * exp(-x * x * 6.76 * r3 * 2.0)) * 0.45 / (pen * 1.4));
+            }
+            else if (ax < 0.4)
+            {
+                float lx = abs(x * 5.0 - i - 0.5) / 5.0;
+                float knob = max(lx - 0.055, abs(y - 0.4 * (hash31(float3(cu * 5.0 + i, cv, 3.0)) - 0.5)) - 0.03);
+                thin = (ay < 0.25 ? 0.12 * exp(-lx / (pen * 0.8)) : 0.0) + 0.30 * exp(-max(knob, 0.0) / pen);
+            }
+            cool = 0.04 + 0.03 * r2 + 0.10 * exp(-abs(g - 0.02) / (pen * 0.8)) + thin;
+            warm += 0.22 * thin;
+        }
+        float bright = (0.35 + 0.65 * far) * edge;
+        return half4((_CellOverlayColor.rgb * (cool * bright + rim) + _CoreColor.rgb * (warm * bright * _PageWarm)) * _PageStrength, 1.0 - edge * dark * saturate(_PageStrength));
+    }
+
+    // ================================================================
     // SHARED FRAGMENT
     // ================================================================
 
@@ -2280,7 +2562,7 @@ Shader "CosmicShore/HyperSeaSkybox"
         half4 sisters = computeSisters(dir);
         color = color * sisters.w + sisters.rgb;
 
-        // 13. Rings of light, one near world, the far hills, then clouds, the sea, the rooftops, the trunks, the rock, a room's windows, a pipe, things along the horizon, arches, shelves, wheels, tall grass, a tent and a stage's curtains, each before the last - only in a cell's own sky
+        // 13. Rings of light, one near world, the far hills, then clouds, the sea, the rooftops, the trunks, the rock, a room's windows, a pipe, things along the horizon, a written or tiled surface, arches, shelves, wheels, tall grass, a tent and a stage's curtains, each before the last - only in a cell's own sky
         color += computeHalos(dir);
         half4 globe = computeGlobe(dir);
         color = color * globe.w + globe.rgb;
@@ -2302,6 +2584,8 @@ Shader "CosmicShore/HyperSeaSkybox"
         color = color * pipe.w + pipe.rgb;
         half4 stand = computeStand(dir);
         color = color * stand.w + stand.rgb;
+        half4 page = computePage(dir);
+        color = color * page.w + page.rgb;
         half4 arches = computeArches(dir);
         color = color * arches.w + arches.rgb;
         half4 shelves = computeShelves(dir);

@@ -1042,12 +1042,185 @@ def _stand(m, d):
     return st * (cool[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"]), 1 + (show - 1) * min(st, 1.0)
 
 
+def _pen(x, y, seed):
+    """How far a point is from a line of joined writing a unit high that runs along x."""
+    x = x + 3.4 * hash31(np.stack([np.floor(seed), np.zeros_like(x), np.zeros_like(x) + 3], -1))      # no two rows break in the same place
+    word = np.floor(x / 3.4)
+    long = 1.2 + 1.8 * hash31(np.stack([word, np.floor(seed), np.zeros_like(x) + 1], -1))
+    f = x - word * 3.4
+    k = np.floor(x * 1.6)
+    h = hash31(np.stack([k, np.floor(seed), np.zeros_like(x) + 2], -1))
+    t = (x * 1.6 - k) * 6.2831853
+    high = 0.15 + 0.38 * step(0.62, 0.80, h)                    # some letters stand up, some hang down
+    drop = 0.36 * step(0.26, 0.12, h)
+    wave = -0.10 + high * (0.5 - 0.5 * np.cos(t)) - drop * (0.5 - 0.5 * np.cos(t))
+    slope = np.abs(high - drop) * 0.5 * np.abs(np.sin(t)) * 10.05
+    d = np.abs(y - wave) / np.sqrt(1 + slope * slope)
+    return np.where(f < long, d, 9.0)
+
+
+def _figure(pick, x, y, a, b):
+    """How far a point is from one of the figures people draw on a board. The figure fills about one."""
+    r = np.sqrt(x * x + y * y)
+    axes = np.minimum(_reach(x, y, -0.40, -0.34, 0.42, -0.34), _reach(x, y, -0.34, -0.40, -0.34, 0.42))
+    curve = np.abs(y + 0.30 - 0.62 * np.exp(-((x - 0.02) * 4.2) ** 2)) / np.sqrt(1 + (0.62 * 35.3 * (x - 0.02) * np.exp(-((x - 0.02) * 4.2) ** 2)) ** 2)
+    curve = np.where(np.abs(x) < 0.36, curve, 9.0)
+    ring = np.minimum(np.abs(r - 0.36), np.minimum(_reach(x, y, 0, 0, 0.36 * np.cos(a * 6), 0.36 * np.sin(a * 6)), _reach(x, y, -0.42, 0, 0.42, 0)))
+    tip = -0.2 + 0.5 * a
+    three = np.minimum(np.minimum(_reach(x, y, -0.40, -0.30, 0.40, -0.30), _reach(x, y, 0.40, -0.30, tip, 0.36)), _reach(x, y, tip, 0.36, -0.40, -0.30))
+    three = np.minimum(three, _reach(x, y, tip, 0.36, tip, -0.30))
+    box = np.minimum(np.abs(np.maximum(np.abs(x + 0.06), np.abs(y + 0.06)) - 0.27), np.where((x > -0.33) & (y > -0.33), np.abs(np.maximum(np.abs(x - 0.09), np.abs(y - 0.09)) - 0.27), 9))
+    box = np.minimum(box, np.minimum(_reach(x, y, 0.21, 0.21, 0.36, 0.36), np.minimum(_reach(x, y, -0.33, 0.21, -0.18, 0.36), _reach(x, y, 0.21, -0.33, 0.36, -0.18))))
+    orbit = np.minimum(np.abs(np.sqrt(x * x + 7 * y * y) - 0.38) * 0.6, np.abs(np.sqrt((x * 0.5 + y * 0.866) ** 2 + 7 * (y * 0.5 - x * 0.866) ** 2) - 0.38) * 0.6)
+    orbit = np.minimum(np.minimum(orbit, np.abs(np.sqrt((x * 0.5 - y * 0.866) ** 2 + 7 * (y * 0.5 + x * 0.866) ** 2) - 0.38) * 0.6), np.maximum(r - 0.05, 0))
+    return np.where(pick < 1, np.minimum(axes, curve), np.where(pick < 2, ring, np.where(pick < 3, three, np.where(pick < 4, box, orbit))))
+
+
+def _page(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_PageStrength"] < 0.001:
+        return light, show
+    flat = np.maximum(np.sqrt(d[:, 0] ** 2 + d[:, 2] ** 2), 1e-3)
+    up = d[:, 1] / flat - m["_PageHeight"]
+    many = np.floor(m["_PageCount"] + 0.5)
+    u = (np.arctan2(d[:, 0], d[:, 2] + 1e-6) / 6.2831853 + 0.5) * many
+    v = up * many / 6.2831853
+    edge = 1 - step(m["_PageTall"] - 0.02, m["_PageTall"], np.abs(up))
+    far = 1 / (1 + up * up)                                     # it shrinks so, above and below
+    pen = 0.0022 * many / 6.2831853 / np.maximum(far, 0.15)     # the width of a line, in cells
+    cu, cv = np.floor(u), np.floor(v)
+    x, y = u - cu - 0.5, v - cv - 0.5
+    cu = cu - many * np.floor(cu / many)
+    roll = lambda n, i=cu, j=cv: hash31(np.stack([i, j + m["_PageSeed"], np.full_like(i, n)], -1))
+    r1, r2, r3 = roll(1.0), roll(2.0), roll(3.0)
+    kind = int(np.floor(m["_PageKind"] + 0.5))
+    cool, warm, dark = np.zeros(len(d)), np.zeros(len(d)), np.ones(len(d))
+    line = lambda e, w=1.0: np.exp(-np.maximum(e, 0) / (pen * w))
+    if kind == 0 or kind == 1:                                  # a blackboard, or a drawing office's blue sheet
+        fig = _figure(np.floor(r2 * 5), x * 1.12, y * 1.12, r3, r1) / 1.12
+        row = np.floor(v * 4)
+        words = _pen(u * 6.0, (v * 4 - row - 0.5) * 1.3, row + 40 * np.floor(u / 3) + m["_PageSeed"]) / 5.2
+        words = np.where(np.abs(x) < 0.47, words, 9.0)
+        d1 = np.where(r1 < 0.45, fig, words)
+        if kind == 0:
+            dust = noise(np.stack([u * 1.3, v * 2.6, np.zeros(len(d)) + 5], -1)) * 0.6 + noise(np.stack([u * 5.0, v * 9.0, np.zeros(len(d)) + 8], -1)) * 0.4
+            grain = 0.45 + 0.9 * noise(np.stack([u * 60, v * 60, np.zeros(len(d)) + 2], -1))
+            cool = 0.035 + 0.10 * np.maximum(dust - 0.35, 0) + 0.40 * line(d1, 1.1) * grain
+            warm = (0.10 + 0.22 * (r3 > 0.75)) * line(d1, 1.1) * grain
+        else:
+            g1 = np.minimum(np.abs(x * 8 - np.floor(x * 8 + 0.5)), np.abs(y * 8 - np.floor(y * 8 + 0.5))) / 8
+            g2 = 0.5 - np.maximum(np.abs(x), np.abs(y))
+            d1 = np.where(r1 < 0.75, fig, 9.0)
+            cross = np.minimum(np.where(np.abs(x) < 0.47, np.abs(y), 9), np.where(np.abs(y) < 0.47, np.abs(x), 9))
+            cross = np.where(np.sin((x + y) * 90) > -0.3, cross, 9.0)
+            cool = 0.10 + 0.05 * line(g1, 0.6) + 0.10 * line(g2, 0.7) + 0.42 * line(d1, 1.1) + 0.10 * line(cross, 0.7) * (r1 < 0.75)
+            warm = 0.20 * line(d1, 1.1) + 0.03 * line(g2, 0.7)
+    elif kind == 2:                                             # a circuit board
+        run = np.where(r1 < 0.36, np.minimum(_reach(x, y, -0.5, 0, 0, 0.5), _reach(x, y, 0.5, 0, 0, -0.5)),
+              np.where(r1 < 0.72, np.minimum(_reach(x, y, -0.5, 0, 0, -0.5), _reach(x, y, 0.5, 0, 0, 0.5)), np.minimum(np.abs(x), np.abs(y))))
+        pad = np.where(r2 > 0.80, np.abs(np.sqrt(x * x + y * y) - 0.20), 9.0)
+        run = np.where((r2 > 0.80) & (np.sqrt(x * x + y * y) < 0.20), 9.0, run)
+        big = 6.0
+        U, V = np.floor(u / big), np.floor(v / big)
+        X, Y = u - (U + 0.5) * big, v - (V + 0.5) * big
+        U = U - np.floor(many / big) * np.floor(U / np.floor(many / big))
+        c1, c2 = roll(5.0, U, V), roll(6.0, U, V)
+        w, h = 0.9 + 1.2 * c2, 0.9 + 1.2 * roll(7.0, U, V)
+        body = np.maximum(np.abs(X) - w, np.abs(Y) - h) + (c1 < 0.55) * 9
+        pins = np.maximum(np.abs(X) - w - 0.45, np.abs(Y) - h)
+        pins = np.maximum(pins, np.abs(Y * 2 - np.floor(Y * 2) - 0.5) / 2 - 0.10) + (c1 < 0.55) * 9
+        clear = step(0.4, 0.6, body)
+        trace = (line(np.maximum(run - 0.05, 0), 1.0) * 0.26 + line(np.maximum(pad - 0.06, 0), 1.0) * 0.35) * clear
+        cool = 0.035 + trace + 0.20 * line(np.maximum(pins, 0), 1.0) * step(-0.01, 0.01, body) + 0.30 * line(np.abs(body), 1.0) + 0.02 * (body < 0)
+        dot = np.sqrt((X + w - 0.25) ** 2 + (Y - h + 0.25) ** 2) + (c1 < 0.55) * 9
+        warm = 0.9 * line(dot - 0.06, 2.0) * (c2 > 0.4) + 0.12 * line(np.maximum(pad - 0.06, 0), 1.0) * clear
+    elif kind == 3:                                             # a chart of the stars
+        near, star = np.full(len(d), 9.0), np.full(len(d), 9.0)
+        U, V = np.floor(u), np.floor(v)
+        def at(i, j):
+            I, J = U + i, V + j
+            I2 = I - many * np.floor(I / many)
+            return I + 0.5 + 0.7 * (roll(1.0, I2, J) - 0.5), J + 0.5 + 0.7 * (roll(2.0, I2, J) - 0.5), roll(3.0, I2, J)
+        for i in (-1, 0, 1):
+            for j in (-1, 0, 1):
+                ax, ay, ah = at(i, j)
+                bx, by, _ = at(i + 1, j)
+                cx, cy, _ = at(i, j + 1)
+                near = np.minimum(near, np.where(ah < 0.62, _reach(u, v, ax, ay, bx, by), 9))
+                near = np.minimum(near, np.where((ah > 0.42) & (ah < 0.80), _reach(u, v, ax, ay, cx, cy), 9))
+                star = np.minimum(star, np.sqrt((u - ax) ** 2 + (v - ay) ** 2) - 0.03 - 0.05 * ah)
+        net = np.minimum(np.abs(u / 3 - np.floor(u / 3 + 0.5)) * 3, np.abs(v / 3 - np.floor(v / 3 + 0.5)) * 3)
+        cool = 0.02 + 0.10 * line(net, 0.7) + 0.45 * line(near, 0.9) * step(0.10, 0.16, star) + 0.25 * line(star, 2.5)
+        warm = 0.75 * line(star, 1.0) + 0.10 * line(near, 0.9) * step(0.10, 0.16, star)
+        dark = np.zeros(len(d)) + 0.75
+    elif kind == 4:                                             # tiles
+        g = 0.5 - np.maximum(np.abs(x), np.abs(y))
+        q = np.sqrt((np.abs(x) - 0.5) ** 2 + (np.abs(y) - 0.5) ** 2)
+        lit = d[:, 0] * -0.5 + d[:, 2] * 0.85
+        shine = np.maximum(lit * 0.5 + 0.5, 0) ** 3
+        tone = 0.04 + 0.07 * r1
+        flower = np.minimum(np.abs(q - 0.36), np.abs(np.abs(x) + np.abs(y) - 0.16)) * 1.0
+        bevel = np.exp(-g / 0.05) * np.where((x + y) > 0, 1.0, 0.25)
+        cool = (tone * (0.5 + 1.2 * shine) + 0.16 * bevel * (0.35 + shine)) * step(0.012, 0.030, g) + 0.22 * line(flower, 1.6) * (r2 > 0.72) * (0.5 + shine)
+        warm = (0.06 * r1 * shine + 0.05 * bevel * shine) * step(0.012, 0.030, g) + 0.10 * line(flower, 1.6) * (r2 > 0.72)
+    elif kind == 5:                                             # patchwork
+        g = 0.5 - np.maximum(np.abs(x), np.abs(y))
+        s = np.where(r2 > 0.5, x + y, x - y)
+        half = (s > 0) * 1.0
+        four = (((x > 0) ^ (y > 0))) * 1.0
+        side = np.where(r3 < 0.6, half, np.where(r3 < 0.85, four, 1.0 * (np.abs(x) + np.abs(y) < 0.36)))
+        tone = 0.05 + 0.20 * np.abs(side - r1) ** 1.5
+        spots = np.sin((x + y * 0.5) * 60) * np.sin((y - x * 0.5) * 60)
+        tone = tone * (1 + 0.35 * spots * (roll(4.0) > 0.5)) * (0.75 + 0.5 * step(0, 0.10, g))
+        stitch = np.abs(g - 0.05)
+        along = np.where(np.abs(x) > np.abs(y), y, x) * 14
+        cool = tone + 0.32 * line(stitch, 0.9) * (np.abs(along - np.floor(along) - 0.5) < 0.30)
+        warm = 0.30 * tone * (roll(7.0) > 0.70) + 0.08 * line(stitch, 0.9)
+    elif kind == 6:                                             # a letter
+        row = np.floor(v * 2)
+        y2 = v * 2 - row - 0.5
+        words = _pen(u * 3.0, y2 * 1.25, row * 3 + np.floor(u / 12) * 7 + m["_PageSeed"]) / 2.6
+        gap = u / 12 - np.floor(u / 12)
+        words = np.where((gap > 0.08) & (gap < 0.90), words, 9.0)
+        margin = np.minimum(np.abs(gap - 0.055), 9) * 12
+        cool = 0.05 + 0.03 * noise(np.stack([u * 2, v * 2, np.zeros(len(d)) + 4], -1)) + 0.05 * line(np.abs(y2 + 0.18) / 2, 0.6) + 0.46 * line(words, 1.2) + 0.10 * line(np.minimum(gap, 1 - gap) * 12 - 0.02, 1.0)
+        warm = 0.16 * line(margin, 0.8) + 0.13 * line(words, 1.2)
+    else:                                                       # a control room
+        g = 0.5 - np.maximum(np.abs(x), np.abs(y))
+        r = np.sqrt(x * x + y * y)
+        t = (roll(4.0) - 0.5) * 4.0
+        dial = np.minimum(np.abs(r - 0.34), _reach(x, y, 0, 0, 0.30 * np.sin(t), 0.30 * np.cos(t)))
+        a = np.arctan2(x, y + 1e-6) / 6.2831853 * 20
+        tick = np.where((r > 0.27) & (r < 0.34) & (np.abs(a) < 7), np.abs(a - np.floor(a + 0.5)) / 20 * 6.2831853 * 0.3, 9.0)
+        i, j = np.floor(x * 5), np.floor(y * 5)
+        lx, ly = x * 5 - i - 0.5, y * 5 - j - 0.5
+        on = hash31(np.stack([cu * 5 + i, cv * 5 + j, np.zeros_like(x) + 9 + m["_PageSeed"]], -1))
+        lamp = np.where((np.abs(x) < 0.4) & (np.abs(y) < 0.4), np.sqrt(lx * lx + ly * ly) / 5, 9.0)
+        frame = np.abs(np.maximum(np.abs(x) - 0.40, np.abs(y) - 0.30))
+        wave = np.abs(y - 0.16 * np.sin(x * (14 + 30 * r2)) * np.exp(-(x * 2.6) ** 2 * r3 * 2)) * 0.45
+        wave = np.where((np.abs(x) < 0.38) & (np.abs(y) < 0.28), wave, 9.0)
+        lever = np.where(np.abs(x) < 0.4, np.abs(x * 5 - np.floor(x * 5) - 0.5) / 5, 9.0)
+        lever = np.where(np.abs(y) < 0.25, lever, 9.0)
+        knob = np.maximum(np.abs(lx) / 5 - 0.055, np.abs(y - 0.4 * (hash31(np.stack([cu * 5 + i, cv, np.zeros_like(x) + 3], -1)) - 0.5)) - 0.03)
+        thin = np.where(r1 < 0.3, 0.32 * line(dial, 1.0) + 0.2 * line(tick, 0.8), np.where(r1 < 0.6, 0.12 * line(np.abs(lamp - 0.055), 0.8),
+               np.where(r1 < 0.8, 0.22 * line(frame, 1.0) + 0.42 * line(wave, 1.4), 0.12 * line(lever, 0.8) + 0.30 * line(np.where(np.abs(x) < 0.4, knob, 9.0), 1.0))))
+        cool = 0.04 + 0.03 * r2 + 0.10 * line(np.abs(g - 0.02), 0.8) + thin
+        warm = 0.22 * thin + np.where((r1 >= 0.3) & (r1 < 0.6) & (on > 0.80 - 0.35 * r2), (0.35 + 0.6 * r3) * line(lamp - 0.040, 1.4), 0.0)
+    bright = 0.35 + 0.65 * far
+    show = 1 - edge * dark
+    st = m["_PageStrength"]
+    cool = cool * edge * bright + 0.25 * np.exp(-np.abs(np.abs(up) - m["_PageTall"]) / 0.012)
+    warm = warm * edge * bright * m["_PageWarm"]
+    return st * (cool[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"]), 1 + (show - 1) * min(st, 1.0)
+
+
 def _over(m, d, soft):
     """The soft part of the sky at the directions `d`, with all that is drawn finely laid in it."""
     back, dust, front = soft
     light, show = _sisters(m, d)
     sky = ((back + _stars(m, d)) * dust + front + _net(m, d) + _currents(m, d)) * show[:, None] + light + _halos(m, d)
-    for before in (_globe, _ridges, _clouds, _sea, _town, _trunks, _rock, _panes, _pipe, _stand, _arches, _shelf, _wheels, _grass, _canvas, _drapes):
+    for before in (_globe, _ridges, _clouds, _sea, _town, _trunks, _rock, _panes, _pipe, _stand, _page, _arches, _shelf, _wheels, _grass, _canvas, _drapes):
         light, show = before(m, d)
         sky = sky * show[:, None] + light
     return sky
