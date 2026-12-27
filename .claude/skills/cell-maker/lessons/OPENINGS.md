@@ -78,3 +78,5 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A chain that goes round the core faces the pilot, all of it.** The falling blocks (`stillatthetop`) wound down round the core like a stair, and were a tangle of
   edges. Laid as one ring with every block's flat side to the first view they read at once, and one side orange and the other teal shows where the turn has got to.
 - **Lay a flat picture in front of and below the core.** The drawing toy (`twoknobs`) is a tray under the core, nearer than the middle, so nothing hides the castle.
+- **A bent sheet is drawn with wide bends and nothing in front of it.** The saw (`outoftheshed`) was a small S behind two knees, and read as nothing. With the bends half as
+  wide again as the core and the knees behind it, the blade and its teeth stand clear on both sides.
