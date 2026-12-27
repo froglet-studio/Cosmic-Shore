@@ -17,7 +17,7 @@ SEED = 1647
 NAME = "It Is the Usual for Him"
 DESCRIPTION = "There's a road, and it's got a bit of traffic, and there's a harbour one side and there's the fish shop on the other. And at five to eleven everything stops. There's a lorry, there's a bus. And he comes up the slip, and he looks right, and he goes across, on his front, whump, whump, whump, he's twenty-five stone. Nobody sounds their horn. There was a man did once and he was spoken to. And he's at the door. He leans on it. He's got the biggest eyes you ever saw and he's never been fed in his life. So the man comes out in his apron. He says, morning, Sammy. It's a mackerel, and it's another mackerel, and there's the head of a cod. There's a queue. There's a lady with a basket and she's before him, and she says, no, no, you see to him. And he has them, and he has a look round behind the man, to see. And then he goes home across the road, and he stops in the middle, and he has a scratch."
 SUBJECT = "A living grey seal calling at a fishmonger's shop every day for a mackerel in Wicklow."
-PARTS = {"nucleus": "Walrus", "membrane": "Fishingvillage", "cytoplasm": ("Hauledout", "even"), "sky": "Anglers"}
+PARTS = {"nucleus": "Chinashop", "membrane": "Fishingvillage", "cytoplasm": ("Hauledout", "even"), "sky": "Anglers"}
 ORIGIN = {
     "maker": "a living grey seal, and a fishmonger",
     "today": "a man in an apron",

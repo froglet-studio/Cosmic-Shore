@@ -182,7 +182,7 @@ SHOTS = {
     "heard": eye([-1010, 200, -430], [-200, 160, -400], 104),
     "clock": eye([-420, 460, 260], [40, 60, 840], 104),
 }
-PARTS = {"nucleus": "Gumball", "membrane": "Highdive", "cytoplasm": ("Fore", "layers"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Chinashop", "membrane": "Highdive", "cytoplasm": ("Fore", "layers"), "sky": "Lanterns"}
 FLORA = [
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

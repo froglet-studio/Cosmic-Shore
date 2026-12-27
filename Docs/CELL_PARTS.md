@@ -435,6 +435,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Hippopotamus | a hippopotamus with her mouth open and the birds doing her teeth | mud, teeth, reeds, ponds |
 | Skijumper | a ski jumper past the end of the hill, and the judges | slopes, snow, leaps, mountains |
 | Fortuneteller | a fortune teller at her table with the glass ball, the cards and the cat | magic, cats, candles, the future |
+| Rodeo | a horse with its back legs in the air and somebody still on it, for now | horses, ropes, deserts, fences |
+| Chinashop | a bull with a dinner service on its back, being careful | crockery, shops, kitchens, breakages |
+| Balconyscene | a lady on a balcony, somebody underneath with a lute, and a ladder round the back | towers, windows, creepers, songs |
+| Nodding | somebody in a rocking chair, and the scarf going twice round the floor | wool, sleep, front rooms, winter |
+| Bootcaught | a man on a jetty with a boot on the end of his line, and all the fish watching | ponds, boots, hooks, lakes |
+| Strongman | a strong man with a person sitting on each end of his weight | circuses, ants, lifting, showing off |
+| Torchlady | a tall lady with a torch and a crown, and the ferries going round | islands, harbours, statues, lights |
+| Totempole | a pole of a bear, a raven, a whale and a thunderbird, front and back | woods, faces, carvings, stacks |
+| Pincushion | a porcupine at a birthday party with a balloon | spines, thorns, parties, sharp things |
+| Yourmove | an old lady playing chess with Death, and winning | games, winter, bones, waiting |
+| Tyreswing | an orangutan in a tyre on a rope, waving | branches, fruit, monkeys, fairs |
+| Pancakeday | a cook with two pancakes in the air and nineteen on the plate | kitchens, stacks, round flat things |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |
