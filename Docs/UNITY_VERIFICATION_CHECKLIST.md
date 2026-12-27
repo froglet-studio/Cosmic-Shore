@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Try Looking in the Corner, Do Not Get Up, We Are Only Passing, It Is Only Till March, Is This Seat Taken, or Is It a Horse, Have You Got It, Yes, Have You Got It, That Was Not Where the Bear Was (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Try Looking in the Corner, Do Not Get Up, We Are Only Passing, It Is Only Till March, Is This Seat Taken, or Is It a Horse, Have You Got It, Yes, Have You Got It, That Was Not Where the Bear Was". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Try Looking in the Corner**: Fly in low where it all comes from, up the drift of hats, and round and round with the feathers.
+2. **Do Not Get Up, We Are Only Passing**: Fly along the rails through wall after wall, over the tea, and up past the chimneys at the end.
+3. **It Is Only Till March**: Fly down the river between the front doors, under the planks, over the weir, and up over the gardens.
+4. **Is This Seat Taken, or Is It a Horse**: Fly up the corridor at the back, along between the seats upstairs, and out through the front into the sky.
+5. **Have You Got It, Yes, Have You Got It**: Fly along underneath between the men, round the lorry, and out at the thin place to the top, where nobody has ever dusted.
+6. **That Was Not Where the Bear Was**: Fly along over the sinks, under the wires where the stars are hung to drip, and out through the bear.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Everything Off the Shelves, It Is Nearly Half Past, Do Not Put Your Hand in With the Fog, Mind My Step, I Have Just Done It, Has Anybody Got Any More Yellow, A Bit More at Your End, Sold, to the Lady Who Was Waving (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Everything Off the Shelves, It Is Nearly Half Past, Do Not Put Your Hand in With the Fog, Mind My Step, I Have Just Done It, Has Anybody Got Any More Yellow, A Bit More at Your End, Sold, to the Lady Who Was Waving". Never run in Unity. Toy Box, Cell Selector.

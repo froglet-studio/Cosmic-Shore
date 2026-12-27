@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Try Looking in the Corner, Do Not Get Up, We Are Only Passing, It Is Only Till March, Is This Seat Taken, or Is It a Horse, Have You Got It, Yes, Have You Got It, That Was Not Where the Bear Was** (2026-12-25), six cells:
+
+- **Try Looking in the Corner**: Somebody left the wind on all night and it has blown everything into one corner. There are nine thousand hats, a bandstand with the band, a yacht with somebody's washing in it, and a field with the scarecrow still saying no. It has sorted itself out by weight, with the feathers on the top.
+- **Do Not Get Up, We Are Only Passing**: A lift that goes sideways, through all the front rooms in the country. It stops for a minute in each, and they have been told to carry on with their tea. A boy has been through three hundred front rooms and says they have all got the same clock. The man who works it says good evening, and mind the dog.
+- **It Is Only Till March**: The street has been let to a river, so everybody's garden is on the roof. It is a quiet river and pays by the week. They step out of the bedroom windows on to planks, the fish look in at the ground floor, and the swans have been given a key. Somebody has asked if it could keep the noise down at the weir.
+- **Is This Seat Taken, or Is It a Horse**: The last bus of the night picks up everybody's dreams, and they will not sit down. Eleven upstairs can fly and will not leave the windows shut. A man has come in his pyjamas to sit an examination, and somebody's grandmother is driving and she never learned. A corridor got on at the hospital and it is still getting on.
+- **Have You Got It, Yes, Have You Got It**: The people who hold the sky up are changing over. The day men have come in a lorry with their sandwiches and get under it one at a time. It dips a bit in the west, and that is why the evenings are like that. There is a very small man who has always had a corner, and nobody has told him it would stay up.
+- **That Was Not Where the Bear Was**: The stars are being taken down and washed, one at a time, in nine sinks, and put back in the wrong place. A girl who is drying has got one stuck in the cloth. The bear has been put back with five legs and somebody's belt, and an astronomer is running up and down with a bit of paper.
+
 **Everything Off the Shelves, It Is Nearly Half Past, Do Not Put Your Hand in With the Fog, Mind My Step, I Have Just Done It, Has Anybody Got Any More Yellow, A Bit More at Your End, Sold, to the Lady Who Was Waving** (2026-12-25), six cells:
 
 - **Everything Off the Shelves, It Is Nearly Half Past**: There are houses all along the minute hand, and every hour they are upside down. They nail the beds. The ones who live by the middle hardly notice. On the hour hand it is cheaper and nothing has ever happened, and in the seconds there is only one man, and he is holding on.
