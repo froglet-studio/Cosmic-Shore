@@ -16680,6 +16680,21 @@ And ten more, from wild budgerigars to a quokka:
 
 They ask for a flock that turns as one, a herd where nobody is first, a bird that fishes with bread, and a nest much too big for whoever built it.
 
+And ten more, from a Pallas's cat to a two-faced cuttlefish:
+
+- **It Has Brought Its Own Mat**: a Pallas's cat sitting round the core in the snow with its front feet up on its own tail.
+- **It Only Eats the Bones**: a bearded vulture high over the core, and the bone it has just let go of.
+- **It Thinks That It Is Hidden**: a striped bongo coming out of the trees over the core.
+- **It Is Putting On Its Poison**: a maned rat over the core chewing a poisonous branch, with its hair up.
+- **Mind Where You Put Your Feet**: a nightjar on the core, coloured like the dead leaves under it.
+- **The Tall One Wins and That Is All**: two giant tortoises with their necks stretched up over the core.
+- **It Tastes of Coins**: thirteen macaws on a clay cliff round the core, eating the cliff.
+- **On Three**: five killer whales round the core, which has a piece of ice on top of it with a seal on.
+- **You Can Have the First Bite**: a cat walking over the core on somebody's bed, with a mouse.
+- **Keep Him on Your Left**: a cuttlefish bent round the core with stripes down one side and blotches down the other.
+
+They ask for a cat that brings its own mat, a creature that wears a poison it did not make, a bird the same as its floor, and an animal that says two things at once.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

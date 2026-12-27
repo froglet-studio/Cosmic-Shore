@@ -3641,6 +3641,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Brought Its Own Mat, It Only Eats the Bones, It Thinks That It Is Hidden, It Is Putting On Its Poison, Mind Where You Put Your Feet, The Tall One Wins and That Is All, It Tastes of Coins, On Three, You Can Have the First Bite, Keep Him on Your Left (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Brought Its Own Mat**: does it read as a cat, and do you see its feet on its tail?
+2. **It Only Eats the Bones**: does it read as a very big bird, and do you find the falling bone?
+3. **It Thinks That It Is Hidden**: does it read as a striped antelope among trees?
+4. **It Is Putting On Its Poison**: do you see the raised hair, and the branch in its mouth?
+5. **Mind Where You Put Your Feet**: how close do you get before you see the bird?
+6. **The Tall One Wins and That Is All**: do you see two tortoises, and which one is winning?
+7. **It Tastes of Coins**: do they read as parrots, and as hanging on a cliff?
+8. **On Three**: do they read as killer whales, and do you find the seal?
+9. **You Can Have the First Bite**: does it read as a cat, and do you find the mouse and the sleeper's feet?
+10. **Keep Him on Your Left**: do his two sides look different from each other?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 The Ones in Shops Do Not Know About This, They Are All Going Because He Went, It Is Not for You, Whose Leg Is This, She Is Doing the Lawn, Something Died on Tuesday, He Was Told Not to Go In That Far, It Was Her Mother's Idea, It Only Needs One More Stick, It Is Not Actually Pleased to See You (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
