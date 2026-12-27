@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went Up the Hill and He Did Fifty Goes at the Sky Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went Up the Hill and He Did Fifty Goes at the Sky
+  Description: His wife was not very well, and it was her chest. And so they went to live up a hill, where there was air. And there was not anything to paint up there, there was only the sky. And so he did that. And he went out with his box on his knees, and he lay down on the grass, and he had to be quick, because they do not stop where they are. And he had an hour, and he did it on a bit of paper. And he turned it over, and he wrote on the back. And it said, eleven o'clock, and it said, wind from the west, and it said, very bright and fresh. And he did one, and he did another one, and there were fifty in one summer. And he called it skying. And there was a man who had just gone and given them all names, the ones like feathers and the ones like heaps, and he had got the book and he had written in it. And people had always done the sky as if it was a sheet that you hung up behind. And he said that it was the main thing, he said it was where the feeling was. And you can look it up now what the weather was, on that day. And he had got it right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 99f8657176ce62c10e1befbdf08b11cb, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 0bc8c43fb4687e8dc269674b27e3715f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 699c0a50054e82f58daa16c1dd31419b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 10b67ac612cacfa89ff809905f05cdb1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8cb4f2a29c9d9455c8a1cf62c5ffbec3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 34706200
+    RestlessExitVolume: 34703000
+    FrenzyEnterVolume: 34753600
+    FrenzyExitVolume: 34744000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Got In Because It Was Cold and He Came Out With an Idea Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Got In Because It Was Cold and He Came Out With an Idea
+  Description: He was in the army, and it was winter, and there was not anybody to fight. And it was snowing. And there was a room, and it had one of those big stoves in, with the tiles on, and it was as big as a cupboard. And he says that he was shut up in the stove. And people say he means the room. And he does not say that. And he was in there all day by himself, and he thought, what if none of it is there. And so he had a go. And he got rid of the snow, and he got rid of the horse. And he got rid of the table. And he had a bit of wax, and it smelled of honey, and it melted, and so he got rid of that. And he got rid of his hands. And he thought, there might be somebody very clever, and he is playing a trick on me, and he is doing all of it. And so he got rid of everything. And there was still somebody going round getting rid of things. And he thought, hang on. That is me. And he was very pleased. And then he went to sleep and he had three dreams, and there was a wind, and there was a melon. And there was a fly on the ceiling another time, and he worked out how you say where it is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: b6d82873616cf3d9052231c5722c9073, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 95355c9812aaae79fef8b03d446033dc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 35e36736ba70e3b3abb579d9b908d391, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 64008200
+    RestlessExitVolume: 64005000
+    FrenzyEnterVolume: 64055600
+    FrenzyExitVolume: 64046000

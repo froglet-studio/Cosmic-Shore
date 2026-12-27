@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Wanted to Do the Stars and He Could Not See His Paints Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Wanted to Do the Stars and He Could Not See His Paints
+  Description: He had moved to the south, and it was very bright. And he painted all day, and then it got dark, and he did not want to stop. And he wanted to do the stars, and he wanted to do them when they were there. And you cannot see your paints. And you get a blue one and it is a green one. And so he got his straw hat, and he got some candles, and he stuck them on it, all round the edge. And he lit them. And he had some on the easel as well. And he went and stood by the river. And people came out of the pub, and they saw it, and they went back in the pub. And it dripped on his collar. And he put the paint on so thick that it stuck out, and he did the stars with a yellow bit in the middle and then a ring and then another ring. And there were the lamps on the water, and they went all the way down, and there was a man and a lady going home. And he wrote to his brother about it, and he wrote to his brother about everything. And nobody bought them. And he painted his friend's room yellow, and he put sunflowers in it, and there were two chairs. And people say it is not true about the hat. And I think it is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 77a7f209b85a299e08dcbebe9a1f32de, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3b16cac2073a084e739ecacff62e1c51, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 47645200
+    RestlessExitVolume: 47642000
+    FrenzyEnterVolume: 47691600
+    FrenzyExitVolume: 47682000
