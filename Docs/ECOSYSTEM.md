@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Says Fine on the Label, It Had the Top One Last Ice Age, Has Somebody Got the Other End, It Is All Right as Long as It Does Not Look Down, Would She Like to See a Trout, The Bottom One Sticks** (2026-12-25), six cells:
+
+- **It Says Fine on the Label**: There is a counter on the beach where you can bring weather back. A man has a Saturday with a hole in it. A lady wants to change a gale for something with less in it. It has to be in the box it came in, and they need to see the receipt. Nobody has ever brought back a rainbow.
+- **It Had the Top One Last Ice Age**: Two mountains have got bunk beds. The little one has the top bunk, and there is snow coming down on the one below. They have been told twice. There is a ladder, with a goat on it, and a river that only goes to the edge and back because it does not like the drop.
+- **Has Somebody Got the Other End**: The night is a very big tent, and it has only got one pole. Today they are changing the pole. Everybody who could be spared is holding up the edge with a broom. There is a bit where it has sagged and three stars have rolled down into the dip.
+- **It Is All Right as Long as It Does Not Look Down**: It is a mountain's first time on skates. It has got hold of the fence, and the fence is coming with it. The village on the side of it has taken in the washing. A very small hill has just gone past backwards with its arms folded.
+- **Would She Like to See a Trout**: A river has come to the front door with a suitcase. It would like to show the lady some fish. It has got one foot in the door already, and a bit of it has gone round the back to try there. All down the street people are standing very still behind their curtains.
+- **The Bottom One Sticks**: This is where the evenings are kept. They are folded up in a chest of drawers, with paper between them, and Tuesdays are at the top. The bottom one sticks. A corner of a very good one has got shut in it, and two people are pulling with a foot against the front.
+
 **It Said Ten Thousand Years, Sharp, You Can Have the Half with the Tree, And It Just Comes Down, Does It, It Said Not to Be Woken Before Six, It Will Not Match but It Will Be Warm, It Is Just Until It Clouds Over** (2026-12-25), six cells:
 
 - **It Said Ten Thousand Years, Sharp**: A glacier is late. It has got its rocks in a bag and toast in its mouth, and it is going as fast as it can, which is a yard a week. The valley is holding the door. A man with a stopwatch was a boy when he started. There is a bus waiting at the bottom with ivy on it.

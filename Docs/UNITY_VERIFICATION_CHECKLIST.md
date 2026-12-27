@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Says Fine on the Label, It Had the Top One Last Ice Age, Has Somebody Got the Other End, It Is All Right as Long as It Does Not Look Down, Would She Like to See a Trout, The Bottom One Sticks (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Says Fine on the Label, It Had the Top One Last Ice Age, Has Somebody Got the Other End, It Is All Right as Long as It Does Not Look Down, Would She Like to See a Trout, The Bottom One Sticks". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Says Fine on the Label**: Fly along the queue with their boxes, over the counter, and down between the shelves at the back.
+2. **It Had the Top One Last Ice Age**: Fly in between the two bunks over the big one, out past the ladder, and up over the little one.
+3. **Has Somebody Got the Other End**: Fly in under the edge between the brooms, round the two poles in the middle, and up out through the hole at the top.
+4. **It Is All Right as Long as It Does Not Look Down**: Fly in between its legs, up past the village to its face, and round the rink with the small hill.
+5. **Would She Like to See a Trout**: Fly up the street along the river, over the suitcase, in at the door, and out at the back where the rest of it is.
+6. **The Bottom One Sticks**: Fly up the front of the chest past the open drawers, over the top, and back down along the evening that is hanging out.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Said Ten Thousand Years, Sharp, You Can Have the Half with the Tree, And It Just Comes Down, Does It, It Said Not to Be Woken Before Six, It Will Not Match but It Will Be Warm, It Is Just Until It Clouds Over (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Said Ten Thousand Years, Sharp, You Can Have the Half with the Tree, And It Just Comes Down, Does It, It Said Not to Be Woken Before Six, It Will Not Match but It Will Be Warm, It Is Just Until It Clouds Over". Never run in Unity. Toy Box, Cell Selector.
