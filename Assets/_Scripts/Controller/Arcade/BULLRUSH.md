@@ -98,6 +98,15 @@ gores (180 s or more) and at least two seeds a cell before any difference means 
 was taken in any match. Either the gores land at too little Charge to take a petal or the 60 s window is too short for
 the first one; that is the first thing a longer baseline should settle, because petals are the plan's Charge score.
 
+**The search (started 2026-12-27 on Yash's go-ahead; this table is rewritten after every candidate).**
+`Tools/Compute/evaluators/bullrush_campaign.py` runs it and can be restarted at any point: shipped on seeds 1-3 (its
+seed-to-seed swing is the bar), the one-gene sweeps with a drop after seed 1, a walk only if something clears the bar,
+then a confirm on seeds 101-103 with shipped as the control. Nothing below is a result until the confirm says so.
+
+<!-- bullrush-search:begin -->
+No match of the search has landed yet.
+<!-- bullrush-search:end -->
+
 **To continue on a bigger machine** (32 GB or more lets `REGATTA_JUDGE_WORKERS` rise by one a 10 GB):
 
     export DOTNET_ROOT=$HOME/.dotnet10 PATH=$HOME/.dotnet10:$PATH REGATTA_JUDGE_BIN=/tmp/judge-bin REGATTA_JUDGE_WORKERS=1
