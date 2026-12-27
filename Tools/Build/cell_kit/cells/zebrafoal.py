@@ -17,7 +17,7 @@ SEED = 1559
 NAME = "I Would Know You Anywhere"
 DESCRIPTION = "It's up. It took eleven minutes. It's all leg, it's brown where she's black, and it's looking for its mother, and there's two hundred of them. They've all got stripes on. So the first thing she does is she gets in the way. She stands in front of it, whichever way it looks, she goes round, and if her sister comes over to see she's sent off with her ears back. It's got to be only her. It's got a day, about. It has a good look at her shoulder, there's a bit there like a letter Y, and there's how it goes over her back, and there's what she sounds like. She smells of her. Nobody's got the same ones. And then she steps out of the way, and there's all of them. And it goes straight past a hundred and ninety-nine zebras and it puts its head under the right one. It was easy. She was the one that looked like that."
 SUBJECT = "newborn zebra foal imprinting on its mother's stripes, mare keeping the herd away, Serengeti"
-PARTS = {"nucleus": "Rockinghorse", "membrane": "Plains", "cytoplasm": ("Grain", "even"), "sky": "Tuskers"}
+PARTS = {"nucleus": "Rockinghorse", "membrane": "Plains", "cytoplasm": ("Firstouting", "even"), "sky": "Tuskers"}
 ORIGIN = {
     "maker": "living zebras, and one who's just got here",
     "today": "somebody eleven minutes old",

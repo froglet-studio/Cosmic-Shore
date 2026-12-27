@@ -389,7 +389,7 @@ SHOTS = {
     "hole": look(at(1.55, 0.62, 720), at(0.95, 0.48, 540), 104, UP),
     "far": look(at(FRONT - 2.6, -0.6, 1140), at(FRONT - 2.4, 0.0, 520), 104, UP),
 }
-PARTS = {"nucleus": "Books", "membrane": "Trafficjam", "cytoplasm": ("Leaf", "streams"), "sky": "Steeples"}
+PARTS = {"nucleus": "Books", "membrane": "Trafficjam", "cytoplasm": ("Zipalong", "streams"), "sky": "Steeples"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

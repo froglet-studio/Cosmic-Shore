@@ -17,7 +17,7 @@ SEED = 1569
 NAME = "They Could Not Be Bothered to Go Home"
 DESCRIPTION = "He went out in July and he didn't go back. They don't, the boys, there's nothing for them to do there. He's got no basket on his legs and he's got no sting, he just goes from one flower to the next one all day and has a drink, and he looks for a girl, and it gets to about seven and it's getting cold, and he thinks, well, this one'll do. So he gets in. And there's somebody in there already, and he gets in next to him. They hold on with their feet. You can come out in the morning with a cup of tea and there's a row of small furry bottoms sticking out of the hollyhock with the dew on them. You can stroke one. He'll put a leg up. That's him saying not yet. He can't start until he's warm, he's got to shiver first. He'll be ten minutes. It's the only thing he's got on today, and he isn't late."
 SUBJECT = "male bumblebees asleep inside a hollyhock flower in the early morning, drones roosting in flowers"
-PARTS = {"nucleus": "Pollen", "membrane": "Flowerbed", "cytoplasm": ("Daisychain", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Bumblebee", "membrane": "Flowerbed", "cytoplasm": ("Daisychain", "even"), "sky": "Settled"}
 ORIGIN = {
     "maker": "living bumblebees, and a flower that stays open late",
     "today": "somebody who'll be ten minutes",

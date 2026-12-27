@@ -17,7 +17,7 @@ SEED = 1576
 NAME = "He Is Not Allowed, He Is at Work"
 DESCRIPTION = "He's called Gerald and he's a constable. He's got a number. He went to school for it, they rode him past a brass band, they shook a bin bag at him, they threw tennis balls, and he had to stand there. He's very good at that. He's stood outside the football since one o'clock and it's come on to rain, it's going down his neck, and there's four thousand people going home cross, and they come round the corner and there's Gerald. They go round him. They can't help it, they get to about there and they stop shouting and somebody says, hello, mate. He's seventeen hands. And there's one who's only up to his knee, she's got a carrot. She's had it in her pocket all day. He's not allowed, he's at work. He's looking straight ahead, like it says in the book. And his bottom lip's gone. It's going out by itself."
 SUBJECT = "Police horse on duty in the rain outside a football ground with a mounted policewoman, a child offering a carrot."
-PARTS = {"nucleus": "Shields", "membrane": "Veins", "cytoplasm": ("Rain", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Shields", "membrane": "Veins", "cytoplasm": ("Onceuponatime", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a living horse, and somebody with a carrot",
     "today": "somebody who's got a number",

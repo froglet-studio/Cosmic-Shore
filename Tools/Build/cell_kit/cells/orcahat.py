@@ -17,7 +17,7 @@ SEED = 1573
 NAME = "They Were All Wearing Them That Summer"
 DESCRIPTION = "It was 1987. There was a young one, she was about ten, and she came up one morning with a salmon on her head. It was dead. She'd put it there. She went about with it all day, very upright, you've got to be with a hat. And by the end of the week there was somebody else in one. And then it was everybody. It went round her whole family, and the next lot across the bay had got it, there were aunties in them, and it lasted about six weeks. And then it stopped. One or two tried it the next year and nobody said anything, and they took it off. That was it. It's not for anything. They'd had their dinner. They're the biggest dolphin there is, they can turn over a boat. And then a few winters ago somebody was out with a camera, off a point, and there was one going by with a salmon on. So they're back."
 SUBJECT = "Killer whales, orcas, wearing dead salmon on their heads as hats, a fad in Puget Sound in 1987."
-PARTS = {"nucleus": "Splash", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Conjuror", "membrane": "Waterpark", "cytoplasm": ("Underice", "even"), "sky": "Upwelling"}
 ORIGIN = {
     "maker": "living killer whales, and a salmon",
     "today": "somebody who got there first",

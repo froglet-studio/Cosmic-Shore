@@ -491,7 +491,7 @@ SHOTS = {
     "cook": look(G(214, TY + 142, 0), G(-120, TY + 40, 0), 108, UP),
     "far": look(-F * 700 - S * 760 + UP * 1010, UP * 720, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Kitchen", "layers"), "sky": "Edge"}
+PARTS = {"nucleus": "Peel", "membrane": "Grandhotel", "cytoplasm": ("Kitchen", "layers"), "sky": "Edge"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
