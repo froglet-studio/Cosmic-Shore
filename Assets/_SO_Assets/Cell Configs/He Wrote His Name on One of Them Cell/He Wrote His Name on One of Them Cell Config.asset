@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Wrote His Name on One of Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Wrote His Name on One of Them
+  Description: He is a monkey, and he came out of a stone, and he could do anything. He had a stick that went as small as a needle and he kept it in his ear. And he had a cloud. And he could do one jump and it was a hundred and eight thousand miles, and so he told everybody that he should be in charge of heaven. And there was somebody very big and very quiet, and he said, all right. If you can jump out of my hand then you can have it. And the monkey thought, that is easy. It is only a hand! So he jumped. And he went past everything that there is, and he came to where it stops, and there were five big pink pillars holding up the sky. And he wanted to show that he had been, so he got a hair and he made it into a brush, and he wrote it on the middle one. And then he did a wee on the first one. It is in the book, it is a very old book, and it does say it. And he jumped all of the way back and he said, there, I did it. And the big one said, look down. And there was writing on his finger. And it did not smell very nice. And he had five hundred years with a mountain on him, to think about it. And I have thought about it as well. I do not think that he was silly. If you got to the end of the world and it was a finger, how would you know?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cc7030d5a3c347bc2bf185706d52435a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 9287623278d220c8ac06aa1eddbf53cb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e35f30707fd9eb69e8a803b58e14ab88, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0e3916f33195e6799588fa377d47ad85, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 50215200
+    RestlessExitVolume: 50212000
+    FrenzyEnterVolume: 50261600
+    FrenzyExitVolume: 50252000

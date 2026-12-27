@@ -383,7 +383,7 @@ SHOTS = {
     "inside": look(at(LEAD + 0.85, 0.10, 610), at(LEAD, 0.0, 600), 104, at(LEAD + 0.4)),
     "far": look(at(LEAD - 1.6, 0.55, 1130), at(LEAD - 1.2, 0.0, 560), 104, at(LEAD - 1.0)),
 }
-PARTS = {"nucleus": "Linked", "membrane": "Rigging", "cytoplasm": ("Moorings", "even"), "sky": "Lighthouses"}
+PARTS = {"nucleus": "Lightkeepers", "membrane": "Rigging", "cytoplasm": ("Moorings", "even"), "sky": "Lighthouses"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

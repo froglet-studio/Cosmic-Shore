@@ -33,3 +33,11 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **Do not name a function after a module.** The top of a cell file imports `room` and `land`; a function called `room` in the same file breaks the check with "no attribute 'open_starts'". The same goes for `KEY`, which is the cell's own name.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
 - **`cell.py near` takes the whole batch at once**, `near a.py b.py c.py`: eight ideas in 40 seconds. It reads every story once, so one run for each file is eight times the work.
+- **A colour is JADE, RUBY, GOLD or BLUE, never True, False or None.** `hat=k == 0` gave hats of domain 0. The game throws at the first such prism and lays
+  nothing after it, so a whole turnip was missing with no word on the screen. The kit now refuses it. If a flown cell lacks its largest part, read
+  `HALF BUILT` in fly.py's output before you redraw anything: the picture from `cell.py look` was whole all along.
+- **Give a flight the machine to itself**, or at least compare its `LiveVolume` with the volume `cell.py write` printed.
+- **Letters, digits and clock hands come out mirrored if you lay them the usual way.** The game is left-handed: for somebody who looks along f with u up, right is `cross(u, f)`. A sign faces its reader,
+  so in the sign's own axes (normal n, up u) the reader's right is `cross(n, u)`. Check with a 9 or a P, which look wrong at once.
+- **Plates that cross at one point take each other out.** A star is five short spokes that start a little way out from the middle, and a small hoop needs a radius of 18 or more with six sides, or its plates go.
+- **A plate laid along a bend must be no longer than its step along the bend**, or every second one is removed.

@@ -16,7 +16,7 @@ KEY = "crowgifts"
 SEED = 1306
 NAME = "It Left Her Half a Heart"
 DESCRIPTION = "She was four and she used to drop her lunch. The crows worked that out. When she was eight she started doing it on purpose, every morning, peanuts on the tray and water in the bird bath. And then there were things on the tray when the peanuts were gone. An earring. A paper clip. A bit of blue glass, and a very small light bulb. She keeps them in a box with rows in it, with the dates on, and you're not to touch. Her favourite is a metal heart. The other half of it says friends, probably, and somebody else has got it."
-PARTS = {"nucleus": "Tumblers", "membrane": "Squirrels", "cytoplasm": ("Leaf", "even"), "sky": "Hollowtree"}
+PARTS = {"nucleus": "Tumblers", "membrane": "Squirrels", "cytoplasm": ("Migration", "even"), "sky": "Hollowtree"}
 ORIGIN = {
     "maker": "living crows in somebody's garden",
     "today": "a creature that says thank you",

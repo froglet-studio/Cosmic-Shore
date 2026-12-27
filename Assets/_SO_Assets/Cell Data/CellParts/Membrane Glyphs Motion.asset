@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86d9220aab7e4f5ba434905d014dbec3, type: 3}
+  m_Name: Membrane Glyphs Motion
+  m_EditorClassIdentifier: 
+  capsuleCount: 30
+  frameCount: 2
+  loopDuration: 12
+  signature:
+    subdivisions: 3
+    radius: 1200
+    seed: 0
+    placementJitter: 0
+    radialJitter: 0
+    noiseFrequency: 0
+    noiseAmplitude: 0
+    pulseSpeed: 0
+    loopDuration: 12
+    bakeFps: 2
+  capsuleOffsets:
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 526.0454, z: 0}
+  - {x: 0, y: 526.0454, z: 0}
+  - {x: 0, y: 526.0454, z: 0}
+  - {x: 0, y: 526.0454, z: 0}
+  - {x: 0, y: 526.0454, z: 0}
+  - {x: 0, y: 526.0454, z: 0}
+  - {x: 0, y: -526.0454, z: 0}
+  - {x: 0, y: -526.0454, z: 0}
+  - {x: 0, y: -526.0454, z: 0}
+  - {x: 0, y: -526.0454, z: 0}
+  - {x: 0, y: -526.0454, z: 0}
+  - {x: 0, y: -526.0454, z: 0}
+  - {x: 0, y: 919.2533, z: 0}
+  - {x: 0, y: 919.2533, z: 0}
+  - {x: 0, y: 919.2533, z: 0}
+  - {x: 0, y: 919.2533, z: 0}
+  - {x: 0, y: 919.2533, z: 0}
+  - {x: 0, y: 919.2533, z: 0}
+  - {x: 0, y: -919.2533, z: 0}
+  - {x: 0, y: -919.2533, z: 0}
+  - {x: 0, y: -919.2533, z: 0}
+  - {x: 0, y: -919.2533, z: 0}
+  - {x: 0, y: -919.2533, z: 0}
+  - {x: 0, y: -919.2533, z: 0}
+  pieceScales:
+  - {x: 1, y: 1, z: 1}
+  - {x: 1, y: 1, z: 1}
+  - {x: 1, y: 1, z: 1}
+  - {x: 1, y: 1, z: 1}
+  - {x: 1, y: 1, z: 1}
+  - {x: 1, y: 1, z: 1}
+  - {x: 0.898794, y: 0.898794, z: 0.898794}
+  - {x: 0.898794, y: 0.898794, z: 0.898794}
+  - {x: 0.898794, y: 0.898794, z: 0.898794}
+  - {x: 0.898794, y: 0.898794, z: 0.898794}
+  - {x: 0.898794, y: 0.898794, z: 0.898794}
+  - {x: 0.898794, y: 0.898794, z: 0.898794}
+  - {x: 0.898794, y: 0.898794, z: 0.898794}
+  - {x: 0.898794, y: 0.898794, z: 0.898794}
+  - {x: 0.898794, y: 0.898794, z: 0.898794}
+  - {x: 0.898794, y: 0.898794, z: 0.898794}
+  - {x: 0.898794, y: 0.898794, z: 0.898794}
+  - {x: 0.898794, y: 0.898794, z: 0.898794}
+  - {x: 0.6427876, y: 0.6427876, z: 0.6427876}
+  - {x: 0.6427876, y: 0.6427876, z: 0.6427876}
+  - {x: 0.6427876, y: 0.6427876, z: 0.6427876}
+  - {x: 0.6427876, y: 0.6427876, z: 0.6427876}
+  - {x: 0.6427876, y: 0.6427876, z: 0.6427876}
+  - {x: 0.6427876, y: 0.6427876, z: 0.6427876}
+  - {x: 0.6427876, y: 0.6427876, z: 0.6427876}
+  - {x: 0.6427876, y: 0.6427876, z: 0.6427876}
+  - {x: 0.6427876, y: 0.6427876, z: 0.6427876}
+  - {x: 0.6427876, y: 0.6427876, z: 0.6427876}
+  - {x: 0.6427876, y: 0.6427876, z: 0.6427876}
+  - {x: 0.6427876, y: 0.6427876, z: 0.6427876}
+  rotationData: AAAAAAAAAAAAAAAAAACAPwAAAAAAAAA/AAAAANezXT8AAAAA17NdPwAAAAAAAAA/AAAAAAAAgD8AAAAAMjGNJAAAAADXs10/AAAAAAAAAL8AAAAAAAAAvwAAAADXs10/AAAAAHokRT4AAAAA/zV7PwAAAAC+SSg/AAAAAIjpQD8AAAAApjJyPwAAAACB2KU+AAAAAP81ez8AAAAAeiRFvgAAAACI6UA/AAAAAL5JKL8AAAAAgdilvgAAAACmMnI/AAAAAFl0wT4AAAAA2wVtPwAAAACZR0o/AAAAAHrnHD8AAAAAp6F9PwAAAAAG+Qo+AAAAANsFbT8AAAAAWXTBvgAAAAB65xy/AAAAAJlHSj8AAAAABvkKvgAAAACnoX0/AAAAAMKMDD8AAAAAefdVPwAAAAD9s2Q/AAAAACQN5j4AAAAAVJN/PwAAAABCyGu9AAAAAHn3VT8AAAAAwowMvwAAAAAkDea+AAAAAP2zZD8AAAAAQshrPQAAAABUk38/AAAAACMdMz8AAAAAruc2PwAAAADSkXY/AAAAANyviT4AAAAAEfV3PwAAAACQqH6+AAAAAK7nNj8AAAAAIx0zvwAAAADcr4m+AAAAANKRdj8AAAAAkKh+PgAAAAAR9Xc/AAAAAAAAAAAAAAAAAACAPwAAAAAAAAA/AAAAANezXT8AAAAA17NdPwAAAAAAAAA/AAAAAAAAgD8AAAAAMjGNJAAAAADXs10/AAAAAAAAAL8AAAAAAAAAvwAAAADXs10/AAAAAHokRT4AAAAA/zV7PwAAAAC+SSg/AAAAAIjpQD8AAAAApjJyPwAAAACB2KU+AAAAAP81ez8AAAAAeiRFvgAAAACI6UA/AAAAAL5JKL8AAAAAgdilvgAAAACmMnI/AAAAAFl0wT4AAAAA2wVtPwAAAACZR0o/AAAAAHrnHD8AAAAAp6F9PwAAAAAG+Qo+AAAAANsFbT8AAAAAWXTBvgAAAAB65xy/AAAAAJlHSj8AAAAABvkKvgAAAACnoX0/AAAAAMKMDD8AAAAAefdVPwAAAAD9s2Q/AAAAACQN5j4AAAAAVJN/PwAAAABCyGu9AAAAAHn3VT8AAAAAwowMvwAAAAAkDea+AAAAAP2zZD8AAAAAQshrPQAAAABUk38/AAAAACMdMz8AAAAAruc2PwAAAADSkXY/AAAAANyviT4AAAAAEfV3PwAAAACQqH6+AAAAAK7nNj8AAAAAIx0zvwAAAADcr4m+AAAAANKRdj8AAAAAkKh+PgAAAAAR9Xc/

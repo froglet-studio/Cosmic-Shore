@@ -17,7 +17,7 @@ SEED = 1374
 NAME = "He Has Found Another One"
 DESCRIPTION = "He's a very large rat from Tanzania and he can smell a teaspoon of it through a foot of earth. He goes along a rope, up and back, up and back, and when he stops, and scratches, everybody else stops too. Then he looks round for his banana. A person with a machine would do a tennis court in four days, because of all the nails and bottle tops, and he does it before breakfast. He doesn't care about bottle tops. He found a hundred, more or less, in Cambodia, and people have got a school there now, and some goats. They gave him a gold medal, a real one, a very small one, on a ribbon. He tried to eat it. He retired when he was seven, he was getting slow, and he had earned it."
 SUBJECT = "Magawa, the African giant pouched rat trained to sniff out landmines in Cambodia, who was given a gold medal."
-PARTS = {"nucleus": "Kusudama", "membrane": "Rails", "cytoplasm": ("Tomb", "even"), "sky": "Trilithons"}
+PARTS = {"nucleus": "Cheeseboard", "membrane": "Rails", "cytoplasm": ("Tomb", "knot"), "sky": "Trilithons"}
 ORIGIN = {
     "maker": "living pouched rats, and somebody with a banana",
     "today": "a small creature that makes a field safe to walk in",

@@ -359,7 +359,7 @@ SHOTS = {
     "bank": look(way(0.74) * (tall(0.74) + 130), way(0.785) * (tall(0.785) + 20), 104, way(0.76)),
     "far": look(-F * 960 + S * 300 - UP * 240, UP * 0, 104, UP),
 }
-PARTS = {"nucleus": "Splash", "membrane": "Swirl", "cytoplasm": ("Bailing", "streams"), "sky": "Foothills"}
+PARTS = {"nucleus": "Splash", "membrane": "Cataract", "cytoplasm": ("Bailing", "streams"), "sky": "Foothills"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

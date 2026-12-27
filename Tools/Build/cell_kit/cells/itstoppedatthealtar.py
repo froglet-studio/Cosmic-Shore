@@ -458,7 +458,7 @@ SHOTS = {
     "sign": look(at(190, 250, 220), at(420, 90, 200), 104, UP),
     "far": look(-F * 860 - S * 560 + UP * 620, UP * 500 + F * 100, 104, UP),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Vespers", "even"), "sky": "Volcanoes"}
+PARTS = {"nucleus": "Basalt", "membrane": "Firemountain", "cytoplasm": ("Vespers", "even"), "sky": "Volcanoes"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

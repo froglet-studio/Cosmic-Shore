@@ -195,7 +195,7 @@ SHOTS = {
     "above": {"pos": P(-420, 900, 440).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-240, -360, 1010).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Marchers", "membrane": "Strata", "cytoplasm": ("Foragers", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Anthill", "membrane": "Beetlemarch", "cytoplasm": ("Foragers", "streams"), "sky": "Dandelions"}
 FLORA = [
     {"species": "AirPlant", "element": "Time", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "NestFern", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

@@ -332,7 +332,7 @@ SHOTS = {
     "fins": eye(X * 470 + UP * 330 + Z * 60, X * 850 + UP * 230 - Z * 300, UP, 100),
     "effects": eye(-X * 330 + Z * 460 - UP * 230, -X * 440 + Z * 700 - UP * 480, UP, 112),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Honeycomb", "cytoplasm": ("Emmet", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Cuckooclock", "membrane": "Honeycomb", "cytoplasm": ("Emmet", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Sundew", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

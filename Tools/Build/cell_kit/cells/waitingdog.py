@@ -16,7 +16,7 @@ KEY = "waitingdog"
 SEED = 1298
 NAME = "He Will Be on the Next One"
 DESCRIPTION = "He walked him to the train every morning, and he went back at three and walked him home. Then one day the man had a stroke at work, and he wasn't on it. So the dog came again the next day. They gave him to some people across the town, and he got out, and he was there at three. He did it for nine years, nine months and fifteen days. The people off the train used to bring him something. You can't explain it to them. He's still there, in bronze, and that's where everybody says they'll meet you."
-PARTS = {"nucleus": "Tumblers", "membrane": "Geese", "cytoplasm": ("Snowflake", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Tumblers", "membrane": "Geese", "cytoplasm": ("Departures", "even"), "sky": "Longviaduct"}
 ORIGIN = {
     "maker": "a living dog in the snow at the end of the day",
     "today": "a creature that waits for one particular person",

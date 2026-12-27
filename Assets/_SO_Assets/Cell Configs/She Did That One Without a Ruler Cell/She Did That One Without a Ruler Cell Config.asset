@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Did That One Without a Ruler Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Did That One Without a Ruler
+  Description: Every wall in this village has been painted by whoever lives behind it, in stripes and steps and triangles, with thick black lines round everything. Nobody draws it first. She learned it from her mother, she has never used a ruler, and it is perfectly straight. When a daughter is getting married, or a son comes home, it is all done again and it is all different. You fly over the walls and in at the painted gates, and every yard is another picture.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a597b32e2205ddf1feb4e92e9a7ab57a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3b8f9f2efdb5de06fce3906a0200e0fe, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 59276200
+    RestlessExitVolume: 59273000
+    FrenzyEnterVolume: 59322600
+    FrenzyExitVolume: 59313000

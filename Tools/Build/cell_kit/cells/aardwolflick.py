@@ -17,7 +17,7 @@ SEED = 1457
 NAME = "It Is a Hyena, but Do Not Say So"
 DESCRIPTION = "It's a hyena. It's got the coat, and the back that slopes, and the relations. But it hasn't got the teeth, it's got a few pegs, and what it does all night is lick. It eats a quarter of a million termites and it does it one lick at a time off the ground, with its ears turned round to listen to them walking about. They squirt it. They've got a sort of turpentine, and nobody else can stand it, and it can. It never eats a whole lot, it has some, and it goes to the next, and in a week it'll be back, and they'll have made some more. It's farming, nearly. Now and then there's a sheep dead, and a farmer who's seen something stripy. It wasn't there. It had two hundred and fifty thousand other things to do."
 SUBJECT = "An aardwolf licking up termites from a mound."
-PARTS = {"nucleus": "Hedgehogs", "membrane": "Moons", "cytoplasm": ("Lamplight", "even"), "sky": "Longgrass"}
+PARTS = {"nucleus": "Hedgehogs", "membrane": "Antnest", "cytoplasm": ("Lamplight", "even"), "sky": "Longgrass"}
 ORIGIN = {
     "maker": "living aardwolves, and living termites who can spare some",
     "today": "a hyena who went another way",

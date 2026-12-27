@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Whichever Way It Is Facing, That Is the Front Cell Config
+  m_EditorClassIdentifier:
+  CellName: Whichever Way It Is Facing, That Is the Front
+  Description: There are two of everything. While the king is asleep in this one the other one has gone on ahead, on fifty elephants, so that when he gets there it will all be up already and the soup will be hot. It has got streets. It has got a bath house and a market and a wall round it made of red cloth, and two hundred thousand people live here, and tomorrow there will be some flat grass. Nobody is ever lost, because it is always the same city, and the barber is always next to the well. It is only the country that keeps on moving.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2256e65ba5bf6913d92406cb3167ce1d, type: 3}
+  Sky: {fileID: 2100000, guid: cf6df654e3ece3cb71a731db8241329e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2e4153540e3d6286c2fb4f9354e5ec5d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3f04212b410128732840518c48171112, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 45154200
+    RestlessExitVolume: 45151000
+    FrenzyEnterVolume: 45201600
+    FrenzyExitVolume: 45192000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Said That I Would Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Said That I Would
+  Description: He was asleep, and a mouse ran over his nose. And he put his paw on it. And it said, let me go and I will help you one day. And he laughed! It was so funny that he let it go. And that is the nice bit, nobody ever says. He did not think that it was true. He only did it because it made him laugh. And then he was in a net. And he pulled, and every time that he pulled it got tighter, because that is how they are made. And you could hear him in the next country. And the mouse said, I know that voice. And it did not come and pull. It did one string. And then it did the next one. And teeth like that never stop growing, so it has got to chew something, it was not even a bother. And my grandad was a fisherman and he says that you do not need to cut all of it. A net is only one string. It goes in and out, and in and out, and if you know which one it is then the whole thing lets go. And there was a man who had a bad heart, and they gave him some stuff to stop his blood, and it was rat poison. It is the same one. So you never know who it is going to be. And the mouse said, you laughed. And he said, I know. I am sorry about that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6a42a160ef90e3303f7511022de0f1f6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7aad5065b6dda4f73ef3816afb5074a5, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2748869728a35409fa1faa2f4eb86f29, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6be9b9df69026a767078cfd66bc02140, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 37172200
+    RestlessExitVolume: 37169000
+    FrenzyEnterVolume: 37218600
+    FrenzyExitVolume: 37209000

@@ -409,7 +409,7 @@ SHOTS = {
     "audience": look(on(640, 60, 250)[0], on(60, 0, 40)[0], 104, UP),
     "far": look(F * 560 - S * 860 + UP * 480, UP * 300, 104, UP),
 }
-PARTS = {"nucleus": "Fountains", "membrane": "Lilypads", "cytoplasm": ("Lilypond", "clumps"), "sky": "Pagodas"}
+PARTS = {"nucleus": "Fountains", "membrane": "Dragonhoard", "cytoplasm": ("Lilypond", "clumps"), "sky": "Pagodas"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

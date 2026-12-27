@@ -65,3 +65,9 @@ rich with it in one day. What worked:
   Fewer, larger scrolls won: nine were too tight to enter, six are not.
 - **A plant cell that looks weak usually has a loud wall and sky, not weak plants.** Snowfall, Sea Fans and Anemones all came right with a quiet wall and sky (not always the same two: see `cell_parts.py list`).
 - **One colour to a floor that figures stand on** (the forests). Two or more turn the figures to camouflage.
+- **Things laid high above a round ground fan apart.** At a height h over a ground of radius r a plate must be (r + h) / r times as wide as it is at the ground, or a roof, a cloud or a rainbow opens into slots.
+  Walls that stand up from the globe need the same widening a course at a time.
+- **Keep the ground at 460 or more from the middle.** Below that the core swallows it. To dig a hole or a canyon, raise the ground first and cut down into it.
+- **A road or a river in a team's colour wants nothing under it.** Leave the ground out along its line, or the overlap takes half of its plates and it reads as crumbs.
+- **Cut the world in two colours along the line that is flown.** Purple country to the left, teal to the right and an orange road between them reads from outside and from the cockpit,
+  where the same three teams scattered evenly are confetti.
