@@ -5816,6 +5816,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 4d1cd144b3cb16d5f878dd8a271f301a, type: 2}
     - {fileID: 11400000, guid: d254f629c8d248fdb7d182ab08a10274, type: 2}
     - {fileID: 11400000, guid: c641469032e4822b4212ce5a53c88deb, type: 2}
+  - Name: CubeOfHoles
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2d7c71b860a20436563dd24b0a8ea592, type: 2}
+    - {fileID: 11400000, guid: 739f37aa0fdbd37c30faf62165ca888d, type: 2}
+    - {fileID: 11400000, guid: 90e684f63932d1feb8fbe3e117673b32, type: 2}
+    - {fileID: 11400000, guid: 60f3a2c0b606622a00d172c05041297e, type: 2}
+  - Name: Buckyball
+    ElementConfigs:
+    - {fileID: 11400000, guid: 812214e3fde891bd54095402d86e2501, type: 2}
+    - {fileID: 11400000, guid: 42ff7daed789f1db1f1deafe0b60d340, type: 2}
+    - {fileID: 11400000, guid: 2e6e8659fe3a0e631800381ae6fb30a4, type: 2}
+    - {fileID: 11400000, guid: 91db5c1e5d1427cce9a483a6d4758e64, type: 2}
+  - Name: PyramidOfPyramids
+    ElementConfigs:
+    - {fileID: 11400000, guid: 014d683f5378c6b073d52b17c44bc1e6, type: 2}
+    - {fileID: 11400000, guid: 6b87c750e3c76a9548a7bc3f3fde7369, type: 2}
+    - {fileID: 11400000, guid: bf5878a9c437def25dea90d99f8b86e8, type: 2}
+    - {fileID: 11400000, guid: c503c84f880de919c1d8e981e1658d2b, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7787,6 +7805,12 @@ MonoBehaviour:
     Description: "It is not like this at all. Everyone agrees to draw it anyway. Each element is its own plant."
   - Species: OneSide
     Description: "Fly along it until you are back where you began. You will be upside down. Each element is its own plant."
+  - Species: CubeOfHoles
+    Description: "Every time a piece is taken out there is more of it. Each element is its own plant."
+  - Species: Buckyball
+    Description: "Soot, looked at closely. Each element is its own plant."
+  - Species: PyramidOfPyramids
+    Description: "It is the same all the way down. Nobody has found the last one. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
