@@ -44443,3 +44443,13 @@ output on a second run. The asset generator matches disk. No Unity compile, no E
 6. Frame rate at I3 and I4 on this PC and on the low-end laptop, against `Docs/Reports/SKIM_RACE_LOW_END_2026-12-27.md`.
 7. With AI opponents: do they finish a lap, and how much slower than before?
 8. Host plus one client: do both see the same shapes in the same places and colours?
+
+### Skim Race: plants bigger and in their drawn form (2026-12-28, NOT RUN IN EDITOR)
+
+Data only (`author_skimrace_cell_life_assets.py`: `PlantScale`, budgets, phase thresholds); its `--check` passes. No
+Unity run, flight or frame-rate measurement.
+
+1. Fly Skim Race I1-I4: do the six species read as plants (stems, leaves, hanging threads) and at a good size?
+2. Does any plant reach across the lane or into a ring's water at I3 and I4 (Clover is about 117 u wide at I4)?
+3. The cell opens Calm and plants keep growing; note when it turns Restless and Frenzy.
+4. Frame rate at I4 with the garden grown (about 11,400 plant prisms, was 6,000), this PC and the low-end laptop.

@@ -356,7 +356,13 @@ intensity flies in, the way Thresher Time's four cells were made:
   No site within 330 u of the centre (the nucleus the I4 track threads) or past 2,900 u (the cell's sensing reach).
   Sites on the shipped tracks, modelled: 14, 22, 39, 48; plants in the spawn profiles: 10, 20, 28, 40.
 - **Plants**: Tendril, Anemone, Radiolarian, Fiddlehead, Clover and Glow Threads, the Time variants of the shared
-  species, each budget capped at 120-250 prisms (about 6,000 prisms at I4 when all are grown). They do not seed
+  species. Since 2026-12-28 (Yash: "the flora shapes and colours look bad, make them bigger and brighter") every plant
+  sets `PlantScale` (2.6, 2.2, 2.0, 1.8 at I1-I4: the whole plant, with no more prisms; setting it is also what gives
+  the four phyllotactic species their drawn stems and leaves) and the budgets are 120, 320, 400, 300, 247, 330 (were
+  120-250; Tendril, Fiddlehead and Clover now grow whole), about 11,400 prisms at I4 when all are grown (was 6,000).
+  Each cell's `PhaseThresholds` rise by scale cubed times the budget ratio (Frenzy 57,073 / 37,128 / 29,398 / 21,852,
+  was 2,000), so the cell turns at the same share of its garden grown. No field brightens a plain plant prism: plants
+  and set pieces of one colour share the colour set's material, so the brighter look comes from size and form. They do not seed
   children here (`GrowthPerOffspring` 0): a child lands near its parent and is pulled into the species' band, which
   can be the lane. The cell's seeder replants grazed plants at the sites.
 - **Creatures**: today's tadpoles and brittlestars on every rung, unchanged; one shark at I3; two sharks and a piranha
