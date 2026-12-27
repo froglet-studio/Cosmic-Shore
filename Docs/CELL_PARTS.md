@@ -912,6 +912,26 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Wardrobe | buttons and coat hangers | Button, one in 3 a Coathanger |
 | Waterside | drops and herons | Drop, one in 4 a Heron |
 | Treeline | snow and fir trees | Snowflake, one in 4 a Firtree |
+| Sheepcount | thistledown and sheep | Pappus, one in 4 a Sheep |
+| Fetch | leaves and dogs | Leaf, one in 4 a Dog |
+| Picnicthief | snow and bears | Snowflake, one in 4 a Bear |
+| Treetops | leaves and giraffes | Leaf, one in 4 a Giraffe |
+| Bounce | grains and kangaroos | Grain, one in 4 a Roo |
+| Swingby | petals and monkeys | Petal, one in 4 a Monkey |
+| Slowlane | bubbles and turtles | Bubbles, one in 4 a Turtle |
+| Hoverby | petals and hummingbirds | Petal, one in 4 a Hummingbird |
+| Raceday | confetti and runners | Confetti, one in 4 a Sprinter |
+| Pirouette | feathers and dancers | Feather, one in 4 a Ballerina |
+| Backflip | drops and divers | Drop, one in 4 a Diver |
+| Campsite | sparks and tents | Spark, one in 4 a Tent |
+| Millers | feathers and windmills | Feather, one in 4 a Gristmill |
+| Guidinglight | rain and lighthouses | Rain, one in 4 a Beacontower |
+| Desertisland | rings and palm trees | Ring, one in 4 a Palm |
+| Sonata | splinters and clefs | Splinter, one in 3 a Clef |
+| Downscope | bubbles and very small submarines | Bubbles, one in 4 a Midgetsub |
+| Airlift | snow and helicopters | Snowflake, one in 4 a Helicopter |
+| Brewup | leaves and kettles | Leaf, one in 4 a Kettle |
+| Barrowload | petals and wheelbarrows | Petal, one in 4 a Barrow |
 | Walkies | leaves and dachshunds | Leaf, one in 4 a Dachshund |
 | Trunkcall | dust and elephants | Grain, one in 4 a Elephant |
 | Longago | spores and dinosaurs | Spore, one in 4 a Dinosaur |

@@ -17,7 +17,7 @@ SEED = 1506
 NAME = "It Has to Be That Stone"
 DESCRIPTION = "There's a stone by the path with a mess round it. It's all broken snails, brown ones, yellow ones with a stripe on, hundreds, and there's plenty of other stones. You wait a bit. There's a thrush. It's got one by the edge of its house and it brings it along at a run, it goes past four perfectly good stones, and it gets up to that one and swings, tap, tap. It has a look at it. Then the other side. Tap. You can hear it from the kitchen, it's like somebody at a boiled egg. It wipes it on the grass before it eats it. It's got very good manners, apart from that. Nothing else has thought of it, the blackbird stands there, and when it's done the blackbird comes and takes it off it. It doesn't say anything. It goes and gets another one. It's got a lovely voice."
 SUBJECT = "A song thrush breaking a snail on a stone anvil."
-PARTS = {"nucleus": "Birdbath", "membrane": "Canyon", "cytoplasm": ("Leaf", "even"), "sky": "Phonographs"}
+PARTS = {"nucleus": "Birdbath", "membrane": "Canyon", "cytoplasm": ("Sonata", "even"), "sky": "Phonographs"}
 ORIGIN = {
     "maker": "living thrushes, and one good stone",
     "today": "somebody with a system",

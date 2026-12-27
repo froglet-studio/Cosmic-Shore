@@ -259,7 +259,7 @@ SHOTS = {
     "tree": eye([560, -120, 1000], [-40, 380, 300], 104),
     "road": eye([1010, 80, -480], [500, -300, 500], 96),
 }
-PARTS = {"nucleus": "Pomegranate", "membrane": "Bakehouse", "cytoplasm": ("Grain", "even"), "sky": "Sunburst"}
+PARTS = {"nucleus": "Pomegranate", "membrane": "Bakehouse", "cytoplasm": ("Sheepcount", "even"), "sky": "Sunburst"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Ocotillo", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

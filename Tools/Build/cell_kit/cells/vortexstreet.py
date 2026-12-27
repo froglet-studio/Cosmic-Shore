@@ -168,7 +168,7 @@ SHOTS = {
     "island": look(X * 760 + Y * 700 - Z * 300, Y * 360 + X * 160, 84, Y),
     "side": look(seen(8, 280, 60, -260), seen(8, 120, 0, 260), 100, Y),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Weatherworks", "cytoplasm": ("Feather", "streams"), "sky": "Spiral"}
+PARTS = {"nucleus": "Cone", "membrane": "Weatherworks", "cytoplasm": ("Millers", "streams"), "sky": "Spiral"}
 FLORA = [
     {"species": "Barley", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "SeaPen", "element": "Time", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.35},

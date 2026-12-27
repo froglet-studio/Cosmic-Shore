@@ -219,7 +219,7 @@ SHOTS = {
     "back": eye(X * 640 - Z * 160 + UP * 120, -Z * 900 + UP * 40, UP, 112),
     "plans": eye(X * 200 + Z * 820 - UP * 60, at(0.52, 0.72) * 1000, UP, 88),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Goldmine", "cytoplasm": ("Ash", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Basalt", "membrane": "Goldmine", "cytoplasm": ("Campsite", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "Cholla", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
