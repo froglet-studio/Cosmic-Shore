@@ -5562,6 +5562,32 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 ZebraStand, CentipedeClutch, TurkeyFan, FiddlerWave, RattlerCoil, StriderRings, DodoFruit, TrilobiteTrack, PterosaurWalk (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ZebraStand**: only the near flank is drawn, so its stripes stay dark. Fly to the far side. Does it still read as a zebra?
+2. **CentipedeClutch**: hit one plate. Do its two legs go with it, and does the coil past it hold?
+3. **TurkeyFan**: is the head clear of the fan from in front?
+4. **FiddlerWave**: hit the arm. Does the whole great claw go?
+5. **RattlerCoil**: do the loops look like loops, or like one mound?
+6. **StriderRings**: about 400 units wide and only 93 high. Does it fit where cells sow plants?
+7. **DodoFruit, PterosaurWalk**: walk round them. Do the bill and the folded wings hold from behind?
+8. **TrilobiteTrack**: built to be seen from above. Which way up does it stand in the cell?
+
+## 🔴 SpoonbillSweep, BisonGrass, TapirCalf, ReindeerSnow, EchidnaHeap, CicadaSkin, SeadragonLeaves, ArmadilloBall, HorseshoeShore (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SpoonbillSweep**: the bill ends just above the water. Does it read as feeding?
+2. **TapirCalf, BisonGrass**: the two heaviest here, about 2,100 and 1,800 prisms. Sow three of each and watch the frame rate.
+3. **ReindeerSnow**: hit one antler low down. Does only that antler go?
+4. **EchidnaHeap**: fly round behind. Do the spines still lean back, and is the heap's door open?
+5. **CicadaSkin**: does the empty skin look empty from the side?
+6. **SeadragonLeaves**: hit one leaf's stalk. Does the leaf go with it, and nothing else?
+7. **ArmadilloBall**: does the ball read as a second armadillo?
+8. **HorseshoeShore**: the crabs are built to be seen from above. Which way up does it stand in the cell?
+
 ## 🔴 HammerheadSand, LionfishFins, TarsierNight, MantaTurn, GeckoPane, SabreRock, CassowaryChicks, GrasshopperStem, HoopoeDoor (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

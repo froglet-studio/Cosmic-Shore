@@ -986,6 +986,16 @@ Each of these was wrong in the first picture and right after the change named.
 * **A fan in front of the body hides its stripes.** Start the lionfish's side fin low and send it down and back, so the banded flank stays in view.
 * **Stripes on one colour are strips left out, on both sides.** The hoopoe's wing bars vanished against its body until the body behind them was cut away too.
 * **Young stand clear of the parent's feet.** Three chicks in a heap were a tangle. Two ahead and one behind, each against the sky or bare ground, read at once.
+* **Two flat blades held open are a pair of tongs.** The spoonbill was sure as soon as its bill was one blade with one round end. Close a mouth that is known for its outline.
+* **An animal and what it left behind name each other.** The cicada's wide head said fly. Its split, empty skin below said cicada to both judges.
+* **A shell is known by its notches.** The horseshoe crab was a leaf until the two horns ran back past a clear gap and the spined plate sat between them.
+* **Close the flank before you add the spines.** Spines over a gappy body are a brush pile. Fewer spines over a shut dome are an echidna.
+* **Stripes need one wall, not two.** The far flank showed through every gap and filled the zebra's stripes. With the far flank left out they were dark, from both sides.
+* **Two striped bodies overlapping are a tangle.** Two zebras nose to tail lost every stripe. One was certain at once.
+* **An odd part goes beside the body, never in line with its head.** The rattle behind the snake's head was a post. On the other side of the coils it was a rattle.
+* **A claw is one thick piece with a gap.** Two thin fingers were a hare's ears. Fat fingers that taper, held level over the body, were a fiddler crab.
+* **Leave a dark place behind a head that stands before a fan.** The turkey's head was lost on its own tail until the lower feathers behind it were left out.
+* **Rings tell the ground.** Water needs no tiles: rings where the feet touch are enough.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
