@@ -16,7 +16,7 @@ KEY = "treekangaroo"
 SEED = 1269
 NAME = "It Did Not Care for the Ground"
 DESCRIPTION = "Once everybody lived in the trees. Then some of them came down and learned to hop, and did very well, and were put on the coins. And after a few million years of that this one's family looked at the ground, and at each other, and went back up. It isn't very good at it. It climbs like somebody carrying a wardrobe, and when it wants to get down it lets go, sixty feet, and walks off."
-PARTS = {"nucleus": "Rootball", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Bonsai", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living tree kangaroo in a mountain forest",
     "today": "a creature that hops",

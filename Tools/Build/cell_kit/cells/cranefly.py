@@ -16,7 +16,7 @@ KEY = "cranefly"
 SEED = 1228
 NAME = "It Only Came In for the Light"
 DESCRIPTION = "It does not bite and it does not sting and it does not eat, because it has not got a mouth to speak of. It has got six legs, and it is not very good at keeping them. It spent a year under the lawn being a leather sleeping bag, and this is the bit with the wings, and it lasts till about Thursday. Come in under the shade, round the bulb, between the legs, which go on for a long time, and out over the rim where the other one has sat down for a minute."
-PARTS = {"nucleus": "Flutter", "membrane": "Buildingsite", "cytoplasm": ("Pappus", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Flytrap", "membrane": "Buildingsite", "cytoplasm": ("Pappus", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "living crane flies in a warm evening",
     "today": "a creature flies where it means to",

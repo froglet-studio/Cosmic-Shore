@@ -187,7 +187,7 @@ SHOTS = {
     "nails": eye([160, -480, -1000], [0, -560, 0], 96),
     "above": eye([420, 1000, -420], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Bunting", "cytoplasm": ("Star", "even"), "sky": "Bigtop"}
+PARTS = {"nucleus": "Anvil", "membrane": "Bunting", "cytoplasm": ("Star", "even"), "sky": "Bigtop"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

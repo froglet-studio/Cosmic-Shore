@@ -255,6 +255,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Waterhole | a waterhole at five o'clock, when nobody eats anybody | dry country, grass, herds |
 | Weddingcake | a wedding cake, and the mice who have found it | cakes, parties, kitchens |
 | Flowerpot | a sunflower in a pot, and the gnomes who look after it | flowers, seeds, gardens |
+| Flytrap | a Venus flytrap in a pot, counting to two | insect eaters, flies, bogs, greenhouses |
+| Dandelionclock | a dandelion clock, and who is going with the seeds | seeds, the wind, meadows, flying |
+| Divingbell | a diving bell with two people in it, and divers | the sea floor, wrecks, going down |
+| Beaverlodge | a beaver lodge, and the logs still coming | rivers, wood, building, rodents |
+| Batroost | a cave roof full of bats, and the ones who are up | caves, bats, the dark |
+| Chrysalis | a butterfly getting out of its chrysalis, and the next eight | caterpillars, moths, changing |
+| Bonsai | a bonsai and its gardeners | trees, trimming, patience |
+| Anvil | a smith at the anvil, and a queue of horses | iron, horses, heat, making |
+| Potterswheel | a vase on the wheel, and all the pots before it | clay, turning, jugs |
+| Sewingmachine | a sewing machine and one endless hem | cloth, thread, tailors |
+| Puppetshow | a puppet booth, a crocodile and the front two rows | theatres, children, seasides, pretending |
+| Volcano | a volcano, and people who came to look | lava, craters, islands, holidays |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |
