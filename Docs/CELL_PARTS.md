@@ -790,6 +790,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Scrapyard | a scrapyard with a crane and a robot | still | cars, iron, springs, things that broke |
 | Balloonmorning | a morning of balloons, one of them a cow | still | sky, wind, heights, clouds |
 | Musicfestival | a music festival in the mud | still | music, drums, dancing, crowds, tents |
+| Trojanhorse | the wooden horse at the gate, and everybody being quiet inside it | still | horses, gates, wheels, wooden things, surprises |
+| Tieddown | a giant tied down with all the string there is | still | giants, knots, ropes, islands |
+| Insidethefridge | a refrigerator with its door open, and who does the light | still | food, eggs, cheese, cold places |
+| Snowdome | a village in a snow globe, and the works under it | still | snow, winter, villages, glass |
+| Pinball | a pinball table with people running from the ball | still | games, balls, neon, anything that bounces |
+| Arkworks | the ark nearly finished, and the queue for it | still | ships, planks, rain, pairs of animals |
+| Lostproperty | a lost-property office, down to the keys and the socks | still | hats, umbrellas, luggage, things left behind |
+| Underthebed | a child asleep above, and a town of monsters under the bed | still | beds, night, moths, bedrooms |
+| Nestingdolls | dolls inside dolls, with rooms to let in each | still | shells, layers, nests, toys |
+| Sandcastles | the best sandcastle on the beach, and the tide coming | still | beaches, crabs, shells, sand |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

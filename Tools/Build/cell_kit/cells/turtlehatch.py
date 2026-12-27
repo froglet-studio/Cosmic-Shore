@@ -17,7 +17,7 @@ SEED = 1378
 NAME = "It Is That Way, I Think"
 DESCRIPTION = "They've been waiting under the sand for one another. It takes two days to dig up, and nobody can do it by themselves, so they all go at once, and then they stop just under the top until it feels cold, because cold means dark. And then the whole beach boils. There's a hundred and ten of them and each one is about as big as a biscuit. They've never seen the sea. They've never seen anything. They go for wherever is brightest and lowest down, as fast as they can, on arms that were meant for something else, over footprints as deep as a bath. There are crabs. One has gone the wrong way, toward a hotel. If she gets there she'll be back, in thirty years or so, on this same beach, and very much slower."
 SUBJECT = "Baby sea turtles hatching and running down the beach to the sea at night."
-PARTS = {"nucleus": "Tortoises", "membrane": "Turtles", "cytoplasm": ("Seabed", "even"), "sky": "Moonroad"}
+PARTS = {"nucleus": "Tortoises", "membrane": "Sandcastles", "cytoplasm": ("Seabed", "even"), "sky": "Moonroad"}
 ORIGIN = {
     "maker": "living turtles, and a dark beach",
     "today": "a hundred small creatures all in a hurry to begin",

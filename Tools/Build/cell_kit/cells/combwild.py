@@ -16,7 +16,7 @@ import world as W
 
 KEY = "combwild"
 SEED = 67
-PARTS = {"nucleus": "Honeybear", "membrane": "Blossom", "cytoplasm": ("Longshipweather", "clumps"), "sky": "Wildflowers"}
+PARTS = {"nucleus": "Honeybear", "membrane": "Nestingdolls", "cytoplasm": ("Longshipweather", "clumps"), "sky": "Wildflowers"}
 NAME = "Combwild"
 DESCRIPTION = "A wild bees' nest with no floor. Fly the lanes between the combs, thread their windows, and skim the dance that tells the bees where the flowers are."
 ORIGIN = {
