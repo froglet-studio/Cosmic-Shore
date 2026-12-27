@@ -812,6 +812,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Underthebed | a child asleep above, and a town of monsters under the bed | still | beds, night, moths, bedrooms |
 | Nestingdolls | dolls inside dolls, with rooms to let in each | still | shells, layers, nests, toys |
 | Sandcastles | the best sandcastle on the beach, and the tide coming | still | beaches, crabs, shells, sand |
+| Krakenattack | a kraken with a ship in its arms, and the boat that got away | still | the sea, ships, arms, storms |
+| Chesswar | chessmen at war, and the two hands above them | still | boards, games, kings, squares |
+| Catasleep | a cat asleep on a town, and the underground train below | still | cats, sleep, fur, small towns |
+| Dragonsiege | a dragon breathing on a castle, and what is under the castle | still | fire, towers, scales, siege |
+| Comicpage | a page out of a comic, in seven pictures | still | paper, cities, machines, heroes |
+| Houseofcards | a house of cards with people in it, and the crane with the next one | still | paper, things that lean, stacks, holding your breath |
+| Impossiblestairs | stairs that go up all the way round, and people both ways up on them | still | stairs, twists, mirrors, spirals |
+| Oldshoe | an old shoe with a roof on it, and all of the children | still | families, chicks, shoes, too many of anything |
+| Geniescloud | a genie out of his lamp, and three wishes | still | deserts, lamps, smoke, wishes |
+| Walkingtown | a town that has got up on four legs, and the postman catching up | still | walking things, legs, houses on the move |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

@@ -132,7 +132,7 @@ SHOTS = {
     "nails": eye([720, -760, -780], [300, -200, -540], 92),
     "slots": eye([-560, 960, -640], [150, 560, 0], 96),
 }
-PARTS = {"nucleus": "Shoehouse", "membrane": "Zellige", "cytoplasm": ("Sock", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Shoehouse", "membrane": "Oldshoe", "cytoplasm": ("Sock", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
