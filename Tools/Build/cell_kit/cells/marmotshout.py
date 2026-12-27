@@ -17,7 +17,7 @@ SEED = 1509
 NAME = "Everybody In, There Is a Man in a Hat"
 DESCRIPTION = "There's nine of them on the rocks and they're so fat that they've gone flat. They've got till September to get fatter, and then they go to bed until April. And one's standing up. It's got its hands folded on its front like somebody's grandmother at a gate, and it's looking down the valley. It's looking at you. You're a mile off. You're in a red coat and you've stopped to do your boot up. And it goes WHEEP. It's as loud as a referee. All the others go straight down their holes, you see nine bottoms, and there's nothing there but rocks. You weren't doing anything. You wait, and after about ten minutes there's a nose. And then there's another nose. And by the time you've got your sandwiches out they're all back on the rocks, flat, and there's one of them standing behind you, looking in your bag."
 SUBJECT = "A marmot standing guard and whistling an alarm on a mountain."
-PARTS = {"nucleus": "Basalt", "membrane": "Deeptime", "cytoplasm": ("Pappus", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Mountaintop", "membrane": "Deeptime", "cytoplasm": ("Pappus", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "living marmots, and somebody coming up the path",
     "today": "somebody whose turn it is to look",

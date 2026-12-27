@@ -164,3 +164,68 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **A race that comes at you**: six side by side like a school photograph, each hopping to its own height.
 - **Statues** are pale from head to foot with only the thing in their hands coloured. A bright chequered floor or dome hides everything in front of it: use pale and cyan, or wide stripes.
 - **Who stands low in front is seen from above**: turn the whole head up (face along f + 0.52 up) and put the cap BEHIND the top of the head.
+
+## Two sides of one thing, and things that wait (2026-12-27, batches 384 to 395)
+
+- **A wall seen edge on** to the camera, with a different floor on each side of it, says there are two rooms at once; something that goes through it lies across the front from the one to the other.
+- **A core in two halves**, one pale and one in a colour, with a single pair of hands or a single face across the join, says two people at one table, or two rooms, before anybody is even drawn.
+- **Somebody small on a tall stand, alone, in the middle of the front**, their head against the plain middle of the core: this is the hero, found before anybody else is even looked for.
+- **A crowd that must all be the same** (wax, statues, guests) is ten or twelve plain figures in a double ring round the walls; the one who is different stands a little apart from the ring, at the front, in two bright colours, holding something up.
+- **Two boards, or two of anything that disagree**, placed left and right in the two colours, are read before any face: put them where the first look lands.
+- **Ask who the cell is about, and make THEM the core.** Six of these were first drawn with the scene on the core (a stage, a bowl, a coat, a punch bowl, a hill) and the hero as a small figure in front, and all six were dull. Drawn again with the doll, the fish, the mint and the snowman AS the core, and the clock and the phone box standing right round it, they were among the best of the batch.
+- **A frame round the core** (a phone box, a window) can leave the core bare: it becomes the lamp inside. Bars and corners in two colours, or the bars vanish.
+- **Whoever does not belong** in a room full of people wants to be made of the same stuff as the core (stone, snow, wax) standing beside somebody who plainly is not.
+
+## The hero as the core, twenty-four times (2026-12-27, batches 396 to 407)
+
+- **The core is somebody's head, body or belly**, and the story follows: a conductor who is the biggest raindrop, an octopus, a walrus, a cat, the sun, a heron's belly with a clock in it, a chick in an egg. All of these could be named at a glance from the way in, which is the test.
+- **The silhouette is what goes on the outside of the ball**: two ears, a point at the top, a hat, a ring of rays, a cross handle and a spout. A ball with only a face on it is a ball. One big thing that breaks the circle is worth more than ten small ones on it.
+- **What the camera can see at the way in**: with the eye at z 1060, a thing is hidden behind the core when its distance from the middle line is under about 0.6 of its distance from the eye, and it is out of the top of the picture past about 0.85. A fireplace 575 to the side and 535 back could not be seen; at 770 and 170 it frames the cat.
+- **A mouth wide open round the core** (the dragon) turns the core into what is in the throat: lips as a line on a ball of 566, teeth pointing in, a tongue that hangs out to the floor, a shell of 548 behind.
+- **Left and right are turned round**: plus x is on the LEFT of the picture. A clock drawn with plus x on the right tells the wrong time.
+
+## Twenty-four more heroes on the core (2026-12-27, batches 408 to 419)
+
+- **Turn the whole room over.** Bats at an airport, hanging, with their faces, hats and smiles the other way up and only the board the right way round for the player, is one of the strongest pictures of the batch and cost one line, `G(x, y) = F(x, -y)`. Two tall bodies that go UP out of the frame also frame the core better than two that go down.
+- **Clear the wall behind whatever breaks the outline.** Ears, tusks and eight arms with letters in them were all there and could not be seen against shelves of the same colours. Three rows of shelves in place of six, and they stood on open sky.
+- **Words belong on the floor in front of the core**, tilted up to the camera. A board on the wall behind the pair in front is always hidden by one of them.
+- **Search the joke, not only the subject.** An elephant tuning a piano, a sphinx who has forgotten the answer and an ostrich playing hide and seek had all been made; a hill buying a hat, a fish with a season ticket to look at the people and a mountain at the dentist's had not.
+- **When the core is a thing and not a face**, give it one place where somebody is: a man fishing in the bubble of a raindrop, a stone shell in the side of an egg, a heart on the palm of a glove.
+
+## Twenty-five more, half of them places (2026-12-27, batches 421 to 433)
+
+- **After a run of faces, make places.** A tree of glass that branches round the core inside a dune, a boat seen from underneath with its ribs running away as a vault, and a mine whose timber frames get smaller behind the core were the strongest pictures. The core is then a THING at the heart of the place: a lamp, a bubble, a drop, a bundle.
+- **Those who hold it up** (Nobody Is to Let Go): short posts with eyes and raised arms, in a ring under the core at 452 from the middle, make it heavy. Two tall ones in front, each with a lump of rock over his head, frame it without covering it.
+- **What two people hold between them** goes in front of the core and below its middle, at z 690 and y -262. At z 806 the same sheet was out of the bottom of the picture.
+- **The world seen in a drop is upside down.** A small bright window at the top and a row of faces the other way up under it say water at once.
+- **Two of the same thing, one of them the wrong way up** (two rabbits with one plan each) is read without any words.
+- **Read the finished file of a near double, not its score.** A mine for the sky's blue scored 0.26 against one about lapis, with another joke, and still had the same lump of blue in the same dark mine. It was taken out.
+
+## Twenty-one more, nearly all places (2026-12-27, batches 434 to 447)
+
+- **Places, not faces, are the best form so far.** The core is a THING at the heart (a plug, a millstone, the moon, a signpost, a drop, a balanced stone) in one plain team with one or two bold marks on it. Nobody in the cell needs a face.
+- **One big gesture, all the way round.** Some forty flights of stairs, each with its own way up (Every Way Was Down); a ledge of children hand in hand round the stone (There Is One More Than There Was); a scaffold round the moon. If the first picture can be said in one sentence, it reads.
+- **People are seen from behind.** One big one at x 340, z 725, size 1.5, looking at the core, shows where to look. Twenty small ones at size 0.6 to 0.85 show how big it is.
+- **The front pair**: a person on one side and one object that explains the joke on the other (a clock, a brass ring, a hat stand, a deck chair).
+- **Too much of one thing is noise.** The hats on pegs were 15,277 prisms and a carpet. Half as many, a third bigger, and one team to a row, read as hats.
+- **Search again on the FINISHED files, and read each near one in full.** Three of twenty-four were doubles that the search on the first idea had let through (scores 0.17, 0.31 and 0.32), one of them the best picture of the batch. Search with the setting's own nouns (worm, tunnel, page) before drawing.
+- **An ending can be a double when the cell is not.** Change what is under the hatch, and keep the cell.
+
+## Twenty workplaces (2026-12-27, batches 448 to 459)
+
+- **The best vein so far: where an everyday thing is kept, made or looked after.** Gravity, holes, silence, waves, dreams, fog, the axle of the world. Ask who works there, what goes wrong on a Tuesday, and what is on the shelf. The core is the thing itself, in its biggest size.
+- **A flat thing must face the CAMERA (0, 0, 1060), not the middle.** Painted mountains, boards, dials and flags that face the core are seen edge on, as a line.
+- **Nothing behind the core is seen.** Its outline is about 560 wide at the middle of the cell. Desks, rays and people go outside that, or in front of it at z 300 to 480.
+- **Keep columns, falls and ropes out of the way in** (within 0.8 of it, not 0.6, when they run from roof to floor). One pair at the front turns the whole cell into bars.
+- **A cave needs its rock.** A ribbon of river in an empty cell read as a road in space. Level courses of rock and forty stalactites made it a cave at once.
+- **Search the plain noun too** (`grep -li "house of cards"` in the cells folder). Very short descriptions score low however near they are.
+
+## Nineteen more workplaces (2026-12-27, batches 460 to 469)
+
+- **Things nobody can touch make good stock.** Tempers, luck, sleep, excuses, promises, secrets, talents, yesterday. Give each one a container (cage, jar, vault, bolt of cloth, barrel), and the picture explains the word.
+- **Small habits everybody has** (forgetting what you came upstairs for, lying down when the bell rings, glasses on your own head) read at once and need no fact.
+- **One mark on the core tells what it is**: a padlock, a ribbon with a bow, two closed eyes, a pair of glasses. A plain ball with none of these stays a ball.
+- **Look at the outline of the core.** A bell with two bands was a barrel. A skirt of six rings that flares from 522 to 650 with a lip at 690 made it a bell.
+- **Rays, ears and hats in front of the core, not beside it.** At z 295 they start at 494 from the axis and show all round. At z 40 the core covers them up to 585.
+- **Words on a wall** hide behind the core past an angle of about 1.95. Split them, half on each side.
+- **A shop needs walls.** Shelves floating in the dark did not read as a room until boards stood behind them.

@@ -255,7 +255,7 @@ SHOTS = {
     "boy": eye(at(-0.20, 1.62) * 1080, at(-0.62, 1.30) * 880, UP, 84),
     "back": eye(X * 620 - Z * 160 + UP * 120, -Z * 900 + UP * 40, UP, 112),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Wicker", "cytoplasm": ("Mailroom", "streams"), "sky": "Tissue"}
+PARTS = {"nucleus": "Sewingmachine", "membrane": "Wicker", "cytoplasm": ("Mailroom", "streams"), "sky": "Tissue"}
 FLORA = [
     {"species": "Orchid", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Iris", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

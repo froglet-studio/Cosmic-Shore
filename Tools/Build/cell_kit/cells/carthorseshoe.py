@@ -17,7 +17,7 @@ SEED = 1452
 NAME = "She Leans on Him on Purpose"
 DESCRIPTION = "It's a foot. She's given it to him to hold, she's done that every six weeks since she was four, and once he's got it properly in his lap she lets go of the rest of herself as well, a bit at a time, until he's holding up the back end of a horse. She's a ton. He tells her. She breathes out. The shoe's still hot and it goes on with a great deal of yellow smoke, and it doesn't hurt, it's all fingernail, she's got one finger on each foot and she's standing on the nail. Seven holes, four one side and three the other. The soft bit in the middle's called the frog, nobody knows why. He puts it down and goes round the other side. She's already got that one up."
 SUBJECT = "A carthorse (shire horse) hoof being shod by a farrier."
-PARTS = {"nucleus": "Druse", "membrane": "Horseshoes", "cytoplasm": ("Farriery", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Shoehouse", "membrane": "Horseshoes", "cytoplasm": ("Farriery", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "living horses who trust somebody with their feet",
     "today": "one enormous fingernail",

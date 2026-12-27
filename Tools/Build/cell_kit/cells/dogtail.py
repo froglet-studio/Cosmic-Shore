@@ -17,7 +17,7 @@ SEED = 1520
 NAME = "It Had It a Minute Ago"
 DESCRIPTION = "Nothing's happened. It was lying on the rug and it looked round, and there was something behind it. So it's up, and it's after it, and whatever it is it's quick. It goes when the dog goes. It's round the table, it's had the lamp, it's gone round eleven times that way with all its feet going in different directions and its ears straight out, and then it stops dead, and has a think, and goes the other way. You can see that. It'd be expecting it to come from there. And it gets it. It's got it. It bites it, and there's a yelp, and it lets go, and it looks at everybody in the room to see which of them did that. And then it lies down. It puts its chin on its paws. And very slowly, over there at the far end, there's something moving on the rug."
 SUBJECT = "A dog chasing its own tail."
-PARTS = {"nucleus": "Turbine", "membrane": "Foam", "cytoplasm": ("Spark", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Knittingball", "membrane": "Funfair", "cytoplasm": ("Walkies", "even"), "sky": "Wolves"}
 ORIGIN = {
     "maker": "living dogs, and enough floor",
     "today": "somebody who nearly had it that time",

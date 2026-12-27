@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Look So Thin Afterwards Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Look So Thin Afterwards
+  Description: The core is a cloud, and they have done one side of it. It has to be done, or they get too hot, and then there is thunder. They come up the valley in the morning by themselves, all in a line, and you want to catch them before they have had the sun on them. You start under the chin. A good man can do forty in a day, and it all comes off in one piece, and there is a woman who rolls it. It goes for pillows. When you have finished you let it go, and it shoots out of the end door, very pale, and it doesn't know where to put itself. They hang about over the next hill in a bunch until it grows. You will have seen them. People say that it is going to be a nice day.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec65b06330ff33210ea18df457ec2782, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 66902e2a2fbe193268a18f1bed70436e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3313cb1b1c23b83e3f10aea0ffaec2b1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 24500
+    FrenzyExit: 23900
+    RestlessEnterVolume: 71215200
+    RestlessExitVolume: 71212000
+    FrenzyEnterVolume: 71269600
+    FrenzyExitVolume: 71260000

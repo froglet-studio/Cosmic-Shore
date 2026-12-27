@@ -17,7 +17,7 @@ SEED = 1399
 NAME = "He Grew It Specially"
 DESCRIPTION = "For ten months of the year he's a small damp person under a log. Then in March he walks to the pond, and it comes up along his back like the edge of a saw, and his tail goes silver down the middle, and he's a dragon. He stands on his hands. He gets in front of her and he bends his tail round double and fans it, so that she gets it full in the face, the smell and everything. She's thinking about it. She moves off a bit and he runs round to be in front again. If it's yes she'll follow him, and later she'll wrap up three hundred eggs, one at a time, each in its own leaf, folding it with her feet. By July he's put it all away. If you met him in July you'd never know."
 SUBJECT = "A pair of great crested newts courting in a pond, the male fanning his tail."
-PARTS = {"nucleus": "Waterlilies", "membrane": "Lilypads", "cytoplasm": ("Lilypond", "even"), "sky": "Stillwater"}
+PARTS = {"nucleus": "Frogking", "membrane": "Lilypads", "cytoplasm": ("Lilypond", "even"), "sky": "Stillwater"}
 ORIGIN = {
     "maker": "living newts, and a pond with leaves that fold",
     "today": "a small shy creature that's a dragon for two months",

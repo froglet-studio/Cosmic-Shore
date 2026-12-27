@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Been Very Naughty Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Been Very Naughty
+  Description: He was a king and he had got the biggest army that there ever was, and it was so big it took seven days for it all to go past. And there was a bit of sea in the way. So they made a bridge, and it was made out of ropes, and there was a storm and it broke. And he was so cross. And he said, that sea has got to be smacked. And he meant it. They had to do it three hundred times, with whips. And they threw in some handcuffs. And they had to shout at it as well, they had to say, you are a horrible salty river and nobody is ever going to give you a present. And there were men stood there in a row in the water, and they were hitting it. And it was just being the sea. And then they did another bridge and they made it out of boats this time, all next to each other, hundreds of them, and he sat on a white chair to watch. And that one stayed up. And I bet he thought it was because of the smacking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 81a1e79d758360cfcb7b05c8f4758f4c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2276f6a61b40dc97fe4d2a9a77afd31c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d40b8dbcae2b01672e7a07941a78d080, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 63896200
+    RestlessExitVolume: 63893000
+    FrenzyEnterVolume: 63942600
+    FrenzyExitVolume: 63933000

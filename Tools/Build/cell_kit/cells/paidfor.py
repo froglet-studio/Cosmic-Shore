@@ -233,7 +233,7 @@ SHOTS = {
     "clock": eye(at(0.05, 2.0) * 800, at(-0.10, 2.72) * 840, UP, 92),
     "back": eye(X * 620 - Z * 160 + UP * 120, -Z * 900 + UP * 40, UP, 112),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Scales", "cytoplasm": ("Afterrain", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Cone", "membrane": "Flowerbed", "cytoplasm": ("Afterrain", "layers"), "sky": "Slowcoaches"}
 FLORA = [
     {"species": "SeaFan", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "SeaPen", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

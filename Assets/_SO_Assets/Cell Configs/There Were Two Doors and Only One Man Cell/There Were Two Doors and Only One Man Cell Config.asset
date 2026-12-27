@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Two Doors and Only One Man Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Two Doors and Only One Man
+  Description: He was a doctor and he was very nice, and he was tired of it. So he made a drink. And it was red and then it was purple and then it was green. And when he drank it his bones hurt, and he got small and his hands got hairy, and all his clothes were too big. And he looked in the mirror and he did not mind. And that one was horrible. He walked on a little girl, he just walked on her, and he did not even stop. And he had got his own door, round the back, and it had not got a bell. And then the doctor drank it again and he was the doctor, and he said, that was not me. And that worked. And then one day he woke up and he looked at his hand on the blanket and it was the hairy one. And he had not drunk anything. And then he needed the drink to be the doctor. And he ran out of the salt. And they got some more and it did not work, because it was the first lot of salt that was wrong, and nobody could ever find what was wrong with it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: aa5d06a2c55dd8a55c06436b46597b5a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e5c9db924690895c33cae863fa02a29a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 55b660f592434f133ac258ecb0728b65, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 17be41ee56083f671db4d01ea9ba2ff6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0e6c8cb72a5928212306ad275a529008, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 13000
+    FrenzyExit: 12400
+    RestlessEnterVolume: 67908200
+    RestlessExitVolume: 67905000
+    FrenzyEnterVolume: 67954600
+    FrenzyExitVolume: 67945000

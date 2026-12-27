@@ -17,7 +17,7 @@ SEED = 1354
 NAME = "The Dogs Didn't Say Anything"
 DESCRIPTION = "There was an army all round the bottom of the hill, and nobody had had much to eat, and somebody had pointed out that there were some geese. But they belonged to a goddess. So nobody ate them, though it was talked about. Then one night when there was hardly a moon the army came up the cliff, one at a time, very quietly, handing up each other's swords. The guards were asleep. The dogs were awake and thought that it was probably all right. The geese didn't. Every year after that they carried a goose through the streets of Rome on a purple cushion, and I am sorry to say that they carried a dog as well."
 SUBJECT = "The sacred geese of Juno on the Capitoline Hill in Rome, which woke the guards when the Gauls climbed up in 390 BC."
-PARTS = {"nucleus": "Shields", "membrane": "Marshdawn", "cytoplasm": ("Coronation", "even"), "sky": "Domes"}
+PARTS = {"nucleus": "Gorillatower", "membrane": "Marshdawn", "cytoplasm": ("Coronation", "even"), "sky": "Domes"}
 ORIGIN = {
     "maker": "living geese, that mind what's going on",
     "today": "a creature that wakes everybody up if anything comes near",

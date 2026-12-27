@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was Only Allowed to Sell Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was Only Allowed to Sell Them
+  Description: It was New Year and it was snowing and she had not got any shoes on. She did have, they were her mum's, and they came off when she ran across, and a boy had one of them and he said that he was going to use it for a cot. And nobody had bought any. She had not sold one all day. And she could not go home because he would hit her, and it was cold at home as well. So she sat down in a corner, where one house sticks out more than the other. And she thought, I could do one. Only one. And she did it on the wall. And there was a stove! With brass feet. And she put her feet out to it, and it went out, and it was a wall. And she did another one, and there was a goose, and it got down off the plate and it came to her with the fork still in it. And then it was a tree, with thousands of lights, and they all went up and up, and one fell. And her nan used to say that when a star falls down it is somebody. And the next one was her nan. And she did all of them, she did the whole bundle at once, so that it would not go out. And it was as light as day. And I do not like that one. I said, somebody should have bought one. And my mum said yes. And there is a man outside the bank with a dog, and she always stops, and she always says his name, it is Kevin. And I said, why do you always? And she said, you just said why.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ad8054a24dfc914a782d457744e6c34c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ad5793e0f746dc347715324d0f2e4395, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 50470200
+    RestlessExitVolume: 50467000
+    FrenzyEnterVolume: 50516600
+    FrenzyExitVolume: 50507000

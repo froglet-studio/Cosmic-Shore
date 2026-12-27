@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Put Your Feet Where I Put Mine Cell Config
+  m_EditorClassIdentifier:
+  CellName: Put Your Feet Where I Put Mine
+  Description: It was the day after Christmas, and the king was looking out. And the snow was all round, and it was deep, and it was crisp, and it was even. And there was a man out there, all by himself in the moonlight, and he was picking up sticks. And the king said to the boy, come here, who is that. And the boy said, he lives miles away, right up against the forest, by the fountain. And the king said, get some meat. Get some wine. Get some logs. We are going to go round there. And the boy thought that he meant in the morning. And they went out, just the two of them, and the wind was really bad and it was getting dark. And the boy said, sir, I do not know what it is but I cannot go any more. And the king did not say anything cross. He said, walk behind me. Put your feet in where mine were. And he did, and they were warm. The snow had gone soft where he had trodden. It was like standing on a stove. And they got there, and the man had just got his fire going.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 896f3a11ba7b8757042d2efbe864881e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 524b1035ae979ec5ba0da23dffe2d37b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: e5a0455b67a4931d025b0b45690a5dd8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 71015d7f3eb389cd583b3448cc9d0e4b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: df2d9610f21eff062e3a812ba4581aa1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 38526200
+    RestlessExitVolume: 38523000
+    FrenzyEnterVolume: 38573600
+    FrenzyExitVolume: 38564000

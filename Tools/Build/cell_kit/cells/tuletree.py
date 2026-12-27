@@ -242,7 +242,7 @@ SHOTS = {
     "above": {"pos": P(420, 900, 480).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(520, -300, 900).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Waterhole", "membrane": "Woodgrain", "cytoplasm": ("Needles", "whorl"), "sky": "Hollowtree"}
+PARTS = {"nucleus": "Lionrock", "membrane": "Woodgrain", "cytoplasm": ("Needles", "whorl"), "sky": "Hollowtree"}
 FLORA = [
     {"species": "Conifer", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.6},
     {"species": "Muguet", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
