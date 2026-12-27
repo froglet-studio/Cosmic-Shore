@@ -399,6 +399,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Washer | a washing machine with everything coming out, and a cat on top | washing, water, stripes, odd socks |
 | Tuktuk | a three-wheeled taxi with everybody in it and a goat on the roof | streets, crowds, crossings, hot places |
 | Hummingtop | a humming top going round among the other toys | spinning, circles, toys, balance |
+| Henlegs | a hut on hen's legs with a ladder down, and skulls on posts | woods, eggs, tales, things that walk |
+| Liontamer | a lion sitting on a drum, and a tamer with a chair | cats, circuses, teeth, bravery |
+| Knifewheel | a knife thrower, and somebody spread out on the wheel | needles, spines, darts, near misses |
+| Beekeeper | a beekeeper with a frame of honey, a hive, and the bees | flowers, honey, swarms, gardens |
+| Milkmaid | a cow being milked by somebody on a stool | meadows, farms, calves, early mornings |
+| Yeti | a yeti with a mug, waving, and the climbers | snow, mountains, shaggy things, deep cold |
+| Dirigible | an airship over a small town, with biplanes going round | open air, seeds that fly, birds of prey |
+| Samovar | a samovar with its teapot on top, and the glasses going round | kitchens, water, pots, long talks |
+| Vampire | a vampire getting up, and the bats | bats, night, owls, old silk |
+| Griffin | a griffin on her nest with her wings up | nests, claws, two animals in one |
+| Minotaur | a minotaur with an axe in a small maze | mazes, horns, stripes, being lost |
+| Mowing | somebody mowing a round lawn, and the neighbours | grass, sweeping, neat rows, Sundays |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |
@@ -1416,6 +1428,16 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Twentytofive | cockerels crowing | hens, eggs, farms, early mornings |
 | Nothingtoday | somebody in a hammock between two palms | islands, sleep, palms, warm nights |
 | Backbymorning | spiders in the middle of their webs | silk, thread, looms, cages |
+| Stillgoing | tortoises, still going | shells, old things, slow things, races |
+| Fromtheroof | fiddlers, each on the roof of a small house | villages, music, chimneys, weddings |
+| Hadathought | foxes, sitting down to think | woods, hens, burrows, nights |
+| Fourways | crows on signposts, with four ways to go | paths, crossroads, journeys, getting lost |
+| Ladderup | fire engines with their ladders up | fires, ladders, smoke, cats in trees |
+| Goingover | witches crossing the moon with a cat on the back | the moon, magic, bats, clocks at midnight |
+| Rightout | swordfish, right out of the water | fish, fins, waves, anything that leaps |
+| Storyontopofstory | tall carved poles of faces | faces, masks, wood, stories |
+| Leaningonit | racing yachts, leaning on the wind | wind, sails, kites, rope |
+| Knowsthistune | snakes in baskets, and somebody playing to them | snakes, baskets, springs, music |
 | Blackboard | sums and drawings in chalk | puzzles, physics, chance |
 | Blueprint | a drawing office's sheet | inventions, bridges, machines, anything about to be built |
 | Circuitboard | tracks, pads and chips | computers, tape, telephones, rules that run by themselves |
@@ -1451,7 +1473,7 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A long chain of `else if` in a shader breaks without a word.** Each one is an `if` inside an `else`. With 86 outlines in one chain every sky from the
   78th on came out blank and washed over in the game, though it compiled and the offline pictures were right. The outlines now stand sixteen to a function
   (`standPart0` on); when the last is full, start another, 2026-12-27.
-- **A row along the horizon names the country.** A hundred and forty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
+- **A row along the horizon names the country.** A hundred and fifty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
   a far one. An outline is read at once, from any distance, through prisms and a line wall, and says where the cell is without taking room from it. The best
   value of anything in the sky so far. To draw another, add its shape to the last `standPart` as distances to a few lines and ovals: ten lines, no new number,
   2026-12-27. Things a pilot could hold (a teapot, a chessman, a candle) read as well as trees do, and make the pilot small. Write a comparison and never `step()`:

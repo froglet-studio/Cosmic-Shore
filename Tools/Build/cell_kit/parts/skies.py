@@ -537,6 +537,18 @@ SKIES.update({
     "Twentytofive": {**OUT, "_StandKind": 141.0, "_StandCount": 7, "_StandTall": 0.66, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Nothingtoday": {**OUT, "_StandKind": 142.0, "_StandCount": 6, "_StandTall": 0.66, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Backbymorning": {**OUT, "_StandKind": 143.0, "_StandCount": 6, "_StandTall": 0.70, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Stillgoing": {**OUT, "_StandKind": 144.0, "_StandCount": 6, "_StandTall": 0.54, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Fromtheroof": {**OUT, "_StandKind": 145.0, "_StandCount": 7, "_StandTall": 0.72, "_StandWarm": 0.9, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Hadathought": {**OUT, "_StandKind": 146.0, "_StandCount": 6, "_StandTall": 0.70, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Fourways": {**OUT, "_StandKind": 147.0, "_StandCount": 7, "_StandTall": 0.70, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Ladderup": {**OUT, "_StandKind": 148.0, "_StandCount": 6, "_StandTall": 0.72, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Goingover": {**OUT, "_StandKind": 149.0, "_StandCount": 6, "_StandTall": 0.80, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Rightout": {**OUT, "_StandKind": 150.0, "_StandCount": 6, "_StandTall": 0.74, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Storyontopofstory": {**OUT, "_StandKind": 151.0, "_StandCount": 7, "_StandTall": 0.76, "_StandWarm": 0.9, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Leaningonit": {**OUT, "_StandKind": 152.0, "_StandCount": 7, "_StandTall": 0.74, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Knowsthistune": {**OUT, "_StandKind": 153.0, "_StandCount": 6, "_StandTall": 0.74, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
 })
 
 

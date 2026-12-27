@@ -361,7 +361,7 @@ SHOTS = {
     "village": look(spot(0.9, 1.0) * (R + 300), spot(1.2, 1.7) * (R + 30), 104, spot(1.0, 1.3)),
     "far": look(-F * 900 + S * 420 + UP * 400, UP * 200, 104, UP),
 }
-PARTS = {"nucleus": "Village", "membrane": "Kelp", "cytoplasm": ("Eelgrass", "streams"), "sky": "Windmills"}
+PARTS = {"nucleus": "Village", "membrane": "Kelp", "cytoplasm": ("Eelgrass", "streams"), "sky": "Fromtheroof"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

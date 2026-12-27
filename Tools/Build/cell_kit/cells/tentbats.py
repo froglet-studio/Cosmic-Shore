@@ -17,7 +17,7 @@ SEED = 1473
 NAME = "It Is Only for a Few Weeks"
 DESCRIPTION = "You could walk past it every day. It's a leaf, it's drooping a bit. It's had somebody along the middle of it, chewing, in a line, just enough so that the sides come down, and it took them most of a night. If you get under it and look up then there's eight cotton wool balls. They're about as big as a plum each. They're white, and they've got yellow ears and a yellow nose, like something you'd win. The sun comes through the leaf and it turns them all green, so there's nothing there. The rain goes down the outside. If a snake gets on to the stalk the whole house shakes, that's the doorbell. In a few weeks it goes brown and they'll need another. They've got one they like the look of."
 SUBJECT = "Honduran white bats roosting under a leaf tent."
-PARTS = {"nucleus": "Showers", "membrane": "Bats", "cytoplasm": ("Downpour", "even"), "sky": "Overgrown"}
+PARTS = {"nucleus": "Vampire", "membrane": "Bats", "cytoplasm": ("Downpour", "even"), "sky": "Overgrown"}
 ORIGIN = {
     "maker": "living white bats, and leaves big enough for a family",
     "today": "a house made by nibbling",
