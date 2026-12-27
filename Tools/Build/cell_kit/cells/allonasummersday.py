@@ -118,7 +118,7 @@ def build(w):
     face = ["...........", "..#.c.c.c..", "....ccccc..", "...oo...oo.", "...o.k.k.o.", "...o..#..o.", "...oo.-.oo.", "..kkkkkkkk.", ".kkk#kk#kk.", ".kk#kk#kkk."]
     for k, (g, who) in enumerate(((-2.45, QUEEN), (-0.70, KNAVE), (0.55, QUEEN), (2.6, KNAVE), (1.57, TART))):
         o = P(math.cos(g), 0, math.sin(g))
-        card(o * 840 + UP * (160 if k < 2 else 60), -o + UP * 0.08, UP + o * 0.12, 5, 9, who, face)
+        card(P((-790, 790)[k], 130, 40) if k < 2 else o * 840 + UP * 60, P((0.30, -0.30)[k], 0, -1) if k < 2 else -o + UP * 0.08, UP + P((-0.10, 0.10)[k], 0, 0) if k < 2 else UP + o * 0.12, 5, 9, who, face)
     tilt = W.unit(P(0, 0.90, -0.43))                                         # it is a table, and it is outside, and there are some tarts
     ax = X
     az = np.cross(ax, tilt)

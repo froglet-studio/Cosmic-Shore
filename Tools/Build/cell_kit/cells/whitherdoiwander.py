@@ -123,8 +123,8 @@ def build(w):
     s = np.cross(UP, f)
     for k, q in enumerate(W.fibonacci(230)):
         v = f * q[0] * 265 + UP * q[1] * 150 + s * q[2] * 150
-        fill(w, P(-90, -470, -640) + v, f * q[0] / 265 + UP * q[1] / 150 + s * q[2] / 150, f, (44, 14, 52), W.BLUE if k % 9 == 0 or q[1] < -0.5 else GOOSE, "a goose", 424, 1172)
-    b0 = P(-90, -470, -640)
+        fill(w, P(-500, -330, -540) + v, f * q[0] / 265 + UP * q[1] / 150 + s * q[2] / 150, f, (44, 14, 52), W.BLUE if k % 9 == 0 or q[1] < -0.5 else GOOSE, "a goose", 424, 1172)
+    b0 = P(-500, -330, -540)
     tube(w, [b0 + f * 190 + UP * 70, b0 + f * 290 + UP * 190, b0 + f * 280 + UP * 340, b0 + f * 330 + UP * 440], [82, 60, 48, 50], GOOSE, "her neck", 10, 40, None)
     h = b0 + f * 350 + UP * 470
     for q in W.fibonacci(60):
@@ -182,7 +182,7 @@ def eye(p, q, fov=92, up=UP):
 
 SHOTS = {
     "whole": eye([-20, 60, -1168], [0, -40, 0], 124),
-    "goose": eye([200, -160, -1140], [40, -300, -640], 88),
+    "goose": eye([-160, 60, -1150], [-300, -150, -560], 88),
     "him": eye([860, 160, -800], [560, -220, -500], 92),
     "above": eye([180, 1080, -330], [0, -60, 0], 106),
 }
