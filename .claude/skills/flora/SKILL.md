@@ -869,6 +869,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **Put the crystal where the drawing is balanced, not where the story starts.** The robber star hung off one side of its frame with the crystal in the disc; moved into the stream between the two stars, the whole of it fits and there is something to thread.
 * **A cut shell needs real walls.** Its rooms drawn as flat blocks facing the viewer read as beads. The same walls set square to the cut, from side to side, were named at once.
 * **Read the number of rings in the draw print-out: it is how many steps the plant grows from its first piece to its last.** At 97 the twister's Space form took over a quarter of an hour and failed the growth check. Past about 60, start the figure from a piece in its middle (`root=`): from 0.78 of the way up it took 53.
+* **A hollow thing needs only the skins a pilot can see.** The cut planet drew three whole balls one inside another, 1,959 prisms. The crust and the cut faces alone look the same with about 850.
+* **Step layers, or they are one surface.** With the layers flush, both judges said the inside showed none. One layer standing proud and a bigger core draws the diagram.
+* **Look for the double in the shape, not only in the name.** A hurricane from above was named a spiral galaxy by both judges, and there was one already.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

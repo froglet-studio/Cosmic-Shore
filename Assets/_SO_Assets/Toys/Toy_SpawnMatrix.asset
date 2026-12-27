@@ -5876,6 +5876,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 3c0ce12e2263be9623a636e663873c51, type: 2}
     - {fileID: 11400000, guid: d55a40d07caa0e7a4e2cc5b0cfe0892a, type: 2}
     - {fileID: 11400000, guid: 0c2ddaffcf7eeb73d7f34be328d28081, type: 2}
+  - Name: CutPlanet
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0565f95c70471c57073096f11264d4e5, type: 2}
+    - {fileID: 11400000, guid: c715f14daaf9f17877408d309a02b77f, type: 2}
+    - {fileID: 11400000, guid: 8884a9c9f2b10e1c0bec5fc7b5e3f6a8, type: 2}
+    - {fileID: 11400000, guid: 8f2556707e1d7b8d7e09e975fa7cbdfa, type: 2}
+  - Name: MonthOfMoons
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4bc06c1b921d27c01170c3a3c3377853, type: 2}
+    - {fileID: 11400000, guid: 6193e0fd045eb853babf6034cb6a50cd, type: 2}
+    - {fileID: 11400000, guid: 2b7d013a122c53117553f8288b415895, type: 2}
+    - {fileID: 11400000, guid: 5dee2c4cc022a0dcc8b098e94eb024cb, type: 2}
+  - Name: AngrySun
+    ElementConfigs:
+    - {fileID: 11400000, guid: 236a83e6390a6c787ac784ded0733732, type: 2}
+    - {fileID: 11400000, guid: f3981e2ac44fe63831a5357c058dec20, type: 2}
+    - {fileID: 11400000, guid: bf60d7a18664832fe8382946581ce7c2, type: 2}
+    - {fileID: 11400000, guid: 1be1fa74bed178f66cb7f229b027ae2e, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7867,6 +7885,12 @@ MonoBehaviour:
     Description: "It moved out of every room but one. Each element is its own plant."
   - Species: RobberStar
     Description: "The small one is eating. It has been for some time. Each element is its own plant."
+  - Species: CutPlanet
+    Description: "Now you know what was holding it up. Each element is its own plant."
+  - Species: MonthOfMoons
+    Description: "It does this whether or not anybody is looking. Each element is its own plant."
+  - Species: AngrySun
+    Description: "It will calm down in eleven years or so. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
