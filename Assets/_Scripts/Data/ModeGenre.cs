@@ -75,6 +75,7 @@ namespace CosmicShore.Data
                 // tearing the other side's out, so the mode is a making game and a destroying
                 // game at once and the card says both.
                 case GameModes.BroodRush:
+                case GameModes.DolphinMassSpace:
                     primary = Element.Mass;
                     secondary = Element.Space;
                     return true;
