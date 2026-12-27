@@ -346,7 +346,7 @@ SHOTS = {
     "dogs": look(at(1.42, 4.2, 600), at(0.85, 4.75, 500), 104, UP),
     "far": look(-S * 700 - L * 520 + UP * 700, UP * 600, 104, UP),
 }
-PARTS = {"nucleus": "Crockery", "membrane": "Suits", "cytoplasm": ("Rink", "even"), "sky": "Moonroad"}
+PARTS = {"nucleus": "Crockery", "membrane": "Icebergtall", "cytoplasm": ("Rink", "even"), "sky": "Moonroad"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

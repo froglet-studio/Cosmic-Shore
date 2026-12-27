@@ -328,7 +328,7 @@ SHOTS = {
     "back": eye(X * 520 + UP * 120 - Z * 260, -Z * 1000, UP, 100),
     "up": eye(Z * 700 - UP * 260, UP * 900 - Z * 300, UP, 110),
 }
-PARTS = {"nucleus": "Hive", "membrane": "Honeycomb", "cytoplasm": ("Bee", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Hive", "membrane": "Beehivecut", "cytoplasm": ("Bee", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "Lavender", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.46},
     {"species": "Foxglove", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},
