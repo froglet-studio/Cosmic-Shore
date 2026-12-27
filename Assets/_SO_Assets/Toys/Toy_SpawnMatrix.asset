@@ -6488,6 +6488,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f12d8802c47ee8b23fe870e5dd2d90a2, type: 2}
     - {fileID: 11400000, guid: 8c07ca7606b739040fc12c3410e6897f, type: 2}
     - {fileID: 11400000, guid: 8cfaeab0c67b3e87cce0ba90d9dc7f97, type: 2}
+  - Name: WhatItWasFor
+    ElementConfigs:
+    - {fileID: 11400000, guid: 308ecc70060911bd86b765c038cea735, type: 2}
+    - {fileID: 11400000, guid: 5f7b047b57efa189964caa9a1dec0c1e, type: 2}
+    - {fileID: 11400000, guid: 1930a5e864c54c13ba2c518ab6e84753, type: 2}
+    - {fileID: 11400000, guid: 2e69ecf3dc2eea0e6e951829413f5f68, type: 2}
+  - Name: AllOfIt
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0ebe74d5caea3268ae3e20f3e1b58981, type: 2}
+    - {fileID: 11400000, guid: 4368f4441c3a6f71f08a64dd5b25eb2c, type: 2}
+    - {fileID: 11400000, guid: c43e0d7cc38c3b8019758ba4748caf4d, type: 2}
+    - {fileID: 11400000, guid: dd1c01c998887f7f49aff6150d60009c, type: 2}
+  - Name: SameBeach
+    ElementConfigs:
+    - {fileID: 11400000, guid: 923ee3cfdbdb04b5bea144fecf74bb07, type: 2}
+    - {fileID: 11400000, guid: a616af846e57317d9d7874bd2aeee492, type: 2}
+    - {fileID: 11400000, guid: 9774de70516e462282a55fb518e20e49, type: 2}
+    - {fileID: 11400000, guid: 1e1691cc69f52ccdd8be6fa076853bf1, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8683,6 +8701,12 @@ MonoBehaviour:
     Description: "There is no good reason to do it. It does it every evening. Each element is its own plant."
   - Species: TheWayToWater
     Description: "Her mother showed her the way, and her mother before that. Each element is its own plant."
+  - Species: WhatItWasFor
+    Description: "Something ate all day and never said why. Each element is its own plant."
+  - Species: AllOfIt
+    Description: "It is all in there already. It only needs three hundred years. Each element is its own plant."
+  - Species: SameBeach
+    Description: "It is going back to the one beach it knows. It has only been there once. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

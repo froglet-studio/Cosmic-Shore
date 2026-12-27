@@ -4910,6 +4910,12 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 WhatItWasFor, AllOfIt, SameBeach (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WhatItWasFor** is a leaf with a butterfly cut out of it, **AllOfIt** an acorn with an oak tree cut out of the nut, **SameBeach** a round window of light with a sea turtle cut out of it. The crystal is inside the cut shape each time.
+
 ## 🔴 LastGoodbye, AllTheWayOut, TheWayToWater (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
