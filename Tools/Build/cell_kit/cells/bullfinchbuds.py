@@ -17,7 +17,7 @@ SEED = 1541
 NAME = "There Was Going to Be Blossom"
 DESCRIPTION = "He's got no neck. He's got a black cap and a front like a plum, and he's about as wide as he's tall, and he's sat in the cherry tree eating it. He doesn't rush. He has one bud, and he turns it round in his beak, and the brown bits fall off, and he has the middle, and he has the next one. It's thirty a minute. She's doing the other branch. They don't say much, there's a sort of a creak, like a gate a long way off, and that's to find out if the other one's still there. And there's an old man at the window with his tea going cold. It's a very old tree. He was going to have a cherry pie. In the time of Henry the Eighth you'd have got a penny for one. He's got a penny. He's been stood there for twenty minutes, and he's put it back in his pocket. It's the front on it. You don't see that."
 SUBJECT = "A pair of bullfinches eating the buds off a cherry tree."
-PARTS = {"nucleus": "Bud", "membrane": "Roots", "cytoplasm": ("Petal", "even"), "sky": "Veil"}
+PARTS = {"nucleus": "Bud", "membrane": "Fourseasons", "cytoplasm": ("Folding", "even"), "sky": "Veil"}
 ORIGIN = {
     "maker": "living bullfinches, and a cherry tree in bud",
     "today": "somebody who's only having the middles",

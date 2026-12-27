@@ -16,7 +16,7 @@ KEY = "batearedfox"
 SEED = 1241
 NAME = "There Is One Under Your Left Foot"
 DESCRIPTION = "It is a small fox under two enormous ears. It does not chase anything. It walks about at night with its head down and its ears pointed at the ground, and when it hears somebody chewing it digs there. It has eight more teeth than any other fox and shuts its mouth five times a second, and it eats a million termites a year, one after another. Come in between its front feet, round the core, up its chest, into one ear and out of the other, and then go down and see who has been making all that noise."
-PARTS = {"nucleus": "Wolfpack", "membrane": "Veins", "cytoplasm": ("Midnight", "even"), "sky": "Savanna"}
+PARTS = {"nucleus": "Wolfpack", "membrane": "Nightwood", "cytoplasm": ("Midnight", "even"), "sky": "Savanna"}
 ORIGIN = {
     "maker": "a living bat-eared fox on dry grassland at night",
     "today": "a creature goes to look for its dinner",

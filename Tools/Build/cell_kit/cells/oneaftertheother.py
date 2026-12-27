@@ -155,7 +155,7 @@ SHOTS = {
     "tail": eye([-420, -480, -950], [-40, -400, 0], 104),
     "above": eye([200, 1100, -160], [0, 0, 0], 110),
 }
-PARTS = {"nucleus": "Clocks", "membrane": "Clocktower", "cytoplasm": ("Bone", "streams"), "sky": "Eclipse"}
+PARTS = {"nucleus": "Clocks", "membrane": "Clocktower", "cytoplasm": ("Bone", "hourglass"), "sky": "Eclipse"}
 FLORA = [
     {"species": "LatticeCage", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "CenturyPlant", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
