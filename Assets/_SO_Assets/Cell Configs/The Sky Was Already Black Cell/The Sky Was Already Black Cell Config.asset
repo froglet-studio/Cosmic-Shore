@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Sky Was Already Black Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Sky Was Already Black
+  Description: The core is a star. She did it herself. There are twelve of them, and they lie in a row. The blue is down to a stub. It is all of the sky, and then somebody will want the sea. The brown has only ever done horses. The green had one good year when it was forests. And there is the white. She is as long as the day that she came. She has got a perfect point. He tried her once, on the Tuesday, and he looked, and he pressed a bit harder, and he put her back. They are all very nice about it. The red says that he would give anything to have a point like that. She keeps them all tidy, she does the shavings, and she lies there at the end next to the ruler, and she has heard what they do all day and she thinks that it sounds lovely. And then it was a Monday. And the zip went back, and there was the big light. They have got black paper. They are doing the night. He tried the blue, and he tried the black, and he had a think. And his fingers came all the way along the row. They did not bring her back until dinner time. She was down to there. She was all over dust. She sat down with the blue, and she said, well, there was a moon. And nobody has been able to get a word in since.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 344c7056f301935a45b4d209d717be6b, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6e17a8bec507574b8a8615a2d8ad060b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8a07acdda8fa36a3aa9b160d02fe5df3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 23100
+    FrenzyExit: 22500
+    RestlessEnterVolume: 168391200
+    RestlessExitVolume: 168388000
+    FrenzyEnterVolume: 168443600
+    FrenzyExitVolume: 168434000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said That There Was Nothing in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said That There Was Nothing in It
+  Description: The core is the drum. It has got a star on it. It is Professor Bosco's, it is the greatest flea circus in the world, and it is eleven of them. They had the pier for nineteen summers. There was a carriage and a cannon, and there was Madame Zaza on the high wire, with no net. And then people went abroad. He put them in a match box, and he said that it was only until the spring. He used to get them out when his wife was asleep. He would say, ladies and gentlemen. And then he did not come. They have kept it all up. They do two houses on a Saturday, and the match sticks are the seats, and they take it in turns to be the people. And this morning there was a crack of light at the end, and it went right along. It was a girl, she was about seven. She was as big as a street. She had a look. And she said that there was nothing in it, and she was going to slide it shut. You do not get many chances. Zaza did not even chalk her feet. She went up that ladder. And the drum went. It is only a very small drum. And the girl held the box up to her ear. And she sat down, right there on the floor, in between all of the boxes. She said, ssh. She said, ladies and gentlemen.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c483856e4415c5d991e2a636ab45e823, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d2bab572140e872309135f55ff2061e0, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 294d585eebe592b0648bb61dae3a9a16, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f0b15a1324aa6cecee459437f4e1284f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 110009200
+    RestlessExitVolume: 110006000
+    FrenzyEnterVolume: 110063600
+    FrenzyExitVolume: 110054000
