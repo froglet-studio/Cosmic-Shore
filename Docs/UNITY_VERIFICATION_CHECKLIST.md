@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Do Not Often Get to Sit Down, Whose Go Is It, and Shut That Door, Well, Which Did We Say, It Has Been Going Down Since the Fourteenth, It Is Not to Talk Until Tuesday, It Is Only Drizzle, for Personal Use (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Do Not Often Get to Sit Down, Whose Go Is It, and Shut That Door, Well, Which Did We Say, It Has Been Going Down Since the Fourteenth, It Is Not to Talk Until Tuesday, It Is Only Drizzle, for Personal Use". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Do Not Often Get to Sit Down**: Fly right down the table between the two rows of them, and go round the big one at the end.
+2. **Whose Go Is It, and Shut That Door**: Go round the table behind their cards, then follow the ones that have blown away.
+3. **Well, Which Did We Say**: Come down the river past everybody who is waiting, and then pick one.
+4. **It Has Been Going Down Since the Fourteenth**: Go round the flat side, follow the pipe to the pump, and then take the road.
+5. **It Is Not to Talk Until Tuesday**: Come up the scarf to the top and look down its throat.
+6. **It Is Only Drizzle, for Personal Use**: Fly down the long table under the lamps, then out by the green way.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Mind the Steam, It Had Its Funnel Down, It Is Thinner Than It Was, Do Not Clap Between the Showers, From the Top, and This Time Together, They Do Better in the Afternoon (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Mind the Steam, It Had Its Funnel Down, It Is Thinner Than It Was, Do Not Clap Between the Showers, From the Top, and This Time Together, They Do Better in the Afternoon". Never run in Unity. Toy Box, Cell Selector.

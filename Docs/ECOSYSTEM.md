@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Do Not Often Get to Sit Down, Whose Go Is It, and Shut That Door, Well, Which Did We Say, It Has Been Going Down Since the Fourteenth, It Is Not to Talk Until Tuesday, It Is Only Drizzle, for Personal Use** (2026-12-25), six cells:
+
+- **They Do Not Often Get to Sit Down**: They come down in the morning before anybody is lit. They do not often get to sit down. Pass the soot. The houses are standing outside with their hats off, feeling a draught.
+- **Whose Go Is It, and Shut That Door**: There are four of them and there is a chair for each. Whose go is it. Every time that one of them laughs they have to go and find the cards. The north one has got two aces and a hat that is not his.
+- **Well, Which Did We Say**: It was all right until the big rock. Now it can not make up its mind. Well, which did we say. Half of it has sat down. There is a duck that has been both ways and it is not telling.
+- **It Has Been Going Down Since the Fourteenth**: The moon has got a slow puncture. It has been going down since the fourteenth. They have pulled over and got the pump out, and one of them is listening for the hiss. Everybody has slowed down for a look.
+- **It Is Not to Talk Until Tuesday**: The volcano has lost its voice. It has a scarf round its neck a mile long and a nurse with a very big spoon. It is writing it all down on a slate. It would like some more jelly.
+- **It Is Only Drizzle, for Personal Use**: Clouds come through the customs shed one at a time with their bags open. Anything to declare. This one says that it is only a bit of drizzle for personal use. That one does not know how the thunder got in there.
+
 **Mind the Steam, It Had Its Funnel Down, It Is Thinner Than It Was, Do Not Clap Between the Showers, From the Top, and This Time Together, They Do Better in the Afternoon** (2026-12-25), six cells:
 
 - **Mind the Steam**: He takes the lid off at about six. Mind the steam. It has been on since last night, very low, and there is a sun in it that has just gone soft. He puts a bit more cloud in and has a taste.
