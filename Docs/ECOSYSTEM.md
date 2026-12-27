@@ -17471,6 +17471,21 @@ And ten more, from a bear judging honey to a cub on a swing:
 
 They ask for a honey jar, a front door, a keyboard, an electrical insulator, a drain, flames, an aeroplane's wing, straw, a basketball hoop, and a swing.
 
+And ten more, from an octopus and its jar to a beach donkey:
+
+- **It Can Do the Lid from the Inside**: an octopus coming out of the top of a jar with the lid on its head and the core still in there.
+- **He Is Just Going Down to the Shops**: the front of an open car, with a young lion sitting up in the back and the core in front of him.
+- **He Has Been Reduced to the Ranks**: a white goat with gold horns on parade, going over the core, and four soldiers keeping up.
+- **He Only Sings If He Is Warm**: a cricket in a gold cage on a pillow, standing over the core.
+- **He Has Been Under There Since February**: a tortoise under a lamp, and the core is the bulb.
+- **He Gets There Before the Rest of Him**: straight down on a sausage dog in a striped coat, going round the core after his own tail.
+- **It Is So Her Elbows Keep Warm**: a poodle on a table being clipped, standing over the core.
+- **The Little One Does the High Bit**: three otters at a keyboard, with the core in the middle of them.
+- **That Is Everything, That Is All of It**: a hamster with both cheeks full, and the core is the one that won't go in.
+- **He Goes to the Groyne and He Goes Back**: a beach donkey in a straw hat with a child on top and the core underneath.
+
+They ask for a glass jar, an open car, a parade ground, a cage, a heat lamp, a knitted coat, a dog parlour, a keyboard, seeds, and a beach.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

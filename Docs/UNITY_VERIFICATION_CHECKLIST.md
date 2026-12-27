@@ -4250,6 +4250,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Can Do the Lid from the Inside, He Is Just Going Down to the Shops, He Has Been Reduced to the Ranks, He Only Sings If He Is Warm, He Has Been Under There Since February, He Gets There Before the Rest of Him, It Is So Her Elbows Keep Warm, The Little One Does the High Bit, That Is Everything, That Is All of It, He Goes to the Groyne and He Goes Back (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Can Do the Lid from the Inside**: does it read as an octopus, and do you see the lid on its head?
+2. **He Is Just Going Down to the Shops**: do they read as a lion and a car?
+3. **He Has Been Reduced to the Ranks**: does it read as a goat, and do you see the soldiers?
+4. **He Only Sings If He Is Warm**: does it read as a cricket in a cage, or do the legs get lost in the bars?
+5. **He Has Been Under There Since February**: do you see the tortoise, and does the core read as a bulb?
+6. **He Gets There Before the Rest of Him**: does it read as a long dog, seen from above?
+7. **It Is So Her Elbows Keep Warm**: does it read as a poodle?
+8. **The Little One Does the High Bit**: do they read as otters, and do you see the keyboard?
+9. **That Is Everything, That Is All of It**: does it read as a hamster with full cheeks?
+10. **He Goes to the Groyne and He Goes Back**: does it read as a donkey in a hat?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Did Not Finish the Second One, He Has Seen Six of Them Off, He Has Decided to Keep That Bit, It Was Fine Until It Touched the Other One, She Says There Were Eight, It Says That All Day, Normally, She Is Only Having a Rest, They Each Think the Other One Is the Same as Them, There Are Six on the Court, It Is Supposed to Be His Brother's Turn (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
