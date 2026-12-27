@@ -119,7 +119,7 @@ SHOTS = {
     "inside": {"pos": (D0 * 470 + O0 * 12).tolist(), "target": (D0 * 700 + O0 * 66).tolist(), "fov": 98},
     "antlers": {"pos": (D0 * 960 + O0 * 260).tolist(), "target": (D0 * 760 + O0 * 40).tolist(), "fov": 82},
 }
-PARTS = {"nucleus": "Marchers", "membrane": "Wagontrain", "cytoplasm": ("Needles", "streams"), "sky": "Saplings"}
+PARTS = {"nucleus": "Skullgarden", "membrane": "Wagontrain", "cytoplasm": ("Needles", "streams"), "sky": "Saplings"}
 FLORA = [
     {"species": "Gentian", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.0},
     {"species": "Edelweiss", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.0},

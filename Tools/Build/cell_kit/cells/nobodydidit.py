@@ -214,7 +214,7 @@ SHOTS = {
     "wine": eye(-X * 420 + Z * 860 - UP * 130, -X * 580 + Z * 460 - UP * 520, UP, 92),
     "back": eye(-Z * 780 + X * 120 + UP * 200, -X * 380 - UP * 330 - Z * 260, UP, 108),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Plumage", "cytoplasm": ("Immunity", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Rootball", "membrane": "Plumage", "cytoplasm": ("Immunity", "layers"), "sky": "Wolves"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Fiddlehead", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

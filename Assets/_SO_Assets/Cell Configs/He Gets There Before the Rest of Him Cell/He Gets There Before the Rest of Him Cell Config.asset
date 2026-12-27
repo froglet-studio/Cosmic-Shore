@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Gets There Before the Rest of Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Gets There Before the Rest of Him
+  Description: He's a sausage dog. He's got a front and he's got a back, and there's a lot of him that's just getting from the one to the other. And the front's heard the biscuit tin. So that's off. And there's a chair leg, and it's gone round that. And you can see it arriving, down the middle of him, it's like the news coming through, and the back legs go, oh, right, and then they set off. And he's got a coat on. She knitted it. She'd done it for a normal dog and she just kept going, it's got eleven stripes in it, she ran out of the blue. And they were for badgers. They'd go down the hole, and you'd have the back end up here with a chap holding on to it. He's never met a badger. He's met a hedgehog, he was very upset. He can't do stairs, he gets half of him on one and there's nowhere to put the rest. And he's come round the chair and there's a tail. It's going away from him. And he thinks, hello, who's this.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5fd6f84eaf9a18fbecabda32886e8db3, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 09867b7ad9b0c49f28de61b709f75538, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5310064ce62b62879e63a9721cb86305, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 61778200
+    RestlessExitVolume: 61775000
+    FrenzyEnterVolume: 61827600
+    FrenzyExitVolume: 61818000

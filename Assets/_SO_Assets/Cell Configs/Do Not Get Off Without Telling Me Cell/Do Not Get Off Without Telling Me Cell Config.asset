@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Get Off Without Telling Me Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Get Off Without Telling Me
+  Description: It said, do you want a go. And it is only two, it did not think about it. And the big one sat down. That was all that it did, it sat down like you sit down when you have had a long day. And there was a sort of whistle. And it is up there. You can see right over the wall, you can see the ice cream van, and the sea, and there is somebody hanging out some washing, you can see the top of a blackbird. And it is shouting, it is shouting, again, but it has not come down from the first one yet. It can not. It weighs about the same as a letter. There would have to be about four thousand of it. And the big one is sitting there with its knees up round its ears, and it has just thought. It was going to go and get a cup of tea. And it can not get up now. If it gets up, well. So it is going to have to sit there. It does not say anything about it. It says, what can you see. And it will be there for about a hundred and fifty years, until they weigh the same, and then the little one will come down, very slowly, and they will be able to look at each other. Fly under the plank, right round the light, up to the top end, and tell them what you can see.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c2c9bac22917437623df89e0f9504d22, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0314562ed43d027374b5fd8e390bd5ea, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 9225200
+    RestlessExitVolume: 9222000
+    FrenzyEnterVolume: 9271600
+    FrenzyExitVolume: 9262000

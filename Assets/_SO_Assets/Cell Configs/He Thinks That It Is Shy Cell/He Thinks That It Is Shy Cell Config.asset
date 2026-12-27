@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Thinks That It Is Shy Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Thinks That It Is Shy
+  Description: The core is the lamp. He is a moth, and he is quite a small one at home, and he has brought a suitcase and a bunch of clover. He has asked it twice. Each time it has turned and looked at him, straight at him, brighter than anybody ever has, and he has forgotten all of it, and then it has looked away. He has written it down in a book. It is every eleven seconds. He is a patient sort of person. There are four hundred ships out there tonight who all think that it is looking at them. The keeper has not said anything. The keeper has been here for thirty years. He has put out a saucer, and a second chair, and he has turned his own chair round a little, so that it faces the same way.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 744fff5387767d516bbbc15426ae0406, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4a6523bf77a0a8f4b438c3ac58026d40, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f74b97250b62e38c8ddf2f897fa9a28a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 49337200
+    RestlessExitVolume: 49334000
+    FrenzyEnterVolume: 49391600
+    FrenzyExitVolume: 49382000

@@ -143,7 +143,7 @@ SHOTS = {
     "knot": eye(KNOT * 1090 + np.array([-160, 60, 160]), [0, 0, 0], 104),
     "ends": eye([-1040, -240, 260], [0, -160, 0], 106),
 }
-PARTS = {"nucleus": "Reels", "membrane": "Balloonrace", "cytoplasm": ("Thunderstorm", "layers"), "sky": "Thunderhead"}
+PARTS = {"nucleus": "Jackinthebox", "membrane": "Balloonrace", "cytoplasm": ("Thunderstorm", "layers"), "sky": "Thunderhead"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Cyclamen", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

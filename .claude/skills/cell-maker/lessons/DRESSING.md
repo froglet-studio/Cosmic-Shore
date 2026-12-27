@@ -64,3 +64,7 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   because `A, B, C = W.TEAMS` had been filled the same way each time: the great thing first, so teal, and the floor last,
   so orange. Give the great thing another team in each cell (`= W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]`). The volumes stay
   even, so it costs one line and one `write`.
+- **A tall wall with a whole picture on it** (Theatre, Toyshop, Danse, Symphony, Castlecut, Bookstacks, Highstreet) is the best wall for a story with
+  people in it: it says where we are before one prism is read. It wants a black or a one-line sky. Solid walls (Columns) fall on top of the subject.
+- **A nucleus may be the very thing the story is about.** The gypsum rose is the diamond on Maupassant's necklace, cotton reels are inside Madame Defarge's
+  ball of wool, the beating heart is under the floor. Ask first what the core IS, and only then look for a part.

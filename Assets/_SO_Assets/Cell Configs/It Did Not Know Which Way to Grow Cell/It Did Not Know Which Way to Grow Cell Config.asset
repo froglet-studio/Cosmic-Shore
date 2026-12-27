@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Did Not Know Which Way to Grow Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Did Not Know Which Way to Grow
+  Description: They took some seeds up. It was to see. Somebody had asked a question at a meeting, they had said, how does it know which way is up, and nobody knew, and there was a bit of room left next to the sandwiches. And so there it was. It came up out of the pot, and it stopped, and it had a look. And it went a bit to the left. And there was not any down. It had only ever had the one idea, it was the whole family, it was up, you went up, your roots went down and you went up and you kept on until somebody stopped you. And they found it on the Thursday, and it had gone right round the lamp four times and got its head in a drawer. And they were very kind. They gave it a suit. And it has gone out now, it is outside on the hose, and it has let go. It is just turning over, very slowly. And there is a lamp in the middle, and wherever it is that you look from, that is up. It is up in all directions. And it said on the radio, it said, I have worked it out. It is not a direction. It is just wherever the light is. Fly along the hose, right round the light, over and over, and catch the spanner.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 98a892259570f7d30051a909eb42138f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 891f00a37a5d16689de48d337dc23f35, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 7355200
+    RestlessExitVolume: 7352000
+    FrenzyEnterVolume: 7402600
+    FrenzyExitVolume: 7393000

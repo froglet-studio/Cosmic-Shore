@@ -16,7 +16,7 @@ KEY = "whalesquid"
 SEED = 281
 NAME = "The Old Quarrel"
 DESCRIPTION = "Far below any light, a sperm whale has a giant squid and a giant squid has a sperm whale. Fly between the teeth, follow an arm where it winds round the whale's head, and go down past an eye as big as a gate."
-PARTS = {"nucleus": "Coral", "membrane": "Whales", "cytoplasm": ("Jelly", "clumps"), "sky": "Heavysea"}
+PARTS = {"nucleus": "Submarine", "membrane": "Whales", "cytoplasm": ("Jelly", "clumps"), "sky": "Heavysea"}
 ORIGIN = {
     "maker": "a living whale that held its breath for an hour to get here, and a living squid that was here already",
     "today": "a hunter bites and it is over",

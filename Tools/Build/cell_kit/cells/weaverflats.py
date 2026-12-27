@@ -17,7 +17,7 @@ SEED = 1439
 NAME = "Ninety Flats and No Stairs"
 DESCRIPTION = "It's one roof. They all built it, and their grandmothers built it, and it weighs as much as a car. Each pair's got a front door in the ceiling, with a short passage, and a round room, and it's twenty-three degrees in there whether it's snowing or on fire. There's always a falcon living in one of them. He doesn't pay. He eats the neighbours, a bit, but he also sits outside looking like a falcon, and it keeps the snakes down. If somebody hasn't been bringing straw then there's a meeting. Every few years a branch breaks and the whole street comes down on the sand, and they all stand and look at it, and then somebody goes and gets a straw."
 SUBJECT = "A sociable weaver communal nest colony in an acacia."
-PARTS = {"nucleus": "Birdhouses", "membrane": "Wicker", "cytoplasm": ("Threshing", "even"), "sky": "Savanna"}
+PARTS = {"nucleus": "Birdhouses", "membrane": "Seacliff", "cytoplasm": ("Threshing", "even"), "sky": "Savanna"}
 ORIGIN = {
     "maker": "living weavers who share one roof, and a living acacia strong enough",
     "today": "a street that hangs upside down",

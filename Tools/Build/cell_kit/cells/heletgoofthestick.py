@@ -179,7 +179,7 @@ SHOTS = {
     "stick": eye([-1090, -160, -330], [0, 60, 0], 108),
     "mat": eye([330, -330, -1050], [0, 120, 0], 108),
 }
-PARTS = {"nucleus": "Sails", "membrane": "Hands", "cytoplasm": ("Spark", "rays"), "sky": "Parting"}
+PARTS = {"nucleus": "Sails", "membrane": "Hands", "cytoplasm": ("Fetch", "rays"), "sky": "Parting"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

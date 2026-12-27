@@ -65,6 +65,198 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Nineteen more caves, from She Would Like Hers Back, Please to Pieces of String Too Short to Use (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **She Would Like Hers Back, Please**: what has been lost here, and what is kept in the cages and jars?
+2. **They Have Not Hit Any Orange Since 1911**: what do they dig up here?
+3. **Nobody Will Go to the Cat's Window**: what is in the vault, and which window has nobody at it?
+4. **Monday Is Made from What Is Left Over**: what day are they making, and what is it made of?
+5. **Please Put the Lid Back on Wet Dog**: what is stored in the jars?
+6. **Mothers Get the Ends**: what is being handed out, and who gets the ends?
+7. **He Did Say Left at the Church**: where have all these people come from?
+8. **It Has Come On Lovely Since Easter**: what are they growing or making here?
+9. **The Dog One Has Been Out Too Many Times**: what is for sale?
+10. **That One Has Kept Since 1641**: what is laid down in the cellar?
+11. **They Have Told the Horse That It Might Be a Boat**: who is waiting, and what has not been made up yet?
+12. **By the Third Floor It Is About a Vicar**: what is in the tank, and how does it get out?
+13. **Somebody Has Got Juggling Again**: what are they queueing for?
+14. **It Will Come Back to You on the Stairs**: why is everybody standing still?
+15. **You Must Not Look Straight at It**: when would you see all this?
+16. **It Was Here a Minute Ago**: what is on the head, and who has the scissors?
+17. **Would the Last One Out of Tuesday Turn It Off**: what is being taken down?
+18. **He Can See Your Feet**: what has just rung, and where is everybody?
+19. **Pieces of String Too Short to Use**: what is the ball made of?
+
+### 🔴 Twenty more caves, from It Is the Humidity to The First Thing Is Not to Struggle (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **It Is the Humidity**: who is staying here for the summer, and how are they coping?
+2. **He Can Have the Small Hill Until Wednesday**: what is this a store of, and what is the round thing on the hook?
+3. **It Has Been Dear Aunt for an Hour**: what has been spilt or stored, and what is not getting written?
+4. **It Does That About Four in the Morning**: what turns here, and who is looking after it?
+5. **It Will Not Stand Still for the Tail**: what is being groomed, and which end is giving trouble?
+6. **Whatever You Do, Do Not Put It Down**: what do they keep on the shelves?
+7. **They Look So Thin Afterwards**: what is being sheared?
+8. **Mind You Do Not Wake the Tenor**: what are the big shapes, and are they awake?
+9. **It Has Had a Bus**: what lives in the kennel?
+10. **Two Pounds of It for a Couple in Leeds**: what is being cut, and what is the big round piece?
+11. **It Is Only the Coats**: what is standing in the hall, and is it somebody?
+12. **Everybody Knows About the Seventh**: what is on the big trolley, and what is about to happen to it?
+13. **Somebody Has Pulled the Bucket Too Hard**: what has come up into the middle of the well?
+14. **They Have Run Out of Flying**: what is in the parcels, and what is looking out of the open one?
+15. **We Do Not Discuss the One in the Corner**: what is made here, and what is under the sheet?
+16. **It Is Mostly Jam at This Depth**: what is the mine in, and what is coming through the wall?
+17. **It Has Dreamt That It Is a Boat**: what is in the tunnel, and what is it tied to?
+18. **So Far It Can Do Left**: where does the river go, and what does it have to go round?
+19. **Somebody Has Left It on Sideways**: which way is down for each of the offices?
+20. **The First Thing Is Not to Struggle**: what is the ceiling, and who is just arriving?
+
+### 🔴 Twenty-one more caves, from There Is Nothing Up There to It Is Only Trying Them On (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **There Is Nothing Up There**: which way up is it, and who is up there?
+2. **She Is a Very Good Listener**: who is talking, and is she listening?
+3. **You Tune It by Moving the Lake**: are they strings, and what tunes them?
+4. **Bring Your Own Bucket**: what has everybody brought, and why?
+5. **It Was Only a Hill When They Started**: what was it before it was this?
+6. **It Has Been a Quarter to Nine for Years**: what has stopped, and who is still waiting?
+7. **She Has Dropped a Stitch Where the Pub Was**: what is she knitting, and what is missing from it?
+8. **That Was the Good Spoon**: which way does the town hang, and what fell?
+9. **He Is Waiting for Page Two**: where does he have to go for the next page?
+10. **The One in the Wall Got There First**: what is the mine for, and who is in the wall?
+11. **They Are Putting It Back In at the Top**: what is it, and what are they putting back?
+12. **One of Them Will Have to Eat Something**: what do the two baskets do, and why has it stopped?
+13. **They Were Going to Put It Back**: where did the sea go?
+14. **It Comes In Lumps, to Start With**: what are the mills grinding?
+15. **It Has to Be Back Up by the First**: what is in the dock, and what is being done to it?
+16. **Every Way Was Down**: does every flight of stairs go down, and has each its own way up?
+17. **It Will Be Down by Thursday**: is the water hanging still, and can you find the boat?
+18. **That One Would Go Through a Greenhouse**: how was the big one made, and what is under the hatch?
+19. **There Is One More Than There Was**: what is the ledge going round, and which child is the extra one?
+20. **Nobody Likes to Be the One Who Wakes Summer**: which season is which, and who is asleep?
+21. **It Is Only Trying Them On**: what is wearing the hat, and where did the others come from?
+
+### 🔴 Twenty-five more caves, from He Pays by the Week to Who Put This In (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **He Pays by the Week**: who has taken the room, and who has come about it?
+2. **Would You Use It in a Sentence**: who is asking the small one to spell?
+3. **They Have Moved the Balloons**: why have they been moved?
+4. **Yours of the Fourteenth**: what are the letters about?
+5. **He Has Been Asked Not to Wag**: what shop is he in?
+6. **She Has Looked Everywhere but Up**: what has she lost, and where is it?
+7. **She Has Got the Map the Right Way Up**: who is leading, and does it look like the right way?
+8. **He Has Been Told to Look Fierce**: what is he for?
+9. **Neither of Them Has Blinked**: who is going to win?
+10. **He Was Fine Until Somebody Asked**: what has he got on his feet?
+11. **They Have Both Come as Each Other**: which one is the cat?
+12. **He Was Only Asked to Hold It for a Minute**: what is he holding up?
+13. **It Went In at the Top and Did Not Come Out**: what is the branching thing, and what made it?
+14. **He Is Quite Happy Where He Is, Thank You**: what is he afraid of?
+15. **Everybody Up the Other Side**: what is about to happen to the iceberg?
+16. **Four Hats and a Cat**: which way up is the boat, and can you see its ribs?
+17. **There Are Three Pairs of Boots in the Window**: what has come down on whom?
+18. **It Takes Nine Hens**: what are the hens winding up, and what is wrong with the cockerel?
+19. **It Has to Be Folded Before Six**: what are the two owls folding?
+20. **Would Everybody Please Not Cough**: what is everybody waiting for, and which way up are they in the drop?
+21. **He Has Come In for Half a Pound Off**: what is the shop selling, and where is the stock?
+22. **He Has Had a Letter About It**: who is the doctor?
+23. **Nobody Had Mentioned a Kitchen**: are the two plans the same way up?
+24. **Nobody Is to Let Go**: what do the posts think they are doing?
+25. **Who Put This In**: what is wrong with the cloud, and who is in the bucket?
+
+### 🔴 Twenty-four more caves, from He Is Only Little and He Is Doing His Best to He Is Early and Nobody Is Ready (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **He Is Only Little and He Is Doing His Best**: what is the core, and is anybody getting wet?
+2. **Please Do Not Look at His Hands**: how many things is the bear keeping in the air?
+3. **You Do Hear About Mice**: what has he eaten?
+4. **None of Them Is Allowed to Move**: who has come up in the middle of the parade?
+5. **There Will Be a Ring Round It Afterwards**: what is the man in the boat doing with his hat?
+6. **He Thinks That It Is Shy**: who is in love, and with what?
+7. **He Was Told There Would Be a Ceiling**: whose head is it, and what is hanging from his ear?
+8. **It Was the Only One in His Size**: who is trying on the hat?
+9. **They Have Sent Him Somewhere Warm**: what is on his head, and what has the man round his neck?
+10. **Nobody Has Ever Asked Him for Pepper**: who is doing the toast?
+11. **He Would Like It to Look As If He Had Not Bothered**: what has he got in his mane?
+12. **He Is Worried About the One in the Red Hat**: who is looking at whom?
+13. **They Are All to His Mother**: how many letters can you count?
+14. **They Have Got a Village in It**: who has come out of the coat?
+15. **They Both Say That They Saw It First**: whose two flags are on the island, and what is it really?
+16. **She Is Keeping One Foot on the Floor**: what is she being weighed for, and why does the needle say so little?
+17. **The Barn Is Now Boarding at Gate Four**: which way up are you, and where is the first flight going?
+18. **Do Not Knock Before April**: what is outside the doors?
+19. **It Has Got to Be Up There by Four**: who is in the bubble?
+20. **You Have to Breathe on It First**: which half has been done, and where is the small star?
+21. **It Has Got Her Father's Chin**: what is she really sitting on?
+22. **This May Take Ten Thousand Years**: who is waiting behind him?
+23. **This Is Where the Other One Goes**: what is the sock doing here?
+24. **He Is Early and Nobody Is Ready**: which one is the reflection?
+
+### 🔴 Twenty-four more caves, from Not Known at This Address to He Does the Snoring for the Whole Street (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **Not Known at This Address**: what is purring?
+2. **The Cat Comes on Fridays**: what are they dancing on?
+3. **That Is Not One of Ours**: whose egg is it?
+4. **They Have the Night Off**: who is cheating?
+5. **They Come On When You Clap**: what is hanging from the arms of the chandelier?
+6. **Second Violins, That Was a Leaf**: what is the drum made of?
+7. **It Is His First Day as a Mountain**: can you see his father?
+8. **He Gives Them Until Ten Past**: what is being taken off the moon?
+9. **It Is Mostly String Now**: what is caught in the wind?
+10. **The Bells Will Be Along on Thursday**: who is the groom?
+11. **Never Mind, It Is Rather Nice**: what is on her forehead?
+12. **From the Top, and Lighter on the Roofs**: what is the conductor?
+13. **Move Right Down Inside, Please**: where are you?
+14. **They Are Expecting a Dog**: who lives on top of the cat?
+15. **It Is Always the Pilot Light**: what are you looking into?
+16. **He Has Never Once Put It Down**: what is on his arm?
+17. **They Share a Peg**: who is on the right?
+18. **Nobody Is to Hoover Behind the Piano**: what are the two in front made of?
+19. **It Was Only Supposed to Be the One Pond**: what has been left on?
+20. **Grandfather Has the Helmet, Because of the View**: who is in the helmet?
+21. **It Goes Off at Ten to Seven**: what time is it, and can you see the head of the heron?
+22. **They Think That It Is the Weather That Changes**: what is on her back?
+23. **If He Hatches Now It Does Not Count**: who is in the egg?
+24. **He Does the Snoring for the Whole Street**: what is on the quilt?
+
+### 🔴 Twenty-four more caves, from They Would Like to See It in Water to It Only Rings When Nobody Is Near (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **They Would Like to See It in Water**: which one has the bucket?
+2. **He Has Never Hit Anybody**: what has he stopped for?
+3. **She Has Papered Over the Cat**: can you find the cat?
+4. **Whoever Gets There Second Pays**: who took the cream slice?
+5. **One of Them Is Holding His Breath**: which one is holding his breath?
+6. **She Has Kissed Eleven of Them So Far**: which of them is the toad?
+7. **The One on the End Is a Walrus**: which of them is she looking at?
+8. **I Would Not Hear of It**: who has brought a piano?
+9. **Half a Pound of the Fluffy Sort**: what is in the jar?
+10. **They Have Let Her Do the Dangerous Bit**: who cannot look?
+11. **The Other Half Is in the Kitchen**: which end gets the carrot?
+12. **They Rise at Four**: who has pulled the cloth back over his head?
+13. **He Only Wants the Left One**: what do the two captains not know?
+14. **It Is Their Tea Break**: who is leading the charge?
+15. **She Has Got a Cold**: is she really still ill?
+16. **He Eats the Stock**: who else has come about the job?
+17. **One of Them Has Just Sneezed**: which one is breathing?
+18. **The End Is at Half Past Four**: what does the lady in the middle do about it?
+19. **The Small One Does All the Talking**: whose hand is in whose jacket?
+20. **He Lives in the Eleven**: which number is missing, and who has left the door open?
+21. **He Is Not Allowed In the Big Tank Any More**: what does the note on the bowl say, and which fish in the big tank is Kevin?
+22. **It Has Been in There a While**: what is the core, and what is coming in at the top?
+23. **He Did Not Know That He Would Melt**: can you see that he is a snowman, and that he is running?
+24. **It Only Rings When Nobody Is Near**: can you read the sign from the gate, and find the two red tail lights?
+
 ### 🔴 Twenty-four more caves, from You Can Tell Who Is Cheating to Somebody Has Fallen Asleep on the Low Note (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
@@ -478,12 +670,31 @@ Not checked: the Unity editor, `unity_refcompile` (it does not run on Windows), 
 - [ ] Fourteen more nuclei (`claude/cell-parts-41`, 2026-12-27; `parts/fairground.py`): skippingtrees (Fairwheel), foxdive (Hamsterwheel), grownship (Paddlesteamer), itsaysnow (Spinningwheel), logroll (Logrollers), seal (Unicycle), globewood (Schoolglobe), onacupoftea (Teacups), ringbox (Carpets), pipevines (Piedpiper), kraken (Krakenship), huskies (Wolfpack), rooster (Henhouse), chimevan (Icecreamvan). Wheels turn about their own axle, nobody walks backwards, and nothing leaves the core's ball.
 - [ ] Sixteen more nuclei with company going round them (`claude/cell-parts-39`, 2026-12-27; `parts/callers.py`): station (Spacewalk), phages (Phagehunt), pearl (Pearldive), eruption (Pterosaurs), musicbox (Waltz), gnome (Toadstool), comets (Smallworld), bubbles (Bathtime). The middle thing can be named from the core's edge, the company goes round it smoothly, and nothing passes through anything else.
 - [ ] Eleven new skies (`claude/cell-parts-48`, 2026-12-27; `HyperSeaSkybox.shader`, `_StandKind` 40 to 50): crab (Parasols), sharkbreach (Flukes), hoya (Candlelight), shadowwood (Streetlamps), itwasaspoon (Teapots), stickytape (Skeps), staranise (Dandelions), cobra (Chessmen), lightbones (Headstones), boxercrab (Fancorals), corkoaks (Sunflowers). Does the shader compile in Unity with no warning, does each outline read, and does an ordinary menu sky look as it did?
+- [ ] Twelve more skies with somebody on the horizon (`claude/cell-parts-55`, 2026-12-27; `HyperSeaSkybox.shader`, `_StandKind` 62 to 73): stag (Stagline), windmills (Longears), hollowoak (Owlposts), trilobite (Tyrants), bearfalls (Bears), lilypad (Croakers), nautilus (Slowcoaches), pressedflower (Bookpiles), fourstrings (Phonographs), pinchofsalt (Eggtimers), clockworktree (Robots), seafans (Curlytails). Does each outline draw whole, with its lights in the right places, and does the shader compile on every platform?
+- [ ] Ten more tall picture walls (`claude/cell-parts-54`, 2026-12-27; `parts/outsides.py`): argonaut (Lighthouse), rustship (Shipyard), beesasleep (Flowerbed), dolphins (Highdive), pumpkinpatch (Hauntedhouse), raccoon (Riverbank), narwhals (Icefishing), columbine (Insideflower), gannets (Seacliff), windchimes (Weatherworks). Can you say what each picture is from the core, and does it stay behind the world?
 - [ ] Twelve more tall picture walls again (`claude/cell-parts-49`, 2026-12-27; `parts/insides.py`): batearedfox (Nightwood), justasmallone (Restaurant), goldinyourring (Observatory), whalefall (Museum), boxercrab (Reefwall), airways (Bodyworks), baobab (Baobab), cuckoo (Contraption), starling (Symphony), toucan (Rainforest), welleel (Welldeep), orrery (Spacestation). Can you say what each picture is from the core, and does it stay behind the world?
 - [ ] Twelve more tall picture walls (`claude/cell-parts-47`, 2026-12-27; `parts/crosssections.py`): drunkardswalk (Pondwater), growintoit (Workbasket), romegeese (Marshdawn), ringwood (Streetparty), magnets (Buildingsite), lenswood (Headoffice), goby (Deeptime), seahare (Galleon), scarecrow (Windmill), dahlia (Theatre), gillhall (Allthewayup), treehouse (Fourseasons). Can you say what each picture is from the middle of the cell?
 - [ ] Seven more ways for the floating shards to gather (`claude/cell-parts-46`, 2026-12-27; `CytoplasmLayouts.cs`): octomother and sixways (beads), noonexactly and dandelion (hourglass), shedskin and mimicoctopus (knot), helix (twine), palmgates (fountain), oncearoundthewaist (arches), mindthestep (swell). Can you see the shards gather, and still find the crystal by them? Run the edit-mode test `CellPartsTests.EveryLayoutStaysInTheCellAndLeavesNoPlaceEmpty`.
 - [ ] Twelve more long picture walls (`claude/cell-parts-45`, 2026-12-27; `parts/ribbons.py`): huskies (Sleddogs), hornbill (Monkeyvines), staghorns (Dinosaurs), carousel (Circusparade), mooncaught (Witches), gulper (Biggerfish), nobodyknowswhy (Trafficjam), cranes (Cranesover), chollabones (Wagontrain), penitents (Penguinslide), roundthetable (Chaseindoors), pelorus (Shipanddolphins). The picture goes round in five bands without a seam or a jump, and faces the way it travels.
 - [ ] Twenty more motes (`claude/cell-parts-44`, 2026-12-27; `parts/flotsam.py`): wrynecksnake (swallows), leopardseal (penguins), tearturtle (turtles), stagbeetles (beetles), tulipmania (tulips), pinwheels (kites), donotopen (paper cranes), trebuchets (rockets), moonseeds (satellites), bottletree (frying pans), axehandle (axes), catscradle (violins), parachutes. Fly close to one: it can be named, and its front points at the crystal.
 - [ ] Fourteen more nuclei with company again (`claude/cell-parts-50`, 2026-12-27; `parts/visitors.py`): sandcastles (Sandcastle), wrongpole (Igloo), whenthegameswere (Treasurechest), readyfortwelve (Cuckooclock), washing (Washingline), nineofthem (Stonecircle), thrushanvil (Birdbath), roller (Beetleball), formicary (Anthill), supper (Microscope), heartstrings (Heartbeat), lion (Waterhole), waitforthemusic (Weddingcake), sunflower (Flowerpot). The middle thing can be named from the core's edge, the company goes round it smoothly, and nothing passes through anything else.
+- [ ] Eleven more skies (`claude/cell-parts-51`, 2026-12-27; `HyperSeaSkybox.shader`, `_StandKind` 51 to 61): catradiator (Catwatch), penguin (Rookery), meerkats (Sentries), heronry (Herons), snowropes (Snowmen), coach (Jackolanterns), division (Laboratory), dogpiano (Cellos), elephant (Tuskers), wheelbarrow (Tulips), boxwork (Stalagmites). Does the shader compile in Unity with no warning, does each outline read, and does an ordinary menu sky look as it did?
+- [ ] Twenty more motes, and flat motes lean (`claude/cell-parts-52`, 2026-12-27; `parts/wanderers.py`, `FLAT` and `WINGED` in `parts/shards.py`): dogsurf (sharks), sleepingwhales (mantas), pipefish (lobsters), hedgehog, foghill (scorpions), daisychain (daisies), onemoreswing (cupcakes), wetpaint (paintbrushes), lemmings (sledges), onemanband (drums), crescentwood (new moons), starbirth (astronauts), walkinghut (broomsticks). Is each named at a glance beside a vessel, and do petals, leaves and coins show their shape when flying level?
+- [ ] Ten more skies with somebody on the horizon (`claude/cell-parts-69`, 2026-12-27; `HyperSeaSkybox.shader`, `_StandKind` 86 to 95): puffercircles (Nightfishers), kintsugi (Firebreathers), colugo (Joeys), crystalball (Wizards), clootie (Wishingwells), stavewood (Recitals), mirror (Waders), snowfall (Wolves), squirrel (Treehouses), avenue (Highwheelers). Each row can be named at a glance from anywhere the horizon shows; the shared sky looks as it did.
+- [ ] Twenty more motes (`claude/cell-parts-68`, 2026-12-27; `parts/passersby.py`): lambrace (Sheep), treeparade (Dog), bearpatrol (Bear), giraffes (Giraffe), treekangaroo (Roo), gibbon (Monkey), manatee (Turtle), mantis (Hummingbird), guineafowlrun (Sprinter), greenrope (Ballerina), whoischeating (Diver), poacher (Tent), harp (Gristmill), wave (Beacontower), skylands (Palm), starling (Clef), upabit (Midgetsub), pianoonthemountain (Helicopter), kettle (Kettle), gnome (Barrow). Near ones can be named from the cockpit, and the frame rate holds.
+- [ ] Ten more tall walls (`claude/cell-parts-67`, 2026-12-27; `parts/premises.py`): oarfish (Divingboat), slipper (Castlekeep), fireantraft (Antcity), bumblebee (Hivehall), deeproot (Goldmine), synapse (Hospital), parachutes (Secretbase), triceratops (Dinoswamp), manatee (Bigtank), fortylayers (Bakehouse). From the core the picture reads floor to roof, a pilot at the wall can tell who is in each room, and it does not shimmer.
+- [ ] Twelve more nuclei (`claude/cell-parts-66`, 2026-12-27; `parts/notables.py`): swan (Rubberduck), gibbon (Gorillatower), tomato (Burger), aardvark (Digger), lamppost (Nightbus), touchwood (Drumkit), baskingshark (Anglerfish), waitingdog (Hydrant), stationcat (Armchair), treetop (Pram), fortyfirstgo (Rollerskate), oldking (Skullgarden). The middle can be named from the core's edge, the company goes round it, and a pilot can fly between them.
+- [ ] Twelve more skies with somebody on the horizon (`claude/cell-parts-65`, 2026-12-27; `HyperSeaSkybox.shader`, `_StandKind` 74 to 85): snakeplant (Giraffes), lamppost (Callboxes), eggonashovel (Nighttrain), blanketoctopus (Tentacles), onlyamess (Spooks), gingerbread (Cupcakes), diverhelmet (Divers), catscradle (Yarnballs), clockinside (Tallclocks), skippingtrees (Umbrellas), cowswing (Cowherd), lacewing (Cygnets). Each row can be named at a glance from anywhere the horizon shows; the shared sky looks as it did.
+- [ ] Twenty more floating things (`claude/cell-parts-64`, 2026-12-27; `parts/paperwork.py`): treevillage (Cottage), whowashere (Hand), donotturnover (Hardhat), shipwheel (Cartwheel), strawhatsrunning (Cow), goatslog (Goat), sleepingfox (Fox), piggybank (Pig), sargasso (Whale), narrows (Crocodile), saltcaravan (Camel), invisibledog (Bicycle), townontop (Bus), veiledlady (Dress), readyfortwelve (Shopclock), complaintbread (Heron), spruces (Firtree). Flying at the core they stand the right way up and can be named from a hundred units.
+- [ ] Every mote posed for a pilot looking at the core (`claude/cell-parts-63`, 2026-12-27; `parts/shards.py`, the lists STAND to FALL): insidesoutside (umbrellas), pullitforty (balloons), everythingstops (ducklings), hammerhead (sharks), theyhadhatpinsin (butterflies), areallthechildreninbed (candles), allgointhemiddle (teacups), onesquareatatime (stars). Flying at the core they stand the right way up and show a side; none is seen edge on or from behind.
+- [ ] Twelve more nuclei with company (`claude/cell-parts-62`, 2026-12-27; `parts/oddities.py`): askagain (Gumball), coldinaminute (Toaster), koala (Kangaroo), newtdance (Frogking), fjords (Longship), leopardtree (Lionrock), goslings (Shoehouse), saiga (Accordion), conkers (Wheelbarrow), fireworks (Circuscannon), expectinganybody (Tuba), stagbeetles (Boxingring). The thing in the middle can be named from the cell's edge, its company goes round it the right way (faces forward), and the crystal is not hidden.
+- [ ] Twenty more floating things, cut out in profile (`claude/cell-parts-61`, 2026-12-27; `parts/sundries.py`): catbag (Cat), elephant (Elephant), dimetrodon (Dinosaur), zoetrope (Horse), stork (Flamingo), itwasgoingin (Pinwheel), goldenfans (Fan), sailfish (Dinghy), silverballoon (Biplane), balloons (Airballoon), armsfolded (Pretzel), guitarinside (Guitar). A pilot flying at the core sees them from the side, and can name them from a hundred units.
+- [ ] Ten more tall picture walls (`claude/cell-parts-60`, 2026-12-27; `parts/whereabouts.py`): toldtopractise (School), carthorse (Barn), notwithalemonade (Funfair), cheetah (Plains), tenfifteenislate (Attic), mudskipper (Mangrove), sandgrouse (Canyon), trestle (Terminus), ithasbounced (Moonvillage), phages (Laboratory). The picture can be made out from the middle of the cell, it goes round four times without a seam, and it does not shimmer when flying along it.
+- [ ] Twelve more nuclei with company (`claude/cell-parts-59`, 2026-12-27; `parts/novelties.py`): backwardsontheinside (Easel), rainyday (Bigbrolly), oracle (Octopus), itisalwayssixoclock (Teapot), violinwood (Cello), honeyarm (Honeybear), birdie (Bellowscamera), asheavyasafeather (Weighingscales), hourglass (Hourglass), clockworktree (Robot), hermits (Hermitcrab), magnets (Magnet). The middle thing can be named from the core's edge, the company goes round it smoothly, and nothing passes through anything else.
+- [ ] Twelve more nuclei with company (`claude/cell-parts-58`, 2026-12-27; `parts/marvels.py`): cobra (Snakecharmer), isawnothingsir (Swordinstone), lightbulb (Lightbulb), coelacanth (Submarine), livingbridges (Ropebridge), vegetablesheep (Knittingball), inchworm (Magnifier), scrambled (Puzzlecube), kiwifruit (Winepress), golfbunker (Golfgreen), albatross (Shipinabottle), ram (Mountaintop). The middle thing can be named from the core's edge, the company goes round it smoothly, and nothing passes through anything else.
+- [ ] Twelve more nuclei with company (`claude/cell-parts-57`, 2026-12-27; `parts/spectacles.py`): diplodocus (Dinohall), hatching (Eggtooth), triptrap (Storybook), cages (Birdcage), lion (Safarijeep), hibiscus (Greenhouse), hesaysnot (Anatomy), fingerhere (Teslacoil), cards (Tophat), platypus (Ark), eurypterid (Lobstercatch), toaster (Boiledegg). The middle thing can be named from the core's edge, the company goes round it smoothly, and nothing passes through anything else.
+- [ ] Twelve more nuclei with company (`claude/cell-parts-56`, 2026-12-27; `parts/occasions.py`): ontheotherstair (Helterskelter), nobodyhasreadit (Typewriter), zebrafoal (Rockinghorse), jackinbox (Jackinthebox), pyramids (Sphinx), peacock (Peacock), ratpizza (Mousetrap), stillbeeping (Countdown), lostplace (Bandstand), wouldnotlook (Stargazers), springtail (Trampoline), weighsthesame (Seesaw). The middle thing can be named from the core's edge, the company goes round it smoothly, and nothing passes through anything else.
+- [ ] Twelve more nuclei with company (`claude/cell-parts-53`, 2026-12-27; `parts/inventions.py`): trapjaw (Flytrap), blowoverthetop (Dandelionclock), nobodytouch (Divingbell), logdrive (Beaverlodge), widestawake (Batroost), atlasmoth (Chrysalis), upsidemaples (Bonsai), itwastoolight (Anvil), dovecote (Potterswheel), sampler (Sewingmachine), thirdswan (Puppetshow), caldera (Volcano). The middle thing can be named from the core's edge, the company goes round it smoothly, the pot on the wheel and the hem on the sewing machine turn, and nothing passes through anything else.
 - [ ] Fourteen more nuclei with company (`claude/cell-parts-43`, 2026-12-27; `parts/pastimes.py`): koala (Countingsheep), icebear (Snowglobe), pinball (Dodgems), outoverthestairs (Roundtable), skeletonflower (Stormcloud), onlyapigeon (Pillarbox), moongate (Moonbase), paperwood (Treehouse), onlyoneway (Oilrig), rhino (Hippopool), oars (Wishingwell), shrike (Grindstone), flamelily (Catherinewheel), molehills (Tractor). Each can be named from the start line; the well's axle, the grindstone, the catherine wheel and the tractor's wheels turn about a level axle; the core can still be seen.
 - [ ] Twelve more tall picture walls, things cut open (`claude/cell-parts-42`, 2026-12-27; `parts/cutaways.py`): lonelywhale (Whaleinside), onebreatheach (Submarinecut), beebeard (Beehivecut), gumball (Robot), atlasmoth (Cuckooclock), wewillbuildaplane (Castlecut), goingyourway (Treasuremap), iceseals (Icebergtall), antingjay (Antnest), frill (Dragonhoard), booby (Toyshop), pipework (Churchorgan). Each picture can be read from the middle of the cell, and the rooms in it from near.
 - [ ] Twelve more tall picture walls (`claude/cell-parts-40`, 2026-12-27; `parts/storeys.py`): numberfiftyfour (Flats), ontwoeggs (Potholers), higherupthehill (Insidepyramid), nerves (Livingcell), underthesuds (Dresser), onlyjustsettled (Skimountain), wearthewetscarf (Firemountain), jumpingspider (Webweaver), nevergotit (Bookstacks), alittlebitstraighter (Clocktower), lastrhinos (Familytree), otter (Kelpforest). Can each picture be read from the middle of the cell, and do the small scenes hold up close to?
@@ -4338,6 +4549,166 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 3. **Smoke Ring**: in under the lip and round the inside of the roll. Is the corridor wide enough at speed?
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
+
+## 🔴 She Says It Is Finished When It Is Finished, He Did Everything They Asked and Then He Had an Apple, Nobody Has Told Them It Is Not What Pandas Do, They Are Not Going Anywhere, It Is Just Nice Up There, We Apologise for the Delay, It Is Doing Its Best, It Is Mostly to Make You Feel Bad About It, It Had Not Booked but They Found It Something, There Is Plenty of Room, I Will Budge Up, She Did Not Say Where She Was Going, and Nobody Asked Her, He Was Only Meant to Be in Kansas for the Afternoon (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **She Says It Is Finished When It Is Finished**: does it read as a pig, and do you see the brush?
+2. **He Did Everything They Asked and Then He Had an Apple**: does it read as a chimpanzee, and do you see the levers?
+3. **Nobody Has Told Them It Is Not What Pandas Do**: do they read as pandas, and do you see that they are tumbling?
+4. **They Are Not Going Anywhere, It Is Just Nice Up There**: do you see both the monkey and the deer?
+5. **We Apologise for the Delay, It Is Doing Its Best**: does it read as a train from the front, and do you find the tortoise?
+6. **It Is Mostly to Make You Feel Bad About It**: does it read as a rook, and do you see that it is a bin?
+7. **It Had Not Booked but They Found It Something**: does it read as a sea lion, and do you see that it is at a table?
+8. **There Is Plenty of Room, I Will Budge Up**: do you see who is on the bench with whom?
+9. **She Did Not Say Where She Was Going, and Nobody Asked Her**: does it read as a hippopotamus, and do you see the footprints behind her?
+10. **He Was Only Meant to Be in Kansas for the Afternoon**: does it read as a flamingo, and do you see the band on the leg?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has Only Got a Single, She Came Up for the View, She Has Been Given Offside Twice, It Has Not Made Any Difference to Him, It Is Left at the Buoy and Then You Will See It, They Only Showed Her Once, The One at the Front Is Following the One at the Back, It Has Signed for It, She Would Rather Know Before Than After, It Has Got the Window Seat (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Only Got a Single**: does it read as a sheep in a boat?
+2. **She Came Up for the View**: does it read as a cow, and do you see that it is up on a balcony?
+3. **She Has Been Given Offside Twice**: does it read as a goose sitting, and do you see the pitch and the goal?
+4. **It Has Not Made Any Difference to Him**: do you see that it is a cockerel with the core for a head?
+5. **It Is Left at the Buoy and Then You Will See It**: do you see who is leading and who is following?
+6. **They Only Showed Her Once**: does it read as a horse going uphill, and do you see what she is carrying?
+7. **The One at the Front Is Following the One at the Back**: do they read as sheep from above, and can you find the one going the other way?
+8. **It Has Signed for It**: does it read as a pigeon, and do you see the rucksack?
+9. **She Would Rather Know Before Than After**: does it read as a gorilla, and do you see the stick going into the water?
+10. **It Has Got the Window Seat**: does it read as a cat, and do you see that it is on a bus?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has Not Said Which Way It Is Voting, He Swam Up and Asked If They Were Open, He Has Got a Pass with His Photo On, He Thought It Was His Wife, It Is Pretending It Meant To, The Good Bit Is Where It Tries to Eat It, He Said Just Act Natural, It Has Been There Since the Clocks Went Back, They Have Said It Can Go in Two Halves, Just a Tidy Up Round the Ears (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Not Said Which Way It Is Voting**: does it read as a bat, and do you see two sides of benches?
+2. **He Swam Up and Asked If They Were Open**: does it read as a dog, and do you see that it is an oil rig?
+3. **He Has Got a Pass with His Photo On**: does it read as a hawk from above, and do you see the court under it?
+4. **He Thought It Was His Wife**: does it read as a mouse, and do you see the nuts and bolts?
+5. **It Is Pretending It Meant To**: does it read as an owl swimming, or as one standing on a hill?
+6. **The Good Bit Is Where It Tries to Eat It**: do you see that the core is the front of a camera, and does the tail read?
+7. **He Said Just Act Natural**: do you see the water going from the trunk on to the man?
+8. **It Has Been There Since the Clocks Went Back**: does it read as a bear, and do you see the house round it?
+9. **They Have Said It Can Go in Two Halves**: does it read as a peacock, and do you see the trolley?
+10. **Just a Tidy Up Round the Ears**: do you see the deer, the broken window and the ladies?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 He Can See Right Over the Wall, She Has Asked It to Take Its Belt Off, He Had Started on the Bottom Shelf, It Got as Far as the Middle, It Was Going to Be a Circus, There Was an Egg Every Day Except the Tuesday, He Would Like to Know What You Are Watching, It Is Looking for the Yoghurts, She Had Only Got the One Record, He Had Only Bought the Four (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **He Can See Right Over the Wall**: does it read as a donkey hanging off a cart, or as one standing on a wheel?
+2. **She Has Asked It to Take Its Belt Off**: do they read as penguins, and does the arch read as a scanner?
+3. **He Had Started on the Bottom Shelf**: does it read as a raccoon on its back, and do you see the bottles?
+4. **It Got as Far as the Middle**: does it read as a sloth, and do you see what it is holding on to?
+5. **It Was Going to Be a Circus**: does it read as a camel, and does the white on its humps read as snow?
+6. **There Was an Egg Every Day Except the Tuesday**: does it read as a hen, and do you see the boat?
+7. **He Would Like to Know What You Are Watching**: do the eyes catch you, and does it feel like looking out of a window?
+8. **It Is Looking for the Yoghurts**: does it read as a lizard on shelves, and do the tins look as if they are falling?
+9. **She Had Only Got the One Record**: do you see the tortoise and the record both?
+10. **He Had Only Bought the Four**: do they read as hippos, or only as shapes in water?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has Put the Bubbles On, They Had Been Told Not to Say That One, She Went and Got a Policeman, He Has Only Done the One Side, It Had Been Saving Itself for the Last Mile, Let Go of My Dog, Have a Look First, They Have Been Behind Her Since the Shops, She Was the Only One Who Didn't Put Weight On, The White One Is Going Down Elm Street (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Put the Bubbles On**: does it read as a bear in a tub, and do you see its feet?
+2. **They Had Been Told Not to Say That One**: do they read as parrots, and do the purple bits read as noise?
+3. **She Went and Got a Policeman**: does it read as a goose and a policeman, and do you find the gosling?
+4. **He Has Only Done the One Side**: does it read as a moose, and does the tongue read as a tongue?
+5. **It Had Been Saving Itself for the Last Mile**: does it read as a duck running, or only as a ring?
+6. **Let Go of My Dog**: can you tell the kangaroo, the dog and the man apart?
+7. **Have a Look First**: does it read as a toilet, and is the snake a nice surprise?
+8. **They Have Been Behind Her Since the Shops**: do they read as bees, and do you see the car?
+9. **She Was the Only One Who Didn't Put Weight On**: does it read as a cat in a rocket?
+10. **The White One Is Going Down Elm Street**: do you see both llamas, the dark one as well?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 He Ran on a Platform of Cans, You Can Go In and Get It If You Like, He Has Not Hit Anything He Did Not Mean To, She Would Like to See Its Licence, The Cat Is Not Speaking to Anybody, He Has Gone Straight Past My Stop, They Are All Watching the Wrong End, She Just Kept Going Till There Was a Bit of Grass, They Have Left the Lettuce, It Was Six Foot Six, That Wall (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **He Ran on a Platform of Cans**: does it read as a goat with a bottle, and does the ring read as a chain?
+2. **You Can Go In and Get It If You Like**: do they read as sharks going round?
+3. **He Has Not Hit Anything He Did Not Mean To**: do you see the van, and does it read as a dog in it?
+4. **She Would Like to See Its Licence**: does it read as an eagle, and do you see the drone?
+5. **The Cat Is Not Speaking to Anybody**: does it read as a seal on a sofa, and do you find the cat?
+6. **He Has Gone Straight Past My Stop**: does it read as a monkey driving a bus?
+7. **They Are All Watching the Wrong End**: does the tail look as if it is wagging, and do the players read as people?
+8. **She Just Kept Going Till There Was a Bit of Grass**: does it read as a cow from underneath, and do you see its head?
+9. **They Have Left the Lettuce**: do they read as baboons, and does the car read as a car?
+10. **It Was Six Foot Six, That Wall**: does it read as a penguin, and do you see the keepers?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 They Have Had to Stop the Match, It Has Been Asked to Leave Out the Language, People Had Been Saying It for Years, She Only Had the One Cup, It Would Like to Pay by Post, He Has Had a Lie Down on the Red One, It Is the Low Note That Gets It, Nobody Told Her About the Shoes, There Is Nothing There, but It Smells Lovely, It Was for the Cheese Puffs (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **They Have Had to Stop the Match**: does it read as a bat, the right way up for a bat?
+2. **It Has Been Asked to Leave Out the Language**: do they read as a parrot and a judge?
+3. **People Had Been Saying It for Years**: does it read as a pig, and does the aeroplane read as one?
+4. **She Only Had the One Cup**: do you see the spider, and does the web look wrong on purpose?
+5. **It Would Like to Pay by Post**: does it read as an owl looking into a camera?
+6. **He Has Had a Lie Down on the Red One**: does it read as an elephant seal, and do you see the cars?
+7. **It Is the Low Note That Gets It**: does it feel like the inside of a pipe, and do you see the bat?
+8. **Nobody Told Her About the Shoes**: does it read as a deer slipping, and do you see the pins?
+9. **There Is Nothing There, but It Smells Lovely**: do they read as vultures going round?
+10. **It Was for the Cheese Puffs**: does it read as a bear, or only as a jar?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Somebody Is Going to Have to Let Him Down, She Got a Hundred Thousand Votes, She Has Been Told Not to Touch Anything, He Said He Could Manage Nine, He Was Supposed to Be a Surprise, Seventy-Two Floors and It Took the Stairs, She Said the Cat Did It, It Is All Going to the Same Place, He Will Have to Wear the Other One, He Would Like It Known That He Can Do It Backwards (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Somebody Is Going to Have to Let Him Down**: does it read as a hedgehog, or only as a ball of spines?
+2. **She Got a Hundred Thousand Votes**: does it read as a rhino, and do you see slips going in?
+3. **She Has Been Told Not to Touch Anything**: does it read as a turtle, and does the plane read at all?
+4. **He Said He Could Manage Nine**: do they read as dogs, seen from above?
+5. **He Was Supposed to Be a Surprise**: does it read as a platypus, and do you see the hat?
+6. **Seventy-Two Floors and It Took the Stairs**: does it read as a fox on a tower?
+7. **She Said the Cat Did It**: do they read as a gorilla and a kitten?
+8. **It Is All Going to the Same Place**: do you see one snake with two heads?
+9. **He Will Have to Wear the Other One**: does it read as a coat with a pocket, and do you see the robin?
+10. **He Would Like It Known That He Can Do It Backwards**: do they read as a parrot and a bicycle?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 She Is Allowed One Fish on the Way Home, They Said They Would Send a Car, It Was Put There to Keep Her Off, He Comes In a Bit Early, Nobody Pushed Her, She Just Went, It Has Done Seven and It Is Not Doing Eight, It Has Got as Far as the Skirting Board, Whoever Gets It Past Him Gets a Bean, Everything Is a Lovely Colour Now, They Are In at Eight and Out by Five (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **She Is Allowed One Fish on the Way Home**: does it read as a penguin from behind, and does the core read as a rucksack?
+2. **They Said They Would Send a Car**: does it read as a sheep?
+3. **It Was Put There to Keep Her Off**: do you see the magpie, and does the nest look spiky?
+4. **He Comes In a Bit Early**: does it read as an elephant, and does the core read as a gong?
+5. **Nobody Pushed Her, She Just Went**: does it read as a horse diving, and do you see the rider?
+6. **It Has Done Seven and It Is Not Doing Eight**: do they read as a cormorant, a man and a raft?
+7. **It Has Got as Far as the Skirting Board**: do they read as a goldfish and a tank with wheels?
+8. **Whoever Gets It Past Him Gets a Bean**: do they read as two pigeons at a table?
+9. **Everything Is a Lovely Colour Now**: does it read as a hen in glasses, or as an owl?
+10. **They Are In at Eight and Out by Five**: do they read as ducks, seen from above?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Can Do the Lid from the Inside, He Is Just Going Down to the Shops, He Has Been Reduced to the Ranks, He Only Sings If He Is Warm, He Has Been Under There Since February, He Gets There Before the Rest of Him, It Is So Her Elbows Keep Warm, The Little One Does the High Bit, That Is Everything, That Is All of It, He Goes to the Groyne and He Goes Back (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Can Do the Lid from the Inside**: does it read as an octopus, and do you see the lid on its head?
+2. **He Is Just Going Down to the Shops**: do they read as a lion and a car?
+3. **He Has Been Reduced to the Ranks**: does it read as a goat, and do you see the soldiers?
+4. **He Only Sings If He Is Warm**: does it read as a cricket in a cage, or do the legs get lost in the bars?
+5. **He Has Been Under There Since February**: do you see the tortoise, and does the core read as a bulb?
+6. **He Gets There Before the Rest of Him**: does it read as a long dog, seen from above?
+7. **It Is So Her Elbows Keep Warm**: does it read as a poodle?
+8. **The Little One Does the High Bit**: do they read as otters, and do you see the keyboard?
+9. **That Is Everything, That Is All of It**: does it read as a hamster with full cheeks?
+10. **He Goes to the Groyne and He Goes Back**: does it read as a donkey in a hat?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
 
 ## 🔴 It Did Not Finish the Second One, He Has Seen Six of Them Off, He Has Decided to Keep That Bit, It Was Fine Until It Touched the Other One, She Says There Were Eight, It Says That All Day, Normally, She Is Only Having a Rest, They Each Think the Other One Is the Same as Them, There Are Six on the Court, It Is Supposed to Be His Brother's Turn (2026-12-25)
 
@@ -41689,6 +42060,385 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, For the Hand of a Lady Who Is Not Bothered to That Is the Only One Left and It Is Up There (2026-12-27, `claude/forest-cells-134`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{joustwood,fandance,swingboats,hopperwood,scarfwood,permwood,smoketree,gumtears,cottonwood,capstone,chorustrees,cherrylift}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] For the Hand of a Lady Who Is Not Bothered: down the fence as fast as you can, keep your head under the pole, right round the light, and bring her back a glove.
+- [ ] Nothing Whatever Behind the Fan: in behind the feathers, one after another after another, right round the light, and catch the leaf.
+- [ ] No Standing Up in the Boats: up with the boat, wait at the top where nothing weighs anything, come down past the light, and pull.
+- [ ] I Think That It Is Looking at Me: over the top of one and under the next one, all the way round the light, and do not look it in the eye.
+- [ ] Whose Neck Did You Say That It Was For: along the scarf, twice round the light, through the hole where she dropped one, and hold your hands out for the wool.
+- [ ] Going Anywhere Nice for the Winter: round behind the mirrors, right round the light, in under the dryers, and mind the wet bit.
+- [ ] I Am Not, I Always Look Like This: in through the smoke, right round the light, under the hose and up the ladder, and tell them it is all right.
+- [ ] It Only Cries If You Are Rude to It: in under the table, along the branches from one drop to another, right round the light, and do not touch, you will never get it off.
+- [ ] You Will Want a Shovel and a Sun Hat: up in the fluff, right round the light, in and out of the branches, and do not breathe in.
+- [ ] Mind Your Back, Eric: in between the legs, right round the light, up over the top through the thorns, and mind your back.
+- [ ] Do Not Go in There, They All Said: along the steps behind the masks, right round the light, out in front of everybody, and do not open the door.
+- [ ] That Is the Only One Left and It Is Up There: up the arm from elbow to elbow, over the top and right round the light, and be quick, it is looking at it.
+
+## 🔴 Eleven forests, They Are Only Letting Somebody On to There Is Somebody in That One (2026-12-27, `claude/forest-cells-133`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{ferristrees,paratrees,bellringers,chestwood,platespin,crownwood,pinyonmesa,cloudpines,ipetree,liontamer,whistlethorn}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eleven builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Are Only Letting Somebody On: round with the seats, right round the light, over the top and down the front, and do not rock it.
+- [ ] It Is Just the First Step: down through the strings, right round the light, and bend your knees.
+- [ ] Look to, Treble Is Going, She Is Gone: up through the ropes, right round the light, under the bells, and let go.
+- [ ] It Was the Same Age as Her: along the drawers, right round the light, up in between the flowers, and shut the third one down, it sticks.
+- [ ] It Is the One at the End You Want to Watch: in between the poles, right round the light, under the plates, and give one of them a twist.
+- [ ] The Trees Went Out to Choose a King: in under the fur, right round the light, up through the points, and do not say yes.
+- [ ] It Is Under the One Next to the Other One: under the arch, right round the light, up and along the red steps, and remember where you put it.
+- [ ] It Has Had Its Arm Out for a Thousand Years: in where it is showing you, right round the light, over the clouds and in between the fingers, and thank the man.
+- [ ] He Has Only Just Done That Bit: round under the flowers, right round the light, and go gently, you will only bring some more down.
+- [ ] You Never Turn Your Back on Gerald: in through the hoop, right round the light, past the drums, and look where Gerald is.
+- [ ] There Is Somebody in That One: in between the thorns, right round the light, past all of the balls, and if one of them stops whistling, go.
+
+## 🔴 Twelve forests, Smile, Marjorie to Over One and Under One (2026-12-27, `claude/forest-cells-132`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{synchroswim,trickwood,climbframe,karaokewood,paranapines,mossballs,gateau,yulelog,matchwood,trumpettree,spacewood,withybed}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Smile, Marjorie: over the middle, right round the light, in between the legs, and out along the shallow end, and smile.
+- [ ] What Have You All Come As: up the path, right round the light, between the pumpkins, and say thank you anyway.
+- [ ] You Have to Go All the Way Round: along it hand over hand, right round the light, and do not touch the floor.
+- [ ] This One Is for Anybody Who Has Ever Been Pruned: round with the little lights, right round the light, over all of the tables, and join in with the last bit, everybody knows the last bit.
+- [ ] Somebody Is Coming Who Is Very Tall: up in between the candles, right round the light, just under the table, and do say that you are not them.
+- [ ] You Get It Wet and Then You Tie It Up: in between the hills, right round the light, and give one of them a little push.
+- [ ] Who Has Been at the Trees: in at the slice, right round the light, along the cream, between the firs, and put your finger in it, everybody else has.
+- [ ] He Will Only Go and Blunt It: in at the swirl, right round the light, round and round and round, and mind the robin, it is only plastic, it is older than you are.
+- [ ] Average Contents: in under the lid, right round the light, up and down the rows, and do not brush against anything.
+- [ ] She Is Coming Down for the Toilet: up among the big hands, right round the light, past all of the flats, and go slower than that, you have only just missed her.
+- [ ] It Did Not Know Which Way to Grow: along the hose, right round the light, over and over, and catch the spanner.
+- [ ] Over One and Under One: in through the sticks, right round the light, over one, and under one, and tuck the end in.
+
+## 🔴 Twelve forests, He Is Always Like That to You Are Not a Hedge, Dear (2026-12-27, `claude/forest-cells-131`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{hickory,blackthorn,honeytree,tipipoles,eggspoonrace,treechoir,teawood,punchwood,tandemwood,lonecypress,pleachedlimes,treebarre}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Is Always Like That: up close, right round the light, in behind the loose bits, and do not tidy it.
+- [ ] It Comes Out in the Coldest Week There Is: in through the gaps, right round the light, and keep your elbows in, and put your coat back on.
+- [ ] You Must Not Say the Word for Bees: down with the sparks, right round the light, and mind your language.
+- [ ] It Grew Up Wanting to Hold Something: in at the front, right round the light, and out of the hole at the top with the smoke.
+- [ ] He Has Got His Thumb on It: alongside, right round the light, past the thumb, and do not breathe on anybody.
+- [ ] Basses, That Is a Leaf, It Is Not a Crotchet: along the rows, right round the light, and stand at the back with the oaks.
+- [ ] Nobody Has Told the One at the End: along the table, right round the light, and out through the steam, and take a sandwich.
+- [ ] That Is the Way to Do It: round the booth, right round the light, over all of their heads, and shout.
+- [ ] He Says That He Is Pedalling: along beside them, right round the light, from the bell to the back light, and look at his feet.
+- [ ] He Does Have Somebody Who Comes in on Thursdays: in low over the water, right round the light, under the shelves and round to the back, where the wire is, and say hello to Keith.
+- [ ] They Have Been Told to Hold Hands: along underneath, right round the light, between the legs, and out past the one with the hair.
+- [ ] You Are Not a Hedge, Dear: along the rail, right round the light, and turn your feet out.
+
+## 🔴 Twelve forests, It Did Say That It Was Only Popping Down to It Was the Sea When They Tied Up (2026-12-27, `claude/forest-cells-130`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{mesquiteroot,sassafras,pawpaw,treecourt,quartetwood,treedolls,weightlifter,picketwood,windphone,snowballwood,oilpalm,tamarisk}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Did Say That It Was Only Popping Down: down it, right round the light, three times, and when you get to the wet bit do not drink it all.
+- [ ] Has Anybody Seen My Other Mitten: in under the mittens, right round the light, and try one on.
+- [ ] It Tastes of What Bananas Were Trying to Be: in under the ears, right round the light, and be there on the Wednesday.
+- [ ] The Handle Has Asked to Say Something: in past the jury, right round the light, and take your hat off, and sit at the back.
+- [ ] That Is Uncle Raymond: in through the strings, right round the light, down by the low one, and you will feel it in your teeth.
+- [ ] There Is Always Another One: along the line, right round the light, from the big one down to the bean, and tell the little one that it goes ever so well.
+- [ ] He Had His Porridge: under the bar, right round the light, and do not even think about landing on it.
+- [ ] What Do We Want: round with them, right round the light, and give them a toot.
+- [ ] It Is Not Joined On to Anything: along the wire, right round the light, up the hill, and go in if you want to, you do not have to know what you are going to say.
+- [ ] That One Had a Stone in It: between the walls, right round the light, and keep your head down, and if it is the holly, run.
+- [ ] There Used to Be More of It: down between them, right round the light, until you get to the crooked one, and have a look at the back of the packet.
+- [ ] It Was the Sea When They Tied Up: in under the feathers, right round the light, over the boat, and lick your lips when you come out.
+
+## 🔴 Twelve forests, It Was Only White From the Road to Knock Once for Yes (2026-12-27, `claude/forest-cells-129`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{ghostgum,umbrellathorn,longbow,schoolphoto,treewedding,boxingwood,fishingtrees,seesawwood,candelabratree,silkfloss,tightropewood,seancewood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Was Only White From the Road: up through its arms, right round the light, and give it a bit of a nod.
+- [ ] It Told All the Others: in under the flat bit, right round the light, up the wind, before anybody hears.
+- [ ] You Have to Start When He Is Seven: in through the bow, right round the light, over the arrow, and be somewhere else when he says it.
+- [ ] Can the Tall One at the Back Please Stoop: along the front, right round the light, and keep still, keep still.
+- [ ] They Had Been Leaning That Way for Ninety Years: in under the veil, right round the light, and if you are going to cry, there is a willow doing it already, you can go and stand with him.
+- [ ] In the Green Corner: under the ropes, right round the light, between the gloves, there is plenty of time.
+- [ ] That Is Not What You Come For: in low over the lines, right round the light, and be quiet about it, and do not cast a shadow.
+- [ ] Do Not Get Off Without Telling Me: under the plank, right round the light, up to the top end, and tell them what you can see.
+- [ ] He Got Up There by Himself: up between the arms, right round the light, and do not look at him, he is doing it on purpose.
+- [ ] Do Not Lean on Him: up round his middle, right round the light, in with the fluff, and tell him that it suits him.
+- [ ] It Has Never Even Walked Before: under the rope, right round the light, and do not shout, and if you have got a hat, you could hold it out.
+- [ ] Knock Once for Yes: over their hands, right round the light, and if it knocks, be nice.
+
+## 🔴 Twelve forests, One of Them Is Father Anselmo to Everybody Always Says That It Was the Wind (2026-12-27, `claude/forest-cells-128`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{frailejones,grasstrees,puyas,orchardfrost,woodants,treesrowing,treepyramid,blindmans,turpentine,wishbonewood,charadeswood,stringwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] One of Them Is Father Anselmo: along between them, right round the light, slowly, and if one of them says good evening, say good evening.
+- [ ] Well, That Seems to Have Cheered Them Up: in and out of the spears, right round the light, and do not mind the black, it comes off.
+- [ ] A Hundred Years and It Said That It Was Nearly Ready: up it, round and round, with the hummingbirds, and then right round the light, and do not ask it about the sheep.
+- [ ] Just Until It Gets Light: along the rows, over the candles, right round the light, and keep low, where it is warm.
+- [ ] It Has Got to Go Over There Now: along the road, right round the light, on the left, and if you are not carrying anything, pick something up.
+- [ ] Come On Six, You Are Late: along the river, over the oars, right round the light, and do not get in front of them, because they are all going backwards and not one of them can see you.
+- [ ] Do Not Anybody Sneeze: in between their legs, right round the light, up the middle, and wave to the little one, and mind.
+- [ ] You Are Not Allowed to Rustle: round behind it, right round the light, on tiptoe, and when it stops, stop.
+- [ ] Every One of Them Has Got a Whiskery Face: along between them, right round the light, and if you put your hand on one, you are going to be there for quite a while.
+- [ ] You Must Not Say What It Was: under it, right round the light, quickly, before it goes, and do not tell them.
+- [ ] Is It a Tree: round between the sofas, right round the light, and if you have got it, do not shout it out.
+- [ ] Everybody Always Says That It Was the Wind: round between the strings, right round the light, and give him a clap.
+
+## 🔴 Twelve forests, Has Anybody Seen Thomas to There Are Eleven of Them in the World (2026-12-27, `claude/forest-cells-127`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{figroots,weepbeech,osagehedge,eldermother,lamppostwood,bracketstair,teaslope,treecensus,relaytrees,treewave,zipwood,whitebeam}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Has Anybody Seen Thomas: along between the roots, in and out, right round the light, and do not say if you see him.
+- [ ] Come In and Shut It Behind You: in through the gap, round the light, under the ceiling, and go out again backwards, and shut it.
+- [ ] Nobody Told the Tree: round the hedge, over the thorns, and leave the fruit where it is, because you never know.
+- [ ] You Have to Ask Her First: round under them, right round the light, and slow down when you come by the front, and say please.
+- [ ] It Is on the List: along the footprints, right round the light, and come back to the lamp, and mind the ladder.
+- [ ] Mind the Third One From the Top: round and round it, up the stairs, under the shelves, and mind the third one from the top.
+- [ ] Two Leaves and the Bit in the Middle: up the rows, round and round the light, between the thin trees, and if anybody says is there any more in the pot, there is.
+- [ ] Would You Mind Keeping Still: round with the list, right round the light, behind the trees, and when he looks up, keep still.
+- [ ] Do Not Look Round, Just Take It: round the track, in lane three, right round the light, and put your hand out.
+- [ ] Ready, Here It Comes: round with it, right round the light, just in front, and do not let it catch you up.
+- [ ] I Knew It Was Under There Somewhere: along the inside, right round the light, between the teeth, and if you can reach, undo his top button.
+- [ ] There Are Eleven of Them in the World: along under the cliff, right round the light, slowly, and tell her, very quietly, that there are two.
+
+## 🔴 Twelve forests, It Has Eaten Everything It Can Reach to I Do Not Think That Is What They Meant (2026-12-27, `claude/forest-cells-126`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{barometz,frankincense,paperbark,pillowfight,arborist,treecinema,bushboots,babybush,elmrow,neemtree,scoutcamp,forestbath}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Has Eaten Everything It Can Reach: round the light with a mouthful of something, and stop at each one, they will hear you coming.
+- [ ] It Was the One That Nobody Could Think of a Use For: in at the bottom, by the pot, and get in the smoke, and go up with it, right round and round the light, and breathe in.
+- [ ] Do You Want the Rest of This: along it, right round the light, and read it as you go, and see if they ever say.
+- [ ] He Started It: round in the feathers, right round the light, and then get in, and turn over, and breathe very loudly.
+- [ ] Mind Out Below: out with the chips, round the light, and up past the man on the rope, and wave, but he has not got a hand.
+- [ ] Do Not Go in There: down the light, over the rows, right round the back where it is dark, and sit down, we can not see.
+- [ ] That One Was Over There Before: slowly round, in between them, and round the back of the light, and if one of them says what is the password then you say, I am a bird.
+- [ ] Ask Your Father: in under the branches, and right round, and count them, and do not wake that one up.
+- [ ] They Were Just Always There: round between them, and look up, and then go over the stumps, and leave a space.
+- [ ] You Have to Chew the End First: under the boughs, right round the light, in the shade, and say mm to everybody.
+- [ ] Do Not Pull That End: along the rope, right round the light, through the loops, and if Kenneth says anything, tell him tea is at six.
+- [ ] I Do Not Think That Is What They Meant: round with the bubbles, past his toes, right round the light, and if you see his towel, leave it where it is.
+
+## 🔴 Twelve forests, The Poplar Is Not Going to Manage This to Nobody Eats Two (2026-12-27, `claude/forest-cells-125`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{limbowood,cedarguard,fledgling,scrumping,newtonmoon,bongtree,panreeds,swordoak,hopscotchwood,snowgum,swiftstub,bearmadrone}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] The Poplar Is Not Going to Manage This: under the pole after him, backwards if you can, and then right round behind all of them and past the drums, and if you touch it you are out.
+- [ ] He Was Only Doing His Job: in under the flat boughs, one after another, right round the light, and come out in front of him, and put the axe down.
+- [ ] Do Not Pick It Up It Is Busy: round the tree on the boughs, past the nest, and drop off the end of one, and find out what your arms are for.
+- [ ] Every One of Them Had a Bite Out of It: over the wall, under the boughs, right round the light with your jumper full, and listen for the door.
+- [ ] It Has Been Falling Since He Was Twenty-Three: along with the apple, right round the light, and do not try to steer, you are falling, you are just very good at missing.
+- [ ] A Shilling Would Be Fine: in between the trees and right round it, that is the moon, that one, and give the pig a shilling.
+- [ ] He Only Wanted to Say That He Was Sorry: along the tops of the pipes, from the big one down to the small one, right round, and blow.
+- [ ] You Have to Wiggle It: over the line, and under the boughs, and round the light, and just try it, you never know.
+- [ ] You Were on the Line: up over all of the numbers, right round and round the light, and do not put your foot down, and turn round in the air at the top.
+- [ ] It Is Not That Kind of Tree: along under the boughs, on the side where the snow is not, right round the light, and follow one of the stripes.
+- [ ] Is Everybody In: round with them, round and round the light, and when you get over the hole just stop.
+- [ ] Nobody Eats Two: in under his arm, and up the bark where it is coming off, and right round the light, and have one.
+
+## 🔴 Twelve forests, They Only Came for the Slow One to He Only Leant on It for a Second (2026-12-27, `claude/forest-cells-124`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{lyretrees,oakandlime,longbeard,applearrow,palmgale,skitracks,looroll,monkeychain,cherryhatchet,fallingwell,treelift,walkingstick}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Only Came for the Slow One: along with them round the light, in between the feet, and when it stops do not clap, just wait.
+- [ ] They Asked to Go at the Same Time: through under their arms, and round the light, and round the house, and the goose is still there and it still bites.
+- [ ] Is It Still Tuesday: along the beard, in between the trees on it, twice round the light, and do not touch the hat.
+- [ ] Can You Stop Breathing In: from the bow to the apple, all of the long way round the light, and go over the top of it, please, just over the top.
+- [ ] It Is Only a Bit of Wind: round with all of it, under the palms, with the wind right behind you, and if you can get in by the light it is quite nice in there.
+- [ ] How Did He Do That: down the hill along the lines, twice round the light, and when you get to the tree, well.
+- [ ] Somebody Has Been Round in the Night: in through the streamers, right round the light, and come out with some of it on you, and look as if you do not know.
+- [ ] Nobody Make Him Laugh: along under them, over the river and right round behind the light, and go gently, and whatever you do, do not make them laugh.
+- [ ] I Would Just Like to Say: in through the blossom while it is still coming down, under the trunk and right round the light, and if anybody asks you, you were not here.
+- [ ] They Are Not Flying, They Are Falling Very Well: down with them through the trunks, twice round the light, with everything stuck out, and land on something.
+- [ ] There Is Somebody Still in This One: up under it and go round the light with it, once, slowly, and wave to the squirrel, and see if you can explain.
+- [ ] He Only Leant on It for a Second: up round it through the flowers and over the bend, right round the light, and do not try to pull it out.
+
+## 🔴 Twelve forests, It Is the Next One Along to Nothing Personal, It Is the Smell (2026-12-27, `claude/forest-cells-123`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{wrongtree,moneytree,dryad,ragtree,honeyfungus,larchgold,sandalwood,caratseeds,robinsleaves,standanddeliver,nowood,camphor}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Is the Next One Along: round the light between the trunks, and go up through the leaves of the next one along, and do not say anything, it would only upset them.
+- [ ] He Has Said That It Does Not: in along the boughs, under the notes and between the bunches, right round the light, and you may take one, but only a ripe one.
+- [ ] She Has Only Popped Out for a Minute: round after her, between the trees and the light, and go past the sleepy ones quietly, and look in at the gap.
+- [ ] You Must Not Use Nylon: in under the boughs, and let them all go over your back, right round the light, and do not undo anything.
+- [ ] There Is Only One of It: in through the laces, and round the light, and out again between two trees, and mind who you tread on.
+- [ ] They Do It Every Year: up along the path through the gold, twice round the light, and you will have some in your hair till spring.
+- [ ] It Is Only Borrowing: down through the lawn, in between the roots and right round the light, and count how many of them are its own.
+- [ ] One of Them Is a Bean: in along the boughs with the pods all knocking, round the light, and down between the two pans, and try to come out level.
+- [ ] Tuck Them In at the Edges: down with them out of the trees, twice round the light, and put yours on last.
+- [ ] Is That You, Nigel: along the road in the moonlight, under the bough and past the coach, all the way round the light, and do not stop for anybody.
+- [ ] Excuse Me, Have You Seen a Wood: up and down between the trunks and right round the light, and if you get out at the edge then have a look back, and there it is, and he can not hear you.
+- [ ] Nothing Personal, It Is the Smell: out of the door after them, right round the light and round again, and do not say anything to the tree about it.
+
+## 🔴 Twelve forests, There Will Not Be Any for Ten Years to It Has Gone Out of Tune and Into Leaf (2026-12-27, `claude/forest-cells-122`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{appleman,cidermill,hedgeonlegs,oldolive,squirrelandmarten,balsaman,poplarriver,ropeswing,busqueue,beechtunnel,cloudtree,pianowood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] There Will Not Be Any for Ten Years: along behind the man, back the way he came, and round the light, and have one.
+- [ ] The Horse Thinks He Is Nearly There: along behind the horse, over the wheel, once round the light, and past the man on the barrel, and he will be so pleased, he does like a bit of company on the road.
+- [ ] One of Them Has Got Ideas: between the legs and round the light and out over the top, where it is flat, and do not tell the duchess.
+- [ ] It Is Mostly a Hole: in through the hole, out through the leaves, all the way round the light, and take a bottle.
+- [ ] Neither of Them Can Remember Who Started It: in behind the two of them, all the way up and round the light, and if you catch one up, just say sorry, after you.
+- [ ] He Has Not Told Them It Is Balsa: up the path beside him, round the light, and over the six of them, and do not laugh.
+- [ ] He Has Paid Them to Wait: low along the water, between the trees and the trees, round the light, and mind the paint.
+- [ ] You Go. No, You Go: along the way that the rope goes, out past the light, and let go at the end.
+- [ ] There Will Be One Along in a Minute: along the queue from the back to the front, round the light, and past the pole, and do not stop there, somebody will put their arm out.
+- [ ] The Road Goes In and Does Not Say Anything: in between the trunks, under all of the arms, the whole way round the light, and out by the last tree, and you could say that it is very impressive.
+- [ ] Would You Mind Holding This: in under the boughs, in between the frogs and the pineapples, round the light, and do not put anything down.
+- [ ] It Has Gone Out of Tune and Into Leaf: up the keys from the low end to the high end, in and out of the black ones, round the light, and you will have played something.
+
+## 🔴 Twelve forests, He Has Asked Them Nicely to It Is Not You, It Is the Wood (2026-12-27, `claude/forest-cells-121`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{hatmonkeys,mastyear,hedgelaying,headlessrider,jackstraws,tuliptreecanoe,cucumbertrees,coraltrees,breadcrumbs,kauritree,treefarm,wildgarlic}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Has Asked Them Nicely: in along the boughs, in between the monkeys, and once round the light, and if you have got a hat you should hold on to it.
+- [ ] He Can Not Possibly Bury All This: in under the boughs with a hat on, round the light, and out over the top of the heap, and if you see a small hole you can help him.
+- [ ] It Is Supposed to Look Like That: up along the plait, all the way round the light, to where the wild bit is, and do not say that it looks sore.
+- [ ] He Only Wants to Know if Anyone Has Seen It: down the lane, under the claws, over the pumpkin, and round the light, and if you do find it, it is probably quite cross by now.
+- [ ] Which One Is Holding Up Which One: in through the gaps, under and over, once round the light, and out where you came in, and keep your elbows to yourself.
+- [ ] Nobody Had Ever Looked Up: up by the trunk, and out among the cups, and all the way round the light, and do say something nice.
+- [ ] It Is Actually a Cucumber: in between the big fat legs, round the light, and out over the hair, and do not say salad.
+- [ ] She Has Come Without a Stitch On: in under the red arms, round the light, and out through the birds, and mind the prickles.
+- [ ] The Plan Has One Small Problem: up the path behind the birds, in between the trees, and all the way round the light, and do not tell him yet.
+- [ ] Everyone Stops Talking at the Same Place: round the trunk, up along the grey side of it, in through the arms, round the light and out over the top.
+- [ ] They Have Been Round Twice: up the rows, round the light, and down again, and do not say which one you like.
+- [ ] It Is Not You, It Is the Wood: in low, through all of the stars, round the light, and up between the bare trunks, and you will have it on your coat until about Thursday.
+
+## 🔴 Twelve forests, Somebody Has to Go Up There Eight Times to It Was the Best Three Weeks of His Life (2026-12-27, `claude/forest-cells-120`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{datepalm,candletree,polesandwires,planetree,flametrees,corkscrewhazel,ghostintree,mothsheet,peachboy,bunyan,briarcastle,januarytrees}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Somebody Has to Go Up There Eight Times: up past the bunches, in through the leaves, and round the light.
+- [ ] It Has Been Somebody's Birthday for a While Now: in between the pipes, over the arms, round the light, and make a wish.
+- [ ] One of Them Has Remembered: along the wires, all the way up, and do not make the birds go.
+- [ ] It Thinks That Nobody Can See It: up in the arms, in and out of the patches, round the light and down again, and if anybody asks you it is a wall.
+- [ ] The Fire Brigade Has Stopped Coming: round under the umbrellas, over the red bit of the road, and round the light, and you will need to catch the next one.
+- [ ] It Was Trying to Remember What It Went In For: up one of them, round and round and round, and over the light, and do not lose count.
+- [ ] All Right, but What Would You Have Done: in along the flat boughs, round the light, and mind the ghost, and if he asks you something say you do not know.
+- [ ] They Have Come to See the Sheet: round the lamp with everybody else, in and out of the wings, and past the sheet, and he will write you down.
+- [ ] All Right, Put the Knife Down: in at the cut, round the stone, and out along the river, and nobody is to tell the ogres.
+- [ ] He Did Not Mean to Make the Lakes: in over the trees, between his boots, under the ox, and up past the beard, and wave.
+- [ ] It Was Going to Open at Six Anyway: in at the gap, before it is six, round the light, and out over the roses, and do not wake the cook.
+- [ ] It Was the Best Three Weeks of His Life: up the street, past all the doors, once round the light, and go quietly.
+
+## 🔴 Twelve forests, They Have All Put Them Up and It Is Not Raining to The Elephant Says He Is Fine (2026-12-27, `claude/forest-cells-119`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{stonepines,foiltree,partridge,kudzu,sherwood,futurelibrary,snowstop,stagewood,laburnum,jabuticaba,dawnredwood,marula}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Have All Put Them Up and It Is Not Raining: in under the lids and between the trunks, and once round the light, and out over the top.
+- [ ] They Have Tucked Them In: in between the big silver feet and up past the top of the foil, and round the light.
+- [ ] It Was Only Going to Be a Partridge: in and round the light and mind the pears, and then right down the queue.
+- [ ] The Mower Is Under There Somewhere: low, over the top of everything, and round the light, and keep going.
+- [ ] There Is Nobody Up Here: in along with the arrows, they go right round the light.
+- [ ] You Can Read It When You Are Dead: up the line from the little ones to the big ones, and round the light.
+- [ ] The Horse Would Like to Know Why: in between the trees, slowly, and round the light, and out along the tracks.
+- [ ] Do Not Lean on the Forest: on from the left.
+- [ ] You Will Have to Take the Hat Off: in at the end with no queue, and go all the way round under the yellow, and keep your head down.
+- [ ] It Has Come Out in Fruit: in between the spotty branches, round the light, and do not swallow the skins.
+- [ ] They Had Been Looking in the Wrong Drawer: up through the feathers, round and round, and have a look at the stone, and then at the tree, and then at the stone.
+- [ ] The Elephant Says He Is Fine: round underneath, past everybody, round the light, and be a bit quiet in the morning.
+
+## 🔴 Twelve forests, It Is a Herb, and You Can Sleep in It to He Could See It From the Bed (2026-12-27, `claude/forest-cells-118`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{ombu,jacaranda,calabashtree,woodscycad,rowanwitches,palmsbelow,bunya,frangipani,movedtheroad,wollemi,breadfruit,starrynight}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Is a Herb, and You Can Sleep in It: up over the foot and in between the boughs, there are seven, and round the light.
+- [ ] One Landed on My Head, So That Is That: round the road with it coming down on you.
+- [ ] Third One Along Is Not a Gourd: in under the boughs and down the row, and round the light.
+- [ ] He Has Kept Her a Chair: in between his leaves and round the light, and out past the cones, and pull the chair out a bit.
+- [ ] They Have Been Round Twice Already: in underneath, you are not one, are you, it would have said.
+- [ ] There Was Only One Thing It Could Be: down between the trunks, under the leaves, and round the light.
+- [ ] The Council Has Put Up a Sign: in between the boughs and once round the light, and do not hang about underneath.
+- [ ] There Is Nothing in There, It Just Smells Nice: in between the fingers, once round the light, and put your nose in one.
+- [ ] It Would Have Been Quicker to Go Through It: along the road as fast as you like, and round, and when you get to the tree you slow down.
+- [ ] They Will Not Tell You Where It Is: down between the walls, and in and out of the trunks, and round the light.
+- [ ] He Gave Their Water to the Plants: along the deck between the masts, and round the light, and out with the pots.
+- [ ] He Could See It From the Bed: in with the curls, and round the stars, they are all going, and up beside the tree.
+
+## 🔴 Twelve forests, Wood Floats, He Said to Do Not Even Stand Under It (2026-12-27, `claude/forest-cells-117`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{armbands,treexray,interview,deckchairs,quivertree,groundsels,talipotpalm,hankytree,spanishmoss,joshuatrees,silversword,manchineel}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Wood Floats, He Said: low over the water, in and out of the rubber rings, once round the light, and up over the heron, and no running.
+- [ ] Is This Your Owl, Madam: along the belt, in at the arch and through the wood, and out, once round the light.
+- [ ] Where Do You See Yourself in Five Hundred Years: along the desk, past every one of them, down the long carpet, under the chair, and once round the light.
+- [ ] They Have Not Taken Their Snow Off: along the beach, over the towels, in and out of the deck chairs, under the parasols, and once round the light.
+- [ ] It Has Got Rid of an Arm: up the trunk, left or right, and left or right, and left or right, once round the light, and out through one of the stars.
+- [ ] Summer Every Day and Winter Every Night: up the slope, in and out of the coats, over the cabbages, and once round the light.
+- [ ] It Saved It All Up and Did It on a Tuesday: in under the leaves, up along the trunk and round the light, and then up through the flowers, round and round, and out of the top.
+- [ ] There Was One, and They Had Built a House Out of It: in through the handkerchiefs, up one side and down the other, once round the light, and wave.
+- [ ] It Is Not Spanish and It Is Not Moss: up the avenue with the beards on both sides, brush them, they do not mind, and once round the light.
+- [ ] They Are All Pointing Somewhere Else: in under the arms, whichever way that one says, and round the next, and once round the light.
+- [ ] It Is Only Going to Do This Once: in over the swords, and right round the tower, and up it, from one daisy to the next.
+- [ ] Do Not Even Stand Under It: in under the boughs.
+
+## 🔴 Twelve forests, He Is Only Putting Them Back to Look Both Ways, and Then Wait a Few Years (2026-12-27, `claude/forest-cells-116`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{leafblower,vineswing,canopywalk,toadstools,sleepwalker,birdwatchers,yogawood,musicalstumps,treeherding,redcarpet,mrhenderson,saplingschool}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Is Only Putting Them Back: up through the middle of it, round and round with the leaves, once round the light, and out over the fence.
+- [ ] It Always Looks So Easy: along the swings, down fast and up slow, let go at the top, once round the light, and watch out for the.
+- [ ] Do Not Look Down, He Said, So He Did: along the planks, up over the heads of the queue, down between the trunks where he is not looking, and once round the light.
+- [ ] The House Next Door Has Been Got At: up the street, over the bus, between the stalks and under the hats, once round the light, and in through the roof at number eleven.
+- [ ] Whatever You Do, Do Not Wake Him: along the branch, over the hat, under his arms, off the end, and once round the light.
+- [ ] It Is Behind You: in along the telescopes, over the hats, up through the birch, and once round the light with the bird on it.
+- [ ] Now Breathe Out, and Be a Tree: in under the hands, round one leg after another, in and out, and once round the light, and breathe.
+- [ ] There Is One Fewer Than There Was: round with them, over the stumps, faster, under the stork, in front of the fox, and once round the light, and keep one ear open.
+- [ ] Come By, Come By, No, the Other By: up the hill with them, along their backs, over the gate, and once round the light, and do not make any sudden noises.
+- [ ] And Who Did Your Leaves: up the carpet, between the flashes, under the willow and over the hat, and once round the light, and do not forget to thank your roots.
+- [ ] One of These Is Mr Henderson: in behind the oaks and round, one after another, and look for the shoes, and once round the light.
+- [ ] Look Both Ways, and Then Wait a Few Years: along the top of the cars, over the lorry, under the lollipop, down the line of small hats, and once round the light.
+
 ## 🔴 Nine forests, Keep Your Tips Up to You Can Not See Him (2026-12-26, `claude/forest-cells-115`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{chairlift,windfarmwood,poacher,barcodewood,movingnorth,axehandle,dogtree,goatslog,elephanttree}.py`.
@@ -43373,6 +44123,191 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 20. **They Had to Tie Bacon to Their Feet**: do the skaters read?
 21. **They Went In at One and Came Out of Another**: can you tell the two monsters apart?
 22. **Twelve Pairs Every Single Morning**: do the holes in the shoes read? The stairs are thin.
+
+## 🔴 Thirty-two more small worlds: old tales, giants and famous old books (2026-12-27, `claude/small-worlds-47`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Had Only Done As Far As Her Knees**: can you tell which part of her is still stone?
+2. **It Was Never the Bed That Was Wrong**: does the bed read as a bed?
+3. **The Horse Was Allowed In and He Was Not**: can you find the fly?
+4. **He Put It Down Just for a Minute**: can you find the snake with the plant?
+5. **They Had Been Going the Right Way All Along**: can you follow the way round?
+6. **Somebody Has to Speak for Him**: can you find the boy among the wolves?
+7. **Somebody Had Painted It**: does the face read as a dog, and not as a frog?
+8. **It Goes Down Exactly As Much As He Does**: do the grapes read as out of reach?
+9. **He Tells It to One in Every Three**: does the bird round his neck read?
+10. **It Was Only Looking at Two of Them**: can you find the doll?
+11. **He Had to Do It with Her Shoe**: can you count the seven crowns?
+12. **It Can Talk While It Has Its Tea**: do both of the heads read as heads?
+13. **You Have to Pick One of Them**: do her six necks read as six?
+14. **They Asked If It Could Be the Same Time**: can you find both faces in the bark?
+15. **He Said That It Was Quite Warm**: can you find the swallow from the first camera?
+16. **Somebody Had Said to Leave Him a Seat**: does the chandelier read, or is it too busy from the front?
+17. **They Had Only Got What They Had Got On**: do the three children read as three?
+18. **He Can Hear It Before He Can See It**: does the crocodile read from the first camera, with its head out to one side?
+19. **She Was Only Allowed to Sell Them**: can you find her under the hand?
+20. **He Knew How to Start It**: do the brooms read as walking?
+21. **He Had Got a Cup and He Threw It Away**: can you find the lamp?
+22. **There Was Only the One Vein**: can you follow the vein down to the nail?
+23. **You Must Not Cut Them Off**: can you find the neck that grew two heads?
+24. **Nobody Had Ever Been In to Do It**: do the cows read as watching?
+25. **He Only Goes the One Way**: does the hood read as a hood?
+26. **He Thought That It Was a Roof**: can you find him, tied to its toe?
+27. **It Would Not Be Spring in There**: can you find the corner where it is still winter?
+28. **You Can Look Right Inside It**: does it read as a duck?
+29. **He Had Only Gone to Get an Apple**: can you see the boy through the gap in the barrel?
+30. **It Went Whirr and Then It Stopped**: can you find the real one?
+31. **They Would Not Come Off**: can you see her above her dress?
+32. **It Took a Minute for It to Get Used to the Light**: does the gold headdress read, with the core for its face?
+
+## 🔴 Thirty-two more small worlds: ballads, myths, ballets and true stories (2026-12-27, `claude/small-worlds-48`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **It Is Still Him, Whatever It Looks Like**: does the lion read, and can you see it is all one of him?
+2. **There Was Nobody to Give the Letters To**: do the torn sails read as sails?
+3. **He Was So Pleased to See Him**: does the dog look pleased?
+4. **He Would Not Have a Telescope**: does it read as a face?
+5. **He Said All of Them but That One**: does it read as a keyhole?
+6. **He Was Not Even Cross About the Caravan**: does it read as a toad?
+7. **Nobody Had Been In for Ten Years**: can you find the robin and the key?
+8. **He Had It Turned Round to Face the Wall**: can you see which half has gone old?
+9. **He Had Been Doing It for Three Hundred Years**: can you see his eyes above his mouth?
+10. **They Did Not Know Who Had Done It**: do they read as half out of the ground?
+11. **He Said It to the Wrong One**: can you tell that they are the same shape?
+12. **He Said It Was Not Boasting if It Was True**: does the nose read from the first camera?
+13. **The Man Shook Him to Show Everybody**: can you find the one on the roof?
+14. **She Has Been on the Same Page All Week**: can you find the key?
+15. **Six of Them Go Where You Want**: can you follow the seventh one to the dove?
+16. **It Was Only Little When He Threw It Down There**: can you count the three turns?
+17. **He Said His Name Was John Johnson**: does the core read as the light in a lamp?
+18. **She Did Not Know Who He Was**: can you see that he is thinking about boats?
+19. **It Was Such a Pretty Colour**: can you find her face above the light?
+20. **He Told Them What Was in the Horse**: can you follow one snake from its tail to its head?
+21. **She Had Got the Longest Hair and He Had Got a Watch**: does the hair read as hair?
+22. **There Were Two Doors and Only One Man**: can you see that the two hands are different?
+23. **He Only Used the Black Ones**: does the squid read behind the window?
+24. **He Swapped Over Halfway**: does he read as sitting on the ball?
+25. **She Has Not Slept for a Week, She Was So Excited**: can you find the hammer?
+26. **He Said It Was Worth It**: does the core read as his other eye?
+27. **He Said It Was a Very Big One**: can you find the boat?
+28. **It Had Been Very Naughty**: do the men with whips read as people?
+29. **He Was Only Being Kind**: can you follow the camels up to him?
+30. **She Had Only Asked Him One Thing**: can you find the man behind the screen?
+31. **If It Rains They Have to Wait Until Next Year**: do the birds read as birds from the first camera?
+32. **Be Careful, This One Is Heavy**: does it read as a carpet?
+
+## 🔴 Thirty-two more small worlds: plays, operas, myths and true stories (2026-12-27, `claude/small-worlds-49`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Used to Give Him Piggybacks**: does it read as a skull?
+2. **He Did Not Know Why They All Ran Away**: does he read as a donkey?
+3. **She Said It Was Not a Lark**: can you find the bird?
+4. **They Know Where It Is but They Are Leaving It Alone**: can you follow the rivers?
+5. **He Had Only Thought About the Going Up**: can you see that the tail is missing?
+6. **One of the Bamboos Has Got a Light On**: can you see how small she is?
+7. **She Ran Out of Time for the Last Sleeve**: can you find the brother with a wing?
+8. **That Is Why There Is a Winter**: does it read as a pomegranate?
+9. **You Could See the Stars Without Getting Up**: does the core read as the view from the window?
+10. **It Is Real Gold and It Grows**: does the hair read as hair?
+11. **They Could Hear Her and She Could Not Hear Them**: does it read as an aeroplane from the first camera?
+12. **He Did All the Words and He Was in the Bushes**: can you find who is really talking?
+13. **It Was Only So They Would Look Smart**: can you see what the rein is doing?
+14. **She Asked the Corn**: does it read as a cob of corn?
+15. **You Can Come Out if You Do Some Jobs**: can you find him in the split?
+16. **They Had a War About It**: can you find the ear?
+17. **He Got Stuck Half Way Through Being a Kettle**: does it read as an animal and a kettle?
+18. **Nobody Had Asked the Flowers**: can you see both the flowers and the owl?
+19. **He Picked It Up and He Said See You in a Year**: can you find the head?
+20. **There Is Nobody Left to Be Impressed**: do they read as legs?
+21. **He Went to the City in a Bowl**: can you find his needle?
+22. **When He Played It There Was a Storm**: can you find the boat upstairs?
+23. **The Band Had to Play Quite Loud**: can you find the band?
+24. **They Had Been in the Same Tent**: can you see that the two halves are one person?
+25. **It Had Been at Home All the Time**: does it read as a bird?
+26. **He Had Got a List of Who Was in Which One**: can you count the nine floors?
+27. **She Is So Cross That She Goes Up to the Top F**: does she read as singing?
+28. **They Did Tell Him How You Do It**: can you find the dwarf?
+29. **He Did Not Think That It Was for Anything**: can you see which way it turns?
+30. **One if They Were Walking and Two if It Was Boats**: can you find the second lantern?
+31. **They Would Only Eat the Beans**: do they read as two children?
+32. **It Starts Off on Tiptoe**: can you find the one who is running away?
+
+## 🔴 Thirty-two more small worlds: old tales, winter customs, operas and true stories (2026-12-27, `claude/small-worlds-50`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **The Doctor Wrote Down Everything She Said**: can you see that she is asleep?
+2. **He Had Got the Whole Thing and Then He Lost It**: can you find the person at the door?
+3. **You Must Not Say a Word While You Are There**: can you tell the horse from the riders in the first view?
+4. **He Tried to Tell Them Who He Was**: does he read as a stag?
+5. **He Did Exactly What They Told Him To**: does he read as a joker?
+6. **He Did It So That Nobody Would Want a Fight**: can you see that the beard is burning?
+7. **He Had Got a Fight at Twelve and at One and at Two**: can you count four swords?
+8. **He Will Not Let Anybody Cut Them**: can you see how long the nails are?
+9. **Not Too High and Not Too Low**: do the wings read as coming apart?
+10. **How Long Do You Think It Will Last This Year**: does it read as a goat?
+11. **It Wants to Know if You Got Any Socks**: can you see that the cat is bigger than the house?
+12. **Put Your Feet Where I Put Mine**: can you find the page?
+13. **You Have to Think of Another Verse**: does it read as a horse skull?
+14. **You Try and Hold Yours for as Long as He Does**: can you see that he is upside down?
+15. **They Were So Clever That They Bumped Into Things**: does it read as floating?
+16. **He Has Still Got the Flower**: can you find the bull?
+17. **He Did Not Read the Bit at the Bottom**: can you see both the dog and the devil?
+18. **Everybody Has Been Good, Have They Not**: can you see his face from the start?
+19. **They Had Only Got One Old Man**: does it read as a ship on end?
+20. **The Sea Did Not Say Anything**: does it read as a helmet?
+21. **He Went Over the Wall and He Was Laughing**: can you find the springs?
+22. **He Asked Them How Much They Loved Him**: can you see the three slices?
+23. **She Said So and Nobody Was Listening**: do the snakes read as snakes?
+24. **There Were Nine of Them on the Rock**: can you count the people on the rock?
+25. **It Was Only Meant to Be a Swim**: can you find all four swans?
+26. **His Dad Said It Was Only Some Leaves**: can you find the boy?
+27. **He Had Only Popped Out for Some Food**: can you read the word?
+28. **Everything You Ever Dropped Off a Boat**: does the box read as a sea chest?
+29. **He Could Not Help Showing Them**: can you follow the thread to the honey?
+30. **It Is Better if You Shave in the Morning**: can you see that he is head down?
+31. **Nobody Is Allowed to Go to Sleep**: does the core read as the middle of the gong?
+32. **Everybody Knows You Do Not Need Them**: can you see where the toes were?
+
+## 🔴 Thirty-two more small worlds: tales, plays, operas and one train robbery (2026-12-27, `claude/small-worlds-51`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **It Does Not Hurt if You Are Real**: can you tell he is a toy?
+2. **They Did Ask Her to Come With Them**: can you see the broom?
+3. **If That Is the Baby I Am Not Stopping**: can you see that the baby is a grown man?
+4. **It Would Not Go Under His Coat**: can you see the dent?
+5. **He Folded It at the Feet and He Put It in His Pocket**: does the shadow read as rolled up?
+6. **He Asked for Four Parachutes and Some Lunch**: can you find the parachute?
+7. **He Only Asked His Friend to Stay for a Bit**: can you follow the crack?
+8. **There Was Only One Who Looked**: can you find the man who looked?
+9. **You Would Think That They Would Get a Bucket**: does the water read as running out?
+10. **They Played a Game With the Real Money**: can you see the glove?
+11. **It Says Hello to Her Every Morning**: does the head over the gate read as a horse?
+12. **He Said You Can Have Anything You Like but That**: can you see who is asleep?
+13. **It Was in the Wash for Six Weeks**: does it read as a pocket?
+14. **Nobody Has Cut It Yet**: can you read the time on the clock?
+15. **He Put His Chair Right on Top of It**: can you see the hearts from the first view?
+16. **It Stops the Band Every Single Hour**: can you see that there is nobody in the hood?
+17. **It Said That It Did Not Know Him**: does the nose read as a nose?
+18. **It Is a Very Good Idea to Read All of It First**: does it read as a hand?
+19. **It Is Rude Not to Shake Hands When Somebody Has Come**: can you find the man under the table?
+20. **He Is Very Good at Pretending**: can you find the angel?
+21. **He Jumped Out of the Window onto the Carnations**: can you find both of them?
+22. **The First Act Did Not Last Very Long**: can you find the key?
+23. **She Should Have Said Something at the Time**: does the core read as the big stone?
+24. **It Was Not Her Real Mum That He Meant**: can you see where a stone turns into somebody?
+25. **He Had Paid for Somebody Else to Be in the Bag**: does it read as a jester?
+26. **You Would Not Want to Be in Her Jumper**: does it read as knitting?
+27. **It Was Her Ball of String as Well**: can you find the ball of string?
+28. **He Had to Be in Two Places Before the Shops Shut**: does the horse read as jumping?
+29. **He Thought That It Was His Money and It Was Soft**: can you find the child?
+30. **He Asked Them if He Could Tip a Bit Out First**: can you find the chicken?
+31. **Nobody Would Go Near Him Until the Bird Did**: can you see the raven?
+32. **He Said That She Could Ask Him Anything but That**: does the swan read as pulling the boat?
 
 ## 🔴 Squirrel: the Boost Ring cooldown is the same on every machine (2026-12-27, `claude/ys-squirrel-1227-2ce8b3`, NOT RUN IN EDITOR)
 

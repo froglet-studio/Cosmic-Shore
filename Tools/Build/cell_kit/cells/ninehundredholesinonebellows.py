@@ -203,7 +203,7 @@ SHOTS = {
     "cheeks": eye([-900, 260, -700], [-760, 80, 0], 90),
     "end": eye([1040, 60, -500], [200, 0, 0], 104),
 }
-PARTS = {"nucleus": "Nest", "membrane": "Geckos", "cytoplasm": ("Emmet", "even"), "sky": "Sundown"}
+PARTS = {"nucleus": "Accordion", "membrane": "Geckos", "cytoplasm": ("Emmet", "even"), "sky": "Sundown"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

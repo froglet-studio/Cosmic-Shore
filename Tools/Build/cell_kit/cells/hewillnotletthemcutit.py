@@ -1,0 +1,246 @@
+"""That is his hair and those are his fingernails.
+"""
+import math
+
+import numpy as np
+
+import land
+import room
+import things as T
+import world as W
+
+KEY = "hewillnotletthemcutit"
+SEED = 3262
+NAME = "He Will Not Let Anybody Cut Them"
+DESCRIPTION = "Look at him. He has not had a comb near it for a year, and he has not had his nails cut either. And a doctor drew him. The doctor wanted a book for his little boy, for Christmas, and he went round all of the shops and they were all boring, so he bought an empty one and he did it himself. And there is a girl who plays with matches, and the cats told her. And there is a boy who will not eat his soup, and he gets thinner, on every page. And one who will not stop rocking his chair, and he goes over and he takes the whole table cloth with him, and the dinner. And one who always looks up, and he walks into the river, and there are three fish, and they are laughing. And there is one who went out in a storm with an umbrella, and he went up, and nobody knows where he went, or his hat. And there is a tailor with enormous scissors, but we do not look at that page. And at the front it is just this one. He is standing on a box, and he has got his arms out, and he is really pleased with it."
+SUBJECT = "Struwwelpeter, Shock-headed Peter by Heinrich Hoffmann, 1845: the boy on a pedestal with an enormous mane of uncut hair and fingernails like long twigs, Flying Robert under his umbrella, Fidgety Philip's tablecloth, Augustus and the soup, Harriet and the matches with her cats"
+ORIGIN = {
+    "maker": "a doctor who did not like the other books",
+    "today": "he will be six in March",
+    "needs": "a comb, and somebody brave",
+}
+HAIR, TUNIC, INK = W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]
+UP = np.array([0.0, 1.0, 0.0])
+
+
+def fits(c, near=462, far=1128):
+    return near < np.linalg.norm(c) < far
+
+
+def man(w, c, u, f, dom, k=1.0, arms=((0.3, 0.2), (0.3, 0.2)), stride=0.0, hat=None, part="man"):
+    """Somebody. c is where the feet are, u is up, f is the way they face; k is how big. An arm is (forward, up)."""
+    u = W.unit(u)
+    f = W.unit(f - u * (f @ u))
+    s = np.cross(u, f)
+    h = lambda x, y, z=0.0: c + (f * x + u * y + s * z) * k
+    w.part = part
+    T.limb(w, [h(0, 68), h(2, 102), h(0, 142)], 27 * k, dom, 20 * k)
+    for q in W.fibonacci(18):
+        w.plate(h(4, 182) + q * 28 * k, q, W.tangent_pair(q)[0], (20 * k, 10 * k, 20 * k), W.BLUE if q @ f > 0.15 else dom)
+    for i, e in enumerate((-1, 1)):
+        go = stride * e
+        T.limb(w, [h(0, 58, 11 * e), h(16 * go + 6 * abs(go), 32, 12 * e), h(34 * go, 5 + 16 * max(0.0, -go), 12 * e)], 12 * k, W.BLUE, 18 * k)
+        x, y = arms[i]
+        T.limb(w, [h(0, 134, 30 * e), h(26 * x, 134 + 34 * y - 16, 42 * e), h(66 * x, 134 + 66 * y, 44 * e)], 10 * k, dom, 18 * k)
+    if hat is not None:
+        for m in range(3):
+            w.plate(h(-2, 222 + 19 * m), f, u, ((34 - 11 * m) * k, (34 - 11 * m) * k, 17 * k), hat if m != 1 else W.BLUE)
+
+
+def beast(w, c, u, f, dom, k=1.0, legs=84, neck=(62, 74), ears=34, nose=40, tail=((-20, -10), (-26, -58)), horns=None, trim=None, part="beast", head_turn=0.0):
+    """Something on four legs. c is the ground under its middle; neck is how far on and how far up its head is from its shoulders."""
+    u = W.unit(u)
+    f = W.unit(f - u * (f @ u))
+    s = np.cross(u, f)
+    h = lambda x, y, z=0.0: c + (f * x + u * y + s * z) * k
+    trim = W.BLUE if trim is None else trim
+    top = legs + 34
+    w.part = part
+    T.limb(w, [h(-84, top), h(-30, top - 6), h(26, top - 4), h(72, top + 6)], 36 * k, dom, 23 * k)
+    a = (72 + neck[0], top + neck[1])
+    T.limb(w, [h(76, top + 14), h((76 + a[0]) / 2 + 4, (top + a[1]) / 2 + 6), h(a[0] - 8, a[1] - 14)], 23 * k, dom, 20 * k)
+    g = W.unit(f * math.cos(head_turn) + s * math.sin(head_turn))
+    t = np.cross(u, g)
+    o = h(*a)
+    for q in W.fibonacci(30):
+        w.plate(o + (g * (q @ X) * 38 + u * (q @ UP) * 31 + t * (q @ Z) * 28) * k, g * (q @ X) + u * (q @ UP) + t * (q @ Z), W.tangent_pair(g * (q @ X) + u * (q @ UP) + t * (q @ Z))[0], (18 * k, 10 * k, 18 * k), dom)
+    T.limb(w, [o + (g * 30 - u * 7) * k, o + (g * (30 + nose * 0.6) - u * 15) * k, o + (g * (30 + nose) - u * 20) * k], 17 * k, trim, 17 * k)
+    for e in (-1, 1):
+        w.plate(o + (g * 26 + t * 25 * e + u * 10) * k, g * 0.5 + t * e, u, (11 * k, 11 * k, 11 * k), trim)
+        m = max(1, round(ears / 22))
+        for i in range(m):
+            w.plate(o + (-g * 10 + t * (17 + 5 * i) * e + u * (34 + 22 * i)) * k, g, u + 0.25 * t * e, ((19 - 6 * i / m) * k, 10 * k, 21 * k), dom if i < m - 1 or m == 1 else trim)
+        if horns is not None:
+            for i in range(5):
+                b = 0.45 * i
+                w.plate(o + (-g * (6 + 44 * math.sin(b)) + t * 12 * e + u * (34 + 40 * (1 - math.cos(b)) + 22 * math.sin(b))) * k, t, u * math.cos(b) - g * math.sin(b), ((14 - 2 * i) * k, 12 * k, 19 * k), horns)
+        for x, bend in ((-74, -13), (62, 5)):
+            T.limb(w, [h(x, legs + 14, 21 * e), h(x + bend, legs * 0.5, 23 * e), h(x, 5, 23 * e)], 11 * k, dom, 18 * k)
+            w.plate(h(x + 4, 1, 23 * e), u, f, (17 * k, 10 * k, 24 * k), trim)
+    b = (-96, top + 6)
+    p = [h(*b)] + [h(b[0] + x, b[1] + y) for x, y in tail]
+    T.limb(w, p, 9 * k, dom, 17 * k)
+
+
+X, Z = np.array([1.0, 0, 0]), np.array([0, 0, 1.0])
+
+
+def fill(w, p, n, al, size, dom, part, near=455.0, far=1155.0):
+    if fits(p, near, far):
+        w.part = part
+        w.plate(p, n, al, size, dom)
+
+
+def ring(w, c, ax, r, n, size, dom, part, tilt=0.0, skip=None):
+    """A ring of plates that look outwards. size is (how thick, how tall)."""
+    x, y = W.tangent_pair(ax)
+    for i in range(n):
+        g = math.tau * (i + 0.5) / n
+        if skip is not None and skip(g):
+            continue
+        o = x * math.cos(g) + y * math.sin(g)
+        fill(w, c + o * r, o + ax * tilt, ax - o * tilt, (math.tau * r / n * 0.88, size[0], size[1]), dom[i % len(dom)] if isinstance(dom, tuple) else dom, part)
+
+
+def tube(w, pts, radii, dom, part, n=12, step=46.0, bands=None):
+    """A thick thing with a bend in it. bands says what colour it is, by how far along and which plate round."""
+    P = [np.array(p, float) for p in pts]
+    q = []
+    for i in range(len(P) - 1):
+        a, b, c, d = P[max(0, i - 1)], P[i], P[i + 1], P[min(len(P) - 1, i + 2)]
+        for t in np.linspace(0, 1, 12, endpoint=False):
+            q.append((0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3), i + t))
+    q.append((P[-1], len(P) - 1.0))
+    L = [0.0]
+    for (a, _), (b, _) in zip(q, q[1:]):
+        L.append(L[-1] + np.linalg.norm(b - a))
+    m = max(1, round(L[-1] / step))
+    for k in range(m):
+        s = L[-1] * (k + 0.5) / m
+        i = min(len(q) - 2, int(np.searchsorted(L, s)) - 1)
+        i = max(0, i)
+        f = (s - L[i]) / max(1e-6, L[i + 1] - L[i])
+        p = q[i][0] * (1 - f) + q[i + 1][0] * f
+        u = q[i][1] * (1 - f) + q[i + 1][1] * f
+        ax = W.unit(q[i + 1][0] - q[i][0])
+        r = float(np.interp(u, range(len(radii)), radii))
+        x = W.unit(np.cross(ax, np.array([0.35, 0.1, -0.93])))
+        y = np.cross(ax, x)
+        for e in range(n):
+            g = math.tau * (e + 0.5 * (k % 2)) / n
+            o = x * math.cos(g) + y * math.sin(g)
+            fill(w, p + o * r, o, ax, (math.tau * r / n * 0.88, 16, L[-1] / m * 0.88), dom if bands is None else bands(u, e), part, 448.0, 1150.0)
+
+
+def sit(w, c, f, dom, k, arms, part, face=True):
+    """Somebody sitting down, legs over the edge. c is the seat."""
+    f = W.unit(np.array(f, float))
+    s = np.cross(UP, f)
+    w.part = part
+    T.limb(w, [c + UP * 12 * k, c + UP * 46 * k, c + UP * 84 * k], 27 * k, dom, 20 * k)
+    for j, e in enumerate((-1, 1)):
+        T.limb(w, [c + s * 15 * k * e + UP * 12 * k, c + (s * 17 * e + f * 58) * k + UP * 12 * k, c + (s * 18 * e + f * 66) * k - UP * 52 * k], 13 * k, dom, 19 * k)
+        x, y = arms[j]
+        T.limb(w, [c + (s * 30 * e + UP * 78) * k, c + (s * 44 * e + f * 26 * x + UP * (62 + 34 * y)) * k, c + (s * 44 * e + f * 66 * x + UP * (76 + 66 * y)) * k], 10 * k, dom, 18 * k)
+    hd = c + UP * 124 * k + f * 3 * k
+    for q in W.fibonacci(34):
+        w.plate(hd + q * 29 * k, q, W.tangent_pair(q)[0], (17 * k, 11, 17 * k), W.BLUE if q @ f > 0.2 else dom)
+    for e in (-1, 1):
+        w.plate(hd + (f * 31 + s * 11 * e + UP * 5) * k + f * 6, f, s, (9 * k, 11, 9 * k), dom)
+    return hd
+
+
+def build(w):
+    P = lambda a, b, c: np.array([a, b, c], float)
+
+    def ball(c, R, dom, part, s=42, th=13, col=None, keep=None):
+        R = np.array(R if hasattr(R, "__len__") else (R, R, R), float)
+        for q in W.fibonacci(max(8, int(12.6 * (R.mean() / s) ** 2))):
+            if keep is None or keep(q):
+                fill(w, c + q * R, q / R, W.tangent_pair(W.unit(q / R))[0], (s * 0.94, th, s * 0.94), col(q) if col else dom, part, 446, 1130)
+
+    def rod(a, b, size, dom, part, step=44, band=0):
+        a, b = np.array(a, float), np.array(b, float)
+        L = np.linalg.norm(b - a)
+        d = (b - a) / L
+        k = max(1, round(L / step))
+        n = Z if abs(d[2]) < 0.8 else UP
+        for i in range(k):
+            fill(w, a + d * L * (i + 0.5) / k, n, d, (size, size, L / k * 0.92), W.BLUE if band and i % band == band - 1 else dom, part, 446, 1130)
+
+    def disc(c, n, R, dom, part, s=46, th=11, col=None):
+        n = W.unit(np.array(n, float))
+        a, b = W.tangent_pair(n)
+        m = max(1, round(R / s))
+        for h in range(m + 1):
+            rr = R * h / m
+            k = max(1, round(math.tau * rr / s))
+            for i in range(k):
+                v = a * math.cos(math.tau * i / k) + b * math.sin(math.tau * i / k)
+                fill(w, c + v * rr, n, np.cross(n, v) if h else a, (s * 0.92, th, math.tau * rr / k * 0.92 if h else s), col(h / m) if col else dom, part, 446, 1130)
+    for q in W.fibonacci(520):                                               # he has not had a comb near it for a year
+        if q[2] < -0.42 and q[1] < 0.52: continue
+        if q[1] < -0.62: continue
+        L = int(4 + 5.5 * ((q[0] * 7.3 + q[1] * 5.1 + q[2] * 3.7) % 1) + 2.5 * max(0, q[1])); d = W.unit(q + P(0.25 * math.sin(5 * q[1]), 0.18 - 0.35 * max(0, -q[1]), 0.2 * math.sin(6 * q[0]))); t1 = W.tangent_pair(d)[0]
+        if hash((round(q[0] * 97), round(q[1] * 89))) % 3 == 0: L = min(L, 2)
+        for m in range(L):
+            t = m / L; p = q * 480 + d * 62 * m + t1 * 26 * math.sin(2.4 * t + 5 * q[0]) - UP * 26 * t * t * (1 - q[1]); fill(w, p, t1, d + t1 * 0.4 * math.cos(2.4 * t + 5 * q[0]), (28 * (1 - 0.5 * t), 13, 60), W.BLUE if m == L - 1 and L > 4 else HAIR, "he has not had a comb near it for a year", 446, 1130)
+    for i in range(34): a = math.tau * i / 34; v = P(math.cos(a) * 0.9, math.sin(a) * 0.92, 0); fill(w, v * 500 - Z * 210, -Z + v * 0.7, P(-v[1], v[0], 0), (62, 46, 88), W.BLUE if i % 4 == 0 else INK, "look at him", 446, 1130)
+    for e in (-1, 1):                                                        # look at him
+        ey = P(e * 150, 90, -480); [fill(w, ey + P(math.cos(b) * 50, math.sin(b) * 34, 0), -Z, P(-math.sin(b), math.cos(b), 0), (17, 22, 32), INK, "look at him", 446, 1130) for b in [math.tau * j / 9 for j in range(9)]]; ball(ey, 17, INK, "look at him", 13, 13)
+        for i in range(4): fill(w, ey + P(e * (-46 + 32 * i), 84 + 10 * i - 5 * i * i, 0), -Z, X, (30, 18, 18), HAIR, "look at him", 446, 1130)
+    for i in range(13): a = -math.pi * (0.10 + 0.80 * i / 12); fill(w, P(math.cos(a) * 170, -90 + math.sin(a) * 92, -470), -Z, P(-math.sin(a), math.cos(a), 0), (21, 24, 40), INK, "he is really pleased with it", 446, 1130)
+    for m in range(9):                                                       # and he is standing on a box
+        r = 132 + 25 * m; y = -506 - 40 * m; n = round(math.tau * r / 56)
+        for i in range(n): a = math.tau * (i + 0.5 * (m % 2)) / n; v = P(math.cos(a), 0, math.sin(a) * 0.72); fill(w, v * r + UP * y, v + UP * 0.35, UP - v * 0.35, (math.tau * r / n * 0.96, 32, 46), W.BLUE if m in (0, 8) or v[2] < -0.68 and m % 2 else TUNIC, "he has got his arms out", 446, 1130)
+    for e in (-1, 1):                                                        # he has got his arms out
+        tube(w, [P(e * 170, -560, -20), P(e * 420, -590, -120), P(e * 620, -500, -250)], [78, 70, 62], TUNIC, "he has got his arms out", 12, 48, lambda t, k: W.BLUE if t > 0.9 or k % 7 == 0 else TUNIC)
+        hc = P(e * 690, -470, -300); ball(hc, (66, 50, 58), W.BLUE, "he has got his arms out", 34, 14)
+        for j in range(5):                                                   # and he has not had his nails cut either
+            a = (0.62 - 0.36 * j) * 1.0; d = W.unit(P(e * math.cos(a), math.sin(a), -0.10 * j)); b = hc + d * 60; tube(w, [b, b + d * 80], [22, 18], W.BLUE, "and he has not had his nails cut either", 7, 38)
+            q = b + d * 84; g = d
+            for m in range(8 + (j % 2)): g = W.unit(g + P(0, 0.17 * (1 if j < 3 else -1) * math.sin(0.5 * m), -0.03)); q = q + g * 42; fill(w, q, -Z + UP * 0.2, g, (28 - 2.4 * m, 15, 41), W.BLUE if m == 0 else INK, "and he has not had his nails cut either", 446, 1130) if np.linalg.norm(q) < 1108 else None
+        tube(w, [P(e * 90, -850, -10), P(e * 100, -920, -20)], [52, 46], INK, "he has got his arms out", 9, 44); ball(P(e * 112, -940, -70), (50, 26, 84), INK, "he has got his arms out", 28, 13, keep=lambda q: q[1] > -0.4)
+    for m in range(2):
+        for i in range(-4, 5):
+            for g in (-1, 1): fill(w, P(62 * i, -985 - 46 * m, 190 * g), Z * g, UP, (59, 20, 44), W.BLUE if (i + m) % 3 == 0 else HAIR if m else INK, "he is standing on a box", 446, 1130); fill(w, P(270 * g, -985 - 46 * m, 46 * i), X * g, UP, (44, 20, 44), W.BLUE if (i + m) % 3 == 0 else HAIR if m else INK, "he is standing on a box", 446, 1130)
+    for i in range(-4, 5):
+        for k in range(-3, 4): fill(w, P(62 * i, -966, 58 * k), UP, X, (56, 40, 58), TUNIC if (i + k) % 2 else W.BLUE, "he is standing on a box", 446, 1130)
+    rb = P(-560, 640, -480); rb = rb * min(1, 960 / np.linalg.norm(rb))      # one went out in a storm with an umbrella and he went up
+    man(w, rb - UP * 190, W.unit(P(0.3, 1, 0)), W.unit(P(0.6, 0, -1)), TUNIC, 1.15, ((1.5, 0.8), (1.2, 1.0)), 0.3, hat=None, part="one who went out in a storm with an umbrella"); ax = W.unit(P(0.25, 1, -0.1)); rod(rb + UP * 0, rb + ax * 130, 13, W.BLUE, "one who went out in a storm with an umbrella", 40)
+    u1, u2 = W.tangent_pair(ax)
+    for m in range(4):
+        r = 24 + 40 * m; n = 8 if m < 1 else 16
+        for i in range(n): b = math.tau * i / n; v = u1 * math.cos(b) + u2 * math.sin(b); fill(w, rb + ax * (150 - 6 * m * m) + v * r, ax + v * 0.2 * m, v, (math.tau * r / n * 0.96, 13, 42), W.BLUE if m == 3 and i % 2 else TUNIC if (i // 2) % 2 else INK, "one who went out in a storm with an umbrella", 446, 1130)
+    ct = P(520, -800, -470)                                                  # and he takes the whole table cloth with him
+    for i in range(-3, 4):
+        for k in range(-2, 3): dr = 0 if i > -2 else 30 * (abs(i) - 1) ** 2; fill(w, ct + P(50 * i, 80 - dr, 50 * k), UP - X * 0.5 * (dr > 0), X, (48, 14, 48), W.BLUE if (i + k) % 2 else HAIR, "he takes the whole table cloth with him", 446, 1130)
+    for i in range(4): ball(ct + P(-210 + 40 * i, 90 + 40 * i, -90 + 50 * i), (28, 20, 28), TUNIC if i % 2 else INK, "he takes the whole table cloth with him", 17, 13)
+    man(w, ct + P(-250, -60, -40), W.unit(P(-0.7, 0.7, 0)), W.unit(P(0.7, 0.7, 0)), INK, 1.05, ((0.4, 1.4), (0.4, 1.4)), 0.5, hat=None, part="he takes the whole table cloth with him")
+    sp = P(-460, -740, -400)                                                 # there is a boy who will not eat his soup
+    for m in range(4): r = 62 + 26 * math.sin(m * 0.9); [fill(w, sp + P(math.cos(b), 0, math.sin(b)) * r + UP * 34 * m, P(math.cos(b), 0, math.sin(b)), UP, (math.tau * r / 13 * 0.95, 14, 32), W.BLUE if m == 1 else HAIR, "a boy who will not eat his soup", 446, 1130) for b in [math.tau * j / 13 for j in range(13)]]
+    for j in range(4): man(w, sp + P(150 - 100 * j, -30, -130), UP, -Z, TUNIC if j % 2 else INK, 0.95 - 0.12 * j, ((0.4, 0.4), (0.4, 0.4)), 0.02, hat=None, part="a boy who will not eat his soup")
+    for i, d in enumerate(W.fibonacci(28)):
+        w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
+    land.first(w, "look at him", "he is really pleased with it", "and he has not had his nails cut either", "one who went out in a storm with an umbrella", "he takes the whole table cloth with him", "a boy who will not eat his soup", "he has got his arms out", "he is standing on a box", "limb", "he has not had a comb near it for a year")
+    room.open_starts(w)
+
+
+def eye(p, q, fov=92, up=UP):
+    return {"pos": np.asarray(p, float).round(1).tolist(), "target": np.asarray(q, float).round(1).tolist(), "fov": fov, "up": np.asarray(up, float).round(4).tolist()}
+
+
+SHOTS = {
+    "whole": eye([-20, 60, -1168], [0, -20, 0], 124),
+    "nails": eye([980, -160, -900], [440, -360, -200], 82),
+    "robert": eye([-760, 700, -960], [-240, 380, -100], 84),
+    "soup": eye([-240, -560, -1280], [-60, -620, -200], 84),
+}
+PARTS = {"nucleus": "Posy", "membrane": "Brollies", "cytoplasm": ("Pencil", "even"), "sky": "Marbling"}
+FLORA = [
+    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
+    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+]
+FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
+    ("Kitten", "Mass", 3), ("Moth", "Space", 4), ("Bee", "Mass", 2), ("Lantern", "Charge", 3))]
+HIVES = []

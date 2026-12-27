@@ -371,7 +371,7 @@ SHOTS = {
     "yard": look(spot(3.0, 0.62) * (R + 260), UP * (R + 130) + F * 60, 104, UP),
     "far": look(-F * 760 + S * 760 + UP * 660, UP * 280, 104, UP),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Skimountain", "cytoplasm": ("Snowflake", "layers"), "sky": "Sierra"}
+PARTS = {"nucleus": "Armillary", "membrane": "Skimountain", "cytoplasm": ("Airlift", "layers"), "sky": "Sierra"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

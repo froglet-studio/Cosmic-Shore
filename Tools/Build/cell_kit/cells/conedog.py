@@ -17,7 +17,7 @@ SEED = 1453
 NAME = "He Has Had a Little Operation"
 DESCRIPTION = "He doesn't want to talk about it. He went in on Tuesday, he quite likes it there, they've got a jar, and he had a sleep, and he woke up in this. There's no edges any more. There's just what's straight in front. He's walked into the door, both sides of it, and the table, and the backs of your knees, and he's stood for ten minutes facing into a corner because he couldn't see how you'd get out. When he drinks he puts it down round the bowl like a lid. Everything's very loud. He can hear a biscuit in it from upstairs. It's for ten days, so that he won't lick, and he's got an itch now, it's exactly there, and he can't get at any of himself. He's looking at you. You did this."
 SUBJECT = "A dog in a cone collar (Elizabethan collar) after the vet."
-PARTS = {"nucleus": "Pumice", "membrane": "Lampions", "cytoplasm": ("Paw", "even"), "sky": "Winterroom"}
+PARTS = {"nucleus": "Knittingball", "membrane": "Lampions", "cytoplasm": ("Paw", "even"), "sky": "Winterroom"}
 ORIGIN = {
     "maker": "living dogs who have been to the vet",
     "today": "a dog that can only see forwards",

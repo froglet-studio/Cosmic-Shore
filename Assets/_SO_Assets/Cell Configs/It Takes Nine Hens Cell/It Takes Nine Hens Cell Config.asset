@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Takes Nine Hens Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Takes Nine Hens
+  Description: The core is the sun, and he does not like mornings either. He is kept in the barn overnight, on a sledge. It takes nine hens to get him up. They have a winch and a good rope, and they do it by the clock, a tooth at a time, and they are out of breath by breakfast. The cockerel stands on the roof and shouts. All of the paintings are of the cockerel. Today he has got a cold, and he has lost his voice, and there is a flannel round his neck. He has been told to sit on the bucket and not to talk. The oldest hen has said that she will do the shouting, if it is only shouting. She has not got any notes. She has cleared her throat and she has said, well, come on, then, and he has opened one eye.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 435fee683185892a3591d2f12cfc88b3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e0a3b7820d20e0cf2b8e77f4cc5e30d6, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 24870ddf215c0f9dc5ed77353980e06b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7b04d84dd8f69206d587bc88b70da34c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 69496200
+    RestlessExitVolume: 69493000
+    FrenzyEnterVolume: 69550600
+    FrenzyExitVolume: 69541000

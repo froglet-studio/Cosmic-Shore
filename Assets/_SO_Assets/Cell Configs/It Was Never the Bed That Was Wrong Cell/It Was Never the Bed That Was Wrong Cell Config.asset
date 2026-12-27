@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Never the Bed That Was Wrong Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Never the Bed That Was Wrong
+  Description: There was a man who had a house on the road and he was ever so friendly. He said, come in, you look tired, I have got a bed and it is a magic one. It is the right size for everybody. And they were so pleased. And then they got in. And if you were too short then he got a hammer out and he made you longer, and if you were too long then he got the saw. So it was true! It was the right size for everybody afterwards. And nobody ever told, because nobody ever came back down the road. And he had really got two beds, and he had a look at you coming up the hill, and he picked the wrong one. So you could not even win if you were the right size. And then one came who had been doing all of the robbers one at a time, he was working his way along. And he said, that is clever, how does it work, show me. And he did show him. And I had a coat for school that was for a boy who was nine, and I was six, and my nan said that I would grow into it. And there is a girl in our class who has to sit on her hands because she writes with the wrong one. And I told my teacher about the bed. And she went a bit quiet. And then she said, you can get up now if you want to, Rosie, and use whichever one you like.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3163109f674d45b6516b857a1cfa3dc3, type: 3}
+  Sky: {fileID: 2100000, guid: 44e12caf6a37434f084d17d205df5ab3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 70ac7b5e1c80f86136398ca6d469e501, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b63eb3c59787253976578d2a1d4fc9b2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 54839200
+    RestlessExitVolume: 54836000
+    FrenzyEnterVolume: 54885600
+    FrenzyExitVolume: 54876000

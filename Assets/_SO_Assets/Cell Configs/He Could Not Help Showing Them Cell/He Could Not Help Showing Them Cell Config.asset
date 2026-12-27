@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Could Not Help Showing Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Could Not Help Showing Them
+  Description: The king was looking for him everywhere. He was the cleverest man there was, and he had made the king a maze, and then he had flown out of the window, and nobody knew where he had got to. So the king went round all of the other kings, and he took a shell with him. It was one of the curly ones. And he said, I will give a great big prize to anybody who can put a thread right the way through that. In at the bottom and out at the top. And everybody had a go, and they poked it, and it went round one corner and it stopped. And he got to an island, and the king there said, leave it with me. And he went upstairs, and there was an old man up there who was not supposed to be there. And the old man looked at it for a bit. And he made a tiny hole at the top, and he put some honey on it. And he got an ant, and he tied the thread on the ant. And in it went. And in the morning the king took it back, all threaded. And the other king said, right. Where is he.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 94105d937d422672968fe9651cf0c49c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c219e3f125a29b28269a8c137290def1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3213cb67325897ff42168a229ba02e6d, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9a35432658430471a48c7fcb0803a5df, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5abf880260aef2142193d210647ac41c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 40698200
+    RestlessExitVolume: 40695000
+    FrenzyEnterVolume: 40744600
+    FrenzyExitVolume: 40735000
