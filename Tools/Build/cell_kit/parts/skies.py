@@ -481,6 +481,18 @@ SKIES.update({
     "Wolves": {**OUT, "_StandKind": 93.0, "_StandCount": 8, "_StandTall": 0.56, "_StandWarm": 0.1, "_StandLamps": 1.0, "_StandFull": 0.9},
     "Treehouses": {**OUT, "_StandKind": 94.0, "_StandCount": 8, "_StandTall": 0.74, "_StandWarm": 0.9, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Highwheelers": {**OUT, "_StandKind": 95.0, "_StandCount": 8, "_StandTall": 0.60, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Peacocks": {**OUT, "_StandKind": 96.0, "_StandCount": 7, "_StandTall": 0.62, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Nutgatherers": {**OUT, "_StandKind": 97.0, "_StandCount": 8, "_StandTall": 0.56, "_StandWarm": 0.9, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Harpists": {**OUT, "_StandKind": 98.0, "_StandCount": 7, "_StandTall": 0.60, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Merrygorounds": {**OUT, "_StandKind": 99.0, "_StandCount": 6, "_StandTall": 0.66, "_StandWarm": 0.9, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Moonwalkers": {**OUT, "_StandKind": 100.0, "_StandCount": 7, "_StandTall": 0.60, "_StandWarm": 0.2, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Mermaids": {**OUT, "_StandKind": 101.0, "_StandCount": 6, "_StandTall": 0.56, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 0.7, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Walkinghouses": {**OUT, "_StandKind": 102.0, "_StandCount": 7, "_StandTall": 0.70, "_StandWarm": 1.0, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Jugglers": {**OUT, "_StandKind": 103.0, "_StandCount": 8, "_StandTall": 0.66, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Lamplighters": {**OUT, "_StandKind": 104.0, "_StandCount": 8, "_StandTall": 0.70, "_StandWarm": 0.9, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Gondolas": {**OUT, "_StandKind": 105.0, "_StandCount": 6, "_StandTall": 0.56, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 0.7, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
 })
 
 

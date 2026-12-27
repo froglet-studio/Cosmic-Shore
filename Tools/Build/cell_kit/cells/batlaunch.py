@@ -17,7 +17,7 @@ SEED = 1600
 NAME = "It Had Found Somewhere to Hang On"
 DESCRIPTION = "It's got a bad wing. You can see from how it's holding it. So it wants something nice and big to get hold of, that isn't going anywhere. And there's a tank. It's a hundred and fifty foot, it's lovely and rough, it's cold on one side and it's out of the wind. And it gets hold of it and it shuts its eyes. Well, there's eleven million people watching. There's a man in a white shirt with a headset, and he says, there's a bat on it. And they say, it'll go when it gets warm. So they do the numbers. And it doesn't go. Everybody's looking at the bottom, there's all the fire, there's the noise, you can feel it in your teeth nine miles off, and there's one camera on the side of it, and there it is. It's still got hold. It goes up past the tower, it's got its feet in and its ears flat, it never let go. There were seven people on that who'd trained for years, and there was one that hadn't."
 SUBJECT = "Free-tailed bat with a broken wing clinging to the space shuttle Discovery's external tank at launch in March 2009, boosters."
-PARTS = {"nucleus": "Turbine", "membrane": "Airport", "cytoplasm": ("Spark", "streams"), "sky": "Beacon"}
+PARTS = {"nucleus": "Turbine", "membrane": "Airport", "cytoplasm": ("Spark", "streams"), "sky": "Moonwalkers"}
 ORIGIN = {
     "maker": "a living bat, and something very big that was about to leave",
     "today": "somebody in a white shirt with a headset",
