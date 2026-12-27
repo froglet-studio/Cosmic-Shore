@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Do Not Get in Front of Grandmother, The Mice Have Been Trying Since 1690, The Wind Is No Help Either, It Has Not Come Down So Far, We Think the Car Is Under Here, Do Not Drop the Spoon (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Get in Front of Grandmother, The Mice Have Been Trying Since 1690, The Wind Is No Help Either, It Has Not Come Down So Far, We Think the Car Is Under Here, Do Not Drop the Spoon". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Get in Front of Grandmother**: Fly low along the edge where the long grass stops, behind the slanting line, and over the stripes to the hut with the breakfast in it
+2. **The Mice Have Been Trying Since 1690**: Fly under the floors between the legs, up past the slits where the corn shows, and round by the mice, who are having a meeting
+3. **The Wind Is No Help Either**: Fly along the rope over all their backs, round the bow, and up between the masts
+4. **It Has Not Come Down So Far**: Fly along the street under the rock between the white house fronts, past the people having lunch, and up over the top, where there is an olive grove and a goat
+5. **We Think the Car Is Under Here**: Fly over the smooth white tops and round the chimneys, down a hole, and along the tunnels from door to door
+6. **Do Not Drop the Spoon**: Fly along under the balconies looking up between the beams, out across the gorge by the bridge, and down to the river
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Everybody Has Gone to the Left-Hand Side, He Did Not Own a Ruler, How Does He Get It to a Point, They Clap Hands All Day, Nobody Is Allowed in There, Not Even the Man, Now Blow It Out and Do It Again (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Everybody Has Gone to the Left-Hand Side, He Did Not Own a Ruler, How Does He Get It to a Point, They Clap Hands All Day, Nobody Is Allowed in There, Not Even the Man, Now Blow It Out and Do It Again". Never run in Unity. Toy Box, Cell Selector.

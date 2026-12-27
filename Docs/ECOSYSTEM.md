@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Do Not Get in Front of Grandmother, The Mice Have Been Trying Since 1690, The Wind Is No Help Either, It Has Not Come Down So Far, We Think the Car Is Under Here, Do Not Drop the Spoon** (2026-12-25), six cells:
+
+- **Do Not Get in Front of Grandmother**: A mountain meadow very early in the morning, and twelve people cutting it with scythes in a slanting line, with twelve neat stripes of hay behind them. Grandmother is in the front
+- **The Mice Have Been Trying Since 1690**: A bare rock by the sea under a castle, covered in corn stores that look like very small chapels. Each one stands on stone legs with a flat stone hat on every leg, and the steps stop one short
+- **The Wind Is No Help Either**: Eighty people on one rope, leaning so far over that they are nearly on their faces, pulling a ship up a river the wrong way. The ship coming down has its sails up and is not even trying
+- **It Has Not Come Down So Far**: A street under one enormous rock, which is the roof of all the houses. People are having lunch and looking up, and everybody who has just arrived walks with a bit of a stoop
+- **We Think the Car Is Under Here**: A town after it has snowed for three days, with only the chimneys and the tops of the roofs sticking out. There are tunnels under the snow from every door to every other door, with people in them looking for milk
+- **Do Not Drop the Spoon**: A town on both edges of a gorge, with its last row of houses half on the edge and half on nothing. The kitchens stick out over the river on thin beams, and somebody is hanging out the washing without holding on
+
 **Everybody Has Gone to the Left-Hand Side, He Did Not Own a Ruler, How Does He Get It to a Point, They Clap Hands All Day, Nobody Is Allowed in There, Not Even the Man, Now Blow It Out and Do It Again** (2026-12-25), six cells:
 
 - **Everybody Has Gone to the Left-Hand Side**: A railway that crosses a glen on twenty-one tall thin arches, bent like a horseshoe, with a steam train on it. Everybody is leaning out to look at the engine, and a stag down below does not look up
