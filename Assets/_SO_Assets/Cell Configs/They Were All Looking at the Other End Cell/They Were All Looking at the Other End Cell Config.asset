@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were All Looking at the Other End Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were All Looking at the Other End
+  Description: His mum had been having him for eleven months. And there was a party, and it was in a field, and there was a lot to eat, and she had sixteen big barrels of it. And his dad said, I should not have any more of that. And she did. And then she had a funny feeling, and she had to go and lie down under a tree. And everybody came to help. And there was an old lady, and she gave her something, and it was so strong that everything shut. So he could not get out. So he had a look round. And he went up. And he went past her heart, and he climbed over her shoulder, and he got to where it goes two ways, and he went left. And he came out of her ear. And he did not cry like the other ones do. He shouted, and it was, drink, drink, drink. And you could hear him in the next country. And he was enormous. And they had to get him some milk, and it took seventeen thousand nine hundred and thirteen cows. And his dad said, what a big throat you have got. And that was his name.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3705914d53e1e5c944daa6f867221051, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a71410860a5743ed33e58fa6ae703613, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 904e11b4eddf523906362c864caedfe9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c53432401f6c89044dba3b60c01b0188, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fd3e66383d377c23f8f841f06620dd27, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 13700
+    FrenzyExit: 13100
+    RestlessEnterVolume: 70657200
+    RestlessExitVolume: 70654000
+    FrenzyEnterVolume: 70704600
+    FrenzyExitVolume: 70695000
