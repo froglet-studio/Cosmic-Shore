@@ -254,3 +254,11 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **A soft or lumpy thing needs its lobes in the outline.** Popcorn was a plain ball until it got round lumps that stand out past the edge.
 - **Leather, quilts and padding** read as squares turned by 45 degrees with a button at each corner. Upright squares read as tiles.
 - **Letters and figures are seen from the front, and +x is on the left of the screen.** Lay a figure four or a Z out on paper as the pilot sees it, then change the sign of every x.
+
+## Eighteen more small habits (2026-12-27, batches 501 to 510)
+
+- **A figure or a letter on the core is a block of small squares, five rows by three, each about a tenth of the core's radius.** Seven long strokes with gaps can be read offline and break up in the flight. Gold on violet reads best.
+- **Blue on violet is one colour from a distance.** Every mark that has to be read goes gold on violet, violet on gold, or gold on blue. A roll of blanket striped blue and violet was a plain ball until it was gold with one violet line.
+- **Look at every flight again beside its offline picture**, not only at the flight: a mark that has broken up is only seen in the pair.
+- **The last search reads the first answer as a story, not as a score.** A gymnasium in January with coats on the bicycles and a room at the top of the stairs where nobody remembers were both there already, at 0.27 and 0.34, in cells with quite other names. Two flown caves went. Search for the place and the time of year as well as for the joke.
+- **When a word in the story names an animal (he sounds like a mouse), put that animal on the core.** It says the joke before anybody reads it.
