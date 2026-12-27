@@ -157,6 +157,16 @@ reached, five species released from the Spawn Matrix). Not opened in Unity.
 6. Two players: the host releases a creature that the cell does not list; the guest should see the same one.
 7. Codex > Life: every species is still listed, with its description.
 
+## 🔴 126 creatures with solid bodies (`claude/solid-creatures-109`, 2026-12-27, Garrett) — SIX SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY
+
+A creature's limbs are thinner than a pixel from a normal distance, so open outlines came apart in play. These bodies now have a web between their outlines. No prism moved or changed size. Seen in Amoebius: Bear, Vanessa, Lynx, Goliathus, Portunus, Vanellus (Time forms).
+
+1. Toy Box > Spawn Matrix > Fauna: release a Bear, a Vanessa (butterfly), a Goliathus (beetle), a Portunus (crab) and a Lynx. From about 200 units each reads as one solid animal.
+2. Look at the same five in all four elements. The webs move with the limbs and never tear or flip.
+3. Fly close along a wing: the web is see-through, and the markings show as brighter areas.
+4. Release about twenty of one of them. Frame time should be close to twenty of a creature that did not change (the webs cover more of the screen than bare limbs did).
+5. Kill one: the body withers as before and the crystal is free to take.
+
 ## 🔴 Nuclei with working parts (`claude/cell-parts-5`, 2026-12-25, Garrett) — FILMED IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 - [ ] Toy Box, Cell Selector: The Smallest Motor (wheels in mesh, turning), Clockwork (rings swinging inside rings), the windmills cell (a turbine), Puzzle Ball (inner balls rolling), Honesty (the inner ribbon of a peel winding).
