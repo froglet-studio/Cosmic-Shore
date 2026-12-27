@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Throw When She Tells You Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Throw When She Tells You
+  Description: There's a place in Brazil and the men go out in the water with a net, up to their middles, and they stand in a line. And they can't see anything, it's like tea. And they wait. And there's dolphins, and they know them all, they've got names. And the dolphin's gone out and she's fetched the fish. She's brought them in towards the men, there's hundreds of them. And she's stopped, and she's looked at them, and she's smacked her tail. And that's it. That's now. And they've all thrown. And the fish that get missed turn round, and she's sat there. She's had her share. And they've done it a hundred and fifty years, it was their grandads. And there's a young one there, he's new, and he's thrown it when he thought. And there was nothing in it. And she's looked at him. And his uncle said, you weren't asked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 92f1f71a1ab32dfd8e0ddaa85d3b21ad, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0d16e7e04dfd79636ad7057e133511e2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e94b73e56dde87c7d0524b740959709e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 50010200
+    RestlessExitVolume: 50007000
+    FrenzyEnterVolume: 50058600
+    FrenzyExitVolume: 50049000
