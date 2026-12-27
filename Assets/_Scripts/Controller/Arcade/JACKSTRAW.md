@@ -225,7 +225,11 @@ unit).** 300 s matches, seeds 1-3; the shipped level first (its seed swing is th
 candidate below shipped on seed 1 is dropped. A winner must then confirm on seeds 101-103 against shipped.
 
 <!-- jackstraw-campaign:begin -->
-(no unit finished yet)
+Legendary, 300 s matches (or to the target), one match a rung, strikes a seat a minute; petals = petals taken a seat a minute, mean of the rungs.
+
+| Candidate | Seed | I1 | I2 | I3 | I4 | mean | composite | petals | ended | note |
+|---|---|---|---|---|---|---|---|---|---|---|
+| shipped | 1 | 1.46 | 0.35 | 0.55 | 0.45 | 0.70 | 0.876 | 0.28 | 1 of 4 |  |
 <!-- jackstraw-campaign:end -->
 
 **To continue** (with the three `DOTNET_` variables above on a 16 GB machine, one worker; or more workers on a bigger one):
