@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were All Holding Hands Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were All Holding Hands
+  Description: There was an old man and an old woman and they did not have any children, so they made one out of snow. And it opened its eyes. And she was a girl, and she had blue buttons, and she was ever so good at sewing. And she would not sit near the stove. And she said, no, I am alright here. And then it was the spring, and everybody was happy, and she was not. She went and sat down the well. When it hailed she was pleased, and she was running about in it. And then it was the longest day, and all of the girls came for her, and they said, come on. And they had flowers on their heads. And there was a big fire, and it was what you did, you all held hands and you jumped over it. And they said, are you coming, and she said yes. And they went one after the other, and they were screaming and laughing. And the one in front of her heard a noise behind, and it was a small noise, it went like a kettle. And she looked round. And she still had her hand out. And her hand was wet. And they looked behind the trees, and they shouted, and they thought that it was a joke. And there was one little cloud, and it was going up. And there were two blue buttons, and they were very hot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 896f3a11ba7b8757042d2efbe864881e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fc6ed4dae8b91c53a15747f22b3aecdf, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 56a22c7894a266c5d660dd331a30008e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4f102fafda54b0a2d6894285c262fb56, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 46362200
+    RestlessExitVolume: 46359000
+    FrenzyEnterVolume: 46408600
+    FrenzyExitVolume: 46399000
