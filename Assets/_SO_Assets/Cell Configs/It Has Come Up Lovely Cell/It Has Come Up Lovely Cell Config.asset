@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Come Up Lovely Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Come Up Lovely
+  Description: The core is the wall. She has done half. It is Bernadette's first day. They gave her the key, and an overall, and they said that it was the office and the toilets and the cave. She did the office. She did the toilets, and you could have eaten your dinner off them. And then she put the light on in here, and oh, she said. Well, you should have seen it. It was all over. It was all up the walls, it was even on the ceiling. It was horses, mostly. She has got four of her own, so she knows what she is looking at. You want a drop of vinegar in warm water, and you start at the top. It has been on there a good while. It did not want to come. But she has got a good arm, and she has had the radio on, and she has done all of the horses, and two of the deer, and she is just about to start on the big cow. The director will be here at nine. She has left him a note about the children.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 679cd0c02455a89d1edc883c2a17fcf1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 63826287f57c1d3e97f3e5cc3e951556, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 59a3e3a3dcf00a7f77fcbefd300feed9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 221679200
+    RestlessExitVolume: 221676000
+    FrenzyEnterVolume: 221741600
+    FrenzyExitVolume: 221732000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Nine Sets of Keys and a Duke Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Nine Sets of Keys and a Duke
+  Description: The core is the cover of the drain, from underneath, with the daylight coming through. Mr Lomax has dropped his car keys down it. He heard them go. He has got his cheek on the road and his arm through the bars, all the way to the shoulder, and he has got a magnet on a piece of string. He has been at it since ten. He has had a set of keys. They were not his. He has had eight more sets, and a spoon, and a very good trumpet. Everything that anybody has ever dropped in this street is down here, and somebody has put it all on shelves. It is in order of when. And then he had a bite. It was heavy. He pulled, and a voice said, do you mind, that is my chain. It is a duke. He dropped a ring in 1840 and he came down after it, and he found it the same afternoon, and he looked round, and he thought, well, this is rather nice. He has got a chair and a carpet. He says are they small keys, with a rabbit on. He has got them here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 06a3704c41c27f9ca887f555c38757ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed65fe447e5787153c44bc8b8399350d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 74e25ae882c4f4ff7753180b921c33a8, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d51ede6a9effca7d0de4a984fba0a5f3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4945a4a08f1e6082527794342c5772dc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 22700
+    FrenzyExit: 22100
+    RestlessEnterVolume: 160225200
+    RestlessExitVolume: 160222000
+    FrenzyEnterVolume: 160278600
+    FrenzyExitVolume: 160269000

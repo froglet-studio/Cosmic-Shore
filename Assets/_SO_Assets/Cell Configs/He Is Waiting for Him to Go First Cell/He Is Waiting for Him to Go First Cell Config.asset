@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Waiting for Him to Go First Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Waiting for Him to Go First
+  Description: The core is the sign. It says this way. There is only room for one at a time here. And Mr Ellery came round the corner, and there was a gentleman there already, on the other side, a tall one, in a grey coat. So Mr Ellery stood back. He said, after you. The gentleman did not come. He is a very nice sort of a person, you could see that, he was not going to push. So Mr Ellery took his hat off, and he said, no, no, please. That was at ten to eleven. He has said that there is no hurry at all. He has said that they could be here all day. He did a small laugh, and the gentleman did not laugh, and he hopes that he has not upset him. There are sixty people behind now. They go right the way back round both of the lakes. They can all see. It has gone along the queue in a whisper. But he is being so nice about it, and his ears have gone pink, and nobody has got the heart. He is a stalagmite. He is a hundred thousand years old. He would have gone first, if he had known.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 759dbb9fa9dbb570515e59db9564384b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a16cdd5ea2a9404fcdbda8b6aaa4510c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 20600
+    FrenzyExit: 20000
+    RestlessEnterVolume: 78028200
+    RestlessExitVolume: 78025000
+    FrenzyEnterVolume: 78082600
+    FrenzyExitVolume: 78073000

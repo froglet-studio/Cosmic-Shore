@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Run Out of Blue Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Run Out of Blue
+  Description: The core is his thumb. He is drawing the map of it. It is the biggest lake there is with a roof on. It has not got an edge, or it has got one edge, and that is the one that he started from. He has gone up and down it in a small boat since April, with a lamp and a very big piece of paper, and he does a bit, and he colours it in. And this morning he was coming up to a beach, and he was pleased, and he went to do the last corner. And there was no more blue. It was just the paper off the outside. He has looked in all of his pockets. He has got a brown, and he has got a red, and there is a sort of a pink that he has never used. He has tried it. It does not look like water, it looks like ham. So he has done the rest of it with a word. He has written wet on it. He has done it four thousand times, quite small, in rows. It looks very well. There is a fish who has been reading it upside down, and says that there is a mistake.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c1d62647309a68f5a3c352db4a68a12, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7d95ece97453c5f49ebcc62c5bbffb97, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3a339c577dcd4d2ac54fc3df3579887c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 108624200
+    RestlessExitVolume: 108621000
+    FrenzyEnterVolume: 108678600
+    FrenzyExitVolume: 108669000
