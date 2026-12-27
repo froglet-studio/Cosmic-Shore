@@ -16815,6 +16815,21 @@ And ten more, from a dog on a surfboard to a marmot on watch:
 
 They ask for a board to stand on, a turn on the swing, a train that whistles four times, and somebody to look out while the others lie down.
 
+And ten more, from quail asleep in a ring to a partridge in a pear tree:
+
+- **Everybody Take a Direction**: quail asleep in a ring round the core, with their tails together and their heads out.
+- **It Could Do This All Day**: a gazelle bouncing over the core on four straight legs, while a cheetah looks the other way.
+- **It Is a Snake, and That Is That**: a wryneck's neck coming out of a hole in a tree and going right round the core.
+- **She Gets Off at the Trough**: a pig standing over the core with a chicken on its back.
+- **It Is Not Speaking to Anybody**: an owl that's had a bath, in a towel wound round the core.
+- **He Has Been Told About the Sun**: a uakari's bald red face, with the core for a nose.
+- **There Is a Whole Field Either Side of It**: a pheasant running round a lane in front of three cars, with the core in the middle.
+- **One of Them Has Got to Stay Up**: jackdaws round the top of a chimney, dropping sticks down it past the core.
+- **You Go and Tell It**: a carthorse asleep on its feet over the core, with one hoof tipped up.
+- **It Has Never Been Up a Tree in Its Life**: a partridge on top of a pear tree, with the core in the fork of it.
+
+They ask for a gap in the ring, a towel by the boiler, a gate that's open, and one stick that goes across and stays there.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
