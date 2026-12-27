@@ -310,7 +310,7 @@ Confetti, Dart (a paper plane), Star, Note (a quaver), Button, Whelk, Bee, Spark
 Bubbles, Rain (a handful of long threads), Jelly (a small jellyfish), Tadpole, Rod (a microbe and its whips), Gull,
 Butterfly, Key, Coin, Spoon, Bolt, Boat (a folded paper boat), Diatom, Needles (pine), Krill, Salt (three cubes), Sherd (a piece of a pot), Bone,
 Shaving (a curl of wood), Copepod, Acorn, Sprig (the end of a fern),
-Fly, Eggshell, Tooth, Fishbone, Toadcap, Ladybird, Dragonfly, Trio (a water molecule), Umbrella, Envelope, Balloon, Teacup, Paw (a print), Scallop, Duckling, Gingerbread, Mitten, Brick, Pawn, Cherries, Pip, Amphora, Candle, Seahorse, Sock, Emmet (an ant), Tumbleweed, Pumpkin, Snowman, Moth, Ghost, Bulb (a light bulb), Froglet, Cog, Chilli, Die, Phage, Antibody, Corpuscle (a red blood cell), Skyrocket, Pencil, Mouse, Bat, Peg, Nail, Fishhook, Shoe (a horseshoe), Cork, Arrow, Quill, Popcorn, Clover, Rose, Shuttlecock, Carrot, Lantern, Firefly, Ticket, and `Dust` for the shared one.
+Fly, Eggshell, Tooth, Fishbone, Toadcap, Ladybird, Dragonfly, Trio (a water molecule), Umbrella, Envelope, Balloon, Teacup, Paw (a print), Scallop, Duckling, Gingerbread, Mitten, Brick, Pawn, Cherries, Pip, Amphora, Candle, Seahorse, Sock, Emmet (an ant), Tumbleweed, Pumpkin, Snowman, Moth, Ghost, Bulb (a light bulb), Froglet, Cog, Chilli, Die, Phage, Antibody, Corpuscle (a red blood cell), Skyrocket, Pencil, Mouse, Bat, Peg, Nail, Fishhook, Shoe (a horseshoe), Cork, Arrow, Quill, Popcorn, Clover, Rose, Shuttlecock, Carrot, Lantern, Firefly, Ticket, Icicle, Iceskate, Bauble, Handbell, Welly, Bucket, Anchor, Lilypad, Lifebelt, Bowler, Saturn, Crown, Bugle, Screw, Spanner, Mallet, Match, Ammonite, Trilobite, Barley, Toast, Apple, Banana, Heart, Thunderbolt, Specs, Bottle, Sandglass, Fork, Comet, and `Dust` for the shared one.
 Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs), and eight that draw one
 figure across the whole cell: `rings` (three leaning hoops), `rays` (beams from the core), `braid` (one great plaited ring),
 `whorl` (two arms winding out, like a galaxy's), `disc` (a flat ring with gaps, like a planet's),
@@ -409,6 +409,36 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Procession | sparks and lanterns | Spark, one in 5 a Lantern |
 | Glowflies | spores and fireflies | Spore, one in 3 a Firefly |
 | Fare | what the clippers cut out, and tickets | Confetti, one in 3 a Ticket |
+| Thaw | drops, and icicles letting go | Drop, one in 3 a Icicle |
+| Rink | snow and skating boots | Snowflake, one in 5 a Iceskate |
+| Yuletide | snow and glass balls | Snowflake, one in 4 a Bauble |
+| Ringing | notes and handbells | Note, one in 3 a Handbell |
+| Splashing | rain and rubber boots | Rain, one in 5 a Welly |
+| Bailing | drops and buckets | Drop, one in 5 a Bucket |
+| Moorings | bubbles and anchors | Bubbles, one in 5 a Anchor |
+| Lilypond | drops and lily pads | Drop, one in 4 a Lilypad |
+| Overboard | bubbles and lifebelts | Bubbles, one in 5 a Lifebelt |
+| Commuters | rain and bowler hats | Rain, one in 5 a Bowler |
+| Spaceflight | stars and ringed worlds | Star, one in 5 a Saturn |
+| Coronation | confetti and crowns | Confetti, one in 4 a Crown |
+| Fanfare | confetti and bugles | Confetti, one in 4 a Bugle |
+| Fixings | splinters and screws | Splinter, one in 3 a Screw |
+| Repairs | shavings and spanners | Shaving, one in 4 a Spanner |
+| Carpentry | splinters and mallets | Splinter, one in 4 a Mallet |
+| Kindling | ash and lit matches | Ash, one in 4 a Match |
+| Fossils | sand and ammonites | Grain, one in 4 a Ammonite |
+| Ordovician | sand and trilobites | Grain, one in 4 a Trilobite |
+| Threshing | chaff and ears of barley | Grain, one in 3 a Barley |
+| Breakfast | salt and buttered toast | Salt, one in 4 a Toast |
+| Windfalls | leaves and apples | Leaf, one in 4 a Apple |
+| Tropics | drops and bananas | Drop, one in 4 a Banana |
+| Sweethearts | petals and hearts | Petal, one in 3 a Heart |
+| Thunderstorm | rain and bolts of lightning | Rain, one in 5 a Thunderbolt |
+| Reading | feathers and spectacles | Feather, one in 4 a Specs |
+| Castaway | drops and corked bottles | Drop, one in 5 a Bottle |
+| Waiting | sand and hourglasses | Grain, one in 4 a Sandglass |
+| Supper | salt and forks | Salt, one in 3 a Fork |
+| Meteors | sparks and comets | Spark, one in 4 a Comet |
 
 | Sky | What it is | Good for |
 |---|---|---|
@@ -657,6 +687,8 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 - **One field for the whole wall.** `thicket` says where it is thick and where it opens, `current` which way things lie. A wall
   that obeys both reads as one place (Kelp, Shoal, Plumage); pieces turned at random read as confetti.
 - **A wall must open.** One with no holes is a lid: the sky, the nebulae and the sense of depth go with it.
+- **Look for the weather everybody wears.** On 2026-12-27 eight plain motes (Snowflake, Drop, Feather, Petal, Ash, Leaf, Splinter, Grain) drifted in 1,095 cells. Keep the plain mote as the
+  weather and pair it with the one thing the cell's story has in it: a boat yard's drops carry anchors, a stone forest's sand carries ammonites. The pair costs one draw call.
 - **A mote can be a known thing.** Quavers, paper planes and shells were read at once in the game, at a few units long; a
   mote of the world's own subject says more than a neutral chip.
 - **Motion is a wave that crosses the wall**, not each piece shaking by itself: near pieces lean nearly alike.

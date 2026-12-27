@@ -322,7 +322,7 @@ SHOTS = {
     "cup": eye(at(0.0, 4.4) * 480 + AXIS * -330, at(0.0, 5.0) * 760 + AXIS * -480, AXIS, 100),
     "above": eye(at(0.0, 4.6) * 330 + AXIS * 1060, at(0.0, 1.0) * 200 + AXIS * 380, -_x, 100),
 }
-PARTS = {"nucleus": "Sheaves", "cytoplasm": ("Pappus", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Sheaves", "cytoplasm": ("Breakfast", "even"), "sky": "Starfield"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},
