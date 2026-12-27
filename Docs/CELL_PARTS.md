@@ -687,6 +687,8 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 - **One field for the whole wall.** `thicket` says where it is thick and where it opens, `current` which way things lie. A wall
   that obeys both reads as one place (Kelp, Shoal, Plumage); pieces turned at random read as confetti.
 - **A wall must open.** One with no holes is a lid: the sky, the nebulae and the sense of depth go with it.
+- **Dress a whole batch at once, country first.** 170 animal cells arrived in a dozen soft skies and made twelve twins (2026-12-27). Written out as one table, a line a cell with its sky, wall and
+  motes, they were dressed in one sitting with four twins left to fix: the table shows a repeat that a cell at a time hides.
 - **Look for the weather everybody wears.** On 2026-12-27 eight plain motes (Snowflake, Drop, Feather, Petal, Ash, Leaf, Splinter, Grain) drifted in 1,095 cells. Keep the plain mote as the
   weather and pair it with the one thing the cell's story has in it: a boat yard's drops carry anchors, a stone forest's sand carries ammonites. The pair costs one draw call.
 - **A mote can be a known thing.** Quavers, paper planes and shells were read at once in the game, at a few units long; a

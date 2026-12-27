@@ -17,7 +17,7 @@ SEED = 1420
 NAME = "It Thinks That It Is Hidden"
 DESCRIPTION = "It's bright orange. It's got about twelve white stripes that look as if they were poured on from above, and white socks, and a white moustache, and two big horns with a twist in them, and it lives in the dark and it believes that you can't see it. You can't, is the funny thing. There were people who'd lived in that forest all their lives and had only ever seen where it'd been. When it runs it puts its horns down flat along its back so that they don't catch, and the old ones have got two bald patches where they've done it. It likes a tree that's been hit by lightning. It eats the burnt bits. If you stroke one the orange comes off on your hand, though you'd have to be introduced."
 SUBJECT = "A bongo, striped forest antelope."
-PARTS = {"nucleus": "Croziers", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Shafts"}
+PARTS = {"nucleus": "Croziers", "membrane": "Autumn", "cytoplasm": ("Oakfall", "even"), "sky": "Saplings"}
 ORIGIN = {
     "maker": "living bongos, and a forest dark enough to hide something orange",
     "today": "a very loud coat on a very quiet animal",
