@@ -17981,6 +17981,21 @@ And ten more, from a pig who paints to a flamingo who moved to Texas:
 
 They ask for a shed with a canvas in it, a capsule with a row of lamps, a bank with snow on it, a wood in the rain, a main line, a park with a tower, a restaurant by the sea, a park bench, a coast road with towns on it, and a bay with an oil pump.
 
+And ten more, from a bull in the front of a car to a dog who stole the ball:
+
+- **He Is Only Going as Far as the Parade**: a bull with horns out both sides, stood in the front of a car, the core for its headlamp.
+- **It Was Meant to Be for the Grandchildren**: a moose sat in a paddling pool with the core for the ball, and two calves waiting.
+- **It Has Rung Everybody and Not Said a Word**: a gecko going round the core on the front of a telephone.
+- **He Has Caught Nine and He Has Got a Meeting at Ten**: a duck and her ducklings up on the ledge of a bank, some of them on the way down, and a man with his hands out.
+- **They Were Out of Plain**: a donkey standing over the core in striped trousers.
+- **They Were There Before the Towels**: five cows lying on towels round the core, seen from above.
+- **They Do Not Say Much but They Go Every Night**: two penguins, the core between them, one flipper round the other, and a city lit up behind.
+- **She Has Only Come In to Get Dry**: a tiger lying on somebody's bed, curled round the core.
+- **He Is Not Overdue, He Lives Here**: a cat asleep round the core with shelves of books behind it.
+- **He Would Like to Know What You Are Going to Do About It**: a dog running right over the core with a ball in its mouth, and eleven people after it.
+
+They ask for a car with half a roof, a garden with a sprinkler, a telephone as tall as the world, a bank with pillars, a salt marsh, a beach with towels on it, a city across the water, a bed with brass knobs, a wall of books, and a cricket ground.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

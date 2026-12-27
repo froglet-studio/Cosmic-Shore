@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 He Is Only Going as Far as the Parade, It Was Meant to Be for the Grandchildren, It Has Rung Everybody and Not Said a Word, He Has Caught Nine and He Has Got a Meeting at Ten, They Were Out of Plain, They Were There Before the Towels, They Do Not Say Much but They Go Every Night, She Has Only Come In to Get Dry, He Is Not Overdue, He Lives Here, He Would Like to Know What You Are Going to Do About It (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **He Is Only Going as Far as the Parade**: does it read as a bull, and do you see that it is in a car?
+2. **It Was Meant to Be for the Grandchildren**: does it read as a moose, and do you find both calves?
+3. **It Has Rung Everybody and Not Said a Word**: does it read as a gecko, and do you see that it is a telephone?
+4. **He Has Caught Nine and He Has Got a Meeting at Ten**: do you see the ducklings coming down, and the man underneath?
+5. **They Were Out of Plain**: does it read as a donkey, and do the trousers read as striped?
+6. **They Were There Before the Towels**: do they read as cows from above?
+7. **They Do Not Say Much but They Go Every Night**: do they read as penguins, and do you see the flipper round the other one?
+8. **She Has Only Come In to Get Dry**: does it read as a tiger, and do you see that it is on a bed?
+9. **He Is Not Overdue, He Lives Here**: does it read as a cat, and do you see the books?
+10. **He Would Like to Know What You Are Going to Do About It**: does it read as a dog running, and do you see the ball?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 She Says It Is Finished When It Is Finished, He Did Everything They Asked and Then He Had an Apple, Nobody Has Told Them It Is Not What Pandas Do, They Are Not Going Anywhere, It Is Just Nice Up There, We Apologise for the Delay, It Is Doing Its Best, It Is Mostly to Make You Feel Bad About It, It Had Not Booked but They Found It Something, There Is Plenty of Room, I Will Budge Up, She Did Not Say Where She Was Going, and Nobody Asked Her, He Was Only Meant to Be in Kansas for the Afternoon (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
