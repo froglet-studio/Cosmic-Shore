@@ -229,3 +229,12 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **Rays, ears and hats in front of the core, not beside it.** At z 295 they start at 494 from the axis and show all round. At z 40 the core covers them up to 585.
 - **Words on a wall** hide behind the core past an angle of about 1.95. Split them, half on each side.
 - **A shop needs walls.** Shelves floating in the dark did not read as a room until boards stood behind them.
+
+## Nineteen small habits (2026-12-27, batches 470 to 479)
+
+- **The best vein so far: a small thing everybody does and nobody talks about.** Clapping too soon, the goodbye that takes two hours, looking at the numbers in a lift, the queue that is always quicker. Everyone knows the joke before the first line is read.
+- **Make the habit an institution.** Packed lunches get a stock exchange, a knee gets a weather office, a bedroom gets a stadium. The scale is the joke and it also fills the cell.
+- **The core is the object the habit is about** (bun, door knob, lift light, pouffe), in one plain team with one bold mark.
+- **People who all look at one thing** make the whole ring of the cell point at the core. One who looks the other way (the small girl in the lift) is the detail people remember.
+- **The one who does not know is the punch line, so keep them in view.** The dog in the lava lay below the frame at z 835; at z 655 he is the first thing seen.
+- **Search for the object as well as the habit.** "Oh No, You Have It" was finished before "Nobody Likes to Take the Last One" turned up at 0.18: the same biscuit and the same words. Read the first three answers whatever they score.

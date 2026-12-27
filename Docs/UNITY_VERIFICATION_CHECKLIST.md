@@ -65,6 +65,30 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Nineteen more caves, from Somebody Has Had Four Minutes Out of It to His Knee Says Rain (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **Somebody Has Had Four Minutes Out of It**: whose room is it, and what has been taken out of the clock?
+2. **It Was Lovely Until Three O'Clock**: what is the big soft thing, and which side of it does everybody want?
+3. **And Another Thing**: what does everybody think of here, and when?
+4. **It Stops When You Get Up to Look**: what is everybody listening for?
+5. **He Thought That It Had Finished**: what has the man just done, and who is looking at him?
+6. **There Was Not a Kerb**: what has the man just stepped off?
+7. **It Has Only Got the One Line**: what goes round and round in here?
+8. **That Was the Third Stair**: what are they, and which one made the noise?
+9. **The Other One Is Always Quicker**: which queue is the quickest?
+10. **She Has Hung the Sheets Out**: what is on the line, and what does the office send?
+11. **He Got as Far as Page Nine**: what are all these, and how far did anybody get with them?
+12. **He Knows Her from Somewhere**: what is he trying to remember?
+13. **One of You Will Have to Go**: what is on every shelf, and how many of each?
+14. **Well, Right Then**: what is the core, and is anybody leaving?
+15. **Nobody Is Holding Anything**: what is the boy holding, and what is it to him?
+16. **The Dog Does Not Know**: what is the floor, and who is lying in it?
+17. **Nobody Wants the Fish Paste**: what is for sale, and what does nobody want?
+18. **They Are All Looking at the Numbers**: what is everybody looking at, and who is facing the wrong way?
+19. **His Knee Says Rain**: what is the core, and what does it know?
+
 ### 🔴 Nineteen more caves, from She Would Like Hers Back, Please to Pieces of String Too Short to Use (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
