@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Can You Reach Me One From the Back, She Went and Lay Down in Front of a Car, It Has Had All of the Ones With Jam In, He Has Been Right Round Twice and He Has Not Hit Anything, There Is Supposed to Be One at Twenty Past, They Were Here Before the Houses Were, That One Is New and It Has Got the Hang of It, It Was Him Who Got the Bill, The Cat Has Come to Fetch Somebody, It Is Better if You Do Not Look Down (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Can You Reach Me One From the Back**: does it read as a bear, and do you see that it is in a fridge?
+2. **She Went and Lay Down in Front of a Car**: does it read as a pig, and do you see the car?
+3. **It Has Had All of the Ones With Jam In**: does it read as an opossum, and do you find any cakes?
+4. **He Has Been Right Round Twice and He Has Not Hit Anything**: does it read as an orangutan, and do you see that it is driving?
+5. **There Is Supposed to Be One at Twenty Past**: does it read as a reindeer, and do you see the bus stop and the man?
+6. **They Were Here Before the Houses Were**: do they read as capybaras, and does the road read as a zebra crossing?
+7. **That One Is New and It Has Got the Hang of It**: does it read as a turtle, and can you tell which flipper is the new one?
+8. **It Was Him Who Got the Bill**: does it read as a stork, and do you see that it is a telephone?
+9. **The Cat Has Come to Fetch Somebody**: does it read as a badger, and do you find the cat?
+10. **It Is Better if You Do Not Look Down**: does it read as a goat, and do you see that it is hanging up?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 He Is Only Going as Far as the Parade, It Was Meant to Be for the Grandchildren, It Has Rung Everybody and Not Said a Word, He Has Caught Nine and He Has Got a Meeting at Ten, They Were Out of Plain, They Were There Before the Towels, They Do Not Say Much but They Go Every Night, She Has Only Come In to Get Dry, He Is Not Overdue, He Lives Here, He Would Like to Know What You Are Going to Do About It (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

@@ -17996,6 +17996,21 @@ And ten more, from a bull in the front of a car to a dog who stole the ball:
 
 They ask for a car with half a roof, a garden with a sprinkler, a telephone as tall as the world, a bank with pillars, a salt marsh, a beach with towels on it, a city across the water, a bed with brass knobs, a wall of books, and a cricket ground.
 
+And ten more, from a bear cub in a supermarket fridge to a mountain goat in a sling:
+
+- **Can You Reach Me One From the Back**: a bear cub asleep over the core on the shelves of a supermarket fridge, with one arm down the side and cartons all round it.
+- **She Went and Lay Down in Front of a Car**: a pig lying in the road round the core, with a car stopped below her.
+- **It Has Had All of the Ones With Jam In**: an opossum sitting behind the core with it for a belly, in a cake shop with not much left.
+- **He Has Been Right Round Twice and He Has Not Hit Anything**: an orangutan driving a golf buggy, the core in the middle of the steering wheel and one arm out for left.
+- **There Is Supposed to Be One at Twenty Past**: a reindeer standing over the core at a bus stop in the snow, and a man in a bobble hat behind it.
+- **They Were Here Before the Houses Were**: a family of capybaras, big ones and little ones, walking round a zebra crossing that goes all the way round the core.
+- **That One Is New and It Has Got the Hang of It**: a turtle from above with the core in the top of its shell, three flippers of its own and one made of rubber with straps.
+- **It Was Him Who Got the Bill**: a stork standing over the core, pressing the buttons on a telephone with its bill.
+- **The Cat Has Come to Fetch Somebody**: a badger asleep round the core in a cat's round bed, and the cat looking over the side.
+- **It Is Better if You Do Not Look Down**: a mountain goat with a scarf over its eyes, hanging in a sling over the core with its feet going and mountains below.
+
+They ask for a fridge you could walk into, a country road, a cake shop, a golf buggy with a roof, a bus stop in the snow, a road that joins up with itself, a tank with a turtle in it, a telephone with buttons, a round basket, and mountains seen from above.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
