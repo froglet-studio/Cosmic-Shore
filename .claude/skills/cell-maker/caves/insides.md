@@ -115,3 +115,54 @@ at the far end; the core is somebody's face, or the one thing that everybody kno
   make a thing that is wrapped up, and stay open to fly through.
 - **The core can be cloth** (example, He Was Promised the Front This Year). An even check, one seam, a patch, a pocket and a belt are a pair of
   trousers.
+
+## Thirty-eight more insides (2026-12-27)
+
+**What fits, in numbers.** The camera stands about 1120 from the middle and sees 1.44 times the distance up and down, so a thing at height y needs a z
+below 1120 - y / 1.44. A thing behind the core shows only if its radius over (1120 - z) is more than one half. A face at the top edge sits well at
+y 665, z 470; at z 700 it is cut in two (It Will Not Hurt At All).
+
+**Walls that say what the place is**
+- **One colour to a side** (It Will Not Hurt At All). Top and bottom in one team, left and right in another. A check of two teams is a chess board.
+- **The walls and the core never share a colour** (It Is the One With the Holes). A white lump in a white and cyan glass was lost; an all cyan glass
+  with every other pane left out gave it back, and let the hand outside show through.
+- **Shelves, trays and racks that run away on both sides** (There Was a Bump, It Is the Good Tablecloth) pull the eye to the core harder than any plain
+  wall, and four storeys of them are lighter than one.
+- **Five straight sides repeated** (It Got In Through the Little Window, He Has Put the Seven Up Upside Down) are a building: the gable does the work,
+  so keep the roof line whole and the floor open.
+- **A rounded square for the ribs** (It Has Been Playing the Same One Since May; |x| to the power 3.4) is a van, a bus or a caravan. A circle is a pipe.
+- **Wicker** has two ways. Along a basket: canes that run away, and a ring that steps over and under them, every fifth ring in another team (It Has Gone
+  In With the Whites). In a square hamper: flat bars across the floor, and canes on the walls that step in and out (The Wasp Got Here First).
+- **Layers from the cut edge** (He Has Asked for Everything). A floor and a ceiling that both run away, every layer sticking out by another amount and
+  moving in its own way, make a sandwich, and would make a cake or a cliff.
+- **Rows of round holes** (What Did You Say, Dear): small rings with two bars between each pair are a wall lighter than plates.
+- **The shape of the case** (It Is Not a Violin). An outline that is not a circle says what the place is for before anything in it does.
+- **Lines that run away in one team, hoops in another, squares between with gaps left open** (He Has Definitely Got It) are checked cloth.
+- **A fan of levers** (It Was a Twenty). Round key tops high up, with bars that run from them down to one place behind the core, say till or typewriter
+  at once. Notes are stacks of long plates in lanes; the one stood up in the wrong lane is the story.
+- **Long shafts in a hooped tube** (He Says It Was the Wind) are a golf bag. Give each head a face of its own, or they are all one club.
+- **An arc of dials under the core** is a cockpit (Do Not Touch That One).
+
+**Things that tell what is going on**
+- **Something coming in at the top edge** (Somebody Is About to Put Their Foot in It, She Has Been Told to Practise): a foot, a hand, two legs. It says
+  what will happen next and costs forty prisms.
+- **Four faces one above another round a door** (It Is the Good Tablecloth) are a crowd. A ring of heads joined by arms (Mind My Ear) is a frame.
+- **A tower that leans** (There Was a Bump) tells what has just happened.
+- **An upside down place** (It Only Leaks Upwards Now) is told by its ceiling: seats with jars on them, the feet of a gull.
+- **Seen from below** (You Can Tell a Lot from the Soles): a grid in front, and one thing to a pane, on the pane's diagonal. What crosses a bar is rubble.
+- **Seen from very high up** (They Have Sent for the Other Ladder): stand the small houses on the inside of the bottom of the cell, each one pointing to
+  the middle, and let a spire of eight sides widen down to them. Lay its edges before its slates.
+
+**Cores**
+- **Tall things that stand up out of the core** (They Are All Going to Be the Queen) carry further than anything flat on it: twelve points of a crown,
+  each made of eight plates that get shorter, with a ball on the tip.
+- **The core need not be a ball** (Mind My Ear). An oval on a long axis with seams and a lace is a rugby ball.
+- **A pie, a loaf, a tin, a hat**: one edge (a crimp, pale cuts, a knurled rim, a brim that turns up) and one thing on the top. Tilt a lid 32 degrees up
+  to the reader. A word on the core stays inside the ring round it.
+- **A lump** (It Is the One With the Holes) is big cubes of 112 to 172 at every angle with their corners out, not small ones.
+- **A swirl** is two teams, six arms and a slow turn.
+- **A casting that nobody knows** (That Was Not Supposed to Come Off) is allowed if the story says that nobody knows it.
+
+**What crushes itself.** A quilt whose panels tilt towards each other, hair laid closer than its own length, the edges of a spire laid after its slates,
+a net whose ropes run into their knots (knots first, then ropes that stop short), and a small ring laid after the crust that it sits in. `cell.py write`
+refuses a part that has lost three quarters of its prisms, so read the CRUSHED line before the picture.

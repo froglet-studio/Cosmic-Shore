@@ -65,6 +65,51 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Thirty-eight more caves, from It Is Just Out of Reach to It Is the Good Tablecloth (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **It Is Just Out of Reach**: can you see the lettuce with its red envelope between the lion's teeth, and is the way out through the hoops behind you easy to find?
+2. **They Have Caught a Bicycle**: can you see at once that the octopus is on a bicycle, and can you fly down the net to its narrow end?
+3. **If Everybody Breathes In**: is Mr Ogden's face clear at once, and can you fly round him and on down the bend?
+4. **It Got In Through the Little Window**: do you see the cow, and can you find the one little window she came in by?
+5. **You Can Tell a Lot from the Soles**: can you tell the shoes from below, two pairs to a pane, and find the pair of odd ones?
+6. **It Has Been Playing the Same One Since May**: does the core read as an ice cream in a cone, and is the queue at the hatch clear?
+7. **It Has Gone In With the Whites**: does the core read as a rolled up sock, and do the white shirts stand out from the wicker?
+8. **There Is a Way of Getting Out**: is the face clear through the net, and does the hammock read as a hammock?
+9. **He Has Asked for Everything**: can you tell the layers apart, and does the core read as a stuffed olive?
+10. **She Was There First**: does the goose's face read at once against the parachute, and are the lines clear?
+11. **He Comes In on Ninety Seven**: does the core read as the soft end of a drum stick, and can you find the mice with their paws in their ears?
+12. **That Is Not My Arm**: does the core read as one hand holding another, and does the sleeve run away behind it?
+13. **Somebody Is About to Put Their Foot in It**: is the toad's face clear, and do you see the toe coming out of the sock?
+14. **This Was for Accounts**: can you see the mouse in the window of the tin, and the pipe running away behind it?
+15. **It Is Not a Violin**: do you see the dog curled round, and does the case read as a violin's?
+16. **It Says Do Not Bend**: is the Countess's face clear, and does the tube wind away behind her?
+17. **What Did You Say, Dear**: is Mrs Plum's open mouth clear, and do the rings of holes run away behind her?
+18. **It Only Leaks Upwards Now**: does it read as a boat upside down, and does the core read as a glass ball in a net?
+19. **Mind My Ear**: does the core read as a rugby ball, and can you tell the eight faces round it?
+20. **They Have Left It to Soak**: do the plates run away on both sides, and does the core read as a bubble?
+21. **He Had Kippers**: do you see the tamer's face and moustache, and do you know that you are in a mouth?
+22. **That Was Not Supposed to Come Off**: does the car read from below, and can you find the cat?
+23. **He Has Definitely Got It**: do you see the hand coming in, and can you find the ring?
+24. **Do Not Let Go of It**: do the hat, the knees and the towel make one person?
+25. **It Will Not Hurt At All**: can you see the boy's face at the top, and does the core read as a lollipop?
+26. **It Is the One With the Holes**: does the core read as a lump of salt, and do you see the hand round the glass?
+27. **He Says It Was the Wind**: do the clubs have faces, and do you see the smile in the ball?
+28. **It Was a Twenty**: does it read as a till, and can you find the twenty in the wrong place?
+29. **The Wasp Got Here First**: does the basket look woven, and does the core make you hungry?
+30. **There Are No Gloves in It**: can you find the four faces, and does the core read as a tin of sweets?
+31. **She Has Been Told to Practise**: is he cross, and do you see her legs on the lid?
+32. **They Have Sent for the Other Ladder**: does it feel high up, and can you find the sandwiches?
+33. **They Are All Going to Be the Queen**: does the crown read at once, and do you see three faces over the edge?
+34. **There Was a Bump**: can you find the bride and the groom, and does the core read as a loaf?
+35. **Do Not Touch That One**: is she plainly a goose, and do the wings and dials make it an aeroplane?
+36. **He Has Put the Seven Up Upside Down**: can you see which number is wrong, and does the core read as a cricket ball?
+37. **She Only Wore It Once**: do you see the bird on the top, and does the veil hang in front?
+38. **It Is the Good Tablecloth**: can you find the cat and the four faces at the door?
+
+---
+
 ### 🔴 Forty-eight caves that you are inside of, from She Is Hoping That It Is Not Egg to To Be Unrolled at Half Past Two (2026-12-26)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and

@@ -140,3 +140,16 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **A face pressed on glass** (example, You Can Not Tell Who It Is) has its nose and cheeks drawn as flat pale discs in front of everything else.
 - **The back of a head** (example, You Will Never Guess Who He Had in the Back) needs a cap, two ears, rolls at the neck, and a pair of eyes in a
   mirror over it.
+
+- **One thing that sticks out makes the face** (examples, He Had Kippers, Do Not Touch That One). A moustache whose points curl past the cheeks, a beak that
+  comes 230 out of the ball: with that, the eyes only finish it, and the ball can stay in one team.
+- **A face in white needs other teams for its parts** (example, She Has Been Told to Practise). Gold rings for eyes, a cyan nose and heavy brows that slope
+  down to it make a cross plaster head. White eyes on white are not there. A painted face the same (It Says Do Not Bend).
+- **A small face at the edge** (examples, There Are No Gloves in It, It Is the Good Tablecloth) is a gold ball of 100, two pale rings with a dark middle, and a
+  fringe of hair OUTSIDE the ball. Fingers on the edge beside it say that it is looking in.
+- **A hand on a ball** (example, That Is Not My Arm): four fingers in one team lie apart across a back in another, end in pale nails, and one thumb comes from
+  the other side. Fingers from both sides at once are only stripes.
+- **A long animal curled up** (example, It Is Not a Violin) is a coil of rings on the front of the ball, thick in the middle, with the head on the start of it.
+- **A face in a round window** (example, This Was for Accounts): face, rim, ring of screws, one outside the other, and nothing behind the face.
+- **Ears, wings and horns lie in front of the core or clear above it** (example, She Only Wore It Once). The bird on the hat was not there until it came 210
+  nearer.

@@ -29,7 +29,7 @@ are in [`caves/`](caves/), sorted by what you are drawing: open the one that you
 
 4. **Put the player inside something, and let the core look in.** A car with a bear at the window, a nesting box with a cat's eye at the hole, a pram
    with an aunt over it. The strongest of all is a thing whose walls run away from you on every side (a drainpipe, a duvet cover, a telescope) with
-   the core at the far end: [caves/insides.md](caves/insides.md) has the measures.
+   the core at the far end: [caves/insides.md](caves/insides.md) has the measures, and a list of walls that say what the place is.
    A frame 600 to 800 out, near the way in, fills the edges of the picture and makes the core huge.
 5. **The way in sees about 1.25 to each side of the core and 0.7 up and down** (the core itself is 0.5). What is behind the core is
    hidden; what is close to the way in hides everything. Build the first look first, and give two or three things to it, not ten.
