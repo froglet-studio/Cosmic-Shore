@@ -18116,6 +18116,21 @@ And ten more, from a camel at a beauty contest to a squirrel who stopped the ten
 
 They ask for a desert showground, a golf green that goes all the way round, a small restaurant with lanterns, a car park with tape round it, a steep railway bank, the side of a hot road, a football pitch with a goal, a pond that has dried up, the inside of a zoo window, and a tennis court.
 
+And ten more, from a mouse with somebody's false teeth to a robin who has moved into the kettle:
+
+- **It Has Had to Go On to Soup**: a set of false teeth open round the core, with the mouse that took them walking along the top.
+- **It Was All Right Until It Barked**: a big shaggy dog standing over the core in a cage, and a sign in front that says LION.
+- **Number Five Has Put a Bell On**: looking down on a ring of back gardens with the core in the middle, and a hedgehog going round through the doors in the fences.
+- **It Will Only Give Its Number**: a vulture with its wings arched over the core and its head hanging down to one side, a policeman on either side of it.
+- **There Is a Queue, There Is Always a Queue**: a flamingo standing over the core in a tiled washroom, and two more waiting beside it.
+- **She Would Like It Done Before Lunch**: a walrus lying on top of a big pair of scales with the core for the dial, a keeper with a board and a bucket of herring.
+- **It Came On to Rain at the Reception**: two frogs sitting either side of the core with garlands on, a turban on one and a veil on the other, under a canopy.
+- **It Did Not Have the Right Money**: a wallaby hopping over the top of a steel arch bridge with the core under it, and a police car behind.
+- **There Was Nothing Wrong With Its Wings**: a very round little owl sitting on the core in an overgrown ditch, with voles all round it.
+- **They Are Having to Use a Saucepan**: an old kettle with the core inside, a robin on the lid with a worm, and chicks looking out of the spout.
+
+They ask for the inside of a wall where a mouse lives, a lion house with bars, a ring of small gardens, a police yard, a tiled washroom, a weighing day at a zoo, a village wedding, a harbour bridge, a ditch gone over with grass, and a garden shed.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

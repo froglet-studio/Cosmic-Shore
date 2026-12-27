@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Had to Go On to Soup, It Was All Right Until It Barked, Number Five Has Put a Bell On, It Will Only Give Its Number, There Is a Queue, There Is Always a Queue, She Would Like It Done Before Lunch, It Came On to Rain at the Reception, It Did Not Have the Right Money, There Was Nothing Wrong With Its Wings, They Are Having to Use a Saucepan (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Had to Go On to Soup**: does it read as a mouse, and do you see that it is standing on false teeth?
+2. **It Was All Right Until It Barked**: does it read as a dog, and can you read the sign?
+3. **Number Five Has Put a Bell On**: does it read as a hedgehog, and do you see the doors in the fences?
+4. **It Will Only Give Its Number**: does it read as a vulture, and do you see where its head is?
+5. **There Is a Queue, There Is Always a Queue**: do they read as flamingos, and do you see that it is a washroom?
+6. **She Would Like It Done Before Lunch**: does it read as a walrus, and do you see that the core is the dial of the scales?
+7. **It Came On to Rain at the Reception**: do they read as frogs, and do you see the garlands and the canopy?
+8. **It Did Not Have the Right Money**: does it read as a wallaby, and do you see the bridge?
+9. **There Was Nothing Wrong With Its Wings**: does it read as an owl, and do you see the voles?
+10. **They Are Having to Use a Saucepan**: does it read as a kettle, and do you see the robin and the chicks?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 She Would Like to Work with Children, They Have Let Him Play Through, He Is Paid in Beans, It Has Interfered with the Scene, They Do Not Stop for Leaves on the Line, She Is a Bit Bigger Than Her Picture, It Has Been Given Offside, It Was About a Puddle, Go Back One, That Was Her Sister, New Balls, and One Acorn (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
