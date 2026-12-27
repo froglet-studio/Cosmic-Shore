@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Boston
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 46f04a2b10e77e7965de2e7dd36ae551, type: 2}
+  - {fileID: 11400000, guid: 88d690cfef5592824b86304acc69b531, type: 2}
+  - {fileID: 11400000, guid: a538c246b59899c1fb492c084cab0475, type: 2}
+  - {fileID: 11400000, guid: c67d5dc91b40f13eb6cbe6d1a77e51b8, type: 2}
+  floras: []

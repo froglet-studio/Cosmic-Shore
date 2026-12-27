@@ -977,6 +977,14 @@ from the `--in-game` picture, in two drafts at most):
   condor for king vulture).
 - **Teeth, tabs and fringes start on the gum or lip they hang from** (`near(gum, ...)`); rooted in the core, their fill runs to the
   middle and the row becomes one block.
+- **Only an eye gets a light** (2026-12-27). A limb named `Lamp...` is a hole with a light in it, so lit nostrils on a chamois
+  were "a second small face", and lit spots on a serval were a dozen eyes. A nostril on a wide snout (pig, cow, horse) may keep
+  one; a spot or an ear hollow is a rib inside a rib with a web between, nothing lit.
+- **A patch hangs from what is nearest to it, never from the core.** A closed shape rooted in the core is filled right back to the
+  middle: two eye patches became one bright bar. Root it with `near(brow, ...)` or `near(cheek, ...)`, first and last point.
+- **A ragged edge (ears of a spaniel, a mane) is two ribs and a web**, one jagged and one smooth, ending at the same point:
+  `K.fill` keeps nine points a side and irons the waves out.
+- **A smile is a dark gap** between a white upper lip and a white jaw, both ends turned up. Drawn as a bright line it is a moustache.
 - **Rings within rings, small eyes, no beak to speak of: that is how to tell one owl from another.** Two big ringed eyes are
   "an owl". Three thin bands round each small close-set eye, cut off where the two sets meet, are the great grey owl at once.
 - **A thing in the animal's place needs a line to hang on.** Eggs, pebbles and berries rooted one by one on the body turn into

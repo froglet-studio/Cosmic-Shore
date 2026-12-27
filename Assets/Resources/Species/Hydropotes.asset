@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Hydropotes
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 10bc74e4e02ec19303a6b251dd7841a2, type: 2}
+  - {fileID: 11400000, guid: 324be8a44774d5e61e6617823a4ea07e, type: 2}
+  - {fileID: 11400000, guid: 7fc131882e9bd0bb017297e801f7b148, type: 2}
+  - {fileID: 11400000, guid: 98be4adc22d37488d20e488cc8bc65fb, type: 2}
+  floras: []
