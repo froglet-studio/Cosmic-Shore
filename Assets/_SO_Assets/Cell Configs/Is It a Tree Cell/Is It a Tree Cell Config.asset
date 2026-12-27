@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is It a Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is It a Tree
+  Description: Two words. First word. It is a small word. Is it a. It is a. And everybody says yes, yes, and claps, that was the easy one. And then it goes quiet, and it has a think, and it puts its arms out. And it stands there. And they look at it. And the holly says, is it a coat stand. And it shakes its head. It does it again, but more. It puts its arms out further. And somebody says, is it a cross man, is it a scarecrow, is it a signpost, is it Italy. And it points at itself, it goes like that, and they say, is it you. Is it somebody that we know. The beech has got a hand over its eyes. It has been nine minutes. The one on the end thinks that it knows, it has thought so for a bit. But that would be silly. Nobody would do that one. It did it last year as well, and the year before that, they got it in the end, it was about four in the morning, and there was such a cheer. It can only do the one thing but it is very, very good at it. Look at it, it is lost in it. Fly round between the sofas, right round the light, and if you have got it, do not shout it out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 70fa1af7cc7ae3113f4baf47cef959ef, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8e22d434b9cb8534261b44076699aa33, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 8308200
+    RestlessExitVolume: 8305000
+    FrenzyEnterVolume: 8356600
+    FrenzyExitVolume: 8347000

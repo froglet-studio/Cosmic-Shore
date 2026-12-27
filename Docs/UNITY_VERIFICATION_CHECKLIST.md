@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, One of Them Is Father Anselmo to Everybody Always Says That It Was the Wind (2026-12-27, `claude/forest-cells-128`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{frailejones,grasstrees,puyas,orchardfrost,woodants,treesrowing,treepyramid,blindmans,turpentine,wishbonewood,charadeswood,stringwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] One of Them Is Father Anselmo: along between them, right round the light, slowly, and if one of them says good evening, say good evening.
+- [ ] Well, That Seems to Have Cheered Them Up: in and out of the spears, right round the light, and do not mind the black, it comes off.
+- [ ] A Hundred Years and It Said That It Was Nearly Ready: up it, round and round, with the hummingbirds, and then right round the light, and do not ask it about the sheep.
+- [ ] Just Until It Gets Light: along the rows, over the candles, right round the light, and keep low, where it is warm.
+- [ ] It Has Got to Go Over There Now: along the road, right round the light, on the left, and if you are not carrying anything, pick something up.
+- [ ] Come On Six, You Are Late: along the river, over the oars, right round the light, and do not get in front of them, because they are all going backwards and not one of them can see you.
+- [ ] Do Not Anybody Sneeze: in between their legs, right round the light, up the middle, and wave to the little one, and mind.
+- [ ] You Are Not Allowed to Rustle: round behind it, right round the light, on tiptoe, and when it stops, stop.
+- [ ] Every One of Them Has Got a Whiskery Face: along between them, right round the light, and if you put your hand on one, you are going to be there for quite a while.
+- [ ] You Must Not Say What It Was: under it, right round the light, quickly, before it goes, and do not tell them.
+- [ ] Is It a Tree: round between the sofas, right round the light, and if you have got it, do not shout it out.
+- [ ] Everybody Always Says That It Was the Wind: round between the strings, right round the light, and give him a clap.
+
 ## 🔴 Twelve forests, Has Anybody Seen Thomas to There Are Eleven of Them in the World (2026-12-27, `claude/forest-cells-127`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{figroots,weepbeech,osagehedge,eldermother,lamppostwood,bracketstair,teaslope,treecensus,relaytrees,treewave,zipwood,whitebeam}.py`.
