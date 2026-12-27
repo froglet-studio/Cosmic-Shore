@@ -142,6 +142,8 @@ namespace CosmicShore.Gameplay
             // The fauna threats (Docs/Voyages/ARK_ESCORT.md; briefs/fauna_threats_DONE.md), per world.
             /// <summary>Plate latches taken by forager boids (Scarab Reef's piranha) while the Ark was in this world.</summary>
             public int Latches;
+            /// <summary>Rival hulls released to hold this world's core (ArkEscortRun.Holders.cs).</summary>
+            public int Holders;
             /// <summary>Worm colony lunges at vessels while the Ark was in this world.</summary>
             public int WormLunges;
             /// <summary>Bites substrate riders (leeches) landed on the Ark's plates in this world.</summary>
@@ -256,7 +258,7 @@ namespace CosmicShore.Gameplay
                           $"{l.HullAtEntry}>{l.HullMin}>{l.HullAtExit}, threats peak {l.PeakThreats}, kills {l.Kills}, " +
                           $"escorts near {(l.EscortSamples > 0 ? (float)l.EscortNear / l.EscortSamples : 0f):0.0}, " +
                           $"plates -{l.PlatesLost}/+{l.PlatesRegrown}, " +
-                          $"latches {l.Latches}, lunges {l.WormLunges}, sips {l.ArkSips}" +
+                          $"latches {l.Latches}, holders {l.Holders}, lunges {l.WormLunges}, sips {l.ArkSips}" +
                           $"{(l.WaveReleasedAt >= 0f ? $", wave at {l.WaveReleasedAt - l.EnteredAt:0}s" : "")}, " +
                           $"{l.ExitedAt - l.EnteredAt:0}s]");
             }

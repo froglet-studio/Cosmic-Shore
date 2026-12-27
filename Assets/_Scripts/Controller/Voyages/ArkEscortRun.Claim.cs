@@ -22,7 +22,9 @@ namespace CosmicShore.Gameplay
             pilot.GoalOf = ClaimGoal;
         }
 
-        ArkEscortErrand ClaimErrand(ArkEscortPilot pilot) => IsClaiming(pilot) ? ArkEscortErrand.Goal : ArkEscortErrand.None;
+        // The destroyer's raze (ArkEscortRun.Raze.cs) rides the same errand: either duty sends the seat to the core.
+        ArkEscortErrand ClaimErrand(ArkEscortPilot pilot) =>
+            IsClaiming(pilot) || IsRazing(pilot) ? ArkEscortErrand.Goal : ArkEscortErrand.None;
 
         /// <summary>True while <paramref name="pilot"/> is the squad's claim seat and the current world wants claiming.</summary>
         bool IsClaiming(ArkEscortPilot pilot)
@@ -58,6 +60,7 @@ namespace CosmicShore.Gameplay
         /// <summary>A lap of the nucleus inside its control zone, tilted so the mass laid fills it as a shell, not a ring.</summary>
         Vector3 ClaimGoal(ArkEscortPilot pilot)
         {
+            if (IsRazing(pilot)) return RazeGoal(pilot);
             var cell = CurrentCell;
             Vector3 here = pilot ? pilot.transform.position : Vector3.zero;
             if (!cell) return here;

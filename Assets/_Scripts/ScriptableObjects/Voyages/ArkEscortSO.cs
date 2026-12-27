@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CosmicShore.Gameplay;
+using CosmicShore.Data;
 using CosmicShore.Utility;
 using UnityEngine;
 
@@ -243,6 +244,53 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Min(0f), Tooltip("How much brighter the nucleus glows at the start of that flare (2 = three times).")]
         float pacifyFlareGain = 2f;
 
+        [Header("Holders (a rival crew holds each hostile world's core)")]
+        [SerializeField, Tooltip("The hulls a hostile world's holding crew flies, in order (the first N fly). They are AI " +
+                                 "players of the world's opposing domain, released at its core when the Ark sets course for " +
+                                 "it, so the core is really theirs: their mass is what the cultivator outgrows and the " +
+                                 "destroyer tears down, and the world's creatures spawn in their colour. Empty: no holders " +
+                                 "(the play test of 2026-12-24 found every hostile core empty, taken by the first trail).")]
+        List<VesselClassType> holderHulls = new() { VesselClassType.Squirrel, VesselClassType.Sparrow, VesselClassType.Dolphin };
+
+        [SerializeField, Tooltip("How many holders a hostile world gets at difficulty 1 to 9 (missing entries repeat the " +
+                                 "last). 0 = none at that difficulty.")]
+        int[] holdersByDifficulty = { 0, 1, 1, 1, 2, 2, 2, 3, 3 };
+
+        [SerializeField, Min(1f), Tooltip("A holder that strays past this many nucleus radii from the core is set back at " +
+                                          "the core (a world without a nucleus: past this share of a quarter membrane).")]
+        float holderLeash = 1.6f;
+
+        [SerializeField, Tooltip("When the Ark sets course for a held world (tokens {name}, {count}). Empty shows nothing.")]
+        [TextArea] string holdersLine = "{count} RIVAL HULLS HOLD THE CORE OF {name}";
+
+        [SerializeField, Tooltip("When the squad takes a held world and its holders leave (token {name}). Empty shows nothing.")]
+        [TextArea] string holdersFledLine = "THE RIVALS ABANDON {name}";
+
+        [Header("The turn (the core changing hands, told as it happens)")]
+        [SerializeField, Range(0f, 1f), Tooltip("The squad's share of a hostile core at which the turn begins to be told " +
+                                                 "(the TurningLine), and below which, once told, the rivals are taking it back.")]
+        float turningShare = 0.5f;
+
+        [SerializeField, Tooltip("The squad's share of a hostile core passed the turning share (tokens {name}, {share}, " +
+                                 "{need}). Empty shows nothing.")]
+        [TextArea] string turningLine = "THE CORE OF {name} IS TURNING - {share}% YOURS, {need}% TAKES IT";
+
+        [SerializeField, Tooltip("The squad holds enough of the core but has not worked it long enough (tokens {name}, " +
+                                 "{seconds}). Empty shows nothing.")]
+        [TextArea] string holdLine = "HOLD THE CORE OF {name} - {seconds}S MORE";
+
+        [SerializeField, Tooltip("The squad's share fell back under the turning share after it was told (token {name}, " +
+                                 "{share}). Empty shows nothing.")]
+        [TextArea] string slippingLine = "THE RIVALS ARE TAKING {name} BACK - {share}% YOURS";
+
+        [SerializeField, Tooltip("The squad took the world (tokens {name}, {turned}: the creatures that turned with it). " +
+                                 "Empty shows nothing.")]
+        [TextArea] string takenLine = "{name} IS YOURS - {turned} CREATURES TURN WITH IT";
+
+        [SerializeField, Tooltip("The Ark sailed out of a hostile world the squad did not take (tokens {name}, {share}). " +
+                                 "Empty shows nothing.")]
+        [TextArea] string keptLine = "{name} STAYS HOSTILE - YOU HELD {share}% OF ITS CORE";
+
         [Header("Assaults")]
         [SerializeField, Min(0f), Tooltip("Seconds after the Ark crosses into a hostile world before its first assault is " +
                                           "announced.")]
@@ -338,6 +386,31 @@ namespace CosmicShore.ScriptableObjects
         public float PacifyFlareSeconds => pacifyFlareSeconds;
         public float PacifyFlareGain => pacifyFlareGain;
         public float PacifyNucleusSeconds { get => pacifyNucleusSeconds; set => pacifyNucleusSeconds = Mathf.Max(0f, value); }
+        public IReadOnlyList<VesselClassType> HolderHulls => holderHulls;
+        public float HolderLeash { get => holderLeash; set => holderLeash = Mathf.Max(1f, value); }
+        public string HoldersLine => holdersLine;
+        public string HoldersFledLine => holdersFledLine;
+        public float TurningShare => turningShare;
+        public string TurningLine => turningLine;
+        public string HoldLine => holdLine;
+        public string SlippingLine => slippingLine;
+        public string TakenLine => takenLine;
+        public string KeptLine => keptLine;
+
+        /// <summary>How many holders a hostile world gets at <paramref name="difficulty"/> (0 with none authored).</summary>
+        public int HoldersFor(int difficulty)
+        {
+            if (holdersByDifficulty is not { Length: > 0 } || holderHulls is not { Count: > 0 }) return 0;
+            int i = Mathf.Clamp(difficulty, MinDifficulty, MaxDifficulty) - 1;
+            return Mathf.Clamp(holdersByDifficulty[Mathf.Min(i, holdersByDifficulty.Length - 1)], 0, holderHulls.Count);
+        }
+
+        /// <summary>Set the holders at every difficulty (a runtime copy: the sim's <c>escort.holders</c> override).</summary>
+        public void SetHolders(int count)
+        {
+            holdersByDifficulty = new int[MaxDifficulty];
+            for (int i = 0; i < holdersByDifficulty.Length; i++) holdersByDifficulty[i] = Mathf.Max(0, count);
+        }
         public VesselElementalDebuffByDangerPrismEffectSO FaunaStrikeEffect => faunaStrikeEffect;
         public float FaunaStrikeReach => faunaStrikeReach;
         public float FaunaStrikeCooldown => faunaStrikeCooldown;

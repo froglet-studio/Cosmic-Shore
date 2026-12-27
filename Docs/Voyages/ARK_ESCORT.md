@@ -219,6 +219,43 @@ The lean, swell and flinch are drawn on top of the COURSE pose (`Ark.CoursePosit
 `Ark.Forward`), which is what navigates, what escort roles read and what a party syncs (`Docs/Voyages/PARTY.md` 2).
 Tests: `ArkHelmTests`.
 
+### 2026-12-24: a rival crew holds every hostile core; the turn is told; the destroyer razes (Garrett's "play them" thread)
+
+Four escorts played in the editor on the voyage scene, every seat AI-flown, the camera on the named seat; same route
+(Garland Shallows, Scarab Reef, The Swarm, The Maw). Reports from `ArkEscortRun.Finished`:
+
+| Run | Difficulty, seat | Change | Worlds taken | Hull at worst | Notes |
+|---|---|---|---|---|---|
+| 1 | 3, Sparrow (guardian) | none | 3 of 4 | 76% | Garland: 1 kill, no damage. Scarab: latchers ate 178 plates with "threats 0". |
+| 2 | 5, Squirrel (cultivator) | none | 3 of 4 | 49% | Garland taken in about 30 s with no contest. Scarab took a third of the hull. |
+| 3 | 5, Dolphin (destroyer) | holders | 2 of 4 | 53% | Every world contested; Garland cost 16% of the hull. |
+| 4 | 5, Dolphin (destroyer) | holders, turn, raze | 1 of 4 | 52% | Near misses: Scarab 74% and The Swarm 69% of the 75% needed. |
+
+**What play found.** A hostile world was hostile in name only. Flora is planted outside a control-zone nucleus, so a
+hostile core held nothing; the squad's first trail made the squad its dominant domain, the creatures then spawned in the
+squad's colour (the AI does not hunt them, the threat count does not see them), the cultivator took the world unopposed
+and the destroyer had nothing to destroy. Taking a world was an invisible checklist (share, volume, seconds) that ended
+in a flare and no words; leaving one untaken said nothing. The Dolphin picked up 0 crystals in every run (over 10,000
+choices with none usable). The Frenzy line (0.39M to 8.3M) was never approached, so "destroy prisms to stop a frenzy"
+never came up. The Maw fell to 4 to 6 fps at the end of every run.
+
+**What changed.**
+- `ArkEscortRun.Holders.cs`: when the Ark enters a hostile world the host releases `ArkEscortSO.HoldersFor(difficulty)`
+  AI hulls (`holderHulls`, default Squirrel, Sparrow, Dolphin) of the world's opposing domain at its core, the way Hold
+  the Core's retake crew is released. They are leashed to the core (`holderLeash` nucleus radii), leave when the squad
+  takes the world or the Ark leaves it, and are counted per leg (`LegReport.Holders`). Default counts by difficulty
+  `{0,1,1,1,2,2,2,3,3}` (run 3 and 4 used the first draft's 2 at difficulty 5). Sim knobs `escort.holders`,
+  `escort.holderLeash`.
+- `ArkEscortRun.Turn.cs`: the contest for the current core is told in the feed under the objective chip, from authored
+  lines in the escort asset (`turningLine`, `holdLine`, `slippingLine`, `takenLine`, `keptLine`; `turningShare` 0.5).
+- `ArkEscortRun.Raze.cs`: the Dolphin seat flies through the rival prisms in the current core while the Ark has fewer than
+  `ai.raze.whenThreatsBelow` (5) threats and the rivals hold at least `ai.raze.minRivalVolume` (1500) there. It rides the
+  claim errand (`ArkEscortRun.Claim.cs`).
+
+**Open.** The holders' Sparrow guns are filed under "friendly fire" in the report (103 plates in run 4): they are rival
+fire. One run per change is not a tuning: the escort sim should set the holder counts, and whether 75% share is still the
+right line now that the core has a real owner. The Maw's frame rate and the unreachable Frenzy line are the next items.
+
 ## 5. On the galactic map (the HyperSea)
 
 **Status: wired, minimal** (`claude/voyage-ship`, 2026-11-01). Garrett asked for the escort to "integrate with the

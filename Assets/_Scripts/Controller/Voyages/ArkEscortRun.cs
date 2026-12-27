@@ -441,6 +441,7 @@ namespace CosmicShore.Gameplay
             {
                 _nextLeash = Time.unscaledTime + LeashCheckSeconds;
                 BringWingmates(force: false);
+                LeashHolders();
             }
         }
 
@@ -463,6 +464,7 @@ namespace CosmicShore.Gameplay
             Banner(r.Hostile ? ArkwayVoyageHud.Mood.Threat : ArkwayVoyageHud.Mood.Event, TemplateText.Fill(authored.Arrival, "name", authored.Name, "leg", (leg + 1).ToString(),
                 "legs", _escort.Legs.Count.ToString()));
             OnAssaultLegChanged();
+            OpenHolders(leg);
         }
 
         /// <summary>Below the tier's breach line the Ark is overrun: the escort is lost, as if it had fallen.</summary>
@@ -494,6 +496,7 @@ namespace CosmicShore.Gameplay
             r.HullAtExit = Ark ? Ark.AliveCount : 0;
             r.Reached = true;
             CloseLegMetrics(leg, r);
+            TellKept(r);
         }
 
         void Sample()
@@ -599,7 +602,7 @@ namespace CosmicShore.Gameplay
                 if (status == null || !status.Transform) continue;
                 float seatLeash = leash;
                 if (status is Component sc && sc && sc.TryGetComponent(out ArkEscortPilot escortPilot))
-                    seatLeash = IsClaiming(escortPilot) ? ClaimLeash(escortPilot.Leash(leash)) : escortPilot.Leash(leash);
+                    seatLeash = IsClaiming(escortPilot) || IsRazing(escortPilot) ? ClaimLeash(escortPilot.Leash(leash)) : escortPilot.Leash(leash);
                 if (!force && (status.Transform.position - ark.Position).sqrMagnitude <= seatLeash * seatLeash) continue;
                 // Back to its seat's slot beside the Ark (ArkFormation: clear of the hull's own extent).
                 if (TryWingmateSlot(status, out var slot))
@@ -660,6 +663,7 @@ namespace CosmicShore.Gameplay
             foreach (var w in _wingmates)
                 if (swapper && Alive(w) != null) swapper.DespawnAiCompanion(w);
             _wingmates.Clear();
+            CloseHolders();
             _seeded.Clear();
             _seatSwaps.Clear();
             _cells.Clear();

@@ -45070,3 +45070,17 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **His Mum Said That He Had Got His Uncle's Ears**: does he read as rather bigger than he was?
 31. **He Had Been Told That It Would Only Stop Her Flying**: can you follow the scarf all the way round?
 32. **He Had Been Brought Up Not to Ask Things**: can you find who should have asked?
+
+## 🟡 Ark escort: rival holders, the turn told, the destroyer's raze (2026-12-24, `claude/project-thread-zrs7ro`)
+
+Compiled in the open Unity 6.3 editor with 0 `error CS`, and played: four escorts (difficulty 3 and 5, guardian,
+cultivator and destroyer seats, seed 12), reports in `Docs/Voyages/ARK_ESCORT.md` §4 (2026-12-24). NOT RUN: the
+edit-mode tests `ArkHoldersTests` (the editor's test run stopped at a "Scene(s) Have Been Modified" prompt on unsaved
+scene work, which was cancelled), and `unity_refcompile` (it needs `fcntl`, so it does not run on Windows).
+- [ ] Test Runner, EditMode: `CosmicShore.Tests.ArkHoldersTests` passes (4 tests).
+- [ ] Escort at difficulty 5 (it is archived from the quay: launch it from the Toy Box or a test): entering Scarab Reef
+      shows "2 RIVAL HULLS HOLD THE CORE OF SCARAB REEF" in the feed, and red-domain hulls fly in its core.
+- [ ] Flying mass into the core shows "THE CORE OF ... IS TURNING", then "HOLD THE CORE"; taking it shows "... IS YOURS"
+      and the rivals leave. Sailing on without taking it shows "... STAYS HOSTILE".
+- [ ] The Dolphin seat (AI) leaves the Ark for the core when it is calm and comes back when attackers come.
+- [ ] Difficulty 1: no holders, no change from before.

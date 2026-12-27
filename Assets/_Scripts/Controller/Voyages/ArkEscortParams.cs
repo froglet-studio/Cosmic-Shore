@@ -130,6 +130,18 @@ namespace CosmicShore.Gameplay
                 t.Escort.PacifyNucleusSeconds = v;
                 return true;
             });
+            Register("escort.holders", (t, _, v) =>
+            {
+                if (v < 0f || v > 9f) return false;
+                t.Escort.SetHolders(Mathf.RoundToInt(v));
+                return true;
+            });
+            Register("escort.holderLeash", (t, _, v) =>
+            {
+                if (v < 1f || v > 20f) return false;
+                t.Escort.HolderLeash = v;
+                return true;
+            });
             Register("escort.pacifyShare", (t, _, v) =>
             {
                 if (v < 0f || v > 1f) return false;

@@ -255,6 +255,12 @@ namespace CosmicShore.Gameplay
             "1: a squad with no cultivator (no Squirrel) sends one seat to lay mass in a calm hostile world's nucleus until the world turns");
         public static readonly EscortGene ClaimWhenThreatsBelow = Define("ai.claim.whenThreatsBelow", 2f, 0f, 6f,
             "the claim seat goes to the nucleus only with fewer threats than this near the Ark");
+        public static readonly EscortGene RazeOn = Define("ai.raze.on", 1f, 0f, 1f,
+            "1: the squad's destroyer (the Dolphin seat) tears the rivals' prisms out of a hostile world's core while the Ark is calm enough");
+        public static readonly EscortGene RazeWhenThreatsBelow = Define("ai.raze.whenThreatsBelow", 5f, 0f, 20f,
+            "the destroyer goes to the core only with fewer threats than this near the Ark");
+        public static readonly EscortGene RazeMinRivalVolume = Define("ai.raze.minRivalVolume", 1500f, 0f, 50000f,
+            "the destroyer goes to the core only while the rivals hold at least this control volume in it");
         public static readonly EscortGene ClaimWeavePeriod = Define("ai.claim.weavePeriod", 12f, 4f, 60f,
             "seconds for one lap of the claim seat's weave inside the nucleus");
         public static readonly EscortGene DutyGuardSeat = Define("ai.duty.guardSeat", 1f, 0f, 1f,

@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-24-a-rival-ai-crew-now-holds-each-hostile-e-148062",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-24T16:56:33+00:00",
+  "area": "the Ark escort (voyages lane)",
+  "summary": "A rival AI crew now holds each hostile escort world's core (count by difficulty, new ArkEscortSO holder fields), the contest for a core is told in the toast feed (new authored lines), and the Dolphin seat razes rival prisms in the core through the claim errand.",
+  "why": "Play test 2026-12-24: hostile cores were empty, so the squad's first trail turned the world and its creatures to the squad's colour; taking a world had no contest and no words; the destroyer had nothing to destroy.",
+  "branch": "claude/project-thread-zrs7ro",
+  "commit": "e329dd2e3",
+  "paths": [
+    "Assets/_Scripts/Controller/Voyages/ArkEscortRun.Claim.cs",
+    "Assets/_Scripts/Controller/Voyages/ArkEscortRun.Holders.cs",
+    "Assets/_Scripts/Controller/Voyages/ArkEscortRun.Raze.cs",
+    "Assets/_Scripts/Controller/Voyages/ArkEscortRun.Turn.cs",
+    "Assets/_Scripts/ScriptableObjects/Voyages/ArkEscortSO.cs"
+  ]
+}

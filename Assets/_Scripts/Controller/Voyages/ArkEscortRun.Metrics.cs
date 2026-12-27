@@ -424,6 +424,7 @@ namespace CosmicShore.Gameplay
                 float share = SquadShare(cell, squad);
                 r.PeakSquadControl = Mathf.Max(r.PeakSquadControl, mine);
                 r.PeakShare = Mathf.Max(r.PeakShare, share);
+                TellTurn(leg, r, share, mine);
                 if (share < line || mine < minVolume || r.NucleusSeconds < dwellNeed) continue;
 
                 int before = HostileCount(cell, squad);
@@ -440,6 +441,8 @@ namespace CosmicShore.Gameplay
                 r.FaunaTurned = turned;
                 _report.PacifiedLegs++;
                 SignalPacified();
+                TellTaken(r);
+                HoldersFlee(leg);
                 CSDebug.LogVerbose(CSLogChannel.ToyBox,
                     $"[ArkEscort] {r.Name} pacified at {share:P0} of its control volume ({turned} creatures turned).");
             }
