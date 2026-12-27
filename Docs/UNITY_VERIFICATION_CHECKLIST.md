@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Front Door Is in the Roof, Every Eighth One Is Theirs, Somebody Lives in Row F, Only Two More Ladders, Keep Your Hat On and Your Mouth Shut, Two Mornings a Year, if It Is Not Cloudy (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Front Door Is in the Roof, Every Eighth One Is Theirs, Somebody Lives in Row F, Only Two More Ladders, Keep Your Hat On and Your Mouth Shut, Two Mornings a Year, if It Is Not Cloudy". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Front Door Is in the Roof**: Fly over the roofs between the washing and the ovens, drop through a square hole into a room, and come up out of the next one
+2. **Every Eighth One Is Theirs**: Fly down the black river from fire to fire, in under the strings beside the biggest raft, and down with the birds
+3. **Somebody Lives in Row F**: Fly round the outside past all the arches, over the top edge into the middle, and up the rows between the chimneys
+4. **Only Two More Ladders**: Fly up the cliff beside the ladders, past the satchels, and out over the edge into the maize where everybody is waiting
+5. **Keep Your Hat On and Your Mouth Shut**: Climb with the arm to the ship at the top, hang beside the front row, and come down through the rain of pennies
+6. **Two Mornings a Year, if It Is Not Cloudy**: Fly up the beam from the tower to the mountain, through the hole and out on the other side, and back over the heads of everybody waiting
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Counts Even If He Falls Off, Then He Threw His Axe in the Lake, One Hand for the Ship and One for Yourself, They Could Not Afford Fireworks, It Is a Good Year if It Gets to the River, There Are Two Hundred People Inside That One (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Counts Even If He Falls Off, Then He Threw His Axe in the Lake, One Hand for the Ship and One for Yourself, They Could Not Afford Fireworks, It Is a Good Year if It Gets to the River, There Are Two Hundred People Inside That One". Never run in Unity. Toy Box, Cell Selector.

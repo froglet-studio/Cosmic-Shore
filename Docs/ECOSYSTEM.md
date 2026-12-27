@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Front Door Is in the Roof, Every Eighth One Is Theirs, Somebody Lives in Row F, Only Two More Ladders, Keep Your Hat On and Your Mouth Shut, Two Mornings a Year, if It Is Not Cloudy** (2026-12-25), six cells:
+
+- **The Front Door Is in the Roof**: A town with no streets, where every house is built on to the side of the next one and everybody walks about on top. Half of the roofs have a square hole with a ladder in it, and there are ovens, washing lines and people cooking up there. Down in the rooms there are beds, and bulls' horns on the walls
+- **Every Eighth One Is Theirs**: Fishermen on bamboo rafts on a black river at night, each with a basket of fire on a pole and ten cyan birds on strings. The birds are diving under the raft after orange fish, and two at the back are waiting for their turn
+- **Somebody Lives in Row F**: An old stone arena with three floors of arches, partly fallen down, and a whole town built inside it. Houses stand on the seats in rows, there is washing between the arches, a church where the lions came out, and a fountain where the sand was
+- **Only Two More Ladders**: A village on top of a cliff, with the school at the bottom of it. Seventeen ladders are tied on to the rock, and fifteen children with satchels are climbing home on them, with three grown-ups to catch the shoes. There are goats on the ledges, and maize, dogs and soup at the top
+- **Keep Your Hat On and Your Mouth Shut**: A wooden pirate ship on a long arm at a fair, stopped straight up and upside down with everybody hanging in their seats, while pennies, shoes and hats rain down on the crowd. Two more ships on the other sides of the fairground have only started
+- **Two Mornings a Year, if It Is Not Cloudy**: A mountain with a hole right through it. On two mornings a year the sun comes up exactly behind the hole, and one beam crosses the valley and lands on the church tower. The whole village is standing in the churchyard with coffee
+
 **It Counts Even If He Falls Off, Then He Threw His Axe in the Lake, One Hand for the Ship and One for Yourself, They Could Not Afford Fireworks, It Is a Good Year if It Gets to the River, There Are Two Hundred People Inside That One** (2026-12-25), six cells:
 
 - **It Counts Even If He Falls Off**: Ten horses racing round a town square covered in orange earth, with nobody using a saddle and mattresses stacked on the corner. One horse has lost its rider and is still in it, the whole town is packed into the middle with the flags of ten streets, and there is a thin tower on one side
