@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Candlestick Maker Is Doing All of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Candlestick Maker Is Doing All of It
+  Description: There are three men in a tub, and it is out at sea. And there is a butcher, and he has got his sausages, and there is a baker, and he has got a hat on, and there is a man who makes candlesticks. And nobody ever says why. That is what I want to know. Did they have an argument? Were they all in the same bath? My nan says that it was a fair, and there were some ladies in the tub, and those three were not meant to be looking. And they put that in the song so that everybody would know, for ever. And they have only got a big spoon for an oar. And the butcher is on one side, and he is a big man, and so the other two have both got to be on the other side. If the baker sneezes they will all go in. And it is a round one, so it does not go along, it only goes round. So first the butcher can see the land, and then it is the baker, and then it is him. And they all shout, there it is! And they are all pointing at a different place. And it is the same place. And the candle is still alight. He has got his hand round it. The other two have given up, and he is singing to it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1be655522b35b4e425c99ecbb4bf0d72, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b28c8efd6e8c4d23692bcce24e2d1352, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 81a1e79d758360cfcb7b05c8f4758f4c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d09f552d66b39e9f3a522c0056f94e07, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b6f79d1c31e47126004b1825a9320508, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 7800
+    FrenzyExit: 7200
+    RestlessEnterVolume: 25181200
+    RestlessExitVolume: 25178000
+    FrenzyEnterVolume: 25228600
+    FrenzyExitVolume: 25219000

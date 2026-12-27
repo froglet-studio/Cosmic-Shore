@@ -94,7 +94,7 @@ def tube(w, pts, radii, dom, part, n=12, step=46.0, bands=None):
         for e in range(n):
             g = math.tau * (e + 0.5 * (k % 2)) / n
             o = x * math.cos(g) + y * math.sin(g)
-            fill(w, p + o * r, o, ax, (math.tau * r / n * 0.88, 10, L[-1] / m * 0.88), dom if bands is None else bands(u, g), part, 448.0, 1150.0)
+            fill(w, p + o * r, o, ax, (math.tau * r / n * 0.88, 5.5, L[-1] / m * 0.88), dom if bands is None else bands(u, g), part, 448.0, 1150.0)
 
 
 def build(w):
@@ -113,7 +113,7 @@ def build(w):
             o = S * math.cos(g) - Z * math.sin(g)
             if -215 < s < 330 and math.sin(g) > 0.42:                        # that is where you can see in
                 continue
-            fill(w, U * s + o * P(1, 1, 0.94) * r, o, U + o * 0.10, (math.tau * r / n * 0.92, 8, 47), W.BLUE if i in (0, 5, 17) or k % 13 == 0 else ARMOUR, "two hundred bits", 424, 1172)
+            fill(w, U * s + o * P(1, 1, 0.94) * r, o, U + o * 0.10, (math.tau * r / n * 0.92, 5, 47), W.BLUE if i in (0, 5, 17) or k % 13 == 0 else ARMOUR, "two hundred bits", 424, 1172)
     hd = h(0, 640)
     for q in W.fibonacci(210):                                               # he can only see a slot
         loc = q @ U
@@ -121,7 +121,7 @@ def build(w):
         if abs(loc - 0.12) < 0.10 and f > 0.45:
             continue
         beak = 1 + 0.34 * max(0, f) ** 6
-        fill(w, hd + q * 158 * beak, q, W.tangent_pair(q)[0], (41, 10, 41), W.BLUE if abs(loc - 0.12) < 0.2 and f > 0.2 else ARMOUR, "a letter box", 424, 1172)
+        fill(w, hd + q * 158 * beak, q, W.tangent_pair(q)[0], (41, 5.5, 41), W.BLUE if abs(loc - 0.12) < 0.2 and f > 0.2 else ARMOUR, "a letter box", 424, 1172)
     for k in range(4):
         ring(w, h(0, 470 + 22 * k), U, 176 - 10 * k, 22, (17, 24), W.BLUE if k == 1 else ARMOUR, "a letter box")
     for j in range(7):                                                       # and a feather
@@ -164,7 +164,7 @@ def build(w):
         for j in range(-14, 15):
             x, z = 56 * i, 56 * j
             y = G + 12 * math.sin(i * 1.3) * math.cos(j * 1.1)
-            fill(w, P(x, y, z), UP, X, (53, 12, 53), W.BLUE if (i * 5 + j * 3) % 11 == 0 else FIELD, "a field", 424, 1172)
+            fill(w, P(x, y, z), UP, X, (53, 8, 53), W.BLUE if (i * 5 + j * 3) % 11 == 0 else FIELD, "a field", 424, 1172)
     boy = P(-560, G + 20, -520)                                              # and there has to be a boy
     man(w, boy, UP, W.unit(P(0.8, 0, 0.3)), PLUME, 1.45, ((0.95, 1.0), (0.4, 0.2)), 0.2, part="a boy")
     for k, (x, z, ht) in enumerate(((-820, 330, 9), (-560, 700, 10), (0, 860, 11), (560, 700, 10), (830, 330, 9))):       # with tents
@@ -175,7 +175,7 @@ def build(w):
             for i in range(n):
                 g = math.tau * i / n
                 o = P(math.cos(g), 0, math.sin(g))
-                fill(w, c + o * r + UP * (24 + 48 * j), o + UP * (0.5 if j > 3 else 0), UP - o * (0.5 if j > 3 else 0), (math.tau * r / n * 0.92, 13, 46), (PLUME if k % 2 else FIELD) if i % 2 else W.BLUE, "tents", 424, 1172)
+                fill(w, c + o * r + UP * (24 + 48 * j), o + UP * (0.5 if j > 3 else 0), UP - o * (0.5 if j > 3 else 0), (math.tau * r / n * 0.92, 18, 46), (PLUME if k % 2 else FIELD) if i % 2 else W.BLUE, "tents", 424, 1172)
         for i in range(4):
             fill(w, c + UP * (48 * ht + 60) + X * (22 + 34 * i), Z, X, (46 - 11 * i, 10, 31), PLUME, "tents", 424, 1172)
     for i, d in enumerate(W.fibonacci(28)):
