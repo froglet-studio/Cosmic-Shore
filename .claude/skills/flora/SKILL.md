@@ -953,6 +953,12 @@ Each of these was wrong in the first picture and right after the change named.
 * **What lies in a cup goes three quarters of the way up.** Eggs at the true depth of a bird's nest fungus were never seen; raise the bed until a side view shows them.
 * **Look past the figure list for doubles.** Some plants come from other tools: a Lotus was drawn here before anyone saw `LotusFlora.prefab`. Search
   `Assets/_Prefabs/FloraAndFauna` for every name the plant could have, first.
+* **Then see it in the game.** `python3 Tools/Build/figure_in_game.py WhaleBones BlackHole:mass` grows a plant in Amoebius and
+  photographs it from six sides, upright. Of ten figures seen this way on 2026-12-27, the best were one bold hole (cat in a moon, bear in a
+  mountain), ribs and rings with sky between them, and one smooth skin (Klein bottle, volcano). Judge from within 316 units: further off
+  the game swells prisms into dark blocks and a rib cage is a lump. So the outline alone must say what it is from afar.
+* **A single root prism is a weak spot while the plant is young.** Ram it before the second ring stands and the plant dies. Charge waits 5
+  seconds a ring, so there it happens most. Where a drawing allows it, let two or three prisms stand on the crystal.
 
 ## 10. Checklist for a new or reworked species
 
