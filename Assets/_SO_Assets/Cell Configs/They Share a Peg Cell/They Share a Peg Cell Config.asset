@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Share a Peg Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Share a Peg
+  Description: The core is the sun, who has only just sat down. The moon is doing up a cufflink. There are owls coming in at one door and larks going out of the other, and there is a bat asleep on the rail that is meant for the hats. The stars have a long bench to themselves and they are all looking for the other glove. The sun says that it was very warm out, and the moon says was it, and he has never been sure what she means by that. They have shared a peg for four thousand million years and they have hardly had a proper talk. Once, only the once, somebody had written it down wrong and they were both on at the same time. It went quite dark in the middle of the day, and everybody got out of their cars, and looked up, and clapped.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 524b1035ae979ec5ba0da23dffe2d37b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fb47b19a23aca15d7ae64bbc4543d306, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6fa34a72b174f3a7805e25f305a4a30a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0280730b052b30339329bf330759bfb1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 66897200
+    RestlessExitVolume: 66894000
+    FrenzyEnterVolume: 66951600
+    FrenzyExitVolume: 66942000

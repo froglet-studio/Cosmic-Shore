@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Think That It Is the Weather That Changes Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Think That It Is the Weather That Changes
+  Description: The core is the tortoise. There is an island with a school on it, and a bus, and it is on her back, and nobody up there has ever asked. She is four thousand, and she is on a long swim to see her sister. They think that it is the weather that changes. One year they had palm trees. There is a pilot fish out in front with a map, and somebody to hold the lamp at night. When she has to come up for a breath they call it low tide, and the children all run out on the sand with buckets, and somebody has left a spade in her. She does not mind. She goes very steadily on a Sunday, because of the cakes. She would like to know what they have named it. She would like it to be something pretty.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ff3c93b689969cfb53eeb2d56ea668ac, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b2e464696472f36453bbb2b0cc8bd6f8, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ddd0c2090aa28ff18b6fc19029ed88b8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7caecc360d3e1c6ccc0e8a74206730ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 72079200
+    RestlessExitVolume: 72076000
+    FrenzyEnterVolume: 72133600
+    FrenzyExitVolume: 72124000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Not Know That He Would Melt Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Not Know That He Would Melt
+  Description: He was invited in January, when it seemed like a reasonable idea, and nobody thought to check the date. The core is him. He is in black tie, because the invitation said black tie, and he is trying very hard not to drip on the canapes. The Duchess has introduced him to three different people now as somebody terribly interesting from the north, which is one way of putting it. His hat did fit him this morning. The waiter has offered him ice, twice, and he could not think what to say. He has not told anybody, and nobody has said anything about it either, which he feels is very British of them, and he has begun to stand a little bit closer to the punch. It has been a lovely afternoon, and he would do it all again. He is not certain that he will be able to.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8df1de9032a89a1de32dbc5974e94146, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fa9053612dcfc91f01df1876f012c9a3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 98910200
+    RestlessExitVolume: 98907000
+    FrenzyEnterVolume: 98972600
+    FrenzyExitVolume: 98963000
