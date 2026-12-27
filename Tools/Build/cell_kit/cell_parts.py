@@ -1442,6 +1442,7 @@ BLANK = "    - stream: 0\n      offset: 0\n      format: 0\n      dimension: 0\n
 def mesh_asset(name, soup, unit=False):
     """A native mesh, positions and flat normals only: nothing here reads a UV or a tangent. unit: bounds exactly +-1."""
     n = np.cross(soup[:, 1] - soup[:, 0], soup[:, 2] - soup[:, 0])
+    soup, n = (q[np.linalg.norm(n, axis=1) > 0] for q in (soup, n))    # a triangle with no area has no way to face
     n = n / np.linalg.norm(n, axis=1, keepdims=True)
     raw = np.concatenate([soup.reshape(-1, 3), np.repeat(n, 3, 0)], 1)
     key = np.round(raw, 5)
