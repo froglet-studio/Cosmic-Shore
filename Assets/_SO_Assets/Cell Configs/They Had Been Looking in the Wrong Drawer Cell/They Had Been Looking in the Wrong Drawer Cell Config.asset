@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Been Looking in the Wrong Drawer Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Been Looking in the Wrong Drawer
+  Description: There was a professor who had got it in a stone. And he was very pleased with it. It is a leaf, it is like a feather, and every bit is opposite the other bit, and nobody had seen it before, so he wrote it down and he gave it a name, and he put extinct. That was a Tuesday, more or less. And it was the same year. A man was walking home up a valley and he was a long way from anywhere, and there was a big tree with a little house at the bottom for saying thank you to it. And he said what is that. And they said, that is the water fir. We give it to the cows. It took them years to get the one thing next to the other thing. They had a war on. And then somebody put the twig down on the stone, and it fitted. And he had to go and get a rubber. So they sent the seeds to everybody, in envelopes, and now there is one outside the car park by the swimming baths. Fly up through the feathers, round and round, and have a look at the stone, and then at the tree, and then at the stone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6d13b6d4b211be749de1ad75a66c334f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 10f9369577475a7f12d45b825e4dc038, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bef37823fc36681b244209d16d9b1fb6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 20678200
+    RestlessExitVolume: 20675000
+    FrenzyEnterVolume: 20725600
+    FrenzyExitVolume: 20716000

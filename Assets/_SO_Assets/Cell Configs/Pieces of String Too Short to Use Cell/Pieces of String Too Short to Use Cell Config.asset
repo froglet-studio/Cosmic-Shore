@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Pieces of String Too Short to Use Cell Config
+  m_EditorClassIdentifier:
+  CellName: Pieces of String Too Short to Use
+  Description: The core is the ball. She was a careful woman, and she never threw a piece away. There was a box, and it said on it what was in it, and it said it very neatly. Then one wet afternoon she tied two of them together, only to see. She did think that she ought to stop when it would not go through the kitchen door. It has been round the world twice now, and there is a bit over. People come. There is a rope for the queue, and that is string as well. The mountaineers wanted it, and so did a man with a very big kite, and she was very nice to them, but she would not cut it. She is after something to tie up a parcel. It only needs to be about that long. She has been all the way through it, and there is not one piece in there that is short enough.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8fc4cf674e77ef824dcccb7be8418b3c, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 46222384d94a5ca7b21eb3635e3f9848, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63af36b27e051ce0e6745df305076675, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 169979200
+    RestlessExitVolume: 169976000
+    FrenzyEnterVolume: 170033600
+    FrenzyExitVolume: 170024000

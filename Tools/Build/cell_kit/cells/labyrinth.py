@@ -169,7 +169,7 @@ def _shots():
 
 
 SHOTS = _shots()
-PARTS = {"nucleus": "Treasurechest", "membrane": "Masonry", "cytoplasm": ("Barb", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Treasurechest", "membrane": "Masonry", "cytoplasm": ("Barb", "even"), "sky": "Firebreathers"}
 FLORA = [
     {"species": "LanternCap", "element": "Space", "count": 9, "cap": 12, "sites": W.BASKET, "scale": 1.3},
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 1.0},

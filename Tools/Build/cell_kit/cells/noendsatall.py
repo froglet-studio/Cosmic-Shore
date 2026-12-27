@@ -243,7 +243,7 @@ SHOTS = {
     "peg": eye([-200, -560, -1040], [-60, -480, -440], 84),
     "back": eye([-500, 260, 1010], [0, -140, 0], 108),
 }
-PARTS = {"nucleus": "Molecule", "membrane": "Bunting", "cytoplasm": ("Leaf", "even"), "sky": "Neighbour"}
+PARTS = {"nucleus": "Molecule", "membrane": "Bunting", "cytoplasm": ("Bakersdozen", "even"), "sky": "Neighbour"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is All Going to the Same Place Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is All Going to the Same Place
+  Description: There's one snake. It's got one tail and one tummy and it goes along perfectly well until you get to about there, and then there's two of him. And they've each got their own ideas. That one wants to go left. He's always wanted to go left. And there's a mouse. And you'd think, well, that's one mouse and one tummy, it doesn't matter who has it. But he's got hold of the front end and he's got hold of the other end, and they're neither of them letting go, and it can take four hours, a mouse. The man that looks after them has to put a card in between. He puts a bit of cardboard, like in an exam. And that one has his, and that one has his, and then you take the card away and they've both had dinner. And they're ever so pleased. And then one of them smells mouse on the other one. So that's them off again. You can't have the back half of yourself eating your dinner.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 0781795002ca59c11523af5e64a0d283, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1e43063a13cd6684b757d6888651d38a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8d49c5711d02e12492c31afb1dc7b969, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 36176200
+    RestlessExitVolume: 36173000
+    FrenzyEnterVolume: 36225600
+    FrenzyExitVolume: 36216000

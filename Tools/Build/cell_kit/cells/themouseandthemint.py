@@ -161,7 +161,7 @@ SHOTS = {
     "candle": eye([240, -300, -1080], [460, -440, -520], 84),
     "leaves": eye([660, 460, -760], [0, 60, 0], 100),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Ivy", "cytoplasm": ("Sprig", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Storybook", "membrane": "Ivy", "cytoplasm": ("Sprig", "even"), "sky": "Window"}
 FLORA = [
     {"species": "Acacia", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},

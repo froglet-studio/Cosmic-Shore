@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Nothing There, but It Smells Lovely Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Nothing There, but It Smells Lovely
+  Description: There's a pipe, and it goes for forty miles, and it's full of gas. And it's got a hole in it. And you can't see gas. You can't smell it, either, so what they do is they put a stink in it. They put in a thing that smells of cabbage. And it smells of dead things as well, a bit. And there's a man in a truck, and he's got to find the hole. He's got a machine. He's got a map. He's been at it nine days. And he's got out for his sandwich, and he's looked up, and there's six vultures going round. And he's thought, oh, something's died. And they've come down, and they've gone up. They've come down again. They can't find it. They can smell it, it's the best thing they've ever smelled. It's enormous. And there's no body. And he's looked at them, and he's looked at where they're looking. And he's got his spanner. They wouldn't leave. They were there while Thursday, going round, with their napkins on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5d927b7e1db3ec2642b07183bd6c6427, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d64f34f0cdca0ecdac72b176486bd3e8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 56089200
+    RestlessExitVolume: 56086000
+    FrenzyEnterVolume: 56140600
+    FrenzyExitVolume: 56131000

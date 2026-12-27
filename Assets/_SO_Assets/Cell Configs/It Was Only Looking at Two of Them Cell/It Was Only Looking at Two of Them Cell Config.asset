@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Looking at Two of Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Looking at Two of Them
+  Description: Her mum gave her a doll, and she said, keep it in your pocket, and do not show anybody, and if it all goes wrong then give it something to eat. And then she died. And there was a stepmother, and there were two sisters, and one night they let all of the candles go out on purpose. And they said, go and get a light, from the witch. And she went. And the doll's eyes were like two candles, and it said, go on then. And the fence was made of bones and it had skulls on the top. And the witch gave her jobs, she had to pick all of the black bits out of the wheat, and the doll did it. The doll always did it. And the witch said, how did you do all of that? And she did not say about the doll. She only said, my mum's blessing. And the witch said, I do not want any of that in here, and she pushed her out, and she gave her a skull off the fence with the eyes lit up. And she was going to throw it in the hedge. And it said, do not throw me. And she took it home. And it looked at the stepmother, and it looked at the sisters, and it would not stop looking. They hid and it still looked. And in the morning there were only three little heaps. And it never even looked at her once. I have got something in my pocket and I am not telling you what. My nan said that it is better if you do not.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5fd6f84eaf9a18fbecabda32886e8db3, type: 3}
+  Sky: {fileID: 2100000, guid: ac4ef7307a2d0e346435f1cdc384b3b2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: beaf6738945fc21864a7e50316b2f8ab, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5f62aa6182479cbbe910eae5dee435fd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 49962200
+    RestlessExitVolume: 49959000
+    FrenzyEnterVolume: 50008600
+    FrenzyExitVolume: 49999000

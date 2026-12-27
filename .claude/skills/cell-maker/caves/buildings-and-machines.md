@@ -223,3 +223,33 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **Organ pipes**: a row of rings each, tallest in the middle, gold and pale by turns, one ring in the third colour for the mouths.
 - **Letters** are gold on pale boards. Violet on gold or on pale cannot be read.
 - **A bouncy castle**: fat rings, 37 high and 30 thick, two to a stripe.
+
+## Towers, rings and bowls (2026-12-27, batches 384 to 395)
+
+- **A round tower of boxes** (shoes, post, anything stacked) is fourteen rows of about twenty four boxes laid like bricks, each pushed out by a random little amount, in five colours, with one small label a different colour on every box: rich to look at and cheap to make.
+- **A ring of fire** is an iron ring with about fifty tongues of three plates leaning up and outward by turns, two colours, with nothing solid inside so whatever flies through it can be seen.
+- **A glass bowl or tank that is empty air** wants bands of two colours like a beach ball round it, never one solid colour, or the eye gives up on it; whatever floats in it only belongs near the open top.
+- **An oven** is a brick dome with a flat dark mouth cut in the front, a ring of stones in two colours round the mouth, and a handful of tongues of fire on a ledge just inside.
+- **A clock with two halves of a colour** and one pair of hands over the join is the cheapest way to say that a clock has two sides to it, a kitchen side and a dining room side, a day side and a night side.
+- **A bridge in mid air** is a single row of planks across the whole view with a little sag, two thin ropes, a ledge at each end where the queue stands, cliffs both sides and nothing at all between them and the river far below.
+- **A dodgem car** is an oval of bumper plates, two body ovals, two lamps, a wheel and a pole up to a net overhead with sparks where the pole touches it; seven of them round a ring, each driver in a different hat, is the whole ride.
+
+## Workshops, taps and streets (2026-12-27, batches 396 to 407)
+
+- **A wind you can see**: a ball of thirty odd bands of string, eleven wide ribbons that leave it at a slant and end in a curl, and hats caught in it. Ribbons that hug the ball cannot be seen; they must stand 300 out from it.
+- **A rose window** is the front of the ball: twelve spokes and twelve small rings on the ball itself in gold, glass between them in three colours, and a dark back so that the lamp does not wash it out.
+- **A tap**: a brass ball, a cross handle on a stem, a spout of five rings that comes forward and turns down, and water in rings to the floor. Write COLD on it.
+- **A square of houses** behind the core belongs on a circle of 850, starting at y -500. At 925 and -520 the first floor is already outside the cell and the whole street goes missing without a word.
+
+- **A staircase that goes anywhere**: 15 treads from 600 to 1006 out along any direction, each 7.5 lower along its own up, two rails with four posts, and a doorway with a light in it at the end.
+- **A windmill** is nine rings that get smaller, a cap, and four lattice sails of two long rods with short bars. The sails carry it; make them 300 long.
+- **A pipe that winds round the room** is three plates (floor and two sides) at each of 250 steps, with a ball riding in it at every sixth, bigger as it goes up.
+- **Ships that lean**: a hull of nine ribs of nine planks, a deck, and masts with furled sails. Two ropes to the roof show that they are aground.
+
+- **A room with an office on every wall**: a small class that wraps the drawing tools and turns every plate, ring and rod by a matrix (`Tilt` in `cells/leftonsideways.py`). Draw one desk, with a person at it, and stand it on any wall. The same class turns any furniture upside down.
+- **A tunnel** is eight arches one behind the other, with bricks between them in two teams. The rings run away from you by themselves.
+- **Layers in a wall** (a cake, a cliff): one team for each course, level all the way round, soft layers set back by 22, and one plate in six left out.
+
+- **A street of house fronts** that lean on each other: a tilted up vector per house, windows in the light team, a stepped roof, two props behind. Two rings of them, the inner one with gaps.
+- **Doors ajar all round a room**: turn each door about its own hinge by a different amount, with a frame that stays square and a few steps up to it.
+- **Loops of string or bunting from peg to peg**: a parabola of nine points, 96 deep, five courses, each course half a step round from the last.

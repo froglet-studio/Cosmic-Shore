@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Picked It Up and He Said See You in a Year Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Picked It Up and He Said See You in a Year
+  Description: It was New Year and they were having their dinner, and the king would not start until something had happened. And something happened. A man came in on a horse, and he did not get off, and he was green. All of him was green, and so was the horse. He had got a bush in one hand and an axe in the other one. And he said, who wants a go. You can hit me with this, once, as hard as you like, and in a year I get to do it to you. And everybody looked at their dinner. So one of them got up, and he was the king's nephew, and he did it, and he chopped his head right off. And it rolled about and people kicked it. And the man walked over and he picked it up by the hair, and he got back on his horse. And the head opened its eyes and it said, do not be late. And it was a whole year. And he did go. And he only got a little cut, and that was for telling a fib about a belt.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1baec7624dcfd53e785d6f62f8117f30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a223a3d69dc959b92a9df33d30075bbd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 735e3b91b4e969d8fbc57ac1421eec9c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 69261200
+    RestlessExitVolume: 69258000
+    FrenzyEnterVolume: 69307600
+    FrenzyExitVolume: 69298000

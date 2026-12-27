@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Told Them What Was in the Horse Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Told Them What Was in the Horse
+  Description: There was a big horse outside, and everybody liked it, and he did not. And he said, I do not trust them, and I do not trust them when they give me a present either. And he threw his spear and it stuck in the side of it, and it went boing, and you could hear that it was hollow. And they could have listened, there. And then two snakes came out of the sea. They were as big as the boats, and they had got red eyes, and they came straight up the beach and they did not go for anybody else. And he had got two boys. And they went round all three of them, round and round, and he pulled and he pulled. And everybody said, that is because he was rude about the horse. So they took it in. And there is a statue of it, and it was under a field for more than a thousand years, and his arm was missing, and they put on a straight one. And then a man found the real arm in a shop. And it was bent, it was up behind his head. They had got it wrong for four hundred years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 005df3de0b62b0a9c97ae92a4237570f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5fd6f84eaf9a18fbecabda32886e8db3, type: 3}
+  Sky: {fileID: 2100000, guid: 3a3eda96430e3c4cdb88fd478a5fad87, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3e47e4115eeda69f7c93e525ddb45e27, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f7fd59c3af5bb726df417c6a1dbbf397, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 80602200
+    RestlessExitVolume: 80599000
+    FrenzyEnterVolume: 80648600
+    FrenzyExitVolume: 80639000

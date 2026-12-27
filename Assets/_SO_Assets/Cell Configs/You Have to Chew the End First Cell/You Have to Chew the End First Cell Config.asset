@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Chew the End First Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Chew the End First
+  Description: It is half past five, and it is already warm. And you come out, and you look up, and you choose one. It wants to be about as long as your hand and as thick as your little finger. And you say good morning to it, and you snap it off. And you chew it. It is horrible. It is like biting a door. And you chew it until it has gone into a brush, and then you do your teeth with it, and you stand there, and you look at the road. All of you do. You can not talk, you have all got a stick in, so you just go mm. And a bus goes past, and everybody on it has got one as well. It does everything. You put the leaves in with your blankets, and nothing eats them. You put it in the bath if you have got spots. Your grandfather drank it, every single morning, with a face, and he was ninety-eight. A man in an office a long way off said that he had thought of it, and he had got a piece of paper. And they went to court, for ten years, and the judge had to be told that it was a tree. There is someone who has not got up yet. Fly under the boughs, right round the light, in the shade, and say mm to everybody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a3eec918f4a9163986c005964bb1986a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4a0d92665e7634640d614d6b7f3aaaa4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 12800
+    FrenzyExit: 12200
+    RestlessEnterVolume: 11705200
+    RestlessExitVolume: 11702000
+    FrenzyEnterVolume: 11752600
+    FrenzyExitVolume: 11743000

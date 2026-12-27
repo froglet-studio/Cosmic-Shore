@@ -16,7 +16,7 @@ KEY = "warthog"
 SEED = 1232
 NAME = "He Always Reverses In"
 DESCRIPTION = "An aardvark dug it and an aardvark left it, and a warthog lives in it, and he goes in backwards. That way anything that follows him down has to start with the tusks. He eats kneeling. He runs with his tail straight up in the air like an aerial so that the children can see where he is over the grass. Come in low through the grass, between the tusks, round the core, up over the bumps on his face, through his hair, and back out past the ears, and he will let you, as long as you were leaving."
-PARTS = {"nucleus": "Bones", "membrane": "Tussock", "cytoplasm": ("Grain", "even"), "sky": "Sundown"}
+PARTS = {"nucleus": "Safarijeep", "membrane": "Plains", "cytoplasm": ("Sty", "even"), "sky": "Tuskers"}
 ORIGIN = {
     "maker": "a living warthog in an old burrow",
     "today": "a creature digs its own hole",

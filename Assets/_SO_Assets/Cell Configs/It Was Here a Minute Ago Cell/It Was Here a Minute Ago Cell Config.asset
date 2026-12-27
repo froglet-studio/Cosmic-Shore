@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Here a Minute Ago Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Here a Minute Ago
+  Description: The core is the glasses. They are on your head. They have been on your head the whole time, and there is nothing that anybody here can do about that. Everything else is only borrowed. You put down the scissors, and you look the other way, and a hand comes up and has them. They need them for ten minutes. There is a very small lady who does nothing but the ends of sticky tape. The one with the tape measure has been down four times today for the same tape measure. The rule is that it all goes back, and it has to go back exactly where you have looked already. If you have looked there twice then they are allowed to put it on top. Somebody is up there now with the cushions off. They are all standing very still, with the pencil. She has said that it cannot have just walked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 06a3704c41c27f9ca887f555c38757ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66a340bb0d838f5e7532ebfdc906e2e2, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9821ca9f21ac269e25888d95841901d9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b1d8cd3bb6b694cbb00d4bdda6adfee4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 113353200
+    RestlessExitVolume: 113350000
+    FrenzyEnterVolume: 113406600
+    FrenzyExitVolume: 113397000

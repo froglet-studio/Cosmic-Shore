@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Been on the Same Page All Week Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Been on the Same Page All Week
+  Description: There is a girl who sits up on the balcony and she reads a book, and she is very pretty and she never looks at you. And he blew a kiss at her. And he had already got a girlfriend. So the girlfriend was cross, and she got the key and she went in to have a look. And it was dark and it was full of people, and they were all just stood there. And one had a drum. And she poked one and it went. They were all clockwork. And the girl with the book was clockwork as well, she was behind a curtain. So she took off all her clothes and she put them on, and she sat in the chair, and when the old man came in she started to move. And he thought that he had made her come alive. And he was so happy. And she danced and she kicked over all his things, and then she said, it is me. And he went and looked behind the curtain and there she was with no dress on. And everybody laughed. And he sat down on the floor. I do not think it was that funny.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0e91417e571ea6ab197c2ae641a1809, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 509da9ea8f14c42ce34dbce3cbbd913e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1c1c9a7096f618988df2b7a706ec8540, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 42177200
+    RestlessExitVolume: 42174000
+    FrenzyEnterVolume: 42223600
+    FrenzyExitVolume: 42214000

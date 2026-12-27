@@ -194,7 +194,7 @@ SHOTS = {
     "boat": eye([160, 640, -960], [-330, 660, -260], 92),
     "big": eye([300, 200, 1120], [0, -300, 400], 104),
 }
-PARTS = {"nucleus": "Flock", "membrane": "Kelp", "cytoplasm": ("Copepod", "whorl"), "sky": "Shafts"}
+PARTS = {"nucleus": "Burger", "membrane": "Kelp", "cytoplasm": ("Copepod", "whorl"), "sky": "Spooks"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

@@ -234,7 +234,7 @@ SHOTS = {
     "above": {"pos": P(260, 1040, 300).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(480, -300, 960).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Fountains", "membrane": "Allthewayup", "cytoplasm": ("Castaway", "even"), "sky": "Moai"}
+PARTS = {"nucleus": "Bigbrolly", "membrane": "Allthewayup", "cytoplasm": ("Castaway", "even"), "sky": "Moai"}
 FLORA = [
     {"species": "Haircap", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "BeardLichen", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
