@@ -43648,3 +43648,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **He Asked Them if He Could Tip a Bit Out First**: can you find the chicken?
 31. **Nobody Would Go Near Him Until the Bird Did**: can you see the raven?
 32. **He Said That She Could Ask Him Anything but That**: does the swan read as pulling the boat?
+
+## 🔴 Thirty-two more small worlds: tales, plays, operas and true stories (2026-12-27, `claude/small-worlds-52`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **It Is Meant to Be a Funny One**: does the face read as a clown?
+2. **Perhaps It Was a Different Tree**: can you find the boot?
+3. **He Said That He Had Given Them to Him**: do they read as candlesticks?
+4. **They Will Come When They Are Ready**: do they read as cats?
+5. **He Had Forgotten About His Legs**: can you see that his legs are bare?
+6. **The Fire Was Still Warm**: can you find the fire?
+7. **She Had a Feeling About the Bump**: does it read as a ship?
+8. **He Asked If They Could Swap Chairs**: can you count the cards?
+9. **It Was in the Wrong Bottle**: can you see both of them?
+10. **It Is Only Until the Clock Goes**: does it read as dancing?
+11. **The Clock Stopped at Eight Minutes to Four**: does it read as an engine coming at you?
+12. **It Was Only Him That Was Asleep**: can you see her breath?
+13. **He Is Not Going to Eat It Though**: is the dog looking at you?
+14. **He Could See the Whole of It Coming**: can you find Merlin?
+15. **The King Wanted Him to Stay In**: do they read as wings?
+16. **Everybody Has Given Them Ten**: does it read as finger nails?
+17. **They Would Have Been Good Ones as Well**: can you see the bat from the first view?
+18. **Hold Still and Keep Smoking**: does the ring read as a mirror?
+19. **It Was His Idea to Have a Ring**: can you find the rabbits?
+20. **They Did Not Bury People There**: does it read as a sack?
+21. **It Turned Out That It Was Noise**: can you see the teeth?
+22. **She Said That She Would Go Instead**: do the scales read as scales?
+23. **He Slept with It on the Chair**: does it read as a coat?
+24. **He Grew Her Next to the Purple One**: can you find her in the flowers?
+25. **He Only Pretended to Be Silly**: does the big flower read as a flower?
+26. **Neither of Them Wanted To**: can you see both pistols?
+27. **It Was Supposed to Be an Ace**: can you see which eye is shut?
+28. **Now Do It the Other Way Up**: can you tell which of them is upside down?
+29. **She Has Not Sat Down Since Yesterday**: can you find the ship?
+30. **Everybody Had Said How Good It Was**: does the core read as ice cream in a glass?
+31. **Next Door Does a Very Good Pie**: can you find the other chair?
+32. **He Only Wants the Ones Who Have Died**: can you count the horses?
