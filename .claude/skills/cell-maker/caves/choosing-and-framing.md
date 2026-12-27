@@ -278,3 +278,11 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **One big digit or one sign fills a core better than a drawing** (a seven, a seventy, a tick, a question mark, a per cent sign). Two digits one over the other do not fit: the lower one runs under the ball.
 - **Let the thing that will not stop go right round the room**: the list that he agreed to, the spaghetti, a scarf, a queue. A ribbon that leaves a gap at the way in shows its whole length at one look.
 - **Look for a face you did not mean.** Two round marks over a third one is a face, whatever they are meant to be.
+
+## Twenty-four more small habits, and twenty-three real caves (2026-12-27, batches 543 to 566)
+
+- **A real cave with one small human joke in it is the freshest vein so far**: the shop that you come out through, a post box a mile down, two boots in a hole, a party frozen in a lost cave. The banded stone gives a cell its depth all round for nothing, and the joke needs only one big thing at the heart and one person in front of it.
+- **Search the finished draft too** (`mynear.py --fresh` in the caves' tools). The story search misses a double that uses other words. It passed a cave of stone likenesses with the very joke of one that was there already; the draft search found it, before it was flown.
+- **Do not end three neighbours in the same way.** One more person than there should be, and it is a bear, is a good joke once. Read the last lines of a whole batch one after the other.
+- **Keep a drawing of small squares within about 0.55 of the core's middle.** Past that the squares run round the side of the ball and the outline is lost.
+- **Keep what hangs down out of the way between the way in and the core.** A cord, a drip or a curl of smoke over the face costs the whole joke. Leave the front third of any spiral out.

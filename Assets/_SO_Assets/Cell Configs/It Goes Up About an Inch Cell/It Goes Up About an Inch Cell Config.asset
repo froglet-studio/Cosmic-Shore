@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Goes Up About an Inch Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Goes Up About an Inch
+  Description: The core is the window. It was painted shut in 1974, by a man who did a very thorough job. It is so hot that the wallpaper has let go. They have tried it with a hand, and with two, and with a butter knife from the breakfast room, and now all of them are in here in their nightshirts from the whole of the second floor, and they have counted to three. It went up an inch. They all got down and put their noses in it. It was lovely. Then they pushed it again and it went right up to the top, bang, all by itself, and the sea came in, and the noise of it, and the smell of chips. And it came down again. It will not stay up. It is the rope, says the man from number nine, it has gone inside. So the whole of the second floor has got to sleep, with its feet out, and there is one brown shoe that is holding the window, and it belongs to nobody who is staying here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dde41a0e8b0e1d1d2705351722a5ff0d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 708872bf5ea89b1ba84cd4ffe06a1d8c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 159345200
+    RestlessExitVolume: 159342000
+    FrenzyEnterVolume: 159396600
+    FrenzyExitVolume: 159387000
