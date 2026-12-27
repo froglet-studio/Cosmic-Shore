@@ -1,4 +1,4 @@
-# Bug Hunt — where it stands (2026-12-12)
+# Bug Hunt — where it stands (2026-12-27)
 
 **Owner:** Yash. **Branch:** fixes land on `Ys-bleeding-edge` first and reach `bleeding-edge` with each merge.
 **Board:** [Team Bug Board](https://claude.ai/artifact/5zNw9wDjMrxvZVjGD7KBno). Mechanism: `Docs/DIAGNOSTICS.md` § "The Bug Ledger".
@@ -162,6 +162,21 @@
   403s and the initialization NullReferenceException (E-ca127debd0, E-ae8d2e4fa2, E-af714de326; backend hand-off
   `H-20261201-backend-09cf9c`) and the `launch-flags` 404 (E-930ca435ca, eight machines; Shombith's backend). No new
   phone session (the report still lists the 2026-11-02 one); `check_gamelist_scenes.py` is clean.
+- **By hand, 2026-12-27 (662 branches): 344 open, 29 being checked after a fix** (373 issues; 363 and 10 before the
+  marks). The hunt ran on `Ys-work`, where Yash now works and tests (fixes land there; he promotes to
+  `bleeding-edge`). It began with the merge of `bleeding-edge` into `Ys-work` (`5fe14386b6`): Amoebius's build of the
+  game's scripts and Unity's own compiler run outside the editor both give 0 errors. No Unity editor opened the
+  branch during the hunt, so the import of the merge's 87,000 files and every edit-mode test are still to run.
+  Bidipta's fifteen open errors (one play run on 2026-12-24, 09:32 to 10:47 UTC) come down to one event: the editor
+  froze for 31 minutes in Skim Race (`stall 1848.9s`, window not focused), the sign-in expired, and the Relay
+  connection, the lobby socket and the Friends service all went with it. One of those is a fault in game code and is
+  fixed (the Friends service, section 3); the Relay group, the lobby socket (E-a63720318c, package code), the Vivox
+  403 and 401 lines and the services cancel are as already recorded. Two errors from Garrett's machine in the
+  ecology are fixed (section 3), three issues that were already fixed are marked, and the rest is in section 4.
+  Yash's own branch has nothing new since 12-23 but a Netcode send error at Play stop (E-187231bd6b, multiplayer).
+  His thirteen Amoebius runs from 12-23 to 12-26 had errors in one (Skim Race, 12-26, commit `6931a6f`): 711
+  `Spindle.MorphIntoShard` index errors, which Garrett's `da09cb41a4` (12-24) had already fixed and that build did not
+  have, and a vessel pick dropped twice at Start (section 4).
 - **Daily sweep, 2026-12-12 (241 branches): 337 open, 10 being checked after a fix** (347 issues). Seven issues
   were seen since the 12-11 sweep; nothing was fixed in game code. New on Andrew's machine (12-11 05:00 UTC, after
   two SkimRace flights): a Cloud Code call answered "(504) HTTP/1.1 504 Gateway Timeout" (E-b624fc74b7, title
@@ -359,6 +374,40 @@ games the daily challenge should offer is its owner's call.
    player: a machine condition, never a code fix.
 
 ## 3. Fixed
+
+### 2026-12-27 (by hand, on `Ys-work`; Amoebius build 0 errors, Unity's compiler outside the editor 0 errors; not opened in Unity, no Unity tests run)
+
+- **E-cbee731a01, E-d8dcb12dd5** "Unable to call FriendsService.ForceRelationshipsRefreshAsync / SetPresenceAsync:
+  Friends Service is not initialized" every refresh after a sign-in expires (Bidipta, after a 31 minute editor
+  freeze; any player whose session expires gets the same). Nothing in code or in any prefab, scene or asset listened
+  for the sign-out event, so when the token expired the Friends SDK cleaned itself up and the game went on calling
+  it. A player would see the friends list stop updating and presence go stale until the game was restarted.
+  `FriendsInitializer` now listens for sign-out from Start to OnDestroy and resets the facade, which starts again at
+  the next sign-in; `FriendsServiceFacade` tracks its own event wiring, so the reset cannot throw on a service that
+  is already gone (`629dfe2893`). Two new tests in `PartyInviteSystemTests`, not yet run. Validating on
+  `bugledger/bidipta`. **The fix stops the errors; it does not bring the friends list back by itself.** Nothing
+  signs the player in again after an expiry (only the boot and the sign-in screen call
+  `EnsureSignedInAnonymouslyAsync`), so friends, cloud saves and the party stay off until a restart, as before. A
+  second sign-in in one session runs every `OnSignedIn` listener again, `MultiplayerSetup.OnAuthenticationSignedIn`
+  among them (it starts the host and, in a game scene, raises SessionStarted), so signing in again by itself in the
+  middle of a match is a decision for the multiplayer owner and a test, not a blind fix: section 4.
+  `HostConnectionService.HandleSignedOutEvent` has no caller either; wiring it changes what a party does when the
+  sign-in expires, so it went to the multiplayer session as a note and was not changed.
+- **E-b1bfa8968e** IndexOutOfRangeException in `Fauna.RearmourBody` (Garrett, twice): the coroutine kept its place
+  in the body across a `CacheBodyPrisms` that had swapped in a shorter body. A player would see that creature stop
+  growing its armour back for the rest of the match. The place now wraps when it is past the new body's end
+  (`71dade76a1`). Validating on `bugledger/gradi`.
+- **E-2ac492440f and twelve like it** "Quaternion To Matrix conversion failed because input Quaternion is invalid"
+  from `SnowChanger.WriteMatrix`, called by `Spindle.MorphIntoShard` (Garrett, 12-22): the dying limb's rotation had
+  drifted to a length of 1.000011 and `Matrix4x4.TRS` refuses that. A player would see a dying limb leave no shard
+  behind. `SnowChanger` now normalises a rotation where it stores it (`71dade76a1`). Validating on `bugledger/gradi`.
+  The shard looks and moves as before; only rotations that were refused are changed.
+- **Already fixed, marked now:** E-56c452344e, `ShapeshifterFauna.TickEcology` index out of range (Garrett, 12-18),
+  fixed the next day by `951fe4a2e8`. E-cdf0c783c1, the Manta's "Boost Activate" one-shot that loops (nine machines,
+  last seen 2026-10-31), fixed by `95abeed5fa` on 10-29: every held vessel sound plays through `HeldVesselSfx`.
+  E-5bf1bf500c, "'FaunaNetworkSync' is missing the class attribute 'ExtensionOfNativeClass'" (Yash, Shombith,
+  Bidipta, 12-19 to 12-21): a one-time error at the pull of `395ae59d69`, which made the script a static class and
+  took it off every prefab; no prefab, scene or asset refers to it now.
 
 ### 2026-12-10 (daily sweep; no code changed by the sweep)
 
@@ -603,6 +652,29 @@ Their owners were told through `/approve`: Shombith, Garrett, Caleb (`Docs/Appro
 Earlier fixes are in each issue's ledger note and in `git log --grep "bugledger"`.
 
 ## 4. Left, and for whom
+
+- **Left on 2026-12-27:**
+  - Yash: open Unity on `Ys-work` once (the first import after the merge is long), then run the edit-mode tests;
+    the checks are in `Docs/UNITY_VERIFICATION_CHECKLIST.md` § "Bug hunt 2026-12-27".
+  - Yash (multiplayer owner), a decision: after the UGS sign-in expires (a long freeze, or a phone left in the
+    background past the token's life with no network) the game stays signed out until it is restarted. The remedy is
+    one sign-in again on `Expired` through the shared sign-in path, held back while a match is running; it needs a
+    forced expiry in the editor to test.
+  - Multiplayer: `HostConnectionService.HandleSignedOutEvent` has no caller; the vessel pick dropped twice within a
+    millisecond at Start in Yash's hub run of 2026-12-26 ("[ArcadeConfigModal] Vessel selection DROPPED - no owned
+    local Player resolved", `ArcadeGameConfigureModal.cs`, t=9731 s); the Relay drop group stays open on purpose
+    (several causes share its lines); the Netcode lines at Play stop (E-187231bd6b, E-81100c14a5, E-355aba3e5a,
+    E-bfede9e180, E-ad793f31fe).
+  - Garrett: the arcade preview once refused to enter flight, "no gameplay camera to lend (CameraManager would not
+    start a windowed player camera)" (E-3942594c34, his machine, 12-21). `CameraManager.BeginWindowedPlayerCamera`
+    refuses by design while the player camera draws the screen; what left it drawing the screen with the arcade open
+    is not known and needs the steps.
+  - Not run to a cause: "SceneManager.LoadSceneAsync('Authentication') returned null" in edit mode on four machines
+    on 12-16 (E-4ca5823107), the replay uploader's "no MainCamera" (E-a19807db9d, an editor tool of Shombith's), a
+    Cloud Code 504 on Andrew's machine (E-b624fc74b7, backend).
+  - `check_agent_first.py` fails on `Ys-work` and none of it is from this hunt: six files grew past their size
+    baseline (`AIPilot.cs`, `Player.cs`, `JewelWaspExecutor.cs`, `VoyageRules.cs`, `EndConditionOverridesSO.cs`,
+    `LogControlWindow.cs`) and `ProvenWinSceneBench.cs` has one more string-named lookup than its baseline.
 
 - **Left on 2026-12-11:**
   - Needs a capture: the render pipelines' material import NREs (E-18bfa45b5a, E-db8386c321), package code.
