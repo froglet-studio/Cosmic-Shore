@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Would Not Say What Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Would Not Say What
+  Description: It is a goose. And she is going up the stairs, and then she is going down the stairs, and she is in my lady's chamber. And nobody stops her. And there is an old man in there, and he will not say his prayers. And she takes him by the left leg, and she throws him down all of the stairs! She is only a goose. And I said to my dad, what is it for? And he said nobody knows. He said that somebody told him it was about a priest who was hiding in the wall. There were some houses with a little room behind the chimney, and there was a priest in it, and you had to be ever so quiet. And there is one that they did not find for three hundred years. But he says that is probably not it. It is just a goose. And a goose is a very good thing to have at night. There were some asleep on a hill, in Rome, and there was an army coming up in the dark, and the dogs did not say anything. And the geese did. They shouted the whole place down. So she is not wandering at all. She is going round and looking in every room. She does it every night. And there was one person in it who should not have been there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: b6d82873616cf3d9052231c5722c9073, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 75c977f3feae0592c7f3dd0598ea14ab, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c3d4acacccedf3e01085aa25f54ff7f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 20599200
+    RestlessExitVolume: 20596000
+    FrenzyEnterVolume: 20646600
+    FrenzyExitVolume: 20637000

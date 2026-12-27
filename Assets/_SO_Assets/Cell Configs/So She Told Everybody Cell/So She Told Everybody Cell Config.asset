@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: So She Told Everybody Cell Config
+  m_EditorClassIdentifier:
+  CellName: So She Told Everybody
+  Description: It fell on her head. And it was an acorn. And she did not look, she just ran. She said that the sky is falling in and I must go and tell the king. And there was a cockerel, and he said how do you know? And she said, I saw it with my eyes and I heard it with my ears, and a bit of it fell on my tail. So that was good enough. And there is a duck and a goose and a turkey, and they all went. And nobody asked to see the bit. And then they met a fox. And he did not say no it is not. He said come with me, I know a short cut. And that is what I would watch out for. And my teacher did it with us. He told one person a thing and she told one more, and by the end there was a lion in the car park. And it was a cat. And they have found out that a thing that is not true goes faster than a thing that is. It goes six times as fast, and it was people who did it, it was not computers. It is because it is new. And a thing that is the same as yesterday, who are you going to tell? The sky did not fall in. She could have said that every single day.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 87d55e4c1bb6e12a7ba88b033f209ba9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 47248dca0b00edf2000b788e75633f9e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5e31d238cc7afbc22dc92aaa053449ca, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bf2f87aedba28b62c8aec9728550f537, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 19228200
+    RestlessExitVolume: 19225000
+    FrenzyEnterVolume: 19274600
+    FrenzyExitVolume: 19265000

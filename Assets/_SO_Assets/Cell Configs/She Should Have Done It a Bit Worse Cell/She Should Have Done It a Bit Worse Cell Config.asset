@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Should Have Done It a Bit Worse Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Should Have Done It a Bit Worse
+  Description: She was the best at weaving in the whole world and she said so. And somebody heard. And it was the lady who invented it, she had got a helmet and an owl. And she put on a grey wig and a stick, and she came and she said, you ought to say sorry. And the girl said, she can come here and have a go if she likes. And she took the wig off. So they had two looms, and they went as fast as they could. And the lady did herself, winning. And the girl did all of the gods and all of the bad things that they had ever done, there were twenty-one, and she did the bull so well that you would have thought it was wet. And there was nothing wrong with it. They looked and they looked! And that is what made her so cross. She ripped it up and she hit her on the head with the bit of wood. If it had been rubbish then she would have been all right. And then she was sorry, a bit, and she said, you can live then, but you have to hang. And her hair fell out and her fingers went down her sides. And she is still doing it. She is in our bathroom. And nobody can do one as good as that, not even now, they have tried to make it in a factory and they had to use a goat. And I told her that it was very good. She went behind the pipe.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57bf1fdc59694890d5b7af057c6d1201, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ba549e5d618702e763d70c0aa49086b3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5132d48c1e0f51b3be2013dae24ac648, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 49689200
+    RestlessExitVolume: 49686000
+    FrenzyEnterVolume: 49735600
+    FrenzyExitVolume: 49726000

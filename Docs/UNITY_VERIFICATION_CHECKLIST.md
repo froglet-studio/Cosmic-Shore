@@ -42531,3 +42531,120 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 25. **He Only Has the One Oar and He Is Fat on That Side**: look from above. Is it bent like a banana?
 26. **Her Hair Would Not Go In**: find her feet, then the ship in her hair.
 27. **It Can Not Spell Either**: follow the letters from A to Z.
+
+## 🔴 Fifty-one more small worlds: things people do, nursery rhymes and tales (2026-12-27, `claude/small-worlds-43`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **My Nan Wants to Know Who Is Going to Pay for That**: find the crack in the neck of the spoon.
+2. **It Has Been Walking Since Last Tuesday**: fly in at the open end of the wave.
+3. **You Can See Everything and It Can All See You**: go outside and look back at the two people.
+4. **They Do Not Do It to the Ones That They Do Not Like**: from the front, is she well clear of the skin?
+5. **Nobody Is Touching Those Ones**: can you tell the strings nobody touches from the others?
+6. **The Hat Puts It Back**: follow the steam up the lid and down again.
+7. **It Is Only a Hole**: follow one line of light through the hole.
+8. **He Comes on Tuesdays and It Is Never Right**: find his tuning key.
+9. **It Was Brown and They Pulled It Until It Was White**: from the front, can you see the core between the strands?
+10. **They Did Not Have a Ball So They Used the Whole Village**: find all of the players.
+11. **It Only Goes One Way at a Time**: look from the side at how the pastry leaves the table.
+12. **He Knocks It on the Side So That It Knows**: find the cup.
+13. **It Is Bent So That His Arms Will Reach**: can you follow it from his mouth to the open end?
+14. **It Has Not Got a Back**: find the float, then the man carrying the sail across.
+15. **Everybody Has Got to Breathe Out Together**: fly down the inside of it.
+16. **It Is a Machine for Making Toast Cold**: is there a way through between the slices?
+17. **One of Them Would Have Been Terrible**: look along the nails from the side.
+18. **You Must Not Use Your Fingernails**: from the front, can you see his face?
+19. **The Little One Puts Her Hand Up and They All Cry**: find her hand.
+20. **It Can Not Go Home So They Sell It**: find the donkey from the front.
+21. **It Is Better If You Hit It a Lot**: does the hammer look as if it is about to land?
+22. **It Goes Ting and It Is Ten O'Clock**: find the nail that has just dropped.
+23. **It Has Been Galloping All Day and It Is Still Here**: from the front, is all of its head in view?
+24. **He Can Do a Cartwheel in It**: does he read as a cartwheel?
+25. **He Has Got the Shop On**: find the man.
+26. **The Candlestick Maker Is Doing All of It**: find all three.
+27. **Nobody Asked the Cow**: find the dish and the spoon.
+28. **There Is a Bed in the Toe**: go round to the heel.
+29. **They Did It on Purpose So That They Would Get Out**: from the front, do the birds read as birds?
+30. **He Only Wanted to Sit Down**: from the front, can you see both of them?
+31. **Why Is the Well at the Top**: find Jill.
+32. **The Pig Was Paid a Shilling**: from the front, can you see both faces?
+33. **He Was a Merry Old Soul on a Tuesday**: find the dog under his feet.
+34. **He Thinks That It Is Us**: does the house look as if it leans on purpose?
+35. **It Is Nearly Ready but It Would Be Better with an Onion**: look down into the pot.
+36. **Do Not Touch Him Either**: find the girl in the tower.
+37. **He Has Left His Hat at the Top**: can you tell the two lines apart?
+38. **How Does It Grow**: find Mary.
+39. **Out Came the Sun and Dried Up All the**: from the front, can you see her eyes?
+40. **He Is a Quarter Gone**: from the front, are both of them in view?
+41. **He Went to Get His Wife and She Went to Get the Girl**: find the mouse.
+42. **I Do Not Suppose You Could**: does the ring round the core read as a lion's mouth?
+43. **It Has Not Been Eaten Yet**: find the pig.
+44. **They Were Not Even Looking**: can you tell from the front that they are mice?
+45. **He Has Put His Whole Thumb In**: is his face in view from where you start?
+46. **It Is Only About Falling Over**: find the little one whose feet are off the ground.
+47. **And When She Came Back He Was Reading the News**: from the front, can you see the dog over his paper?
+48. **One for the Little Boy Who Lives Down the Lane**: find the little boy.
+49. **I, Said the Fly**: find the owl with the spade.
+50. **He Would Like to Eat Off Your Plate**: look at his face from in front.
+51. **It Is Past Eight O'Clock**: find the clock.
+
+## 🔴 Twenty-nine more small worlds: tales, myths and famous old books (2026-12-27, `claude/small-worlds-45`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Said Every Other Kind of Seed**: do the jars read as jars?
+2. **The Moon Is Doing It as Well**: does the apple read as falling?
+3. **There Is Another One and Nobody Says**: can you tell which is which?
+4. **He Had Never Looked at It Before**: does the face read on the door?
+5. **He Wrote His Name on One of Them**: does the open hand read from the front?
+6. **He Asked If He Could Get Down Now**: does the sword read in front of the core?
+7. **It Is Not in the Rules That You Can't**: does the knot read?
+8. **He Did Not Go There to Buy Anything**: count the toes.
+9. **She Slept in Half a Walnut**: does the shell read?
+10. **The Horse Said Not to Pick It Up**: does the bird read from the front?
+11. **He Carried It in a Stick**: do both read?
+12. **It Was in the Roof the Whole Time**: can you find the skin?
+13. **There Was Some That He Had Missed**: does the spider read?
+14. **Neither of Them Would Go Back**: do the two staffs read?
+15. **He Said You Get Used to the Cat**: can you find both mice?
+16. **It Said Drink Me So She Did**: does the arm out of the window read?
+17. **It Was Three Years and He Remembered**: is the thorn easy to find?
+18. **It Has Heard You Get In**: can you see it from the first camera?
+19. **The Horses Knew It Was Not His Dad**: do the four horses read as bolting?
+20. **Every Night She Took It Out Again**: does the undone edge of the cloth show?
+21. **It Was Made Out of a Cat Walking**: can you find the hand in his mouth?
+22. **He Said That He Had Thrown It In**: does the hand read round the core?
+23. **They Kept the Heart and Threw Away the Brain**: can you see both pans, and the jackal above the core?
+24. **It Has Got a Big Hammer and Some Rice**: do the two rabbits and the tub read?
+25. **He Thought That It Had Been Three Days**: find the turtle, and the shark.
+26. **They All Clapped and Then Nobody Moved**: the first camera cuts off the cat's face. Is the bell enough?
+27. **You Only Had to Rub Out One Letter**: does the word read from right to left?
+28. **He Could Do Sums With Fractions**: does the splinter read?
+29. **Nobody Ever Asked Him Seven What**: count the flies.
+
+## 🔴 Twenty-two more small worlds: myths, monsters and famous old books (2026-12-27, `claude/small-worlds-46`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **She Should Have Done It a Bit Worse**: does she read as a spider and as a person?
+2. **One of Them Asked If He Could Stay**: can you tell the one who asked to stay?
+3. **He Went Home Without It**: does the arm read from the first camera?
+4. **He Is Very Strong and Very Polite**: does the dish on his head read?
+5. **He Told Her Where It Was in the End**: can you find the needle?
+6. **He Only Wanted the Lighter**: does the face read as a dog?
+7. **She Had Sat on It for So Long Already**: does the egg read as the odd one out?
+8. **The Only One Who Got Off Was a Dog**: can you find the captain, and the dog?
+9. **He Was Back in Time for His Dinner**: does the machine read as something to sit in?
+10. **It Was Something That We Had Already Had**: do the three legs read?
+11. **She Fell Asleep Because It Went on So Long**: does the funnel read from the side?
+12. **He Kept His End of It Dry**: can you follow the string from the kite to the key?
+13. **She Was Only Allowed to See It Backwards**: does the crack in the mirror read?
+14. **I Know What It Did but Not What It Was**: can you find the boy from the first camera?
+15. **Everybody Could Understand the Map**: does the empty map read as a map?
+16. **They Just Move Round When It Gets Dirty**: does the pot read?
+17. **The Tail Goes First**: is the grin the last thing you see?
+18. **He Could Only Hear One Thing and It Was Them**: does he read as sitting on the bell?
+19. **It Was Not Even Him Who Wanted It**: can you see Oliver from the first camera?
+20. **They Had to Tie Bacon to Their Feet**: do the skaters read?
+21. **They Went In at One and Came Out of Another**: can you tell the two monsters apart?
+22. **Twelve Pairs Every Single Morning**: do the holes in the shoes read? The stairs are thin.

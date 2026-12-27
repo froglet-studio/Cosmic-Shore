@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Not Even Looking Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Not Even Looking
+  Description: There are three mice, and they are running, and they have got their noses up. And there is a lady, and she is a farmer's wife, and she has got a very big knife. And everybody thinks that she is chasing them. And that is not what it says! It says they all ran after her. They are after her. And they can not see, so they have got their whiskers out in front, and they go all round like a brush, and they feel the wall and they feel her shoe. A mouse does that anyway, even if it can see. It can tell with its whiskers if you moved the table. And you have to sing it in a circle. My nan does one bit and I do the same bit only later, and my brother does it later than me, and it fits. Nobody has to wait. And then nobody knows how to stop. So it is three mice, and they are all going round after each other, and you can not tell which one was first, and that is why it is them. And I looked, and it is one of the oldest ones that anybody wrote down. It is four hundred years. And she has still not caught one, not really. She has only got the tails.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1d96bf7ea8a3cc744f61e587caf049b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: c89e16ceb59d277d50e4e943205c615e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b3a443b0da1d670a98a3b075e4adb07a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5d6ce7ace8d47dceda6f776de2c5af73, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 21278200
+    RestlessExitVolume: 21275000
+    FrenzyEnterVolume: 21324600
+    FrenzyExitVolume: 21315000
