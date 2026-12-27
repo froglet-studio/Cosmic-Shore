@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Mind Your Head on the Evening, I Will Wait, Have You Got It in a Longer One, It Has Gone Through to the Trees, Is It All Right to Let Go Now, It Was in the Other Crescent (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mind Your Head on the Evening, I Will Wait, Have You Got It in a Longer One, It Has Gone Through to the Trees, Is It All Right to Let Go Now, It Was in the Other Crescent". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Mind Your Head on the Evening**: Fly in under the evening and round the bump. The marks on the door are how tall it was.
+2. **I Will Wait**: Come up behind the queue, go over the gate, and see what the cow is standing in.
+3. **Have You Got It in a Longer One**: Fly down the valley with the river, follow the end of it across the floor, and look along the rails.
+4. **It Has Gone Through to the Trees**: Go in under the beach at the end where the feet are, and come out by its chin.
+5. **Is It All Right to Let Go Now**: Follow the rope all the way round and find out who has got the other end.
+6. **It Was in the Other Crescent**: Look through what is on the step, and then go round the back of the night.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 We Were Next Door to the Church on Monday, Do Not Bring Me Into It, You Can Come Out Now, We Have Got a Different View Again, Do Not Give It to Me, It Does That When It Is Stroked (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "We Were Next Door to the Church on Monday, Do Not Bring Me Into It, You Can Come Out Now, We Have Got a Different View Again, Do Not Give It to Me, It Does That When It Is Stroked". Never run in Unity. Toy Box, Cell Selector.

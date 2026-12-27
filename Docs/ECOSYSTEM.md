@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Mind Your Head on the Evening, I Will Wait, Have You Got It in a Longer One, It Has Gone Through to the Trees, Is It All Right to Let Go Now, It Was in the Other Crescent** (2026-12-25), six cells:
+
+- **Mind Your Head on the Evening**: The mountain has grown again. When the evening comes down it has to bend over, and there is a dent with stars round it. Mind your head on the evening, says its mother.
+- **I Will Wait**: The road has come to a gate. It has wiped its feet and coughed. I will wait, it says, and behind it is everything that was on the road.
+- **Have You Got It in a Longer One**: The valley is trying on rivers. That one is too tight round the bends, and the blue one trails on the ground. Have you got it in a longer one, it says.
+- **It Has Gone Through to the Trees**: The sea came back too soon and it was cold. The island has pulled the beach right up. It has gone through to the trees, it says.
+- **Is It All Right to Let Go Now**: Somebody asked the sea to hold the end of a rope for a moment. That was before the lighthouse. Is it all right to let go now, says the sea.
+- **It Was in the Other Crescent**: The moon has come home and it cannot get in. It has turned everything out on the step. It was in the other crescent, it says.
+
 **We Were Next Door to the Church on Monday, Do Not Bring Me Into It, You Can Come Out Now, We Have Got a Different View Again, Do Not Give It to Me, It Does That When It Is Stroked** (2026-12-25), six cells:
 
 - **We Were Next Door to the Church on Monday**: The whole village goes down the hill a little every night. Nobody minds, it is a nice hill. We were next door to the church on Monday, says number four.
