@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Neither of Them Has Blinked Cell Config
+  m_EditorClassIdentifier:
+  CellName: Neither of Them Has Blinked
+  Description: The core is an owl who is in a staring contest. She has been the champion of the whole valley since she was an egg. Her eyes have gone rather dry. The other one is a goldfish, and he is in a bowl on a box, and he looks as fresh as he did on Tuesday. Nobody has liked to tell her that he has not got any eyelids. The stork who holds the watch found it out on the first night, in a book, and he has not slept since. The mouse has brought her drops, and a sandwich, and is holding up a very small flannel. The bats sold out of seats by Thursday. The goldfish has got a memory of about a minute, so every time that he comes round to the front of the bowl there is an owl, and it is a wonderful surprise.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8b593c8318fc9b2df0d73abbcc14b4c8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f88fbadf79f87505b374b2642930136, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: dfc59788aa492c565ec4caefae16d9db, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4f803ccde5e8217f65d4047c271f50fa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 536989ff653687362a9b4dfbfd2a4105, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 25400
+    FrenzyExit: 24800
+    RestlessEnterVolume: 65505200
+    RestlessExitVolume: 65502000
+    FrenzyEnterVolume: 65557600
+    FrenzyExitVolume: 65548000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Says Forty Paces but It Does Not Say Whose Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Says Forty Paces but It Does Not Say Whose
+  Description: It was in the lining of a coat. It has got burnt edges, somebody has gone all round it with a candle, so that you would know. And there is a wood on it, and a dotted line, and some writing. From the crooked pine, forty paces, bearing left. And everybody goes very quiet, and somebody gets the spade. But it does not say whose. If he was a big man it is over by that rock. If he was a little one it is here. And if he had only got the one leg, then we do not know, somebody will have to try it. So there is one person hopping. And it says a crooked pine, and it is three hundred years ago, and they are all crooked, and one of them has blown down. And there are nine holes now. It looks as if something has been at it. Fly along the dots, in between the trees, once round the light, over the end that has rolled up, and stop at the X. He drew it himself, and he hid it himself. He never could find it either.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5994c0b91feaf4a417e57e5d357d34c1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 0fa164123015659617bce5a879f26b4b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 31cd7fb74415efe3e62cb92c42249343, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 58c323ad9db2d503b26e31e19bcdb5cf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 10102200
+    RestlessExitVolume: 10099000
+    FrenzyEnterVolume: 10149600
+    FrenzyExitVolume: 10140000

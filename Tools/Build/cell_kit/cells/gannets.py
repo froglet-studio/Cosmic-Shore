@@ -16,7 +16,7 @@ KEY = "gannets"
 SEED = 1021
 NAME = "Everybody Had the Same Idea"
 DESCRIPTION = "A gannet folds up in the air and goes into the sea like a dart. When one goes they all go. Here are nine of them, a moment after the splash, every one pointed at the core, and the fish leaving underneath in all directions. Fly down beside one from the ring it made in the water to the tip of its bill, and out between the fish."
-PARTS = {"nucleus": "Druse", "membrane": "Cilia", "cytoplasm": ("Ash", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Flock", "membrane": "Seacliff", "cytoplasm": ("Quayside", "streams"), "sky": "Tallships"}
 ORIGIN = {
     "maker": "living gannets and a shoal of living fish",
     "today": "each hunter finds its own food",
@@ -130,7 +130,7 @@ SHOTS = {
     "above": {"pos": at(-260, 960, -560).tolist(), "target": at(0, 160, 0).tolist(), "fov": 108},
 }
 FLORA = [
-    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 1.0},
     {"species": "SeaFan", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Halimeda", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Anemone", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},

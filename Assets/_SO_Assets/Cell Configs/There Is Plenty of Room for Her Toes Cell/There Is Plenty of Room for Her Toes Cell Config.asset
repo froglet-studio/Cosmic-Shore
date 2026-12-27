@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Plenty of Room for Her Toes Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Plenty of Room for Her Toes
+  Description: It was in the shoe shop, next to the counter, and it was made of wood like a wardrobe. You had your new shoes on. And you stood up on the step, and there was a slot at the bottom, and you put your feet in it. And there were three places to look in at the top. There was one for you and one for your mum, and there was one for the man. And he pressed the button, and it hummed. And there were your feet. They were green. You could see all of the bones, and you could see all the little nails in the shoe going round the edge, and you could make your toes go. I made mine go. The man had a little stick, and he pointed, and he said, there is plenty of room for her toes, madam, she will get another year out of those. And we would go in on the way home from school, when he was busy, and have another go. We went in every day. It was the best thing in the whole street. Nobody had thought about it. The man did it all day long. And then somebody did think, and one day we went in and there was only a square on the carpet where it had been. And it was all just the man with his thumb, after that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e4a1d20502f165ffbdf3293ac0e68bd9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 800a255e852a8d86462d538016dea92e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5d7c34c522b7805e2c4a5fdcd99b2ec1, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f9844a4842e06f74149d51053ef6be21, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2116716ceb8c004267dbd6fee3dc6636, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 12200
+    FrenzyExit: 11600
+    RestlessEnterVolume: 47510200
+    RestlessExitVolume: 47507000
+    FrenzyEnterVolume: 47556600
+    FrenzyExitVolume: 47547000

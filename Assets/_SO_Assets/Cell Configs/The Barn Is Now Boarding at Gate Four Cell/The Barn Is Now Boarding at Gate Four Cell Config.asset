@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Barn Is Now Boarding at Gate Four Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Barn Is Now Boarding at Gate Four
+  Description: The core is the captain. He is the right way up, and it is you. Everything here goes at dusk. The barn goes at dusk, and the church goes at dusk, and so does the lamp by the bus stop, and there is always a bit of a crush. They hang up their own bags. There is a lady who has never flown, and he has told her that nobody else had either, until they let go. The meal is a moth. It has asked for a seat by the window, and it has got a book, and nobody has quite known how to say. The captain has been doing the barn for thirty years. He shouts, and he listens to what comes back, and he says that you can tell a great deal about a barn. They will be home for breakfast, and then they will say good night.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 18ca9fb4531e5065cc101b704a59f111, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0462fd375ae407eb138419014a92eb8c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 182145e3fd6083d2f2f6c80145633ab4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 45879200
+    RestlessExitVolume: 45876000
+    FrenzyEnterVolume: 45932600
+    FrenzyExitVolume: 45923000

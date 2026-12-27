@@ -229,7 +229,7 @@ SHOTS = {
     "wheels": front(WHEELS[2], 0.8 * 2, 660, 420, 580, 0),
     "bellows": eye(LENS * 420 + SIDE * 860, -LENS * 100 + SIDE * 640 + UP * 760, UP, 96),
 }
-PARTS = {"nucleus": "Iris", "cytoplasm": ("Dust", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Iris", "cytoplasm": ("Dust", "clumps"), "sky": "Overhang"}
 FLORA = [
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.2},

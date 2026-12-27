@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Small One Does All the Talking Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Small One Does All the Talking
+  Description: His name is not on the poster, and it has been bothering him since nineteen sixty two. The core is the doll, seen from the front row, which is a good deal closer than anybody wants to be. The doll says something rude about the front row, and the front row laughs, as it is paid to. Then it says something about his tie. That was not in the script. Nobody up in the boxes can see what the front row can see, which is that it is not his hand going up the inside of the doll's jacket. It is the doll's hand going up the inside of his. A lady in the third seat has put her programme down. She is not laughing at all. He has got a very fixed smile on, and his mouth has not moved since the overture, and that part of it at least is professional.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 361cbf65415925b448146014c1bfdf98, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2123371460df1a38ae65d34109d6aae1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 71759200
+    RestlessExitVolume: 71756000
+    FrenzyEnterVolume: 71811600
+    FrenzyExitVolume: 71802000

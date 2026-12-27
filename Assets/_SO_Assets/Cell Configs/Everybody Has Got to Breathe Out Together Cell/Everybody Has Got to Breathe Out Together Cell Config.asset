@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Has Got to Breathe Out Together Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Has Got to Breathe Out Together
+  Description: It is a pipe, but it is a tree. It is a tree that the ants had. They ate all the middle of it and they left the outside, because the outside tastes horrible, and then somebody came and knocked on it. And they knock on every single one until one of them says yes. And there is a bit of wax on the end for his mouth. And he puts it on the ground and he goes. It is one note! It is only one note. And there are about six animals in it. There is a kangaroo, going along, and there is a dog, and there is a bird who laughs. And he does not stop. He does not ever stop. I held my breath to see and I had to go and sit down. And he showed me. You fill up your cheeks like a hamster, and then you squeeze your cheeks, and you keep blowing with that. And while you are doing that, you have a little sniff. You breathe in and you breathe out at the same time. You can not! I said. And he said, you do it with water. And he gave me a straw. And it took me until Thursday. And there is somebody who snores next door to us, and he played it for a whole summer, and then he did not snore any more.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13cfb85cb2b77346275296b9ab865b00, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 043ddefa22bb266cdbf1411de8fce595, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b66cce4a4d88abef853af45de8874763, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50b58e62dc80c33e4a645053ecdd39eb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0cf7044aeab5c5354e9c0b27b0795912, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 41605200
+    RestlessExitVolume: 41602000
+    FrenzyEnterVolume: 41651600
+    FrenzyExitVolume: 41642000

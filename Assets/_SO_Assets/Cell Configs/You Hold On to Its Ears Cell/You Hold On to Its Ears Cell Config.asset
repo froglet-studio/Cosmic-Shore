@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Hold On to Its Ears Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Hold On to Its Ears
+  Description: It is orange. It has got a face on, and it is always the same face, it looks as if it knows. And it has got two ears, only they are not ears, they are for holding. And you sit on it and you go. You can not steer it. It goes where it was going to go. It is slower than walking, and it is much harder than walking, and there was a race, and there were eleven of us, and nobody won, because there was a hedge. A man in Italy thought of it, he was making exercise balls for ladies, and he put a handle on one. When it is left out all winter it goes a bit soft, and then you sit on it, and you go down, and you do not come up. But the face does not mind.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d43d42a1ec31ee654ac098b7d76fb8fa, type: 3}
+  Sky: {fileID: 2100000, guid: 7bb079721aed9af8a50196c2a61e8f1b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9e3610706baa318fcb230ca8110ca3fd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0fd363d8812bf0b6d671c18ef276a5a8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 19454200
+    RestlessExitVolume: 19451000
+    FrenzyEnterVolume: 19501600
+    FrenzyExitVolume: 19492000

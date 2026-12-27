@@ -325,7 +325,7 @@ SHOTS = {
     "quay": look(at(-0.55, 0.90, 640), at(-0.2, 0.0, 580), 104, at(-0.4, 0.6)),
     "far": look(-UP * 260 + S1 * 760 + S2 * 860, UP * 80, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Girders", "cytoplasm": ("Drop", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Luggage", "membrane": "Rails", "cytoplasm": ("Moorings", "even"), "sky": "Dockside"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

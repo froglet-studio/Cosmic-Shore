@@ -16,7 +16,7 @@ KEY = "sawfly"
 SEED = 1182
 NAME = "They All Do It at Once"
 DESCRIPTION = "They were having their dinner. They sit in a row along the edge of the leaf and eat it from the outside in, and nobody pushes. Then something came too close, and up went all fourteen tails together, bent over like a row of coat hooks. They do not know what it was. They do not know what they are going to do next, either, but whatever it is they will all be doing it. Go round the leaf, in and out of the tails, and through the hole past the core."
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Leaf", "clumps"), "sky": "River"}
+PARTS = {"nucleus": "Magnifier", "membrane": "Antcity", "cytoplasm": ("Foragers", "clumps"), "sky": "River"}
 ORIGIN = {
     "maker": "living sawfly grubs on a birch leaf",
     "today": "a creature decides for itself",
@@ -150,7 +150,7 @@ SHOTS = {
 FLORA = [
     {"species": "Birch", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Ivy", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.5},
     {"species": "Clover", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Got Up and Wrote It Down, and Then He Could Not Read It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Got Up and Wrote It Down, and Then He Could Not Read It
+  Description: He woke up in the night, and he knew. He had been wondering about it for seventeen years. So he wrote it down on a bit of paper, and he went back to sleep, very pleased. And in the morning it was only a scribble. He looked at it all day. He held it up to the light. He said that it was the longest day of his life. And the next night, at three o'clock, he had the same dream again. He did not write it down that time. He got up, and he went and did it, in his slippers. He had two hearts, they were frogs' hearts, going bump bump in two little jars, all by themselves. And one of them had got its nerve on. So he gave that a tickle, and it went slowly. And then he took a drop of the water out of that jar, only the water, and he put it in with the other one. And that one went slowly too. Nobody had tickled it. So it had been told. It was in the water. That is how they do it, all of them, it is not all sparks. They pass one another notes. He got a prize for it. And you are doing it now, in your head, reading this.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e8e3837721dc915751927f2192892616, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7ff0640a6150a916549e92729cc2ad96, type: 3}
+  Sky: {fileID: 2100000, guid: 16f17e6695e3e536b927054edea68f44, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 565345238a4a8610d88fe3749ee3ad81, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: af700d8ef890a0191628533b79ff6acf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 13739200
+    RestlessExitVolume: 13736000
+    FrenzyEnterVolume: 13785600
+    FrenzyExitVolume: 13776000

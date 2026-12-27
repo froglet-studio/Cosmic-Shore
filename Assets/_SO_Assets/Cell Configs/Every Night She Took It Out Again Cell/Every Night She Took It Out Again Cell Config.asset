@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Every Night She Took It Out Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: Every Night She Took It Out Again
+  Description: She said, I will marry one of you when I have finished this. And there were a hundred and eight of them, and they were all in her house, and they had eaten all of the pigs. And her husband was only late. He was twenty years late. So she sat there and she made it, and everyone could see her doing it. And in the night she got a lamp and she undid it. She did it for three years! And not one of them said, that is not getting any bigger. They did not know how long it takes. None of them had ever made anything. And one of her maids told on her. And I said to my nan, but it is a waste. She had to do it all and then she had to undo it all. And nan is on her third go at a sleeve. She said it is not the same as doing nothing. She said it is quicker taking it out, but not if you want the wool back, you have to go slow and wind it as you go. And you have to do it in the dark and not wake anybody up. So she would have been so tired. And he came home, and he looked like a tramp, and he told her how clever he had been. He had been in a wooden horse and he had been in a cave. And it is called after him, all of it, it is the longest one there is. And she was the only one in it who got the thing that she wanted by just sitting there. And there is a duck called after her. It is quite a nice duck.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9836fcb8878a95a584e174bfce4ab409, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8821a80554994ea18a21e94baf0766ea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fe56a204190b8fe11029251cc88fe3fc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dc3232b153e982d7983d95a08ff44daf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 41655200
+    RestlessExitVolume: 41652000
+    FrenzyEnterVolume: 41702600
+    FrenzyExitVolume: 41693000

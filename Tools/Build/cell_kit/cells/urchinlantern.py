@@ -16,7 +16,7 @@ KEY = "urchinlantern"
 SEED = 1079
 NAME = "Somebody Has to Eat the Rock"
 DESCRIPTION = "Turn a sea urchin over and there is a mouth, and in the mouth is a machine with forty bones and sixty muscles in it, for working five teeth. The teeth never stop growing. It is as well, because what it does with them is eat rock. They have closed on the core. Go in between two of the jaws, once round inside, and out where the points meet."
-PARTS = {"nucleus": "Knot", "membrane": "Cilia", "cytoplasm": ("Grain", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Jaws", "membrane": "Starfish", "cytoplasm": ("Feeding", "layers"), "sky": "Curlytails"}
 ORIGIN = {
     "maker": "a living sea urchin, and the hollow in the rock that it has eaten to live in",
     "today": "what is hard stays where it is",
@@ -146,7 +146,7 @@ SHOTS = {
     "behind": {"pos": at(200, 160, -1100).tolist(), "target": at(0, 0, 0).tolist(), "fov": 112},
 }
 FLORA = [
-    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 1.0},
     {"species": "Halimeda", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "SeaPen", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Anemone", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},

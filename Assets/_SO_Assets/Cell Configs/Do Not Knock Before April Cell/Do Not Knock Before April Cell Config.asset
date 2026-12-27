@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Knock Before April Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Knock Before April
+  Description: The core is the night porter. He is a badger, and it is a long night. It starts on Thursday and it goes on until the snowdrops. There are four hundred rooms, and there is one pair of boots outside each door, and he does the boots in December. In January he winds the clocks. Everybody wants a call, and nobody wants the same one. The hedgehog is late, and he is sorry, and he has walked, and he would like something not too near the lift. The bear in number nine has come down in her night things, to ask if it is spring. She came down yesterday. He says, not yet, madam. He gives her a hot bottle and he takes her back up, and he has never, in all of these years, let anybody see him yawn.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 06a3704c41c27f9ca887f555c38757ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9044f69fc5c2fce37538fd4506bdf534, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 88a4493b0e9efa80ae0b6765e9af50cb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 607fc95d745b6afd162759dbefb59d9c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 24500
+    FrenzyExit: 23900
+    RestlessEnterVolume: 72942200
+    RestlessExitVolume: 72939000
+    FrenzyEnterVolume: 72995600
+    FrenzyExitVolume: 72986000

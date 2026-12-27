@@ -16,7 +16,7 @@ KEY = "combjelly"
 SEED = 863
 NAME = "All It Does Is Row"
 DESCRIPTION = "A comb jelly has eight rows of little combs, one after another, and it rows with all of them. The waves run down it like lights round a sign. Fly in between two rows and round the core, out again at the mouth, and then follow one of the two long lines, with a hundred short ones hanging off it, right round to the end."
-PARTS = {"nucleus": "Bud", "membrane": "Shoal", "cytoplasm": ("Pappus", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Longship", "membrane": "Oars", "cytoplasm": ("Pappus", "even"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living comb jelly, and clear water",
     "today": "a creature lights up when it is touched, or not at all",
@@ -139,10 +139,10 @@ SHOTS = {
     "line": {"pos": at(1040, -160, 420).tolist(), "target": at(260, 40, 0).tolist(), "fov": 108},
 }
 FLORA = [
-    {"species": "Diatom", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Diatom", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
     {"species": "SeaPen", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "MermaidCup", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "GiantKelp", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 1.0},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Copepod", "Mass"), ("Salp", "Space"), ("Krill", "Time"), ("Siphon", "Charge"))]

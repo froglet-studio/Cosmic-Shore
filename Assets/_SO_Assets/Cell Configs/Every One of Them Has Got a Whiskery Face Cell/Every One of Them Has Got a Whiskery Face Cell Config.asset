@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Every One of Them Has Got a Whiskery Face Cell Config
+  m_EditorClassIdentifier:
+  CellName: Every One of Them Has Got a Whiskery Face
+  Description: You do not kill it. You only make it cry. You go up to it and you cut it, a slant one way and a slant the other way, like that, and it is like whiskers. And it cries all night. And you hang a cup there. And next week it has got over it and it has stopped, so you have to do it again, a bit higher up. You do it for twenty years, and it has got a face as tall as a door. They call it a cat face. There is a whole wood, and all the cats are looking at you, in the moonlight, and they are all going drip. It went in the ships. It is what they stuck the ships together with, there would not have been any of it, there would not have been a pirate. It went on the bow of a violin. It went in a chest rub. The man smells of it, his wife can tell when he has got to the gate, his mule smells of it, and his sandwiches. He talks to them. He knows it is only a face because he did it himself with a hook. But he does go round, and he does say good morning. Fly along between them, right round the light, and if you put your hand on one, you are going to be there for quite a while.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5a442111322d227fa5b1e2a48cf772d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3cfb2597998d4d8ef496ff081cb2499f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 14000
+    FrenzyExit: 13400
+    RestlessEnterVolume: 9378200
+    RestlessExitVolume: 9375000
+    FrenzyEnterVolume: 9425600
+    FrenzyExitVolume: 9416000

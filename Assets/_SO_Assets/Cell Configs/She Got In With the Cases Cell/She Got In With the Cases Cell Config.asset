@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Got In With the Cases Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Got In With the Cases
+  Description: They have only been married for ten minutes. Everybody threw things, and somebody tied eleven tins to the back, and they drove away, and nobody looked in the boot. The core is the spare wheel. There is a kitten on it. She belongs to the vicar. She got in because there was a hat box, and there was string, and it was warm. Now the whole world is going away backwards as fast as it can. There goes the church. There go all the aunts, getting smaller, and still waving. She has never been waved at by so many people. She has decided that it is because of her. The tins are the best thing that has ever happened. She has nearly had the third one twice. In an hour they will stop for petrol, and there will be a noise, and the bride will say that she thought it was only going to be the two of them, and it will never be only the two of them again. The snail on the number plate knew.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe3db4275c8084f187606876db7a5c4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed65fe447e5787153c44bc8b8399350d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59cd606cff93e2e7fa89cf65357010b6, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 140f31464109086111cfa28298df19db, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b04788be3e5f2ce2ca2fdbd0c8d565a1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 40644200
+    RestlessExitVolume: 40641000
+    FrenzyEnterVolume: 40718600
+    FrenzyExitVolume: 40709000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have All Noticed Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have All Noticed
+  Description: It was to see what they would do. That was all. There were six of them, and they were young, and somebody stood four poles in a yard and ran a cable across, and hung them up there by the pots, the wrong way up. And everybody came and had a look and said, poor things. And the trees thought about it. A tree has got little grains in it that fall to the bottom, that is how it knows. And it said, oh. That is not down. And it did not make a fuss. Every single new twig came out, and went along a bit, and turned round, and went up. So after a year they had all got hooks on. And after five years each of them was like a chandelier that somebody has told a joke. When they are too big they take them down and they plant them in a park the right way up, and they stay like that, all their lives, with their hair on end. You would not know why. Fly in under the pots, round between them, up through the hooks, and out over the wire. Which way are you holding this?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 61a811a36fd06ac7c86feac1252051ee, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a4bbea45b2678767e1fcc38d001b38aa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5084849ae8167e3ceea28388661145d6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 9920200
+    RestlessExitVolume: 9917000
+    FrenzyEnterVolume: 9968600
+    FrenzyExitVolume: 9959000

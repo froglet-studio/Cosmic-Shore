@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Hear Him Coming, That Is the Idea Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Hear Him Coming, That Is the Idea
+  Description: He weighs as much as a small car and he's walking home. And there's a noise. It's like somebody cracking their knuckles in the next room, and it does it every step, and it's his knees. You can hear it a quarter of a mile off. You'd think that was a mistake. There's lions. But it isn't for the lions, it's for the other bulls, and the bigger he is the lower it goes, so a young one comes round the bush all full of himself with his hair up, and he hears that, and he thinks, oh, and he remembers he's left something on. So nobody's had to fight. He's grey now, and there's a mop on his forehead, and a lot of him swings. He goes past. Click. He's got a bird on. He's never found out where the noise is coming from, and he does wish that they'd stop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fc5f50c8211894c51344c597b60c0d3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e91f206f485b13c6c2fb9b06c94a4a23, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 490f1db8e531d329531fea80a903829f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5a7bf705228bfce8bb9d0c91b97238eb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12300
+    RestlessExit: 12100
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 9928200
+    RestlessExitVolume: 9925000
+    FrenzyEnterVolume: 9978600
+    FrenzyExitVolume: 9969000

@@ -218,7 +218,7 @@ SHOTS = {
     "scarf": eye(-X * 840 - Z * 230 + UP * 20, X * 500 - Z * 840 - UP * 240, UP, 112),
     "back": eye(-X * 560 - Z * 420 + UP * 60, X * 500 - Z * 860 - UP * 100, UP, 112),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Fangs", "cytoplasm": ("Ash", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Fangs", "cytoplasm": ("Ash", "streams"), "sky": "Wishingwells"}
 FLORA = [
     {"species": "MapLichen", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.0},
     {"species": "GlowThreads", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

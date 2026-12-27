@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Wallpaper Was a Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Wallpaper Was a Door
+  Description: It was a famous hotel, and the wallpaper was famous too. It had enormous flowers on it. People had their weddings in front of it. If you stood by one bit of it in the big hall and knocked, then it did not sound quite like the rest, but nobody ever does knock on wallpaper at a wedding. Behind that bit was a steel door as heavy as three elephants, and behind the door was a place for the whole government to live in if there was a war. There were a thousand bunk beds, and each one had somebody in the government's name on it, and none of them had been told. There was a room to make speeches in with a painted window, and they had painted some spare leaves for it, so that it could be the right time of year. There were six men who looked after it all. Everybody in the hotel thought that they were the men who mended the televisions, so they had to mend the televisions as well. They changed the sheets and the tins and the light bulbs for thirty years. Then it was in the newspaper, and that was that. Nobody ever slept there once. The core is the biggest flower on the wallpaper. She knew all the time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 450e147e614ad29c87d8c9f19e670e75, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93f0e110c1a6049d305ccbfbae215822, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e077f47ca9402590a392778f7182547b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4bfd3a4f0ed5f17817b9360d522bf95f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 179525200
+    RestlessExitVolume: 179522000
+    FrenzyEnterVolume: 179591600
+    FrenzyExitVolume: 179582000

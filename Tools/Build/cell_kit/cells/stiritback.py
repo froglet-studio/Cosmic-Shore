@@ -175,7 +175,7 @@ SHOTS = {
     "jug": eye([-240, 760, -860], [420, 560, 160], 88),
     "cup": eye([700, -160, -940], [0, -300, 0], 108),
 }
-PARTS = {"nucleus": "Splash", "membrane": "Steam", "cytoplasm": ("Snowflake", "layers"), "sky": "Gauze"}
+PARTS = {"nucleus": "Teapot", "membrane": "Swirl", "cytoplasm": ("Snowflake", "layers"), "sky": "Nursery"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Thought That It Was a Ship Firing Its Guns Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Thought That It Was a Ship Firing Its Guns
+  Description: It is the loudest noise that anybody has ever written down. There was a mountain on an island, and then there was not. A captain forty miles off wrote that half of his crew had gone deaf, and that his last thoughts were with his wife. It was heard in the middle of Australia. It was heard on an island three thousand miles away, on the other side of the ocean, and a policeman there wrote in his book that there were guns to the east, and somebody must be in trouble. He was right, but it had taken four hours to get to him. After that you could not hear it, but it kept on going. It went round the whole world, and every barometer gave a little jump, and then it met itself coming the other way and went round again. It did that seven times. The dust went up and stayed there. The sunsets were so red for three years that the fire engines went out to them, with the horses at a gallop and the bell going, to put out the end of the street. There was so much stone floating on the sea that you could walk about on it. The core is the noise. This is the only place that you can go and look at it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93806bae324d217b09d83ad28a3800a6, type: 3}
+  Sky: {fileID: 2100000, guid: ea5559ef44706edfaebd00dbf295f6d9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 09b874cd055f0fcd57f2d1d6ede38cee, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 99e4df65cffdd67abf2c9f8083a37c55, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 56671200
+    RestlessExitVolume: 56668000
+    FrenzyEnterVolume: 56730600
+    FrenzyExitVolume: 56721000

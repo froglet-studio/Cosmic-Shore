@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Took the Handle Off the Pump Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Took the Handle Off the Pump
+  Description: They said that it was the smell. They all did, and there certainly was one. People were ill in every house, and they burned tar in the road, and kept their windows shut. There was a doctor who did not think it was the smell. He went round and knocked. He asked them what they had to drink. He had a map of the streets, and every time that somebody had died he drew a little black line on it at their door, and he piled them up, and they stood round the one pump like people waiting for a bus. There were two that did not fit. One was an old lady miles off, and she had the water sent to her in a bottle because she liked the taste. And nobody at the brewery had it at all. They only drank beer. So he went to a meeting and asked if he could have the handle off. They did not believe him, but they let him have it. There is a pub there now, with his name on. He never touched a drop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d87f01f5fa41ce393e6681d3f0656965, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 19c275f9aeba6455fb5545c66e8bfe0f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 24796200
+    RestlessExitVolume: 24793000
+    FrenzyEnterVolume: 24843600
+    FrenzyExitVolume: 24834000

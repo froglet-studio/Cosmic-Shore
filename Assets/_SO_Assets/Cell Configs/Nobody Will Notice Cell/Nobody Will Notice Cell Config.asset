@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Will Notice Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Will Notice
+  Description: There was a meeting about it, in the hall. They wanted to put up a mast. And everybody said no, you will be able to see it. And the man said, you will not, because it is going to be a tree. And he had a picture. And they put it up in one day, with a crane, and in the evening they all came out to have a look. And nobody said anything for a bit. It was a hundred feet taller than the wood. It hummed. It had got a door in it, with a padlock, and a sign that said danger of death. And Mr. Ellis said, well, I would not have known. And it does not move when there is a wind, all the others go one way and it stays there, like somebody at a concert who does not know the song. And a rook has built in it. It is warm. It can get all the football. Fly in over the real ones, up the ladder in the middle, past the drums, once round the light, and out through the plastic. You have got five bars. Nobody has ever had five bars here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c994e9e747b37653e4610ab1545a9e48, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 61a811a36fd06ac7c86feac1252051ee, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 87902108c5b395d2de25a2fc5b174b6a, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9353be017dc770b2a76c5cb6dc884b3a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bb0040f20a5fc7798595032025f721b7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 11712200
+    RestlessExitVolume: 11709000
+    FrenzyEnterVolume: 11760600
+    FrenzyExitVolume: 11751000

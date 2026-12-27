@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Mostly Togo Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Mostly Togo
+  Description: There were a lot of ill children in a town called Nome, and the medicine was six hundred and seventy miles away, and it was fifty below. The aeroplanes could not fly in that. So twenty men with sledges stood along the way in the snow, and the medicine went from one to the next to the next, wrapped up in a fur. Most of them did about thirty miles. Togo did ninety one, and he had run a hundred and seventy just to get to where it started. He was twelve, which is old for a dog. He was not very big. When he was a puppy they had given him away to be a pet, and he had jumped out through a window and run home. He took them straight over the sea, because it was shorter, at night, with the ice cracking, and he did it by listening. Then somebody else had it, and then somebody else, and the dog who came into the town with it at the very end was called Balto. So it is Balto who has got the statue. The children got better. Somebody asked the man who drove the sledge which of them it was who had really done it. The core is Togo. He has heard something, over there, and he has decided to go round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 741ebc0170bd4d10d17faed0f4207330, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6be430474c990868bc320fd63d452ede, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c8000cfa9587d9c4768a60cdbd14363c, type: 3}
+  Sky: {fileID: 2100000, guid: 033b00fa33c202254c71baf326e997d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f5b8c2017319c9ff13aab60259cf9902, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dc08aeb6fc20c5969b7014c8681dc906, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 89706200
+    RestlessExitVolume: 89703000
+    FrenzyEnterVolume: 89835600
+    FrenzyExitVolume: 89826000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only You It Does Not Like Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only You It Does Not Like
+  Description: It's September, and it's got a nest. It's a very nice bird, eleven months. And it knows everybody, it knows faces, it knows the lady with the pram and it knows the postman, they're all right. But there's him. He goes past at ten to eight on a bicycle. He's never done anything. And it waits, and it comes down out of the sun, there's this noise behind your ear like somebody shutting a pair of scissors. So he's tried all of it. He's tried a flag. He's drawn eyes on the back. Somebody at work said cable ties, you put them through the holes and they all stick up. So he looks like that now. He goes along like a sort of a sea urchin in a tie. And it thinks it's marvellous. It's never been so sure about anybody in its life. There's a map, you can look up where they all are. He's got off and he's pushing it. It's sitting on the saddle. And he said, all right, and he gave it a bit of his sandwich, and that was October.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2640f092fdd52ea3443d94649a95a735, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3f48bf48cde035654efe478ac09b3ef8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 15700
+    FrenzyExit: 15100
+    RestlessEnterVolume: 50286200
+    RestlessExitVolume: 50283000
+    FrenzyEnterVolume: 50336600
+    FrenzyExitVolume: 50327000

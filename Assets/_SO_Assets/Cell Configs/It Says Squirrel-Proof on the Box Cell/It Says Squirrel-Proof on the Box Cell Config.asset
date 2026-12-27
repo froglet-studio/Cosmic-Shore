@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Says Squirrel-Proof on the Box Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Says Squirrel-Proof on the Box
+  Description: It was thirty pounds. It's got a cage round it, and a dome on top so that they slide off, and there's grease on the pole. It took it eleven minutes. It sat on the fence for ten of them with its chin on its hands. Then it went along the washing line, and dropped, and it's hanging on by its back feet, they turn right round, and it's got its whole arm in up to the shoulder. The birds are in a row on the gutter. There's a man at the kitchen window with a tea towel. He's going to put chilli on them next, birds don't mind chilli. And then a spring, and then a thing that spins. He isn't winning. If you asked him he'd say he hated them. He goes out every morning to see how it did it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dceb8abd2eff99c2243b4fa7dea8efdc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6d40de9454d17724b78abc85f6bf5ba0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3aa7f87d53be4b17f80795cd3f4bea5a, type: 3}
+  Sky: {fileID: 2100000, guid: b63b9c5a4537a7f782b76eda57a1bf91, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ebb1a07f720b73c9d2294f6cb1afde14, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 127d253310d82a1bbdd5d8cee97567af, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 53262200
+    RestlessExitVolume: 53259000
+    FrenzyEnterVolume: 53310600
+    FrenzyExitVolume: 53301000

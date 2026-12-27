@@ -171,7 +171,7 @@ SHOTS = {
     "over": {"pos": (R0 * 860 - O0 * 120).tolist(), "target": (W.unit(R0 + O0 * 0.8) * 640).tolist(), "fov": 82},
     "spires": {"pos": (R0 * 780).tolist(), "target": (W.unit(R0 + O0 * 0.9) * 850).tolist(), "fov": 84},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Tussock", "cytoplasm": ("Butterfly", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Posy", "membrane": "Tussock", "cytoplasm": ("Butterfly", "even"), "sky": "Pencil"}
 FLORA = [
     {"species": "Rose", "element": "Time", "count": 12, "cap": 16, "sites": W.LEDGE, "scale": 0.6},
     {"species": "Peacock", "element": "Time", "count": 6, "cap": 8, "sites": W.WATER, "scale": 0.8},

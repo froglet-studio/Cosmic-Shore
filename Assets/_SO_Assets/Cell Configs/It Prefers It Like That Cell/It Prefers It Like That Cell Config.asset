@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Prefers It Like That Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Prefers It Like That
+  Description: He was in a shop in Vienna and somebody was whistling his tune, and it was a bird. He had only finished it that spring and hardly anybody had heard it. It had got one note sharp and held on to another a bit too long. He wrote that down in his book, next to the price, and he wrote, that was beautiful. It lived in his house for three years. When it died he had everybody round in their best clothes, and they sang, and he read out a poem. He didn't do that for a lot of people.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7dccf0f9e07cb5d6c432359f8ed1b4ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ace3d9285790d7422ce6dab57e862cae, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 10ddda1c5dc74220073ff57f61a5c686, type: 3}
+  Sky: {fileID: 2100000, guid: 7989283c7acc96e7d9981d2717a813dc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e1700ba038355a9796375100a5f07795, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f26e694c4880886427a86a019e104ac9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 15100
+    FrenzyExit: 14500
+    RestlessEnterVolume: 17442200
+    RestlessExitVolume: 17439000
+    FrenzyEnterVolume: 17490600
+    FrenzyExitVolume: 17481000

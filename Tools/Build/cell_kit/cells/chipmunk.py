@@ -16,7 +16,7 @@ KEY = "chipmunk"
 SEED = 1204
 NAME = "It Can Come Out Again Later"
 DESCRIPTION = "It is putting things by for the winter, and it does not see why it should make two journeys. There is a pocket in each cheek and each pocket goes back as far as the shoulder. It has got the nuts in, and the pips, and most of a toadstool. This is only one more. It has gone a very odd shape. Come in under the big front teeth, round the core, out into one cheek and back through the other, over the nose, and down the stripes to its tail."
-PARTS = {"nucleus": "SeedHead", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Acorns", "membrane": "Autumn", "cytoplasm": ("Leaf", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living chipmunk in autumn",
     "today": "a creature eats when it finds something",

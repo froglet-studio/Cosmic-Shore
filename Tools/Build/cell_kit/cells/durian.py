@@ -236,7 +236,7 @@ SHOTS = {
     "above": {"pos": P(-360, 930, 520).tolist(), "target": P(0, 10, 0).tolist(), "fov": 120},
     "low": {"pos": P(-470, -350, 970).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Filings", "cytoplasm": ("Barb", "layers"), "sky": "Gauze"}
+PARTS = {"nucleus": "Pomegranate", "membrane": "Filings", "cytoplasm": ("Barb", "layers"), "sky": "Gauze"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

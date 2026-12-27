@@ -267,7 +267,7 @@ SHOTS = {
     "clock": eye(_c * 620 + _cf * 300 - np.cross(_c, _cf) * 60, _c * 610, _c, 84),
     "suitcase": eye(_e * 700 + _ef * 330 + np.cross(_e, _ef) * 130, _e * 520, _e, 82),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Luggage", "cytoplasm": ("Laundry", "clumps"), "sky": "Office"}
 FLORA = [
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.2},

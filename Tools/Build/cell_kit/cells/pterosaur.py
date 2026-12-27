@@ -16,7 +16,7 @@ KEY = "pterosaur"
 SEED = 1039
 NAME = "It Could Also Fly"
 DESCRIPTION = "The largest thing that ever flew spent a good deal of its time walking about. It folded its wings up behind it like two umbrellas and went on all fours, looking for something small enough to swallow. The core is just under it. Fly between its legs, round the core, up between the folded wings, and along the bill to the very end."
-PARTS = {"nucleus": "DesertRose", "membrane": "Roots", "cytoplasm": ("Ash", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Pterosaurs", "membrane": "Dinosaurs", "cytoplasm": ("Longago", "layers"), "sky": "Longnecks"}
 ORIGIN = {
     "maker": "a living pterosaur, and ferns from the same week",
     "today": "what flies does not walk, and what walks does not fly",
@@ -149,7 +149,7 @@ FLORA = [
     {"species": "TreeFern", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Horsetail", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Cycad", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "Fiddlehead", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Pterosaur", "Space"), ("Dragonfly", "Charge"), ("Lantern", "Time"), ("Triceratops", "Mass"))]

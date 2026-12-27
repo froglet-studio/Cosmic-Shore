@@ -140,7 +140,7 @@ SHOTS = {
     "along": {"pos": (P1 - G1 * 420 + O1 * 230 + S1 * 60).tolist(), "target": (P1 + G1 * 160).tolist(), "fov": 96},
     "adrift": {"pos": (P1 - S1 * 480 + O1 * 80).tolist(), "target": P1.tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Knot", "membrane": "Foam", "cytoplasm": ("Rod", "clumps"), "sky": "Drifters"}
+PARTS = {"nucleus": "Jellies", "membrane": "Lilypads", "cytoplasm": ("Rod", "clumps"), "sky": "Drifters"}
 FLORA = [
     {"species": "Frogspawn", "element": "Space", "count": 7, "cap": 10, "sites": W.BED, "scale": 0.8},
     {"species": "Lotus", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},

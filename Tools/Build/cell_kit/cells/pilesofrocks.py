@@ -338,7 +338,7 @@ SHOTS = {
     "pianos": look(spot(3) * 680 + Z * 340, spot(3) * 560, 102, spot(3)),
     "far": look(-X * 820 - Y * 330 - Z * 560, Y * 0, 108, Z),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Ash", "clumps"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Ziggurat", "membrane": "Wicker", "cytoplasm": ("Ash", "clumps"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is Dinner and It Is Going Home Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is Dinner and It Is Going Home
+  Description: It's half past midnight and there's nobody on the stairs. And there's a slice of pizza coming down them. It's got it by the thin end. It comes down one step, and it turns round and gets its feet against the edge and pulls, and the whole lot arrives on top of it, and it comes out from underneath and has another look, and does the next one. It weighs more than it does. It's got cheese on. There's a man on the landing with his phone out and he's not breathing. It gets eleven steps down like that. And then it leaves it. It's only gone to see how far it is, or it's gone to get somebody, there's a wife, and she's never going to believe this. Eleven million people watched. They all wanted to know if it got home. It did. It wasn't that slice, but it got home.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1dcdeedc08e5c20d4e2b17663dd3669f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3afa534e3ab9c29e4dd8ccb99fbdb678, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5dcf8909c7d8e5afaf3c9365495f2cd4, type: 3}
+  Sky: {fileID: 2100000, guid: 5a43adc9c2e12691fadfb92f12437a60, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2ed261912f0cd32747d1ad9996b1feb0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6531c31aa54605b43d205ca6f3b22389, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 16100
+    FrenzyExit: 15500
+    RestlessEnterVolume: 20141200
+    RestlessExitVolume: 20138000
+    FrenzyEnterVolume: 20191600
+    FrenzyExitVolume: 20182000

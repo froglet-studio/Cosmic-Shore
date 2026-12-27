@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Brought Them Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Brought Them Back
+  Description: It is a table, and it is outside, and it is hot. And there is a queen, and she has got flour on her nose, and she made some tarts. She made them herself. And they are all in rows and they are red. And there is a man, and he is a knave, and he has got a feather in his hat, and he has got his arms full of them. And he is climbing over the hedge. And one of them is falling out. And they are all playing cards! They are flat. She is a queen from one side and if you turn her over she is still a queen. She has got two heads and no legs, and so has he. And he only ever looks sideways, the knave of hearts, you can only see one of his eyes. So nobody ever knows what the other one is doing. And there is a king, and he shouted at him, and he beat him full sore. And everybody forgets the last bit. It says that he brought back the tarts! And he said that he would not do it any more. All of them. He had not eaten one. And it is only that somebody put him in a book, in a courtroom, and there was a girl in it who got very big, and everybody remembers that one. And in there they never do find out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b28c8efd6e8c4d23692bcce24e2d1352, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6da1eaa76d7ee98c2709cf8b6d2185e4, type: 3}
+  Sky: {fileID: 2100000, guid: 7989283c7acc96e7d9981d2717a813dc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3b6f9aa12cb95338ebe46fd8374e30c1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dddcaf0f20f71727c1c60ed979731282, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 32113200
+    RestlessExitVolume: 32110000
+    FrenzyEnterVolume: 32159600
+    FrenzyExitVolume: 32150000

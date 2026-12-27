@@ -16,7 +16,7 @@ KEY = "elephantseal"
 SEED = 1071
 NAME = "They Can Hear Him in the Next Bay"
 DESCRIPTION = "He weighs as much as a lorry, and for three months of the year he does not eat, does not swim and does not stop shouting. His nose hangs down over his own mouth, and is there to make it louder. The core is the shout. Fly in under the nose, round behind the noise and out past a tooth. The ladies are trying to sleep."
-PARTS = {"nucleus": "Shattered", "membrane": "Cilia", "cytoplasm": ("Spore", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Unicycle", "membrane": "Whales", "cytoplasm": ("Feeding", "streams"), "sky": "Icebergs"}
 ORIGIN = {
     "maker": "living seals on a cold beach, and nobody else for miles",
     "today": "a creature keeps others off by touching them",
@@ -167,7 +167,7 @@ SHOTS = {
     "above": {"pos": at(-420, 1040, 260).tolist(), "target": at(0, 500, 150).tolist(), "fov": 112},
 }
 FLORA = [
-    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 1.0},
     {"species": "ReindeerLichen", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "CottonGrass", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "RockTripe", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},

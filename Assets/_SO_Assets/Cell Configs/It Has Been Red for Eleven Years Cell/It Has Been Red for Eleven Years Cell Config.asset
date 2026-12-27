@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Red for Eleven Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Red for Eleven Years
+  Description: He is a careful driver. He has never had so much as a scratch. He came up to it at twenty miles an hour, on a Tuesday, and it was red, and so he stopped. The core is the light. Nobody has ever seen the other two. After the first week he turned the engine off. He has put up a line for the washing and laid a bit of lawn, and he has got geraniums on the roof, which have done better than anyone expected. The post comes on Fridays. Every spring a camel goes past him on the right, without a signal, and he sounds his horn at it. A lady pulled up behind him in the fourth year. They have talked it over, and they do not think that it can be much longer. She has moved her deck chair up next to his. They both keep their seat belts on. If it does change, he is going to turn left, and she is going straight on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1d0f1d5aaec4f75ce471fc86270bdac5, type: 3}
+  Sky: {fileID: 2100000, guid: b77ab5b072e1d3c6d580fca21150807f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f016c527b2d3eb74e5fcb6f5b86a53a5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ebfc72c9916c3d2dd21a324395466dfe, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 71189200
+    RestlessExitVolume: 71186000
+    FrenzyEnterVolume: 71243600
+    FrenzyExitVolume: 71234000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Only Doing His Job Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Only Doing His Job
+  Description: It is about the oldest story that there is. It is on some bricks. There was a king, and he was bored, and he had a friend. And he said, let us go and cut down some trees, they are very good ones, they will remember us. And his friend said, there is somebody up there. He said, there is somebody whose job it is. And they walked for days and days and they got there, and they stopped, and they looked at it. That is the bit that they lost, and somebody found it, on a brick, in a drawer. It says about the birds. It says that there were monkeys, and that it was dripping, and that it smelled so nice that they just stood there. It was all going on, every bird in it, like a band, and it was for him. It was for the big one. He used to know all of their names. And then they did it. And it does not say that they were pleased. His friend looks at the place where the wood was, and he says, what have we done, what are we going to say when we get home. That is four thousand years old. Fly in under the flat boughs, one after another, right round the light, and come out in front of him, and put the axe down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5867449bab4323deb4991a96a325f48b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a6f13510281fc0b0c945288a49a91e84, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 15376200
+    RestlessExitVolume: 15373000
+    FrenzyEnterVolume: 15422600
+    FrenzyExitVolume: 15413000

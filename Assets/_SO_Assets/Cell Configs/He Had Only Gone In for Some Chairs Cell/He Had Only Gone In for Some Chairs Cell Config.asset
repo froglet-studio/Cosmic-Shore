@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Only Gone In for Some Chairs Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Only Gone In for Some Chairs
+  Description: His wife had sent him. They needed some dining chairs, and there was a sale on. He was called Cecil and he was a careful sort of man, and he did not usually put his hand up for anything. He sat at the back. Lot fourteen was some land, and then the man with the hammer said, lot fifteen, Stonehenge, with about thirty acres round it. He asked for five thousand pounds. It went quiet. Somebody coughed. It is a funny thing to have go quiet. Cecil thought that it would be a pity if it went to somebody who was not from round there, and he looked down, and there was his hand, up in the air. Six thousand six hundred. Any more. Then the hammer came down. He said afterwards that he had not meant to, when he went in. Then he had to go home and say. She is supposed to have asked where the chairs were. She did not think a great deal of it as a present. It had holes in it, and there were sheep. He kept it for three years, and then he gave it to everybody, and he said that they could go in for a shilling and that the people from the village could go in for nothing. Nobody knows what happened about the chairs. The core is the Sun, which comes up in the middle of it once a year, and was not in the catalogue.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1c1bde58967ce3fb0112f8c38da512d1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: 156ec372bc424b2b783ed7b218471ba2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9bdd621456d7d268640fd27915ce204c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5f18e5af63ea7eb8ad757e3a89e71a98, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 24400
+    FrenzyExit: 23800
+    RestlessEnterVolume: 297403200
+    RestlessExitVolume: 297400000
+    FrenzyEnterVolume: 297462600
+    FrenzyExitVolume: 297453000

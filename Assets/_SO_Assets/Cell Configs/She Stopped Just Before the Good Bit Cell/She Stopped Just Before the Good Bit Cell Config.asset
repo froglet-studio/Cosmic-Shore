@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Stopped Just Before the Good Bit Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Stopped Just Before the Good Bit
+  Description: He was cross with one person, and so he was cross with all of them. He got married every day, and every morning he had her killed. And there was a girl, and she had read a thousand books, and she said I will do it. And her dad said no. And she had got a plan, and it was her little sister. Her sister sat on the end of the bed and said, tell us a story. And so she did. And there was a man in it, and he told a story too, and there was one inside that. And then it was morning. And she stopped. And he had to know! So he said, tomorrow then. And it went on for one thousand and one nights. And they had three babies in it, and nobody ever says. And by the end he was not cross any more. And they found out about that. If you stop in the middle of a thing then you keep it in your head, and if you finish it then it goes. A lady saw a waiter do it, he knew all of the dinners until they had paid. And my mum does it with me. She shuts the book and I say what happens. And I thought that the stories were there to keep her alive. And my sister says no. They were to teach him how to be somebody else, a bit at a time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7e89b48590fefd16b0dd3be2a7382a17, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f242d6a1725a68e0f1210b7617d2ee83, type: 3}
+  Sky: {fileID: 2100000, guid: ecbc37def528ff5cfa1135133eab301c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b1409dc6a3de60f84c5e80ba9d6f8dbc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b3c2a9bad41cc077e1ea6abe4db2bf42, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 41034200
+    RestlessExitVolume: 41031000
+    FrenzyEnterVolume: 41081600
+    FrenzyExitVolume: 41072000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Knew It Was Under There Somewhere Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Knew It Was Under There Somewhere
+  Description: It always sticks. It is not a thing that you can do by pulling, everybody wants to pull. It has been done up since about November, and it has got mud in it, and there is a bit where the lining has got caught, by the sheep. So what you do is, you hold it at the bottom with your one hand, and you get a candle, and you rub it up and down the teeth. And you say something nice. And you go very gently, you go back a bit first, and then it goes. Oh it does go. It goes zzzzz, all the way down the side of the field, and there is a smell. There is a noise as well, there were about nine hundred birds in there. And it is warm. It comes up in your face like when you open the oven. And it is all in there, it has been there the whole time, folded up, it is a bit creased. Bluebells and everything. They will be all right when they have hung for a day. He does it every year, and every year he gets as far as the corner and he has to take his coat off, and he can not let go of the zip. Fly along the inside, right round the light, between the teeth, and if you can reach, undo his top button.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3d4fd1f0316eef336117a193c78f7285, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bbd503d628ff27f95c11a4daa1805281, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 12300
+    FrenzyExit: 11700
+    RestlessEnterVolume: 16610200
+    RestlessExitVolume: 16607000
+    FrenzyEnterVolume: 16657600
+    FrenzyExitVolume: 16648000

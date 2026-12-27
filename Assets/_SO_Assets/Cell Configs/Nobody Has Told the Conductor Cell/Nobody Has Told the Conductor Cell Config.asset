@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Told the Conductor Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Told the Conductor
+  Description: He always does the slow part with his eyes shut. It is the best thing that they play, and it is eleven minutes long, and the tide came in at about minute three. The core is the kettle drum. It still sounds all right. The cellos went first. They are very good floaters, and the cellists have gone with them, and are a little way out now, but you can still hear them. There is a crab on the triangle who has got a real feeling for it. A seal has come up where the second violin was, and that is a good deal better than it has been all week. Everybody in the deck chairs has put their feet up. They do not like to say anything. He is up to his waist, and he is smiling, and he is bringing in the flutes. They are both gurgling. He will open his eyes in about a minute and a half, for the clapping.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f7afc5a430e8e4fe144e27fd84fb4253, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4dbc229428c6618e0b14776d6c2d154c, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 65f1713bd4bde40af9188fedc9d63444, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 01d192821d20181ba35be24e88212bd9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 68366200
+    RestlessExitVolume: 68363000
+    FrenzyEnterVolume: 68427600
+    FrenzyExitVolume: 68418000

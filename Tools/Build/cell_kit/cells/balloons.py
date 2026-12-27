@@ -192,12 +192,12 @@ SHOTS = {
     "inside": by(5, 0.1, 0.05, -1.0, 1.2, 96),
     "down": by(8, 1.6, 0.9, 1.0, -1.2, 92),
 }
-PARTS = {"nucleus": "Parasols", "membrane": "PaperChains", "cytoplasm": ("Confetti", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Biplanes", "membrane": "Balloonrace", "cytoplasm": ("Overthehills", "streams"), "sky": "Balloons"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.9},
     {"species": "Marram", "element": "Time", "count": 7, "cap": 10, "sites": W.WATER, "scale": 0.6},
     {"species": "RockJasmine", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.3},
-    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Radiolarian", "element": "Space", "count": 3, "cap": 5, "sites": W.BASKET, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Twenty Eight Thousand of Them Went Overboard Cell Config
+  m_EditorClassIdentifier:
+  CellName: Twenty Eight Thousand of Them Went Overboard
+  Description: The ship was on its way from Hong Kong with a lot of boxes on it, and there was a storm, and twelve of the boxes went over the side. One of them had bath toys in it. They were in cardboard with a plastic window, and the glue came off in the sea. So then there were seven thousand yellow ducks, and seven thousand blue turtles, and the same again of red beavers and green frogs, all smiling, in waves as high as a house. They floated very well. That is what they were for. Ten months later the first ones got to Alaska, and people found them on the beach in rows. There was a man in Seattle whose job was where the sea goes, and up to then he used to throw in five hundred bottles at a time and he was pleased if he got ten back. He was very pleased. He rang up everybody on every beach. Some of them went round and round the top of the ocean, once every three years, like a bath with the plug out. Some went north and got stuck in the ice, and went over the top of the world in it, at a mile a day, and came out at the other side. The beavers went white first, and then the ducks. The turtles and frogs kept their colour. The core is a duck. It has been round four times.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c4421e2b706d2ed2d1cac81e63e309fc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6172e298c9bdf11e3397f839dd3171be, type: 3}
+  Sky: {fileID: 2100000, guid: 36d2772bd9cf36e341a6f022cc97cbec, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a5125810426ab0ac68bf4be229a92277, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2d5d84a56b5602568597b17bc14fedd7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 53159200
+    RestlessExitVolume: 53156000
+    FrenzyEnterVolume: 53212600
+    FrenzyExitVolume: 53203000

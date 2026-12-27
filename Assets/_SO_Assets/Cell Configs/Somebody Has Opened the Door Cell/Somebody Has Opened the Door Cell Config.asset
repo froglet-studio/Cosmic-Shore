@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Opened the Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Opened the Door
+  Description: They've been indoors since October. It was all right, there was hay. There was a radio. This morning a man slid the big door back, and she stood there and looked, and it was all still there. It was green right up to the edge. She put one foot on it. She's eleven, she's had eight calves, she weighs three quarters of a ton, she's a serious person, and she's gone straight up in the air with all her feet in different directions and her bag swinging about like washing. They're all doing it. People drive out from the town with their children and stand along the fence to see. It lasts about four minutes. Then somebody puts her head down and has some, and it goes quiet, and you can hear them all tearing it up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1e08fd85df7d0c8b1db72a6d645be1f0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cb24aaf8fccfa8e58287089232a05f20, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3ffa5cee1e86ff895298ca3544e6b68b, type: 3}
+  Sky: {fileID: 2100000, guid: 7989283c7acc96e7d9981d2717a813dc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 043fe44898fd3e62dbda9bea54a6ddbc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c4607017ed2f70580c1aac57b2af62c9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 28931200
+    RestlessExitVolume: 28928000
+    FrenzyEnterVolume: 28979600
+    FrenzyExitVolume: 28970000

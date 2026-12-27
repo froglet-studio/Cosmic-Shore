@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Asks What Happens to the Middle Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Asks What Happens to the Middle
+  Description: It makes four hundred an hour, and every one of them has got a hole in it, and nobody asks. The core is a middle. It was the first one out this morning. It has been rolling about in here for an hour, and it has picked up the sugar, and the pink stuff, and quite a lot of the hundreds and thousands, and it has got bigger. It has seen how they do it. They come down the chute, and they float along, and halfway down the river there is a paddle that turns them over, and they all go wheee. There is a mouse on the third one from the left. She does this every morning. She has got a towel. Round the back of the machine there are eleven thousand other middles in a bucket, and they have been talking. They would like a word about the name. They say that a doughnut is mostly a middle that has had something put round it, and that it is time somebody was told.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e5eb53069d53d69129b8ee2edc6e260, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 70b350c400f4fea7de18add00b089515, type: 3}
+  Sky: {fileID: 2100000, guid: 30aaa32f8134e7d0ee6312aac31de5e4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b8e5d1bbdede9420212cb488aa5fecb8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ea998b9ebbb75b317c9fc541044a67de, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 50117200
+    RestlessExitVolume: 50114000
+    FrenzyEnterVolume: 50170600
+    FrenzyExitVolume: 50161000

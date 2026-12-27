@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are Eleven of Them in the World Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are Eleven of Them in the World
+  Description: It is a perfectly ordinary tree. You would go past it. It has got a leaf like a leaf, and it is white on the back, and it has got some berries. But it is not the same as the one on the other side of the road. She counted the bumps. And there is one that only lives on this cliff, there are eleven of it, and that is all of them. There are not any more in a drawer. And there is another kind down by the tunnel, and there are thirty of those, and there is one by the bridge, and somebody parked under it. They did it all themselves. They got muddled up, one spring, there was a bee, it was in a hurry. And they came out as somebody that had not been before. And they can not do it with anybody else, so they do it on their own, and all of the children are exactly the same as their mother. She has been coming since nineteen seventy-one. She knows them, she says good morning. She has got the same rope. And she looked round, it was behind her left ear, and she was only looking for somewhere to put her sandwich. And it has got eight bumps. Fly along under the cliff, right round the light, slowly, and tell her, very quietly, that there are two.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d81892d20ccc07ab84ee3696efbe8535, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 318ad15be39e422e2e6a722f0afc601b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 31175200
+    RestlessExitVolume: 31172000
+    FrenzyEnterVolume: 31222600
+    FrenzyExitVolume: 31213000

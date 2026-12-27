@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Put It On Inside Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Put It On Inside Out
+  Description: Two men wanted to build a museum, and they were young, and they did it for a joke, really, they never thought that anybody would pick them. There were six hundred and eighty one people who had a go, and it was them. And they said, the trouble with a building is all the pipes. They take up the room. So we will put them on the outside. So they did. The blue ones are for air, and the green ones are for water, and the yellow ones have got the electric in. And the red ones are for people. There is a stair, in a glass pipe, and it goes up the front of it, back and forth, like a caterpillar, and you can see right over Paris. And inside there is nothing. There is only floor. You can put a wall where you like and then you can have it somewhere else on Tuesday. And everybody was so cross. They said that it was a factory. They said that somebody had left the scaffolding up. A lady hit one of them with her umbrella, he was only standing in the street, in the rain, looking up at it, and he said to her that he had made it. And then they opened the door, and there were five times as many as they had thought. They wore the carpet out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 93864a45af71e6b691f9cfd0c6e14cce, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97281ea006fa2f2ee907ba87a069ee3a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8ef1224d0cd0c2b976b5f20c3a77a47c, type: 3}
+  Sky: {fileID: 2100000, guid: 6a4d0c60749d264fc0f737d59922dcea, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 329fca335963af0e16beeb905c77dee7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d1b830223fe135f8c72b1f5c131aa0c6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 13600
+    FrenzyExit: 13000
+    RestlessEnterVolume: 49825200
+    RestlessExitVolume: 49822000
+    FrenzyEnterVolume: 49871600
+    FrenzyExitVolume: 49862000

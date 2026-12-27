@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Can Talk While It Has Its Tea Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Can Talk While It Has Its Tea
+  Description: It has got a head at the front and it has got a head at the back, and there is not a back. It is two fronts. And nobody could ever catch one, because you creep up behind a thing, and you can not get behind it. There is always somebody looking. And only half of it ever goes to sleep. And it is very shy. And the monkeys asked it if it would go home with the doctor, because he had made them all better and he had not got any money, and people would pay sixpence to look. And it said no thank you, I would not like to be stared at. And they talked to it for three days. And it said that it would come and have a look at him first and see what sort of a man he was. And it did, and he said, you do not have to. And so it did. And it eats with one and it talks with the other one, so that it is never rude. It is the politest animal there is. And I asked which one is in charge, and my mum said, they will have to take turns. And I have got a twin. And we had to be in different classes, and I got the nice teacher. And on the first day I went to say something, and I had got my head turned round to say it, and it was a coat peg. And my brother said that he did it as well. He said that he did it all day.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 47248dca0b00edf2000b788e75633f9e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a775fc40dd17bf9ef905aff42362f169, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: afcef5d4e4401fdd094ad6c09ce16892, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 39589200
+    RestlessExitVolume: 39586000
+    FrenzyEnterVolume: 39636600
+    FrenzyExitVolume: 39627000

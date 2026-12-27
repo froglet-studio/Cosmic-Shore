@@ -146,7 +146,7 @@ SHOTS = {
     "drill": eye([-1060, 60, -480], [-420, -120, 0], 104),
     "below": eye([260, -900, -620], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Constellation", "cytoplasm": ("Snowflake", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Cakes", "membrane": "Skimountain", "cytoplasm": ("Thaw", "even"), "sky": "Fjord"}
 FLORA = [
     {"species": "Mistletoe", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Banksia", "element": "Time", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

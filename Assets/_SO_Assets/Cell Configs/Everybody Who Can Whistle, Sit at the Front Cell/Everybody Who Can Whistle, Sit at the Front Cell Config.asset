@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Who Can Whistle, Sit at the Front Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Who Can Whistle, Sit at the Front
+  Description: It took them nine days to get this far. They stand on planks, up there, one each side, stuck in the bark, because it is too fat to cut at the bottom. And then the man came with the camera, and they all put their hats on straight. There are eleven of them in the notch, and there was room for the horse. They have got to stay still while he counts. One of them has moved. He has gone under the cloth again. So they are sitting there in the quiet, with their boots over the edge, and it smells like a church, and one of them has started looking at the floor. It is all rings. He is putting his thumb on them. That is my father. That is when the ships came. That is, and he has gone a long way in, and he is still only as far as his elbow. Nobody has said anything. The big one has got the saw across his knees. He says, there are other trees. They had their sandwiches, and they climbed down. She is still there, with a notch. Fly in past the boots, over the rings, once round the light, and out at the top where the bark is. Smile.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 80ccda860dba9d721019f8b6aaa7b38a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9ba3279dcc4ecdd1d7cd243d4bd81e8d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: e5a0455b67a4931d025b0b45690a5dd8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3c6d2da27189c7c10351c1f6849340cf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 398948c6571ea8fe739165da823f41a5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 26465200
+    RestlessExitVolume: 26462000
+    FrenzyEnterVolume: 26511600
+    FrenzyExitVolume: 26502000

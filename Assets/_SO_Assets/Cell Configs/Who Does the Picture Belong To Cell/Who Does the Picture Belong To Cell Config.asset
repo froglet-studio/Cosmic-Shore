@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Who Does the Picture Belong To Cell Config
+  m_EditorClassIdentifier:
+  CellName: Who Does the Picture Belong To
+  Description: A man went to the jungle to photograph some monkeys and they wouldn't look at him. So he put the camera on its legs and stood back, and somebody else came and had a go. It liked the noise. It liked the face in the glass even better, and it gave it a big smile, and pressed, and pressed. Most of them were of the ground. One of them was the best photograph that anybody has ever taken of a monkey. Then the lawyers came, and they were at it for years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1be42e65437840fb848fd86b476c9bea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e91f206f485b13c6c2fb9b06c94a4a23, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c8816d814fff4022a470147c46856d4a, type: 3}
+  Sky: {fileID: 2100000, guid: 55b660f592434f133ac258ecb0728b65, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a455078f76484858da6de1095d048d7c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 496fbb8eab198bf2183acfab6fbb5ff4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 61503200
+    RestlessExitVolume: 61500000
+    FrenzyEnterVolume: 61555600
+    FrenzyExitVolume: 61546000

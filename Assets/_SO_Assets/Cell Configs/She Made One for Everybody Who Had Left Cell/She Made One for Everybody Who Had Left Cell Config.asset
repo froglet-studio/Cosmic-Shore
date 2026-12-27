@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Made One for Everybody Who Had Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Made One for Everybody Who Had Left
+  Description: There were three hundred people here once. There was a dam being built and there was a school. Then the dam was finished. The young ones went to Osaka, and the old ones died, and it got so quiet that you could hear the river in the kitchen. She came home to look after her father. The birds were eating her seeds, so she made a scarecrow, and put her father's clothes on it, and the neighbours said good morning to it. So she thought, oh. She made the neighbour next, who was dead, and sat her on the wall where she used to sit. She made two men who fished. There are more than three hundred of them now. They are waiting for a bus and they are mending the road. There is one up a pole. When the last two children left the school they each made a doll of themselves, in their own clothes, and sat it down at the desk, and it is still paying attention. She talks to all of them. She says that the lips are the hardest, and that if you get those wrong nobody looks alive. The core is the next one. She has not decided yet who it is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e4d7316d219e9f89fe0ecfd690fd1d4d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cfd9653f8c75ed0683822f6e4bb85347, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9adb645ebaa4ea0694ba3f8c5ec48087, type: 3}
+  Sky: {fileID: 2100000, guid: aa0cb4dc5701cb905c2ed62c297d2c5f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: db8118d7f2b1eccfc78480ed214b15cb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d0ed2ccb672937b188bc634805c66b93, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 49706200
+    RestlessExitVolume: 49703000
+    FrenzyEnterVolume: 49765600
+    FrenzyExitVolume: 49756000
