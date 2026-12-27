@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Was Only White From the Road to Knock Once for Yes (2026-12-27, `claude/forest-cells-129`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{ghostgum,umbrellathorn,longbow,schoolphoto,treewedding,boxingwood,fishingtrees,seesawwood,candelabratree,silkfloss,tightropewood,seancewood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Was Only White From the Road: up through its arms, right round the light, and give it a bit of a nod.
+- [ ] It Told All the Others: in under the flat bit, right round the light, up the wind, before anybody hears.
+- [ ] You Have to Start When He Is Seven: in through the bow, right round the light, over the arrow, and be somewhere else when he says it.
+- [ ] Can the Tall One at the Back Please Stoop: along the front, right round the light, and keep still, keep still.
+- [ ] They Had Been Leaning That Way for Ninety Years: in under the veil, right round the light, and if you are going to cry, there is a willow doing it already, you can go and stand with him.
+- [ ] In the Green Corner: under the ropes, right round the light, between the gloves, there is plenty of time.
+- [ ] That Is Not What You Come For: in low over the lines, right round the light, and be quiet about it, and do not cast a shadow.
+- [ ] Do Not Get Off Without Telling Me: under the plank, right round the light, up to the top end, and tell them what you can see.
+- [ ] He Got Up There by Himself: up between the arms, right round the light, and do not look at him, he is doing it on purpose.
+- [ ] Do Not Lean on Him: up round his middle, right round the light, in with the fluff, and tell him that it suits him.
+- [ ] It Has Never Even Walked Before: under the rope, right round the light, and do not shout, and if you have got a hat, you could hold it out.
+- [ ] Knock Once for Yes: over their hands, right round the light, and if it knocks, be nice.
+
 ## 🔴 Twelve forests, One of Them Is Father Anselmo to Everybody Always Says That It Was the Wind (2026-12-27, `claude/forest-cells-128`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{frailejones,grasstrees,puyas,orchardfrost,woodants,treesrowing,treepyramid,blindmans,turpentine,wishbonewood,charadeswood,stringwood}.py`.
