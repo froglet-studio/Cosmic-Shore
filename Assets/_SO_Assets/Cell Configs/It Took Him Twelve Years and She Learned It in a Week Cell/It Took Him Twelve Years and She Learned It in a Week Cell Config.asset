@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Took Him Twelve Years and She Learned It in a Week Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Took Him Twelve Years and She Learned It in a Week
+  Description: He had seen the soldiers getting letters. And they looked at a bit of paper, and then they laughed, or then they were sad. And he thought, it is the leaf that is talking. And everybody said, it is magic. And he said, no it is not, somebody has just thought of it. And so he had a go. And he did a mark for every word, and he got to thousands, and he could not remember them. And he stopped doing the farm. And he was in a little house and he scratched them on bark. And somebody burned it all, and it was his wife, they say. And he started again. And he thought, it is not the words, it is the noises. And he listened to everybody talking. And there were only eighty five. And he did one for each. And he had a little girl and she was six, and he taught her, and it took no time. And they all said, he has gone mad. And so they said, show us. And they put her in one house, and they put him in another one a long way off. And they told him things to put. And a man ran across with it. And she read it out. And it was right. And in a few years nearly everybody could, and they had their own newspaper.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9b8df3cc2e80842fc214eac52075c10c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8e4632294e6b08a16e1446da33c5ecbf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5642222c9430a011f0f31bd444c92982, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 34598200
+    RestlessExitVolume: 34595000
+    FrenzyEnterVolume: 34644600
+    FrenzyExitVolume: 34635000

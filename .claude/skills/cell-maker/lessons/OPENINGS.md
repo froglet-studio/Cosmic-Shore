@@ -119,3 +119,11 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   turn each bird so that the camera sees both its wings.
 - **A row of the same thing makes a ring with the front left open** (twelve suits on a rail, `andtherewereahundredumbrellasandhehadnotusedthem`). Any that hang in front hide all the others.
 - **A chair for a giant** (`itisveryhardtogetcomfyandthatwasnotthepoint`): seat below the core, an arm at each side, the back behind in another team. The core has sat down in it.
+- **A stove, a cave or a dark room is seen through its own door** (`hehadgotridoftheroomandhisfeetandhewasstillthere`, `itcomesinthroughthelittleholeandtheskyisonthefloor`). Leave the near wall as a
+  thick rim in a team of its own, tile the side walls so that their lines run away from the pilot, and put the story on the far wall, clear of the core at both sides.
+- **An animal under the core needs its head up beside it** (`hesaiditisnotmeitisthedonkeythatiswrong`). A donkey with its nose down was a purple cushion. With the neck going up at one side,
+  tall ears and nothing but dark below the belly, it is a donkey from the first view.
+- **A long neck can be the whole composition** (`hesaididonotwantanymoneyihaveseenyourgeese`): body low and in front, the neck once round the core and thinning, the head turned back to the camera with a beak in another team.
+- **A chain of small animals hangs beside the core, not over it** (`theywereallholdingontoeachotherandthebranchsaidcrack`). Bow the chain out to one side and let only its last link come in under the core.
+- **A great hat, hands folded below, and the core is a portrait** (`hesaidthatshewasnothinglikeitandshegotacastle`). Rings round the core read as a frame and a headdress; two sleeves meeting under it make the sitter.
+- **A year, a long count or a spool is one coil on a tilted axis** (`itcameoutasthreehundredandsixtyfiveandabitandhedidthebit`). Give it two teams side by side all the way, and stand the people above the coil: under it nobody finds them.
