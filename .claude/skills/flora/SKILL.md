@@ -1001,6 +1001,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **A long low animal is drawn from above.** From the side the gharial was a plank with a stick. Tip the whole scene toward the eye by turning UP and NEAR once, at the top of its function.
 * **Tusks curl in the plane of the picture.** Sticking out sideways they were hidden or were horns.
 * **The unlikely true thing is sure.** Three goats standing in a tree were named at once by both judges, tree and country too.
+* **A face known for its stripes is a mask.** A round badger's head hid its own cheeks and showed its far side through the stripes. A mask bowed only a little, tipped so the top of the head is seen, with nothing behind it, was a badger to both judges.
+* **A climber is drawn from behind, legs wide.** Beside its trunk the coconut crab was a tangle. In front of it, back to the eye, legs splayed past both edges, it was named.
+* **Give a stripe one thickness of wall.** On the okapi the near flank is barred and the far one left open, so the bars are dark sky.
+* **Coils need a dark line between them.** Three thick turns of python were a basket. Two thinner ones with sky between, seen from above, with five eggs, were a mother on her clutch.
+* **A leap wants room.** Lift the fish until the whole tail clears the splash.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

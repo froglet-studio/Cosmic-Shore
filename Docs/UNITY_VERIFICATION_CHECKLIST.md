@@ -5562,6 +5562,18 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 OkapiLeaf, BadgerDoor, YakWind, PythonEggs, MarlinLeap, IguanaRock, TroutRise, CoconutCrab, LlamaPass (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BadgerDoor**: from in front, are the two stripes dark? From the side it is only a mask and a ruff: is that bad?
+2. **OkapiLeaf**: do the bars on the rump look like bars, or like missing pieces?
+3. **YakWind**: hit the skirt of hair. Does the yak keep the rest?
+4. **PythonEggs**: hit the lowest coil. How much of the snake goes with it?
+5. **MarlinLeap**: is there clear sky between the tail and the ringed sea?
+6. **CoconutCrab**: hit the trunk under the crab. Do crab and crown both go?
+7. **TroutRise**: hit the mayfly. Does the trout stay?
+
 ## 🔴 GoatsTree, SquidGiant, SawfishSand, WarthogKneel, FlyingFishWaves, GharialYoung, ArchaeopteryxLimb, CuttlefishHover, MudskipperFlag (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
