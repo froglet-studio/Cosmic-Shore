@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Coryphaena
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 0cb3ff364c08933987dc4841c372ddcb, type: 2}
+  - {fileID: 11400000, guid: 9d9f05cf3380adf41c8949786c1cd90c, type: 2}
+  - {fileID: 11400000, guid: d89bb0b6996c5af83c45b5253a6469f0, type: 2}
+  - {fileID: 11400000, guid: e2c821ffaf518ebfe8cc6d1b6928fae8, type: 2}
+  floras: []

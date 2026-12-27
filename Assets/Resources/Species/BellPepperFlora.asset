@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: BellPepperFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 27cc93affc5d60995888461b5077ca97, type: 2}
+  - {fileID: 11400000, guid: 4826be18cf4ca79d8b08bd777e18518a, type: 2}
+  - {fileID: 11400000, guid: b382ac11b0c5fb4e71a13c0a70426440, type: 2}
+  - {fileID: 11400000, guid: cd25ec0a959934fd35b82f069cad359f, type: 2}

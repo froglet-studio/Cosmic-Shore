@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Only One When I Started Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Only One When I Started
+  Description: It is only a ball. You take it to bits, and you are careful, and you do not lose any and you do not put any more in. There are five bits. And you turn this one round a little, and you turn that one, and you push them back together. And there is your ball. And there are three bits left over, so you push those together, and there is your ball. It is just as big. They are both just as big as it was. There are not any gaps in them. You can count the bits again. Two men worked it out, and one of them was very fond of doing sums in a noisy café. It is quite all right, they have been over it and over it. It is only that you could never cut the bits. They are not that sort of bit. They are all dust and holes, they are so crinkly that you cannot say how big one is, not a small one or a large one, there is no answer. So it does not matter that it does not add up. You could do it to a pea and get the sun. You cannot do it to a real pea, it has got crumbs in it. I did ask.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cd1feffc90a54a4de765ada6950683c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 078dde41f51c52d7dbdfb99843690f1f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c24cc560e75d5612c6a0bc7880ee02bf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 23062200
+    RestlessExitVolume: 23059000
+    FrenzyEnterVolume: 23108600
+    FrenzyExitVolume: 23099000

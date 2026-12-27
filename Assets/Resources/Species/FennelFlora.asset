@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: FennelFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 2322c851cee915b0e6053fc6f0cb105a, type: 2}
+  - {fileID: 11400000, guid: 6a691f1f019b0d145c3844f6a2a7245a, type: 2}
+  - {fileID: 11400000, guid: 7f8cce8f0ef87208278ca5a06a068b95, type: 2}
+  - {fileID: 11400000, guid: af4e872aac26e2efb5bc956d755b2a49, type: 2}

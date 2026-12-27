@@ -16,7 +16,7 @@ KEY = "okapi"
 SEED = 1169
 NAME = "It Can Wash Its Own Ears"
 DESCRIPTION = "It lives by itself in the thickest part of the forest, and it is so quiet that everybody outside was sure that it had been made up. It has the legs of a zebra, the neck of something taller, and a coat like velvet that the rain runs off. Its tongue is blue and goes all the way round the back of its head. It uses it to clean its ears, and then to look thoughtful. Go in between the striped legs, round the core, and up over the shoulder to the ear."
-PARTS = {"nucleus": "Rootball", "membrane": "Kelp", "cytoplasm": ("Leaf", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Tuft", "membrane": "Kelp", "cytoplasm": ("Tracks", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living okapi in deep forest",
     "today": "a creature is one kind of thing",

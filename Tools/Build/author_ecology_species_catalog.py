@@ -6,6 +6,9 @@ Docs/ECOSYSTEM_NETWORK_SYNC.md §3.3).
 
     Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset   EcologySpeciesCatalog: faunas[], floras[]
 
+Each slot NAMES its config (SpeciesRef: shelf, asset name, guid as text); the configs themselves stand on the species shelves
+this script also writes (author_species_shelves.py), because the menu references the catalog and would load them all.
+
 STABILITY IS THE WHOLE CONTRACT. An index is what a host writes and a guest reads, so the same index must name the
 same species in every build that has it:
 
@@ -13,7 +16,8 @@ same species in every build that has it:
     order (so two sessions that add the same configs get the same indices).
   * NEVER remove: a config that was deleted keeps its slot (its reference then reads as None in Unity, and the
     runtime treats it as "no species"). The run prints it as RETIRED, so it is visible, not silent.
-  * The order the configs sit on disk does not matter: moving or renaming a config keeps its guid and its slot.
+  * The order the configs sit on disk does not matter: moving or renaming a config keeps its guid and its slot. After a
+    rename or a delete run this again, since the slot also holds the config's name.
 
     python3 Tools/Build/author_ecology_species_catalog.py              # write (append the new configs)
     python3 Tools/Build/author_ecology_species_catalog.py --check      # fail when a config is missing or the asset
@@ -37,15 +41,17 @@ import tempfile
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.append(os.path.join(REPO, "Tools", "Build", "cell_kit"))
 import waiting  # noqa: E402
+sys.path.append(os.path.join(REPO, "Tools", "Build"))
+import author_species_shelves as shelves  # noqa: E402
+import species_refs as refs  # noqa: E402
 CATALOG = "Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset"
 CATALOG_GUID = "d2b31f49d7077d251814f7542ed8dae9"
 SCRIPT_GUID = "7a3e8d8c4ca4f2ba481f5bf18acc17d1"          # EcologySpeciesCatalog.cs.meta
 FAUNA_SCRIPT = "c778cfbe4dfc4c5c8401e40c17802311"          # FaunaConfigurationSO.cs.meta
 FLORA_SCRIPT = "a32a297a7606432885f4d3e1f83bea9a"          # FloraConfigurationSO.cs.meta
+OLD_REF_RE = re.compile(r"guid: ([0-9a-f]{32}), type: 2\}")
 MAX_ENTRIES = 0xFFFF                                       # EcologySpeciesCatalog.None is ushort.MaxValue
 
-REF_RE = re.compile(r"\{fileID: (-?\d+), guid: ([0-9a-f]{32}), type: 2\}")
-NULL_REF = "{fileID: 0}"
 
 
 def read(path):
@@ -93,7 +99,7 @@ def scan(root):
 
 
 def parse_catalog(text):
-    """The catalog's current lists as [(fileID, guid) or None] in slot order."""
+    """The catalog's current lists as [guid or None] in slot order."""
     lists = {"fauna": [], "flora": []}
     current = None
     for line in text.splitlines():
@@ -109,30 +115,33 @@ def parse_catalog(text):
                 current = None
             continue
         if current and s.startswith("- "):
-            m = REF_RE.search(s)
-            lists[current].append((m.group(1), m.group(2)) if m else None)
-        elif current and s and not s.startswith("- "):
+            m = OLD_REF_RE.search(s)             # a catalog from before the shelves held the configs themselves
+            lists[current].append(m.group(1) if m else None)
+        elif current and s.startswith("id: "):
+            lists[current][-1] = s[4:] or None
+        elif current and s and not line.startswith("    "):
             current = None
     return lists
 
 
 def merge(existing, scanned):
-    """Append-only merge. Returns (slots, appended, retired): slots is [(fileID, guid) or None]."""
+    """Append-only merge. Returns (slots, appended, retired): slots is [guid or None]."""
     slots = list(existing)
-    known = {e[1] for e in slots if e}
+    known = {e for e in slots if e}
     appended = []
-    for path, guid, fid in scanned:
+    for path, guid, _fid in scanned:
         if guid in known:
             continue
-        slots.append((fid, guid))
+        slots.append(guid)
         known.add(guid)
         appended.append(path)
     live = {g for _p, g, _f in scanned}
-    retired = [i for i, e in enumerate(slots) if e and e[1] not in live]
+    retired = [i for i, e in enumerate(slots) if e and e not in live]
     return slots, appended, retired
 
 
-def render(slots):
+def render(slots, where):
+    """The asset's text; `where` is {guid: (shelf, asset name)}. A retired slot keeps its guid and names nothing."""
     out = [
         "%YAML 1.1",
         "%TAG !u! tag:unity3d.com,2011:",
@@ -156,7 +165,7 @@ def render(slots):
             continue
         out.append(f"  {key}:")
         for e in entries:
-            out.append(f"  - {{fileID: {e[0]}, guid: {e[1]}, type: 2}}" if e else f"  - {NULL_REF}")
+            out.append((refs.item("  ", *where[e], e) if e in where else refs.item("  ", "", "", e or "")).rstrip("\n"))
     return "\n".join(out) + "\n"
 
 
@@ -180,13 +189,22 @@ def build(root):
     later = tuple(f + "/" for f in waiting.folders(root).values()) + tuple(waiting.species(root).values())
     slots, report = {}, {}
     for kind in ("fauna", "flora"):
-        known = {e[1] for e in existing[kind] if e}
+        known = {e for e in existing[kind] if e}
         s, appended, retired = merge(existing[kind], [r for r in scanned[kind] if r[1] in known or not r[0].startswith(later)])
         if len(s) > MAX_ENTRIES:
             raise SystemExit(f"{kind}: {len(s)} entries exceed the wire's ushort index")
         slots[kind] = s
         report[kind] = (len(s), appended, retired)
-    return render(slots), report
+    where = shelves.places(root, scanned)
+    names = {}
+    for kind in ("fauna", "flora"):
+        for g in slots[kind]:
+            if g in where:
+                names.setdefault((kind, where[g][1]), []).append(g)
+    twice = sorted(n for (_kind, n), g in names.items() if len(g) > 1)
+    if twice:                                    # the game finds a config's index by its asset name
+        raise SystemExit("two configs of one kind share an asset name, rename one: " + ", ".join(twice))
+    return render(slots, where), report, scanned
 
 
 def prefix_problems(base_text, text):
@@ -202,7 +220,7 @@ def prefix_problems(base_text, text):
         if len(c) < len(b):
             problems.append(f"{kind}: {len(b) - len(c)} slot(s) removed since the committed catalog")
         for i, e in enumerate(b[:len(c)]):
-            if e and (not c[i] or c[i][1] != e[1]):
+            if e and c[i] != e:
                 problems.append(f"{kind}: slot {i} changed species since the committed catalog (indices are append-only)")
                 break
     return problems
@@ -222,7 +240,7 @@ def git_base_text(root):
 
 
 def run(root, check, base_text=None):
-    text, report = build(root)
+    text, report, scanned = build(root)
     path = os.path.join(root, CATALOG)
     current = read(path) if os.path.exists(path) else None
     for kind in ("fauna", "flora"):
@@ -244,6 +262,7 @@ def run(root, check, base_text=None):
             problems.append(f"{CATALOG}.meta is missing or its guid is not {CATALOG_GUID}")
         if current is not None:
             problems += prefix_problems(base_text, current)
+        problems += shelves.run(root, True, scanned)
         for p in problems:
             print(f"FAIL: {p}")
         if problems:
@@ -260,6 +279,7 @@ def run(root, check, base_text=None):
         with open(meta_path, "w", encoding="utf-8", newline="\n") as f:
             f.write(META)
         print(f"wrote {CATALOG}.meta")
+    print(f"species shelves: {shelves.run(root, False, scanned)} files changed")
     return 0
 
 
@@ -279,7 +299,7 @@ def wait(root, base_text):
     mine = read(path) if os.path.exists(path) else None
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(base_text)
-    _text, report = build(root)
+    _text, report, scanned = build(root)
     new = [p for kind in ("fauna", "flora") for p in report[kind][1]]
     cells = [p for p in new if "/Cell Configs/" in p and not cell_is_listed(root, p)]      # a listed cell may be recast: its new plants wait like a species
     if cells:
@@ -288,6 +308,7 @@ def wait(root, base_text):
         raise SystemExit("these belong to a cell that is neither listed nor waiting (cell_kit/cell.py write <key>):\n  "
                          + "\n  ".join(cells))
     names = sorted({waiting.add_species(p, root) for p in new})
+    shelves.run(root, False, scanned)
     print(f"{len(names)} species wait to be listed (cell_kit/cell.py list): {', '.join(names)}" if names
           else "no new species: the catalog is the trunk's")
     return 0
@@ -327,15 +348,15 @@ def self_test():
             run(tmp, check=False)
             expect(run(tmp, check=True) == 0, "a freshly written catalog fails --check")
             first = parse_catalog(read(os.path.join(tmp, CATALOG)))
-            expect([e[1] for e in first["fauna"]] == [g(2), g(1)], "first run is not asset-path order")
-            expect([e[1] for e in first["flora"]] == [g(3)], "flora list wrong")
+            expect(first["fauna"] == [g(2), g(1)], "first run is not asset-path order")
+            expect(first["flora"] == [g(3)], "flora list wrong")
 
             # A new config sorts BEFORE the others on disk: it must still be APPENDED, never inserted.
             _config(tmp, "Assets/0/Brittle.asset", g(5), FAUNA_SCRIPT)
             expect(run(tmp, check=True) == 1, "an unlisted config passes --check")
             run(tmp, check=False)
             second = parse_catalog(read(os.path.join(tmp, CATALOG)))
-            expect([e[1] for e in second["fauna"]] == [g(2), g(1), g(5)], "a new config reordered the slots")
+            expect(second["fauna"] == [g(2), g(1), g(5)], "a new config reordered the slots")
 
             # Moving a config keeps its guid, so it keeps its slot.
             os.makedirs(os.path.join(tmp, "Assets/Z"), exist_ok=True)
@@ -346,25 +367,28 @@ def self_test():
             # Deleting a config keeps its slot (retired), so the later indices keep their meaning.
             os.remove(os.path.join(tmp, "Assets/B/Shark.asset"))
             os.remove(os.path.join(tmp, "Assets/B/Shark.asset.meta"))
-            expect(run(tmp, check=True) == 0, "deleting a config changed the catalog (a slot was removed)")
-            _t, report = build(tmp)
+            expect(run(tmp, check=True) == 1, "a catalog that still names a deleted config passes --check")
+            run(tmp, check=False)
+            expect(parse_catalog(read(os.path.join(tmp, CATALOG)))["fauna"] == second["fauna"], "deleting a config removed a slot")
+            expect(run(tmp, check=True) == 0, "a retired slot fails --check")
+            _t, report, _s = build(tmp)
             expect(report["fauna"][2] == [1], "a deleted config is not reported as retired")
 
             # A hand edit (two slots swapped) fails --check against the committed catalog.
             path = os.path.join(tmp, CATALOG)
             text = read(path)
             committed = text
-            a, b = f"guid: {g(2)}", f"guid: {g(5)}"
+            a, b = f"id: {g(2)}", f"id: {g(5)}"
             with open(path, "w") as f:
                 f.write(text.replace(a, "@@").replace(b, a).replace("@@", b))
             expect(run(tmp, check=True, base_text=committed) == 1, "a hand-reordered catalog passes --check")
             # A removed slot fails it too.
-            expect(prefix_problems(committed, render({"fauna": parse_catalog(committed)["fauna"][:1], "flora": []})),
+            expect(prefix_problems(committed, render({"fauna": parse_catalog(committed)["fauna"][:1], "flora": []}, {})),
                    "a removed slot passes the history check")
             # ...and the writer keeps the edited order (append-only means it never reorders, even to undo).
             run(tmp, check=False)
             kept = parse_catalog(read(path))
-            expect(kept["fauna"][0][1] == g(5), "the writer reordered existing slots")
+            expect(kept["fauna"][0] == g(5), "the writer reordered existing slots")
 
             # A waiting cell's configs are left out by both, and nothing beside its folder is.
             _config(tmp, "Assets/Cells/New Cell/Moss.asset", g(6), FLORA_SCRIPT)
@@ -378,7 +402,7 @@ def self_test():
             expect(run(tmp, check=True) == 1, "a waiting cell hides its neighbour's config")
             os.remove(marker)
             run(tmp, check=False)
-            expect([e[1] for e in parse_catalog(read(path))["flora"]] == [g(3), g(8), g(6)], "a listed cell's configs were not appended")
+            expect(parse_catalog(read(path))["flora"] == [g(3), g(8), g(6)], "a listed cell's configs were not appended")
 
             # A new species waits: the catalog stays the trunk's, --check passes, and listing appends it.
             trunk = read(path)
@@ -393,7 +417,7 @@ def self_test():
             _config(tmp, "Assets/Life/Lioness Fauna Mass.asset", g(21), FAUNA_SCRIPT)
             expect(run(tmp, check=True) == 1, "a waiting species hides one whose name starts the same")
             os.remove(os.path.join(tmp, "Assets/Life/Lioness Fauna Mass.asset"))
-            _config(tmp, "Assets/Cell Configs/Late Cell/Moss.asset", g(22), FLORA_SCRIPT)
+            _config(tmp, "Assets/Cell Configs/Late Cell/Reed.asset", g(22), FLORA_SCRIPT)
             try:
                 wait(tmp, trunk)
                 expect(False, "--wait hid a cell that has no marker")
@@ -404,8 +428,8 @@ def self_test():
             with open(os.path.join(tmp, "Assets/_Scenes/Menu_Main.unity"), "w") as f:
                 f.write(f"  - {{fileID: 11400000, guid: {g(23)}, type: 2}}\n")
             wait(tmp, trunk)
-            expect("Moss" in waiting.species(tmp), "--wait refused a new plant in a cell that is already listed")
-            os.remove(os.path.join(tmp, "Assets/Cell Configs/Late Cell/Moss.asset"))
+            expect("Reed" in waiting.species(tmp), "--wait refused a new plant in a cell that is already listed")
+            os.remove(os.path.join(tmp, "Assets/Cell Configs/Late Cell/Reed.asset"))
             shutil.rmtree(os.path.join(tmp, waiting.FOLDER, "species"))
             run(tmp, check=False)
             expect(len(parse_catalog(read(path))["fauna"]) == len(parse_catalog(trunk)["fauna"]) + 3,
@@ -421,8 +445,8 @@ def self_test():
         shutil.rmtree(tmp, ignore_errors=True)
 
     # The round trip of the YAML itself, including the retired (null) slot.
-    slots = {"fauna": [("11400000", g(7)), None], "flora": []}
-    back = parse_catalog(render(slots))
+    slots = {"fauna": [g(7), None, g(9)], "flora": []}
+    back = parse_catalog(render(slots, {g(7): ("Lion", "Lion: the 'first'")}))
     expect(back["fauna"] == slots["fauna"] and back["flora"] == [], "render/parse round trip lost a slot")
 
     for f in failures:

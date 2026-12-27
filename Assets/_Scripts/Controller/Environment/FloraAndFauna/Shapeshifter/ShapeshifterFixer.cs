@@ -53,13 +53,14 @@ namespace CosmicShore.Gameplay
         public float Progress => _held / fixSeconds;
 
         /// <summary>The species the current fix will make, or null.</summary>
-        public FaunaConfigurationSO FixingTo { get; private set; }
+        public FaunaConfigurationSO FixingTo => _fixing?.Fauna;
 
         static readonly Collider[] s_Sense = new Collider[64];
 
         ShapeshifterFauna _fauna;
         float _held, _nextSense;
         int _form = -1;
+        SpeciesRef _fixing;      // by name: the species is loaded only once a vessel is there to fix it
         bool _vesselNear;
 
         void Awake() => _fauna = GetComponent<ShapeshifterFauna>();
@@ -68,14 +69,14 @@ namespace CosmicShore.Gameplay
         {
             if (!_fauna || !_fauna.IsSimAuthority) return;
 
-            var species = _fauna.ConvertibleTo;
-            if (!species || _fauna.Form != _form || species != FixingTo)
+            var species = _fauna.ConvertibleRef;
+            if (species == null || _fauna.Form != _form || species != _fixing)
             {
                 // nothing to fix, or the form moved under the fix: start again
                 _form = _fauna.Form;
-                FixingTo = species;
+                _fixing = species;
                 Lose();
-                if (!species) return;
+                if (species == null) return;
             }
 
             if (Time.time >= _nextSense)
@@ -83,6 +84,7 @@ namespace CosmicShore.Gameplay
                 _nextSense = Time.time + senseInterval;
                 EnsureArtifact();
                 _vesselNear = VesselWithinReach();
+                if (_vesselNear) species.Warm();
             }
             if (!_vesselNear)
             {

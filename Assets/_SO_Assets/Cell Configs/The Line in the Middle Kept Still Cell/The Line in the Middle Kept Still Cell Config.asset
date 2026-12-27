@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Line in the Middle Kept Still Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Line in the Middle Kept Still
+  Description: It was a very thin bridge, and it was very long, and it was the prettiest one that anybody had made. And it bounced. It bounced while they were building it, and the men had to chew lemons. When it was open then people came from miles away, and paid, to drive over it and feel sick. You could see the car in front go up, and then you could not see it. They called it Gertie. And then one morning there was a wind, and it was not even much of a wind. And it stopped going up and down and it began to twist. This side went up while that side went down, and then the other way. Every time that it twisted then the wind got a better hold of it, so it twisted more. A man got out of his car and he had to go home on his hands and knees along the line in the middle. That was the only bit that kept still. And it was at that all the morning, and there was a man there with a film camera. So that is how everybody knows. And it came down in the water at eleven o'clock. They have built another one now, and they put it in a wind before they let anybody have it, a little one of it, in a room. It is still down there, the old one. It has got an octopus in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 159ca4798eda8240d87885bfbc2a9357, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7eadc23ecc2638bb116a4334dbd0b09d, type: 3}
+  Sky: {fileID: 2100000, guid: 9f961114f734a94b134f5561c2270b58, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6417182d7aa307c8a3d3bec3ce5df19b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 03b5e0a427f067cf13f88c0c5b8428b9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 39793200
+    RestlessExitVolume: 39790000
+    FrenzyEnterVolume: 39840600
+    FrenzyExitVolume: 39831000

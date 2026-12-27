@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Greyhound
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 136983c858115b483130cd5f56225f9e, type: 2}
+  - {fileID: 11400000, guid: 24b244526483f2f3207790f2ea0c1372, type: 2}
+  - {fileID: 11400000, guid: 39f05c0f6e7d655b68856a9ccb518f59, type: 2}
+  - {fileID: 11400000, guid: b3ee1687dcd3ab0d370489546c2f2fdd, type: 2}
+  floras: []

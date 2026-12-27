@@ -130,6 +130,115 @@ SKIES = {
     # a weather map: level lines, and a cell riding over them
     "Barometer": {**ALONE, "_CurrentStrength": 0.24, "_CurrentScale": 0.8, "_CurrentLines": 22.0, "_CurrentWidth": 0.0022, "_SisterStrength": 0.5, "_SisterCount": 1.0,
                   "_SisterSize": 0.22, "_SisterDirection": (0.75, 0.30, 0.55)},
+    # ---- two things at once, each named for what the pair looks like; no new shader work in any of them ----
+    # a light with rays standing out all round it
+    "Sunburst": {**ALONE, "_CoreBrightness": 1.0, "_CoreSize": 0.012, "_CoreHaloSize": 0.24, "_GalacticWidth": 0.14, "_GalacticBrightness": 0.02, "_CoreDirection": (0.78, 0.34, -0.52),
+                 "_GalacticNormal": (-0.4, 0.92, 0.0), "_ShaftStrength": 0.30, "_ShaftScale": 12.0, "_ShaftFalloff": 3.4, "_ShaftDirection": (0.78, 0.34, -0.52)},
+    # lamps along a shore, seen from the water at night
+    "Harbour": {**ALONE, "_AtmosphereStrength": 0.07, "_AtmosphereHeight": -0.10, "_AtmosphereFalloff": 11.0, "_StarDensity": 26.0, "_StarBaseProb": 0.05, "_StarBrightness": 1.3},
+    # a few wide beams from high up, as through the windows of something very large
+    "Nave": {**ALONE, "_ShaftStrength": 0.30, "_ShaftScale": 2.2, "_ShaftFalloff": 1.0, "_ShaftDirection": (0.55, 0.80, 0.25), "_AtmosphereStrength": 0.03, "_AtmosphereHeight": -1.0,
+             "_AtmosphereFalloff": 2.0},
+    # weather coming: heavy cloud low down, one light under it
+    "Stormfront": {**ALONE, "_NebulaStrength": 0.38, "_NebulaScale": 2.0, "_AtmosphereStrength": 0.10, "_AtmosphereHeight": -0.22, "_AtmosphereFalloff": 8.0, "_CurtainStrength": 0.20,
+                   "_CurtainScale": 1.4, "_CurtainHeight": -0.30},
+    # frost on a pane, and the northern lights through it
+    "Rime": {**ALONE, "_CellOverlayStrength": 0.06, "_CellOverlayScale": 21.0, "_CellEdgeSharpness": 12.0, "_CurtainStrength": 0.30, "_CurtainScale": 2.2, "_CurtainHeight": 0.15},
+    # two lights that will never meet: a warm heart on one side, a whole galaxy on the other
+    "Parting": {**ALONE, "_CoreBrightness": 0.8, "_CoreSize": 0.018, "_CoreHaloSize": 0.28, "_GalacticWidth": 0.14, "_GalacticBrightness": 0.02, "_CoreDirection": (0.80, 0.20, 0.56),
+                "_GalacticNormal": (-0.24, 0.97, 0.0), "_AndromedaBrightness": 0.9, "_AndromedaSize": 0.24, "_AndromedaDirection": (-0.80, 0.22, -0.56)},
+    # far cells going up through long beams, like bubbles in a tank
+    "Aquarium": {**ALONE, "_SisterStrength": 0.55, "_SisterCount": 8.0, "_SisterSize": 0.075, "_SisterSeed": 27.0, "_SisterDirection": (0.60, 0.10, 0.75), "_ShaftStrength": 0.30, "_ShaftScale": 7.0,
+                 "_ShaftFalloff": 1.8, "_ShaftDirection": (0.1, 1.0, 0.1)},
+    # one close cell filling a third of the sky, veined, with stars round it
+    "Overhang": {**ALONE, "_SisterStrength": 0.42, "_SisterCount": 1.0, "_SisterSize": 0.92, "_SisterVeins": 3.0, "_SisterDirection": (0.15, 0.95, -0.25), "_StarBaseProb": 0.02, "_StarBrightness": 0.7,
+                 "_StarDensity": 60.0},
+    # four ranges of low hills all along the horizon, the furthest the palest
+    "Foothills": {**ALONE, "_RidgeStrength": 1.0, "_RidgeHeight": -0.14, "_RidgeRise": 0.10, "_RidgeScale": 4.0, "_StarBaseProb": 0.025, "_StarBrightness": 0.8, "_StarDensity": 60.0,
+                  "_AtmosphereStrength": 0.05, "_AtmosphereHeight": -0.05, "_AtmosphereFalloff": 6.0},
+    # hills round a lake with no wind on it, seen twice
+    "Stillwater": {**ALONE, "_RidgeStrength": 1.0, "_RidgeHeight": -0.12, "_RidgeRise": 0.13, "_RidgeScale": 3.2, "_RidgeMirror": 0.8, "_StarBaseProb": 0.03, "_StarBrightness": 0.9, "_StarDensity": 56.0,
+                   "_AtmosphereStrength": 0.07, "_AtmosphereHeight": -0.12, "_AtmosphereFalloff": 8.0},
+    # high mountains close to, with the day coming up behind them
+    "Sierra": {**ALONE, "_RidgeStrength": 1.0, "_RidgeHeight": -0.25, "_RidgeRise": 0.34, "_RidgeScale": 2.4, "_AtmosphereStrength": 0.12, "_AtmosphereHeight": 0.10, "_AtmosphereFalloff": 3.0,
+               "_NebulaStrength": 0.10, "_StarBaseProb": 0.02, "_StarBrightness": 0.6},
+    # steep sides, deep water and the northern lights
+    "Fjord": {**ALONE, "_RidgeStrength": 0.9, "_RidgeHeight": -0.20, "_RidgeRise": 0.24, "_RidgeScale": 5.0, "_RidgeMirror": 0.6, "_CurtainStrength": 0.32, "_CurtainScale": 2.4, "_CurtainHeight": 0.16,
+              "_StarBaseProb": 0.015, "_StarBrightness": 0.6},
+    # the last of the sun behind one line of hills, in long beams
+    "Sundown": {**ALONE, "_RidgeStrength": 1.0, "_RidgeHeight": -0.16, "_RidgeRise": 0.08, "_RidgeScale": 6.0, "_CoreBrightness": 0.55, "_CoreSize": 0.006, "_CoreHaloSize": 0.22, "_GalacticWidth": 0.14,
+                "_GalacticBrightness": 0.02, "_CoreDirection": (0.82, 0.02, -0.57), "_GalacticNormal": (0.0, 1.0, 0.0), "_ShaftStrength": 0.22, "_ShaftScale": 9.0, "_ShaftFalloff": 2.4,
+                "_ShaftDirection": (0.82, 0.02, -0.57)},
+    # a small bright moon with the ring round it that means snow tomorrow
+    "Moonring": {**ALONE, "_HaloStrength": 0.36, "_HaloCount": 1.0, "_HaloSize": 0.42, "_HaloWidth": 0.007, "_HaloDirection": (-0.72, 0.26, 0.64), "_CoreBrightness": 0.6, "_CoreSize": 0.003,
+                 "_CoreHaloSize": 0.03, "_GalacticWidth": 0.14, "_GalacticBrightness": 0.02, "_CoreDirection": (-0.72, 0.26, 0.64), "_GalacticNormal": (0.0, 0.9265, -0.3764), "_StarBaseProb": 0.015,
+                 "_StarBrightness": 0.7, "_NebulaStrength": 0.08},
+    # one drop has fallen in the sky, and the rings are going out from it
+    "Raindrop": {**ALONE, "_HaloStrength": 0.34, "_HaloCount": 9.0, "_HaloSize": 1.25, "_HaloWidth": 0.005, "_HaloDirection": (0.45, -0.60, 0.66), "_AtmosphereStrength": 0.03, "_AtmosphereHeight": -0.6,
+                 "_AtmosphereFalloff": 2.0},
+    # the whole sky a gramophone record
+    "Grooves": {**ALONE, "_HaloStrength": 0.22, "_HaloCount": 34.0, "_HaloSize": 2.7, "_HaloWidth": 0.0022, "_HaloDirection": (-0.30, 0.90, -0.30)},
+    # standing in a wood of old trees, with mist between the far ones
+    "Woodland": {**ALONE, "_TrunkStrength": 1.0, "_TrunkCount": 13.0, "_TrunkWidth": 0.8, "_TrunkSeed": 1.0, "_AtmosphereStrength": 0.10, "_AtmosphereHeight": 0.0, "_AtmosphereFalloff": 1.6,
+                 "_StarBaseProb": 0.02, "_StarBrightness": 0.6},
+    # few trunks, each as wide as a house
+    "Redwoods": {**ALONE, "_TrunkStrength": 1.0, "_TrunkCount": 6.0, "_TrunkWidth": 1.1, "_TrunkSeed": 7.0, "_ShaftStrength": 0.30, "_ShaftScale": 6.0, "_ShaftFalloff": 1.6, "_ShaftDirection": (-0.3, 1.0, 0.35),
+                 "_AtmosphereStrength": 0.04, "_AtmosphereHeight": 0.0, "_AtmosphereFalloff": 1.5},
+    # hundreds of thin stems with a low moon behind them
+    "Saplings": {**ALONE, "_TrunkStrength": 1.0, "_TrunkCount": 34.0, "_TrunkWidth": 0.5, "_TrunkSeed": 3.0, "_CoreBrightness": 0.7, "_CoreSize": 0.006, "_CoreHaloSize": 0.30, "_GalacticWidth": 0.14,
+                 "_GalacticBrightness": 0.02, "_CoreDirection": (-0.72, 0.12, 0.68), "_GalacticNormal": (0.0, 0.985, -0.174), "_AtmosphereStrength": 0.05, "_AtmosphereHeight": 0.0, "_AtmosphereFalloff": 2.5},
+    # deep in a cave, with one great mouth and the stars outside it
+    "Cavemouth": {**ALONE, "_RockStrength": 1.0, "_RockCount": 1.0, "_RockOpen": 0.85, "_RockSeed": 2.0, "_RockDirection": (-0.62, 0.30, 0.72), "_StarBaseProb": 0.08, "_StarBrightness": 1.2,
+                  "_NebulaStrength": 0.22, "_AtmosphereStrength": 0.08, "_AtmosphereHeight": 0.2, "_AtmosphereFalloff": 1.5},
+    # a cavern whose roof has fallen in, in seven places
+    "Skylights": {**ALONE, "_RockStrength": 1.0, "_RockCount": 7.0, "_RockOpen": 0.42, "_RockSeed": 5.0, "_RockDirection": (-0.45, 0.55, 0.70), "_StarBaseProb": 0.05, "_StarBrightness": 1.0,
+                  "_AtmosphereStrength": 0.16, "_AtmosphereHeight": 0.5, "_AtmosphereFalloff": 0.6},
+    # the way out, and the northern lights in it
+    "Icecave": {**ALONE, "_RockStrength": 1.5, "_RockCount": 2.0, "_RockOpen": 0.80, "_RockSeed": 11.0, "_RockDirection": (-0.55, 0.42, 0.72), "_CurtainStrength": 0.45, "_CurtainScale": 2.6, "_CurtainHeight": 0.10,
+                "_StarBaseProb": 0.03, "_StarBrightness": 0.8},
+    # mountains and a lake, from the mouth of a cave above them
+    "Lookout": {**ALONE, "_RockStrength": 1.0, "_RockCount": 1.0, "_RockOpen": 1.15, "_RockSeed": 8.0, "_RockDirection": (-0.66, 0.08, 0.75), "_RidgeStrength": 1.0, "_RidgeHeight": -0.16, "_RidgeRise": 0.24,
+                "_RidgeScale": 2.6, "_RidgeMirror": 0.7, "_AtmosphereStrength": 0.10, "_AtmosphereHeight": 0.0, "_AtmosphereFalloff": 4.0, "_StarBaseProb": 0.03, "_StarBrightness": 0.8},
+    # ---- over a town, and at a show ----
+    # a town at bedtime, seen from the middle of its square: gables, chimneys, and who is still up
+    "Rooftops": {**ALONE, "_TownStrength": 1.0, "_TownCount": 24.0, "_TownRise": 0.22, "_TownHeight": -0.12, "_TownRoof": 1.0, "_TownLit": 0.35, "_TownSeed": 1.0, "_StarBaseProb": 0.025, "_StarBrightness": 0.8,
+                 "_StarDensity": 60.0, "_AtmosphereStrength": 0.05, "_AtmosphereHeight": 0.0, "_AtmosphereFalloff": 4.0},
+    # tall flat blocks with a glow behind them, half the offices still at work
+    "Downtown": {**ALONE, "_TownStrength": 1.0, "_TownCount": 30.0, "_TownRise": 0.85, "_TownHeight": -0.15, "_TownRoof": 0.0, "_TownLit": 0.35, "_TownSeed": 6.0, "_AtmosphereStrength": 0.10, "_AtmosphereHeight": 0.1,
+                 "_AtmosphereFalloff": 2.0},
+    # small houses a long way off, along the foot of the hills
+    "Hamlet": {**ALONE, "_TownStrength": 1.0, "_TownCount": 70.0, "_TownRise": 0.05, "_TownHeight": -0.16, "_TownRoof": 1.1, "_TownLit": 0.45, "_TownSeed": 3.0, "_RidgeStrength": 1.0, "_RidgeHeight": -0.16,
+                "_RidgeRise": 0.20, "_RidgeScale": 3.0, "_CoreBrightness": 0.5, "_CoreSize": 0.004, "_CoreHaloSize": 0.10, "_GalacticWidth": 0.14, "_GalacticBrightness": 0.02, "_CoreDirection": (-0.62, 0.42, 0.66),
+                "_GalacticNormal": (0.0, 0.8437, -0.5369), "_StarBaseProb": 0.02, "_StarBrightness": 0.7},
+    # inside the big top, the night going on under its hem
+    "Bigtop": {**ALONE, "_CanvasStrength": 1.0, "_CanvasCount": 28.0, "_CanvasReach": 1.35, "_CanvasDirection": (0.0, 1.0, 0.0), "_StarDensity": 26.0, "_StarBaseProb": 0.04, "_StarBrightness": 1.2, "_AtmosphereStrength": 0.05,
+               "_AtmosphereHeight": -0.3, "_AtmosphereFalloff": 4.0},
+    # a parasol held over one side of the sky, and shafts of sun round it
+    "Parasol": {**ALONE, "_CanvasStrength": 1.0, "_CanvasCount": 16.0, "_CanvasReach": 0.85, "_CanvasDirection": (-0.50, 0.62, 0.60), "_ShaftStrength": 0.26, "_ShaftScale": 9.0, "_ShaftFalloff": 1.8,
+                "_ShaftDirection": (-0.50, 0.62, 0.60), "_AtmosphereStrength": 0.05, "_AtmosphereHeight": -0.4, "_AtmosphereFalloff": 2.0},
+    # the best seat in the house: the curtain is up, and the set is the night
+    "Curtainup": {**ALONE, "_DrapeStrength": 1.0, "_DrapeCount": 7.0, "_DrapeOpen": 0.95, "_DrapeDirection": (-0.66, 0.0, 0.75), "_StarBaseProb": 0.04, "_StarBrightness": 1.0, "_NebulaStrength": 0.25, "_NebulaScale": 1.6,
+                  "_ShaftStrength": 0.22, "_ShaftScale": 6.0, "_ShaftFalloff": 2.0, "_ShaftDirection": (-0.5, 0.85, 0.55)},
+    # the same stage, set with painted hills
+    "Scenery": {**ALONE, "_DrapeStrength": 1.0, "_DrapeCount": 9.0, "_DrapeOpen": 1.2, "_DrapeDirection": (-0.66, 0.0, 0.75), "_RidgeStrength": 1.0, "_RidgeHeight": -0.30, "_RidgeRise": 0.22, "_RidgeScale": 3.0,
+                "_SisterStrength": 0.6, "_SisterCount": 1.0, "_SisterSize": 0.20, "_SisterDirection": (-0.80, 0.22, 0.50), "_StarBaseProb": 0.03, "_StarBrightness": 0.8},
+    # ---- shelves, arches and the sea ----
+    # a round library, open to the night
+    "Library": {**ALONE, "_ShelfStrength": 1.0, "_ShelfCount": 168.0, "_ShelfRise": 0.20, "_ShelfTop": 1.15, "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # jars on every shelf, and something alight in some of them
+    "Pantry": {**ALONE, "_ShelfStrength": 1.0, "_ShelfCount": 96.0, "_ShelfRise": 0.26, "_ShelfTop": 0.85, "_ShelfJars": 1.0, "_ShelfSeed": 4.0, "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # a covered walk round a garden, three deep
+    "Cloister": {**ALONE, "_ArchStrength": 1.0, "_ArchCount": 16.0, "_ArchRise": 0.62, "_ArchHeight": -0.28, "_StarBaseProb": 0.03, "_StarBrightness": 0.9, "_AtmosphereStrength": 0.05, "_AtmosphereHeight": -0.1,
+                 "_AtmosphereFalloff": 4.0},
+    # storey on storey of arches and nobody in them
+    "Galleries": {**ALONE, "_ArchStrength": 1.0, "_ArchCount": 22.0, "_ArchRise": 0.42, "_ArchTiers": 4.0, "_ArchHeight": -0.75, "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # tall arches standing in still black water
+    "Undercroft": {**ALONE, "_ArchStrength": 1.0, "_ArchCount": 12.0, "_ArchRise": 0.85, "_ArchTiers": 9.0, "_ArchHeight": -0.22, "_ArchMirror": 1.0, "_AtmosphereStrength": 0.06, "_AtmosphereHeight": -0.1, "_AtmosphereFalloff": 6.0},
+    # the open sea on a still night, a low moon and its road
+    "Moonroad": {**ALONE, "_SeaStrength": 1.0, "_SeaHeight": -0.12, "_SeaScale": 3.2, "_SeaGlint": 0.6, "_SeaDirection": (-0.60, 0.0, 0.70), "_CoreBrightness": 0.7, "_CoreSize": 0.004, "_CoreHaloSize": 0.10,
+                 "_CoreDirection": (-0.60, 0.30, 0.70), "_GalacticWidth": 0.14, "_GalacticBrightness": 0.02, "_GalacticNormal": (0.0, 0.9191, -0.3939), "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # great swells, and torn cloud over them
+    "Heavysea": {**ALONE, "_SeaStrength": 1.0, "_SeaHeight": -0.05, "_SeaRise": 0.30, "_SeaScale": 0.8, "_SeaGlint": 0.6, "_SeaDirection": (-0.60, 0.0, 0.70), "_NebulaStrength": 0.35, "_NebulaScale": 1.2},
 }
 
 

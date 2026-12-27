@@ -16,7 +16,7 @@ KEY = "spidercrab"
 SEED = 1199
 NAME = "Go Under, It Will Not Notice"
 DESCRIPTION = "It is the widest thing with a joint in it that there has ever been, and it is about a hundred years old, and it is standing still. It has not stopped for you. It is only that with this many legs it takes a while to decide which one is next. The part that is actually the crab is a lump on the top about as big as a cushion. Go in between two of the legs, round the core underneath, out between two more, up over a knee and look it in the face."
-PARTS = {"nucleus": "Basalt", "membrane": "Roots", "cytoplasm": ("Ash", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Coral", "membrane": "Starfish", "cytoplasm": ("Ash", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living spider crab in deep cold water",
     "today": "a big creature has a big body",

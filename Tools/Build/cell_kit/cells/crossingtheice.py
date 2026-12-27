@@ -369,7 +369,7 @@ SHOTS = {
     "spring": look(-Z * 800 + X * 420 + Y * 160, -Z * 480, 104, X),
     "far": look(-X * 760 - Y * 560 + Z * 200, Y * 0, 110, Z),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Scales", "cytoplasm": ("Snowflake", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "Icebloom", "membrane": "Scales", "cytoplasm": ("Snowday", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -685,8 +685,7 @@ def check_swarm(audit, changed):
     # config on demand, and some configs exist ONLY for it (the bench swarm models in
     # Swarm Fauna/Bench/, authored by author_spawn_matrix_roster.py).
     if tree.exists(SPAWN_MATRIX_TOY):
-        listed.update(re.findall(r"^    - \{fileID: 11400000, guid: ([0-9a-f]{32}), type: 2\}$",
-                                 tree.read(SPAWN_MATRIX_TOY), re.M))
+        listed.update(re.findall(r"^      id: ([0-9a-f]{32})$", tree.read(SPAWN_MATRIX_TOY), re.M))
     # ...and a wildlife standard's Species list releases its configs into every arcade game it lists.
     for std in WILDLIFE_STANDARDS:
         if tree.exists(std) and "Species:" in tree.read(std):

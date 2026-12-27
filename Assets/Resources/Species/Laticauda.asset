@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Laticauda
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 32b50e8ec523df93800f1dd5a82072f8, type: 2}
+  - {fileID: 11400000, guid: 7ca58545e2d60753cd208008eb7bfc7b, type: 2}
+  - {fileID: 11400000, guid: 8a8d47ac7ecb3a63b3a0fcaca20509c8, type: 2}
+  - {fileID: 11400000, guid: ac57eaef1ea3d5e4a1aa0f5a7b6f1b34, type: 2}
+  floras: []

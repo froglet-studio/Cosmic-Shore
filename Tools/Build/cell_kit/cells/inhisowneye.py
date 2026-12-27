@@ -220,7 +220,7 @@ SHOTS = {
     "queue": eye(X * 700 + Z * 60 - UP * 60, X * 200 - Z * 900 - UP * 60, UP, 112),
     "round": eye(-X * 560 - Z * 300 + UP * 100, X * 200 - Z * 960, UP, 112),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Plumage", "cytoplasm": ("Grain", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Masks", "membrane": "Plumage", "cytoplasm": ("Grain", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.2},

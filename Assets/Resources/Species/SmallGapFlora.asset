@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: SmallGapFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 034926409f7a0b657397ded88fbdf21c, type: 2}
+  - {fileID: 11400000, guid: 6498765992d9d9360f821c8450a0f372, type: 2}
+  - {fileID: 11400000, guid: 6b77a14d68ac3ad6b319baf7239ebe12, type: 2}
+  - {fileID: 11400000, guid: be5e020054a3c76ee12b63ab7ec3880d, type: 2}

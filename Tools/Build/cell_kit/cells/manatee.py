@@ -16,7 +16,7 @@ KEY = "manatee"
 SEED = 937
 NAME = "Worth a Nibble"
 DESCRIPTION = "A manatee weighs as much as a car and lives on salad. She has found the core, taken hold of it with both flippers and is feeling it all over with her lips to see if it is one. Her calf is waiting to hear. Fly in under her chin and between her flippers, along that enormous belly, and up round the paddle at the end."
-PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Ring", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Jellies", "membrane": "Kelp", "cytoplasm": ("Ring", "streams"), "sky": "River"}
 ORIGIN = {
     "maker": "a living manatee and her calf, in warm water",
     "today": "a creature knows at once whether a thing is food",

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: BroccoliFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 0e8de1db483d0fb2003b3abef942ac0e, type: 2}
+  - {fileID: 11400000, guid: 5b3f3cc1dcd0a56a7c70ba0deccc9d05, type: 2}
+  - {fileID: 11400000, guid: 99464d041d8098bbcce592e8bc750fa1, type: 2}
+  - {fileID: 11400000, guid: f29fd77450cd15d0d0c6a10d3bf3305c, type: 2}

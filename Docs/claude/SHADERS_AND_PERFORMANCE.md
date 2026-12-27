@@ -97,6 +97,9 @@ motion, give it a volume. A screen-space ring, a label or a word over it is the 
 
 ### Performance Standards
 
+- **A list of everything holds names, not references.** A scene loads all it references, so a list in the menu's reach
+  that references every species (or cell) loads them all at the menu. Name species with `SpeciesRef`
+  (`Docs/ECOSYSTEM_NETWORK_SYNC.md` §3.3) and load one when it is wanted.
 - **Performance never changes the design (LOCKED, Yash 2026-11-27, CLAUDE.md).** Buy frames by making the same game
   cheaper, never by laying fewer prisms, pausing a trail, capping, withering early or switching content off. That is a
   design change that needs `Design-approved-by:` in the commit. Gate: `py Tools/Build/check_perf_design.py`.

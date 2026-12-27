@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: SquareTreeFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 13ce2bbd21f8c7df0837b409daebfcb3, type: 2}
+  - {fileID: 11400000, guid: 39ec6979745b9067ca3c271e19d9fb72, type: 2}
+  - {fileID: 11400000, guid: bbc4d5c05ef70d210015dfb47e849a78, type: 2}
+  - {fileID: 11400000, guid: e37a210b6c8cd22f08cc9a2e3cf0c557, type: 2}

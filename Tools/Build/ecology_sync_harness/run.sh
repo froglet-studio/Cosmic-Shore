@@ -50,7 +50,7 @@ REAL=(
   "$ENV/Cell.ConfigReplication.cs" "$ENV/CellNetworkSync.cs" "$ENV/FloraNetworkSync.cs"
   "$SS/ShapeshifterWire.cs" "$SS/ShapeshifterNetClock.cs"
   "$SS/ShapeshifterLibrary.cs" "$SS/ShapeshifterGenome.cs" "$SS/ShapeshifterColonyPose.cs" "$SS/ShapeshifterOrbit.cs"
-  "$S/Utility/DataContainers/EcologySpeciesCatalog.cs"
+  "$S/Utility/DataContainers/EcologySpeciesCatalog.cs" "$S/Utility/DataContainers/SpeciesRef.cs" "$S/Utility/DataContainers/SpeciesShelf.cs"
   "$S/Data/Enums/Domains.cs" "$S/Data/Enums/Element.cs" "$S/Data/Enums/LifeformDeathStyle.cs" "$S/Data/Enums/WormSegmentRole.cs" "$S/Data/Enums/CellPhase.cs"
 )
 # The slices' EditMode test files, compiled as they are and run through Stubs/NUnitStubs.cs.

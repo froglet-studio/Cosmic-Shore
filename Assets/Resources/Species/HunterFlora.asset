@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: HunterFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 053559ca8aa1346b92f40093e883bf00, type: 2}
+  - {fileID: 11400000, guid: 1be5a7c75fe07a29239d58f1d142c2e8, type: 2}
+  - {fileID: 11400000, guid: a4587f8d440e816257b894c3d4ddc51f, type: 2}
+  - {fileID: 11400000, guid: e815c9ad9d5f5344bbfa125faa20ab7b, type: 2}

@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-26-resources-loadasync-added-to-the-engine-2bf2c7",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-26T20:39:11+00:00",
+  "area": "Amoebius (Port/) and the asset generators",
+  "summary": "Resources.LoadAsync added to the engine port (it completes at once), and a new generator, author_species_shelves.py, that the species catalog's and Spawn Matrix's scripts run and check.",
+  "why": "Species load on demand so the menu no longer holds every creature; Amoebius could not reach the menu before.",
+  "branch": "claude/species-on-demand",
+  "commit": "13ca88f5a",
+  "paths": [
+    "Port/src/CosmicShore.Engine/Compat/EngineCompat.cs",
+    "Tools/Build/author_species_shelves.py"
+  ]
+}

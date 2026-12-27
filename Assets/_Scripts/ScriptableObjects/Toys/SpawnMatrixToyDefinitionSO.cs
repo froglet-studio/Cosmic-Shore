@@ -29,10 +29,17 @@ namespace CosmicShore.ScriptableObjects
         {
             [Tooltip("Species name, shown in the Toy Box menu.")]
             public string Name = "Tadpole";
-            [Tooltip("The per-element configs of this species (one per element it can express). " +
+            [Tooltip("The per-element configs of this species (one per element it can express), named rather " +
+                     "than referenced: the menu holds this list, and would hold every creature with it. " +
                      "The variant row reads each config's Element; a release runs off a runtime " +
                      "clone, so the assets are never mutated.")]
-            public FaunaConfigurationSO[] ElementConfigs;
+            [SerializeField] SpeciesRef[] configs = Array.Empty<SpeciesRef>();
+
+            /// <summary>True when the species has a config to show. Loads nothing.</summary>
+            public bool HasConfigs => configs is { Length: > 0 };
+
+            /// <summary>The per-element configs. LOADS the species: ask only for one the player opened.</summary>
+            public FaunaConfigurationSO[] ElementConfigs => Array.ConvertAll(configs, c => c.Fauna);
         }
 
         [Serializable]
@@ -40,8 +47,15 @@ namespace CosmicShore.ScriptableObjects
         {
             [Tooltip("Species name, shown in the Toy Box menu.")]
             public string Name = "Gyroid";
-            [Tooltip("The per-element configs of this species (one per element it can express).")]
-            public FloraConfigurationSO[] ElementConfigs;
+            [Tooltip("The per-element configs of this species (one per element it can express), named rather " +
+                     "than referenced.")]
+            [SerializeField] SpeciesRef[] configs = Array.Empty<SpeciesRef>();
+
+            /// <summary>True when the species has a config to show. Loads nothing.</summary>
+            public bool HasConfigs => configs is { Length: > 0 };
+
+            /// <summary>The per-element configs. LOADS the species: ask only for one the player opened.</summary>
+            public FloraConfigurationSO[] ElementConfigs => Array.ConvertAll(configs, c => c.Flora);
         }
 
         [Serializable]

@@ -121,7 +121,7 @@ SHOTS = {
     "pipe": {"pos": (T.ground(D0, O1, 225, 86) + W.unit(np.cross(D0, O1)) * 235 + D0 * 20).tolist(), "target": (T.ground(D0, O1, 225, 80)).tolist(), "fov": 88},
     "crown": {"pos": (D0 * 640 - O0 * 200).tolist(), "target": (D0 * 990 + O0 * 40).tolist(), "fov": 96},
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Brambles", "cytoplasm": ("Workbench", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Acorns", "membrane": "Brambles", "cytoplasm": ("Workbench", "even"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Lupin", "element": "Time", "count": 9, "cap": 14, "sites": W.BED, "scale": 0.8},
     {"species": "Poppy", "element": "Charge", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},

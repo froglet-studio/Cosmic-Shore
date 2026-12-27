@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Saying Its Prayers since 1560 Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Saying Its Prayers since 1560
+  Description: The king of Spain had a son, and the son was running down some stairs after a girl, and he fell and hit his head, and he was going to die. They tried everything. The king said that if the boy got better he would give God a miracle back for it. He got better. So the king thought about that, and then he sent for a clockmaker. It is made out of wood and iron. You wind it up with a key. It walks along a table in a square, and it turns its head and rolls its eyes, and it hits its chest with one hand, and with the other hand it lifts a little wooden cross and kisses it. Its mouth moves. There is no sound. It has got feet, but they are only for show, and it really goes on three wheels. It is very good at it. Nobody could pray as regularly as that. It is more than four hundred and fifty years old, and it still goes, and there is a question about it, which is whether it counts. The core is the drum with the spring in. When that is all let out it will stop in the middle of a word, and somebody will have to pick up the key.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: 0a0fce52f7b3986601356d903acf159e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: db3597e59f819112e06533836b098705, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 73544e3f1ae56c242f380ce11ffead3b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 24600
+    FrenzyExit: 24000
+    RestlessEnterVolume: 89433200
+    RestlessExitVolume: 89430000
+    FrenzyEnterVolume: 89486600
+    FrenzyExitVolume: 89477000

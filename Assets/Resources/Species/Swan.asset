@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Swan
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 43bed747e71e0b1e41ede5a7eef177f1, type: 2}
+  - {fileID: 11400000, guid: 72e253d189f506cc80a51b28797cefc1, type: 2}
+  - {fileID: 11400000, guid: 7b5444620efc84fbc450ba81ce43e2d8, type: 2}
+  - {fileID: 11400000, guid: ab255a72e02a698629434375f6625b5d, type: 2}
+  floras: []

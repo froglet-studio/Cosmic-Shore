@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Because the Table Is Wobbly Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Because the Table Is Wobbly
+  Description: There are a lot of them, and they are going tick. They have been set to the same, but they were all let go whenever, so it is a dreadful noise, it is like rain. They are on a board, and the board is on two tins. And you wait. You will think that you are imagining it. It gets a bit less like rain. It is lumpy, and then there are only about five of them. And then it is marching. Tick, it goes, and tick, and every one of them is over to the left, and then every one of them is over to the right. Nobody did it. They have not got ears. It is only that when one goes that way then it gives the board a very little push the other way. And so all of them are pushing all of them, just a bit, and the ones who are early get held back, and the ones who are late get hurried on, until there is nobody left who minds. There was a man ill in bed, with two clocks on the wall, and he noticed it first. He was most put out. They called it an odd sort of sympathy. If you put them on the floor then they will never do it at all. It has got to be something that gives.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b8480a98b6524d7ba284ffc803169de9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9944702a9d2c3155f067da8c244ce2bc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 82446200
+    RestlessExitVolume: 82443000
+    FrenzyEnterVolume: 82492600
+    FrenzyExitVolume: 82483000

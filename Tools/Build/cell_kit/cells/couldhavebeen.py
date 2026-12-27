@@ -151,7 +151,7 @@ SHOTS = {
     "foot": eye([-420, 40, -900], [100, -640, -260], 104),
     "front": eye([60, 300, -1100], [0, -60, 100], 100),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Webs", "cytoplasm": ("Pappus", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Masks", "membrane": "Webs", "cytoplasm": ("Pappus", "streams"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Liverwort", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "PassionFlower", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

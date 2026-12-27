@@ -276,7 +276,7 @@ SHOTS = {
     "sand": look(W.unit(PLATES[8][0] + PLATES[10][0]) * 590, PLATES[8][0] * 510, 106, PLATES[8][0]),
     "two": look(eye(4.0, 760, -330), eye(4.0, 440, 20), 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Pappus", "streams"), "sky": "Spiral"}
+PARTS = {"nucleus": "Waterwheel", "membrane": "Mudflat", "cytoplasm": ("Pappus", "streams"), "sky": "Spiral"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

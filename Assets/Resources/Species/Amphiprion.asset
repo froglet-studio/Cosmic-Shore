@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Amphiprion
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 304c010282694a8b1bb077e1610dfa91, type: 2}
+  - {fileID: 11400000, guid: e9ad977d0c68bd8590f081bdcd437bfd, type: 2}
+  - {fileID: 11400000, guid: ef8036e5a326e61defef80e3216c015d, type: 2}
+  - {fileID: 11400000, guid: ff802be94e3844cd60aa6173bfae60a8, type: 2}
+  floras: []

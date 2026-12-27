@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Turtle
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 0b3d7932083d4674b67a6e5952223de1, type: 2}
+  - {fileID: 11400000, guid: 7d66562c963dad484cd3c13d46b27a19, type: 2}
+  - {fileID: 11400000, guid: d1c93e09237e9d777ead22f95a418e30, type: 2}
+  - {fileID: 11400000, guid: f590b2da922463b114a9fd0ba5dccf2c, type: 2}
+  floras: []

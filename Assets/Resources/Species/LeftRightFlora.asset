@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: LeftRightFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 2b2d5980666e880b20d5bac9feaaabf5, type: 2}
+  - {fileID: 11400000, guid: 3b484d8105b121765eff170694cb49a7, type: 2}
+  - {fileID: 11400000, guid: 47145da42135176997809dc6c77c4fb5, type: 2}
+  - {fileID: 11400000, guid: da09f23651b044decdb63ba728313a5a, type: 2}

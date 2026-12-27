@@ -156,7 +156,7 @@ SHOTS = {
     "under": {"pos": _n(_c - _u * 170 - _g * 120 + _s * 60), "target": _n(BIRD[15][0]), "fov": 86},
     "ground": {"pos": _n(W.unit(_c) * 560 + _s * 200), "target": _n(W.unit(_c) * 440 - _s * 120 + _g * 160), "fov": 84},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Splinter", "streams"), "sky": "Elder"}
+PARTS = {"nucleus": "Plumes", "membrane": "Wheat", "cytoplasm": ("Splinter", "streams"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 0.9},
     {"species": "BeardLichen", "element": "Time", "count": 8, "cap": 12, "sites": W.WATER, "scale": 0.7},

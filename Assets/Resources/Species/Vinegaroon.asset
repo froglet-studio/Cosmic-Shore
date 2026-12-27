@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Vinegaroon
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 35efb051ed469997c34c5120df4973c5, type: 2}
+  - {fileID: 11400000, guid: 90aab7d3e79391dbad1e8ccc68d98588, type: 2}
+  - {fileID: 11400000, guid: a1a1bcdc1f50e745374590f45af8edda, type: 2}
+  - {fileID: 11400000, guid: fdf5730f81b94b9b333a58001ff1ddb8, type: 2}
+  floras: []

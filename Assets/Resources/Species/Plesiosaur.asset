@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Plesiosaur
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 176d1b458744504d03acc681f1a6e59c, type: 2}
+  - {fileID: 11400000, guid: 225ee0d167b7aaf64327a855e732f2aa, type: 2}
+  - {fileID: 11400000, guid: 95f73d65c0dfa23c6f9e92b894d4d309, type: 2}
+  - {fileID: 11400000, guid: 9c0ee406b1aa0e7c006e4dfda4271cf8, type: 2}
+  floras: []

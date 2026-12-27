@@ -300,7 +300,7 @@ SHOTS = {
     "broom": look(dirn(0.55, 0.12) * 800, dirn(0.18, 0.0) * 700, 100, dirn(0.2, 0)),
     "far": look(dirn(4.2, 0.20) * 1080, Y * 0, 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Drop", "layers"), "sky": "Dawn"}
+PARTS = {"nucleus": "Balloons", "membrane": "Canopy", "cytoplasm": ("Fairground", "layers"), "sky": "Dawn"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -169,7 +169,7 @@ SHOTS = {
     "neck": {"pos": P(-620, 700, 640).tolist(), "target": P(160, 330, 0).tolist(), "fov": 104},
     "along": {"pos": P(-1050, 60, -330).tolist(), "target": P(0, -40, 30).tolist(), "fov": 104},
 }
-PARTS = {"nucleus": "Windings", "membrane": "Geese", "cytoplasm": ("Pappus", "layers"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Band", "membrane": "Geese", "cytoplasm": ("Pappus", "layers"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},

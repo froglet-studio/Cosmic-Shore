@@ -47,6 +47,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import author_arboretum_cell as arboretum  # noqa: E402  (shared cell visuals, YAML header, scene patch)
+import author_species_shelves as shelves  # noqa: E402
+import species_refs  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(HERE))
 assert os.path.isdir(os.path.join(REPO, "Assets")), REPO
@@ -498,8 +500,13 @@ ECOLOGY_STEPS_A_SECOND = 20  # the lab's controller steps a game second (its tim
 
 
 def shapes_asset(forms):
-    ref = lambda g: f"{{fileID: 11400000, guid: {g}, type: 2}}" if g else "{fileID: 0}"
-    rows = "".join(f"  - Form: {name}\n" + "".join(f"    {e}: {ref(g.get(e))}\n" for e in ELEMENTS)
+    # named, not referenced: a cell with a shapeshifter in it would else load every creature (species_refs.py)
+    def ref(name, e, g):
+        config = f"{name} Fauna {e}"
+        shelf = shelves.shelf_for(read(LIFEFORMS + config + ".asset"), prefabs) if g else ""
+        return species_refs.fields("      ", shelf, config, g) if g else species_refs.empty("      ")
+    prefabs = shelves.prefab_names(REPO)
+    rows = "".join(f"  - Form: {name}\n" + "".join(f"    {e}:\n{ref(name, e, g.get(e))}" for e in ELEMENTS)
                    for name, g in species_rows(forms))
     return arboretum.HEADER % (guid("script:ShapeshifterLibraryAsset"), "Shapeshifter Shapes") + (
         f"  library: {{fileID: 4900000, guid: {meta_guid(LIBRARY)}, type: 3}}\n"
@@ -916,7 +923,7 @@ def main():
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
-    print(f"\nwrote {len(out)} files")
+    print(f"\nwrote {len(out)} files, {shelves.run(REPO, False)} species shelves")
     if listed():
         print("  Cell Selector: already listed in Menu_Main")
     else:

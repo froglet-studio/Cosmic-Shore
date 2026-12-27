@@ -268,7 +268,7 @@ SHOTS = {
     "raised": look(3.0, 0.3, 420, 3.5, 0.1, 330),
     "barrow": look(5.95, 0.45, 150, 5.45, 0.62, 20),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Tracery", "cytoplasm": ("Pappus", "streams"), "sky": "Vigil"}
+PARTS = {"nucleus": "Ziggurat", "membrane": "Tracery", "cytoplasm": ("Pappus", "streams"), "sky": "Vigil"}
 FLORA = [
     {"species": "Foxglove", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

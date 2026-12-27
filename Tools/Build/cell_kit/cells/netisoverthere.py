@@ -260,7 +260,7 @@ SHOTS = {
     "hole": by(4.52, 0, 60, 40, 400, 90),
     "net": look(W.unit((X * math.cos(3.22) + Y * math.sin(3.22)) * G0 + Z * 190) * 800 + Z * 330, path(3.22) * 0.86, 96, W.unit(path(3.22))),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lampions", "cytoplasm": ("Ash", "streams"), "sky": "Neighbour"}
+PARTS = {"nucleus": "Balloons", "membrane": "Lampions", "cytoplasm": ("Fairground", "streams"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Lupin", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

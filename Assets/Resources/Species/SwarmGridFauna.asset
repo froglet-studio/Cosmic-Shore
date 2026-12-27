@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: SwarmGridFauna
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 64313e5dbea7f4301ccaf835a03b821a, type: 2}
+  - {fileID: 11400000, guid: b9728461572d47dc24d01eb17fc7119f, type: 2}
+  - {fileID: 11400000, guid: d4a4bbb28aa5361ef80d728304542a5d, type: 2}
+  - {fileID: 11400000, guid: d6bc369b80d3e3c88bcb69113c633aea, type: 2}
+  floras: []

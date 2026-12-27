@@ -163,12 +163,12 @@ SHOTS = {
     "shields": eye(W.unit([0.9, 0.1, -0.5]) * 960, W.unit([0.1, 0.5, -1]) * 860, 104),
     "along": eye(np.array(great(1)[92]) * 0.93, np.array(great(1)[45]), 108, W.unit(great(1)[92])),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Stitches", "cytoplasm": ("Gull", "layers"), "sky": "Colony"}
+PARTS = {"nucleus": "Molecule", "membrane": "Stitches", "cytoplasm": ("Gull", "layers"), "sky": "Colony"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Horsetail", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "CottonGrass", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.4},
-    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("StickInsect", "Time"), ("Harvestman", "Charge"), ("Salamander", "Mass"), ("Mote", "Space"))]

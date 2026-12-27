@@ -286,6 +286,14 @@ namespace CosmicShore.Engine
         /// </summary>
         public static Func<string, Type, Object> ContentLoader;
 
+        /// <summary>Original contract: a background read. Here the asset is read at once and the request is already done.</summary>
+        public static ResourceRequest LoadAsync<T>(string path) where T : Object
+        {
+            var request = new ResourceRequest { asset = Load<T>(path) };
+            request.Complete();
+            return request;
+        }
+
         public static T Load<T>(string path) where T : Object
         {
             if (PathRegistry.TryGetValue(path, out var asset)) return asset as T;

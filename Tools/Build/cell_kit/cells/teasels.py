@@ -108,7 +108,7 @@ SHOTS = {
     "crown": {"pos": (D0 * 1130 + X0 * 190 + Y0 * 60).tolist(), "target": (D0 * 880).tolist(), "fov": 94},
     "plant": {"pos": (D0 * 620 - Y0 * 520).tolist(), "target": (D0 * 780).tolist(), "fov": 94},
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Brambles", "cytoplasm": ("Hedgerow", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Tuft", "membrane": "Brambles", "cytoplasm": ("Hedgerow", "even"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Marram", "element": "Charge", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},
     {"species": "Clover", "element": "Time", "count": 10, "cap": 15, "sites": W.BED, "scale": 1.0},

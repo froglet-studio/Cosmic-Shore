@@ -25,10 +25,11 @@ namespace CosmicShore.Gameplay
         {
             [Tooltip("The form's name in the library (a body of the fauna ladder that is also a fauna of the game).")]
             public string Form;
-            [Tooltip("The species' config for each element, in the order Charge, Mass, Space, Time. A missing one cannot be restored.")]
-            public FaunaConfigurationSO Charge, Mass, Space, Time;
+            [Tooltip("The species' config for each element, in the order Charge, Mass, Space, Time. A missing one cannot be restored. " +
+                     "Named rather than referenced: a cell with a shapeshifter in it would else load every creature.")]
+            public SpeciesRef Charge, Mass, Space, Time;
 
-            public FaunaConfigurationSO For(Element element) => element switch
+            public SpeciesRef For(Element element) => element switch
             {
                 Element.Charge => Charge,
                 Element.Mass => Mass,
@@ -486,8 +487,12 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>The species config a shapeshifter of <paramref name="element"/> holding <paramref name="form"/>
-        /// can be converted to, or null when that form is no fauna of the game (or its config is not authored).</summary>
-        public FaunaConfigurationSO SpeciesFor(int form, Element element)
+        /// can be converted to, or null when that form is no fauna of the game (or its config is not authored). Loads
+        /// the species: a caller that only asks WHETHER there is one asks <see cref="SpeciesRefFor"/>.</summary>
+        public FaunaConfigurationSO SpeciesFor(int form, Element element) => SpeciesRefFor(form, element)?.Fauna;
+
+        /// <summary><see cref="SpeciesFor"/> as a name, with nothing loaded: null when there is no such species.</summary>
+        public SpeciesRef SpeciesRefFor(int form, Element element)
         {
             var lib = Library;
             if (lib == null || form < 0 || form >= lib.Forms.Length) return null;
@@ -502,7 +507,7 @@ namespace CosmicShore.Gameplay
                 }
             }
             int row = _speciesOfForm[form];
-            return row < 0 ? null : species[row].For(element);
+            return row >= 0 && species[row].For(element) is { IsSet: true } named ? named : null;
         }
     }
 }

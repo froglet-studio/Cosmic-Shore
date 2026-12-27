@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: SeedlingFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 06eacf2f734d937f4d1fd5c38e4e4c1a, type: 2}
+  - {fileID: 11400000, guid: 876a36b876268d058e108de00288b09c, type: 2}
+  - {fileID: 11400000, guid: ba8d145772be1e4e11e64446db518608, type: 2}
+  - {fileID: 11400000, guid: d2c6f7c3e994126b9af1fb0505ebab23, type: 2}
