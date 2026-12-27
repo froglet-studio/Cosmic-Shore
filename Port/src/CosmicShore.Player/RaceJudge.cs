@@ -80,8 +80,13 @@ namespace CosmicShore.Player
         /// zap, a Bullet-class hit), the first domain to the zap target ends the turn. The AI wardens are the mode's own
         /// (MeerkatArcadeSteer), armed by SentryController.</summary>
         bool IsSentry => _mode == "Sentry";
-        /// <summary>A combat-point game: Broadside, Pod Hunt, a strike duel or Sentry.</summary>
-        bool IsCombat => IsBroadside || IsPodHunt || IsStrikeDuel || IsSentry;
+        /// <summary>Any other game scored on CombatPoints (<c>"combat": true</c>): a hull's own Charge game (Shockfront,
+        /// Undertow, Corona, The Bends, Kelpwood ...) judged like Pod Hunt, so its AI is trained in mirror matches in its
+        /// own game (Docs/AI_SYSTEM/AI_PLAN.md step charge-arcade). The scene's one MiniGameControllerBase is the
+        /// controller; a mode that publishes no point target runs to its own end or <c>limit_s</c>.</summary>
+        bool IsOpenCombat => _spec["combat"]?.GetValue<bool>() ?? false;
+        /// <summary>A combat-point game: Broadside, Pod Hunt, a strike duel, Sentry, or any game the spec marks "combat".</summary>
+        bool IsCombat => IsBroadside || IsPodHunt || IsStrikeDuel || IsSentry || IsOpenCombat;
         /// <summary>Brood Rush (the Mass-Space arena game): no gates and no finish. <c>"teams": [["Rhino", "Manta"], ["Serpent",
         /// "Sparrow"]]</c> seats each team on its own domain (Jade, Ruby, Gold in order); the match runs to the mode's own end
         /// (first team to the brood target) or <c>limit_s</c>, and every seat reports its volume books (VolumeLedger: VC
@@ -135,6 +140,7 @@ namespace CosmicShore.Player
             if (_hulls.Count == 0) throw new InvalidOperationException("the spec has no seats");
             _field = _spec["field"]?.GetValue<bool>() ?? _seatTeam.Count > 0;
             if ((_spec["mode"]?.GetValue<string>() ?? "Regatta") is "Broadside" or "PodHunt" or "Jackstraw" or "Riposte" or "Sentry") _field = true;
+            if (IsOpenCombat) _field = true;
             if (!_field && _hulls.Count != 1)
                 throw new InvalidOperationException("an alone race seats one hull per process; set \"field\": true or run one process per hull");
             foreach (var n in _spec["seeds"]?.AsArray() ?? new JsonArray { 1 }) _seeds.Add(n!.GetValue<int>());
@@ -331,6 +337,13 @@ namespace CosmicShore.Player
                     while (gameData.CrystalTargetCount <= 0 && Now < targetBy) yield return null;
                     total = gameData.CrystalTargetCount;
                     race["crystals_total"] = total;
+                }
+                if (total <= 0 && IsOpenCombat)
+                {
+                    // No point target published: the match runs to the mode's own end or limit_s, and says so.
+                    total = int.MaxValue;
+                    race["points_total"] = null;
+                    _notes.Add($"{_mode}: no combat point target published; the match runs to the mode's own end or limit_s");
                 }
                 if (total <= 0)
                 {
@@ -631,10 +644,12 @@ namespace CosmicShore.Player
                 ? CosmicShore.Engine.Object.FindAnyObjectByType<JackstrawController>()
                 : IsSentry
                 ? CosmicShore.Engine.Object.FindAnyObjectByType<SentryController>()
+                : IsOpenCombat
+                ? CosmicShore.Engine.Object.FindAnyObjectByType<MiniGameControllerBase>()
                 : CosmicShore.Engine.Object.FindAnyObjectByType<GateRaceController>();
 
         /// <summary>The course is laid: a gate race knows its gates; Skim Race has drawn its track seed.</summary>
-        static bool CourseReady(MiniGameControllerBase controller) => controller switch
+        bool CourseReady(MiniGameControllerBase controller) => controller switch
         {
             GateRaceController g => g.AuthoritativeGateCount > 0,
             SkimRaceController s => s.TrackSeed != 0,
@@ -642,7 +657,7 @@ namespace CosmicShore.Player
             PodHuntController => true,
             JackstrawController => true,
             SentryController => true,
-            _ => false,
+            _ => IsOpenCombat,
         };
 
         /// <summary>Every game but Regatta draws a fresh course per match (GateRaceController.PickCourseSeed), so the judge
