@@ -17426,6 +17426,21 @@ And ten more, from a swan on a motorway to an elephant stopping a sugar lorry:
 
 They ask for a motorway, bicycles, a golf green, a heap of shoes, a small aeroplane, a fountain, a jumper, and a lorry full of sugar cane.
 
+And ten more, from an elephant listening to a piano to a fox on an escalator:
+
+- **Play the Slow One Again**: an elephant from in front with its trunk round the core, listening to somebody at a piano.
+- **It Has Brought Its Own Snorkel**: an elephant swimming over the core, from underneath, with its trunk up out of the top.
+- **They Have Started on the Brakes**: a car with the lid up, the core for its engine, and two marmots eating the pipes.
+- **It Pressed the Button with Its Nose**: a horse in a lift, facing the front, with its head over the core.
+- **It Is Only You It Does Not Like**: a cyclist whose helmet is the core and all over spikes, and a magpie coming down at it.
+- **There Is Somebody on the Wing**: an aeroplane engine from in front, with the core in the middle and a python going round it.
+- **They Said It Would Be About a Week**: two tortoises going round the moon, and the core is the moon.
+- **It Is No More Ridiculous Than a Dog**: a lobster from above with both arms round the core, on a long blue ribbon.
+- **It Is Not One of His Best**: a picture in a gold frame, the core for the picture, and two pigeons looking at it.
+- **It Stood on the Right**: a fox going up an escalator on its own, over the core.
+
+They ask for an upright piano, a car engine, a lift, a helmet, an aeroplane engine, a space capsule, a blue ribbon, a gold frame, and an escalator.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
