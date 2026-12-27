@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Usual for Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Usual for Him
+  Description: There's a road, and it's got a bit of traffic, and there's a harbour one side and there's the fish shop on the other. And at five to eleven everything stops. There's a lorry, there's a bus. And he comes up the slip, and he looks right, and he goes across, on his front, whump, whump, whump, he's twenty-five stone. Nobody sounds their horn. There was a man did once and he was spoken to. And he's at the door. He leans on it. He's got the biggest eyes you ever saw and he's never been fed in his life. So the man comes out in his apron. He says, morning, Sammy. It's a mackerel, and it's another mackerel, and there's the head of a cod. There's a queue. There's a lady with a basket and she's before him, and she says, no, no, you see to him. And he has them, and he has a look round behind the man, to see. And then he goes home across the road, and he stops in the middle, and he has a scratch.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9c94d8ebabfd995a79fc5dd49bab9ae8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3fdf54612160f216101232874a2f6a9c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 16000
+    FrenzyExit: 15400
+    RestlessEnterVolume: 44815200
+    RestlessExitVolume: 44812000
+    FrenzyEnterVolume: 44864600
+    FrenzyExitVolume: 44855000
