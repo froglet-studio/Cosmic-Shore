@@ -139,7 +139,7 @@ SHOTS = {
     "along": eye(FR * 1120 + S * 200 - UP * 330, UP * 0, 104),
     "behind": eye(-FR * 1080 - S * 260 + UP * 160, UP * 0, 110),
 }
-PARTS = {"nucleus": "Reels", "membrane": "Spiders", "cytoplasm": ("Haberdashery", "streams"), "sky": "Patchwork"}
+PARTS = {"nucleus": "Spinningwheel", "membrane": "Spiders", "cytoplasm": ("Haberdashery", "streams"), "sky": "Patchwork"}
 FLORA = [
     {"species": "Teasel", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Muguet", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},
