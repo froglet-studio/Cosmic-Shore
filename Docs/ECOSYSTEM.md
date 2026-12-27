@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Has Hit Anybody Yet, Nobody Told Him It Would Not Fit, Everybody Wanted One of His Own, Please Do Not Sneeze in the Yard, My Cousin Also Sells Carpets, It Will Be Ready in May** (2026-12-25), six cells:
+
+- **Nobody Has Hit Anybody Yet**: A harbour full of junks with red sails like fans, all trying to get out on the same tide. They have high backs, an eye painted on each side of the front, and people, dumplings, pigs and washing on board. A boy in a tub is selling oranges in the middle of it all
+- **Nobody Told Him It Would Not Fit**: A cathedral that one man has been building on his own for fifty years, out of oil drums, bicycle wheels, and bricks that came out wrong. The dome is only ribs so far, and he is up a ladder on the tower that is not finished
+- **Everybody Wanted One of His Own**: A plain with hundreds of old brick temples on it at sunrise, shaped like bells, beehives and steps, with mist as high as their doors. In the middle is the biggest one, on four terraces, with a gold figure sitting inside
+- **Please Do Not Sneeze in the Yard**: A yard where they put incense out to dry, in hundreds of bunches of thin sticks that open like flowers, two of them enormous. One narrow path winds between them, with women in pointed hats turning the bunches and carrying them on poles
+- **My Cousin Also Sells Carpets**: A covered market where two long vaulted streets cross under a great dome. One street hangs with carpets and then with lamps, and the other has slippers and then brass, and there is a cat on the roofs outside
+- **It Will Be Ready in May**: A long room full of tall round towers built out of pieces of soap with gaps between them. Four men in socks are raking the wet floor into squares beside the great boiling pot, and other men on boxes are building new towers
+
 **It Took Them All Winter to Build, You May Play Anything You Like, Nobody Goes to Bed until It Is In, Nobody Has Asked for the Stage Back, It Is Only the First Minute, It Nearly Fits the Hill** (2026-12-25), six cells:
 
 - **It Took Them All Winter to Build**: A longship with a dragon on the front, forty shields down its sides and a raven on its sail, standing in a field at night. A thousand people with torches are walking round it in rings, and they are about to throw them in

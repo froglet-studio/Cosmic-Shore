@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nobody Has Hit Anybody Yet, Nobody Told Him It Would Not Fit, Everybody Wanted One of His Own, Please Do Not Sneeze in the Yard, My Cousin Also Sells Carpets, It Will Be Ready in May (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Has Hit Anybody Yet, Nobody Told Him It Would Not Fit, Everybody Wanted One of His Own, Please Do Not Sneeze in the Yard, My Cousin Also Sells Carpets, It Will Be Ready in May". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Has Hit Anybody Yet**: Fly out between the red sails, round the back of the biggest one, and low over the oranges
+2. **Nobody Told Him It Would Not Fit**: Fly in at the great door between the oil drum pillars, up into the ribs of the dome where you can see the sky, and out past the man on the ladder
+3. **Everybody Wanted One of His Own**: Fly low over the mist between the points, up the steps of the biggest one, and in at the door to see who is sitting there
+4. **Please Do Not Sneeze in the Yard**: Fly low over the bunches, down the path behind the woman in the pointed hat, and round and round inside the biggest one of all
+5. **My Cousin Also Sells Carpets**: Fly down the long street between the hanging carpets, past the lamps, and up into the dome where the streets cross
+6. **It Will Be Ready in May**: Fly between the towers, up the inside of the biggest one where the light comes through all the gaps, and low over the wet floor behind the men in socks
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Took Them All Winter to Build, You May Play Anything You Like, Nobody Goes to Bed until It Is In, Nobody Has Asked for the Stage Back, It Is Only the First Minute, It Nearly Fits the Hill (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Took Them All Winter to Build, You May Play Anything You Like, Nobody Goes to Bed until It Is In, Nobody Has Asked for the Stage Back, It Is Only the First Minute, It Nearly Fits the Hill". Never run in Unity. Toy Box, Cell Selector.
