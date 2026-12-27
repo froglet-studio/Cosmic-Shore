@@ -16,7 +16,7 @@ KEY = "lumpsucker"
 SEED = 1221
 NAME = "He Is Staying Exactly Where He Is"
 DESCRIPTION = "He is the worst swimmer in the sea and he is shaped like a football with a grudge. But his front fins have grown into a sucker, and when he has put it down on something, you can pick up the something. She laid the eggs and left. He has stuck himself on beside them, and he will stay there and blow on them for two months, through anything, and there has been quite a lot. Come in through the weed, go over his forehead between the rows of knobs, round the core under his chin, and past the eggs, but not too close."
-PARTS = {"nucleus": "Druse", "membrane": "Reefwall", "cytoplasm": ("Bubbles", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Submarine", "membrane": "Reefwall", "cytoplasm": ("Bubbles", "streams"), "sky": "Murk"}
 ORIGIN = {
     "maker": "a living lumpsucker on a sea rock",
     "today": "a creature goes with the current",

@@ -17,7 +17,7 @@ SEED = 1531
 NAME = "What Are We Running From"
 DESCRIPTION = "One of them's seen something. It might've been a leaf. So it's off, with its neck out and its skirts up, shouting, and the one behind it's seen it go, and that's good enough. There's ten of them now. They've got a body like a pudding in a spotted dress, and a tiny blue head with no hat, and two little legs going like a sewing machine, and they're all shouting the same thing, which is come back, come back, and nobody's coming back. They've been round the barn. They're coming up behind the one that started it, and it can hear them. It's looked round. There's nine of them, they're all screaming, and they're after it. It was right. It knew there was something."
 SUBJECT = "A flock of guineafowl running round in a ring, seen from above."
-PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Golfgreen", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "living guineafowl, and a leaf",
     "today": "somebody who thought it saw something",

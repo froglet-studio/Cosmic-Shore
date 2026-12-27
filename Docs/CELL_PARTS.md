@@ -291,6 +291,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Ark | an ark, and two of everything on the way up | animals, rain, boats, pairs |
 | Lobstercatch | a lobster pot, and a discussion about getting out | claws, the sea floor, harbours |
 | Boiledegg | a boiled egg, and the toast soldiers coming | breakfast, kitchens, eggs, tea |
+| Snakecharmer | a cobra coming up out of its basket, and the one tune | snakes, eels, long thin things, baskets |
+| Swordinstone | a sword in a stone, and a queue of knights | legends, kings, things nobody can shift |
+| Lightbulb | a light bulb being changed, by nineteen people and some moths | light, ideas, moths, glass |
+| Submarine | a submarine with its periscope up, fish, divers and ducks | the deep sea, fish, whales |
+| Ropebridge | a rope bridge between two cliffs, and crocodiles underneath | crossings, heights, vines, ropes |
+| Knittingball | a ball of wool with a scarf begun, and the cats who found it | wool, thread, sheep, cats |
+| Magnifier | a beetle under a magnifying glass, and what is queueing | insects, spiders, small things |
+| Puzzlecube | a puzzle cube half way through a turn, and everybody at it | puzzles, squares, folding, sums |
+| Winepress | a vat of grapes with six people treading them | fruit, vines, barrels, harvests |
+| Golfgreen | the eighteenth green, and a ball that stopped | golf, balls, holes, lawns |
+| Shipinabottle | a ship in a bottle, and people asking how | the sea, sailors, glass, storms |
+| Mountaintop | a mountain with thirteen people roped up it, and goats | mountains, goats, cold, high places |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |
@@ -315,6 +327,10 @@ glints of it show, so spend the thought on the wall, the sky and the motes. On 2
 600 were shut; the ten newest nuclei were first given to cells by subject alone, and every cell that wore Iris hid it. The same slip was made
 with `places.py`: cells about streets and railways close a ball round the middle, animals and plants leave it open. Run `covered` with no key (several minutes
 for every cell; give it a hundred names at a time, a few at once) before drawing a set, and draw for the open cells.
+On 2026-12-27 it was slipped on again: a set chosen by subject under 80% was hidden in five of the twelve cells flown, and the next, chosen under 48%, read in
+nine of ten. So the number goes into the script that picks the cells, not into the head of whoever reads the list.
+A flat end of an `M.skin` is cut into triangles from its first corner, and from its last at the near end: if either lies in one line with the corners after it, those
+triangles are dropped and the end has a hole ("not closed"). Bow the straight side by a hair.
 The second number `covered` prints is how much of the wall and the sky a pilot's own view loses to the prisms. Under 50% the sky is the place and
 is worth the rarest one that fits; over 80% (rooms, caves, insides) nobody will see it, so leave it alone. Of the 199 cells first given windows and
 pipes by subject, 45 hid them, 2026-12-27. Run it over every cell first and spend new skies where the number is low.

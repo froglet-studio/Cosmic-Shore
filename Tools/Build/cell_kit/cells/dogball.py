@@ -17,7 +17,7 @@ SEED = 1491
 NAME = "It Will Not Let You Have It"
 DESCRIPTION = "It's brought you the ball. It's walked right across the room with it and it's put it on your knee, with its mouth round it. It's wet through. It's gone grey. You say, oh, is that for me, and you get hold of the bit that's sticking out, and it doesn't let go. It looks at you. Its tail's going. It wants you to throw it, more than it's ever wanted anything, it's only got to open its mouth, and it can't do it. It's thought about it and it can't. So you say, all right then, and you go back to your book, and it's back, it's on your knee again, breathing. This'll go on till one of you's in bed. Under the sofa, right at the back, there's eleven more. It can't get at them. It knows they're there, it lies down and looks at them."
 SUBJECT = "A dog with a tennis ball in its mouth that will not give it back."
-PARTS = {"nucleus": "Pollen", "membrane": "Pawprints", "cytoplasm": ("Tracks", "even"), "sky": "Hamlet"}
+PARTS = {"nucleus": "Golfgreen", "membrane": "Pawprints", "cytoplasm": ("Tracks", "even"), "sky": "Hamlet"}
 ORIGIN = {
     "maker": "living dogs, and somebody to throw it",
     "today": "a friend who hasn't thought it through",

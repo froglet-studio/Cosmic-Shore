@@ -173,7 +173,7 @@ SHOTS = {
     "pigeon": eye([-420, -200, -1080], [-640, -420, -420], 96),
     "side": eye([1020, 200, -540], [0, -60, 0], 112),
 }
-PARTS = {"nucleus": "Parasols", "membrane": "Swirl", "cytoplasm": ("Feather", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Ropebridge", "membrane": "Swirl", "cytoplasm": ("Feather", "even"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

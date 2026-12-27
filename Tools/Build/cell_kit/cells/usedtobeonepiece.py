@@ -168,7 +168,7 @@ SHOTS = {
     "lizards": eye([60, -440, -1160], [0, -260, -760], 96),
     "back": eye([860, 420, 640], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Storm", "membrane": "Contours", "cytoplasm": ("Snowflake", "layers"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Puzzlecube", "membrane": "Contours", "cytoplasm": ("Snowflake", "layers"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

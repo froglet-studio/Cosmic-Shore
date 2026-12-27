@@ -16,7 +16,7 @@ KEY = "pipefish"
 SEED = 1222
 NAME = "One of These Is Not Grass"
 DESCRIPTION = "It is a sea horse that was never folded up. It is as thin as a straw, it is the colour of the grass and the shape of the grass, and it stands on its tail among the grass with its nose in the air, and when a wave goes over it leans the way the grass is leaning. There are five of them here. The biggest is the father, and he has the eggs stuck in rows all down his front. Come in low through the stems, round the core, up beside him with your eye to his eye, over the tops of the grass, and back down where it parts."
-PARTS = {"nucleus": "Tuft", "membrane": "Bulrushes", "cytoplasm": ("Lobsterpot", "swell"), "sky": "Shafts"}
+PARTS = {"nucleus": "Submarine", "membrane": "Bulrushes", "cytoplasm": ("Lobsterpot", "swell"), "sky": "Shafts"}
 ORIGIN = {
     "maker": "living pipefish in a sea meadow",
     "today": "a creature hides behind something",

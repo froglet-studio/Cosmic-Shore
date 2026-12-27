@@ -125,7 +125,7 @@ SHOTS = {
     "beef": eye([-700, 260, -760], [-380, -80, -540], 88),
     "pool": eye([760, -120, -420], [-120, -620, 80], 104),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Pendulums", "cytoplasm": ("Cherries", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Golfgreen", "membrane": "Pendulums", "cytoplasm": ("Cherries", "even"), "sky": "Coal"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 5, "sites": W.BED, "scale": 0.7},

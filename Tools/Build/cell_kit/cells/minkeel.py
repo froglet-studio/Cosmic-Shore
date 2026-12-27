@@ -17,7 +17,7 @@ SEED = 1550
 NAME = "There Is More of It Than There Was"
 DESCRIPTION = "It's got hold of one end. It went in off the bank with hardly a splash, and it was gone for a bit, and it's come up with an eel. It's very pleased. It's got it just behind the head, and it's set off home with it, along the edge, under the roots, and there's still some coming out of the water. It stops and has a look. It goes on. The eel's gone round a post. And the eel's gone round the mink. It's got a knot in it now, and it's got the mink in the knot, and neither one of them's going anywhere until somebody thinks. It's as long as a ruler, a mink, you wouldn't credit the temper. They got out of a farm. It lets go. It has a think about which bit to have hold of, and it's still coming out of the water."
 SUBJECT = "American mink hunting an eel on a river bank, Neovison vison, mustelid predation, escaped fur farm mink"
-PARTS = {"nucleus": "Knot", "membrane": "Reefwall", "cytoplasm": ("Bubbles", "even"), "sky": "Herons"}
+PARTS = {"nucleus": "Snakecharmer", "membrane": "Reefwall", "cytoplasm": ("Bubbles", "even"), "sky": "Herons"}
 ORIGIN = {
     "maker": "living mink, and a very long eel",
     "today": "somebody who's started now",

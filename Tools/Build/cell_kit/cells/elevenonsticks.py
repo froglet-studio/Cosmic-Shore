@@ -173,7 +173,7 @@ SHOTS = {
     "hand": eye([-120, 420, -1080], [-60, 480, 0], 92),
     "goal": eye([330, -60, 1110], [-60, -560, 200], 100),
 }
-PARTS = {"nucleus": "Kusudama", "membrane": "Bunting", "cytoplasm": ("Whelk", "even"), "sky": "Smoke"}
+PARTS = {"nucleus": "Ropebridge", "membrane": "Bunting", "cytoplasm": ("Whelk", "even"), "sky": "Smoke"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Ocotillo", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},
