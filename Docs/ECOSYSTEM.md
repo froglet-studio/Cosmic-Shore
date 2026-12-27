@@ -17516,6 +17516,21 @@ And ten more, from a blown-up hedgehog to a cockatoo on a bicycle:
 
 They ask for a vet's table, a ballot box, a small aeroplane, dog leads, a ship's tank, a glass tower, a sink, a piece of card, an old coat, and a small bicycle on a wire.
 
+And ten more, from a bat on a crossbar to a bear cub in a jar:
+
+- **They Have Had to Stop the Match**: a fruit bat hanging off the crossbar with its wings half open, and the core is the football.
+- **It Has Been Asked to Leave Out the Language**: a grey parrot in the witness box, standing on the core, with a judge.
+- **People Had Been Saying It for Years**: a pig in a wicker basket on a very early aeroplane, with the core as the engine.
+- **She Only Had the One Cup**: a spider's web that has gone all wrong round the core, the spider, and a cup of coffee.
+- **It Would Like to Pay by Post**: an owl looking upside down into a motorway camera, and the core is the lens.
+- **He Has Had a Lie Down on the Red One**: an elephant seal lying over the core in a car park of flattened cars.
+- **It Is the Low Note That Gets It**: down the inside of the biggest organ pipe, with a horseshoe bat asleep over the core.
+- **Nobody Told Her About the Shoes**: a deer on a bowling lane with its legs going four ways, and the core is the ball.
+- **There Is Nothing There, but It Smells Lovely**: six vultures going round the core over a gas pipe with a hole in it.
+- **It Was for the Cheese Puffs**: a bear cub with a jar stuck on its head, and the core in the jar with it.
+
+They ask for a goal, a witness box, an early aeroplane with a basket, coffee, a motorway camera, cars that can be squashed, an organ, a bowling lane, a pipeline, and a very large jar.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

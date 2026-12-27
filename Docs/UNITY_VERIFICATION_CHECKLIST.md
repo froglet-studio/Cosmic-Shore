@@ -4250,6 +4250,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 They Have Had to Stop the Match, It Has Been Asked to Leave Out the Language, People Had Been Saying It for Years, She Only Had the One Cup, It Would Like to Pay by Post, He Has Had a Lie Down on the Red One, It Is the Low Note That Gets It, Nobody Told Her About the Shoes, There Is Nothing There, but It Smells Lovely, It Was for the Cheese Puffs (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **They Have Had to Stop the Match**: does it read as a bat, the right way up for a bat?
+2. **It Has Been Asked to Leave Out the Language**: do they read as a parrot and a judge?
+3. **People Had Been Saying It for Years**: does it read as a pig, and does the aeroplane read as one?
+4. **She Only Had the One Cup**: do you see the spider, and does the web look wrong on purpose?
+5. **It Would Like to Pay by Post**: does it read as an owl looking into a camera?
+6. **He Has Had a Lie Down on the Red One**: does it read as an elephant seal, and do you see the cars?
+7. **It Is the Low Note That Gets It**: does it feel like the inside of a pipe, and do you see the bat?
+8. **Nobody Told Her About the Shoes**: does it read as a deer slipping, and do you see the pins?
+9. **There Is Nothing There, but It Smells Lovely**: do they read as vultures going round?
+10. **It Was for the Cheese Puffs**: does it read as a bear, or only as a jar?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Somebody Is Going to Have to Let Him Down, She Got a Hundred Thousand Votes, She Has Been Told Not to Touch Anything, He Said He Could Manage Nine, He Was Supposed to Be a Surprise, Seventy-Two Floors and It Took the Stairs, She Said the Cat Did It, It Is All Going to the Same Place, He Will Have to Wear the Other One, He Would Like It Known That He Can Do It Backwards (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
