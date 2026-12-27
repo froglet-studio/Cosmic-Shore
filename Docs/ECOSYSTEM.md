@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Was Last Seen Off Cromer, That Is My Good Rubber, It Has Got the Stamp On, It Is Only Sugar and Air, Is That You, It All Moves Over the Pews** (2026-12-25), six cells:
+
+- **It Was Last Seen Off Cromer**: There are six stripes, there is a street on each of them, and there is a little valve where the postman comes in. They were on the sand at dinner. It has gone a bit bouncy, and now there are fish underneath.
+- **That Is My Good Rubber**: They are all sharp and they are all the same height. They will not be, by Thursday. There is a compass that nobody wants to stand by. The zip goes back, there is a big light, and everybody says is it maths.
+- **It Has Got the Stamp On**: It has got that blue pattern on the walls so that nobody can read it. The letter is folded in three and people live in the creases. It says dear, and then it was a long time before it says anything else.
+- **It Is Only Sugar and Air**: It is pink weather. It blows in from the middle all day and it lies down round the edges in drifts. They shovel it off the steps. A stick as big as a steeple goes by, and it takes the end of the street with it.
+- **Is That You**: It is a round road and there is no end to it, and it is striped. There is a very small noise. Is that you, they say, and they all stop, and it stops. The ceiling is a bit lower by the chip shop.
+- **It All Moves Over the Pews**: There is a king made of red and a boat made of blue. In the evening they get down. They go along the floor and up the back of the vicar, and by six they are all on the one wall, and then it is dark.
+
 **That One Was Out, Everybody Lean the Other Way, He Has Got Two of Those, It Has Gone Quiet, She Says It Will Be the Seven Fifteen, They Know You Are In There** (2026-12-25), six cells:
 
 - **That One Was Out**: It is round and it is dark and there is a wobbly line all the way round that is the seam. You go up. Then you are flat for a moment. There is a man shouting that it was in.

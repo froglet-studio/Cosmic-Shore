@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Was Last Seen Off Cromer, That Is My Good Rubber, It Has Got the Stamp On, It Is Only Sugar and Air, Is That You, It All Moves Over the Pews (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was Last Seen Off Cromer, That Is My Good Rubber, It Has Got the Stamp On, It Is Only Sugar and Air, Is That You, It All Moves Over the Pews". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was Last Seen Off Cromer**: Round one stripe and over on to the next, and wave at the people whose ceiling you are.
+2. **That Is My Good Rubber**: In and out between the pencils and up over the points, and keep away from the compass.
+3. **It Has Got the Stamp On**: In at the flap, read it from the top, and be nice about it.
+4. **It Is Only Sugar and Air**: Along with the threads and round the inside of a drift, and keep well clear of the stick.
+5. **Is That You**: In at a gap and right the way round the street, and duck where it has gone down.
+6. **It All Moves Over the Pews**: Past the king and the boat and the fish, once under the round one, and out before the light goes.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 That One Was Out, Everybody Lean the Other Way, He Has Got Two of Those, It Has Gone Quiet, She Says It Will Be the Seven Fifteen, They Know You Are In There (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "That One Was Out, Everybody Lean the Other Way, He Has Got Two of Those, It Has Gone Quiet, She Says It Will Be the Seven Fifteen, They Know You Are In There". Never run in Unity. Toy Box, Cell Selector.
