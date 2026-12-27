@@ -428,10 +428,17 @@ def negative_space(Fc, Fa, fw, Pt, delta=0.01):
     return float(100 * (a * (d > delta)).sum() / (a.sum() + 1e-12))
 
 
+_TEMPLATE = None
+
+
 def decode(g):
-    """Genome -> (vertices in the body's own space, triangles), numpy."""
+    """Genome -> (vertices in the body's own space, triangles), numpy. The template is a constant: it is built once
+    (building it was two thirds of a decode)."""
+    global _TEMPLATE
     import torch
-    tm = Template()
+    if _TEMPLATE is None:
+        _TEMPLATE = Template()
+    tm = _TEMPLATE
     with torch.no_grad():
         V = tm.mesh(torch.as_tensor(g["ctrl"], dtype=torch.float32), torch.as_tensor(g["width"], dtype=torch.float32),
                     torch.as_tensor(g["roll"], dtype=torch.float32)).numpy()

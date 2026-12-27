@@ -48,6 +48,8 @@ for p in (KIT, os.path.join(KIT, "eigen"), os.path.join(KIT, "ladder"), HERE):
         sys.path.insert(0, p)
 os.environ.setdefault("GENOME_OUT", "/tmp/ss/fits")
 
+from scipy.spatial.distance import cdist  # noqa: E402
+
 import forms as FO           # noqa: E402
 import genome as G           # noqa: E402
 import basis as B            # noqa: E402
@@ -146,7 +148,9 @@ def line_viability(ga, gb, ts=(0.25, 0.5, 0.75), how="turn"):
         cl = B.centre_lines(g, 24)
         lm = np.linalg.norm(np.diff(cl, axis=1), axis=-1).sum(1)
         shrink = min(shrink, float((lm / np.maximum(np.minimum(la, lb), 1e-3))[real].min()))
-        d = np.sqrt(((cl[:, None, :, None] - cl[None, :, None]) ** 2).sum(-1)).min((-1, -2))
+        n, m = cl.shape[:2]
+        pts = cl.reshape(n * m, -1)
+        d = cdist(pts, pts).reshape(n, m, n, m).min((1, 3))
         np.fill_diagonal(d, np.inf)
         apart = max(apart, float((d.min(1) > 0.25).mean()))
         extent = min(extent, _reach(g) / ends)
@@ -163,6 +167,49 @@ def viable(v):
 
 # ------------------------------------------------------------------ the shift graph
 
+def _measure(a, b):
+    """One line of the cache: the turning line's numbers and the straight one's."""
+    c, st = line_viability(a["g"], b["g"]), line_viability(a["g"], b["g"], how="straight")
+    return dict(c, straight_shrink=st["shrink"], straight_extent=st["extent"], straight_apart=st["apart"])
+
+
+_POOL_FORMS = {}
+
+
+def _measure_named(pair):
+    return pair, _measure(_POOL_FORMS[pair[0]], _POOL_FORMS[pair[1]])
+
+
+def measure_missing(small, cache, stamp):
+    """Fill the cache with every line `graph` will ask for and does not have, on all cores. A new body brings about a
+    hundred lines, 588 reshaped ones brought 80,000: an hour and a half on one core."""
+    global _POOL_FORMS
+    by, todo = {}, {}
+    for f in small:
+        by.setdefault(f["prisms"], []).append(f)
+    for f in small:
+        for n in (f["prisms"] - 1, f["prisms"] + 1, f["prisms"]):
+            for o in by.get(n, []):
+                k = "|".join(sorted((f["name"], o["name"])))
+                if o is f or k in todo:
+                    continue
+                c = cache.get(k)
+                if c is None or abs(c["stamp"] - (stamp[f["name"]] + stamp[o["name"]])) > 1e-6:
+                    todo[k] = (f["name"], o["name"])
+    if len(todo) < 200:
+        return                                             # `graph` measures a few by itself
+    import multiprocessing
+    import torch
+    torch.set_num_threads(1)
+    _POOL_FORMS = {f["name"]: f for f in small}
+    print(f"  {len(todo)} lines to measure", flush=True)
+    with multiprocessing.get_context("fork").Pool() as pool:
+        for i, ((a, b), c) in enumerate(pool.imap_unordered(_measure_named, todo.values(), chunksize=32), 1):
+            cache["|".join(sorted((a, b)))] = dict(c, stamp=stamp[a] + stamp[b])
+            if i % 10000 == 0:
+                print(f"  {i} of {len(todo)}", flush=True)
+
+
 def graph(forms):
     """For every one-crystal form: its lines one prism down, one up and sideways, nearest first, each with its
     viability. Cached on the forms' names (a line's viability depends only on its two genomes)."""
@@ -171,15 +218,13 @@ def graph(forms):
     cache_p = CORPUS.LINES if "SS_WORK" not in os.environ and os.path.isdir(CORPUS.DIR) else os.path.join(WORK, "lines.json")
     cache = json.load(open(cache_p)) if os.path.exists(cache_p) else {}
     stamp = {f["name"]: float(np.abs(f["x"]).sum()) for f in small}
+    measure_missing(small, cache, stamp)
 
     def line(a, b):
         k = "|".join(sorted((a["name"], b["name"])))
         c = cache.get(k)
         if c is None or abs(c["stamp"] - (stamp[a["name"]] + stamp[b["name"]])) > 1e-6:
-            c = dict(line_viability(a["g"], b["g"]), stamp=stamp[a["name"]] + stamp[b["name"]])
-            st = line_viability(a["g"], b["g"], how="straight")
-            c.update(straight_shrink=st["shrink"], straight_extent=st["extent"], straight_apart=st["apart"])
-            cache[k] = c
+            c = cache[k] = dict(_measure(a, b), stamp=stamp[a["name"]] + stamp[b["name"]])
         return c
 
     by = {}
