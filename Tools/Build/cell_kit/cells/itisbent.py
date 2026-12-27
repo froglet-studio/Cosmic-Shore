@@ -148,7 +148,7 @@ SHOTS = {
     "above": eye([330, 1040, -330], [0, 0, 0], 110),
     "skin": eye([600, -560, -780], [0, -560, 0], 106),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Beads", "cytoplasm": ("Cordial", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Suds", "membrane": "Beads", "cytoplasm": ("Cordial", "streams"), "sky": "Nearmoon"}
 FLORA = [
     {"species": "Fuchsia", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Artichoke", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
