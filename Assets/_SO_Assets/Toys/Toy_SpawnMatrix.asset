@@ -5972,6 +5972,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 242e56ece3a2f25d4ee06c4c091cefac, type: 2}
     - {fileID: 11400000, guid: 707d5de532c3f02964609f865228e1c9, type: 2}
     - {fileID: 11400000, guid: 8ee567db06f3da9f72e2db088cb2bd18, type: 2}
+  - Name: Canyon
+    ElementConfigs:
+    - {fileID: 11400000, guid: 639c297d08afd9991e5e42cbd694ce6e, type: 2}
+    - {fileID: 11400000, guid: 069914f87fc031626b486c56e0f26b4e, type: 2}
+    - {fileID: 11400000, guid: 2233815781c4a150d567e3f473f78528, type: 2}
+    - {fileID: 11400000, guid: 62f806cdbf19a33e83f8f22da9c54a14, type: 2}
+  - Name: SplitLight
+    ElementConfigs:
+    - {fileID: 11400000, guid: 99bbdf3e95dfb6b41fd6fe81d2f19325, type: 2}
+    - {fileID: 11400000, guid: 3acb9ece78ef087dc656b08cdb393dc9, type: 2}
+    - {fileID: 11400000, guid: 1a33019de8715e6a01720794b63ac334, type: 2}
+    - {fileID: 11400000, guid: d92fe73bb4e4f530b464c9ccc1d609d2, type: 2}
+  - Name: LungTree
+    ElementConfigs:
+    - {fileID: 11400000, guid: eaddb56452da0ef8441c27218e8e4ce1, type: 2}
+    - {fileID: 11400000, guid: b1c9c26254b9bc7d720f6438b3086324, type: 2}
+    - {fileID: 11400000, guid: 0d3ee8f77714a41559f2199e2cb00725, type: 2}
+    - {fileID: 11400000, guid: 359c1eee6f3ed2f2632822c3f076ab88, type: 2}
+  - Name: StraightCurve
+    ElementConfigs:
+    - {fileID: 11400000, guid: fbfd58d936e2fdb6f071d1f36ad2ecdc, type: 2}
+    - {fileID: 11400000, guid: 7ba21288aaa0ab60bb598ea6afceed59, type: 2}
+    - {fileID: 11400000, guid: 75067191cbb6dabb046acdc9c86248b5, type: 2}
+    - {fileID: 11400000, guid: bd48260ec26353e08ecd33fb96f2463f, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7995,6 +8019,14 @@ MonoBehaviour:
     Description: "It walks about a house's length a year and has never once been late. Each element is its own plant."
   - Species: TwoRipples
     Description: "They pass straight through and neither is changed. Each element is its own plant."
+  - Species: Canyon
+    Description: "The river did all of it and is not finished. Each element is its own plant."
+  - Species: SplitLight
+    Description: "It was all in there the whole time. Each element is its own plant."
+  - Species: LungTree
+    Description: "In, and then out. That is all it asks. Each element is its own plant."
+  - Species: StraightCurve
+    Description: "There is not one bend in it. Look again. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

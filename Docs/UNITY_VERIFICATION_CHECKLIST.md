@@ -4910,6 +4910,15 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 Canyon, SplitLight, LungTree, StraightCurve (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. Canyon: fly the whole gap from end to end past the crystal; 42 growth steps, so watch how long it takes to come up
+2. SplitLight: the seven rays are one element colour, not a rainbow; see whether it still reads
+3. LungTree: the crystal hangs where the heart would be, and the outlines are flat hoops from the side
+4. StraightCurve: fly in at the top ring and out at the bottom; 778 prisms, the heaviest of the four
+
 ## 🔴 Crater, CrescentDune, TwoRipples (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
