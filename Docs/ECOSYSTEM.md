@@ -17561,6 +17561,21 @@ And ten more, from a bear in a hot tub to two llamas on the run:
 
 They ask for a hot tub, a hoop to perch on, a balloon, a car with salt on it, a marathon, a man in a hat, a bathroom, a car with a boot, a rocket, and a town with ropes in it.
 
+And ten more, from a donkey lifted up by its cart to hippos in a private lake:
+
+- **He Can See Right Over the Wall**: a cart tipped back with too many bricks on it and a donkey up in the air on the front, with the core in the wheel.
+- **She Has Asked It to Take Its Belt Off**: a penguin stood in an airport scanner with its flippers out, two more waiting, and the core going ping.
+- **He Had Started on the Bottom Shelf**: a raccoon on its back on a shop floor with its arms round the core, seen from above.
+- **It Got as Far as the Middle**: a sloth holding on to a post in the middle of a motorway, and the core is the top of the post.
+- **It Was Going to Be a Circus**: a camel stood over the core in a snowstorm, with snow on both its humps.
+- **There Was an Egg Every Day Except the Tuesday**: a hen sat on the core in the middle of a sailing boat, with the sails behind her and ice going by.
+- **He Would Like to Know What You Are Watching**: a very large owl on the outside of a window looking in, and the core is the lamp.
+- **It Is Looking for the Yoghurts**: a very big lizard going up the shelves of a shop round the core, and everything coming off them.
+- **She Had Only Got the One Record**: a tortoise with a record for a shell, the core as the label, and the needle down.
+- **He Had Only Bought the Four**: five hippos in a lake, in a ring round the core, with only their tops showing.
+
+They ask for a cart and bricks, an airport scanner, bottles, a crash barrier, a lorry in the snow, a sailing boat, a window with a city behind it, a shop full of tins, a record player, and a lake.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

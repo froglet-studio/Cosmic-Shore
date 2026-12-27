@@ -4250,6 +4250,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 He Can See Right Over the Wall, She Has Asked It to Take Its Belt Off, He Had Started on the Bottom Shelf, It Got as Far as the Middle, It Was Going to Be a Circus, There Was an Egg Every Day Except the Tuesday, He Would Like to Know What You Are Watching, It Is Looking for the Yoghurts, She Had Only Got the One Record, He Had Only Bought the Four (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **He Can See Right Over the Wall**: does it read as a donkey hanging off a cart, or as one standing on a wheel?
+2. **She Has Asked It to Take Its Belt Off**: do they read as penguins, and does the arch read as a scanner?
+3. **He Had Started on the Bottom Shelf**: does it read as a raccoon on its back, and do you see the bottles?
+4. **It Got as Far as the Middle**: does it read as a sloth, and do you see what it is holding on to?
+5. **It Was Going to Be a Circus**: does it read as a camel, and does the white on its humps read as snow?
+6. **There Was an Egg Every Day Except the Tuesday**: does it read as a hen, and do you see the boat?
+7. **He Would Like to Know What You Are Watching**: do the eyes catch you, and does it feel like looking out of a window?
+8. **It Is Looking for the Yoghurts**: does it read as a lizard on shelves, and do the tins look as if they are falling?
+9. **She Had Only Got the One Record**: do you see the tortoise and the record both?
+10. **He Had Only Bought the Four**: do they read as hippos, or only as shapes in water?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Put the Bubbles On, They Had Been Told Not to Say That One, She Went and Got a Policeman, He Has Only Done the One Side, It Had Been Saving Itself for the Last Mile, Let Go of My Dog, Have a Look First, They Have Been Behind Her Since the Shops, She Was the Only One Who Didn't Put Weight On, The White One Is Going Down Elm Street (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
