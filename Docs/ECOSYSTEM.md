@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Over, Under, and Mind the Pub, It Will Show If You Pull That, That Was a Flat, Go Round Again, Not So Hard, You Will Have the Church Over, That Is Him with the Fork, Five More Minutes, It Says** (2026-12-25), six cells:
+
+- **Over, Under, and Mind the Pub**: They began in the spring and they have got to the North Sea. Over, under, and mind the pub, says the one in front.
+- **It Will Show If You Pull That**: They sit along the edge with their feet over and a great deal of thread. It will show if you pull that, says the one with the pins.
+- **That Was a Flat, Go Round Again**: The strings go from the lighthouse to the church. That was a flat, go round again, says the harbour master, to a coal boat.
+- **Not So Hard, You Will Have the Church Over**: It is soft yet and the light is orange. Not so hard, you will have the church over, says the vicar, through the wall.
+- **That Is Him with the Fork**: There is a bird in the middle holding the roof up. That is him with the fork, it says, and all the peas move to the other side.
+- **Five More Minutes, It Says**: Two hills are its knees and there is a warm wind with a snore in it. Five more minutes, it says, and the farmers lean on their gates.
+
 **We Do Not Do Refunds on Moons, Has Anybody Got the Key, It Is One of the Small Ones Again, We Had a Bungalow Yesterday, I Should Like to Take One Out, Please, It Has Only Just Got to the Bucket** (2026-12-25), six cells:
 
 - **We Do Not Do Refunds on Moons**: They are all in tissue paper with the date on. We do not do refunds on moons, says the storeman, but he will look at a chip.

@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Over, Under, and Mind the Pub, It Will Show If You Pull That, That Was a Flat, Go Round Again, Not So Hard, You Will Have the Church Over, That Is Him with the Fork, Five More Minutes, It Says (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Over, Under, and Mind the Pub, It Will Show If You Pull That, That Was a Flat, Go Round Again, Not So Hard, You Will Have the Church Over, That Is Him with the Fork, Five More Minutes, It Says". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Over, Under, and Mind the Pub**: Along the inside with the withies, in time with the man counting, and out over the top between the two handles.
+2. **It Will Show If You Pull That**: Right round the edge with your wing over the fold, past everybody's feet, and then have a look at the lining.
+3. **That Was a Flat, Go Round Again**: In between any two strings, and it will tell you which. If it is the wrong one you can always go round again.
+4. **Not So Hard, You Will Have the Church Over**: Down the pipe with the next breath, once round the church on the side it is not leaning, and out along a rib before it sets.
+5. **That Is Him with the Fork**: Round behind the bird with all the peas, up through a slit, and in again by the next one while the fork is busy.
+6. **Five More Minutes, It Says**: Between the knees and along under the quilt with the wind behind you, and try not to go near the toes. They are cold.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 We Do Not Do Refunds on Moons, Has Anybody Got the Key, It Is One of the Small Ones Again, We Had a Bungalow Yesterday, I Should Like to Take One Out, Please, It Has Only Just Got to the Bucket (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "We Do Not Do Refunds on Moons, Has Anybody Got the Key, It Is One of the Small Ones Again, We Had a Bungalow Yesterday, I Should Like to Take One Out, Please, It Has Only Just Got to the Bucket". Never run in Unity. Toy Box, Cell Selector.
