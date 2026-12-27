@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Locking Itself Back In Again After Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Locking Itself Back In Again After
+  Description: There's a zoo in Nebraska and there's an orangutan sat in a tree, and it's outside. And they've put it back, and the keeper's said to the lad, you left that door. And the lad's said, I never. And the next day it's up the tree again. And he's nearly got the sack. So they've hid and they've watched. And it's come down to the door and it's had a look both ways. And it's got its lip and it's pulled it down, and there's a bit of wire in there. It's been in there all week. And it's done the lock in about four seconds. And they've took the wire off it. And there's a club for locksmiths, and they've sent it a certificate. And it's looked at the certificate. It's looked at the staple.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: add3cb15b0a21162b8fe53b6f30f39a3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f385243f581bd34557b97cbe7fcef0bf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 112016200
+    RestlessExitVolume: 112013000
+    FrenzyEnterVolume: 112067600
+    FrenzyExitVolume: 112058000

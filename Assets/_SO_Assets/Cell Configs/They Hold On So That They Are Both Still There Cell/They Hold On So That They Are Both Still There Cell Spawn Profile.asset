@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Hold On So That They Are Both Still There Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 9f9afbf967e120dea61b6a555ce9c1e3, type: 2}
+  - {fileID: 11400000, guid: cd45226859a2014d5061d9c688ecfd7e, type: 2}
+  - {fileID: 11400000, guid: 933d4d5e7e50caf49acbaeea1bdee6fb, type: 2}
+  - {fileID: 11400000, guid: f0e7bf6e00cbf8a48f6f899ecd9d75b8, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: c4934ecb1ebb4173a3ebbf361726f038, type: 2}
+  - {fileID: 11400000, guid: d18b6bcbec5f7068b77d411c650fc3d8, type: 2}
+  - {fileID: 11400000, guid: 80fa76bc4562b4459aecee134147e774, type: 2}
+  - {fileID: 11400000, guid: 409474dab3799d66e3449f6d29c86317, type: 2}
