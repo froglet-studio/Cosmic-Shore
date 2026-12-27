@@ -17456,6 +17456,21 @@ And ten more, from starlings on a clock to a spaniel finding bees:
 
 They ask for a clock face, a slate roof, church pews, a wedding ring, a whisky barrel, a pint glass, a hospital bed, a shop front, a pair of wheels, and a tennis ball.
 
+And ten more, from a bear judging honey to a cub on a swing:
+
+- **It Did Not Finish the Second One**: a bear with both arms round a jar of honey, the core in the jar, and somebody writing down what it thinks.
+- **He Has Seen Six of Them Off**: a cat sitting on the front step of a very well known door, with the core for its tummy.
+- **He Has Decided to Keep That Bit**: a cat walking along a keyboard, over the core.
+- **It Was Fine Until It Touched the Other One**: a squirrel on top of a transformer, with the core for the coil and sparks round it.
+- **She Says There Were Eight**: straight down a drain, with the core at the bottom, seven ducklings going round it, and a fireman's arm.
+- **It Says That All Day, Normally**: a parrot with its wings up, shouting, over a house with the core alight in it.
+- **She Is Only Having a Rest**: the wing of an aeroplane, and bees all the way round the core with their heads in.
+- **They Each Think the Other One Is the Same as Them**: a rhino calf and a lamb asleep round the core.
+- **There Are Six on the Court**: a bat over a basketball hoop, and the core is the ball going in.
+- **It Is Supposed to Be His Brother's Turn**: a bear cub on a swing with the core in its lap.
+
+They ask for a honey jar, a front door, a keyboard, an electrical insulator, a drain, flames, an aeroplane's wing, straw, a basketball hoop, and a swing.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
