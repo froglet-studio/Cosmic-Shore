@@ -21197,6 +21197,62 @@ MonoBehaviour:
     - shelf: ChrysanthemumFlora
       config: Chrysanthemum Flora Time
       id: 29dc2523997f31d1b5bf922fe2c7a421
+  - Name: SweetPotato
+    configs:
+    - shelf: SweetPotatoFlora
+      config: SweetPotato Flora Charge
+      id: 28ef2cc514312427037c47cd24b3acd6
+    - shelf: SweetPotatoFlora
+      config: SweetPotato Flora Mass
+      id: 8e13b76355fdc18ee482561a718e3549
+    - shelf: SweetPotatoFlora
+      config: SweetPotato Flora Space
+      id: e6ac19c04b8b8cee265f58d3d3b71309
+    - shelf: SweetPotatoFlora
+      config: SweetPotato Flora Time
+      id: d9e6ead3c942a56f1c897ead78266172
+  - Name: Taro
+    configs:
+    - shelf: TaroFlora
+      config: Taro Flora Charge
+      id: 887e7d0e22374d3043a3459a363ebc65
+    - shelf: TaroFlora
+      config: Taro Flora Mass
+      id: efb724e2adb14307a7061065fd6ebbad
+    - shelf: TaroFlora
+      config: Taro Flora Space
+      id: 7317faa01793303907ea264358970727
+    - shelf: TaroFlora
+      config: Taro Flora Time
+      id: 3c56d2bf6522f9efb84acd587a048ccc
+  - Name: Elderberry
+    configs:
+    - shelf: ElderberryFlora
+      config: Elderberry Flora Charge
+      id: 74f56ac2e13882288ae38fa07eb84a08
+    - shelf: ElderberryFlora
+      config: Elderberry Flora Mass
+      id: aa95f3970ae68cb3e39a7218dfab66eb
+    - shelf: ElderberryFlora
+      config: Elderberry Flora Space
+      id: 4aed25db4495b44d7d9ae35b25f05ef2
+    - shelf: ElderberryFlora
+      config: Elderberry Flora Time
+      id: 65d9bf73b9ee2d9fb3ce40b6339da8b7
+  - Name: PanicleHydrangea
+    configs:
+    - shelf: PanicleHydrangeaFlora
+      config: PanicleHydrangea Flora Charge
+      id: 03715ddd3cd2ac3e7993fd369a656163
+    - shelf: PanicleHydrangeaFlora
+      config: PanicleHydrangea Flora Mass
+      id: 37c4988a90cb2b3d8e8f1192ecc70fde
+    - shelf: PanicleHydrangeaFlora
+      config: PanicleHydrangea Flora Space
+      id: 784b1b2136e0dbdf9867b5984173263d
+    - shelf: PanicleHydrangeaFlora
+      config: PanicleHydrangea Flora Time
+      id: f59567d8e7b4dbb47181ff00df8c1046
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -24284,6 +24340,14 @@ MonoBehaviour:
     Description: "All the colour is packaging, and nobody has ever minded. Each element is its own plant."
   - Species: Chrysanthemum
     Description: "It waits until everyone else has finished. Each element is its own plant."
+  - Species: SweetPotato
+    Description: "All the leaves are upstairs being charming. The work is down here. Each element is its own plant."
+  - Species: Taro
+    Description: "Four umbrellas and somebody underneath, keeping dry. Each element is its own plant."
+  - Species: Elderberry
+    Description: "Ask before you pick. Somebody old lives in there. Each element is its own plant."
+  - Species: PanicleHydrangea
+    Description: "The round ones got famous. This one kept its point. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

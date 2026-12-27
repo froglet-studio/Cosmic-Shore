@@ -5562,6 +5562,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 SweetPotato, Taro, Elderberry, PanicleHydrangea (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SweetPotato** and **Taro** stand on a strip of ground cut open, the crop hanging under it. Does the strip read as soil, or as a floating mat?
+2. **Elderberry** hangs its plate of berries from a bough above the crystal: is there room to fly in under it?
+3. **PanicleHydrangea**: does the cone read as flowers up close and not as a small fir?
+
 ## 🔴 DressedForIt, HomeWithIt, NoHurryNoWater (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

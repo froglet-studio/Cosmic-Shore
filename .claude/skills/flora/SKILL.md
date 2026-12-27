@@ -935,6 +935,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **A cut fruit sells itself with its slice standing apart.** Slice in front of fruit was a jet engine; fruit above, slice below, was a cucumber at once.
 * **Show the plant from the side that carries its odd part.** A trillium from the side was a sprig of basil; face on it was three and three, and both judges had it.
 * **Search the name written as one word too.** `cobra lily` found nothing; the game's plant is `CobraLily`. Run figure_index.py with `cobra ?lily`, read every line it prints, and `ls Assets/_Prefabs/FloraAndFauna` before drawing.
+* **A root crop is drawn with the ground cut open:** a thin uneven strip of soil with a few stones hanging under it, the leaves above, the crop below. Taro and sweet potato were named at once. It fails when the leaves are narrow fingers round one point: cassava was a dahlia, twice, because the hands read as flowers.
+* **If both judges make the same wrong guess, look whether that is what you drew.** Four flat petals in a cone is a panicle hydrangea, not a lilac, whose florets are far smaller. It kept its drawing and got its right name.
+* **A food needs its outline as well as its cut.** A mango scored into cubes was a sunflower head, a slice of horned melon a cactus flower: an oval with a studded middle or an empty middle is a flower to everybody. Three tries each, dropped.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
