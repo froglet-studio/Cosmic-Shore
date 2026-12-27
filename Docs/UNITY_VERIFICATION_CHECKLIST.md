@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 That One Was Out, Everybody Lean the Other Way, He Has Got Two of Those, It Has Gone Quiet, She Says It Will Be the Seven Fifteen, They Know You Are In There (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "That One Was Out, Everybody Lean the Other Way, He Has Got Two of Those, It Has Gone Quiet, She Says It Will Be the Seven Fifteen, They Know You Are In There". Never run in Unity. Toy Box, Cell Selector.
+
+1. **That One Was Out**: Round along the seam with everybody else's tea, and be off the flat side before it stops being flat.
+2. **Everybody Lean the Other Way**: In through a flute and round the fruit, and when they all lean, lean.
+3. **He Has Got Two of Those**: Along a row, then the next row up, and see whether you can find the two that are the same.
+4. **It Has Gone Quiet**: Follow the loose end round and round, and go the other way when you come to an eye.
+5. **She Says It Will Be the Seven Fifteen**: Between two of the wires with the hellos, and do not listen, and come out past Dennis.
+6. **They Know You Are In There**: Round inside the net and out at the corner that has been left, and then try and get back in.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 We Have It Till Four, It Said Magnolia on the Lid, Nobody Sits There Twice, Nobody Is to Sneeze Before Lisbon, It Goes Back to the Roses, He Will Be a Minute, He Is Looking for a Scarf (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "We Have It Till Four, It Said Magnolia on the Lid, Nobody Sits There Twice, Nobody Is to Sneeze Before Lisbon, It Goes Back to the Roses, He Will Be a Minute, He Is Looking for a Scarf". Never run in Unity. Toy Box, Cell Selector.

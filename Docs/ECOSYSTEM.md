@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**That One Was Out, Everybody Lean the Other Way, He Has Got Two of Those, It Has Gone Quiet, She Says It Will Be the Seven Fifteen, They Know You Are In There** (2026-12-25), six cells:
+
+- **That One Was Out**: It is round and it is dark and there is a wobbly line all the way round that is the seam. You go up. Then you are flat for a moment. There is a man shouting that it was in.
+- **Everybody Lean the Other Way**: It has got fruit in it, and it has got people in it, and they have all learnt to lean. She is coming through the door. There is a step. Everybody lean the other way.
+- **He Has Got Two of Those**: The king of one place lives beside a fish from another. They are all looking to the left. Some of the countries are not there any more, they are only here. He has got two of those.
+- **It Has Gone Quiet**: It is all one road. It goes round and round and you never see the end, which is under a chair. Every so often the whole place goes across the kitchen. It has gone quiet. That is worse.
+- **She Says It Will Be the Seven Fifteen**: They all go past at once and they are very polite. There is a hello going that way and a hello going this way. There is one that says nothing, and breathes, and it has been going since Tuesday.
+- **They Know You Are In There**: It is white, it is thin and it is tucked in under the world. There are about four hundred of them walking up and down on it. They are only asking. Somebody has left one corner out.
+
 **We Have It Till Four, It Said Magnolia on the Lid, Nobody Sits There Twice, Nobody Is to Sneeze Before Lisbon, It Goes Back to the Roses, He Will Be a Minute, He Is Looking for a Scarf** (2026-12-25), six cells:
 
 - **We Have It Till Four**: It is very nice in the middle. There is a lawn. Everything going round is somebody's, and if you see yours you just put your hand up. They have only got the middle till four.
