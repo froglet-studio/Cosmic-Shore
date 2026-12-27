@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Ink Had Frozen and She Was Still Doing It Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Ink Had Frozen and She Was Still Doing It
+  Description: There was a lot of shouting in the street, and it was the revolution, and she was thirteen and she could not go out. And so she read her dad's books. And there was one about a man who was doing a sum in the sand, and a soldier came, and he would not stop. And she thought, it must be very good, then. And so she had a go. And her mum and dad did not like it. And they said, girls will go funny if they do that. And they took away her fire. And they took away her clothes at night so that it would be too cold. And they took away her candles. And she waited until they had gone to bed. And she had some more candles. And she got all the blankets, and she got in the middle. And in the morning they came in, and she was asleep on the desk. And the ink had frozen. And there was a sum on her slate and it was all finished. And they said, oh, all right. And she was not allowed to go to the college, and so she sent in her homework and she put a man's name on it. And the teacher said, who is this, he is very good. And he came round. And later there was a big prize for how a plate shakes when you put sand on it, and she won it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c3d6270e58c2c828d1cdeb4520943ce3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4e64805d586cdcd8db14a402cf34e6cb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 67462200
+    RestlessExitVolume: 67459000
+    FrenzyEnterVolume: 67508600
+    FrenzyExitVolume: 67499000

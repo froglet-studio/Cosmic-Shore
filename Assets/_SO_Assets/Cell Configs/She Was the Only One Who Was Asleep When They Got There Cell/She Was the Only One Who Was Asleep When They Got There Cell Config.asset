@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was the Only One Who Was Asleep When They Got There Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was the Only One Who Was Asleep When They Got There
+  Description: He had found her in the street in Rome, and it was raining, and she was very small. And she was a fox terrier, and he made airships. And she did not like it when he went off without her, and so she went. And there was one that was going to go over the North Pole. And it was a hundred metres long, and it was silver, and it had only got sixteen people on it. And there was no room for anything, and there was not anywhere to sit. And they said, no dogs. And he put her in his coat. And she had a red jumper that somebody had knitted. And there was ice on the propellers, and it came off, and it went bang through the side, and they had to stick it up. And they got there and it was half past one in the morning, and it was sunny. And there was nothing there at all. And they all threw their flags out. And one of them had brought a very little one, and one of them had brought a very big one, and they had a row about it. And she was on some cushions. And they were the first ones who had ever been there, that anybody is sure about. And she had been there as well. And when they got to America the president wanted to stroke her.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: ecbc37def528ff5cfa1135133eab301c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0dc2bb533d4ce810f2c725837d640f6d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c379fbf88a4b5283e923f539a7a1db3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 59302200
+    RestlessExitVolume: 59299000
+    FrenzyEnterVolume: 59348600
+    FrenzyExitVolume: 59339000
