@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Signed It Here, and Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Signed It Here, and Here
+  Description: They're as big as a hare on stilts. They've got a nose that goes on for longer than you'd expect and it bends, and huge eyes, and in front of each eye there's a black hole with something like treacle in it. And he comes along the edge of the bush and he stops, and he puts his face down very carefully, and he gets the end of a twig to go in the hole. He doesn't blink. It'd take your eye out. And he goes on to the next one, and there's a black bead on that. It says it's theirs up to here. They've been married for six years. She does it and he goes round after her and does it again on top, so nobody'd know that she was there, he says, but really it's so it's got both of them on. If you frighten them they go off in zigzags, both together, saying zik, dik, and that's all they've ever said, and it's how they were introduced.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 809f5349d4234481e090f4b200f12506, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8d1ad45d77a33bc7747d2c28002083bb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 9747200
+    RestlessExitVolume: 9744000
+    FrenzyEnterVolume: 9798600
+    FrenzyExitVolume: 9789000

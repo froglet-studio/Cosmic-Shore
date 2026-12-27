@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Would Like to Do Another One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Would Like to Do Another One
+  Description: He's about the size of a loaf and he looks like something you'd find behind the sofa, and his nearest relation's an elephant. Nobody's told the elephant. And he gets up on a rock at night and he sings. It starts off as a squeak, like somebody opening a cupboard, and it does that for a bit, and then there's a snort, and then there's a sort of a wail, and it goes on for five minutes, and it gets louder all the way, because that's how you do it, you save the best bit. He's telling them how big he is and how old he is and that he's got a bad shoulder. It's all in there. And they've studied it, and it's got sentences. And everybody who's camping there has got the pillow over their head. He's stopped. It's gone very quiet. He's only turning over the page.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7aad5065b6dda4f73ef3816afb5074a5, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5e71a6f1d121b47c02b286cc802441ef, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 41a61f3ee611d2df78d4399e2488d6f5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 18400
+    FrenzyExit: 17800
+    RestlessEnterVolume: 19704200
+    RestlessExitVolume: 19701000
+    FrenzyEnterVolume: 19755600
+    FrenzyExitVolume: 19746000
