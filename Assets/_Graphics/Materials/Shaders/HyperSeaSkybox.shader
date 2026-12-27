@@ -230,7 +230,7 @@ Shader "CosmicShore/HyperSeaSkybox"
         _StandDirection ("Light Behind Them From", Vector) = (-0.5, 0, 0.85, 0)
         _StandStrength ("Standing Things Strength", Range(0, 3)) = 0
         _StandHeight ("Their Horizon", Range(-1, 1)) = -0.06
-        [IntRange] _StandKind ("0 Tree 1 Palm 2 Cactus 3 Pylon 4 Mill 5 Crane 6 Wheel 7 Stones 8 Ship 9 Dome 10 Dish 11 Balloon", Range(0, 11)) = 0
+        [IntRange] _StandKind ("0 Tree 1 Palm 2 Cactus 3 Pylon 4 Mill 5 Crane 6 Wheel 7 Stones 8 Ship 9 Dome 10 Dish 11 Balloon 12 Head 13 Pagoda 14 Church 15 Lighthouse 16 Rocket 17 Tent 18 Weed 19 Toadstool 20 Fir 21 Oil Pump 22 Long Neck 23 Volcano", Range(0, 23)) = 0
         _StandCount ("Places Round The Sky", Range(2, 40)) = 12
         _StandTall ("How Tall", Range(0.05, 2)) = 0.4
         _StandFar ("Smaller Ones Farther Off", Range(0, 1)) = 1
@@ -2151,7 +2151,7 @@ Shader "CosmicShore/HyperSeaSkybox"
             d = min(d, sqrt(px * px + (py - 0.40) * (py - 0.40)) - 0.022);
             lamp = exp(-sqrt(px * px + (py - 0.43) * (py - 0.43)) / 0.010);
         }
-        else
+        else if (kind < 11.5)
         {
             // A balloon, some way up, lit from inside
             y -= 0.95 * b;
@@ -2168,6 +2168,156 @@ Shader "CosmicShore/HyperSeaSkybox"
             float seam = abs(sin(x / max(wide, 0.02) * gore * 5.0));
             lamp = (d < 0.0 ? (0.10 + 0.55 * exp(-max(q + 0.20, 0.0) / 0.11)) * (0.45 + 0.55 * min(seam * 1.5, 1.0)) : 0.0) + exp(-sqrt(x * x + (y - 0.105) * (y - 0.105)) / 0.012);
             d = min(d, min(max(s - 0.024, abs(y - 0.055) - 0.020), max(abs(s - 0.022) - 0.002, abs(y - 0.095) - 0.024)));
+        }
+        else if (kind < 12.5)
+        {
+            // A great stone head
+            if (a <= 0.5) x = -x;
+            x -= 0.02;
+            d = max(max(-x - 0.13 - 0.04 * y, x - 0.15 + 0.10 * abs(y - 0.62)), max(y - 0.96 - 0.12 * x, 0.18 - y));
+            d = min(d, max(standOval(x + 0.01, y - 0.04, 0.24, 0.24), -y));
+            d = min(d, standLine(x, y, 0.10, 0.80, 0.19, 0.79) - 0.030);
+            d = min(d, min(standLine(x, y, 0.13, 0.74, 0.24, 0.52) - 0.026, standLine(x, y, 0.12, 0.50, 0.22, 0.51) - 0.022));
+            d = min(d, min(standLine(x, y, 0.10, 0.415, 0.19, 0.42) - 0.024, standLine(x, y, 0.06, 0.32, 0.18, 0.31) - 0.040));
+        }
+        else if (kind < 13.5)
+        {
+            // A pagoda, five roofs of it
+            float k = min(max(floor(y / 0.17), 0.0), 4.0);
+            float t = y - k * 0.17;
+            float w = 0.20 - 0.026 * k;
+            float eave = max(s - w * 0.55, 0.0);
+            d = max(s - w * 0.62, max(y - 0.86, -y));
+            if (y < 0.88) d = min(d, max(abs(t - 0.125 - 0.55 * eave * eave / w) - 0.022 * max(1.5 - s / w, 0.25), s - w * 1.28));
+            d = min(d, standLine(x, y, 0.0, 0.84, 0.0, 1.0) - 0.008);
+            if (y < 0.84 && b > 0.25) lamp = exp(-max(max(abs(s - 0.045) / 0.018, abs(t - 0.055) / 0.026) - 1.0, 0.0) * 3.0);
+        }
+        else if (kind < 14.5)
+        {
+            // A church
+            if (a <= 0.5) x = -x;
+            float p = abs(x + 0.20);
+            float n = x - 0.07;
+            d = max(p - 0.075, max(y - 0.56, -y));
+            d = min(d, max((p - 0.088 * (0.98 - y) / 0.42) * 0.95, max(y - 0.98, 0.55 - y)));
+            d = min(d, max(abs(n) - 0.22, max(y - 0.22, -y)));
+            d = min(d, max(max(abs(n) - 0.24 + 0.25 * (y - 0.22), y - 0.36), 0.21 - y));
+            d = min(d, min(standLine(x, y, -0.20, 0.96, -0.20, 1.06), standLine(x, y, -0.225, 1.03, -0.175, 1.03)) - 0.005);
+            float q = abs(n / 0.11 - min(max(floor(n / 0.11 + 0.5), -1.0), 1.0)) * 0.11;
+            if (b > 0.35) lamp = exp(-max(max(q / 0.017, abs(y - 0.12) / 0.045) - 1.0, 0.0) * 3.0);
+        }
+        else if (kind < 15.5)
+        {
+            // A lighthouse on its rock
+            d = max(s - 0.075 + 0.035 * y, max(y - 0.80, -y));
+            d = max(d, 0.004 - abs(abs(y - 0.42) - 0.12));
+            d = min(d, min(max(s - 0.075, abs(y - 0.80) - 0.012), max(s - 0.036, abs(y - 0.86) - 0.055)));
+            d = min(d, max(s - 0.060 * (0.99 - y) / 0.08, max(y - 0.99, 0.91 - y)));
+            d = min(d, standOval(x - 0.05 * (a - 0.5), y, 0.30, 0.10) + 0.012 * sin(x * 40.0 + a * 9.0));
+            float beam = abs(y - 0.86 - (b - 0.5) * 0.16 * s) / (0.012 + 0.10 * s);
+            lamp = exp(-sqrt(x * x + (y - 0.86) * (y - 0.86)) / 0.025) + 0.34 * exp(-beam * beam) * exp(-s * 1.8) * (1.0 - smoothstep(0.45, 0.92, s)) * (x * (a - 0.5) > 0.0 ? 1.0 : 0.25);
+        }
+        else if (kind < 16.5)
+        {
+            // A rocket and its tower
+            float nose = max(y - 0.72, 0.0) / 0.24;
+            d = max(s - 0.060 * sqrt(max(1.0 - nose * nose, 0.0)), max(y - 0.96, 0.07 - y));
+            d = min(d, max(s - 0.060 - 0.55 * max(0.24 - y, 0.0), max(y - 0.24, 0.05 - y)));
+            float n = x - 0.21;
+            float zig = abs(y * 8.0 - floor(y * 8.0) - 0.5) * 0.18 - 0.045;
+            d = min(d, max(min(abs(abs(n) - 0.045), abs(n - zig) * 0.75) - 0.005, max(y - 0.90, -y)));
+            float k = min(max(floor(y / 0.22 + 0.5), 1.0), 3.0) * 0.22;
+            d = min(d, min(standLine(x, y, 0.05, k, 0.17, k) - 0.007, max(abs(x - 0.06) - 0.30, abs(y - 0.02) - 0.022)));
+            lamp = exp(-sqrt(n * n + (y - 0.92) * (y - 0.92)) / 0.012) + 0.7 * exp(-sqrt((s - 0.02) * (s - 0.02) + (y - 0.05) * (y - 0.05)) / 0.030);
+        }
+        else if (kind < 17.5)
+        {
+            // A tent of skins, a fire inside
+            d = max((s - 0.46 * (0.88 - y)) * 0.9, max(y - 0.84, -y));
+            d = min(d, min(standLine(s, y, 0.0, 0.88, 0.10, 1.06), standLine(x, y, 0.02, 0.84, 0.03, 1.10)) - 0.006);
+            float door = max(s - 0.11 * (1.0 - y / 0.42), max(y - 0.42, -y));
+            if (d < 0.0) lamp = 0.10 * exp(-y / 0.45) + 0.12 * exp(-abs(abs(y - 0.50) - 0.06) / 0.008) + 0.85 * exp(-max(door, 0.0) / 0.012);
+        }
+        else if (kind < 18.5)
+        {
+            // Weed, taller than anything
+            float bend = 0.07 * sin(y * 5.0 + a * 6.0) * y;
+            for (float k = -1.0; k < 1.5; k += 1.0)
+            {
+                float px = x - k * 0.13 * (0.5 + 0.5 * y) - bend * (1.0 + 0.4 * k);
+                float f = y * 13.0 + k * 0.4;
+                float t = f - floor(f);
+                float beside = px * (floor(f) - 2.0 * floor(floor(f) / 2.0) > 0.5 ? 1.0 : -1.0);
+                float strand = abs(px) - 0.006;
+                if (beside > 0.0 && beside < 0.11) strand = min(strand, abs(t - 0.30 - 5.0 * beside) / 13.0 * 0.5 - 0.013 * max(1.0 - abs(beside - 0.055) / 0.055, 0.0));
+                d = min(d, max(strand, y - (k < -0.5 ? 0.78 : (k < 0.5 ? 1.0 : 0.62))));
+            }
+        }
+        else if (kind < 19.5)
+        {
+            // Toadstools as tall as trees
+            for (float k = 0.0; k < 2.5; k += 1.0)
+            {
+                float tall = k < 0.5 ? 1.0 : (k < 1.5 ? 0.55 + 0.15 * b : 0.40 + 0.15 * a);
+                float q = (x - (k < 0.5 ? -0.10 + 0.1 * a : (k < 1.5 ? 0.22 : -0.34))) / tall;
+                float r = y / tall;
+                float foot = 1.0 - r;
+                float stem = max(abs(q - 0.05 * sin(r * 3.0 + a * 6.0)) - 0.040 - 0.03 * foot * foot * foot, max(r - 0.80, -r));
+                float cap = max(standOval(q - 0.02, r - 0.70, 0.33, 0.28), 0.70 + 0.35 * (q - 0.02) * (q - 0.02) - r);
+                d = min(d, min(stem, cap) * tall);
+            }
+            float gill = abs(x + 0.08 - 0.1 * a);
+            lamp = 0.5 * exp(-abs(y - 0.69 - 0.3 * gill * gill) / 0.014) * (1.0 - smoothstep(0.20, 0.29, gill));
+        }
+        else if (kind < 20.5)
+        {
+            // A fir
+            float t = y * 6.0 * (1.25 - 0.25 * y);
+            float w = 0.27 * (1.0 - y) * (0.72 + 0.42 * (1.0 - t + floor(t))) + 0.004 + 0.012 * sin(y * 60.0 + a * 20.0);
+            d = min(max((s - w) * 0.85, max(y - 1.0, 0.08 - y)), max(s - 0.022, abs(y - 0.05) - 0.05));
+        }
+        else if (kind < 21.5)
+        {
+            // A pump that nods over an oil well
+            if (a <= 0.5) x = -x;
+            float t = (b - 0.5) * 0.5;
+            float px = x * cos(t) + (y - 0.70) * sin(t);
+            float py = (y - 0.70) * cos(t) - x * sin(t);
+            d = standLine(px, py, -0.36, 0.0, 0.36, 0.0) - 0.024;
+            d = min(d, max(abs(sqrt((px - 0.02) * (px - 0.02) + py * py) - 0.40) - 0.030, max(0.30 - px, abs(py) - 0.16)));
+            d = min(d, min(standLine(x, y, 0.0, 0.70, -0.14, 0.0), standLine(x, y, 0.0, 0.70, 0.12, 0.0)) - 0.014);
+            d = min(d, standLine(x, y, 0.43, 0.60 + 0.4 * sin(t), 0.43, 0.0) - 0.005);
+            d = min(d, standLine(x, y, -0.34 * cos(t), 0.70 - 0.34 * sin(t), -0.30, 0.20) - 0.009);
+            d = min(d, min(sqrt((x + 0.33) * (x + 0.33) + (y - 0.17) * (y - 0.17)) - 0.085, max(abs(x + 0.06) - 0.42, abs(y - 0.02) - 0.022)));
+            lamp = exp(-sqrt(x * x + (y - 0.76) * (y - 0.76)) / 0.012);
+        }
+        else if (kind < 22.5)
+        {
+            // Something with a very long neck
+            if (a <= 0.5) x = -x;
+            float t = saturate((x - 0.14) / 0.36);
+            float lean = 3.6 * t * (1.0 - t);
+            d = min(standOval(x + 0.02, y - 0.40, 0.25, 0.145), standOval(x - 0.53, y - 0.835 - 0.08 * b, 0.062, 0.030));
+            if (x > 0.10 && x < 0.50) d = min(d, abs(y - 0.44 - (0.40 + 0.08 * b) * t * t * (3.0 - 2.0 * t)) / sqrt(1.0 + lean * lean) - 0.060 + 0.034 * t);
+            float back = saturate((-x - 0.16) / 0.50);
+            if (x < -0.12 && x > -0.66) d = min(d, abs(y - 0.40 + 0.24 * back * (1.6 - back)) - 0.075 * pow(max(1.0 - back, 1e-6), 1.5) - 0.004);
+            d = min(d, min(standLine(x, y, -0.15, 0.36, -0.17, 0.0), standLine(x, y, 0.13, 0.36, 0.15, 0.0)) - 0.034);
+            d = min(d, min(standLine(x, y, -0.09, 0.32, -0.06, 0.0), standLine(x, y, 0.08, 0.32, 0.04, 0.0)) - 0.028);
+        }
+        else
+        {
+            // A mountain that is awake
+            float over = max(y - 0.62, 0.0);
+            d = max((s - 0.09 - 0.62 * pow(max(1.0 - y / 0.62, 1e-6), 1.7)) * 0.7, max(y - 0.62 + 0.03 * cos(x * 40.0 + a * 9.0), -y)) + 0.006 * sin(x * 50.0 + a * 30.0) * sin(y * 40.0);
+            lamp = 0.8 * exp(-sqrt(x * x / 6.25 + (y - 0.62) * (y - 0.62)) / 0.022);
+            if (y < 0.60) lamp += 0.8 * exp(-abs(x - 0.05 * sin(y * 14.0 + a * 9.0) - (a - 0.5) * 0.5 * (0.62 - y)) / 0.007) * exp(-(0.60 - y) * 3.0);
+            else
+            {
+                float px = x - 0.12 * over * (1.0 + b);
+                float across = px / (0.05 + 0.42 * over);
+                float cloud = valueNoise(float3(px * 9.0, y * 9.0, 7.0 * a)) * 0.6 + valueNoise(float3(px * 24.0, y * 24.0, 9.0 * b)) * 0.4;
+                lamp += 0.65 * exp(-across * across) * smoothstep(0.30, 0.62, cloud) * exp(-over * 3.4);
+            }
         }
         return float3(d, lamp, 0.0);
     }
