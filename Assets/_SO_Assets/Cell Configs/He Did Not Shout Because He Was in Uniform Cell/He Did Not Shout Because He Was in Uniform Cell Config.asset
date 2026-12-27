@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Not Shout Because He Was in Uniform Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Not Shout Because He Was in Uniform
+  Description: There were twenty five and they were all made out of one spoon. And it ran out. So the last one has only got one leg. And he stood on it as well as they did on two. And there was a paper lady at a paper castle, and she was a dancer, and she had one leg up so high that he could not see it. So he thought that she had just got one too! And he fell out of the window. And it rained, and some boys made him a boat, and he went down the drain. And there was a rat who wanted to see his passport. And it was dark, and then he was in a fish. And he was still standing up straight. And then somebody cut it open, and it was the same kitchen! And there she was. And you think that it is going to be all right. And a boy put him in the stove. And the wind blew her in as well. And in the morning there was a little tin heart. And he never said anything. He could have shouted when they were looking for him, they nearly trod on him. And he thought that it would not be proper. My mum says that she knows some people like that. And she looked at my grandad. And he was looking out of the window.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 010289aec11144930fc78931a39a0fca, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7cb950d3d842a86a876b7f89355e6f85, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: d556a0fbedfd364c8faa86e7f24647aa, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0e0bd020cf31c209ee6f5ef93fed3858, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 03dad235c38ae7973f9caa7ae5940253, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 15272200
+    RestlessExitVolume: 15269000
+    FrenzyEnterVolume: 15319600
+    FrenzyExitVolume: 15310000
