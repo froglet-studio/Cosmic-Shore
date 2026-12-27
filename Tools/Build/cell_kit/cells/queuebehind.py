@@ -257,11 +257,11 @@ SHOTS = {
     "legs": look(at(4.2, 1000, -230)[0], at(4.9, 760, -50)[0], 94, -Y),
     "ladder": look(at(-0.62, 960, 170)[0], at(-0.20, 790, 330)[0], 92),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Ripples", "cytoplasm": ("Drop", "layers"), "sky": "River"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Ripples", "cytoplasm": ("Boat", "layers"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Lotus", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "SeaPen", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},
-    {"species": "GiantKelp", "element": "Space", "count": 3, "cap": 6, "sites": W.LEDGE, "scale": 0.3},
+    {"species": "GiantKelp", "element": "Space", "count": 3, "cap": 6, "sites": W.LEDGE, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
     ("Swallow", "Space", 5), ("Dragonfly", "Time", 4), ("Firefly", "Charge", 4), ("Ray", "Mass", 3))]

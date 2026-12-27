@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: What Time Is It at Home Cell Config
+  m_EditorClassIdentifier:
+  CellName: What Time Is It at Home
+  Description: You can tell how far up you are, because you can look at the stars. Nobody could tell how far round. So ships ran into things. Four of them ran into the same island on the same night, and it was foggy, and two thousand sailors were drowned, and the government said that it would give a great deal of money to anybody who could think of something. Most of it was silly. Somebody wanted to use a barking dog. But if you knew what time it was at home, then you could look at the sun, and do a sum. You only needed a clock that would keep time on a ship, and there was not one. A carpenter made it. It took him forty years, and he made one as big as a dog kennel, and another, and another, and then he made one like a big pocket watch, and that was the one. It lost five seconds going to Jamaica. They were not at all nice about the money.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 256565b3a3f236417c52530d5ae1091a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 86a26791e49d1c937538bd386b5e45c7, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2cb329984fffe5868a4082eee5114146, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c2c4cc85bc7bd9e279c6afd6b619e4d8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 16452200
+    RestlessExitVolume: 16449000
+    FrenzyEnterVolume: 16498600
+    FrenzyExitVolume: 16489000

@@ -186,12 +186,12 @@ SHOTS = {
     "below": shot(3, 118, 660, 700, 0.6, 104),
     "early": shot(0, 460, 760, 770, 2.0, 76),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Clocks", "membrane": "Cuckooclock", "cytoplasm": ("Waiting", "funnel"), "sky": "Attic"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "Lithops", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},
     {"species": "RockJasmine", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 1.2},
-    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
     ("Scarab", "Mass", 5), ("Fennec", "Charge", 4), ("Jerboa", "Time", 5), ("Silkmoth", "Space", 4))]

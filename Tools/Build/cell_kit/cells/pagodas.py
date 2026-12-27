@@ -316,12 +316,12 @@ SHOTS = {
     "tower": tower_shot(3, 420, 760, 740),
     "well": {**tower_shot(0, 6, 930, 500, 96), "up": W.tangent_pair(SPOTS[0])[1].tolist()},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Dragons", "membrane": "Dragonhoard", "cytoplasm": ("Petal", "streams"), "sky": "Pagodas"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},
     {"species": "RockJasmine", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 1.2},
-    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Radiolarian", "element": "Space", "count": 3, "cap": 5, "sites": W.BASKET, "scale": 0.35},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (

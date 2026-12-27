@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Measured That on the Way In Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Measured That on the Way In
+  Description: The gap's got to be about eight inches. The goshawk's a yard and a bit across. It's doing forty miles an hour, in a wood, after a pigeon, and what it does is go sideways. It puts one wing at the sky and one at the ground and it's through, and then it's flat again, and it's all taken about as long as saying the word pigeon. They've got a special eyebrow for it. It keeps the twigs out and it makes them look as if you've parked across their drive. The eyes go orange, and then red as it gets older and crosser. The pigeon went round. It took the long way, by the path, and it's going to be so surprised.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 896f3a11ba7b8757042d2efbe864881e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5db451093bcbab3162bd4c03c165211f, type: 3}
+  Sky: {fileID: 2100000, guid: e5a0455b67a4931d025b0b45690a5dd8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1aa0f7cb1e75d36f73051f31a20f6e92, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0a8e2c78d43a33bf0e2f288be4efc731, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13600
+    RestlessExit: 13400
+    FrenzyEnter: 24500
+    FrenzyExit: 23900
+    RestlessEnterVolume: 19461200
+    RestlessExitVolume: 19458000
+    FrenzyEnterVolume: 19510600
+    FrenzyExitVolume: 19501000

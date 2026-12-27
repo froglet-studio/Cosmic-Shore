@@ -17,7 +17,7 @@ KEY = "longlegs"
 SEED = 85
 NAME = "Long Legs"
 DESCRIPTION = "A flock is asleep on one leg, all the way round the core. Slalom the tall legs under a roof of feathers, climb a neck, and burst out over a hundred folded wings."
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Splash", "membrane": "Flamingos", "cytoplasm": ("Krill", "even"), "sky": "Rushes"}
 ORIGIN = {
     "maker": "a living flock that takes the core for a lake and comes down to it at night",
     "today": "birds pass through (Swift, Toucan, Barn Owl); none ever lands",
@@ -219,7 +219,7 @@ FLORA = [
     {"species": "Horsetail", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.6},
     {"species": "Clover", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.6},
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.5},
-    {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 0.5},
+    {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 0.6},
     {"species": "Snowflake", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (

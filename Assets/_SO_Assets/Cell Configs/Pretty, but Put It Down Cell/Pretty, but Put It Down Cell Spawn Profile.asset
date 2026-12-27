@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Pretty, but Put It Down Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: f334b9fb2b4f99da5692dbbcbd62c9c2, type: 2}
+  - {fileID: 11400000, guid: 985d12361f36265c3d25bd71ba8ba167, type: 2}
+  - {fileID: 11400000, guid: 19101737277e376bb022bd6c55071257, type: 2}
+  - {fileID: 11400000, guid: f914202a4105609fa1970efcbb674c52, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: f455184ff95da48e4aabcb69149cb403, type: 2}
+  - {fileID: 11400000, guid: b90bc3d2fd9d5181e94dd37130860244, type: 2}
+  - {fileID: 11400000, guid: a1850f4c8bae962eca4925c48f7fdc82, type: 2}
+  - {fileID: 11400000, guid: 4be0096d7a850f7fd30d868a709a6503, type: 2}

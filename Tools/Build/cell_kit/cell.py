@@ -38,6 +38,7 @@ branches never conflict. `list` offers every waiting cell everywhere a cell can 
 from __future__ import annotations
 
 import contextlib
+import functools
 import glob
 import hashlib
 import importlib.util
@@ -75,6 +76,7 @@ WHOLE = 11000                    # PrismLayDecimation.HeaviestWorld over the voy
 HEARTS = 2                       # colliders a lifeform's heart always keeps on
 ORIGIN = ("maker", "today", "needs")   # what made the subject; what the game does of that now; what it lacks
 SMALL = 0.02                     # the teams' volumes agree to this share
+LONGEST_NAME = 58
 
 
 def guid(key, name):
@@ -190,6 +192,47 @@ def turn_note(w):
     return f"  NOTE shared out between all three teams: {', '.join(parts)}. Unless that is the point, give each one team (detail.paint)\n" if parts else ""
 
 
+MOST_PALE = 0.5       # past this share of a world's surface in neutral prisms, the game shows one dark blue world
+
+
+def pale_note(w):
+    """Core, motes and plankton are pale blue in the game whatever a cell does. When most of the world is neutral too, little else is seen: over
+    150 flights the median cell was 70% blue by what was lit, and the worlds that were mostly neutral were the bluest. The parts named hold most of it."""
+    s = np.sort(np.array(w.s), axis=1)
+    area, pale = s[:, 1] * s[:, 2], np.array(w.dom) == W.BLUE
+    share = area[pale].sum() / area.sum()
+    if share <= MOST_PALE:
+        return ""
+    held = {}
+    for tag, x in zip(np.array(w.tag, dtype=object)[pale], area[pale]):
+        held[tag] = held.get(tag, 0) + x
+    top = ", ".join(str(t) for t, _x in sorted(held.items(), key=lambda q: -q[1])[:3] if t)
+    return f"  NOTE {share:.0%} of the surface is neutral ({top}): in the game this will be one dark blue world. Give the largest a team\n"
+
+
+STUNTED = 4                                   # a plant that has no more prisms than this when it stops
+# FloraElementalForm.ReachScale over the reach L.plant draws with (alpine_flora_preview.REACH, which is older): how long a plant's
+# steps really are in the game. A Mass plant's are about half what the pictures show.
+STEP = {"Time": 1.0444, "Charge": 1.0444, "Mass": 0.6684 / 1.2786, "Space": 1.3464 / 1.35}
+
+
+def stunted(m):
+    """Plants sized so small that they stop at a prism or two. PhyllotacticFlora will not lay a prism within 1.5 u of another
+    (Claim), and that 1.5 does not shrink with the plant: once a step is shorter, the next one is always refused. A small plant
+    that only ends up with fewer prisms than a large one is no fault: flown for 200 s, those had filled out."""
+    out = []
+    for f in m.FLORA:
+        scale = f.get("scale", 1.0)
+        if scale >= 1 or L.figure_table(f["species"]):
+            continue
+        count = lambda at: len(L.plant(f["species"], f["element"], scale=at * STEP[f["element"]]).pos)
+        n = count(scale)
+        if n <= STUNTED < count(1.0):
+            enough = next(at / 20 for at in range(int(scale * 20) + 1, 21) if count(at / 20) > STUNTED)
+            out.append(f"{f['species']} {f['element']} at scale {scale} stops at {n} prisms: give it {enough} or more")
+    return out
+
+
 def problems(m, w, flora, fauna, Lad):
     out = []
     if len(w.clips()):
@@ -232,6 +275,8 @@ def problems(m, w, flora, fauna, Lad):
         out.append("the volume ladder is out of order")
     if ":" in m.DESCRIPTION or "\n" in m.DESCRIPTION:
         out.append("DESCRIPTION holds a colon or a line break, which breaks its asset")
+    if len(m.NAME) > LONGEST_NAME:
+        out.append(f"NAME is {len(m.NAME)} characters, over {LONGEST_NAME}: the Toy Box looks up no name over 60, and a path that holds it twice nears what Windows allows")
     return out
 
 
@@ -403,9 +448,12 @@ def run(m, check):
             print("  waiting to be listed (cell.py list)")
         else:
             bad += [f"{s} does not list the cell, and it has no marker in {waiting.FOLDER} (cell.py write {m.KEY})" for s in unlisted(m)]
+        print("".join(f"  NOTE {b}\n" for b in stunted(m)), end="")       # cells from before this was known still pass
+    else:
+        bad += stunted(m)
     for b in bad:
         print("  FAIL " + b)
-    print(crush_note(w) + turn_note(w), end="")
+    print(crush_note(w) + turn_note(w) + pale_note(w), end="")
     if len(w.c) > WHOLE:
         print(f"  NOTE over {WHOLE:,} prisms, so a voyage and the mode preview lay only some of them "
               "(PrismLayDecimation.StrideFor). Look at it thinned before shipping it.")
@@ -535,18 +583,31 @@ def atlas(keys):
     return 0
 
 
+@functools.lru_cache(maxsize=1)
+def trunk_base():
+    """Where this branch left bleeding-edge as last fetched."""
+    return subprocess.run(("git", "merge-base", "HEAD", "origin/bleeding-edge"), cwd=REPO, capture_output=True, text=True).stdout.strip()
+
+
+@functools.lru_cache(maxsize=1)
+def trunk_names():
+    """Every NAME line on bleeding-edge as last fetched, read once for a whole run: it takes git most of a second."""
+    return subprocess.run(("git", "grep", "-E", "^NAME = ", "origin/bleeding-edge", "--", "Tools/Build/cell_kit/cells"),
+                          cwd=REPO, capture_output=True, text=True).stdout.splitlines()
+
+
 def taken(m):
     """Why this cell's KEY or NAME cannot be used: bleeding-edge has it for another cell. Reads the trunk as last fetched."""
     def git(*args):
         return subprocess.run(("git", *args), cwd=REPO, capture_output=True, text=True).stdout
     here, trunk = "Tools/Build/cell_kit/cells", "origin/bleeding-edge"
     path = f"{here}/{m.KEY}.py"
-    base = git("merge-base", "HEAD", trunk).strip()
+    base = trunk_base()
     theirs = git("rev-parse", "-q", "--verify", f"{trunk}:{path}")
     ours = git("hash-object", path)                      # the same file: a merge of the trunk that is not committed yet
     if theirs and base and theirs != ours and not git("ls-tree", base, path):
         return f"bleeding-edge has a cell with the KEY {m.KEY} that this branch has not merged"
-    for line in git("grep", "-E", "^NAME = ", trunk, "--", here).splitlines():
+    for line in trunk_names():
         _ref, other, text = line.split(":", 2)
         name = text.split("=", 1)[1].strip()[1:-1]
         if other == path and name != m.NAME and not os.environ.get("CELL_RENAME"):
@@ -646,7 +707,7 @@ def main(argv):
         w, _fit = build(m)
         if w.refused:
             print(refusals(w))
-        print(crush_note(w) + turn_note(w), end="")
+        print(crush_note(w) + turn_note(w) + pale_note(w), end="")
         only = argv[2].split(",") if len(argv) > 2 else None
         paths, grown = look.shoot(w, m.SHOTS, out, m.KEY, m.FLORA, m.FAUNA, only=only, colonies=giants(m), parts=cell_parts.chosen(m), game=argv[0] == "look")
         print(grown)
@@ -674,6 +735,8 @@ def main(argv):
         print("\n".join("  FAIL " + b for b in bad) or "  OK")
         if bad:
             return 1
+    if not check and keys and (note := cell_parts.crowded(keys)):
+        print("\nBackdrops many cells share already (advice)\n" + "\n".join(note))
     print(f"\n{'OK' if all(ok) else 'FAIL'} - {sum(ok)} of {len(ok)} cells passed")
     return 0 if all(ok) else 1
 

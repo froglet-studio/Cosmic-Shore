@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Made No Difference Which Way They Went Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Made No Difference Which Way They Went
+  Description: Everybody knew that there was something that light went along in. It stood to reason. Waves go in the sea. And if we are going round the sun at such a rate then there must be a wind of it in your face, and you ought to be able to tell. So there were two men in a cellar, and they had a great flat stone floating in a bath of mercury, so that it would not shake, and they turned it round very slowly and walked along beside it with an eye to a hole. They had cut some light in half. One half went up and back. The other half went across and back. It is harder to swim up a river and back than it is over and back, you can try it. So one of them would be late. They walked round and round. They did it at noon and at six o'clock. And the two halves came home at the same time, every time, whatever they did. They were most upset. It was the best thing that ever did not happen to anybody. There is not any wind. There is nothing there for it to go in, and it goes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8e1d6026a65968a2a0ff2d325361d54a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c2cfc5f19116140e45a88eea2fc76ffd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 708db6fcbcd45e5d90e569243d768058, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 23422200
+    RestlessExitVolume: 23419000
+    FrenzyEnterVolume: 23469600
+    FrenzyExitVolume: 23460000

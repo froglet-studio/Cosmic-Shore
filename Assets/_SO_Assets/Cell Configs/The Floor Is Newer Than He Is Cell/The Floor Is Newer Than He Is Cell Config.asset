@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Floor Is Newer Than He Is Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Floor Is Newer Than He Is
+  Description: The roof went hard first. That is how you get one. The river goes on underneath with a lid on, and it stays hot, and it can go for forty miles like that and come out at the sea. The core is a ball. A bit of the roof fell in up the hill, and it has been rolling along down here ever since, and it gets a new coat on at every bend. The hole is where the piece came out. There is sky in it, and a tree has put its roots down through to see if there is any water, and has thought again. The man on the ledge has come to take its temperature, and he has done that. He is thirty four. The floor he is standing on is from Monday. It is a good floor, but he has noticed that he is getting shorter. That will be his boots. There is a cricket on the wall who has never seen anything in his life, and is not going to start now.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e643d35ee7a4d05f363910b13846ae81, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e3e98c141e87c2765ed459d3c9c0c178, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a535a562cc9c1852296d1c7bb2b3061b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 13700
+    FrenzyExit: 13100
+    RestlessEnterVolume: 165184200
+    RestlessExitVolume: 165181000
+    FrenzyEnterVolume: 165240600
+    FrenzyExitVolume: 165231000

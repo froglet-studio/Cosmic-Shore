@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Can Have That Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Can Have That
+  Description: Somebody grabbed it. It was only sitting on the wall. So it's left them the tail, it just undid it, there's a place where it comes off, and it's gone round the corner without looking back. And the tail's still at it. It's jumping about on its own like a fish, it flips right over, it goes on for half an hour, and whoever it was is standing there looking at that. That's the idea. It's got its supper for a month in there, it keeps all its fat in it, so it isn't nothing. It'll grow another. It's never quite as good, it's got no bones in and the pattern's wrong. Sometimes it goes back later, when everybody's gone home, and has a look about, and if it's there it eats it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13cfb85cb2b77346275296b9ab865b00, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 15cc6c37fe633ec8f810f625c2b094cc, type: 3}
+  Sky: {fileID: 2100000, guid: 985f9f60d1838fb028c2e2f40bb9d1a8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9470fb01ced6e4659ae88aa35927f293, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5e83cb4e1fc514b49607d0d43969e465, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 32205200
+    RestlessExitVolume: 32202000
+    FrenzyEnterVolume: 32255600
+    FrenzyExitVolume: 32246000

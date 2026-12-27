@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Then It Struck One Cell Config
+  m_EditorClassIdentifier:
+  CellName: Then It Struck One
+  Description: It's dark in the hall. There's a mouse on the clock. It's come up inside, up the string that the weights are on, there's a hole by the seven where somebody's finger goes, and now it's out on the front, on the big hand, holding on. It wanted to see. You can see all the way along the hall from here, there's a coat, there's a crumb under the table by the leg. The hand goes round so slowly that you'd say it didn't. It was going up when it got on. It's nearly at the top. The mouse has got its tail round the six, or it had, and behind its feet there's something winding itself up, it goes whirr, very quietly, like somebody breathing in. There's a cathedral with a door cut for the cat, for this. It got through eighteen of them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 959a002d804103ab9414bd87f39a1b4e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd26432521af33cf4e44fa72365bcc64, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d020cfa5765b2e1d4427ff50596a551d, type: 3}
+  Sky: {fileID: 2100000, guid: 942e2b3f19cf8730425fe1a773162465, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ac7414ad4eaccc193974a09c155688ab, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3e2adf413ccb5c4ae2d333be4d36a6d0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 18007200
+    RestlessExitVolume: 18004000
+    FrenzyEnterVolume: 18057600
+    FrenzyExitVolume: 18048000

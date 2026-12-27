@@ -195,12 +195,12 @@ SHOTS = {
     "bee": eye(UP * 960 + FRONT * 560 - SIDE * 200, UP * 760 + FRONT * 200 + SIDE * 200, 100),
     "arm": eye(-FRONT * 860 - UP * 260 - SIDE * 640, -UP * 380, 104),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Spore", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Beehivecut", "cytoplasm": ("Spore", "even"), "sky": "Colony"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Saxifrage", "element": "Time", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.8},
-    {"species": "Radiolarian", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
+    {"species": "Radiolarian", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.45},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Spore", "Time"), ("Glasscud", "Space"), ("Wisp", "Mass"), ("Firefly", "Charge"))]

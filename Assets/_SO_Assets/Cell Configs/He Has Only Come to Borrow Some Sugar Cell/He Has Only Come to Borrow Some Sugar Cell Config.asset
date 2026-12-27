@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Only Come to Borrow Some Sugar Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Only Come to Borrow Some Sugar
+  Description: There was a knock, and it was quite a small knock, because he used one claw. The core is the dragon. He has got a cup. He lives at the top of the hill, and he has lived there for six hundred years, and nobody has ever once been up to say hello. He has seen how it is done. He watched the people at number three. You go to the door, and you hold out a cup, and they say come in, and then you are friends. He has practised it all the way down. He has tried to make himself look small. He has stood on her begonias, and he knows, and he does not know how to bring it up. Mrs Abernathy has come to the door with the poker. She is eighty-one. She has looked at the claws, and the teeth, and the hedge, which is on fire. Then she looked at the cup. It is the wrong way up. She has put down the poker. She has said that he had better wipe his feet, dear, all of them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d380962abed5baf262560dc08f0686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7994380b3040f2bab46444329e6e2f47, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 362aed26c72ece3b362b682ad8cfaa16, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 26842200
+    RestlessExitVolume: 26839000
+    FrenzyEnterVolume: 26897600
+    FrenzyExitVolume: 26888000

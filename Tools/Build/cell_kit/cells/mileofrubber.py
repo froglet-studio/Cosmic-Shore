@@ -120,7 +120,7 @@ SHOTS = {
     "ends": eye(DOOR * 900 + S * 420 - UP * 200, DOOR * 420 - S * 200, 104),
     "back": eye(-DOOR * 1120 + S * 500, UP * 0, 110),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Shoal", "cytoplasm": ("Burr", "streams"), "sky": "Tissue"}
+PARTS = {"nucleus": "Reels", "membrane": "Workbasket", "cytoplasm": ("Burr", "streams"), "sky": "Veil"}
 FLORA = [
     {"species": "Thistle", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "LeafSpray", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

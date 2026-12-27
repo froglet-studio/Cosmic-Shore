@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got a Fly in It and It Is Meant To Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got a Fly in It and It Is Meant To
+  Description: It has got a handle on the end, and you turn it round, and it goes round and round in there, and it is a wheel. And the wheel is the bow. It never gets to the end, so it never stops. It is just one long note, like a bee in a jar. And there is a little box on the front with keys on, and you push them in, and they poke the strings. That is the tune. And underneath there is always the same note, all the way through, whatever you do. And there is one string that has got a loose bit on it, and it is called the dog. If you give the handle a little jerk then the dog barks. So you do the tune with one hand, and you do the dog with the other one. It was in church to begin with, and it needed two monks. And then everybody had one, and the king had one, and then it was only for people who were asking for money. It is the same one. It did not do anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1fa9418fda2861933e7c473de0e4c6dc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 256565b3a3f236417c52530d5ae1091a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 824d910d5d1dacf4a71a298e04cc8c81, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bab59cc6c9f1e6600d1328e197220175, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 02712618586930dba1627ae6f0ae3096, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 7300
+    FrenzyExit: 6700
+    RestlessEnterVolume: 38874200
+    RestlessExitVolume: 38871000
+    FrenzyEnterVolume: 38920600
+    FrenzyExitVolume: 38911000

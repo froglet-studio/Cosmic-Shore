@@ -228,7 +228,7 @@ SHOTS = {
     "garden": look(at(1.95, lane(4), 190)[0], at(2.75, lane(1), 60)[0], 86, at(2.3, 0)[1]),
     "stripes": look(at(3.75, 150, 170)[0], at(4.5, -40, 90)[0], 90, at(4.0, 0)[1]),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Wicker", "cytoplasm": ("Pappus", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Pinwheels", "cytoplasm": ("Pappus", "streams"), "sky": "Pencil"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.35},
     {"species": "Foxglove", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

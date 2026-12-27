@@ -164,7 +164,7 @@ SHOTS = {
     "muscle": eye([1000, -330, 420], [640, 0, 20], 100),
     "under": eye([-420, -820, 640], [120, 0, 0], 106),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Foam", "cytoplasm": ("Spore", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Bud", "membrane": "Lightning", "cytoplasm": ("Spore", "streams"), "sky": "Aurora"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Banksia", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

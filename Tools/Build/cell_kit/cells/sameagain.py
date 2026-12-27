@@ -212,7 +212,7 @@ SHOTS = {
     "flake": by(2, 130, -380, 340, 320),
     "dragon": by(3, 60, 420, 330, 310),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Tumblers", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "Parting"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},

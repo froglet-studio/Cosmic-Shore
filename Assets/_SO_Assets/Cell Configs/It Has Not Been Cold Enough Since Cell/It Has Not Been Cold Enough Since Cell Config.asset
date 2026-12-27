@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Not Been Cold Enough Since Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Not Been Cold Enough Since
+  Description: It is two hundred kilometres and it has to be all in one day, and it only happens when the ice is as thick as a hand is long, right the way round. That was a long time ago now. They have had their skates by the door ever since. You start at half past five in the dark with a lamp on your head. There are carpets under the bridges where the ice is bad, and you have to get out and run, on your skates. There is pea soup. Skate in behind somebody big, go under every bridge, and get your card stamped.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 32fee3a6848bba047ef0aebab580ad0b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e156e3691224213c729889e78392ce22, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 311e4b0b96e668cbf249e346d12988d5, type: 3}
+  Sky: {fileID: 2100000, guid: c2b794ecd472d7b847f2a40c71dcc8d4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f43de317bae284f1ceeab42fdffd6f1f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2b62274d3a7407604a04c79e3eea77c6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 59361200
+    RestlessExitVolume: 59358000
+    FrenzyEnterVolume: 59408600
+    FrenzyExitVolume: 59399000

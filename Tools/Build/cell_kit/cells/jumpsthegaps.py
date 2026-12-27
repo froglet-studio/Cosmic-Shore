@@ -124,12 +124,12 @@ SHOTS = {
     "sleeve": eye(-A * 160 + V * 900, -A * 640, 96),
     "over": eye(-V * 1000 + A * 420, A * 40, 104),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Strata", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Telephones", "membrane": "Neurons", "cytoplasm": ("Solution", "streams"), "sky": "Colony"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Bamboo", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.3},
     {"species": "Aurora", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.2},
-    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Squid", "Mass"), ("Kangaroo", "Space"), ("Squirrel", "Time"), ("Eel", "Charge"))]

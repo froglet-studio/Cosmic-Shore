@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Would Not Look Up From Her Knitting Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Would Not Look Up From Her Knitting
+  Description: He liked her, and every time that he went round she was knitting. She would not even look up. So he thought, right. And he made a machine to do it, so that she would have some time. He gave it a needle for every single stitch, all in a row, with a little hook on, and it did the whole row in one go, clunk. It took him years. It did stockings. And he showed it to the Queen, and she said, what about all the people who knit. She would not let him have the piece of paper for it. And that was that. I do not know what happened about the lady. I expect that she was still knitting. It goes round now, they have got them in a circle, and it does a sock with no beginning.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a509a7656b161bf6391c3251ebef5ca5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 33b0eeeaa8c636fdc14ca6f09c397471, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e5dbb2d6b7182b633ca4ac94795bc3b4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cf2e438add41eb20e336144585e8f3e5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 34687200
+    RestlessExitVolume: 34684000
+    FrenzyEnterVolume: 34734600
+    FrenzyExitVolume: 34725000

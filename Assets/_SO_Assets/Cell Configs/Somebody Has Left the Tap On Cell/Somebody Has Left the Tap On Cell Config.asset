@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Left the Tap On Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Left the Tap On
+  Description: Last week it was lions. Then they shut all the little doors and opened a big one, and it filled up like a bath in the time it takes to eat a pie, and they brought in the ships. They have flat bottoms because it only comes up to your middle. One side has to be the ones who lost last time, and they have been told that they are losing again, and they have started to wonder about it. Everybody has got a cushion. There is an enormous cloth pulled over the top by a thousand sailors to keep the sun off. In the best seat somebody is eating grapes and looking at something else. Fly round the water between the ships, up over the rows and rows of people, and out under the edge of the cloth
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8217b68baaa323948808cc8ed58b665e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9bd6176d960952abeb51fe09a0125bb2, type: 3}
+  Sky: {fileID: 2100000, guid: d7556f3589c5dce61d74ad50eb24e40d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: be5df0081080093552f7947c6b17262d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d8c379fb8f176dc13f3f159cadc7a6a9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13000
+    RestlessExit: 12800
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 47111200
+    RestlessExitVolume: 47108000
+    FrenzyEnterVolume: 47157600
+    FrenzyExitVolume: 47148000

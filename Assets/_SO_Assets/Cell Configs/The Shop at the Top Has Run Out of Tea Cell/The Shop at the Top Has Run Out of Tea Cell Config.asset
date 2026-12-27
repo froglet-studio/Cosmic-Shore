@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Shop at the Top Has Run Out of Tea Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Shop at the Top Has Run Out of Tea
+  Description: A mountain in the dark with five thousand steps up it, and a string of lights going all the way to the top. Everybody is going up. There are grandmothers going up with no shoes on, and somebody is being carried. You have to be there before the sun is. When it comes the mountain has a shadow, and the shadow is a perfect triangle, whatever shape the mountain is, and nobody has ever explained that to anyone's grandmother. There is a bell. You ring it once for every time that you have been.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f1b17c4e2ad0b3ab0687fc710090ac97, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 087e5b3e5d1ec82c748b4601ca622117, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 94128a44bb90f05ba0936616f273f064, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 37613200
+    RestlessExitVolume: 37610000
+    FrenzyEnterVolume: 37660600
+    FrenzyExitVolume: 37651000

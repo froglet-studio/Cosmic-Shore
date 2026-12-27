@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Whole House Went Round after the Sun Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Whole House Went Round after the Sun
+  Description: He was an engineer, and he worked with ships and trains, and he wanted his mother to have the sun in her room. So he built a house that turned. It had two floors and an L shape and a tower in the middle like a lighthouse, with a spiral stair in it, and the whole thing stood on fifteen pairs of wheels, on three round rails, with two little engines. It weighed fifteen hundred tons. There were three buttons in the hall. One was for forwards, one was for backwards, and one was for stop. It took nine hours and twenty minutes to go right round, and you could not feel it. You sat down to lunch looking at the hills, and by the time there was coffee you were looking at the town. The garden kept still. People coming up the road would go to where the front door had been. He called it the sunflower. It has not moved for some years now, because the hill has slipped a little, and one of the rails is not flat, and it is waiting for somebody to come and see to it. The sunflowers round it still turn, but they stop doing that too when they are grown up. The core is the sun. The house has been looking at it all day.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dc80b20fbd4f09adf84d2d27172dc6c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 02dc589ea55bc22b425c25b848de89b4, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0b4fed9e988d2f97c99c4fe74edc59a7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d07b6969ac380c137dc87e771d935a63, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 27000
+    FrenzyExit: 26400
+    RestlessEnterVolume: 58470200
+    RestlessExitVolume: 58467000
+    FrenzyEnterVolume: 58523600
+    FrenzyExitVolume: 58514000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Half a Cat Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Half a Cat
+  Description: He was driving home from the pub, in the fog, along the top of a hill, and there is a very big drop on one side. And he could not see the road. He could not see his own bonnet. And there in front of him were two little green lights. It was a cat, on a fence, and it was looking at him. So he knew where the fence was, and he did not go over it. And he went home and he thought, there ought to be one of those every few yards. So he made them. It is two bits of glass, in a rubber shoe, in an iron box, and it lives in the middle of the road. It has not got a light in. It is only giving you your own one back. And when a lorry goes over it then it blinks. It goes down in the shoe, and there is a bit of rain kept at the bottom, and the rubber wipes its eyes for it. Nobody ever has to go round and clean them. He got very rich, and he had four televisions, and he took the carpets up. And they asked a boy, what if the cat had been going the other way. And he said, then he would have invented the pencil sharpener.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f94f2f5834b3d7c7bba0785fb4719576, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: db5732510539712c1004c612294db172, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4e496cd7a4a47e1ffce046eddb33f156, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ee2e0d1e5a210e2f38d4bf915ab122c2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 27457200
+    RestlessExitVolume: 27454000
+    FrenzyEnterVolume: 27503600
+    FrenzyExitVolume: 27494000

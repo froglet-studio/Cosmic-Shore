@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Say It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Say It
+  Description: It was going to be the biggest one ever. It was going to be as tall as thirteen houses, all in one piece, with a point on the top, and it would have been there for always. They did not have a drill. They did not have a chisel that would do it. They had round stones, and you picked up your round stone and you dropped it, and a bit of dust came off, and you did that all day in a ditch next to the man on your left. They did it for most of a year. They had done the top, and they had done both the sides, and it was only holding on underneath. Then it went tick. It was not a very loud tick. Everybody has stopped. Everybody has looked at the crack, and then they have looked at somebody else. The boat is waiting. It has never been moved, it is still there now. The core is his round stone. He is still holding it up. He would like it to be known that he had not let go of it yet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: afba0fa728dea245d6a748e72e80104b, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9cc95349b331b43340551993508b05ef, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ea33a1e2d2d0cf74a0564c3f89f71c8f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 25400
+    FrenzyExit: 24800
+    RestlessEnterVolume: 184323200
+    RestlessExitVolume: 184320000
+    FrenzyEnterVolume: 184375600
+    FrenzyExitVolume: 184366000

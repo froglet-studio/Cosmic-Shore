@@ -12,7 +12,7 @@ KEY = "thepull"
 SEED = 640
 NAME = "The Pull"
 DESCRIPTION = "Inside a muscle, at five moments of one pull. Gold rods row the blue threads past them with rows of small heads, and nothing gets shorter, it only slides. Fly up the middle of one fibre and down the next, and feel the rooms close."
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Spore", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Ladder", "membrane": "Lightning", "cytoplasm": ("Spore", "layers"), "sky": "Well"}
 ORIGIN = {
     "maker": "an animal that moved once; each fibre laid its own rods and threads and kept them for life",
     "today": "the world lays the fibres, and they stand still at five stages of the pull",

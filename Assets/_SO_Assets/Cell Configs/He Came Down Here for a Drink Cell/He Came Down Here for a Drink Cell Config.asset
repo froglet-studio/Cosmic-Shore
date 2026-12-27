@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Came Down Here for a Drink Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Came Down Here for a Drink
+  Description: There was a dragon who lived up in the hills, and he came down to the sea one day in a great hurry, and wherever his tail hit the ground it made a valley, and when he jumped in the water came up and filled them all. So these are the bits in between. There are nineteen hundred and sixty nine, and they are as tall as a church and about as wide, with trees on the top like hair. Some of them have got a hole right through. There are boats going round and round between them with ribbed sails like a bat, and there is a school, and it floats, and a dog on a raft who barks at the postman. The dragon is still down there. When the water goes flat you can see some of him. Go in and out between them, through the one with a hole, and follow his back along the bottom.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: de576410bc1fb9d4c715de15643b25c1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c2d7613d950558624153e8a5f186705, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1572d1265f919846661f0ae059f87578, type: 3}
+  Sky: {fileID: 2100000, guid: 8712e35a6bb95adc2b61cc53a8949341, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d07ae82f81dc2251ef3ead67564e82d1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 090216f99c3723a21df1f9e33f84e82e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12400
+    RestlessExit: 12200
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 72975200
+    RestlessExitVolume: 72972000
+    FrenzyEnterVolume: 73021600
+    FrenzyExitVolume: 73012000

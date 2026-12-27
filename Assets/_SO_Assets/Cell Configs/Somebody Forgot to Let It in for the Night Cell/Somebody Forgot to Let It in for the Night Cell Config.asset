@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Forgot to Let It in for the Night Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Forgot to Let It in for the Night
+  Description: It looked like a dog from the front and a tiger from the back and it was not anything to do with either, it had a pouch. It could open its mouth nearly as wide as a snake can. When it did that at you, it meant it. The last one lived in a zoo, in a yard with a shed, and there is a film of it that goes on for about a minute. It walks up and down. It lies down, and gets up. One very cold night the door of the shed was shut and it was on the wrong side. They'd passed a law to protect it, and it had been the law for fifty-nine days.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9836fcb8878a95a584e174bfce4ab409, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3cadb3e51bbe3d57c50a162c9184901c, type: 3}
+  Sky: {fileID: 2100000, guid: 1d9779a41414bb70d17fd1c0b98853b4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3c4669dc1f2a657f7b4ce6672368a7e3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 691957bd15d6ed4879136b6942f34486, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 16100
+    FrenzyExit: 15500
+    RestlessEnterVolume: 29760200
+    RestlessExitVolume: 29757000
+    FrenzyEnterVolume: 29808600
+    FrenzyExitVolume: 29799000

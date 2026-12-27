@@ -207,10 +207,10 @@ SHOTS = {
     "bend": road(0.80, 60, 16, 110, 90),
     "tops": road(0.30, 560, 30, 330),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Skaters", "membrane": "Contours", "cytoplasm": ("Krill", "swell"), "sky": "Fjord"}
 FLORA = [
     {"species": "AirPlant", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.5},
-    {"species": "GiantKelp", "element": "Mass", "count": 4, "cap": 7, "sites": W.WATER, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Mass", "count": 4, "cap": 7, "sites": W.WATER, "scale": 0.9},
     {"species": "Lupin", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (

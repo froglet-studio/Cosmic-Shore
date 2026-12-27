@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Am Only Having the One Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Am Only Having the One
+  Description: It isn't a monkey and it isn't a bear and it isn't a cat. It's got a tail that works as an arm, and it's hung itself up by it, and turned round so that its back feet are on backwards, that's something it can do, and let itself down. The flower only opens at night, and there's a good mouthful in each one, and it's got a tongue as long as a pencil for getting at the last bit. Now it's got yellow all over its face. It'll go to the next tree and put its yellow face in the next one. That's what the tree's been after. The tree thinks it's got a very cheap postman. It's had eleven. It says that it's only had the one, and it's got yellow in its eyebrows.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7be06b0adbd38a21a1edca66c1c8b802, type: 3}
+  Sky: {fileID: 2100000, guid: 5d5be448016dd989ad0e97a995520b16, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3f4a7585057143c2bde62778a3d7d6d5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b6345fdf0101968dd107ff7f59b2e7ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 15469200
+    RestlessExitVolume: 15466000
+    FrenzyEnterVolume: 15517600
+    FrenzyExitVolume: 15508000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Big Ones Go at the Bottom Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Big Ones Go at the Bottom
+  Description: All of it has to be sorted by hand. The core is the lightning. They keep it in the middle, in a cage, where everybody can see it, and nobody is to feed it. The small rain goes on the top shelf. That is the sort that you cannot see but it gets you wet. Then there is drizzle, and then there is steady, and the big ones go at the bottom, because one of them came down on Mr Pugh. The hail is kept in the drawers. There are nineteen of them on this shift, in hats, and they have been up since four. The order came through this morning on the pink paper, for one village, from two until five. Somebody has written underneath it, wait until they have put the cakes out. They have all got a hand on the lever. Mr Pugh has got the watch. Down there somebody has just looked up and said, I think it is going to hold off. It is the vicar. It is always the vicar. Mr Pugh has said, wait for it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f6387f95d138aa58cf94bfd4566a81b5, type: 3}
+  Sky: {fileID: 2100000, guid: 659c53e132cfeb830cbff004b31438a3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ea7b95caa470d428ea3b6324f3a3c1c5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9e3a5fae2433c563fddd3db046e2bbcf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 16300
+    RestlessExit: 16100
+    FrenzyEnter: 30100
+    FrenzyExit: 29500
+    RestlessEnterVolume: 57768200
+    RestlessExitVolume: 57765000
+    FrenzyEnterVolume: 57827600
+    FrenzyExitVolume: 57818000

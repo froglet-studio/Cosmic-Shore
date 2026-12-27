@@ -356,7 +356,7 @@ SHOTS = {
     "cat": eye(at(0.95, 4.25) * 820, SEEN[3] * 590, SEEN[3], 84),
     "hand": eye(at(0.12, HER + 0.9) * 560 + AXIS * 200, on(-0.2, HER + 1.32), AXIS, 96),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Feather", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Iris", "cytoplasm": ("Feather", "even"), "sky": "Abyss"}
 FLORA = [
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.2},

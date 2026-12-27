@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Works While You Are Moving It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Works While You Are Moving It
+  Description: He had been a boy who stuck the covers on books, and he used to read them. He could not do sums. He had got a coil of wire, he had wound it himself with a bit of his wife's petticoat to go in between, and it had taken him ten days. And there was a little needle at the end of the wire. He put a magnet in the coil. Nothing. He left it there. He had tried it for ten years, off and on, and there was nothing, and he had kept a magnet in his pocket to remind him. But that day he happened to be looking. He pushed it in, and the needle gave a jump. It stopped. He pulled it out, and the needle jumped the other way. It was only when it was moving. Nobody had thought of that. So in and out, in and out he went, and there was a very small wind in the wire. A gentleman came to see it, and he said, that is all very well, but what is the use of it. And he said that one day you will put a tax on it. Somebody is doing it now, down by the river. That is why the light is on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 775fc0f10ba7c610fa7e8cfe003b2f69, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cef110b6175347d8638d44e947914d65, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8e4089e1a1fb87f9957871323e0ebd2c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8eefbecb7dfae7375be3cc53cf2cd21f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 23893200
+    RestlessExitVolume: 23890000
+    FrenzyEnterVolume: 23939600
+    FrenzyExitVolume: 23930000

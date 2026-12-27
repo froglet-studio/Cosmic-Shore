@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Not Noticed Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Not Noticed Yet
+  Description: It was an ordinary tree, on some ground. Then the stream came through, a bit to the left of where it used to, and took a barrow of earth. And then another one. It took it out from the middle, very politely, over about sixty years, and the tree was looking at the sea, and did not feel anything. There is a cave now. You can stand up in it. There were some men who came, with a tin hat each, and they looked at the bottom of the tree, and there was the whole of it, all its feet, just hanging in the air with the sun coming in between them. And they said, that will be down by the winter. That was eleven winters. There has been a gale since then that took a pier. It is holding on at both ends with everything it has got, only it does not know that that is what it is doing. It thinks that it is standing. There is a sign up now, asking you not to say anything. Fly in off the sea, under the toes, once round the light, up between them, and out over the top through the leaves. Say good morning. Say it is a lovely bit of ground.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc65d9cb022a3e9c41c66a689ebe5c81, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1e90ca939f9bf2d77e8358bec0b09f05, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 470e69446cded7ea2a92403f97b01756, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aacf805a7f704dd52575ec9929b173f7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 15800
+    FrenzyExit: 15200
+    RestlessEnterVolume: 76021200
+    RestlessExitVolume: 76018000
+    FrenzyEnterVolume: 76068600
+    FrenzyExitVolume: 76059000

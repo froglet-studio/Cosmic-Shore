@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-26-305-cells-have-a-new-nucleus-ten-new-sha-28a370",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-26T06:54:02+00:00",
+  "area": "cells and ecology",
+  "summary": "305 cells have a new nucleus: ten new shapes (Iris, Storm, Splash, Segments, Orrery, Ladder, Bronchi, Stairwell, Nest, Parasols) and older rare ones replace Peel and Windings; plants, creatures and prisms unchanged",
+  "why": "Two nuclei stood in 479 of 1,580 cells",
+  "branch": "claude/cell-parts-7",
+  "commit": "cdd4e2d27",
+  "paths": [
+    "Docs/CELL_PARTS.md",
+    "Tools/Build/cell_kit/cell_parts.py",
+    "Tools/Build/cell_kit/parts/nuclei.py"
+  ]
+}

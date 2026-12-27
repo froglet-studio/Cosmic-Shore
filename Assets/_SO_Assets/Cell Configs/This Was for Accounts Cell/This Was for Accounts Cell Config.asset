@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: This Was for Accounts Cell Config
+  m_EditorClassIdentifier:
+  CellName: This Was for Accounts
+  Description: You put the money in a tin, and you put the tin in the pipe, and it goes. There are nine miles of pipe in Dobson's. The core is a tin. It has got a felt ring at each end and a little window, so that you can see the money, and it is not money. It is a mouse. She got in at Gloves, because of the sandwich. She has been to Hats, and Carpets, and twice to Accounts, and Accounts screamed. Nobody has taken her out. They look in at the window, and they shut the lid, and they send her to somebody that they do not like. She has seen all of it now. She likes Toys the best. She has got the sandwich still, and a five pound note on her for a blanket, and she has started to wave.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 06a3704c41c27f9ca887f555c38757ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ce07f60671cdef0e15c0b58354579fa8, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 167ba9150117cdc1344035dc69eb97a6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eca37cb1da34ca1f75c137d5d0b93aed, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 64985200
+    RestlessExitVolume: 64982000
+    FrenzyEnterVolume: 65046600
+    FrenzyExitVolume: 65037000

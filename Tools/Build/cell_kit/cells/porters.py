@@ -225,12 +225,12 @@ SHOTS = {
     "inside": eye(LINE[len(LINE) // 2 + 6], LINE[len(LINE) // 2 - 6], 96),
     "end": eye(LINE[4] * 0.62 - AX * 420, LINE[13], 98),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Traffic", "membrane": "Bodyworks", "cytoplasm": ("Gull", "streams"), "sky": "Lanterns"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Papyrus", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Hops", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.4},
-    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Ant", "Time"), ("Camel", "Charge"), ("Ostrich", "Mass"), ("Scarab", "Space"))]

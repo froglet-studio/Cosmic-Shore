@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Get Down at One Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Get Down at One
+  Description: You are not supposed to see this. The square is always quite empty at one o'clock, and people think that it is because of the lunch. The core is the dome of the town hall. When the clock strikes, they get down. The general has had his arm up since 1871, and he likes to put something in it. He keeps a sandwich in his hat. The poet has got soup. The lady with the scales is weighing two pies, to be fair. The horse just lies down flat on his side with all of his legs out, and says that it is the best part of the day. Nobody has told the pigeons where they are meant to sit. They have to be back up by two, and there was one very bad day when the general and the poet got onto the wrong ones, and it was a week before anybody noticed. A small boy has just come round the corner. Everybody has stopped chewing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c8c4b4ec4da064b83bb15e7d0355266, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: eccd6e2f675388a8222f8b2c1fe7bec2, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f477f017f88f2cd7070fc5bb0a350675, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4f8c1fc0e764fc9687458dd5e658a4a0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 60099200
+    RestlessExitVolume: 60096000
+    FrenzyEnterVolume: 60152600
+    FrenzyExitVolume: 60143000

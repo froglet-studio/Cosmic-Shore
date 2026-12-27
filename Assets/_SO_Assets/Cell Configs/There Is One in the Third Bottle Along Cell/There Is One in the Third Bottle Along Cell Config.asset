@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is One in the Third Bottle Along Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is One in the Third Bottle Along
+  Description: Her grandmother had one, and her grandmother had one, and it came over the sea with somebody who was not allowed to bring anything else. You want a dead tree. A cedar is good, a crepe myrtle is good. You take off all the leaves and you cut the twigs short, and on the end of every single one you put a bottle. Blue is best. Because they come about at night, you see, those things, they get in under the door, they sit on your chest. But they cannot leave a blue bottle alone. They think, oh, look at that. And they go in. And it is nice in there. And then they cannot find the way out, and in the morning the sun comes up and that is that. And if there is a wind, late, you can hear them in there, going whoo. Fly in by the kitchen door, up between the bottles, once round the light, and out over the top. Do look. Do not look for long. It is how they got all of the others.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4ebfc692248235b131f3fbffba5ff5fd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 749853c4819d7a5ee4878bfb234d4a53, type: 3}
+  Sky: {fileID: 2100000, guid: 6fd1390a9dea0b48c81c39869e4e0738, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 79aaa5e68faf9c588dc1438cbbbc3402, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 196b3593c93508511beb542127b9a790, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 12700
+    FrenzyExit: 12100
+    RestlessEnterVolume: 10322200
+    RestlessExitVolume: 10319000
+    FrenzyEnterVolume: 10370600
+    FrenzyExitVolume: 10361000

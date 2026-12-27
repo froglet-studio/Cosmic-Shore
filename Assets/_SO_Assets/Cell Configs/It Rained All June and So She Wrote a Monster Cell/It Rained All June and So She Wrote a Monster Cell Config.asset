@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Rained All June and So She Wrote a Monster Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Rained All June and So She Wrote a Monster
+  Description: A mountain had blown up in Indonesia the year before, and nobody in Europe had heard about it. They only knew that there was something wrong with the sun. You could look straight at it. It was dull and red, and it had spots, and people counted the spots and thought that it was going out. It snowed in June. The corn did not grow, and the horses starved, and a man in Germany who had not got a horse any more put a saddle on a beam with two wheels under it, and pushed it along with his feet, and that is the first bicycle. And five people had taken a house by a lake for the boating. It thundered every night. They could not go out. They read each other ghost stories, and when they had read them all somebody said, we shall each write one. The others were quite famous, and they gave up. She was eighteen. She could not think of anything, and every morning they asked her, and she said no. Then one night she could not get to sleep, and she saw it, with her eyes shut, kneeling down beside a thing that it had put together, and the thing moved. The core is the sun. It was only the dust. The next summer was perfectly all right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f26b53836b40aaf00e5984ef77c971de, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: df19081ec8f20419fc71658d4da8afa1, type: 3}
+  Sky: {fileID: 2100000, guid: b6d82873616cf3d9052231c5722c9073, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ddef8f7b0006bf884ae89dea7f0bacb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 242e89833a2e66790dbd11edfa6278c8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 63239200
+    RestlessExitVolume: 63236000
+    FrenzyEnterVolume: 63302600
+    FrenzyExitVolume: 63293000

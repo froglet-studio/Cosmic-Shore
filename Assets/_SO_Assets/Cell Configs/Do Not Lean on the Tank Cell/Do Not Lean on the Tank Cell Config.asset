@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Lean on the Tank Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Lean on the Tank
+  Description: There were two armies. One of them was real, and it was hiding. The other one was in Kent, and it was made of rubber. It had tanks that came in a bag, and you blew them up with a pump, and it had aeroplanes made of old scaffolding and bed sheets, and boats that floated on oil drums. There was a whole dock at Dover, and a film studio had made it, and the king came to look at it, and he said that it was very good. The people who did it were painters, and people who made hats, and a man who did windows for shops. They had a lorry with an enormous loudspeaker on it, and it played the noise of an army going past. They used to go round to the pubs in the evening and talk too loudly. One morning a farmer's bull went for a tank, and it got it, and the tank said pssssst, and went down on top of him. Another time two Frenchmen on bicycles came round a corner and saw four soldiers pick up a tank and turn it round. One of the soldiers said, the Americans are very strong. It worked. The people on the other side kept their best soldiers waiting opposite Dover for seven weeks. Nobody was allowed to say a word about it for fifty years. The core is a tank. It has got a slow puncture. It would like everybody to go on looking frightened.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0f53e36c5e1935a39c7cec74e1ff4f84, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c6d89ff650f723b598d4ff7c6209a603, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a8323933a1b8c92e6c0c6de8821e0a28, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 23400
+    FrenzyExit: 22800
+    RestlessEnterVolume: 164859200
+    RestlessExitVolume: 164856000
+    FrenzyEnterVolume: 164918600
+    FrenzyExitVolume: 164909000

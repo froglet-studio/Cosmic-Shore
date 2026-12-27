@@ -184,12 +184,12 @@ SHOTS = {
     "rims": eye(W.unit(SEE + S * 0.9 - UP * 0.2) * 700, W.unit(SEE - S * 0.2 - UP * 0.3) * 520, 96),
     "back": eye(W.unit(-SEE + S * 0.4) * 1140, (0, 0, 0), 100),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Shields", "membrane": "Cartwheels", "cytoplasm": ("Bolt", "layers"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Dahlia", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.45},
     {"species": "Artichoke", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.35},
-    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Krill", "Charge"), ("HorseshoeCrab", "Mass"), ("Armadillo", "Space"), ("Salp", "Time"))]

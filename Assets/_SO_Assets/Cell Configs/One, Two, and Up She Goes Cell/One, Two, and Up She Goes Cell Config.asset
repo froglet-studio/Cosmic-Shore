@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One, Two, and Up She Goes Cell Config
+  m_EditorClassIdentifier:
+  CellName: One, Two, and Up She Goes
+  Description: There are four poles and one enormous striped cloth, and it is halfway. Everybody has a rope. The strong man has one, and so have the clowns, and the elephant has one all to herself. One side is winning.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f634a02d050a35cb75fd3d3f86ac22b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5bad7a374339172558016591cd5256d6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a2e9748262705c0f0c7c7a3c78766e10, type: 3}
+  Sky: {fileID: 2100000, guid: bea500c35026375648e14ff0b6adc3d8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0c49f1bdacfefd2f26528a1191a3c8d1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 435362796772257ca4f3e3c198d6fe9c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 17300
+    FrenzyExit: 16700
+    RestlessEnterVolume: 44232200
+    RestlessExitVolume: 44229000
+    FrenzyEnterVolume: 44279600
+    FrenzyExitVolume: 44270000

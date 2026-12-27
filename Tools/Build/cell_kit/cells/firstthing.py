@@ -173,7 +173,7 @@ SHOTS = {
     "cones": eye(-X * 60 + Z * 980 - UP * 300, -X * 470 - UP * 420 + Z * 560, UP, 72),
     "back": eye(-Z * 660 + X * 60 + UP * 330, UP * 40, UP, 118),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Strata", "cytoplasm": ("Ash", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Cone", "membrane": "Strata", "cytoplasm": ("Ash", "clumps"), "sky": "Upwelling"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "Cholla", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

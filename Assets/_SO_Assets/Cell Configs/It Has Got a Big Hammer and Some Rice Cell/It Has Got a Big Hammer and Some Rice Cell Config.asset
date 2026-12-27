@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got a Big Hammer and Some Rice Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got a Big Hammer and Some Rice
+  Description: It is not a man. My friend showed me. She said look at the dark bits, those are the ears, and that is its back, and there, that is the bucket. And I had never seen it. And now I can not see the face any more! It is making rice cakes. It has got a big wooden hammer and it bangs it in the tub, and it goes all sticky. And in her mum's one it is not cakes, it is medicine, it is so that somebody can live for ever. And it got there because there was an old man who was hungry, and all the animals brought him something. The monkey got fruit, and the otter got some fish. And the rabbit can only get grass. So it said, make a fire. And it was going to jump in, for him to have. And he was not an old man really. And he picked it up and he drew it on the moon so that everybody would always know. And there is a story in Mexico and it is nearly the same, there is a rabbit and he is hungry and it goes on the moon. And they had never met! There is a whole sea. And my friend's auntie lives in Australia and hers is the other way up. She has got a rabbit on its head. And it was some hot rock, it came up and it filled in the holes, and it went dark, and it has not moved for three thousand million years. So it was a rabbit before there were rabbits. It was just up there and it was waiting for somebody to say.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0f373538864c438b8f7e89880bb17f64, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b28c8efd6e8c4d23692bcce24e2d1352, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ed831bc0f2eda457f2916067a1b1eb93, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 453644ebee0d99e8f223ae8d0d97bc0e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 27078200
+    RestlessExitVolume: 27075000
+    FrenzyEnterVolume: 27124600
+    FrenzyExitVolume: 27115000

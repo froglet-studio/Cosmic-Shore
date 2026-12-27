@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Look Now but the Wood Is Nearer Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Look Now but the Wood Is Nearer
+  Description: Three old ladies had told him. He went specially. And they said, you are all right, my love, nobody can lay a finger on you, not until that wood there gets up and walks over here. And he said, that wood. And they said, that one. And he laughed all the way home. You would. It has been twelve miles away since for ever. So he did not mend the gate. And there was an army in the wood, and the man at the front said, everybody break off a branch, a big one, and hold it up in front of you. That is all he said. And they walked at night. And this lad who was on the wall came down in the morning and he said, sir, I do not know how to say this. It is nearer. It is by the duck pond. And the king said, it is a wood. And he had a look, and it stopped. He is sure that it stopped. It was all looking the other way. Fly in low with the wood, keep in step, once round the light, and stop dead whenever he turns round. Somebody at the back has got a cough.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a7b086df4368481a454145b176112965, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2b777c05f597ae73cb7fee0b057b14b4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2131b9b9de783c17275c802a193d6d0b, type: 3}
+  Sky: {fileID: 2100000, guid: 65be894ebbbdbb2879a2ddb6417931c1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 67220cdebcf6befb0d152156b8c8938e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 15e5451c5e403389ada175a03edc61f9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 18801200
+    RestlessExitVolume: 18798000
+    FrenzyEnterVolume: 18848600
+    FrenzyExitVolume: 18839000

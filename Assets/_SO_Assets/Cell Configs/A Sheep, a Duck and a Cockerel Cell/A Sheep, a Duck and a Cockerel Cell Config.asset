@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Sheep, a Duck and a Cockerel Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Sheep, a Duck and a Cockerel
+  Description: Two brothers who made paper had noticed what smoke does. So they made a great big bag, blue and gold, and lit a fire under it with straw and old shoes, because they thought that it was the smell. Nobody knew what it was like up there. There might not be any air. You could not very well send a person. So they sent a sheep, because a sheep is something like us, and a duck, because it was used to it, and a cockerel, because he had got wings and never went anywhere. The king was watching with a telescope. They were up for eight minutes, and they went two miles, and they came down in a wood. The sheep was eating. The duck did not see what the fuss was about. The cockerel had hurt his wing, and they were very worried, and had a meeting about it, and it turned out that the sheep had kicked him before they left. The king gave the sheep a place in his zoo.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8798ed6df6f3b5113e0736f29f3b5f54, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 271631c6684f3ad25be185effd9e9ba5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: edff28d2d6e82af6122012191f9e8850, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 19614200
+    RestlessExitVolume: 19611000
+    FrenzyEnterVolume: 19661600
+    FrenzyExitVolume: 19652000

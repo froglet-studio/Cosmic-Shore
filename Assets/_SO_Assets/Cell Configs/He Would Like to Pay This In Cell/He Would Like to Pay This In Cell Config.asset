@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Would Like to Pay This In Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Would Like to Pay This In
+  Description: There was a bit of a silence, and then everybody went on writing. He has wiped his boots. He has taken a ticket, and he has waited behind the rope, and he let a lady with a pushchair go in front of him. The core is the door of the vault. It is three feet thick, and there is a man who only does that. It took four of them to bring the chest up the steps, and he has sent them outside to wait. He has been thinking about it for some time, he says. You bury it, and then you have to remember, and then there is a map, and people get hold of the map. It is no way to live. He would like something with a little book. The young man at window three has asked him if it is a current account that he wants or a deposit. He has asked what the difference is. The parrot has said, three per cent.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c02ca24b48bd9056b3d14ff4d13ea1f0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d2bf04289f06ee58b34912531010d5c7, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9b8f9aa8912819a49af1c8a879e8f0a8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4bc9960a9677bbacd25d6b2eddd140ee, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 64701200
+    RestlessExitVolume: 64698000
+    FrenzyEnterVolume: 64762600
+    FrenzyExitVolume: 64753000
