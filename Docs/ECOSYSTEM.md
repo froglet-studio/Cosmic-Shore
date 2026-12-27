@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Was in the Middle of Describing a Cloud, The Last One In Has to Sweep It, They Cannot Hear the Music Up There, Breathe In to Go Upstairs, Whatever Happens, Leave the Plug In, If There Is a Hole in It, Now Is the Time to Say** (2026-12-25), six cells:
+
+- **He Was in the Middle of Describing a Cloud**: The head of a poet as big as a house, lying in the long grass of a park and looking up, with children sitting all over him.
+- **The Last One In Has to Sweep It**: An empty swimming pool behind a house in a hot summer, with children on skateboards going round and round the walls.
+- **They Cannot Hear the Music Up There**: Somebody in a tall hat tap dancing on the top wing of an old aeroplane, with a band of three playing on the wing of another one.
+- **Breathe In to Go Upstairs**: The narrowest house in the street, one arm wide and five floors high, squeezed in between two very fat ones.
+- **Whatever Happens, Leave the Plug In**: Forty bathtubs with engines on, racing across a bay with people in them, and some of them are bailing.
+- **If There Is a Hole in It, Now Is the Time to Say**: A tall thin tower where the parachutes of the fire jumpers are hung up to dry, with people mending them at the bottom.
+
 **Wait, I Only Went to Look at a Cow, Whichever Way It Is Facing, That Is the Front, He Said Afterwards That It Was the Tail, He Has Been Doing the Left Eyebrow Since Friday, It Has Got Two of Them, but Never Mind, Whatever You Do, Do Not Say Good Evening** (2026-12-25), six cells:
 
 - **Wait, I Only Went to Look at a Cow**: A walled town at sunset, with its one great gate half shut, and a long line of people and donkeys running for it.

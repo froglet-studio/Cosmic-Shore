@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Was in the Middle of Describing a Cloud, The Last One In Has to Sweep It, They Cannot Hear the Music Up There, Breathe In to Go Upstairs, Whatever Happens, Leave the Plug In, If There Is a Hole in It, Now Is the Time to Say (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Was in the Middle of Describing a Cloud, The Last One In Has to Sweep It, They Cannot Hear the Music Up There, Breathe In to Go Upstairs, Whatever Happens, Leave the Plug In, If There Is a Hole in It, Now Is the Time to Say". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Was in the Middle of Describing a Cloud**: Go in at one ear and come out at the mouth, which is lucky. Then go round the path outside him, past the benches and the mower, and up to the one cloud that is exactly right.
+2. **The Last One In Has to Sweep It**: Drop in by the steps, go down the slope to the deep end and up the far wall under the diving board. Everybody else is sitting along the edge. The man with the lemonade is on his balcony, looking the other way.
+3. **They Cannot Hear the Music Up There**: Fly between the two aeroplanes, under one wing and over the next, and along the long banner behind. A whole town has come out into the fields below to clap.
+4. **Breathe In to Go Upstairs**: From the front you can see how thin it is. Go round to the back, where it is open from top to bottom, and there are the bed, the piano, the guests waiting on the stairs and the cat right at the top.
+5. **Whatever Happens, Leave the Plug In**: Start on the beach under the towel, go in and out between the baths, and finish under the enormous tap, where the golden plug hangs on its chain. A few of the baths are going round in circles.
+6. **If There Is a Hole in It, Now Is the Time to Say**: Go in by the big doors and straight up between the long wet parachutes to the roof, then down again past the sewing tables. Outside there are a slide, a van and an aeroplane, and part of the wood is burnt.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Wait, I Only Went to Look at a Cow, Whichever Way It Is Facing, That Is the Front, He Said Afterwards That It Was the Tail, He Has Been Doing the Left Eyebrow Since Friday, It Has Got Two of Them, but Never Mind, Whatever You Do, Do Not Say Good Evening (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Wait, I Only Went to Look at a Cow, Whichever Way It Is Facing, That Is the Front, He Said Afterwards That It Was the Tail, He Has Been Doing the Left Eyebrow Since Friday, It Has Got Two of Them, but Never Mind, Whatever You Do, Do Not Say Good Evening". Never run in Unity. Toy Box, Cell Selector.

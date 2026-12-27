@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Last One In Has to Sweep It Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Last One In Has to Sweep It
+  Description: There has been no water for two summers and somebody noticed that the deep end has no corners. They come over the fence at four. The first one drops in by the steps, goes down the blue slope, up the far wall, touches the tiles with one hand and comes back with a noise like a train. The rest sit along the edge with their feet hanging over and keep the score. There is a diving board, and nobody has. The man who owns the pool knows all about it. He leaves out a broom and a jug of lemonade and looks out of the other window.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9dea4f6e7a0f633753a94925a740fe63, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8d667137325a7f664e34fc43dc4cda35, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7bb4e9a9795c4595f9b344a06508f342, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 58562200
+    RestlessExitVolume: 58559000
+    FrenzyEnterVolume: 58609600
+    FrenzyExitVolume: 58600000
