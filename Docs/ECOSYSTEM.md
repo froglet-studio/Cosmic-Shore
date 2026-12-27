@@ -16755,6 +16755,21 @@ And ten more, from a sheep on its back to two horses scratching each other's:
 
 They ask for an animal that is no good upside down, a queue with nobody at the front, a shopkeeper with one thing in the shop, and an animal that comes in two parts.
 
+And ten more, from a whale in the air to a tortoise on wheels:
+
+- **Nobody Knows Why It Does That**: a whale right out of the water and over the core, with the sea underneath it.
+- **It Says Squirrel-Proof on the Box**: a squirrel hanging upside down on a bird feeder, and the core is inside with the nuts.
+- **I Was Just Looking at It**: two penguins on a nest of stones round the core, and one of them is taking a stone.
+- **It Can Hear You Laughing**: a hedgehog over the core with its head in a flowerpot.
+- **Come In, It Is Lovely**: a pig lying round the core in a wallow.
+- **It Is Only for a Few Weeks**: looking up at small white bats in a ring under the leaf they have folded into a tent.
+- **It Is Not Lost**: a baby hare curled round the core in a field, keeping still.
+- **There Was Some Wool Left Over**: a Shetland pony standing over the core in a jumper.
+- **You Would Not Have Known**: a wallcreeper on a cliff over the core, with its wings open.
+- **It Is Twice as Fast Now**: a tortoise over the core with a pair of wheels where its front legs were.
+
+They ask for an animal that's better at this than the people who made the box, one that's holding its breath till you go, and somebody who can knit for a horse.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

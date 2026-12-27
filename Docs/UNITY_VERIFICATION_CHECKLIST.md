@@ -3641,6 +3641,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Nobody Knows Why It Does That, It Says Squirrel-Proof on the Box, I Was Just Looking at It, It Can Hear You Laughing, Come In, It Is Lovely, It Is Only for a Few Weeks, It Is Not Lost, There Was Some Wool Left Over, You Would Not Have Known, It Is Twice as Fast Now (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Knows Why It Does That**: does it read as a whale, and do you see the splash?
+2. **It Says Squirrel-Proof on the Box**: do you see that the squirrel is upside down?
+3. **I Was Just Looking at It**: do you see the stone in the beak?
+4. **It Can Hear You Laughing**: does it read as a hedgehog in a flowerpot?
+5. **Come In, It Is Lovely**: does it read as a pig?
+6. **It Is Only for a Few Weeks**: do they read as bats, and does the leaf read as a tent?
+7. **It Is Not Lost**: does it read as a young hare, and do you find its ears?
+8. **There Was Some Wool Left Over**: does the jumper read as a jumper?
+9. **You Would Not Have Known**: does it read as a bird on a wall?
+10. **It Is Twice as Fast Now**: do you see the wheels?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Could Somebody Give It a Push, Keep Hold of the One in Front, They Do Everything Like That, It Has Done the Front Up Nicely, What Have You Got for Them, If It Fits, Do You Mind, It Came Over to Do It Next to You, It Can Have That, Now You Have to Do Mine (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
