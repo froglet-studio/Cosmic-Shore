@@ -171,7 +171,7 @@
   yes, his folder was pulled to `Ys-work` `9a91d22963` (22:25, the hunt's fixes in it): the editor compiled it with
   0 errors (71 warnings), `ExpiredSessionSignInTests` passed 11 of 11 and the three `PartyInvite` test classes 112 of
   112. The whole edit-mode suite (14,550 tests) was then started and did not finish: it held the editor for 64
-  minutes and the editor process ended at 23:47 with no result written (section 4).
+  minutes and Yash closed the editor on purpose at 23:47, to test by hand, with no result written (section 4).
   Bidipta's fifteen open errors (one play run on 2026-12-24, 09:32 to 10:47 UTC) come down to one event: the editor
   froze for 31 minutes in Skim Race (`stall 1848.9s`, window not focused), the sign-in expired, and the Relay
   connection, the lobby socket and the Friends service all went with it. One of those is a fault in game code and is
@@ -676,9 +676,13 @@ Earlier fixes are in each issue's ledger note and in `git log --grep "bugledger"
   - Yash: the play checks in `Docs/UNITY_VERIFICATION_CHECKLIST.md` § "Bug hunt 2026-12-27" (the compile and the
     hunt's own edit-mode tests are done).
   - Anyone, with an editor nobody needs for two hours: the whole edit-mode suite. On 2026-12-27 it ran 64 minutes in
-    Yash's editor, froze its window for all of it, and the editor process ended with no result written (no crash
-    record in Windows' event log). Its log shows the run had reached about test 3,370 of 14,550 after 36 minutes and
-    has no line after that; the folder was pulled twice while the run was on, the second time with five scripts changed. Unity writes results only at the end and the Pipeline package's
+    Yash's editor and froze its window for all of it; Yash then closed the editor on purpose, so no result was written.
+    Its log shows the run had reached `GameObjectExtensionTests` (about test 3,370 of 14,550) after 36 minutes, with no
+    failure line, and nothing in the 27 minutes after that: one thread at full load, no disk reads, flat memory. Only
+    19 of the roughly 150 classes run by then had logged anything. The first 1,920 tests took 30 minutes; in that
+    stretch the log shows one script reload and one test that loaded about 31,600 asset files (between
+    `DrillComposerTests` and `ExpiredSessionSignInTests`). The folder was pulled twice while the run was on, the
+    second time with five scripts changed. Unity writes results only at the end and the Pipeline package's
     `cancel_tests` does not stop Unity's runner, so a long run cannot be read or stopped from outside. Not known:
     whether one test is stuck or the suite is only slow (the 5,173-case `SpawnableAuthoredWorldTests` alone is a
     third of it). Run it in halves by class name to find out.
