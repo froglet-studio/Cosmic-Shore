@@ -16860,6 +16860,21 @@ And ten more, from a beaver with an armful of mud to an oriole's nest:
 
 They ask for a pond with a good bottom, a leaf, somebody on the telephone, a field of something green, and a hat.
 
+And ten more, from a trogon in a wasps' nest to a baby elephant and its trunk:
+
+- **The Neighbours Are Already Furious**: a wasps' nest with the core in the middle, and a trogon at the door taking the wall down.
+- **There Was Going to Be Blossom**: two bullfinches in a cherry tree, eating the buds.
+- **It Is Full on the Underneath Too**: a net of peanuts with siskins hanging all the way round it.
+- **Nobody Said Left**: a flock of dunlin in one twisting band round the core, half of it turned white.
+- **Hold On to Somebody's Foot**: fire ants holding on to each other as a raft, with the core in the middle.
+- **It Has Been Going On Since Two**: a muntjac curled round the core in a flower bed, barking.
+- **He Would Like to Do Another One**: a rock hyrax's face with its mouth wide open and the core for its song.
+- **You Can Hear Him Coming, That Is the Idea**: an eland bull walking over the core, with a ring going out from every knee.
+- **He Has Signed It Here, and Here**: two dik-diks, one each side of the core, marking a twig with a tear.
+- **It Came With This and Nobody Has Said**: a baby elephant with its own trunk wound round the core.
+
+They ask for a bough to hang a nest on, a bag of peanuts, some mud, a flood, and forty tulips.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
