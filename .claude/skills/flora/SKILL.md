@@ -889,6 +889,7 @@ Each of these was wrong in the first picture and right after the change named.
 * **Give a pattern on the ground a size.** A river across bare squares was named interlocking teeth; a dozen pines beside it made it a river.
 * **Clear what stands behind the detail.** A thread inside a tiled shell vanished against the tiles. Keep the cut edge solid, make the far side a few thin hoops, and the inside can be seen.
 * **Draw a section as ribbons on edge.** A smooth closed line, with plates standing on edge along it two or three deep, gives a cut mitochondrion, a cut tooth or a cut shell at once (`primer_figures.ribbon`, `smooth`). One row deep for whatever is inside.
+* **Outline what is behind, fill what is in front.** The half flower's far petals hid its stamens until only their edges and tips were laid.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

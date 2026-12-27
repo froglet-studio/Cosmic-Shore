@@ -6122,6 +6122,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 6c948ac2e0b7e75a7a9ca6fa7cb0a380, type: 2}
     - {fileID: 11400000, guid: d73dafedddd2778fbfb78866e383ef00, type: 2}
     - {fileID: 11400000, guid: fa546f16457302d9ca4b2c619401926b, type: 2}
+  - Name: HalfFlower
+    ElementConfigs:
+    - {fileID: 11400000, guid: 1bc2833a7f3f0681625d7908f8f5dd52, type: 2}
+    - {fileID: 11400000, guid: 87a56d8de7047140ff180d9012add3a4, type: 2}
+    - {fileID: 11400000, guid: e9a513fb8934ab87f3b8f6de753867ee, type: 2}
+    - {fileID: 11400000, guid: 76842b96d034523804614e765e2be527, type: 2}
+  - Name: FourRooms
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2d4ebf62b1204a70c70492a41379e500, type: 2}
+    - {fileID: 11400000, guid: db0b0ee64a99a879bf8e11cc5399b27f, type: 2}
+    - {fileID: 11400000, guid: 6d7866f6834a62983c03311fa4632ce4, type: 2}
+    - {fileID: 11400000, guid: 2457755b46ba68aa9e19758c28eac5ea, type: 2}
+  - Name: SkinDeep
+    ElementConfigs:
+    - {fileID: 11400000, guid: f2ec638d582ca2f89c4cd2191a311012, type: 2}
+    - {fileID: 11400000, guid: 2e5a864595ac7c57793d83beef4f65da, type: 2}
+    - {fileID: 11400000, guid: 5a2be76231b6d56b6c387707692a85e6, type: 2}
+    - {fileID: 11400000, guid: 620dd55da549b18ac263e2edfd001ae8, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8195,6 +8213,12 @@ MonoBehaviour:
     Description: "Count them if you like. People have been, for four thousand years. Each element is its own plant."
   - Species: Thinking
     Description: "The only thing here that has ever named itself. Each element is its own plant."
+  - Species: HalfFlower
+    Description: "Every part has a name, and you once knew all of them. Each element is its own plant."
+  - Species: FourRooms
+    Description: "Four rooms, no windows, and it has never taken a day off. Each element is its own plant."
+  - Species: SkinDeep
+    Description: "You are wearing about two square metres of this. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
