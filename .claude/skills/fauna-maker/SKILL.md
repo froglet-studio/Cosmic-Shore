@@ -625,6 +625,10 @@ named in at least one round):
     that makes a flat top. Web each wing to the body's own line instead (`Fore` to `Core`, `CoreIn` to `Hind`).
   - **`every`** is the units from row to row (1.3 when left out). A big plain web wants 2.6; a form over the vertex bar
     wants 5 or 9. Then put the small parts' names in Charge's `bare`: sparks on forty claws cost more than the body.
+  - **A leg drawn as one line vanishes, and the body floats.** `K.stout([names of the leg's parts], limbs, membranes, a,
+    (width at the top, width at the foot))` sets a twin line beside each part and webs the two, in the plane the animal
+    is drawn in (`a` is its angle in `K.angles(N)`). The leg itself stays, and so does any prism on it. A width of about
+    1.25 times the leg's girth at the top and 0.85 at the foot suits horses, dogs and waders alike (47 done this way).
 - **The outline number is a guard against twins, not a target.** `elements.py --silhouette <name>` takes about 10
   seconds: run it on the first ROUGH body to see who you resemble. Under about 0.40 against a kept body means change
   the PLAN. Do not search shape numbers to raise it: makers who did passed the bar and lost the animal. And check the

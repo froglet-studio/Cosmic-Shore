@@ -183,6 +183,24 @@ def fill(name, limbs, membranes, prisms=(), across=3, every=2.6):
     return whole, other
 
 
+def stout(names, limbs, membranes, a, wide=(5.0, 3.2), every=3.4):
+    """Give legs that are drawn as one line some width: each gets a twin beside it, `wide` away at the top and at the foot,
+    in the plane the animal is drawn in (`a`: its angle), and a web between. The leg itself does not move, nor what sits on it."""
+    out = polar(1.0, a + math.pi / 2, 0.0)
+    for name in names:
+        leg = find(limbs, name)
+        path, twin = leg["path"], [leg["path"][0]]
+        for i in range(1, len(path)):
+            t = [path[min(i + 1, len(path) - 1)][c] - path[i - 1][c] for c in range(3)]
+            d = [t[1] * out[2] - t[2] * out[1], t[2] * out[0] - t[0] * out[2], t[0] * out[1] - t[1] * out[0]]
+            size = math.sqrt(sum(v * v for v in d)) or 1.0
+            w = wide[0] + (wide[1] - wide[0]) * i / (len(path) - 1)
+            twin.append([round(path[i][c] + d[c] / size * w, 6) for c in range(3)])
+        other = dict(leg, name=name + "In", parent=name, path=twin, to=list(twin[-1]), filled=True)
+        limbs.insert(next(i for i, s in enumerate(limbs) if s is leg) + 1, other)
+        membranes.append(web(leg, other, 2, every=every))
+
+
 def sting(limb, z, long=5.0):
     """The one danger prism, on the axis at the end of `limb`: its front at z."""
     return {"name": "Sting", "spindle": limb["name"], "kind": "danger", "role": "stinger", "at": [0, 0, round(z - long / 2, 6)],

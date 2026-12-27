@@ -74,6 +74,8 @@ for k, a in enumerate(K.angles(N)):
             r0, z0 = at[0] * math.cos(ang) + at[1] * math.sin(ang), at[2]
             limbs.append(rib(f"Wisp{k}_{i}_{q}", f"Oar{k}_{i}", [at, P(r0 - 6.0, z0 - s * 9.0)], (0.8, 0.5), 9.0, normal=out, sway=WALK))          # and its fringe
         limbs.append(rib(f"Stride{k}_{i}", f"{name}{k}", [K.along(side, 0.62)[0], P(68.0, c + s * 27.0), P(80.0, c + s * 34.0), P(88.0, c + s * 33.0)], (2.0, 1.0), 6.0, sway=WALK))          # a thin middle leg
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}", "Crest{k}", "Keel{k}", "Belt{k}"] + [f"{w}{{k}}_{q}" for w in ("Bar", "BarIn") for q in range(3)] + [f"{w}{{k}}_{i}" for w in ("Case", "CaseIn") for i in range(2)] + [f"Wisp{{k}}_{i}_{q}" for i in range(2) for q in range(4)]
 FORMS = {

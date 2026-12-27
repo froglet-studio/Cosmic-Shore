@@ -65,6 +65,8 @@ for k, a in enumerate(K.angles(N)):
     membranes.append(K.web(c, d, 2))
     for i, up in enumerate((1.0, -1.0)):
         limbs.append(rib(f"Mask{k}_{i}", f"Fore{k}", [K.along(top, 0.985)[0], V(148.0, 1.0 * up, mid(128.0) - 1.0), V(154.0, 4.0 * up, mid(128.0) - 1.0)], (1.4, 0.6), 4.0, sway=WALK))          # a forked tongue
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}", "Case{k}", "CaseIn{k}"] + [f"{w}{{k}}_{q}" for w in ("Bar", "BarIn") for q in range(7)] + [f"Mask{{k}}_{i}" for i in range(2)]
 FORMS = {

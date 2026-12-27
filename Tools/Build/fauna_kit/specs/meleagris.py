@@ -47,7 +47,7 @@ for k, a in enumerate(K.angles(N)):
     top = rib(f"Fore{k}", None, [P(1.8, -1.6), P(6.0, 3.6), P(11.0, 8.0), P(17.0, 8.0), P(21.0, 3.0), P(23.0, -6.0), P(28.0, -11.0), P(38.0, -8.0), P(50.0, -5.0), P(62.0, -8.0), P(72.0, -16.0)], (2.0, 2.0), 4.4)          # a bill, a small bare head, an S of a neck, a humped back
     low = rib(f"Hind{k}", None, [P(1.8, -1.6), P(7.0, -0.6), P(13.0, 0.6), P(15.0, -5.0), P(16.0, -14.0), P(18.0, -26.0), P(27.0, -40.0), P(42.0, -46.0), P(57.0, -41.0), P(67.0, -29.0), K.along(top, 0.985)[0]], (2.0, 2.0), 4.4)          # a wattled throat, a great puffed breast
     limbs += [top, low]
-    membranes.append(K.web(top, low, 2))
+    membranes.append(K.web(top, low, 2, every=4.0))
     prisms += K.plates(low, (0.50, 0.66), (0.5, 1.9, 4.6))
     limbs.append(rib(f"Lamp{k}", f"Fore{k}", [K.along(top, 0.13)[0]] + [P(13.6 - 1.3 * math.cos(q * 2 * math.pi / 6), 5.0 + 1.3 * math.sin(q * 2 * math.pi / 6)) for q in range(7)], (2.0, 2.0), 2.2, normal=out))
     limbs.append(rib(f"Barb{k}", f"Fore{k}", [K.along(top, 0.09)[0], P(5.0, 7.0), P(1.6, 5.0), P(2.4, -5.0), P(3.6, -11.0)], (2.4, 1.2), 3.0))          # the snood, hanging over the bill
@@ -61,7 +61,7 @@ for k, a in enumerate(K.angles(N)):
         if q in (3, 4, 5):
             prisms += K.plates(f, (0.80,), (0.5, 1.9, 4.6))
     limbs += fan
-    membranes += [K.web(fan[q], fan[q + 1], 2) for q in range(5)]
+    membranes += [K.web(fan[q], fan[q + 1], 2, every=5.0) for q in range(5)]
     for i, up in enumerate((1.0, -1.0)):
         wing = rib(f"Sail{k}_{i}", f"Fore{k}", [K.along(top, 0.55)[0], V(30.0, 14.0 * up, -20.0), V(36.0, 20.0 * up, -40.0), V(47.0, 20.0 * up, -62.0)], (4.0, 4.0), 6.0)          # a wing dragged on the ground
         limbs.append(wing)
@@ -72,6 +72,8 @@ for k, a in enumerate(K.angles(N)):
         e = K.along(leg, 0.985)[0]
         for w, dr in (("Claw", -11.0), ("ClawB", 8.0)):
             limbs.append(rib(f"{w}{k}_{i}", leg["name"], [e, V(39.0 - s + dr, 5.0 * up, -78.0)], (2.0, 1.0), 4.0))
+for k, a in enumerate(K.angles(N)):          # legs with some width, or they are under a pixel in the game (view.py --in-game)
+    K.stout([f"Stride{k}_0", f"Stride{k}_1"], limbs, membranes, a, (3.2, 2.2), every=5.5)
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}", "Barb{k}", "Tuft{k}"] + [f"Plume{{k}}_{q}" for q in range(6)] + [f"{w}{{k}}_{i}" for w in ("Flank", "Claw", "ClawB") for i in range(2)]
 FORMS = {

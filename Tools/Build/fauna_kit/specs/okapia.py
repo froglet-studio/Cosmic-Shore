@@ -72,6 +72,8 @@ for k, a in enumerate(K.angles(N)):
             d = rib(f"BarIn{k}_{i}_{q}", a["name"], [K.along(a, t1)[0], K.along(b, u1)[0]], (1.0, 1.0), 18.0, sway=WALK)
             limbs += [c, d]
             membranes.append(K.web(c, d, 2))
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}"] + [f"{w}{{k}}_{i}" for w in ("Mask",) for i in range(2)] + [f"{w}{{k}}_{i}_{q}" for w in ("Bar", "BarIn") for i in range(2) for q in range(2)] + [f"{w}{{k}}_{q}" for w in ("Case", "CaseIn") for q in range(2)] + ["Crest{k}", "CrestIn{k}"]
 FORMS = {

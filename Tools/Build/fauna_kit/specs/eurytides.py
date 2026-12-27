@@ -65,6 +65,8 @@ for k, a in enumerate(K.angles(N)):
             membranes.append(K.web(x, y, 2))
         limbs.append(rib(f"Vein{k}_{i}", f"{name}{k}", [min((K.along(side, j / 160)[0] for j in range(62, 90)), key=lambda p: abs(math.hypot(p[0], p[1]) - 53.0)), P(52.0, c + s * 15.0), P(48.0, c + s * 4.0)], (1.2, 1.2), 9.0, normal=out))          # the front edge of the hind wing
         limbs.append(rib(f"Mask{k}_{i}", f"{name}{k}", [K.along(side, 0.05)[0], P(7.0, c + s * 13.0), P(9.0, c + s * 22.0)], (0.9, 2.4), 5.0, normal=out, sway=WAG))          # a knobbed feeler
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes += [K.web(f"Fore{k}", f"Core{k}", 3, every=2.6), K.web(f"CoreIn{k}", f"Hind{k}", 3, every=2.6)]
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Core{k}", "CoreIn{k}", "Vein{k}_0", "Vein{k}_1"] + [f"{w}{{k}}_{i}_{q}" for w in ("Bar", "BarIn") for i in range(2) for q in range(3)]
 FORMS = {

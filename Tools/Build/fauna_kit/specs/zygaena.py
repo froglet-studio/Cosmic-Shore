@@ -68,6 +68,8 @@ for k, a in enumerate(K.angles(N)):
             limbs += [x, y]
             membranes.append(K.web(x, y, 3))
         limbs.append(rib(f"Mask{k}_{i}", f"{name}{k}", [K.along(side, 0.965)[0], P(97.0, c + s * 9.0), P(106.0, c + s * 17.0), P(113.0, c + s * 26.0), P(113.0, c + s * 34.0), P(108.0, c + s * 38.0)], (1.6, 4.4), 5.0, normal=out, sway=WAG))          # a thick feeler, swelling and curling
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}", "Case{k}", "CaseIn{k}"] + [f"{w}{{k}}_{i}_{q}" for w in ("Spot", "SpotIn") for i in range(2) for q in range(5)]
 FORMS = {

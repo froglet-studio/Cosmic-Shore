@@ -70,6 +70,8 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Fan{k}_{i}", f"{name}{k}", [K.along(side, 0.02)[0], P(3.0, -9.0 + s * 17.0), P(10.0, -9.0 + s * 21.0), P(17.0, -9.0 + s * 17.0), K.along(side, 0.17)[0]], (2.0, 1.4), 5.0, normal=out))          # half of the tail fan
         for q, (t, r0, dr) in enumerate(((0.51, 41.0, -9.0), (0.60, 50.0, -2.0), (0.70, 59.0, 5.0))):
             limbs.append(rib(f"Stride{k}_{i}_{q}", f"{name}{k}", [K.along(side, t)[0], P(r0 + dr, -9.0 + s * 21.0), P(r0 + 2.0 * dr, -9.0 + s * 33.0)], (1.8, 0.8), 6.0, sway=WALK))          # a fine leg
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}", "LampIn{k}"] + [f"{w}{{k}}_{q}" for w in ("Bar", "BarIn") for q in range(3)] + [f"{w}{{k}}_{i}" for w in ("Hand", "ClawIn", "Wisp", "Fan") for i in range(2)]
 FORMS = {

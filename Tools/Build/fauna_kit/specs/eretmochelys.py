@@ -70,6 +70,8 @@ for k, a in enumerate(K.angles(N)):
         hem = rib(f"OarIn{k}_{i}", f"{name}{k}", [near(side, 53.0), P(55.0, c + s * 31.0), P(43.0, c + s * 36.0), P(24.0, c + s * 41.0)], (1.8, 1.4), 6.0, normal=out, sway=WALK)
         limbs += [flip, hem]
         limbs.append(rib(f"Aft{k}_{i}", f"{name}{k}", [near(side, 15.0), P(12.0, c + s * 23.0), P(4.0, c + s * 28.0), P(3.0, c + s * 21.0)], (3.4, 2.0), 5.0, normal=out, sway=WALK))          # a short hind one
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Keel{k}", "Belt{k}"] + [f"{w}{{k}}_{q}" for w in ("Bar", "BarIn") for q in range(3)] + [f"{w}{{k}}_{i}_{q}" for w in ("Plate", "PlateIn") for i in range(2) for q in range(2)]
 FORMS = {

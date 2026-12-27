@@ -70,6 +70,8 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"VaneIn{k}_{i}", f"Vane{k}_{i}", [K.along(limbs[-1], 0.05)[0], P(56.0, c + s * 30.0), P(42.0, c + s * 41.0), P(35.0, c + s * 44.0)], (1.4, 0.8), 9.0, normal=out, sway=WAG))          # its vein
         limbs.append(rib(f"Stride{k}_{i}", f"{name}{k}", [K.along(side, 0.69)[0], P(82.0, c + s * 22.0), P(92.0, c + s * 28.0), P(102.0, c + s * 27.0)], (2.2, 1.0), 6.0, sway=WALK))          # a front leg
         limbs.append(rib(f"Step{k}_{i}", f"{name}{k}", [K.along(side, 0.40)[0], P(28.0, c + s * 24.0), P(14.0, c + s * 30.0), P(6.0, c + s * 27.0)], (2.2, 1.0), 6.0, sway=WALK))          # a hind leg, trailing
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}"] + [f"{w}{{k}}_{q}" for w in ("Bar", "BarIn") for q in range(4)] + [f"{w}{{k}}_{i}" for w in ("Case", "CaseIn", "Vane", "VaneIn") for i in range(2)]
 FORMS = {

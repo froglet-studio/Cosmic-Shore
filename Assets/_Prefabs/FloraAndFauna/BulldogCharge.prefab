@@ -1253,7 +1253,7 @@ Transform:
   m_GameObject: {fileID: 818251100758460661}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.934535, z: -6.817526}
+  m_LocalPosition: {x: 0, y: -1.615274, z: -5.720547}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1286,7 +1286,7 @@ Transform:
   m_GameObject: {fileID: 574746995653139740}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -13.034535, z: -9.817526}
+  m_LocalPosition: {x: 0, y: -12.715274, z: -8.720547}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1374,7 +1374,7 @@ Transform:
   m_GameObject: {fileID: 449270505297532009}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 13.034535, z: 9.817526}
+  m_LocalPosition: {x: 0, y: 12.715274, z: 8.720547}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1715,7 +1715,7 @@ Transform:
   m_GameObject: {fileID: 1139591301576642175}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.854956, y: 46.908798, z: -8.384565}
+  m_LocalPosition: {x: 7.614446, y: 46.018706, z: -9.942629}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1748,7 +1748,7 @@ Transform:
   m_GameObject: {fileID: 587072847007379681}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.854956, y: -37.969483, z: 12.013007}
+  m_LocalPosition: {x: 7.614446, y: -38.859575, z: 10.454943}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1836,7 +1836,7 @@ Transform:
   m_GameObject: {fileID: 3794628713939808}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.854956, y: 37.969483, z: -12.013007}
+  m_LocalPosition: {x: -7.614446, y: 38.859575, z: -10.454943}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2023,7 +2023,7 @@ Transform:
   m_GameObject: {fileID: 1009588525566676566}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.854956, y: 46.908798, z: -8.384565}
+  m_LocalPosition: {x: -7.614446, y: 46.018706, z: -9.942629}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2056,7 +2056,7 @@ Transform:
   m_GameObject: {fileID: 705656152193577722}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.854956, y: -37.969483, z: 12.013007}
+  m_LocalPosition: {x: -7.614446, y: -38.859575, z: 10.454943}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2144,7 +2144,7 @@ Transform:
   m_GameObject: {fileID: 1035136628346962810}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.854956, y: 37.969483, z: -12.013007}
+  m_LocalPosition: {x: 7.614446, y: 38.859575, z: -10.454943}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2230,7 +2230,7 @@ MonoBehaviour:
   - {fileID: 365178401914817884}
   - {fileID: 277996192237023870}
   bankRoot: {fileID: 9092437090346515695}
-  reach: 92.707
+  reach: 96.956
   lagSeconds: 0.126
   maxLag: 0.32
   springHz: 1.95
@@ -2243,95 +2243,95 @@ MonoBehaviour:
   maxBankDegrees: 38
   turnFields: {fileID: 4900000, guid: 49cd3bc9b6c8f2641993deeb4d044723, type: 3}
   turnField: 0
-  turnLength: 184.1316
+  turnLength: 187.4632
   turnCentre: {x: 0, y: 0, z: -61.821028}
   turnSmoothing: 0.1
   riderTurnBasis:
-  - 0.118571
-  - -0.13762
-  - -0.288497
-  - -0.17092
-  - 0.178618
-  - -0.076426
-  - 0.079338
-  - -0.108412
-  - 0.118659
-  - -0.121433
-  - -0.292629
-  - -0.171928
-  - 0.180649
-  - -0.108529
-  - 0.104775
-  - -0.109709
-  - 0.12098
-  - -0.10147
-  - -0.284658
-  - -0.165015
-  - 0.186219
-  - -0.141831
-  - 0.125601
-  - -0.110046
-  - 0.102161
-  - -0.095286
-  - -0.294705
-  - -0.176836
-  - 0.194741
-  - -0.155952
-  - 0.148252
-  - -0.116106
-  - -0.036087
-  - -0.211654
-  - -0.405345
-  - -0.291051
-  - 0.185253
-  - 0.005515
-  - 0.090819
-  - -0.119405
-  - 0.086791
-  - -0.123658
-  - -0.33169
-  - -0.012372
-  - 0.100751
-  - 0.053655
-  - -0.075612
-  - -0.00649
-  - 0.08131
-  - -0.106229
-  - -0.350638
-  - 0.023237
-  - 0.083305
-  - 0.058877
-  - -0.087339
-  - 0.011564
-  - 0.079084
-  - -0.087785
-  - -0.354515
-  - 0.062584
-  - 0.071707
-  - 0.065394
-  - -0.098657
-  - 0.031443
-  - 0.052281
-  - -0.074383
-  - -0.382388
-  - 0.081846
-  - 0.063611
-  - 0.076286
-  - -0.113126
-  - 0.038926
-  - -0.083619
-  - -0.159329
-  - -0.471104
-  - -0.131525
-  - 0.118085
-  - 0.068314
-  - -0.0806
-  - -0.04578
-  - -0.559249
-  - -0.315609
-  - -0.415858
-  - -0.102964
-  - 0.055066
-  - -0.12786
-  - 0.067164
-  - 0.134167
+  - 0.114934
+  - -0.140944
+  - -0.289101
+  - -0.174222
+  - 0.180387
+  - -0.070839
+  - 0.07703
+  - -0.110114
+  - 0.115837
+  - -0.12562
+  - -0.292922
+  - -0.175343
+  - 0.182654
+  - -0.102173
+  - 0.102546
+  - -0.11148
+  - 0.118182
+  - -0.105087
+  - -0.289081
+  - -0.168481
+  - 0.185159
+  - -0.136538
+  - 0.124022
+  - -0.110596
+  - 0.100375
+  - -0.099871
+  - -0.296986
+  - -0.180309
+  - 0.195032
+  - -0.149762
+  - 0.146371
+  - -0.117198
+  - -0.037754
+  - -0.212527
+  - -0.411402
+  - -0.289296
+  - 0.181142
+  - 0.005258
+  - 0.091925
+  - -0.116991
+  - 0.082886
+  - -0.125868
+  - -0.331522
+  - -0.017625
+  - 0.104131
+  - 0.054982
+  - -0.076138
+  - -0.009302
+  - 0.077911
+  - -0.108958
+  - -0.34944
+  - 0.017965
+  - 0.087244
+  - 0.059527
+  - -0.087717
+  - 0.008977
+  - 0.076509
+  - -0.090171
+  - -0.359065
+  - 0.055869
+  - 0.072122
+  - 0.0651
+  - -0.097844
+  - 0.027578
+  - 0.050118
+  - -0.077409
+  - -0.38312
+  - 0.076042
+  - 0.065918
+  - 0.075357
+  - -0.112697
+  - 0.036048
+  - -0.08416
+  - -0.161404
+  - -0.477732
+  - -0.133064
+  - 0.11397
+  - 0.066121
+  - -0.07769
+  - -0.047217
+  - -0.550723
+  - -0.314395
+  - -0.41893
+  - -0.107012
+  - 0.056387
+  - -0.123737
+  - 0.064972
+  - 0.129308
