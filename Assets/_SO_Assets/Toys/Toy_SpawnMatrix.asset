@@ -6326,6 +6326,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a7a41e62754b11183419957ec5b7d9c2, type: 2}
     - {fileID: 11400000, guid: e22c85b51fd8b4049d237f95804c6aad, type: 2}
     - {fileID: 11400000, guid: 5720783001d4d09d09136867f856acaf, type: 2}
+  - Name: OneAtATime
+    ElementConfigs:
+    - {fileID: 11400000, guid: 284fe2f8bd63ac8a6239a0dca1b7c05a, type: 2}
+    - {fileID: 11400000, guid: 7bc480d7d673f5b2dbf0fa817f3ed2cc, type: 2}
+    - {fileID: 11400000, guid: a57613123827a215553b5dfea0e355da, type: 2}
+    - {fileID: 11400000, guid: 4c373b932a81ccab024d1d5fc9cbd176, type: 2}
+  - Name: LongWayRound
+    ElementConfigs:
+    - {fileID: 11400000, guid: 256c437648c019b4951f8e0380235185, type: 2}
+    - {fileID: 11400000, guid: 730a8085679ed161064b554156788b3d, type: 2}
+    - {fileID: 11400000, guid: 88f28cf6e41bb912a4a1bf0d15a7776e, type: 2}
+    - {fileID: 11400000, guid: 6fb7eb6c3163b52dce85e3c35ff90b29, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8467,6 +8479,10 @@ MonoBehaviour:
     Description: "Hurry when you are near, dawdle when you are far, and it comes out even. Each element is its own plant."
   - Species: ToAPoint
     Description: "Everything in here is aimed at you. Each element is its own plant."
+  - Species: OneAtATime
+    Description: "The fire stays where it is. Everything else moves on. Each element is its own plant."
+  - Species: LongWayRound
+    Description: "Nothing is let go until it has been all the way down and back. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
