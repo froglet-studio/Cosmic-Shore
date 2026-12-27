@@ -16830,6 +16830,21 @@ And ten more, from quail asleep in a ring to a partridge in a pear tree:
 
 They ask for a gap in the ring, a towel by the boiler, a gate that's open, and one stick that goes across and stays there.
 
+And ten more, from a dog chasing its tail to a bonobo with a marshmallow:
+
+- **It Had It a Minute Ago**: a dog going round the core after its own tail, seen from above.
+- **There Was Somebody Thin in There**: a sheep being shorn, with the fleece gone right round the core in one piece.
+- **They Had Only Gone In for Milk**: a small car with the core inside it and a goat standing on the roof.
+- **It Knew Before You Did**: a cat along the top of a radiator with its legs hanging down, and the core inside.
+- **He Is With the Council**: a langur with both arms round the core. The city of Delhi did employ them to keep other monkeys off.
+- **It Has Got Something for You**: a fulmar chick with its beak open round the core, about to spit oil.
+- **Do Not Make Any Sudden Socks**: polecats hopping sideways round the core with their backs up.
+- **There Is a Queue, You Know**: vultures all round the core with their wings out, and a jackal jumping into the gap.
+- **Somebody Has Ordered Forty Light Bulbs**: a grey parrot holding on to the core, which is the thing on the shelf that does your shopping. It's a true story.
+- **He Likes His Done on Both Sides**: a bonobo holding a marshmallow by a fire he's lit himself. It's a true story too.
+
+They ask for enough floor, the heating on, a sock coming round a door, and some matches out of somebody's bag.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

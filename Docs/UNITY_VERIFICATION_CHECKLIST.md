@@ -3995,6 +3995,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Had It a Minute Ago, There Was Somebody Thin in There, They Had Only Gone In for Milk, It Knew Before You Did, He Is With the Council, It Has Got Something for You, Do Not Make Any Sudden Socks, There Is a Queue, You Know, Somebody Has Ordered Forty Light Bulbs, He Likes His Done on Both Sides (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Had It a Minute Ago**: does it read as a dog after its tail?
+2. **There Was Somebody Thin in There**: does it read as a sheep, and does the fleece read as one piece?
+3. **They Had Only Gone In for Milk**: does it read as a car, and do you see the goat?
+4. **It Knew Before You Did**: does it read as a cat on a radiator?
+5. **He Is With the Council**: does it read as a monkey, and do you find the small ones leaving?
+6. **It Has Got Something for You**: does it read as a chick with its beak open?
+7. **Do Not Make Any Sudden Socks**: do they read as polecats, and do you find the sock?
+8. **There Is a Queue, You Know**: do they read as vultures, and do you find the jackal?
+9. **Somebody Has Ordered Forty Light Bulbs**: does it read as a parrot, and do you see the kite?
+10. **He Likes His Done on Both Sides**: do you see the stick and the marshmallow?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Everybody Take a Direction, It Could Do This All Day, It Is a Snake, and That Is That, She Gets Off at the Trough, It Is Not Speaking to Anybody, He Has Been Told About the Sun, There Is a Whole Field Either Side of It, One of Them Has Got to Stay Up, You Go and Tell It, It Has Never Been Up a Tree in Its Life (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
