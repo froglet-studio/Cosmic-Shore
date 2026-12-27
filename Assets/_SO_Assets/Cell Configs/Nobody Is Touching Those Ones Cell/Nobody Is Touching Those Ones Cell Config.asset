@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Is Touching Those Ones Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Is Touching Those Ones
+  Description: He has got it on his belly, on a strap, like a tray of ice creams, and it is a violin only somebody has been at it. It has got little wooden keys all along underneath. He pushes one up and a tiny flag goes and leans on the string for him. So he has not got to use his fingers at all, he said, which is good, because it is minus twenty and he is outside a church. And there is a very short bow. And it is a tune. But it is not only a tune, because there is a sort of a shining on it, that goes on after he has stopped. And I said, what is that? And he said, look underneath. There are twelve more strings! They are under the other ones, and he can not even get at them. The bow does not touch them. The keys do not touch them. Nobody touches them. They just hear their own name and they join in. If you play somebody else's note they do not do anything, they just hang there. That is all that they are for. They have been in there for six hundred years, waiting for somebody to say it. I tried saying mine to a piano, with the pedal down. It said it back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 3cb150bc219a7add2eea16f49ebfcd7b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6d1449392c74eb6adf0e798a5f02f34f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8da92d3b69160e54d6d0390272fe2b35, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 22447200
+    RestlessExitVolume: 22444000
+    FrenzyEnterVolume: 22493600
+    FrenzyExitVolume: 22484000

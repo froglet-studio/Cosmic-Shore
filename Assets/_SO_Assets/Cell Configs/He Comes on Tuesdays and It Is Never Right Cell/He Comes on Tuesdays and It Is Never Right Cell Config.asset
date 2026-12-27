@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Comes on Tuesdays and It Is Never Right Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Comes on Tuesdays and It Is Never Right
+  Description: He takes the whole front off it, and there it is, and it is full. There are two hundred and thirty strings in there, and they are pulling. If you add them all up they are pulling as hard as a row of elephants, and there is a great big iron harp in there so that they do not pull the piano shut. And he has got a little hammer, that is a spanner, and a bit of red felt. And he hits one note, and he hits another note, and you can hear them argue. It goes wow, wow, wow. That is the bit where they do not agree. And he turns it a hair, and it goes wow. Wow. And then it is quite slow. And then he stops! He stops before it goes away. And I said, that one is still wrong. And he said, it is all wrong. You can not get them all right, there is not room. If you make every one of the fifths perfect then you go all the way round, and you come back to where you started, and it is not there. It has missed by a little bit. So he takes that little bit, and he breaks it up into twelve, and he hides one in every note. And so nobody has got it bad. He says that is manners.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 15c60c8c544d4d3fcee2eb505bec554d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d46668ec87878a94ad0e28a653146245, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aa6cdc971b1f310a56810a44dd37e94d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 38454200
+    RestlessExitVolume: 38451000
+    FrenzyEnterVolume: 38500600
+    FrenzyExitVolume: 38491000
