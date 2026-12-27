@@ -18056,6 +18056,21 @@ And ten more, from a polar bear cub with a bottle to a badger on a football pitc
 
 They ask for a bottle as big as a bear, a front door, a corner shop, an X-ray on a light box, a tin bath, a motorway, a small car, the inside of a hippo's mouth, a block of flats made of sticks, and a football pitch with holes in it.
 
+And ten more, from a parrot in the shower to a dalmatian on wet paint:
+
+- **It Is Only Good on the First Verse**: a parrot on a shower rail with its wings out, singing, with the water on beside it and the core for the steam.
+- **She Is a Medium**: a rescued hen with hardly a feather, wearing a knitted cardigan that goes right round the core.
+- **It Has Got His Exact Voice**: a seal sitting round the core with its mouth open, and a man's voice coming out of it both sides.
+- **He Did Not Look Lost**: a penguin walking away from all the others, with the core and some mountains in front of it.
+- **A Tree Does Not Carry Like That**: a woodpecker on a chimney hammering its metal cowl, which has the core in it, with the noise going out in rings.
+- **I Have Not Run Off, I Am Having My Walk**: an old white horse walking over the core and a zebra crossing, with a card round her neck to say she isn't lost.
+- **It Is Going Through to His Voicemail**: a pelican with the core for its belly, looking down at itself, because it has swallowed a phone and it's ringing.
+- **Forty-Seven Has Been in the Pub**: six bees going round the core on their comb, each with its number on its back.
+- **They Would Have All Voted for Him**: three dogs tied up round a ballot box with the core in it, all watching the door.
+- **He Was All Spots When He Went Out**: a dalmatian standing over the core with spots at the front and stripes at the back, and the painted bench behind.
+
+They ask for a shower with a rail, a cardigan as big as a hen, a pool with people going past, a lot of ice, a chimney with a tin cowl, a street with a crossing, a pier, a numbered hive, a ballot box, and a bench that isn't dry yet.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

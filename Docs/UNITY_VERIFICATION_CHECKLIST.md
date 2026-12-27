@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Is Only Good on the First Verse, She Is a Medium, It Has Got His Exact Voice, He Did Not Look Lost, A Tree Does Not Carry Like That, I Have Not Run Off, I Am Having My Walk, It Is Going Through to His Voicemail, Forty-Seven Has Been in the Pub, They Would Have All Voted for Him, He Was All Spots When He Went Out (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Only Good on the First Verse**: does it read as a parrot, and do you see the shower?
+2. **She Is a Medium**: does it read as a hen, and do you see that she has a cardigan on?
+3. **It Has Got His Exact Voice**: does it read as a seal, and do you see that it is talking?
+4. **He Did Not Look Lost**: does it read as a penguin, and do you see that it is going the other way?
+5. **A Tree Does Not Carry Like That**: does it read as a woodpecker, and do you see the noise?
+6. **I Have Not Run Off, I Am Having My Walk**: does she read as a horse, and do you see the card and the crossing?
+7. **It Is Going Through to His Voicemail**: does it read as a pelican, and do you see that it is ringing?
+8. **Forty-Seven Has Been in the Pub**: do they read as bees, and can you read a number the right way round?
+9. **They Would Have All Voted for Him**: do they read as dogs, and do you see the cross on the box?
+10. **He Was All Spots When He Went Out**: does it read as a dalmatian, and do you see both the spots and the stripes?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 He Was Up Every Two Hours With It, There Was No Stamp on It, He Always Has the Same Ones, They Have Only Found the Half, She Has Found Out About the Hose, It Has Kept to Its Lane All the Way, They Had Only Gone Out for a Lamp, He Uses a Whole Tube, There Is Always Somebody Doing an Extension, The Match Has Been Put Back to Never (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
