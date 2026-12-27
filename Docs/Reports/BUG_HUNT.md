@@ -165,8 +165,10 @@
 - **By hand, 2026-12-27 (662 branches): 344 open, 29 being checked after a fix** (373 issues; 363 and 10 before the
   marks). The hunt ran on `Ys-work`, where Yash now works and tests (fixes land there; he promotes to
   `bleeding-edge`). It began with the merge of `bleeding-edge` into `Ys-work` (`5fe14386b6`): Amoebius's build of the
-  game's scripts and Unity's own compiler run outside the editor both give 0 errors. No Unity editor opened the
-  branch during the hunt, so the import of the merge's 87,000 files and every edit-mode test are still to run.
+  game's scripts and Unity's own compiler run outside the editor both give 0 errors. Yash opened the
+  Unity editor on the merge commit at the end of the hunt (20:25): its first script compile built all seven project
+  assemblies with 0 errors (142 warnings). That compile is of the merge only; the hunt's own fixes have been compiled
+  outside the editor only, and every edit-mode test is still to run.
   Bidipta's fifteen open errors (one play run on 2026-12-24, 09:32 to 10:47 UTC) come down to one event: the editor
   froze for 31 minutes in Skim Race (`stall 1848.9s`, window not focused), the sign-in expired, and the Relay
   connection, the lobby socket and the Friends service all went with it. One of those is a fault in game code and is
@@ -375,7 +377,7 @@ games the daily challenge should offer is its owner's call.
 
 ## 3. Fixed
 
-### 2026-12-27 (by hand, on `Ys-work`; Amoebius build 0 errors, Unity's compiler outside the editor 0 errors; not opened in Unity, no Unity tests run)
+### 2026-12-27 (by hand, on `Ys-work`; Amoebius build 0 errors, Unity's compiler outside the editor 0 errors; the Unity editor compiled the merge `5fe14386b6` with 0 errors, not the fixes; no Unity tests run)
 
 - **E-cbee731a01, E-d8dcb12dd5** "Unable to call FriendsService.ForceRelationshipsRefreshAsync / SetPresenceAsync:
   Friends Service is not initialized" every refresh after a sign-in expires (Bidipta, after a 31 minute editor
