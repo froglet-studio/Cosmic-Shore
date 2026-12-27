@@ -16,7 +16,8 @@ So the tracks, the crystal anchors, the rings and the I4 ruins are untouched. Wh
 flies in, the way Thresher Time's four cells were made (author_thresher_time_assets.py):
 
   * Four cell configs, copied from the Skim Race Cell Config (never edited: other generators read it as a donor), each
-    naming its own spawn profile, the prepared ground SpawnableSkimRaceLifeformSites at its own EnvironmentIntensity,
+    naming its own spawn profile, the prepared ground SpawnableSkimRaceLifeformSites at its own EnvironmentIntensity
+    (which since 2026-12-27 also lays the prism set pieces of SkimRaceSetPieces, section 5d, from SpawnablePrism),
     and the cell kit's kelp membrane, minnow motes in streams and the murk sky (Docs/CELL_PARTS.md; no starfield, river,
     hearth or spiral sky, because a race cell is open sea, where stars are not seen).
   * Plants are the shared species most cells already grow (Assets/_SO_Assets/Lifeforms, the Time variants, because Skim
@@ -55,6 +56,10 @@ SCRIPTS = {
     "SkimRaceLifeformSites": "Assets/_Scripts/Controller/Arcade/SkimRaceLifeformSites.cs",
     "SpawnableSkimRaceLifeformSites": "Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableSkimRaceLifeformSites.cs",
     "SkimRaceLifeformSitesTests": "Assets/_Scripts/Tests/Editor/SkimRaceLifeformSitesTests.cs",
+    # The set pieces the prepared ground also lays (SKIMRACE.md section 5d, 2026-12-27).
+    "SkimRaceSetPieces": "Assets/_Scripts/Controller/Arcade/SkimRaceSetPieces.cs",
+    "SkimRaceSetPieceShapes": "Assets/_Scripts/Controller/Arcade/SkimRaceSetPieceShapes.cs",
+    "SkimRaceSetPiecesTests": "Assets/_Scripts/Tests/Editor/SkimRaceSetPiecesTests.cs",
 }
 G_SCRIPT = {k: guid(f"script/{k}") for k in SCRIPTS}
 G_SITES_PREFAB = guid("prefab/SpawnableSkimRaceLifeformSites")
@@ -73,9 +78,12 @@ EXISTING = {
     "MembraneKelp": lib.existing_guid("Assets/_Prefabs/Environment/CellParts/Membrane Kelp.prefab"),
     "CytoplasmMinnowStreams": lib.existing_guid("Assets/_Prefabs/Environment/CellParts/Cytoplasm Minnow streams.prefab"),
     "SkyMurk": lib.existing_guid("Assets/_Graphics/Skyboxes/CellParts/Sky Murk.mat"),
+    # The prism the set pieces are built from: the one the garden ruins and the authored worlds use.
+    "SpawnablePrism": lib.existing_guid("Assets/_Prefabs/Trails/SpawnablePrism.prefab"),
 }
 # The cell kit's part prefabs keep their root GameObject and their component at fixed ids (cell_parts.IDS).
 PART_GO, PART_COMPONENT = 4210000000000001, 4210000000000003
+PRISM_COMPONENT = 4563009547826722997   # Prism on SpawnablePrism.prefab
 TRACK_COMPONENT = 919132148000000003   # SpawnableWaypointTrack on SkimRaceWaypointTrack.prefab
 SITES_IDS = (5512260000000001, 5512260000000002, 5512260000000003)   # the sites prefab's GameObject, Transform, script
 
@@ -205,16 +213,19 @@ MonoBehaviour:
   layAcrossFrames: 0
   layBudgetMsPerFrame: 6
   intensityLevel: 1
-  prism: {{fileID: 0}}
+  prism: {{fileID: {PRISM_COMPONENT}, guid: {EXISTING['SpawnablePrism']}, type: 3}}
   density: 1
   spawnClearRadius: 200
   spawnClearPoints:
   - {{x: 700, y: 0, z: -200}}
   track: {{fileID: {TRACK_COMPONENT}, guid: {EXISTING['Track']}, type: 3}}
   faunaCorridorStandoff: 50
+  laySetPieces: 1
 """
 emit(SITES_PREFAB, SITES_PREFAB_TEXT)
 emit(SITES_PREFAB + ".meta", lib.prefab_meta_text(G_SITES_PREFAB))
+if f"&{PRISM_COMPONENT}\nMonoBehaviour:" not in read("Assets/_Prefabs/Trails/SpawnablePrism.prefab"):
+    errors.append(f"SpawnablePrism.prefab: the Prism is no longer component {PRISM_COMPONENT}")
 if f"&{TRACK_COMPONENT}\nMonoBehaviour:" not in read(TRACK_PREFAB):
     errors.append(f"{TRACK_PREFAB}: the SpawnableWaypointTrack is no longer component {TRACK_COMPONENT}")
 

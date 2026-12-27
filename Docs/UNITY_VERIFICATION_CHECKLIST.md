@@ -44394,3 +44394,27 @@ No game was flown: the Amoebius player did not reach the menu on the test PC tha
 3. Same with a gamepad: the keycap reads **RS**; push the right stick to its rim.
 4. The other three cards still read SPACE / A (Switch), nothing (Nucleus Seeding), RSHIFT / RT (Throttle); the Drift
    card beside the row reads LSHIFT / LT.
+
+## 🔴 Skim Race: prism set pieces on and round the track, plants nearer (2026-12-27, `claude/ys-skimrace-env-1227`, NOT RUN IN EDITOR)
+
+**What changed.** Skim Race's environment prefab (`SpawnableSkimRaceLifeformSites`) now also lays shapes built of
+prisms in Jade, Ruby and Gold: arches, canopies, rib tunnels, vines and slaloms on the track; crystal clusters,
+jellyfish, fish schools, coral fans and shells beside it; a few large landmarks further out (`SKIMRACE.md` §5d).
+1,706 / 2,447 / 3,408 / 2,916 prisms at I1 to I4. The planting sites moved nearer the track (lane 200 / 90 / 55 / 35 u,
+was 250 / 140 / 85 / 50). Tracks, rings, crystals, ruins, vessel and AI are unchanged.
+
+**What ran outside Unity.** The two new files and the sowing compile against the simulation shim and were run on the
+baked ribbons: counts above, every prism outside its lane and every ring's water, colour volume 33% each, the same
+output on a second run. The asset generator matches disk. No Unity compile, no EditMode test and no flight was run.
+
+**In the editor.**
+1. Compile: no red errors. Test Runner > EditMode > `SkimRaceSetPiecesTests` (8, new) and `SkimRaceLifeformSitesTests`.
+2. Arcade > Skim Race, Squirrel, intensity 1, 2, 3 and 4, one lap each. Are there shapes on and beside the track in
+   three colours? Is any ring blocked, or any shape so near the start that the launch hits it?
+3. Fly under a canopy and through a rib tunnel on the track: does the boost climb faster than on bare track?
+4. I2 to I4: are the shapes near enough to make following the track harder without making it unfair? Which shapes
+   are in the way, and which are too far to matter?
+5. The cell's phase at the start of each intensity: it should read Calm, as before, and plants should grow.
+6. Frame rate at I3 and I4 on this PC and on the low-end laptop, against `Docs/Reports/SKIM_RACE_LOW_END_2026-12-27.md`.
+7. With AI opponents: do they finish a lap, and how much slower than before?
+8. Host plus one client: do both see the same shapes in the same places and colours?

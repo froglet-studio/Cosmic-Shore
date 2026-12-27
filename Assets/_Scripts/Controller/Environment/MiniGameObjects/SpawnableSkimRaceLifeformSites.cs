@@ -5,12 +5,19 @@ using CosmicShore.Utility;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// Skim Race's prepared ground (SKIMRACE.md §5c): the environment each Skim Race cell config names, which lays
-    /// NO prism and sows the planting sites <see cref="SkimRaceLifeformSites"/> computes round the ribbon of its
-    /// intensity. The cell hands those sites to its ordinary flora spawner (<see cref="Cell.TryTakePlantingSite(FloraSiteKind, out Vector3, out Vector3)"/>),
+    /// Skim Race's environment (SKIMRACE.md §5c and §5d): what each Skim Race cell config names. It does two things
+    /// round the ribbon of its intensity.
+    ///
+    /// <para><b>Prepared ground.</b> It sows the planting sites <see cref="SkimRaceLifeformSites"/> computes. The cell
+    /// hands those sites to its ordinary flora spawner (<see cref="Cell.TryTakePlantingSite(FloraSiteKind, out Vector3, out Vector3)"/>),
     /// so the plants are the cell's own, grown under the ecology law; this component never spawns a lifeform.
     /// At I1 and I2 it also asks the cell to keep its fauna out of a tube round the ribbon
-    /// (<see cref="ICellFaunaCorridorSource"/>, steering and diet, never a wall); at I3 and I4 creatures may cross.
+    /// (<see cref="ICellFaunaCorridorSource"/>, steering and diet, never a wall); at I3 and I4 creatures may cross.</para>
+    ///
+    /// <para><b>Set pieces.</b> It lays the prism shapes <see cref="SkimRaceSetPieces"/> computes (arches, canopies,
+    /// rib tunnels, vines, slaloms, crystal clusters, jellyfish, fish schools, coral fans, shells) in Jade, Ruby and
+    /// Gold. They are ordinary prism mass. What they add to the cell is told to its phase ladder
+    /// (<see cref="ICellPhaseBaseline"/>), so the cell opens as calm as it did without them.</para>
     ///
     /// <para>The ribbon is read from <see cref="track"/>, the baked copy of the scene's waypoint track
     /// (<c>SkimRaceWaypointTrack.prefab</c>, the same copy <c>SkimRaceRuinsShippedTrackTests</c> reads), exactly as
@@ -20,7 +27,7 @@ namespace CosmicShore.Gameplay
     /// <para>The intensity is the cell config's <c>EnvironmentIntensity</c> (one config per intensity, chosen by the
     /// scene's IntensityWise cell), passed in through <see cref="SpawnableBase.Spawn(int)"/>.</para>
     /// </summary>
-    public class SpawnableSkimRaceLifeformSites : CellEnvironmentSpawnableBase, ICellFaunaCorridorSource
+    public class SpawnableSkimRaceLifeformSites : CellEnvironmentSpawnableBase, ICellFaunaCorridorSource, ICellPhaseBaseline
     {
         [Header("Skim Race ribbon")]
         [Tooltip("The baked copy of the Skim Race scene's waypoint track (SkimRaceWaypointTrack.prefab). " +
@@ -30,12 +37,22 @@ namespace CosmicShore.Gameplay
         [Tooltip("How far past the corridor wall a pushed-out fauna goal lands (FaunaCorridor.GoalStandoff).")]
         [Min(0f)] [SerializeField] float faunaCorridorStandoff = 50f;
 
-        /// <summary>Bump when the sowing math changes, so a cached build is not served.</summary>
-        const int LayoutVersion = 1;
+        [Header("Set pieces")]
+        [Tooltip("Lay the prism set pieces round the ribbon (SkimRaceSetPieces). Off = prepared ground only, as on " +
+                 "2026-12-26. How many are laid follows Density above; where each stands does not.")]
+        [SerializeField] bool laySetPieces = true;
+
+        /// <summary>Bump when the sowing or set piece math changes, so a cached build is not served.</summary>
+        const int LayoutVersion = 2;
 
         readonly List<Vector3> _ribbon = new();
         readonly List<Vector3> _normals = new();
         readonly List<bool> _markers = new();
+        readonly List<SkimRaceSetPiecePart> _setPieces = new();
+        readonly List<RaceGate> _ruinGates = new();
+        readonly List<SpearlineRuinPart> _ruinParts = new(), _ruinsStanding = new();
+        readonly List<SpearlineRuinWheel> _ruinWheels = new();
+        readonly List<bool> _ruinLaid = new();
 
         /// <summary>The intensity this environment sows for (the cell config's EnvironmentIntensity).</summary>
         public int Intensity => Mathf.Clamp(intensityLevel, 1, 4);
@@ -43,14 +60,21 @@ namespace CosmicShore.Gameplay
         /// <summary>How many sites the last build sowed (diagnostics and tests).</summary>
         public int SownSiteCount { get; private set; }
 
+        /// <summary>The set piece prisms' laid volume (Σ |x·y·z|): what this environment adds to the measured phase
+        /// ladder (<see cref="ICellPhaseBaseline"/>).</summary>
+        public float PhaseBaselineVolume { get; private set; }
+
+        /// <summary>How many set piece prisms the last build laid, for the ladder's count backstop.</summary>
+        public int PhaseBaselinePrisms { get; private set; }
+
         public override bool PreparesPlantingSites => track != null;
 
         protected override int DefaultSeed => 1226;
 
-        // The output is planting sites alone, read off the track every build: nothing to bake.
+        // Read off the track every build, in a few tens of milliseconds: nothing to bake.
         protected override bool BakesLayout => false;
 
-        protected override int LayCapacity => 0;
+        protected override int LayCapacity => 4096;
 
         protected override void BuildEnvironment()
         {
@@ -63,8 +87,37 @@ namespace CosmicShore.Gameplay
             foreach (var site in sites) Sow(site.Position, site.Up, site.Kind);
             SownSiteCount = (_plantingSites?.Count ?? 0) - before;
 
+            LaySetPieces(sites);
+
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
-                $"[SkimRace] Lifeform sites at intensity {Intensity}: {SownSiteCount} sown round a ribbon of {_ribbon.Count} blocks.");
+                $"[SkimRace] Intensity {Intensity}: {SownSiteCount} planting sites and {PhaseBaselinePrisms} set piece " +
+                $"prisms round a ribbon of {_ribbon.Count} blocks.");
+        }
+
+        /// <summary>The set pieces of this intensity, kept clear of the planting sites just sown and of the garden
+        /// ruins the controller lays round the same ribbon (<see cref="SkimRaceRuins"/>, I4).</summary>
+        void LaySetPieces(List<FloraPlantingSite> sites)
+        {
+            PhaseBaselineVolume = 0f;
+            PhaseBaselinePrisms = 0;
+            if (!laySetPieces || !prism) return;
+
+            SkimRaceRuins.Lay(_ribbon, _markers, Vector3.zero, Intensity, _ruinGates, _ruinParts, _ruinWheels, _ruinLaid);
+            _ruinsStanding.Clear();
+            for (int i = 0; i < _ruinParts.Count; i++)
+                if (_ruinLaid[i]) _ruinsStanding.Add(_ruinParts[i]);
+
+            _setPieces.Clear();
+            SkimRaceSetPieces.Lay(_ribbon, _normals, _markers, Vector3.zero, Intensity, _noiseSeed, sites, _ruinsStanding,
+                                  _setPieces, density);
+            foreach (var part in _setPieces)
+            {
+                int before = _cachedLays.Count;
+                Emit(part.Position, Quaternion.LookRotation(part.Forward, part.Up), part.Scale, part.Domain, part.Kind);
+                if (_cachedLays.Count == before) continue;   // inside the spawn clearance
+                PhaseBaselineVolume += Mathf.Abs(part.Scale.x * part.Scale.y * part.Scale.z);
+                PhaseBaselinePrisms++;
+            }
         }
 
         /// <summary>The fauna corridor round the ribbon, on the rungs that author one. Pure off the track, so it
@@ -96,6 +149,6 @@ namespace CosmicShore.Gameplay
         }
 
         protected override int BuildParameterHash() =>
-            System.HashCode.Combine(Intensity, LayoutVersion, track ? track.name : string.Empty, faunaCorridorStandoff);
+            System.HashCode.Combine(Intensity, LayoutVersion, track ? track.name : string.Empty, faunaCorridorStandoff, laySetPieces);
     }
 }
