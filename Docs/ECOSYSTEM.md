@@ -17336,6 +17336,141 @@ And ten more, from an alpaca minding hens to bumblebees asleep in a flower:
 
 They ask for a hen run, a mile of rope, some shopping trolleys, a pedal boat, and an apple tree.
 
+And ten more, from a bull in a china shop to a fire station dog:
+
+- **It Is Holding Its Breath**: a bull standing over the core in a china shop, with a teacup on one horn.
+- **Wait for the Green Man**: a road round the core with cars on it, and four crows at the crossing with walnuts.
+- **They Were All Wearing Them That Summer**: a killer whale curled round the core with a dead salmon on its nose for a hat.
+- **There Is a Bit of a Breeze Getting Up**: a red squirrel on a piece of bark, with its tail up over the core for a sail.
+- **Do Not Look, Just Step Off**: mandarin ducklings coming down past the core out of a hole in a tree, and their mother calling.
+- **He Goes In Backwards**: a tiger lying in a pool round the core, with a paw out to a coconut.
+- **He Is Not Allowed, He Is at Work**: a police horse standing over the core in the rain, and a child with a carrot.
+- **It Was Only a Small Sneeze**: a panda with all four legs in the air behind the core, and the cub that did it.
+- **Who Is a Good Boy, Come Here**: a parrot on a perch over the core, and the dog it has just called.
+- **He Has Still Got the Hat**: a spotted dog in a fireman's helmet beside the core, with the hose wound round it.
+
+They ask for a shop's worth of plates, some small cars, a dead salmon, a coconut, a carrot, and a fire hose.
+
+And ten more, from a Highland cow's fringe to a cheetah and its dog:
+
+- **It Can See You Perfectly Well**: the face of a Highland cow, with the core for the middle of it and a fringe over the lot.
+- **They Built It in the Way**: an elephant walking through a hotel lobby over the core, with her calf behind her.
+- **It Was a Very Nice Boat**: a walrus asleep round the core in somebody's boat, seen from above.
+- **It Will Be the Man With the Sandwiches**: pigs swimming round the core in clear water, and a boat.
+- **It Took Four Goes**: a black bear lying back in a hammock, with its feet round the core.
+- **The Ground Has Gone Soft**: three fox cubs in the air over a trampoline, one the wrong way up, and their mother on the edge.
+- **It Flagged Down a Bicycle**: a koala standing up against a bicycle wheel with the core for its hub, drinking from a bottle.
+- **They Are on the Wrong Side of the Wall**: an island with a wall round it, and the sheep on the outside eating seaweed.
+- **She Has Hurt Her Ankle**: a cow with flowers round her neck, hanging under a helicopter over the mountains.
+- **The Dog Says It Is All Right**: a cheetah and a dog sitting either side of the core with their heads together.
+
+They ask for a reception desk, a small boat, a hammock, a trampoline, a bicycle, and a helicopter.
+
+And ten more, from an owl in a Christmas tree to a frog and a rocket:
+
+- **It Came With the Tree**: a very small owl looking out of a Christmas tree, with the core in the middle of the branches.
+- **They Could Have Walked**: otters going round and round the core on a slide.
+- **There Have Been Nine Twiggys**: a squirrel on water skis, being pulled round the core by a toy boat.
+- **He Is Back, Put the Sardines Out**: a penguin and an old man in a straw hat, either side of the core.
+- **They Came From the Other End of the Field**: cows with their heads over a fence, and somebody playing them the trombone.
+- **It Knows Which Stop**: a dog asleep round the core on the floor of an underground train, with everybody's shoes round the outside.
+- **He Has It With Two Sugars**: a horse with its neck through a cafe window, over the core, and a very big cup of tea.
+- **It Saves Getting the Mower Up There**: a shop with a lawn on its roof, goats on the lawn, and the core in the shop.
+- **He Is Trying All the Buttons**: a bear at the wheel of a small car, with the core on the passenger seat.
+- **It Wanted to Know What the Noise Was**: a frog in the air with its arms and legs out, the core for its tummy, and a rocket behind.
+
+They ask for a slide, a toy boat, a trombone, an underground carriage, a very big cup, and a car.
+
+And ten more, from a bat on a rocket to pigeons in cowboy hats:
+
+- **It Had Found Somewhere to Hang On**: a bat holding on to the outside of a rocket's big tank, with the core inside it.
+- **It Was Here in October**: a bison standing over the core, sweeping the snow out of the way with its face.
+- **Has He Got Anything to Say**: a cockerel in the dock on one side of the core, and a judge in a big wig on the other.
+- **Has It Gone**: a cheetah on the roof of a safari car, looking in upside down at people sitting very still.
+- **He Is With the Bride**: a llama in a top hat and a bow tie, and the core is the knot in the tie.
+- **It Has Got Them Trained**: a swan with its neck over the core, pulling a rope to ring for its lunch.
+- **It Heard You Put Your Sandwich Down**: the face of a great grey owl, rings and rings of it, with the core in the middle.
+- **They Think It Was the Butler**: three owl chicks on a window sill, and the core is the television.
+- **It Only Wanted the End One**: a kookaburra with a whole string of sausages coming out of its beak, round the core and down to the barbecue.
+- **It Came Up and Asked Him for a Light**: three pigeons in cowboy hats on a sign with light bulbs round it.
+
+They ask for a rocket, a judge's bench, a safari car, a top hat, a bell, a television, a barbecue, and very small cowboy hats.
+
+And ten more, from a sea lion at the fish counter to a raccoon up a tower:
+
+- **It Was Here Before You**: a sea lion with its chin up over the core, at the counter of a fish market.
+- **It Has Come In for Its Tea**: a hippopotamus in a kitchen doorway with the core under its chin, and a lady with a bucket of tea.
+- **One Is Called Alfa and One Is Called Beto**: a donkey standing over the core with shelves of books on its back, and three children.
+- **It Only Wants to See What Happens**: an eagle on one side of the core with its tail underneath it, and a crow pulling the tail.
+- **It Wasn't Me**: a gibbon hanging over the core with one long arm down to a tiger cub's ear.
+- **Somebody Has Had the Toast**: two giraffes with their heads in at the breakfast room windows, and the core on the table.
+- **It Has Got to Second**: a squirrel going round the core on a baseball pitch, with everybody after it.
+- **He Saw It First**: two mice standing up on an underground platform, fighting over the core, which is a crumb.
+- **He Did Not Say Goodbye to Anybody**: looking down a drain pipe to the sea, with an octopus going along it round the core.
+- **It Has Got to the Seventeenth Floor**: a raccoon climbing up the front of an office block, past the window with the core in it.
+
+They ask for a fish counter, a bucket of tea, two shelves of books, a toast rack, a baseball pitch, an underground platform, a drain pipe, and an office block.
+
+And ten more, from a swan on a motorway to an elephant stopping a sugar lorry:
+
+- **It Looked Like a River from Up There**: a swan sitting in the middle of a wet motorway with its wings up round the core.
+- **It Was Not Even Entered**: an ostrich running flat out over the core, and a bicycle race trying to keep in front of it.
+- **Do You Think It Is Going to Do Anything**: two kangaroos on a golf green, looking at the core, which is the ball.
+- **After You, No, After You**: a deer and a person bowing to each other, and the core is a biscuit.
+- **It Has Only Ever Wanted the Left One**: a fox asleep round the core, from straight above, with everybody's shoes round it.
+- **They Think It Is Up to Him**: a man in a very small aeroplane over the core, and three geese down each side of him.
+- **They Come Down in the Lift at Eleven**: a hotel fountain from over it, with five ducks going round the core.
+- **You Have to Throw It Quite Hard**: a child with both arms up round the core, letting a puffin go off a cliff.
+- **It Has Got a Bit of Room in the Shoulders**: a very small penguin in a jumper, and the core is in the front of the jumper.
+- **It Is the Same for Everybody**: an elephant with its trunk over the core and into the back of a sugar lorry.
+
+They ask for a motorway, bicycles, a golf green, a heap of shoes, a small aeroplane, a fountain, a jumper, and a lorry full of sugar cane.
+
+And ten more, from an elephant listening to a piano to a fox on an escalator:
+
+- **Play the Slow One Again**: an elephant from in front with its trunk round the core, listening to somebody at a piano.
+- **It Has Brought Its Own Snorkel**: an elephant swimming over the core, from underneath, with its trunk up out of the top.
+- **They Have Started on the Brakes**: a car with the lid up, the core for its engine, and two marmots eating the pipes.
+- **It Pressed the Button with Its Nose**: a horse in a lift, facing the front, with its head over the core.
+- **It Is Only You It Does Not Like**: a cyclist whose helmet is the core and all over spikes, and a magpie coming down at it.
+- **There Is Somebody on the Wing**: an aeroplane engine from in front, with the core in the middle and a python going round it.
+- **They Said It Would Be About a Week**: two tortoises going round the moon, and the core is the moon.
+- **It Is No More Ridiculous Than a Dog**: a lobster from above with both arms round the core, on a long blue ribbon.
+- **It Is Not One of His Best**: a picture in a gold frame, the core for the picture, and two pigeons looking at it.
+- **It Stood on the Right**: a fox going up an escalator on its own, over the core.
+
+They ask for an upright piano, a car engine, a lift, a helmet, an aeroplane engine, a space capsule, a blue ribbon, a gold frame, and an escalator.
+
+And ten more, from starlings on a clock to a spaniel finding bees:
+
+- **It Went On Being a Quarter to Three**: the front of a big clock, the core for its middle, and starlings sitting on the hands.
+- **It Has Got as Far as the Church**: a floating house with only the roof showing, the core in the attic window, and a cow on top.
+- **It Has Come In for the Quiet**: a stag standing over the core at the front of a church, with pews down both sides.
+- **It Has Got the Rings**: a barn owl with its wings out, carrying a wedding ring, and the core is the stone in it.
+- **Nobody Has Ever Got Past Them**: the end of a whisky barrel round the core, with a goose on guard each side.
+- **It Will Have the Same Again**: a pony with its nose in a pint, and the core is in the glass.
+- **He Does Tuesdays and Thursdays**: a llama leaning over a hospital bed, with the core under the blanket.
+- **It Is the Usual for Him**: a grey seal going up round the core to a man with a mackerel.
+- **It Does Not Know There Is Another Way**: a piglet over the core, with a set of wheels where its back legs should go.
+- **He Has Found Them and He Has Stopped**: a spaniel with its nose on the core, its ears down both sides, and bumblebees round it.
+
+They ask for a clock face, a slate roof, church pews, a wedding ring, a whisky barrel, a pint glass, a hospital bed, a shop front, a pair of wheels, and a tennis ball.
+
+And ten more, from a bear judging honey to a cub on a swing:
+
+- **It Did Not Finish the Second One**: a bear with both arms round a jar of honey, the core in the jar, and somebody writing down what it thinks.
+- **He Has Seen Six of Them Off**: a cat sitting on the front step of a very well known door, with the core for its tummy.
+- **He Has Decided to Keep That Bit**: a cat walking along a keyboard, over the core.
+- **It Was Fine Until It Touched the Other One**: a squirrel on top of a transformer, with the core for the coil and sparks round it.
+- **She Says There Were Eight**: straight down a drain, with the core at the bottom, seven ducklings going round it, and a fireman's arm.
+- **It Says That All Day, Normally**: a parrot with its wings up, shouting, over a house with the core alight in it.
+- **She Is Only Having a Rest**: the wing of an aeroplane, and bees all the way round the core with their heads in.
+- **They Each Think the Other One Is the Same as Them**: a rhino calf and a lamb asleep round the core.
+- **There Are Six on the Court**: a bat over a basketball hoop, and the core is the ball going in.
+- **It Is Supposed to Be His Brother's Turn**: a bear cub on a swing with the core in its lap.
+
+They ask for a honey jar, a front door, a keyboard, an electrical insulator, a drain, flames, an aeroplane's wing, straw, a basketball hoop, and a swing.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
