@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The One Rule Is That Nobody Brakes, Mind Out, It Is Nearly Quarter Past, Somebody Has Dropped Every Plate in Town, It Has to Be Back Up by Seven, Do Not Untie the Black One, They Have Run Out of Stars on This Side** (2026-12-25), six cells:
+
+- **The One Rule Is That Nobody Brakes**: A circus tent with a steel net ball as high as a church in the ring, and seven motorbikes going round inside it, each leaving a streak of colour, with a lady standing still in the middle.
+- **Mind Out, It Is Nearly Quarter Past**: A clock tower with four faces as big as houses, and people on ropes painting the hands of one of them while it is still going.
+- **Somebody Has Dropped Every Plate in Town**: A terrace on leaning columns with a bench round its edge that wriggles like a snake, all covered in broken plates, and a lizard on the stairs.
+- **It Has to Be Back Up by Seven**: The moon let down on ropes into a wooden frame for one day, with two hundred people scrubbing it, and nearly half of it clean.
+- **Do Not Untie the Black One**: A harbour where clouds are tied up to posts along the quays, with small white ones, long grey ones being filled with rain, and a black one on four chains.
+- **They Have Run Out of Stars on This Side**: People on forty very tall ladders pasting up the night in rolls, like wallpaper with stars on it, with the day still showing at one end.
+
 **It Takes Them Three Minutes and Nobody Talks, They Have Not Spoken Since the Wedding, The Storm Is Not Usually This Good, He Had Said Something with a View of the Waterfall, It Has to Be Gone by Wednesday Lunchtime, It Is Bach If You Let It Go Gently** (2026-12-25), six cells:
 
 - **It Takes Them Three Minutes and Nobody Talks**: A white courtyard that goes round the world, planted with hundreds of great umbrellas on pillars that open edge to edge as the sunrise comes round to them, and stand folded up like lilies where it has not.
