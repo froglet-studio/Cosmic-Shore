@@ -43463,3 +43463,188 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 20. **They Had to Tie Bacon to Their Feet**: do the skaters read?
 21. **They Went In at One and Came Out of Another**: can you tell the two monsters apart?
 22. **Twelve Pairs Every Single Morning**: do the holes in the shoes read? The stairs are thin.
+
+## 🔴 Thirty-two more small worlds: old tales, giants and famous old books (2026-12-27, `claude/small-worlds-47`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Had Only Done As Far As Her Knees**: can you tell which part of her is still stone?
+2. **It Was Never the Bed That Was Wrong**: does the bed read as a bed?
+3. **The Horse Was Allowed In and He Was Not**: can you find the fly?
+4. **He Put It Down Just for a Minute**: can you find the snake with the plant?
+5. **They Had Been Going the Right Way All Along**: can you follow the way round?
+6. **Somebody Has to Speak for Him**: can you find the boy among the wolves?
+7. **Somebody Had Painted It**: does the face read as a dog, and not as a frog?
+8. **It Goes Down Exactly As Much As He Does**: do the grapes read as out of reach?
+9. **He Tells It to One in Every Three**: does the bird round his neck read?
+10. **It Was Only Looking at Two of Them**: can you find the doll?
+11. **He Had to Do It with Her Shoe**: can you count the seven crowns?
+12. **It Can Talk While It Has Its Tea**: do both of the heads read as heads?
+13. **You Have to Pick One of Them**: do her six necks read as six?
+14. **They Asked If It Could Be the Same Time**: can you find both faces in the bark?
+15. **He Said That It Was Quite Warm**: can you find the swallow from the first camera?
+16. **Somebody Had Said to Leave Him a Seat**: does the chandelier read, or is it too busy from the front?
+17. **They Had Only Got What They Had Got On**: do the three children read as three?
+18. **He Can Hear It Before He Can See It**: does the crocodile read from the first camera, with its head out to one side?
+19. **She Was Only Allowed to Sell Them**: can you find her under the hand?
+20. **He Knew How to Start It**: do the brooms read as walking?
+21. **He Had Got a Cup and He Threw It Away**: can you find the lamp?
+22. **There Was Only the One Vein**: can you follow the vein down to the nail?
+23. **You Must Not Cut Them Off**: can you find the neck that grew two heads?
+24. **Nobody Had Ever Been In to Do It**: do the cows read as watching?
+25. **He Only Goes the One Way**: does the hood read as a hood?
+26. **He Thought That It Was a Roof**: can you find him, tied to its toe?
+27. **It Would Not Be Spring in There**: can you find the corner where it is still winter?
+28. **You Can Look Right Inside It**: does it read as a duck?
+29. **He Had Only Gone to Get an Apple**: can you see the boy through the gap in the barrel?
+30. **It Went Whirr and Then It Stopped**: can you find the real one?
+31. **They Would Not Come Off**: can you see her above her dress?
+32. **It Took a Minute for It to Get Used to the Light**: does the gold headdress read, with the core for its face?
+
+## 🔴 Thirty-two more small worlds: ballads, myths, ballets and true stories (2026-12-27, `claude/small-worlds-48`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **It Is Still Him, Whatever It Looks Like**: does the lion read, and can you see it is all one of him?
+2. **There Was Nobody to Give the Letters To**: do the torn sails read as sails?
+3. **He Was So Pleased to See Him**: does the dog look pleased?
+4. **He Would Not Have a Telescope**: does it read as a face?
+5. **He Said All of Them but That One**: does it read as a keyhole?
+6. **He Was Not Even Cross About the Caravan**: does it read as a toad?
+7. **Nobody Had Been In for Ten Years**: can you find the robin and the key?
+8. **He Had It Turned Round to Face the Wall**: can you see which half has gone old?
+9. **He Had Been Doing It for Three Hundred Years**: can you see his eyes above his mouth?
+10. **They Did Not Know Who Had Done It**: do they read as half out of the ground?
+11. **He Said It to the Wrong One**: can you tell that they are the same shape?
+12. **He Said It Was Not Boasting if It Was True**: does the nose read from the first camera?
+13. **The Man Shook Him to Show Everybody**: can you find the one on the roof?
+14. **She Has Been on the Same Page All Week**: can you find the key?
+15. **Six of Them Go Where You Want**: can you follow the seventh one to the dove?
+16. **It Was Only Little When He Threw It Down There**: can you count the three turns?
+17. **He Said His Name Was John Johnson**: does the core read as the light in a lamp?
+18. **She Did Not Know Who He Was**: can you see that he is thinking about boats?
+19. **It Was Such a Pretty Colour**: can you find her face above the light?
+20. **He Told Them What Was in the Horse**: can you follow one snake from its tail to its head?
+21. **She Had Got the Longest Hair and He Had Got a Watch**: does the hair read as hair?
+22. **There Were Two Doors and Only One Man**: can you see that the two hands are different?
+23. **He Only Used the Black Ones**: does the squid read behind the window?
+24. **He Swapped Over Halfway**: does he read as sitting on the ball?
+25. **She Has Not Slept for a Week, She Was So Excited**: can you find the hammer?
+26. **He Said It Was Worth It**: does the core read as his other eye?
+27. **He Said It Was a Very Big One**: can you find the boat?
+28. **It Had Been Very Naughty**: do the men with whips read as people?
+29. **He Was Only Being Kind**: can you follow the camels up to him?
+30. **She Had Only Asked Him One Thing**: can you find the man behind the screen?
+31. **If It Rains They Have to Wait Until Next Year**: do the birds read as birds from the first camera?
+32. **Be Careful, This One Is Heavy**: does it read as a carpet?
+
+## 🔴 Thirty-two more small worlds: plays, operas, myths and true stories (2026-12-27, `claude/small-worlds-49`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Used to Give Him Piggybacks**: does it read as a skull?
+2. **He Did Not Know Why They All Ran Away**: does he read as a donkey?
+3. **She Said It Was Not a Lark**: can you find the bird?
+4. **They Know Where It Is but They Are Leaving It Alone**: can you follow the rivers?
+5. **He Had Only Thought About the Going Up**: can you see that the tail is missing?
+6. **One of the Bamboos Has Got a Light On**: can you see how small she is?
+7. **She Ran Out of Time for the Last Sleeve**: can you find the brother with a wing?
+8. **That Is Why There Is a Winter**: does it read as a pomegranate?
+9. **You Could See the Stars Without Getting Up**: does the core read as the view from the window?
+10. **It Is Real Gold and It Grows**: does the hair read as hair?
+11. **They Could Hear Her and She Could Not Hear Them**: does it read as an aeroplane from the first camera?
+12. **He Did All the Words and He Was in the Bushes**: can you find who is really talking?
+13. **It Was Only So They Would Look Smart**: can you see what the rein is doing?
+14. **She Asked the Corn**: does it read as a cob of corn?
+15. **You Can Come Out if You Do Some Jobs**: can you find him in the split?
+16. **They Had a War About It**: can you find the ear?
+17. **He Got Stuck Half Way Through Being a Kettle**: does it read as an animal and a kettle?
+18. **Nobody Had Asked the Flowers**: can you see both the flowers and the owl?
+19. **He Picked It Up and He Said See You in a Year**: can you find the head?
+20. **There Is Nobody Left to Be Impressed**: do they read as legs?
+21. **He Went to the City in a Bowl**: can you find his needle?
+22. **When He Played It There Was a Storm**: can you find the boat upstairs?
+23. **The Band Had to Play Quite Loud**: can you find the band?
+24. **They Had Been in the Same Tent**: can you see that the two halves are one person?
+25. **It Had Been at Home All the Time**: does it read as a bird?
+26. **He Had Got a List of Who Was in Which One**: can you count the nine floors?
+27. **She Is So Cross That She Goes Up to the Top F**: does she read as singing?
+28. **They Did Tell Him How You Do It**: can you find the dwarf?
+29. **He Did Not Think That It Was for Anything**: can you see which way it turns?
+30. **One if They Were Walking and Two if It Was Boats**: can you find the second lantern?
+31. **They Would Only Eat the Beans**: do they read as two children?
+32. **It Starts Off on Tiptoe**: can you find the one who is running away?
+
+## 🔴 Thirty-two more small worlds: old tales, winter customs, operas and true stories (2026-12-27, `claude/small-worlds-50`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **The Doctor Wrote Down Everything She Said**: can you see that she is asleep?
+2. **He Had Got the Whole Thing and Then He Lost It**: can you find the person at the door?
+3. **You Must Not Say a Word While You Are There**: can you tell the horse from the riders in the first view?
+4. **He Tried to Tell Them Who He Was**: does he read as a stag?
+5. **He Did Exactly What They Told Him To**: does he read as a joker?
+6. **He Did It So That Nobody Would Want a Fight**: can you see that the beard is burning?
+7. **He Had Got a Fight at Twelve and at One and at Two**: can you count four swords?
+8. **He Will Not Let Anybody Cut Them**: can you see how long the nails are?
+9. **Not Too High and Not Too Low**: do the wings read as coming apart?
+10. **How Long Do You Think It Will Last This Year**: does it read as a goat?
+11. **It Wants to Know if You Got Any Socks**: can you see that the cat is bigger than the house?
+12. **Put Your Feet Where I Put Mine**: can you find the page?
+13. **You Have to Think of Another Verse**: does it read as a horse skull?
+14. **You Try and Hold Yours for as Long as He Does**: can you see that he is upside down?
+15. **They Were So Clever That They Bumped Into Things**: does it read as floating?
+16. **He Has Still Got the Flower**: can you find the bull?
+17. **He Did Not Read the Bit at the Bottom**: can you see both the dog and the devil?
+18. **Everybody Has Been Good, Have They Not**: can you see his face from the start?
+19. **They Had Only Got One Old Man**: does it read as a ship on end?
+20. **The Sea Did Not Say Anything**: does it read as a helmet?
+21. **He Went Over the Wall and He Was Laughing**: can you find the springs?
+22. **He Asked Them How Much They Loved Him**: can you see the three slices?
+23. **She Said So and Nobody Was Listening**: do the snakes read as snakes?
+24. **There Were Nine of Them on the Rock**: can you count the people on the rock?
+25. **It Was Only Meant to Be a Swim**: can you find all four swans?
+26. **His Dad Said It Was Only Some Leaves**: can you find the boy?
+27. **He Had Only Popped Out for Some Food**: can you read the word?
+28. **Everything You Ever Dropped Off a Boat**: does the box read as a sea chest?
+29. **He Could Not Help Showing Them**: can you follow the thread to the honey?
+30. **It Is Better if You Shave in the Morning**: can you see that he is head down?
+31. **Nobody Is Allowed to Go to Sleep**: does the core read as the middle of the gong?
+32. **Everybody Knows You Do Not Need Them**: can you see where the toes were?
+
+## 🔴 Thirty-two more small worlds: tales, plays, operas and one train robbery (2026-12-27, `claude/small-worlds-51`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **It Does Not Hurt if You Are Real**: can you tell he is a toy?
+2. **They Did Ask Her to Come With Them**: can you see the broom?
+3. **If That Is the Baby I Am Not Stopping**: can you see that the baby is a grown man?
+4. **It Would Not Go Under His Coat**: can you see the dent?
+5. **He Folded It at the Feet and He Put It in His Pocket**: does the shadow read as rolled up?
+6. **He Asked for Four Parachutes and Some Lunch**: can you find the parachute?
+7. **He Only Asked His Friend to Stay for a Bit**: can you follow the crack?
+8. **There Was Only One Who Looked**: can you find the man who looked?
+9. **You Would Think That They Would Get a Bucket**: does the water read as running out?
+10. **They Played a Game With the Real Money**: can you see the glove?
+11. **It Says Hello to Her Every Morning**: does the head over the gate read as a horse?
+12. **He Said You Can Have Anything You Like but That**: can you see who is asleep?
+13. **It Was in the Wash for Six Weeks**: does it read as a pocket?
+14. **Nobody Has Cut It Yet**: can you read the time on the clock?
+15. **He Put His Chair Right on Top of It**: can you see the hearts from the first view?
+16. **It Stops the Band Every Single Hour**: can you see that there is nobody in the hood?
+17. **It Said That It Did Not Know Him**: does the nose read as a nose?
+18. **It Is a Very Good Idea to Read All of It First**: does it read as a hand?
+19. **It Is Rude Not to Shake Hands When Somebody Has Come**: can you find the man under the table?
+20. **He Is Very Good at Pretending**: can you find the angel?
+21. **He Jumped Out of the Window onto the Carnations**: can you find both of them?
+22. **The First Act Did Not Last Very Long**: can you find the key?
+23. **She Should Have Said Something at the Time**: does the core read as the big stone?
+24. **It Was Not Her Real Mum That He Meant**: can you see where a stone turns into somebody?
+25. **He Had Paid for Somebody Else to Be in the Bag**: does it read as a jester?
+26. **You Would Not Want to Be in Her Jumper**: does it read as knitting?
+27. **It Was Her Ball of String as Well**: can you find the ball of string?
+28. **He Had to Be in Two Places Before the Shops Shut**: does the horse read as jumping?
+29. **He Thought That It Was His Money and It Was Soft**: can you find the child?
+30. **He Asked Them if He Could Tip a Bit Out First**: can you find the chicken?
+31. **Nobody Would Go Near Him Until the Bird Did**: can you see the raven?
+32. **He Said That She Could Ask Him Anything but That**: does the swan read as pulling the boat?

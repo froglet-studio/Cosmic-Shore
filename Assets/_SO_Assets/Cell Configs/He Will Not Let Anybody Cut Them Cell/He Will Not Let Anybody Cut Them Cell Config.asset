@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Will Not Let Anybody Cut Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Will Not Let Anybody Cut Them
+  Description: Look at him. He has not had a comb near it for a year, and he has not had his nails cut either. And a doctor drew him. The doctor wanted a book for his little boy, for Christmas, and he went round all of the shops and they were all boring, so he bought an empty one and he did it himself. And there is a girl who plays with matches, and the cats told her. And there is a boy who will not eat his soup, and he gets thinner, on every page. And one who will not stop rocking his chair, and he goes over and he takes the whole table cloth with him, and the dinner. And one who always looks up, and he walks into the river, and there are three fish, and they are laughing. And there is one who went out in a storm with an umbrella, and he went up, and nobody knows where he went, or his hat. And there is a tailor with enormous scissors, but we do not look at that page. And at the front it is just this one. He is standing on a box, and he has got his arms out, and he is really pleased with it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d78b68567262c4a611ad650dffd74770, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7d7abb4517cc48fd151c101dee9a49a5, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bf30d33f3857d0a962f4cafa622af632, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 910a61c5f8c072e557b3a76928fb5994, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 30156200
+    RestlessExitVolume: 30153000
+    FrenzyEnterVolume: 30202600
+    FrenzyExitVolume: 30193000

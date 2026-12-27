@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Had Said to Leave Him a Seat Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Had Said to Leave Him a Seat
+  Description: He lived under it. It has got a lake under it, it really has, they kept on finding water when they were digging and so they put it in a tank. And he had a boat and a bed that was a coffin and an organ. And he had got a face that you should not look at, so he had a mask. And he did letters in red, and he said, I want box five, and I want my money, and I want her to do the singing. And they said, who does he think he is? And they sold his seat. And they had the other lady on, and she was in the middle of the big bit, and she went croak. It was a toad. It came right out of her. And somebody was laughing right by their ears and there was nobody there. And he said, she is singing to bring the chandelier down. And they all looked up. And it weighed as much as two elephants. And I like that he taught her, through the wall. She thought that he was an angel, and he let her. And she took his mask off because she wanted to know, and I would have as well. And at the end she could go, and she gave him a kiss on his head, and nobody ever had. Not even his mum, his mum threw him his first mask. And he let them both go, after that. And there is a man up there who does the bulbs. He goes up with a rope once a year and it takes him four days. He says good morning to it. I asked him who to, and he said, box five.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a598a4212a504a2194ff54c7ceb733d4, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 947dd346d0929f73cf6e2df3aa67eac9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d46db76d0e48233b919ea89d18d331bb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 36599200
+    RestlessExitVolume: 36596000
+    FrenzyEnterVolume: 36645600
+    FrenzyExitVolume: 36636000

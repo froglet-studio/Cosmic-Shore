@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only So They Would Look Smart Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only So They Would Look Smart
+  Description: It is a horse telling it, he is telling you all about it himself. And he was in a field with his mum to begin with and it was nice. And after that he belonged to lots of people. One of them was a lady and she wanted her horses to have their heads up, right up high, because it looked smart. And there is a strap that does it. And every day she said, one more hole. And you cannot pull with your head like that, not going up a hill, and it hurts all down your neck. And his friend Ginger could not stand it and she kicked everything to bits. And after that he pulled a taxi in the snow. And after that he pulled a cart, and he fell down. And in the end somebody bought him who was nice, and there was a man there brushing him, and he looked at the white star on his front, and he said, I know you. And he has got a field again. And so many people read it that they stopped using the strap.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 02c6e521461acd15da2247839ae0587f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 124cafb70c3c89919a0d391252dece52, type: 3}
+  Sky: {fileID: 2100000, guid: c476947d9f6a02603b8cb26a3843845e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 01714a76072ae810d294836805c1428a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b57e45cd2e5954b31a4f5e55ad1b37e2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 73583200
+    RestlessExitVolume: 73580000
+    FrenzyEnterVolume: 73630600
+    FrenzyExitVolume: 73621000

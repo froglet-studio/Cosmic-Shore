@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Did Tell Him How You Do It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Did Tell Him How You Do It
+  Description: There was some gold and it was at the bottom of a river, on a rock, and when the sun got down there it lit up and the whole of the river went gold. And there were three sisters and they were meant to be looking after it. And mostly they were swimming about. And a dwarf came up out of a crack, and he was all over slime, and he liked them. And they were not nice. One of them said, come on then, up here, and he climbed all the way up and she swam off, and then the next one did it. And they laughed at him. And he said, what is that. And they told him. They just told him. They said, if you made a ring out of that you could be in charge of the entire world, only you cannot, because you have to say that you will never love anybody ever again. And they thought that was really funny. And he looked at the gold. And he looked at them. And he said it. And it went dark, and there are four operas, and it takes fifteen hours to get it back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e5fb8ea6c899aaa5fa765ef0bc83b05b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 52317163dc1740b7feebed20d295e2f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 98447200
+    RestlessExitVolume: 98444000
+    FrenzyEnterVolume: 98493600
+    FrenzyExitVolume: 98484000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is Why There Is a Winter Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is Why There Is a Winter
+  Description: She was picking flowers and there was a really good one, and she pulled it and it would not come, and then it did come, and the hole got bigger. And it kept on getting bigger. And there were four black horses in it, and somebody driving. And he grabbed her and the ground shut. And there was only one of her flowers left on the top. And her mum looked everywhere. She had got two torches and she lit them in a volcano, and she did not stop to eat. And she was the one who made things grow. So nothing did. It all went brown and the snow came, and people were asking her, please. And down there, there was a table with everything on it, and she did not have any. She was very good. She did not touch any of it. And she was so hungry. And there was a fruit, that one with the red beads in it, and she had six. Just six beads. And that is why she has to go back, it is a month for every one. And when she comes up her mum is so pleased that it is spring. And if she had only had one, then it would only be January.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9b8df3cc2e80842fc214eac52075c10c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cc7030d5a3c347bc2bf185706d52435a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3e5abbba0efd81519cb9118df3b8ee74, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 979712702975e68730b3de227855b385, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 12300
+    FrenzyExit: 11700
+    RestlessEnterVolume: 49527200
+    RestlessExitVolume: 49524000
+    FrenzyEnterVolume: 49573600
+    FrenzyExitVolume: 49564000
