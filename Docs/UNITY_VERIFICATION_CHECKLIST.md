@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, Hold Your Breath Until the Other End to He Has Not Come Down Yet, and He Is Waving (2026-12-27, `claude/forest-cells-143`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{coveredbridgewood,stiltvillagewood,resurrectionfernwood,tablefootballwood,broomstickwood,hammockwood,greenjackwood,birchcanoewood,yurtwood,glassdomewood,maidenhairwood,javelinwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Hold Your Breath Until the Other End: in with the horse, over the planks and round through the diamonds, right round the light, and hold your breath, and you can breathe out any time, it did come true.
+- [ ] The Downstairs Belongs to the Fish: in under the floors, in and out of the legs, and up between two houses and over the plank, right round the light, and mind your head, and mind the ladder, and mind the boy.
+- [ ] It Is Not Dead, It Is Having a Think: along the bough, from the brown end to the green end, and round again, and do not throw anything out, not yet, give it until it rains.
+- [ ] No Spinning, We Did Say No Spinning: down between the rows, over the rods and under the feet, right round the ball, and no spinning, we did say.
+- [ ] It Is All Right, She Was My Aunt: up behind the last one, and in between, and round, and right across the front of the light, because you would, and be back by the milk.
+- [ ] Could You Two Stand a Little Bit Further Apart: under the net and up the side and over him, right round the light, very quietly, and do not wake him, and could you two stand a little bit further apart.
+- [ ] There Is a Man in There, He Does Our Boiler: round and round it with everybody else, in under the leaves and up by the boots and out through the crown, right round the light, and take a leaf, they are lucky, and say good morning.
+- [ ] It Was Only Hanging There, So I Got In: in under the edge, along the ribs, up one side and down the other, right round the light, in at the front and out at the back, and wipe your feet, there are people asleep.
+- [ ] We Put It up on Tuesday and It Has Come Into Leaf: in at the door, right foot first, and round by the wall, and up the poles, and out of the hole with the smoke, and say hello to the camel, and do not lean on anything, it is growing.
+- [ ] They Have Got It on at Thirty Degrees in There: in through the gap where one of the triangles is out, and round under the palms in the warm, and up to the top, and out, and round by the faces, and give them a wave.
+- [ ] Behind a Waterfall All Its Life and Never Been Wet: in along a finger, in between the fans, up on to the arm and round it, right round the light, and out down another one, and see if you can stay dry.
+- [ ] He Has Not Come Down Yet, and He Is Waving: up her arm and off the end of it, and up over the light with him, and down, and in between the ones that are stuck in, and do not go over the line.
+
 ## 🔴 Twelve forests, It Was Like That When I Opened It to That One Is Mine, No, That One Is Mine (2026-12-27, `claude/forest-cells-142`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{lacebarkwood,treepenswood,dogwoodwood,leaningtowerwood,catalpawood,balloonwood,tongueleafwood,firedrillwood,stavechurchwood,sugarpinewood,tumblingtowerwood,stickraceriverwood}.py`.

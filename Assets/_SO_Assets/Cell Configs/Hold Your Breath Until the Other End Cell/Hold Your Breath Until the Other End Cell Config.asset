@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Hold Your Breath Until the Other End Cell Config
+  m_EditorClassIdentifier:
+  CellName: Hold Your Breath Until the Other End
+  Description: It has got a roof on because of the weather. It is not for you, it is for the bridge. And the snow comes down on it and it slides off, and it is dry inside and it smells of horse. And somebody has to go out with a shovel, and get some snow, and put it back in on the road, or the sleigh will not go. That is a real job. And the rule is that you hold your breath, and you make a wish, and you can not breathe until you get to the other end. And they were courting. And they went in, and it was dark, and there were the diamonds going over, and over, and over, and he was thinking of a wish, and she had got hers. And he could see her face, and then he could not see it, and then he could. And it did seem to be going on. And he looked at her. And she was quite pink. And it goes right round, you see. It is a ring. There is not an other end. And the horse knew. Fly in with the horse, over the planks and round through the diamonds, right round the light, and hold your breath, and you can breathe out any time, it did come true.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fbf15cf6754a0bd68f0f8edf7d33d487, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4f2662d8d6cf3427236f36b380cf152e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 14257200
+    RestlessExitVolume: 14254000
+    FrenzyEnterVolume: 14305600
+    FrenzyExitVolume: 14296000
