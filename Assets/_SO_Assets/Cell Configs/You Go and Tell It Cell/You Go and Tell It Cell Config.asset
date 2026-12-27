@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Go and Tell It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Go and Tell It
+  Description: It's a carthorse and it's asleep in the gateway. It hasn't lain down, it's just stopped. Its head's gone down and down, and its bottom lip's hanging, it wobbles when it breathes out, and it's got one back foot on tiptoe like somebody waiting for a bus. It weighs a ton. And they want to get through. There's the farmer, and there's a man with a trailer, and there's a girl with a bucket, and they're all standing there, talking in whispers. It isn't fierce. It's only that nobody wants to be the one. It's got a robin on its back, and that's asleep. Somebody coughs. An ear goes round, and it points at them, only the ear, and it stays there for a bit and goes back. So they've all sat down on the bank and had their sandwiches. They could've gone round by the road.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: adc2267ad9df0165b4628594c8f528cf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a0887beb8db2ab6baed4154d34e807ad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 28861200
+    RestlessExitVolume: 28858000
+    FrenzyEnterVolume: 28909600
+    FrenzyExitVolume: 28900000
