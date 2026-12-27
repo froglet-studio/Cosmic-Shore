@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Said That She Would Cough Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Said That She Would Cough
+  Description: He had met a man in church, and the man was so good that he used to give half of his money back. So he had him to live in his house. And the man ate two whole birds and half a leg of lamb. And he said that it was a pity about everybody else. And everybody told him, that man is not what he says he is, and he did not have it. And he gave him the house. And he was going to give him his daughter. So his wife said, will you do one thing for me. Get under the table. And there was a cloth on it and it came down to the floor. And she said, I will cough, and you come out. And the good man came in. And he shut the door and he looked in the cupboard. And he said some things. And they were not church things. And she coughed. And nothing came out. And she said, I have got a cough. And he said, have a sweet. And she coughed again, and she banged on the top. And he said, do not worry about your husband, you could lead that one about by the nose. And the cloth went up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dc80b20fbd4f09adf84d2d27172dc6c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: 58187383adc28a0089b20e2cbd304838, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e8f1dc1a2eca8733b82fa1caf54cf00b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9886f8309dedaee01ce63ec17e38501f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 51698200
+    RestlessExitVolume: 51695000
+    FrenzyEnterVolume: 51745600
+    FrenzyExitVolume: 51736000
