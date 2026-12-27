@@ -397,6 +397,29 @@ SKIES.update({
     "Volcanoes": {**OUT, "_StandKind": 23.0, "_StandCount": 4.0, "_StandTall": 0.75, "_StandLamps": 0.9, "_StandWarm": 0.6, "_StandFull": 1.0},
 })
 
+# ---- things people built, lit or gathered round ----
+SKIES.update({
+    "Longbridge": {**OUT, "_StandKind": 24.0, "_StandCount": 3.0, "_StandTall": 0.42, "_StandWarm": 0.4, "_StandLamps": 0.9, "_StandFull": 1.0, "_StandEven": 1.0, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Pyramids": {**OUT, "_StandKind": 25.0, "_StandCount": 4.0, "_StandTall": 0.42, "_StandWarm": 0.9, "_StandLamps": 0.8, "_StandFull": 1.0},
+    "Windfarm": {**OUT, "_StandKind": 26.0, "_StandCount": 11.0, "_StandTall": 0.62, "_StandWarm": 0.2, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Castles": {**OUT, "_StandKind": 27.0, "_StandCount": 5.0, "_StandTall": 0.48, "_StandWarm": 0.5, "_StandLamps": 0.9, "_StandFull": 0.9},
+    "Icebergs": {**OUT, "_StandKind": 28.0, "_StandCount": 6.0, "_StandTall": 0.4, "_StandWarm": 0.0, "_StandLamps": 1.3, "_StandFull": 0.9, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Switchback": {**OUT, "_StandKind": 29.0, "_StandCount": 3.0, "_StandTall": 0.62, "_StandWarm": 0.4, "_StandLamps": 0.9, "_StandFull": 1.0, "_StandEven": 1.0},
+    "Bonfires": {**OUT, "_StandKind": 30.0, "_StandCount": 6.0, "_StandTall": 0.62, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Colossi": {**OUT, "_StandKind": 31.0, "_StandCount": 8.0, "_StandTall": 0.75, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Millchimneys": {**OUT, "_StandKind": 32.0, "_StandCount": 5.0, "_StandTall": 0.52, "_StandWarm": 0.7, "_StandLamps": 0.8, "_StandFull": 1.0},
+    "Poplars": {**OUT, "_StandKind": 33.0, "_StandCount": 20.0, "_StandTall": 0.75, "_StandWarm": 0.5, "_StandFull": 1.0},
+    "Skyrockets": {**OUT, "_StandKind": 34.0, "_StandCount": 7.0, "_StandTall": 0.75, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandGlow": 0.6},
+    "Cameltrain": {**OUT, "_StandKind": 35.0, "_StandCount": 16.0, "_StandTall": 0.32, "_StandWarm": 1.0, "_StandLamps": 0.8, "_StandFull": 1.0, "_StandEven": 0.9, "_StandFar": 0.0},
+    "Longviaduct": {**OUT, "_StandKind": 36.0, "_StandCount": 14.0, "_StandTall": 0.4488, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandEven": 1.0, "_StandFar": 0.0},
+    "Geysers": {**OUT, "_StandKind": 37.0, "_StandCount": 7.0, "_StandTall": 0.62, "_StandWarm": 0.3, "_StandLamps": 1.2, "_StandFull": 0.8},
+    "Scarecrows": {**OUT, "_StandKind": 38.0, "_StandCount": 9.0, "_StandTall": 0.42, "_StandWarm": 0.8, "_StandFull": 0.9},
+    "Gateways": {**OUT, "_StandKind": 39.0, "_StandCount": 8.0, "_StandTall": 0.42, "_StandWarm": 0.6, "_StandLamps": 0.8, "_StandFull": 0.9, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+})
+
 
 def material(text, name, sky):
     """The shared sky's .mat with this sky's numbers in it."""

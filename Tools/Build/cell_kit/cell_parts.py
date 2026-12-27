@@ -37,9 +37,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, outings as OU  # noqa: E402
 
-MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE})
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -92,6 +92,22 @@ ABOUT = {
     "Seahorses": "seahorses with their tails curled",
     "Snailrace": "snails, all in the lead",
     "Birdhouses": "bird boxes on poles, a bird at each",
+    "Fiveroofs": "pagodas of five roofs",
+    "Paperlamps": "paper lamps on poles, round and long",
+    "Drums": "drums, their sticks lying ready",
+    "Barrels": "barrels on end, and one or two that got away",
+    "Baskets": "baskets, something in every one",
+    "Marquees": "show tents, a pennant on each",
+    "Palms": "palm trees with a few coconuts",
+    "Snowpeople": "snowmen in somebody's hat",
+    "Camels": "camels with a load on",
+    "Horses": "horses out for a trot",
+    "Pumpkins": "pumpkins, some with a face",
+    "Crowns": "crowns, plain and arched",
+    "Lightkeepers": "lighthouses and the keeper's house",
+    "Campfires": "campfires, a pot over some of them",
+    "Pianos": "grand pianos, lids up",
+    "Pennyfarthings": "penny-farthings",
     "Hats": "bowlers, top hats, sun hats, a witch's and a crown",
     "Books": "books fallen open, and piles of shut ones",
     "Gramophones": "gramophones, horns out, a record on each",
@@ -404,6 +420,22 @@ ABOUT = {
     "Teapots": "teapots pouring and stopping",
     "Alleycats": "cats along the top of a fence",
     "Signals": "railway signals changing their minds",
+    "Breakers": "great waves, about to come down",
+    "Icicles": "icicles along a gutter, some dripping",
+    "Arches": "an aqueduct, arches on arches",
+    "Palmgrove": "palms along a front, all leaning one way",
+    "Cactusrow": "cactuses with their arms up",
+    "Cartwheels": "cartwheels going round",
+    "Carpstreamers": "cloth carp swimming up the wind",
+    "Fans": "paper fans fluttering",
+    "Festmasks": "masks for one night, hung by the door",
+    "Knotwork": "rope tied in a figure of eight",
+    "Skiers": "skiers, none able to stop",
+    "Climbers": "climbers on one rope",
+    "Dancers": "dancers, skirts out, going round",
+    "Gables": "tall thin canal houses, no two gables alike",
+    "Trams": "trams under their wires",
+    "Elephantwalk": "elephants walking in line",
     "Swings": "a chair swing at full speed",
     "Zoetrope": "a drum of slits, and birds flying on the spot in it",
     "Tumblers": "the wheels of a combination lock",
@@ -647,6 +679,22 @@ ABOUT = {
     "Pumpjacks": "oil pumps nodding on a plain",
     "Longnecks": "great beasts with very long necks, far off",
     "Volcanoes": "volcanoes, all awake",
+    "Longbridge": "bridges hung over dark water, lit along the deck",
+    "Pyramids": "pyramids, the last light on one side",
+    "Windfarm": "tall masts and slow blades",
+    "Castles": "a castle on every hill",
+    "Icebergs": "icebergs, lit from somewhere inside",
+    "Switchback": "a wooden switchback, every light on",
+    "Bonfires": "bonfires, and people round them",
+    "Colossi": "giants in stone, one arm up",
+    "Millchimneys": "mills on the night shift",
+    "Poplars": "poplars, straight up",
+    "Skyrockets": "fireworks, all the way round",
+    "Cameltrain": "camels, one after another",
+    "Longviaduct": "one viaduct, and the night train on it",
+    "Geysers": "hot water going up",
+    "Scarecrows": "scarecrows, and what is not scared",
+    "Gateways": "gates standing in the sea",
     "Woodland": "old trees with mist between them",
     "Redwoods": "a few trunks as wide as houses",
     "Saplings": "hundreds of thin stems, a low moon behind",
@@ -1102,7 +1150,7 @@ QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Br
          "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
-         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
 CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
 
 
