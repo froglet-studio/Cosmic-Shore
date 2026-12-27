@@ -17,7 +17,7 @@ SEED = 1359
 NAME = "She Had Been Told It Was the Small One"
 DESCRIPTION = "It is meant to be a red one and a white one and then a turn. The pony has seen something else, over by the ice cream van, and it has gone for that instead. It isn't allowed, there are flags. It took off about a yard too early. It's got all four feet tucked up like a cat, and its ears are forward, and it is having the best day of its life. She's shut her eyes. She's holding on to the hair. Her number has come off. There is a noise that her mother makes, and she can hear it. They are all going to say that she was very brave. She'll be asked how she did it."
 SUBJECT = "A pony at a gymkhana show jumping over a fence with a small girl riding it."
-PARTS = {"nucleus": "PuzzleBall", "membrane": "Veins", "cytoplasm": ("Feather", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Horses", "membrane": "Horseshoes", "cytoplasm": ("Coronation", "streams"), "sky": "Bigtop"}
 ORIGIN = {
     "maker": "living ponies, and somebody to be cross with them",
     "today": "a creature that jumps things because they are there",

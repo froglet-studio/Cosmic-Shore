@@ -17,7 +17,7 @@ SEED = 1341
 NAME = "It Fetches Its Own Water"
 DESCRIPTION = "They used to keep them on a little chain, on a box on the wall, and there was a bowl of water a long way down underneath, and a thimble on a string. If it wanted a drink it had to work it out. It took the string in its beak and pulled, and put its foot on the loop, and took hold of the next bit, and pulled again. They nearly all worked it out. People thought that it was sweet. Then somebody painted a picture of one, about as big as a book, and it looks straight at you, and nobody who has seen it has ever thought it was sweet again. This one has slipped its ring."
 SUBJECT = "A captive goldfinch pulling up a thimble of water on a chain, as in Fabritius's painting The Goldfinch."
-PARTS = {"nucleus": "Suds", "membrane": "Roots", "cytoplasm": ("Feather", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Birdhouses", "membrane": "Birdcages", "cytoplasm": ("Bailing", "even"), "sky": "Library"}
 ORIGIN = {
     "maker": "living goldfinches, and thistles for them",
     "today": "a creature that works out how to pull a thing up",

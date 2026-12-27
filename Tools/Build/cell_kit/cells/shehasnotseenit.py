@@ -187,7 +187,7 @@ SHOTS = {
     "class": eye([-900, -560, -600], [100, -300, 0], 110),
     "miss": eye([960, -120, 560], [0, 120, 60], 108),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Script", "cytoplasm": ("Star", "even"), "sky": "Drifters"}
+PARTS = {"nucleus": "Suds", "membrane": "Script", "cytoplasm": ("Movingday", "even"), "sky": "Drifters"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

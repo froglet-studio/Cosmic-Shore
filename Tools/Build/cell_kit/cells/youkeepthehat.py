@@ -330,7 +330,7 @@ SHOTS = {
     "tear": eye(_x * 560 + _y * 560 + AXIS * -420, _y * 800 + _x * -300 + AXIS * 60, AXIS, 100),
     "end": eye(AXIS * 560 + _y * 420, AXIS * 1000, _y, 100),
 }
-PARTS = {"nucleus": "Hats", "cytoplasm": ("Snowflake", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Hats", "cytoplasm": ("Yuletide", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "Allium", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Poppy", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

@@ -10,13 +10,12 @@ import math
 import numpy as np
 
 from . import mesh as M
+from . import curios as CU
+from . import trinkets as TR
+from .solids import ball, cut, outward, turned
 
 FAR = np.array([3.5833, 3.5833, 13.8333])          # a mote's scale at the membrane: SnowChanger.ShardLaw at distance 1
 SIZE = 1.5                                         # drawn to scale with one another below, then all made this much bigger
-
-
-def outward(s):
-    return s if M.volume(s) > 0 else s[:, ::-1]
 
 
 def splinter():
@@ -205,11 +204,6 @@ def spark():
     ring = np.stack([ends, waist], 1).reshape(-1, 3)
     return outward(np.concatenate([np.stack([ring, np.roll(ring, -1, 0), np.broadcast_to([0, 0, 7.2], ring.shape)], 1),
                                    np.stack([np.roll(ring, -1, 0), ring, np.broadcast_to([0, 0, -5.0], ring.shape)], 1)]))
-
-
-def ball(radius, at):
-    v, t = M.icosphere(0)
-    return outward(v[t] * radius + np.asarray(at, float))
 
 
 def bubbles():
@@ -486,11 +480,6 @@ def scallop():
 TURN = 2 * math.pi
 
 
-def cut(points, thick=0.9):
-    """A flat shape from its outline of (x, z), star-shaped about its middle."""
-    return outward(M.slab(np.array(points, float), thick))
-
-
 def mirrored(half):
     """An outline from its right half, top to bottom."""
     return half + [(-x, z) for x, z in half[::-1] if x]
@@ -673,11 +662,6 @@ def bat():
     return M.join(outward(M.skin([M.loop(3, r) + np.array([0, 0, z]) for z, r in ((-3.0, 0.2), (1.4, 1.1), (3.6, 0.5))])), wing(1), wing(-1), *(outward(M.spike((e * 0.45, 0, 3.0), (e * 0.8, 0, 4.9), 0.45, 3)) for e in (-1, 1)))
 
 
-def turned(rings, sides=6):
-    """A solid of revolution along z from (z, radius) rings, back to front."""
-    return outward(M.skin([M.loop(sides, r) + np.array([0, 0, z]) for z, r in rings]))
-
-
 def peg():
     """A clothes peg, jaws first."""
     half = lambda e: cut([(e * 0.35, 6.2), (e * 1.7, 5.4), (e * 1.5, 1.0), (e * 2.6, -5.8), (e * 1.3, -5.8), (e * 0.3, 0.6)], 1.5)
@@ -781,7 +765,7 @@ SHARDS = {"Splinter": splinter, "Leaf": leaf, "Samara": samara, "Pappus": pappus
           "Duckling": duckling, "Gingerbread": gingerbread, "Mitten": mitten, "Brick": brick, "Pawn": pawn, "Cherries": cherries, "Pip": pip, "Amphora": amphora, "Candle": candle, "Seahorse": seahorse, "Sock": sock, "Emmet": emmet, "Tumbleweed": tumbler, "Pumpkin": pumpkin, "Snowman": snowman,
           "Moth": moth, "Ghost": ghost, "Bulb": bulb, "Froglet": froglet, "Cog": cog, "Chilli": chilli, "Die": die, "Phage": phage, "Antibody": antibody, "Corpuscle": corpuscle,
           "Skyrocket": skyrocket, "Pencil": pencil, "Mouse": mouse, "Bat": bat,
-          "Peg": peg, "Nail": nail, "Fishhook": fishhook, "Shoe": shoe, "Cork": cork, "Arrow": arrow, "Quill": quill, "Popcorn": popcorn, "Clover": clover, "Rose": rose, "Shuttlecock": shuttlecock, "Carrot": carrot, "Lantern": lantern, "Firefly": firefly, "Ticket": ticket}
+          "Peg": peg, "Nail": nail, "Fishhook": fishhook, "Shoe": shoe, "Cork": cork, "Arrow": arrow, "Quill": quill, "Popcorn": popcorn, "Clover": clover, "Rose": rose, "Shuttlecock": shuttlecock, "Carrot": carrot, "Lantern": lantern, "Firefly": firefly, "Ticket": ticket, **TR.MOTES, **CU.MOTES}
 
 
 def mesh(name):
@@ -806,7 +790,7 @@ PAIRS = {"Orchard": ("Petal", "Bee", 6), "Oakfall": ("Leaf", "Acorn", 5), "Pinew
          "Bathtime": ("Bubbles", "Duckling", 4), "Bakery": ("Salt", "Gingerbread", 4), "Snowday": ("Snowflake", "Mitten", 6), "Playroom": ("Confetti", "Brick", 3), "Endgame": ("Coin", "Pawn", 3), "Cordial": ("Drop", "Cherries", 3), "Harvest": ("Leaf", "Pumpkin", 5), "Slicing": ("Drop", "Pip", 2), "Tomb": ("Sherd", "Amphora", 4), "Vespers": ("Ash", "Candle", 5), "Eelgrass": ("Bubbles", "Seahorse", 5), "Laundry": ("Bubbles", "Sock", 4), "Foragers": ("Leaf", "Emmet", 2), "Drought": ("Grain", "Tumbleweed", 5), "Snowmen": ("Snowflake", "Snowman", 6),
          "Lamplight": ("Grain", "Moth", 4), "Haunting": ("Ash", "Ghost", 5), "Filament": ("Spark", "Bulb", 4), "Croaking": ("Rain", "Froglet", 4), "Horology": ("Shaving", "Cog", 3), "Spice": ("Salt", "Chilli", 4), "Wager": ("Coin", "Die", 3),
          "Infection": ("Rod", "Phage", 3), "Immunity": ("Drop", "Antibody", 2), "Bloodstream": ("Drop", "Corpuscle", 2), "Fireworks": ("Spark", "Skyrocket", 5), "Schoolroom": ("Shaving", "Pencil", 4), "Crumbs": ("Grain", "Mouse", 5), "Roost": ("Splinter", "Bat", 4),
-         "Linen": ("Petal", "Peg", 4), "Joinery": ("Shaving", "Nail", 3), "Angling": ("Drop", "Fishhook", 4), "Farriery": ("Spark", "Shoe", 4), "Uncorked": ("Bubbles", "Cork", 4), "Volley": ("Splinter", "Arrow", 3), "Scriptorium": ("Grain", "Quill", 4), "Matinee": ("Salt", "Popcorn", 3), "Luck": ("Sprig", "Clover", 4), "Valentine": ("Petal", "Rose", 4), "Rally": ("Feather", "Shuttlecock", 3), "Kitchengarden": ("Grain", "Carrot", 4), "Procession": ("Spark", "Lantern", 5), "Glowflies": ("Spore", "Firefly", 3), "Fare": ("Confetti", "Ticket", 3)}
+         "Linen": ("Petal", "Peg", 4), "Joinery": ("Shaving", "Nail", 3), "Angling": ("Drop", "Fishhook", 4), "Farriery": ("Spark", "Shoe", 4), "Uncorked": ("Bubbles", "Cork", 4), "Volley": ("Splinter", "Arrow", 3), "Scriptorium": ("Grain", "Quill", 4), "Matinee": ("Salt", "Popcorn", 3), "Luck": ("Sprig", "Clover", 4), "Valentine": ("Petal", "Rose", 4), "Rally": ("Feather", "Shuttlecock", 3), "Kitchengarden": ("Grain", "Carrot", 4), "Procession": ("Spark", "Lantern", 5), "Glowflies": ("Spore", "Firefly", 3), "Fare": ("Confetti", "Ticket", 3), **TR.PAIRS, **CU.PAIRS}
 
 LAYOUTS = {"even": 0, "streams": 1, "layers": 2, "clumps": 3, "rings": 4, "rays": 5, "braid": 6, "whorl": 7,
            "disc": 8, "globes": 9, "funnel": 10, "pillars": 11}

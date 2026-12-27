@@ -379,7 +379,7 @@ SHOTS = {
     "bread": look(spot(0.25, 1.75) * (R + 210), spot(0.65, 1.62) * (R + 80), 104, spot(0.5, 1.5)),
     "far": look(-F * 860 - S * 560 + UP * 380, UP * 90, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Beads", "cytoplasm": ("Grain", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Baskets", "membrane": "Dresser", "cytoplasm": ("Spice", "layers"), "sky": "Domes"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

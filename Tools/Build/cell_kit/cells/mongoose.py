@@ -17,7 +17,7 @@ SEED = 1352
 NAME = "It Isn't Brave, It's Just Quicker"
 DESCRIPTION = "The snake has a hood, and a stare, and enough poison for an elephant. The mongoose has got a tail that it fluffs up so there's more of it to miss. People say that the mongoose has a special herb that it goes off and eats. It hasn't. It has a very fast think. It goes in, and it's gone, and the snake has bitten the place where it was, and every time it does that it is a little bit more tired. This can go on for an hour. They both know how it ends if nobody slips. The snake would honestly rather go home. It was here first, it was only lying on the path."
 SUBJECT = "An Indian grey mongoose fighting a cobra with its hood spread."
-PARTS = {"nucleus": "Linked", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Linked", "membrane": "Snakesladders", "cytoplasm": ("Oakfall", "even"), "sky": "Pagodas"}
 ORIGIN = {
     "maker": "living mongooses, and a cobra that would rather not",
     "today": "a fight that's all about being somewhere else in time",

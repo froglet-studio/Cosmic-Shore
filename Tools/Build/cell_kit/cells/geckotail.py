@@ -17,7 +17,7 @@ SEED = 1466
 NAME = "It Can Have That"
 DESCRIPTION = "Somebody grabbed it. It was only sitting on the wall. So it's left them the tail, it just undid it, there's a place where it comes off, and it's gone round the corner without looking back. And the tail's still at it. It's jumping about on its own like a fish, it flips right over, it goes on for half an hour, and whoever it was is standing there looking at that. That's the idea. It's got its supper for a month in there, it keeps all its fat in it, so it isn't nothing. It'll grow another. It's never quite as good, it's got no bones in and the pattern's wrong. Sometimes it goes back later, when everybody's gone home, and has a look about, and if it's there it eats it."
 SUBJECT = "A gecko that has shed its tail (autotomy)."
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Moth", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Peel", "membrane": "Geckos", "cytoplasm": ("Lamplight", "even"), "sky": "Tiles"}
 ORIGIN = {
     "maker": "living geckos, and a warm wall at night",
     "today": "an animal that comes in two parts",

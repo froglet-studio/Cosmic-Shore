@@ -17,7 +17,7 @@ SEED = 1396
 NAME = "Somebody Has Opened the Door"
 DESCRIPTION = "They've been indoors since October. It was all right, there was hay. There was a radio. This morning a man slid the big door back, and she stood there and looked, and it was all still there. It was green right up to the edge. She put one foot on it. She's eleven, she's had eight calves, she weighs three quarters of a ton, she's a serious person, and she's gone straight up in the air with all her feet in different directions and her bag swinging about like washing. They're all doing it. People drive out from the town with their children and stand along the fence to see. It lasts about four minutes. Then somebody puts her head down and has some, and it goes quiet, and you can hear them all tearing it up."
 SUBJECT = "Dairy cows leaping when they are let out to grass in spring."
-PARTS = {"nucleus": "Swings", "membrane": "Veins", "cytoplasm": ("Leaf", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Saucers", "membrane": "Tussock", "cytoplasm": ("Lawn", "even"), "sky": "Wildflowers"}
 ORIGIN = {
     "maker": "living cows, and a field that's been left alone all winter",
     "today": "a heavy sensible creature that has gone mad for four minutes",

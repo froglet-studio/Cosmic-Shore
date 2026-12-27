@@ -351,7 +351,7 @@ SHOTS = {
     "loose": look(spot(3.70, 0.12)[0] + spot(3.70, 0)[1] * 110, spot(HEDGES[3] + 0.62, 0.0)[0] + spot(3.06, 0)[1] * 70, 104, at(3.4)),
     "far": look(at(4.6, 0.75, 1120), at(4.6, 0.1, 470), 104, UP),
 }
-PARTS = {"nucleus": "Bells", "membrane": "Hares", "cytoplasm": ("Farriery", "streams"), "sky": "Sundown"}
+PARTS = {"nucleus": "Bells", "membrane": "Hares", "cytoplasm": ("Farriery", "streams"), "sky": "Tipis"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

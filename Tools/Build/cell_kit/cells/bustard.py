@@ -16,7 +16,7 @@ KEY = "bustard"
 SEED = 1287
 NAME = "He Has Turned Himself Inside Out"
 DESCRIPTION = "A minute ago he was a brown bird as big as a dog, walking about on a plain. Then he saw her. He has laid his tail along his back and turned both of his wings over, so that all the white is on the outside, and pulled his head in and put his whiskers up. From a mile off he looks like somebody's washing. He can't see a thing in there. He goes round slowly on the spot, in case she is on the other side."
-PARTS = {"nucleus": "Parasols", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Parasols", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Longgrass"}
 ORIGIN = {
     "maker": "a living bustard in the middle of a very large field",
     "today": "a creature that shows off by turning over",

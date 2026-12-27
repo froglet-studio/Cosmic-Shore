@@ -17,7 +17,7 @@ SEED = 1465
 NAME = "It Came Over to Do It Next to You"
 DESCRIPTION = "There was a whole beach. There's a mile and a half of it, and nobody on it. It's been in the sea, and it's come out, and it's walked past all of that to where you are, and you've got a sandwich. It starts with the nose. It goes along the dog from there, one end's going left while the other's still going right, and the skin goes right round, a good deal further than the dog does. It does it four times a second. A mouse has to do it thirty times. A bear's in no hurry. Somebody measured all of them, he had a hose. It gets half of the water off in the time that it takes you to say its name. Then it's you that's got it. It's looking very pleased. It's found a stick."
 SUBJECT = "A wet dog shaking itself dry."
-PARTS = {"nucleus": "Splash", "membrane": "Ripples", "cytoplasm": ("Drop", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Sheepdog", "membrane": "Longdog", "cytoplasm": ("Splashing", "even"), "sky": "Seaside"}
 ORIGIN = {
     "maker": "living dogs, wet ones",
     "today": "the inside of a very short storm",

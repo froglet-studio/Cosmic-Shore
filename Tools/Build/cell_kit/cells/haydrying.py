@@ -347,7 +347,7 @@ SHOTS = {
     "cart": look(on_road(5.2) * 760 + Y * 260, on_road(5.25) * 540, 102, on_road(5.2)),
     "far": look(-X * 900 - Y * 460 + Z * 400, Y * 0, 108, Y),
 }
-PARTS = {"nucleus": "Sheaves", "membrane": "Watchers", "cytoplasm": ("Pappus", "layers"), "sky": "Longgrass"}
+PARTS = {"nucleus": "Sheaves", "membrane": "Watchers", "cytoplasm": ("Threshing", "layers"), "sky": "Longgrass"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -17,7 +17,7 @@ SEED = 1390
 NAME = "It Was a Piece of Carpet"
 DESCRIPTION = "She was thirty yards down, looking up, and there was a seal on the ceiling. So she came straight up at it at twenty-five miles an hour, and she weighs as much as a van, and there isn't any way of stopping. Now she's in the air. She's all the way out, tail and everything, and there's a lot of light, and it's gone quiet. It was a piece of carpet. Some people in a boat cut it out in the shape of a seal, and they're pulling it along on a string to see what she'd do, and now they've seen. There's a real one going over the top, laughing. She has got about a second and a half before she lands, and she's going to spend it pretending that she meant to."
 SUBJECT = "A great white shark breaching after a seal decoy."
-PARTS = {"nucleus": "Splash", "membrane": "Cilia", "cytoplasm": ("Drop", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Sharks", "membrane": "Fangs", "cytoplasm": ("Overboard", "even"), "sky": "Heavysea"}
 ORIGIN = {
     "maker": "living sharks, and water deep enough to get a run up",
     "today": "a great big hurry that ends in the air",

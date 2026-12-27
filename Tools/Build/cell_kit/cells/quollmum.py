@@ -17,7 +17,7 @@ SEED = 1384
 NAME = "They Are Getting Too Big for This"
 DESCRIPTION = "They were as big as a grain of rice, and there were eighteen of them and six places, and that was that. Then they were in the pocket, and then they weren't all in the pocket, and now they've come out and they hold on to her back. She goes hunting like that. It's like going to work with a sack of cats. They're nearly half as big as she is, and they've got her by the ears, and one's upside down underneath and has been since the creek. They have got spots on already. She jumps, and they all go up, and come down again a bit further along. She's stopped on a log to count. In about a week she'll go out one evening and lie down flat, and they won't fit, and she'll look so relieved."
 SUBJECT = "A spotted-tailed quoll carrying her six young on her back."
-PARTS = {"nucleus": "Rootball", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Rootball", "membrane": "Moons", "cytoplasm": ("Glowflies", "even"), "sky": "Woodland"}
 ORIGIN = {
     "maker": "living quolls, and logs to run along",
     "today": "a mother who is carrying more than she weighs",

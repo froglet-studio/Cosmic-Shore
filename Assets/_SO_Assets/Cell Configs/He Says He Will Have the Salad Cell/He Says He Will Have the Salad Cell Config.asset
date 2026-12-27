@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Says He Will Have the Salad Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Says He Will Have the Salad
+  Description: He came in by himself at eight o'clock and asked if there was anything by the window. The whole room went very quiet. They gave him table four. The core is the lamp, which is a glass float in a net. He has tied his napkin on, and he has said good evening to everybody by name, and nobody can think how he knows them. The waiters have drawn lots. It is a very small restaurant, and all of the waiters are fish. He has read the menu from the top to the bottom, twice, and he has said that he will have the salad. They have asked him if he is quite sure. The lobster has been playing the same four notes since he sat down. People are holding up their menus rather high. It is quite true about the salad. He gave all that up in the spring, and feels a great deal better, but you can not get anybody to come and sit with you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 9f961114f734a94b134f5561c2270b58, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 45d4ca0d5125234d53b8814671525276, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c8f8350101fcf1dcb3b9a482b3c0b4a9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 79371200
+    RestlessExitVolume: 79368000
+    FrenzyEnterVolume: 79431600
+    FrenzyExitVolume: 79422000

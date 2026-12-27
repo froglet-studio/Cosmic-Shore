@@ -17,7 +17,7 @@ SEED = 1498
 NAME = "There Was a Brick on That"
 DESCRIPTION = "It started with one. It was in the south, by the sea, one cockatoo had found out how you do it. You get the edge of the lid with your beak, you get your foot under, and then you walk, sideways, all the way along to the hinge, and over it goes. The one next door was watching. By the next summer they could do it in forty-four suburbs. So people put a brick on it. It pushed the brick off. They tied it with string, they put a shoe in the handle, somebody had a rubber snake, that was good for a week. It isn't hungry, there's a whole park. It's got half a pizza. It's got its crest up like a hand of bananas and it's screaming, so that everyone'll come. They come. It's all over the road, and it's looking at you over the lid as if you'd made the mess."
 SUBJECT = "A sulphur-crested cockatoo opening a wheelie bin."
-PARTS = {"nucleus": "Knot", "membrane": "Geese", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Knot", "membrane": "Bottles", "cytoplasm": ("Fare", "even"), "sky": "Rooftops"}
 ORIGIN = {
     "maker": "living cockatoos, and bin day",
     "today": "somebody bright with all morning",

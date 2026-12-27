@@ -17,7 +17,7 @@ SEED = 1397
 NAME = "It Moves Into a Bigger Room Every Month"
 DESCRIPTION = "When it hatched it had seven rooms and lived in the last one. When it's too big for a room it moves forward, and builds a wall behind it, and lets the water out through a very small pipe, and that's another one empty. It's got thirty now, and it hasn't been back to any of them. They keep it up. All day it hangs about at the bottom, in the dark, and at night it rises eight hundred feet to see what there is, backwards, bumping into things. It's got ninety arms and it isn't good with any of them, and an eye that's a hole with nothing in it. It's seen off the trilobites. It saw the first fish and wasn't impressed. It's done this every night for five hundred million years, and it's got no plans to do anything else."
 SUBJECT = "A chambered nautilus rising at night on its vertical migration."
-PARTS = {"nucleus": "Nautilus", "membrane": "Cilia", "cytoplasm": ("Bubbles", "streams"), "sky": "Trench"}
+PARTS = {"nucleus": "Nautilus", "membrane": "Ammonites", "cytoplasm": ("Swarm", "streams"), "sky": "Moonroad"}
 ORIGIN = {
     "maker": "living nautiluses, and a long way for them to go up",
     "today": "a creature that shuts the door on every room it has lived in",

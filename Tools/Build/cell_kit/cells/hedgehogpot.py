@@ -17,7 +17,7 @@ SEED = 1471
 NAME = "It Can Hear You Laughing"
 DESCRIPTION = "There was a bit left in the bottom. It went in after it, and it went in very well, and it's got prickles, and they all point backwards. So that's that. It's walked into a flowerpot and then it's walked into the shed. It's very quiet in there and it smells of strawberry, and it can hear itself breathing. It isn't upset. It thinks it's got dark early. If you come across one you've got to hold on to it with a towel and turn the pot, not pull it, and there's a pop, and there it is with pink on its nose, blinking, and it'll look at you, and then it'll look at the pot. You have to take that away with you. They changed the lids on some ice creams for this, somebody wrote in. It took them years."
 SUBJECT = "A hedgehog with its head stuck in a yoghurt pot."
-PARTS = {"nucleus": "Husk", "membrane": "Roots", "cytoplasm": ("Petal", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Hedgehogs", "membrane": "Snails", "cytoplasm": ("Harvest", "even"), "sky": "Hamlet"}
 ORIGIN = {
     "maker": "living hedgehogs, and people who rinse things out",
     "today": "an animal having a private evening",

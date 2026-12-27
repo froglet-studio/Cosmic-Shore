@@ -17,7 +17,7 @@ SEED = 1365
 NAME = "He Is Only Tickling It"
 DESCRIPTION = "You lie on the bank with your sleeve rolled up, and it's very cold. You put your hand in a long way behind him, and you don't do anything. Then you move one finger. He thinks it's a bit of weed. You go along underneath, just touching, just the ends of your fingers, up and down, and he likes it. He leans. He goes all dreamy and a bit cross-eyed. It takes about a quarter of an hour to get up as far as his chin. After that you're supposed to throw him out on the grass, that's what it's for, that is the whole point of learning it. She'd got as far as the chin. She was still there at tea time."
 SUBJECT = "Trout tickling, catching a brown trout by hand by rubbing its belly."
-PARTS = {"nucleus": "Splash", "membrane": "Fronds", "cytoplasm": ("Bubbles", "streams"), "sky": "Shafts"}
+PARTS = {"nucleus": "Logrollers", "membrane": "Scales", "cytoplasm": ("Angling", "streams"), "sky": "Foothills"}
 ORIGIN = {
     "maker": "living trout, and a cold clear river",
     "today": "a creature that goes quiet if you are very gentle with it",
