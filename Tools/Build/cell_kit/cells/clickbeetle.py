@@ -16,7 +16,7 @@ KEY = "clickbeetle"
 SEED = 1233
 NAME = "It Can Manage, Thank You"
 DESCRIPTION = "If a beetle with short legs lands on its back it can wave them about for as long as it likes. This one has a peg on its chest and a notch for the peg to go in. It arches its back, and leans on the peg until something has to give, and there is a click, and it is thirty times its own height up in the air, going round. If it comes down on its back again it does it again. Come in at the left where it is lying, follow it up and over the top of the core, once round with it each time, and land beside it on its feet."
-PARTS = {"nucleus": "Beetleball", "membrane": "Fronds", "cytoplasm": ("Spore", "even"), "sky": "Fairyring"}
+PARTS = {"nucleus": "Boxingring", "membrane": "Antcity", "cytoplasm": ("Spore", "even"), "sky": "Fairyring"}
 ORIGIN = {
     "maker": "a living click beetle on a woodland path",
     "today": "a creature that has fallen over waits to be helped",

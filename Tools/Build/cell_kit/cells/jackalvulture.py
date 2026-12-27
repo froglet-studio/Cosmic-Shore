@@ -17,7 +17,7 @@ SEED = 1527
 NAME = "There Is a Queue, You Know"
 DESCRIPTION = "There were two, and then you looked up and there was a staircase of them coming down out of the sky. There's thirty now. They all want the same bit. They've got their wings half open like people with their elbows out at a jumble sale, and there's a lot of hissing, and one of them's standing on another one. And a jackal comes. He weighs about as much as a cat. He's got no chance at all, there's one there with a wingspan like a garage door. So he has a look at it, and he runs straight at them, he goes in with his feet off the ground, snapping, left, right, and they all go up like umbrellas, and for one second there's a hole. He's in. He's got something. He's out again, and he's sitting under a bush with it, forty yards off, and they've all closed up, and they're each saying it was another one who moved."
 SUBJECT = "A jackal jumping into a ring of vultures."
-PARTS = {"nucleus": "Ribcage", "membrane": "Geese", "cytoplasm": ("Bone", "even"), "sky": "Headstones"}
+PARTS = {"nucleus": "Ribcage", "membrane": "Plains", "cytoplasm": ("Bone", "even"), "sky": "Headstones"}
 ORIGIN = {
     "maker": "living vultures and jackals, and a zebra that isn't",
     "today": "somebody small with no manners",

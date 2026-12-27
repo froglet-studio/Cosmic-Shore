@@ -364,7 +364,7 @@ SHOTS = {
     "beach": look(unflat(-0.72, 0.10, 560), unflat(0.10, 0.0, 510), 104, unflat(-0.4, 0.0)),
     "far": look(-UP * 260 + S1 * 1080, UP * 80, 104, UP),
 }
-PARTS = {"nucleus": "Peaks", "membrane": "Treasuremap", "cytoplasm": ("Grain", "even"), "sky": "Dockside"}
+PARTS = {"nucleus": "Peaks", "membrane": "Treasuremap", "cytoplasm": ("Guidinglight", "even"), "sky": "Dockside"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

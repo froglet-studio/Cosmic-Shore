@@ -201,7 +201,7 @@ SHOTS = {
     "duck": eye([330, -300, -1040], [640, -350, -520], 92),
     "above": eye([240, 1040, -330], [0, 100, 200], 104),
 }
-PARTS = {"nucleus": "Hands", "membrane": "Tendrils", "cytoplasm": ("Bubbles", "layers"), "sky": "Tipis"}
+PARTS = {"nucleus": "Hands", "membrane": "Hospital", "cytoplasm": ("Bubbles", "layers"), "sky": "Tipis"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

@@ -17,7 +17,7 @@ SEED = 1342
 NAME = "It Had to Stop to See Where You Had Got To"
 DESCRIPTION = "It is the fastest thing on six legs, for its size it's about the fastest thing there is, and it has enormous eyes. Those two don't go together. When it gets going everything arrives too quickly for the eyes to do anything with, and it goes completely blind. So it runs at you flat out, and then it stops dead, and has a look, and you've moved, and it turns a bit and goes flat out again. It does this four or five times. It holds its feelers straight out in front so that it doesn't run into a wall. Then it stops, and has a look, and you're right there."
 SUBJECT = "A tiger beetle, Cicindela, the fastest running insect, with sickle mandibles and large compound eyes."
-PARTS = {"nucleus": "Beetleball", "membrane": "Beetles", "cytoplasm": ("Foragers", "streams"), "sky": "Barrel"}
+PARTS = {"nucleus": "Lionrock", "membrane": "Beetles", "cytoplasm": ("Foragers", "streams"), "sky": "Barrel"}
 ORIGIN = {
     "maker": "living tiger beetles, on hot sand",
     "today": "a creature too fast for its own eyes",

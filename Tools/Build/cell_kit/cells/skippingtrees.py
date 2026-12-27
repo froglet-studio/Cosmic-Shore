@@ -229,7 +229,7 @@ SHOTS = {
     "above": {"pos": P(260, 960, 540).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(300, -640, 820).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Fairwheel", "membrane": "Knotwork", "cytoplasm": ("Star", "knot"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Fairwheel", "membrane": "Knotwork", "cytoplasm": ("Star", "knot"), "sky": "Umbrellas"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Clover", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

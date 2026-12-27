@@ -17,7 +17,7 @@ SEED = 1503
 NAME = "This One Is About a Biscuit"
 DESCRIPTION = "Nobody taught it. She used to practise in the evenings and it lay underneath, and then one day she was in the kitchen and somebody was playing the piano. It wasn't good. It was all down one end. And then it went up a bit, and there was somebody singing. She looked round the door. It was up on the stool. It had got both paws on the keys and its eyes shut and its nose right up, and it was giving it everything, plonk, plonk, oooooo, and then it'd stop, and have a think, and look at the music. There wasn't any music. It does it every night now, at about seven, and there's a sad bit in the middle that it always gets to. The man next door's knocked on the wall, but he does it in time. When it's finished it waits. You've got to clap."
 SUBJECT = "A dog playing the piano and howling along."
-PARTS = {"nucleus": "MusicBox", "membrane": "Symphony", "cytoplasm": ("Spark", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "MusicBox", "membrane": "Symphony", "cytoplasm": ("Walkies", "even"), "sky": "Cellos"}
 ORIGIN = {
     "maker": "living dogs with something to say",
     "today": "somebody who's had a very hard day",
