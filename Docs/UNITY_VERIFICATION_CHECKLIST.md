@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Took Them All Winter to Build, You May Play Anything You Like, Nobody Goes to Bed until It Is In, Nobody Has Asked for the Stage Back, It Is Only the First Minute, It Nearly Fits the Hill (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Took Them All Winter to Build, You May Play Anything You Like, Nobody Goes to Bed until It Is In, Nobody Has Asked for the Stage Back, It Is Only the First Minute, It Nearly Fits the Hill". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Took Them All Winter to Build**: Fly round with the rings of torches, in over the shields, and up the mast before it catches
+2. **You May Play Anything You Like**: Fly along the black and white keys, under a lid that is propped open, and through the notes as they come up
+3. **Nobody Goes to Bed until It Is In**: Fly low over the standing wheat at the lights, between two of the machines through the dust, and up the side of the towers
+4. **Nobody Has Asked for the Stage Back**: Fly in over the counter, round the first balcony along the backs of the books, up to the painted ceiling, and down on to the stage
+5. **It Is Only the First Minute**: Fly along the lanes between the woolly hats, down under the edge of the ice, and up out of the hole by the ladder
+6. **It Nearly Fits the Hill**: Fly up over the patches along the stitches, past somebody on a ladder of cushions, and in under the edge where the cow is
+7. Frame rate in each with the plants grown.
+
 ## 🔴 The Front Door Is in the Roof, Every Eighth One Is Theirs, Somebody Lives in Row F, Only Two More Ladders, Keep Your Hat On and Your Mouth Shut, Two Mornings a Year, if It Is Not Cloudy (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Front Door Is in the Roof, Every Eighth One Is Theirs, Somebody Lives in Row F, Only Two More Ladders, Keep Your Hat On and Your Mouth Shut, Two Mornings a Year, if It Is Not Cloudy". Never run in Unity. Toy Box, Cell Selector.

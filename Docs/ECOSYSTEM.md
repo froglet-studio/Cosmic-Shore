@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Took Them All Winter to Build, You May Play Anything You Like, Nobody Goes to Bed until It Is In, Nobody Has Asked for the Stage Back, It Is Only the First Minute, It Nearly Fits the Hill** (2026-12-25), six cells:
+
+- **It Took Them All Winter to Build**: A longship with a dragon on the front, forty shields down its sides and a raven on its sail, standing in a field at night. A thousand people with torches are walking round it in rings, and they are about to throw them in
+- **You May Play Anything You Like**: A square with pianos standing all over it and down the steps, grand ones with their lids propped open and upright ones out of front rooms, and somebody is playing every one. The notes are coming up over their heads
+- **Nobody Goes to Bed until It Is In**: Six harvesters crossing an enormous field at night in a slanting row with their lights on, with the wheat still standing on one side of them and nothing but stripes on the other. Lorries are being filled as they drive alongside, and there are grain towers and a train at the edge
+- **Nobody Has Asked for the Stage Back**: An old theatre that somebody has filled with books. They go all the way round four balconies, up to a ceiling painted with angels, and people are reading in the boxes. On the stage, behind the red curtain, there is a café
+- **It Is Only the First Minute**: A square hole sawn in the thick ice of a lake, with lanes in it, and people in woolly hats swimming up and down on purpose. A crowd in coats is standing round the edge, and the ones who have finished are running to a hut with a chimney
+- **It Nearly Fits the Hill**: A quilt that a whole village has been sewing since the spring, laid over a hill to see if it fits. There are tractors, fish, hearts and socks on the squares, people round the edge are sewing it with needles as long as spades, and a cow has got under it
+
 **The Front Door Is in the Roof, Every Eighth One Is Theirs, Somebody Lives in Row F, Only Two More Ladders, Keep Your Hat On and Your Mouth Shut, Two Mornings a Year, if It Is Not Cloudy** (2026-12-25), six cells:
 
 - **The Front Door Is in the Roof**: A town with no streets, where every house is built on to the side of the next one and everybody walks about on top. Half of the roofs have a square hole with a ladder in it, and there are ovens, washing lines and people cooking up there. Down in the rooms there are beds, and bulls' horns on the walls
