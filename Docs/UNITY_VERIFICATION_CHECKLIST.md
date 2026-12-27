@@ -379,7 +379,7 @@ Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (aft
 
 - [ ] Open the project on `Ys-work`: the Console shows no red compile error after the import (the first open after the `bleeding-edge` merge `5fe14386b6` imports about 87,000 changed files).
 - [ ] Test Runner, EditMode, `PartyInviteSystemTests`: all pass, the two new ones included (`FriendsInitializer_ListensForSignOut_FromStartToDestroy`, `FriendsServiceFacade_SignOutBeforeTheServiceWasWired_ResetsAndDoesNotThrow`).
-- [ ] Friends after an expired sign-in (`629dfe2893`): Play, reach the menu signed in, open the friends list. No "Friends Service is not initialized" error in a normal session. The expiry itself takes a long pause to reach by hand (Bidipta's was a 31 minute freeze); if one happens, the list works again after the next sign-in, with no restart.
+- [ ] Friends after an expired sign-in (`629dfe2893`): Play, reach the menu signed in, open the friends list. No "Friends Service is not initialized" error in a normal session. The expiry itself takes a long pause to reach by hand (Bidipta's was a 31 minute freeze); if one happens, the errors do not repeat; the list itself comes back only at the next sign-in, which today still means a restart (`Docs/Reports/BUG_HUNT.md` section 4, 2026-12-27).
 - [ ] Ecology (`71dade76a1`): fly any cell with creatures for a few minutes and kill some limbs. No "Index was outside the bounds of the array" from `Fauna.RearmourBody`, no "Quaternion To Matrix conversion failed" from `SnowChanger`; a dying limb leaves its shard, and the shards look as they did.
 
 ## 🔴 Dolphin: Switchback I3 rung, The Bends AI reads silence, Drift Charge text (`claude/ys-dolphin-1227-98674d`, 2026-12-27, Yash)
@@ -403,6 +403,17 @@ Not checked: the Unity editor, `unity_refcompile` (it does not run on Windows), 
    Select MinigameBends' controller: Ai Aim Silenced Focus reads 2.
 6. Hangar or Configure, Dolphin, Time: the Drift Charge text says a full bank takes 2.6 s at rest and 1.3 s at level 10.
    In flight at Time 0, hold the drift from an empty boost meter: it fills in about 2.6 s.
+
+### 🔴 The weekly challenge's lock shows on the seat card, holds the whole party, and never reaches an ordinary card (`claude/weekly-challenge-lock`, 2026-12-24) — RIG TESTS PASS ON THE ENGINE PORT, REF-COMPILE INCOMPLETE (0 errors in changed files; a Unity package could not be downloaded), NOT COMPILED IN UNITY, NOT PLAYED
+
+1. Arcade > the weekly challenge card. The seat card reads SET BY CHALLENGE in full (not cut off), the team flown is
+   lit, the other two are dimmed.
+2. Close it, open the ordinary Skim Race card as host: domain and intensity both change, and nothing is dimmed.
+3. Two people: the guest taps the weekly challenge card, leaves the party, then opens ordinary Skim Race. Its header
+   must not say WEEKLY CHALLENGE, and domain and intensity both change.
+4. Two people, both on this build (protocol 60): the host opens the weekly challenge. The guest's panel says WEEKLY
+   CHALLENGE and SET BY CHALLENGE, their other teams are dimmed and do nothing, and both fly the challenge's domain.
+5. The same on a week whose mode needs an opponent (Joust, Dog Fight): one AI rival is seated and Start works.
 
 ## 🔴 Nuclei with working parts (`claude/cell-parts-5`, 2026-12-25, Garrett) — FILMED IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
@@ -43361,3 +43372,38 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 20. **They Had to Tie Bacon to Their Feet**: do the skaters read?
 21. **They Went In at One and Came Out of Another**: can you tell the two monsters apart?
 22. **Twelve Pairs Every Single Morning**: do the holes in the shoes read? The stairs are thin.
+
+## 🔴 Squirrel: the Boost Ring cooldown is the same on every machine (2026-12-27, `claude/ys-squirrel-1227-2ce8b3`, NOT RUN IN EDITOR)
+
+`SquirrelTubeActionExecutor` now reads the Boost Ring cooldown at the REPLICATED Time level
+(`ElementalScaling.ReplicatedMultiplier`), as the ring's size already was. Checked: the Amoebius live compile and the
+python gates only. Not run in Unity, and not run on two machines.
+
+1. **One machine, Skim Race I1** (Time 0): lay a ring (pad RT, keyboard Right Shift, mouse right button). The ring icon
+   refills in 20 s.
+2. **One machine, Skim Race I2** (the hull starts at Time 5): the ring icon refills in about 15 s.
+3. **Two machines, Skim Race I2, both on the Squirrel**: each pilot lays a ring as soon as the icon is full, five times
+   in a row. Every ring one pilot lays is also there on the other machine (count them at the same spot).
+4. **Design question for Garrett and Yash**: a Time DEFICIT (after danger prisms) used to lengthen the cooldown past
+   20 s. It now reads as rest (20 s), the cost of using the replicated level. Say if the longer cooldown must come back
+   (it needs an owner-sent "ring laid" event instead).
+5. **Test Runner (EditMode), the Squirrel's games.** Outside Unity (`Tools/Build/editmode_headless`, on Amoebius)
+   197 of 205 ran green, all 24 `TreelineTests` among them. Run these in Unity, where they have never been run or
+   could not run outside it: `SkimRaceHoopsTests`, `SkimRaceRelativityTrackTests`, `SkimRaceRuinsShippedTrackTests`,
+   `EnumIntegrityTests` (did not compile outside Unity: `PrefabUtility`, `AssetDatabase.GetAssetPath`);
+   `SkimRaceRingCrystalTests` (5 red outside Unity: 3 could not load a prefab, and
+   `TrackAxis_IsTheTrackTangentWhereverTheJitterPutsTheRing` read 2.21 degrees against its 2 degree bar and
+   `PilotFlyingDownTheTrack_ThreadsTheRing_FlyingAcrossItDoesNot` failed its last assert, both pure maths, so they may
+   be red in Unity too); `SquirrelJoustSpeedTests` (2 red: a `SerializedObject` path and a prefab component the
+   outside runner could not read); `SkimRaceTrackFingerprintTests.ShippedPolicies_TunedFilesRecordTheirMap_TheGeneralOneRecordsNone`.
+
+## 🔴 Slingshot sound: rivals' abilities and pile-ups (2026-12-23, NOT RUN IN EDITOR)
+
+Every AI Stoat's warp and fling (2D placeholders) played on the player's hull at full volume, and a hull through a wall
+started one impact per prism in one frame. Checked outside Unity: the shipped banks rendered through FMOD 2.03.13 with
+a synthetic race's timings, and `OneShotFrameGateTests` (4) on NUnit. The game itself was not played.
+- [ ] EditMode: `OneShotFrameGateTests` and `ProjectileFireCostTests` green in the Test Runner.
+- [ ] Slingshot, Stoat, AI rivals: your own warp and fling are heard; a rival's across the course are not.
+- [ ] Fly through a ruin at I4: impacts are heard, with no crackle or distortion.
+- [ ] Lay a hole beside your own trail: the prisms it eats are heard as a steady break-up, not a wall of noise.
+- [ ] Another mode (Sparrow full-auto, a blast in a forest): shots and breaks still sound full.

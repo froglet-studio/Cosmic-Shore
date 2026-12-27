@@ -97,7 +97,7 @@ namespace CosmicShore.UI
         /// </summary>
         void RestoreRememberedDomain()
         {
-            if (_weeklyChallengeLocked || config == null || _selectedGame == null) return;
+            if (DomainSetByChallenge || config == null || _selectedGame == null) return;
             if (TryGetSquadDomain(out var squadDomain))
             {
                 var squad = LaunchPreferenceRules.ResolvePilotDomain(squadDomain, TeamsOnCard);
@@ -135,7 +135,7 @@ namespace CosmicShore.UI
         /// </summary>
         void RememberLaunchPreference(bool launchAuthority)
         {
-            if (_weeklyChallengeLocked || config == null || _selectedGame == null) return;
+            if (DomainSetByChallenge || config == null || _selectedGame == null) return;
             if (QuestArcadeConstraints.AppliesTo(_selectedGame.Mode)) return;
 
             var vessel = config.SelectedShip ? config.SelectedShip.Class : VesselClassType.Random;
