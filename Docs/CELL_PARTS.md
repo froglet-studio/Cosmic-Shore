@@ -561,6 +561,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Fourseasons | one tree in each of the four seasons | still | trees, blossom, snow |
 | Nightwood | a wood at night, and everybody who has just got up | still | woods, owls, mushrooms, burrows |
 | Restaurant | a restaurant: calm upstairs, and what it takes downstairs | still | food, kitchens, bottles |
+| Lighthouse | a lighthouse with its side off, and the weather it is for | still | seas, storms, boats, lamps |
+| Shipyard | a ship on the slip, with everybody hanging off her on a plank | still | boats, metal, building, big machines |
+| Flowerbed | a flower bed, from as high up as an ant | still | bees, butterflies, snails, flowers, ants |
+| Highdive | the high board, the queue for it, and everybody already under the water | still | splashes, falling, swimming, balance |
+| Hauntedhouse | an old house where nobody has lived for years, and it is full | still | ghosts, bats, cobwebs, cats, bones |
+| Riverbank | a river bank, cut down so that everybody's front door shows | still | rivers, otters, kingfishers, frogs, dragonflies |
+| Icefishing | fishing through the ice, and what is under the ice | still | ice, whales, penguins, seals, bears |
+| Insideflower | one flower cut down the middle, with the bees coming in | still | pollen, seeds, petals, moths, pollinators |
+| Seacliff | a sea cliff in June, with every ledge taken | still | sea birds, cliffs, nests, eggs, wind |
+| Weatherworks | the works where the weather is made, and they are behind with the snow | still | rain, snow, clouds, lightning, rainbows |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |
@@ -1053,7 +1063,7 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
   place is on the pole, so turning it carries it along the wall: a train, a caravan, a sea serpent. Six or eight copies close the band, five bands fill the wall,
   each smaller as it stands higher. `LOOPS` gives the seconds of one round; between 120 and 360 reads as walking pace. Draw what travels with a ground line that
   is the same all along, so only the figures seem to move.
-- **A wall can be one tall picture, floor to roof**, as in `parts/murals.py`, `parts/storeys.py`, `parts/cutaways.py`, `parts/crosssections.py` and `parts/insides.py`: `tall` lays a drawing 2,000 units high on the ball itself, four to six times round. A
+- **A wall can be one tall picture, floor to roof**, as in `parts/murals.py`, `parts/storeys.py`, `parts/cutaways.py`, `parts/crosssections.py`, `parts/insides.py` and `parts/outsides.py`: `tall` lays a drawing 2,000 units high on the ball itself, four to six times round. A
   beanstalk, the whole depth of the sea, a gorilla on a tower. It stands still and has one subject, so give it to a cell with open sky (`covered` under 60%).
 - **A thing cut open is the best tall picture**: flats with the front off, a mountain cut in half, a clock tower with one wall gone. Every room or shelf
   is a small scene, so the wall goes on giving from near as well as far. Leave the middle of a net or a web open for whoever lives there, and leave out

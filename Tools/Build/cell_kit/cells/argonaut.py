@@ -16,7 +16,7 @@ KEY = "argonaut"
 SEED = 877
 NAME = "She Made It Herself"
 DESCRIPTION = "An argonaut is an octopus who lives in a boat. The shell is as thin as paper, she made it herself out of two of her own arms, and it is really for the eggs. Fly in under her chin past the strings of eggs, round the core inside the shell with the ribs going by like a paper lamp, and out between two of them."
-PARTS = {"nucleus": "Clutch", "membrane": "Foam", "cytoplasm": ("Hatchery", "beads"), "sky": "Tallships"}
+PARTS = {"nucleus": "Clutch", "membrane": "Lighthouse", "cytoplasm": ("Hatchery", "beads"), "sky": "Tallships"}
 ORIGIN = {
     "maker": "a living argonaut and the shell she made",
     "today": "a creature carries only the prisms that are its own body",

@@ -17,7 +17,7 @@ SEED = 1525
 NAME = "It Has Got Something for You"
 DESCRIPTION = "You've got up on the ledge and there's a powder puff. It's enormous. It's a big round white ball of fluff with two little black eyes in it, and it's all on its own, and it's looking at you. You say hello. You say it in a special voice. It opens its beak and goes ack, ack, ack, and you think, oh, it wants its dinner. No. It's had its dinner. It had it on Tuesday, it was fish, and it's been keeping it for you. It comes out orange. It can do it at six feet, and it can do it again, it's got four more in there, and it could do it before it was properly out of the egg. You'll have to burn that coat. They'll put you in the back of the van with the window down. And it closes its beak, and settles itself, and there it is, a powder puff. Its mum'll be back on Friday."
 SUBJECT = "A fulmar chick spitting stomach oil at an intruder."
-PARTS = {"nucleus": "Splash", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Splash", "membrane": "Seacliff", "cytoplasm": ("Feather", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "living fulmars, and somebody who climbs things",
     "today": "a baby, on its own till Friday",

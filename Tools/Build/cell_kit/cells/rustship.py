@@ -227,7 +227,7 @@ SHOTS = {
     "above": {"pos": P(140, 1030, 330).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-180, -260, 1060).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Paddlesteamer", "membrane": "Drizzle", "cytoplasm": ("Bolt", "even"), "sky": "Trench"}
+PARTS = {"nucleus": "Paddlesteamer", "membrane": "Shipyard", "cytoplasm": ("Bolt", "even"), "sky": "Trench"}
 FLORA = [
     {"species": "Mangrove", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "BeardLichen", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

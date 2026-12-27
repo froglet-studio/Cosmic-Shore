@@ -17,7 +17,7 @@ SEED = 1530
 NAME = "It Has to Go Up There Before Tea"
 DESCRIPTION = "There's a hole in the roof. It can feel the draught. So it's been down to the bottom of the pond and it's come up with as much mud as it can carry, and it carries it the way you'd carry the washing, with both arms round it and its chin on the top. And it walks. It gets up on its back legs and it walks out of the water and up the side of its own house, leaning back, with its tail out behind for balance, and it can't see its feet. Some of it's gone down its front. It gets to the top and it puts it down and pats it, and it has a look, and there's another hole. It's always been like this. Somebody once played it the sound of running water on a tape recorder, in a field, and it buried the tape recorder."
 SUBJECT = "A beaver walking upright on its hind legs carrying mud in its arms to mend its lodge."
-PARTS = {"nucleus": "Beaverlodge", "membrane": "Roots", "cytoplasm": ("Bubbles", "even"), "sky": "Parting"}
+PARTS = {"nucleus": "Beaverlodge", "membrane": "Riverbank", "cytoplasm": ("Bubbles", "even"), "sky": "Parting"}
 ORIGIN = {
     "maker": "living beavers, and a pond with a good bottom to it",
     "today": "somebody with a hole in the roof",
