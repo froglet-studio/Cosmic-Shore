@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Only Because of the Miller, He Always Stops at the Good Part, They Do Behind the Ears First, It Is Six Minutes and You Will Get Wet, It Is Hung from Up There by a Chain, Somebody Has Rung the Police (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Only Because of the Miller, He Always Stops at the Good Part, They Do Behind the Ears First, It Is Six Minutes and You Will Get Wet, It Is Hung from Up There by a Chain, Somebody Has Rung the Police". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Only Because of the Miller**: Fly down the street from one cart to the next, through the oranges in the air, past the horses and under the nets that keep the windows safe.
+2. **He Always Stops at the Good Part**: Fly over the kitchens and through the smoke, then drop into one ring after another. The tower at the edge shows you which way you are facing.
+3. **They Do Behind the Ears First**: Fly along him from his toes to his shoulder, over the people with mops, then come round in front of his face and look behind one ear.
+4. **It Is Six Minutes and You Will Get Wet**: Fly along the deck, then go down through the hole in the waves by one of the legs. Underneath it is calm, with fish and weed. Look for the dog that has swum out.
+5. **It Is Hung from Up There by a Chain**: Come in at the door and fly under the rings of lamps, then follow a chain straight up into the dome and look out of the windows. The cat is by the steps at one end.
+6. **Somebody Has Rung the Police**: Fly between the players and round the drums, then drop over the edge to the stopped buses and look up. Two policemen are just coming out of the stairs.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 There Is One Mistake and It Is on Purpose, Hold Up the Baby So He Can See, Which End Is the Front, It Has Only Had a Small One, The Horse Knows All the Words by Now, You Can Stay in Bed for This Part (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "There Is One Mistake and It Is on Purpose, Hold Up the Baby So He Can See, Which End Is the Front, It Has Only Had a Small One, The Horse Knows All the Words by Now, You Can Stay in Bed for This Part". Never run in Unity. Toy Box, Cell Selector.

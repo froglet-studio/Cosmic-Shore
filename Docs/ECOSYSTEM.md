@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Only Because of the Miller, He Always Stops at the Good Part, They Do Behind the Ears First, It Is Six Minutes and You Will Get Wet, It Is Hung from Up There by a Chain, Somebody Has Rung the Police** (2026-12-25), six cells:
+
+- **It Is Only Because of the Miller**: A town is having its yearly battle with oranges, with people in leather helmets throwing them down from horse carts and everybody on the ground throwing them back.
+- **He Always Stops at the Good Part**: A big square at dusk is full of kitchens with smoke going up from them, and round them stand rings of people watching snakes, acrobats, drummers and storytellers.
+- **They Do Behind the Ears First**: A stone giant as long as a street is lying on his side with his head on his hand, and forty people are washing him with mops.
+- **It Is Six Minutes and You Will Get Wet**: A bus with legs as tall as a house is driving through the sea to an island, with its wheels on the sand and its passengers up in the air holding on to their hats.
+- **It Is Hung from Up There by a Chain**: A huge round dome sits on a ring of forty windows, over four arches and two half domes, with rings of lamps hanging down on long chains.
+- **Somebody Has Rung the Police**: Four people are playing very loud music on the roof of an office in the middle of a city, and there are people on every other roof and all over the street.
+
 **There Is One Mistake and It Is on Purpose, Hold Up the Baby So He Can See, Which End Is the Front, It Has Only Had a Small One, The Horse Knows All the Words by Now, You Can Stay in Bed for This Part** (2026-12-25), six cells:
 
 - **There Is One Mistake and It Is on Purpose**: A carpet as high as a house is still on its loom, and thirty people are sitting on three planks in front of it, tying the knots.
