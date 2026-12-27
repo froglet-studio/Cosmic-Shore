@@ -6248,6 +6248,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 3ed35b669eb90e6c099ed51ea50c98a5, type: 2}
     - {fileID: 11400000, guid: c03e917f0e05621133e8f1a1122455b3, type: 2}
     - {fileID: 11400000, guid: 037658573e3e477b00b6b994507090c9, type: 2}
+  - Name: TwoDoors
+    ElementConfigs:
+    - {fileID: 11400000, guid: d6b9b6c44a3cd9ce0d89d270ce4b6cad, type: 2}
+    - {fileID: 11400000, guid: 73e5815540b52cc57b5d76fe8af805d6, type: 2}
+    - {fileID: 11400000, guid: 8edd29aab32545be2046c330f47c2ecf, type: 2}
+    - {fileID: 11400000, guid: dea5b80f3e16eb406a6f86c4dc7e00e2, type: 2}
+  - Name: FairShares
+    ElementConfigs:
+    - {fileID: 11400000, guid: b0af073040cfed74164d30b5811d41a2, type: 2}
+    - {fileID: 11400000, guid: cdd5cfbd204a58add6f7e760046b5ae0, type: 2}
+    - {fileID: 11400000, guid: f5da70f8588b6c313f96536d124cb780, type: 2}
+    - {fileID: 11400000, guid: 45edbee3d8fa03dbadc46fd6c724ecca, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8363,6 +8375,10 @@ MonoBehaviour:
     Description: "Listen: it is about to finish. Each element is its own plant."
   - Species: FoldedEightTimes
     Description: "It was one strip of paper and a little patience. Each element is its own plant."
+  - Species: TwoDoors
+    Description: "It went through both. It always does, until you look. Each element is its own plant."
+  - Species: FairShares
+    Description: "One for you and one for you. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
