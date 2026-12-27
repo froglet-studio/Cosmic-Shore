@@ -5894,6 +5894,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f3981e2ac44fe63831a5357c058dec20, type: 2}
     - {fileID: 11400000, guid: bf60d7a18664832fe8382946581ce7c2, type: 2}
     - {fileID: 11400000, guid: 1be1fa74bed178f66cb7f229b027ae2e, type: 2}
+  - Name: FlowerOfCircles
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8967844232e92ae4aabebd1dc1fabc92, type: 2}
+    - {fileID: 11400000, guid: f024c468ee0267027371805680668097, type: 2}
+    - {fileID: 11400000, guid: 552ec416c4281ef36d355e739251d105, type: 2}
+    - {fileID: 11400000, guid: 75b2e1f468af68994fa6259de1411cd3, type: 2}
+  - Name: WoundRing
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2c9e6c600ad61cb0d7244a30cc05e2be, type: 2}
+    - {fileID: 11400000, guid: 28e9bf24f2631b342ef429a2e7047153, type: 2}
+    - {fileID: 11400000, guid: 4db155d6e9ed3d42acfa1300e2cef5c2, type: 2}
+    - {fileID: 11400000, guid: cf3cdea92e684a6b6e233da052f9fcee, type: 2}
+  - Name: Hunter
+    ElementConfigs:
+    - {fileID: 11400000, guid: e815c9ad9d5f5344bbfa125faa20ab7b, type: 2}
+    - {fileID: 11400000, guid: 1be5a7c75fe07a29239d58f1d142c2e8, type: 2}
+    - {fileID: 11400000, guid: a4587f8d440e816257b894c3d4ddc51f, type: 2}
+    - {fileID: 11400000, guid: 053559ca8aa1346b92f40093e883bf00, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7891,6 +7909,12 @@ MonoBehaviour:
     Description: "It does this whether or not anybody is looking. Each element is its own plant."
   - Species: AngrySun
     Description: "It will calm down in eleven years or so. Each element is its own plant."
+  - Species: FlowerOfCircles
+    Description: "Somebody was given a compass and an afternoon. Each element is its own plant."
+  - Species: WoundRing
+    Description: "You can see exactly what it is wrapped round. There is nothing there. Each element is its own plant."
+  - Species: Hunter
+    Description: "It has been about to let go of that arrow for a very long time. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

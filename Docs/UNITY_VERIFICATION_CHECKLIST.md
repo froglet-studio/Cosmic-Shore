@@ -4910,6 +4910,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 Hunter, WoundRing, FlowerOfCircles (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Hunter**: 122 prisms, the smallest of the set, and thinner still in Mass and Space. Does it show from far off?
+2. **WoundRing**: fly through the inside of the winding, all the way round.
+3. **FlowerOfCircles**: it is nearly flat. Is it good to look at edge-on?
+
 ## 🔴 CutPlanet, MonthOfMoons, AngrySun (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
