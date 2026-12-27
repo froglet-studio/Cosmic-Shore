@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Sounds Like a Lady in the Next Room Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Sounds Like a Lady in the Next Room
+  Description: He has got it between his knees with the handle at the bottom, and he has got hold of the other end, and he bends it. It goes like an S. And then he gets a violin bow and he goes up the back of it, the side with no teeth, and it goes wooOOOOooo. It is a ghost. It is a very sad lady. And if he bends it more then she goes up. There are not any notes on it. There is only one place in the whole saw that is doing it, a little bit in the middle where it is not bending either way, and everywhere else is quiet. The sound can not get out, so it stays in there and it goes round. And he waggles his leg, and that is the wobble. He did Silent Night. My gran had to go and stand in the kitchen. And then when he had finished, he got up and he cut the end off the Christmas tree with it, because it would not go in the bucket.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8e1d6026a65968a2a0ff2d325361d54a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3a358a1f6ab5b745e97c712232407f51, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 627c26425372813f49893e72056e8c9b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 22960200
+    RestlessExitVolume: 22957000
+    FrenzyEnterVolume: 23007600
+    FrenzyExitVolume: 22998000
