@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Will Be in Another Country by Lunch, They Both Said It Was Not a Competition, They Asked Each Other If They Were Dreaming, Every Half an Hour the Bird Goes First, It Is All the Way Through, Nobody Understands the Foreman (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Will Be in Another Country by Lunch, They Both Said It Was Not a Competition, They Asked Each Other If They Were Dreaming, Every Half an Hour the Bird Goes First, It Is All the Way Through, Nobody Understands the Foreman". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Will Be in Another Country by Lunch**: Fly down the middle hall under the arches towards the big clock, and then follow a train of flowers out of the door and round to the other side
+2. **They Both Said It Was Not a Competition**: Go in at the door of a king's tent and look straight up, come out past the wrestling, and go along underneath the dragon
+3. **They Asked Each Other If They Were Dreaming**: Come in low along one of the roads over the water, go up the stairs of the temple, and turn round between the two little houses on the top
+4. **Every Half an Hour the Bird Goes First**: Go in at the back of the elephant and over the tank, come out underneath between its legs, and go up past the dragons to the bird
+5. **It Is All the Way Through**: Follow the path round and round the mountain to the cross at the top, then come down to the wheel and go through it with the mules
+6. **Nobody Understands the Foreman**: Go up the road round the outside until it stops, then drop down through the middle of the tower and come out at the bottom
+7. Frame rate in each with the plants grown.
+
 ## 🔴 The Dogs Did Not Say a Word, It Does Not Go to the Other Side, Every One of Them Came Back, Nobody Asked the Elephants, He Has Lost the Instructions, The Lions Came Twenty Five Years Later (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Dogs Did Not Say a Word, It Does Not Go to the Other Side, Every One of Them Came Back, Nobody Asked the Elephants, He Has Lost the Instructions, The Lions Came Twenty Five Years Later". Never run in Unity. Toy Box, Cell Selector.

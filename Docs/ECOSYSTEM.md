@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Will Be in Another Country by Lunch, They Both Said It Was Not a Competition, They Asked Each Other If They Were Dreaming, Every Half an Hour the Bird Goes First, It Is All the Way Through, Nobody Understands the Foreman** (2026-12-25), six cells:
+
+- **It Will Be in Another Country by Lunch**: Three long halls full of flowers on trolleys, with a clock at the end that goes backwards, people on benches pressing buttons, and trains of flowers going out all round the world to the lorries
+- **They Both Said It Was Not a Competition**: Two kings wrestling in a field, in front of a palace made of cloth, with a tent as tall as a tower for each of them, a fountain of wine, two thousand gold tents, and a dragon going over
+- **They Asked Each Other If They Were Dreaming**: A white city in the middle of a lake that goes most of the way round the world, with a stepped temple in the middle, three long straight orange roads coming in over the water, canoes, and two volcanoes
+- **Every Half an Hour the Bird Goes First**: A clock in the shape of an elephant as tall as a tower, with a castle on its back, a bird on the dome, two dragons that drop balls into vases, and a bowl sinking in a tank inside it
+- **It Is All the Way Through**: A steep red mountain full of holes with silver in it, a path that goes round it five times with llamas carrying it down, and a town at the bottom with mules turning a wheel to make the money
+- **Nobody Understands the Foreman**: A brick tower with an orange road going round and round it up through a ring of clouds, with cranes on the unfinished top and people all round the bottom who can not understand each other
+
 **The Dogs Did Not Say a Word, It Does Not Go to the Other Side, Every One of Them Came Back, Nobody Asked the Elephants, He Has Lost the Instructions, The Lions Came Twenty Five Years Later** (2026-12-25), six cells:
 
 - **The Dogs Did Not Say a Word**: A temple on top of a steep cliff at night, with an army going up the back of it on ladders, the guards and the dogs asleep, and one enormous goose who is awake
