@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Are in the Way In All the Way Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Are in the Way In All the Way Up
+  Description: It says that it is just up here. And there is a gate, and it is red, and it is a very good gate. And you go through it, and you think, well, I am in. And there is another one. And you say, oh, that must have been the outside one. And there is another one. And after a bit you have been going in for twenty minutes, and you have not got anywhere, you have only got more in. And the trees go up, and it is ever so quiet, and somebody has swept. And everybody who had a bit of good luck has bought a gate. That is what they are. There was a man, his shop did all right, there you are, there is a gate. There was a lady, and her cat came back. And there are two foxes at the bottom with bibs on, they have had their lunch. And one of them has got a key in his mouth. And you say, what is it for. And he can not say, he has got a key in his mouth. And you come round, and you look down, and there you are, down there, going in. And you give yourself a wave. Fly in under the first one and keep going, up and round and round the light, and when you get to the top do not ask, it is just up here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d3f19f6e24829afba19ca6f83dcdab7e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0492c53fc0b9f70aa0db288f0b614b59, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 18061200
+    RestlessExitVolume: 18058000
+    FrenzyEnterVolume: 18107600
+    FrenzyExitVolume: 18098000

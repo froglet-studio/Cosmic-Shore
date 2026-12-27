@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Have to Go to the Leaves Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Have to Go to the Leaves
+  Description: They are not built for it. You could say that. There is a poplar, and he has got the height, and there is a little round apple tree and she has got the wind behind her. And off they went. They pulled up their roots, and there was a noise like a lot of socks. And there was an oak who started on the Monday, to be on the safe side, and they passed him by the pond. And they came round the last bend, and everybody stood up. And they were neck and neck. And neither of them has got one. And over they went, both of them, with everything stuck out in front. And there was a flash. And nobody has moved since. And the man has got the picture, and he has got a magnifying glass, and it has gone to the leaves. And there is one there. It is only a little one. It is right out at the end on its own, and it is over. And they said, whose is that. And it was not either of them. It had blown in off a hedge. And they gave it the cup. Fly round the last bend with them, along by the flags, right round the light, and stick your nose out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b07617699c1b60cc1fc4cc8bcbe1a2d8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 605bc788c4d336b988f2f0800af9e4e2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 6032200
+    RestlessExitVolume: 6029000
+    FrenzyEnterVolume: 6080600
+    FrenzyExitVolume: 6071000

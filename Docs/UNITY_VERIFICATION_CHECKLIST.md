@@ -42562,6 +42562,146 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, South Is the Warm One, Is It to He Is All of the Sad Ones (2026-12-27, `claude/forest-cells-141`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{flyingsouthwood,waterpolowood,skatingwood,curtaincallwood,gorsewood,funnymirrorswood,teakwood,surfwood,tapawood,soapberrywood,nipawood,ebonywood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] South Is the Warm One, Is It: with them, in the string, tuck in behind an elm where it is easy, right round the light, and flap, flap, and glide, and is it this one, is this the warm one.
+- [ ] Has Anybody Seen the Ball: along the top of the water, under the arms, right round the light, and here, here, to me, and look up.
+- [ ] It Is Perfectly Safe, It Is Only Creaking: out on to it, on the one leg, along the lines, right round the light, and left, and glide, and do not, do not, do not look down.
+- [ ] Go On Then, Just One More: in through the curtain, along the line, right round the light, and take their hand, and wait for it, all together, and down, and up, and go on then, just one more.
+- [ ] Very, Very Carefully: in along the hedge, in between the yellow and the sharp, right round the light, and through the gate, and shut your eyes, and very, very carefully.
+- [ ] Oh, I Say, Is That What I Look Like: round in front of them all, slowly, right round the light, and move an arm, and see who moves it back.
+- [ ] Mind Your Head, There Is Another One: in between the trunks, with one eye up, right round the light, and mind your head, and flump.
+- [ ] I Thought That You Said a Beech: in under the curl, all the way along the green, right round the light, and bend your knees, and do not look behind you.
+- [ ] Tonk, Tonk, Tonk, and Then Tonk: along it, over the pattern, right round the light and then a bit more, and in time, tonk, tonk, tonk, and then tonk.
+- [ ] Have You Done Behind Your Ears: in through the bubbles, over the tubs and round the taps, right round the light, and do your neck, and do behind your ears.
+- [ ] We Did Not Bother With the Trunk: in along the river, under the roof that is not a roof yet, right round the light, and shut your eyes, only to listen, and plop.
+- [ ] He Is All of the Sad Ones: along the tops of them, white, white, black, white, black, right round the light, and tread on a sad one, and wait for it to stop.
+
+## 🔴 Twelve forests, We Are Gaining on Them to Are We There Yet, It Says That We Are Not (2026-12-27, `claude/forest-cells-140`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{dragonboatwood,monkeybarwood,watermillwood,hosewood,bucketwood,wattlewood,identitywood,paternosterwood,redbudwood,wheelbarrowracewood,oneumbrellawood,stagecoachwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] We Are Gaining on Them: in along the paddles, in time, and stroke, right round the light, and do not whatever you do let him catch it.
+- [ ] Do Not Look Down, You Are Quite Tall: in underneath, between all of the feet, right round the light, and hold on tight, and swing.
+- [ ] It Is All Right, I Was Only Resting: in through the spokes, over the top with the water, and down, round the light, and up again, and mind the wagtail.
+- [ ] There Is Nothing Coming Out of It: round it with the water, eleven times, right round the light, and come out at the end, all at once, in his face.
+- [ ] Pass It On, Pass It On, Pass It On: round with the buckets, hand to hand to hand, right round the light, and do not spill it.
+- [ ] Bless You, and You, and You: in through the fluff, in and out of the strings of them, right round the light, and hold your breath, and bless you.
+- [ ] Take Your Time, They Can Not See You: along the line of them, slowly, and look every one of them in the eye, right round the light, and if you see him do not say anything, just put your wing on his shoulder.
+- [ ] Now, No, Not That One, Now, No: up with them, over the top, and down the other side, right round the light, and get ready, wait for it, and step off.
+- [ ] It Is Nothing, It Has Just Come Up: in close, all along the bark, and up the arms, right round the light, and it is nothing, it is only spring, and it is catching.
+- [ ] You Said That You Were Going to Be the Back: round the outside, between the lanes, right round the light, and hands, and hands, and hands, and mind your face.
+- [ ] Budge Up, He Is Getting Wet: in under it, out of the wet, round all of the elbows, right round the light, and then out again, quick, and get soaked.
+- [ ] Are We There Yet, It Says That We Are Not: along with it, in between the wheels and the pines, right round the light, and hold on to your hat, and look, there is a tree.
+
+## 🔴 Twelve forests, You Are in the Way In All the Way Up to I Think That the Music Has Stopped (2026-12-27, `claude/forest-cells-139`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{toriiwood,handflower,gympiewood,mahoganypod,rattanwood,waxpalms,swingballwood,cheeserollwood,piggybackwood,ringoroses,ylangwood,parcelwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] You Are in the Way In All the Way Up: in under the first one and keep going, up and round and round the light, and when you get to the top do not ask, it is just up here.
+- [ ] Do Not Shake It, You Will Never Get Away: in between the fingers, up from the wrist, right round the light, and hold on, there, and let go.
+- [ ] It Looks So Soft: in between the hearts, and keep your elbows in, right round the light, and whatever it says to you, do not give it a hug.
+- [ ] It Is Going to Be a Sideboard: in under the doors and up, round and round with all of them, right round the light, and take your time.
+- [ ] It Has Been Coming Past Since Breakfast: in alongside, and round, and round, and round, and round, and round, right past the light, and if it gets you by the hat, wait a while.
+- [ ] They Only Came Up for the View: in through the cloud and up, and up, and up, round the light, in with the heads, and have a look, it is ever such a view.
+- [ ] It Is Your Turn, It Is Behind You: in along the string, and round, and round, and up, right round the light, and duck.
+- [ ] You Can Get One of Those in a Shop: in at the top and lean back, down and round the light, all the way round, and for goodness sake do not try and stop it.
+- [ ] Why Do I Always Have to Be the Horse: in behind them, round the outside, right round the light, and get on, quick, hold tight.
+- [ ] We Were Supposed to Do That All Together: in over the ones who are down, and round to the ones who are not, right round the light, and all together this time.
+- [ ] She Comes In a Good Minute Before She Does: up inside, in among the long petals, right round the light, and just a drop, just a drop, just behind the ear.
+- [ ] I Think That the Music Has Stopped: in where it is torn, in under the paper, right round the light, and then you have got to pass it on.
+
+## 🔴 Twelve forests, There Were No Trees Yet, So It Had a Go to It Has to Go Right Over the Block, Sir (2026-12-27, `claude/forest-cells-138`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{prototaxites,hundredhorses,photofinish,firsttree,quininewood,treasurepalms,tablewood,striptwillow,toothbrushtree,iceforest,tincanwood,hooplawood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] There Were No Trees Yet, So It Had a Go: in and out of the posts, over the heads of nobody at all, right round the light, and wipe your feet, that is a forest.
+- [ ] There Was Room for the Horses as Well: in through the side, between the ropes, right round the light, and move up, there is a horse.
+- [ ] It Will Have to Go to the Leaves: round the last bend with them, along by the flags, right round the light, and stick your nose out.
+- [ ] It Was the First One and There Was Nobody to Tell: in under the very first bough, along it to the end, right round the light, and tell it that it was a very good idea.
+- [ ] It Is Supposed to Taste Like That: in between the long noses, round under the strips of bark, right round the light, and drink up, all of it.
+- [ ] Ten Paces From the Tree, It Says, Which Tree: in over the edge, in among the gold, right round the light, and tap him on the shoulder.
+- [ ] It Has Started to Come Into Leaf: over the cloth, between the candles and the boughs, right round the light, and mind the gravy.
+- [ ] Strip the Willow and Mind the Cow: in under the arms, right down the middle, round and round the light, and off you go again, and mind the cow.
+- [ ] Up and Down, Not Side to Side: in between the teeth, over the bottom ones and under the top ones, right round the light, and try not to tickle.
+- [ ] It Used to Be Quite Nice Here: down through the hole, in among the tongues, right round the light, and come up again, and shut the lid.
+- [ ] Can You Hear Me, Over: in under the strings, over and under and through the star, right round the light, and do not lean on anything.
+- [ ] It Has to Go Right Over the Block, Sir: in through the hoops, one two three and four, right round the light, and everyone a winner.
+
+## 🔴 Twelve forests, He Said That He Would Not Get Up Until He Knew to It Is Not Going to Rain, Is It (2026-12-27, `claude/forest-cells-137`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{botree,doumpalm,lipstickpalm,zombiepalm,elephantsfoot,candlenut,bubblegumtree,fireeater,hulawood,sedanchair,gondolawood,umbrellastand}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Said That He Would Not Get Up Until He Knew: in under the hearts, once round behind the ones who are sitting down, right round the light, and do not ask, he will only start again.
+- [ ] Left or Right, and Then the Same Again: in, and when you get to the light go left, or right, and then the same again.
+- [ ] That Is Not My Colour at All: round the bog between the stems, up past the red bits, right round the light, and tell them that they look very nice.
+- [ ] On No Account Give Him Any Salt: round with them, between the needles, under the silver fans, right round the light, and have a peanut.
+- [ ] Some of Those Are Not Its Legs: in between the legs, count them if you like, right round the light, and mind the one that is breathing.
+- [ ] It Is Just Gone Nine Nuts: along the stick from the one that is lit, right round the light, twice, and it will be nearly time for breakfast.
+- [ ] Whatever Happens, Do Not Breathe In: in through the side, it closes up behind you, right round the light, and come out again very, very slowly.
+- [ ] Are You Sure You Have Done This Before: along the inside of it, from his mouth, right round the light, and tell him, somebody has got to.
+- [ ] They Are Telling You Something With Their Hips: round with them, this way and then that way, right round the light, under the arms, and watch the hands.
+- [ ] Put Me Down, I Have Changed My Mind: in at the one window and out at the other, between the poles, right round the light, and do not drop it.
+- [ ] He Only Knows the One and It Is About Ice Cream: along the water, and in under all of the bridges, right round the light, and hold your breath under the last one, and ask her.
+- [ ] It Is Not Going to Rain, Is It: down into the stand between them, right round the light, and out under the open one, and see what you can hear.
+
+## 🔴 Twelve forests, One of These Is the Real One to Outside Leg First, I Said Outside (2026-12-27, `claude/forest-cells-136`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{tupelowood,raffiapalm,cabbagetree,seagrape,pohutukawa,fishtailpalm,bottlepalm,treadmillwood,cancanwood,coraclewood,hottubwood,threelegged}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] One of These Is the Real One: along the line where they join, in and out of the fat ones, right round the light, and see if you can go through without a ripple.
+- [ ] Can You Hold the Other End of This: in at the back where they all begin, and pick one, and go the whole way along it, up over the light, and wave to the boy.
+- [ ] It Has Got a Feeling About the Summer: in round the forks, between the tufts, up out of the flowers, right round the light, and take a hat.
+- [ ] Not That Way, That Is the Hotel: low over the sand with them, in under the grapes and out again, down to the light, and mind the one at the back.
+- [ ] It Is Boiling Hot and It Is Christmas: in over the edge, out along the boughs with the red coming down, right round the light, and hang up your coat.
+- [ ] They Will Have to Come Down Some Time: round over their heads, in among the tails, right round the light and out at the top, and do not make a splash.
+- [ ] Two Please, and Have You Got Any Cream: low along the doorsteps, in between the bottles, right round the light behind the float, and shut the gate.
+- [ ] He Only Came in to Ask the Way: along the belt the wrong way, in between the runners, right round the light, and have a drink of water.
+- [ ] And Now the Splits: along the line under all of the legs, up over the frills, right round the light, and go ooh.
+- [ ] Have You Been Past Us Before: in low down the river, round this one and round that one, right round the light, and good morning.
+- [ ] You Get In First and Tell Us What It Is Like: in over the edge, through the steam, right round the light, and mind, it is hot.
+- [ ] Outside Leg First, I Said Outside: along the track in between them, over the ones who have fallen down, right round the light, and out, in, out, in.
+
+## 🔴 Twelve forests, It Will Be Ready by the Spring to Whatever You Do, Do Not Grab Hold of Anything (2026-12-27, `claude/forest-cells-135`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{scaffwood,honourwood,drumstickwood,stockswood,octopustree,cookpines,matadorwood,rollerwood,dummywood,abseilwood,arecawood,devilsclub}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Will Be Ready by the Spring: in between the poles, up the ladders, over the top through the bare ribs, right round the light, and do not touch that, it is wet.
+- [ ] Fifty One Years and He Never Once Sat Down: in underneath after him, down between the two rows, right round the light with the spades going over you, and wipe your feet.
+- [ ] Somebody Has Put a Drum Under It: in low over the drums while they are going, up between the sticks, right round the light, and count us in.
+- [ ] All Proceeds to the Church Roof: round behind the ones who are throwing, in with the tomatoes, right round the light, and duck.
+- [ ] I Am Not Whatever It Is That You Think That I Am: down between the arms, in under the light where they all begin, up the inside and out, and do not splash.
+- [ ] No, It Is the House That Is Crooked: up along the lean of them, in over the top where they nearly touch, right round the light, and put your head on one side.
+- [ ] She Only Wants to Know If It Is Wool: along the inside of the cape, all the way round, in and out of the folds with the light behind it, and mind Susan.
+- [ ] He Was Waving at Somebody: low along the road over the flat ones, up past the roller, right round the light, and breathe in.
+- [ ] You Can See Its Lips Move: in low along the lights, up between the two of them, right round behind the curtain past the light, and say good evening.
+- [ ] There Was a Snail Up There Already: up along the ropes, in between the bark and the light, over the top past the flag, right round and down, and wipe your feet, he lives there.
+- [ ] He Has Not Touched the Ground Since Breakfast: along with him from top to top, out over the gap, right round the light, and do not look down until you have got hold of the next one.
+- [ ] Whatever You Do, Do Not Grab Hold of Anything: in between the stems with your elbows in, under the big leaves, right round the light, and do not grab hold of anything.
+
 ## 🔴 Twelve forests, For the Hand of a Lady Who Is Not Bothered to That Is the Only One Left and It Is Up There (2026-12-27, `claude/forest-cells-134`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{joustwood,fandance,swingboats,hopperwood,scarfwood,permwood,smoketree,gumtears,cottonwood,capstone,chorustrees,cherrylift}.py`.

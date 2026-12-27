@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Have You Been Past Us Before Cell Config
+  m_EditorClassIdentifier:
+  CellName: Have You Been Past Us Before
+  Description: It is a basket. It is a basket with a cow on it. And you sit in it on a plank, and you have got a paddle, and there is no front. That is the trouble. There is no front to it and there is no back to it, and it goes round. And you say, I am going over there. And you have a good look at over there, as it goes by. And they are all willows, and the boats are willows as well, so somebody has got somebody he knows on the bottom, he says, mind where you put your feet, that is Kevin. And there is an ash who says that there is a knack to it. He has said it to everybody. He says it, and then you have got the back of his head. And they have been trying to have a race. It was on the Tuesday. And it is one of those rivers, it comes round again. And there is one says, good morning. And the other one says, good morning. And in a bit he says, have you been past us before. And there is an old boy on the bank with his boat on his head, and he is walking, and he is winning. Fly in low down the river, round this one and round that one, right round the light, and good morning.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6182bcf8fe74bebe29fddfd03ebac3e4, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: db311460162c69dad5117dcf974c539b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dd0b32765da2be30905af633a4f29e43, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 7339200
+    RestlessExitVolume: 7336000
+    FrenzyEnterVolume: 7387600
+    FrenzyExitVolume: 7378000

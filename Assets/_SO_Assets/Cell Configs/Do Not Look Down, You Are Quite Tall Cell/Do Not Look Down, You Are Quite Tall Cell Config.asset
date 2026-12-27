@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Look Down, You Are Quite Tall Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Look Down, You Are Quite Tall
+  Description: It is all in the arms. And trees have got a lot of arms. That is what they thought. They have got more arms than anybody, they thought, this will be nothing. And they got up there, and they let go of the ground. And there is a thing that you find out, when you let go of the ground, and you have been holding on to it for two hundred years, and that is that it was holding on to you. And there is an oak, he has got both hands on one bar, and he has shut his eyes. And they are saying, just reach out. And he says, I am a tree. And behind him there is a queue. And the willow is going round like anything, she has been round four times, she is all arms, she says, excuse me, mind your twigs, coming through. And there is a monkey who is waiting for a go, and he can not watch. And there is one who got an itch. It was on the end of his nose. He thought about it for a whole half a lap, and then he did it with this hand, and then it was still there and he did it with the other one. Fly in underneath, between all of the feet, right round the light, and hold on tight, and swing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3aa094b1832583b30245ae91a524ea8c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 14f91684abf7b685a17791ae305b240e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 7277200
+    RestlessExitVolume: 7274000
+    FrenzyEnterVolume: 7324600
+    FrenzyExitVolume: 7315000
