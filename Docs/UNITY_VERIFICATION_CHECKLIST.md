@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Started Going the Long Way Round, They Have Had to Move Everybody Else Upstairs, Nobody Has Shut the Kitchen Door, It Is Nearer Than Either of Theirs, It Is Good Luck, Apart From for That One, She Has Been Asked Nicely, They Have Stopped Trying to Get Round It, That Was All the Whites, It Has Come to Have a Look at Them, He Has Paid for the Wax (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Started Going the Long Way Round**: does it read as a rat, and do you see that it is driving?
+2. **They Have Had to Move Everybody Else Upstairs**: does it read as a pug, and do you see that it is asleep?
+3. **Nobody Has Shut the Kitchen Door**: does it read as a hamster, and do you see that it is inside a ball?
+4. **It Is Nearer Than Either of Theirs**: does it read as a mole, and do you see the bowling green?
+5. **It Is Good Luck, Apart From for That One**: does it read as an octopus, and do you see that it is on ice?
+6. **She Has Been Asked Nicely**: does it read as a cow, and do you see the settee?
+7. **They Have Stopped Trying to Get Round It**: does it read as a goose, and do you see the drum and the band?
+8. **That Was All the Whites**: does it read as a goat, and do you see what it is eating?
+9. **It Has Come to Have a Look at Them**: does it read as a polar bear, and do you see the bus window?
+10. **He Has Paid for the Wax**: does it read as a camel, and do you see the brushes?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Goes Quiet if You Do It Up Tight, She Thinks They Are Coming On Nicely, The Bear Is Allowed an Hour, It Has Gone Off, So Nobody Move, It Has Never Had a Lesson, A Clear Round, Apart From the One It Ate, It Had Asked for the Aisle, They Had to Do It on a Guitar, He Has to Wait for Her to Finish, It Has Not Noticed There Is a Lorry (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

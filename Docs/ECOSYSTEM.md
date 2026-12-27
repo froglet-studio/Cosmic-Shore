@@ -18161,6 +18161,21 @@ And ten more, from a baby bat done up in a blanket to a beetle pulling a toy lor
 
 They ask for a warm shelf in a hospital for bats, a barn with straw, a yard with a clock on the wall, an armchair, a road down a hill, a village hall laid out for show jumping, the inside of an aeroplane, a small church in the snow, the cab of a lorry, and a kitchen table.
 
+And ten more, from a rat driving a car made of a jar to a camel in a car wash:
+
+- **It Has Started Going the Long Way Round**: a rat behind the wheel of a car made out of a plastic jar, the core in the jar and both its hands on the bar.
+- **They Have Had to Move Everybody Else Upstairs**: a pug asleep with its chin on the core and its arms down either side, wires on its head, and the pen going right off the paper.
+- **Nobody Has Shut the Kitchen Door**: a hamster running along over the core with the hoops of its ball right round everything, and a cat walking behind.
+- **It Is Nearer Than Either of Theirs**: a mole come up behind the core in the middle of a bowling green, its two hands out, and three men in white hats.
+- **It Is Good Luck, Apart From for That One**: an octopus sat over the core on an ice rink with its eight arms out, and a hockey player on each side.
+- **She Has Been Asked Nicely**: a cow standing on a settee, right over the core, with an antiques programme on the television.
+- **They Have Stopped Trying to Get Round It**: the core inside a big drum, a goose standing on top of it with its neck out, and a brass band behind.
+- **That Was All the Whites**: a goat standing over the core in a washing basket, with a nightshirt going into its mouth.
+- **It Has Come to Have a Look at Them**: a polar bear standing up with a paw either side of a bus window, looking in at five people in woolly hats.
+- **He Has Paid for the Wax**: a camel with the core sitting between its humps, and the big brushes of a car wash coming round.
+
+They ask for a laboratory floor, a bed in a sleep laboratory, a front room with a carpet, a bowling green, an ice rink with a crowd, a front room with a settee, a street on carnival day, a back garden with a washing line, a snowfield under the northern lights, and a car wash.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
