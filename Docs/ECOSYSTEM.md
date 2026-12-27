@@ -18086,6 +18086,21 @@ And ten more, from a dog who dug up the tulips to a heron with a plastic friend:
 
 They ask for a flower bed with a hole in it, a lawn with microphones, a car door, a suitcase, a lane with a wall, a row of aeroplane seats, a crowd standing with its legs apart, a burger as big as a house, a reef with a queue, and a garden pond.
 
+And ten more, from a chimps' tea party to a dolphin who fetches the fish:
+
+- **They Had to Be Taught to Throw It**: three chimpanzees with cups round a teapot that has the core in it, on a table with a cloth and cakes.
+- **They Have Asked Him If They Can Come Past**: a swan with its wings up and its neck right over the core, hissing at a rowing boat with eight in it and a cox with a megaphone.
+- **It Does Say on the Gate**: a pig standing over the core behind a farm gate with a sign that says DOG, and a burglar up on the wall with a torch.
+- **She Has Done the Even Numbers**: a fox walking over the core with a letter in its mouth, down a street of numbered doors, with a postman in front.
+- **It Got Off at the Right One**: a llama standing on a tram over the core, under the hand straps, with people holding their phones up all round.
+- **It Only Came In for the Doors**: a duck on the mat in front of a supermarket's sliding doors, the core in the doorway, and a trolley each side.
+- **Just a Bit Off the Middle**: a very long sausage dog across two tables with the core underneath, a hair dryer over it and its hair blown back.
+- **He Has Put in a Bit of His Own**: a bullfinch with its chest out in a ring round the core, a line of music coming off it, and a cobbler with a flute.
+- **Kindly Remain Seated, They Are Nearly Across**: looking down on a runway that goes right round the core, with an aeroplane stopped on it and five terrapins crossing.
+- **You Throw When She Tells You**: a dolphin over the core in brown water, and three men with nets waiting for it to tell them when.
+
+They ask for a tea table with a cloth, a river wide enough for an eight, a farm gate and a wall, a street of doors, the inside of a tram, a shop front with sliding doors, two tables end to end, a cobbler's back room, a runway that bends all the way round, and a brown lagoon.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

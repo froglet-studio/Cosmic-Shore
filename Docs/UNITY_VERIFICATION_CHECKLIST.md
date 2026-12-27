@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 They Had to Be Taught to Throw It, They Have Asked Him If They Can Come Past, It Does Say on the Gate, She Has Done the Even Numbers, It Got Off at the Right One, It Only Came In for the Doors, Just a Bit Off the Middle, He Has Put in a Bit of His Own, Kindly Remain Seated, They Are Nearly Across, You Throw When She Tells You (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **They Had to Be Taught to Throw It**: do they read as chimpanzees, and do you see that it is a tea party?
+2. **They Have Asked Him If They Can Come Past**: does it read as a swan, and do you see the rowers?
+3. **It Does Say on the Gate**: does it read as a pig, and can you read the sign?
+4. **She Has Done the Even Numbers**: does it read as a fox, and do you see the letter and the postman?
+5. **It Got Off at the Right One**: does it read as a llama, and do you see that it is on a tram?
+6. **It Only Came In for the Doors**: does it read as a duck, and do you see that they are automatic doors?
+7. **Just a Bit Off the Middle**: does it read as a sausage dog, and do you see the dryer?
+8. **He Has Put in a Bit of His Own**: does it read as a bullfinch, and do you see the music and the flute?
+9. **Kindly Remain Seated, They Are Nearly Across**: do they read as terrapins, and do you see the aeroplane?
+10. **You Throw When She Tells You**: does it read as a dolphin, and do you see the men with nets?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 She Had Watched Him Bury Every One, What Was It Supposed to Have Done, It Has Been Coming to Work With Him, They Would Not Take the Other Half, Nobody Has Had the Heart to Say, It Has Been Offered the Chicken or the Pasta, He Does His Own Steering, Nothing in There but a Burger, Ask It What It Had for Its Breakfast, It Has Not Said a Word Against Him (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
