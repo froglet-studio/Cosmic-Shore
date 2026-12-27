@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Forgot to Put Any Walls In, He Has Put One In Wrong on Purpose, It Was Orange When They Put It In, The Fishmongers Have Got the Whale, Glasses Off, and Wait for the Whistle, They Will Be Gone by Friday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Forgot to Put Any Walls In, He Has Put One In Wrong on Purpose, It Was Orange When They Put It In, The Fishmongers Have Got the Whale, Glasses Off, and Wait for the Whistle, They Will Be Gone by Friday". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Forgot to Put Any Walls In**: Fly in along the middle with the windows on both sides, up into the blue roof with the stars on it, then round the gold box at the end. Go out and weave between the stone fins outside.
+2. **He Has Put One In Wrong on Purpose**: Go up above the floor to see the whole picture, then come down low over it to the corner that is not done. One square is the wrong colour. The columns all round are good to weave through.
+3. **It Was Orange When They Put It In**: Fly low along the river and under the bridges, one after another, all the way round. One of them is open. Look for the two small boats tipping orange powder over the back.
+4. **The Fishmongers Have Got the Whale**: Fly over the crowd and straight in through the mouth, and out at the back where somebody is pulling the rope. Then go past the four carts and look at each stage on the way.
+5. **Glasses Off, and Wait for the Whistle**: Fly in low between the pillows, then climb up through the feathers past the statue, which has a pillowcase on its head. The people on the roofs have the best view.
+6. **They Will Be Gone by Friday**: Fly up the lane beside the horses to the big wagon at the top, then wind down between the rings of wagons and the fires to the river that goes round the bottom.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 They Are a Little Fatter Each Time, Nobody Is Allowed Out, So They Sing, She Has Not Moved for Fifty Years, He Is Up There and She Is Writing It Down, She Did That One Without a Ruler, They Took Up the Dance Floor (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Are a Little Fatter Each Time, Nobody Is Allowed Out, So They Sing, She Has Not Moved for Fifty Years, He Is Up There and She Is Writing It Down, She Did That One Without a Ruler, They Took Up the Dance Floor". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Forgot to Put Any Walls In, He Has Put One In Wrong on Purpose, It Was Orange When They Put It In, The Fishmongers Have Got the Whale, Glasses Off, and Wait for the Whistle, They Will Be Gone by Friday** (2026-12-25), six cells:
+
+- **They Forgot to Put Any Walls In**: A tall chapel with a pointed roof and hardly any stone, where every side is coloured glass from the floor to the ceiling.
+- **He Has Put One In Wrong on Purpose**: A dining room floor made of small stone squares, with an octopus on it that has got hold of a lobster, and six men on their knees finishing the last corner.
+- **It Was Orange When They Put It In**: A river that runs right round the world between tall buildings, turned one bright colour from side to side for a day, with crowds on all of the bridges.
+- **The Fishmongers Have Got the Whale**: A market place where a play is being done on tall painted carts, and the door at the end of it is a monster's mouth with teeth, fire and smoke.
+- **Glasses Off, and Wait for the Whistle**: A town square full of people hitting each other with pillows, with a snowstorm of feathers as high as the roofs.
+- **They Will Be Gone by Friday**: A hill covered in painted wagons with round green roofs, all with a chimney smoking, and horses being run up and down the lane or washed in the river.
+
 **They Are a Little Fatter Each Time, Nobody Is Allowed Out, So They Sing, She Has Not Moved for Fifty Years, He Is Up There and She Is Writing It Down, She Did That One Without a Ruler, They Took Up the Dance Floor** (2026-12-25), six cells:
 
 - **They Are a Little Fatter Each Time**: A round workshop where racks of candles hang from a great slow wheel, and go down one after another into vats of hot wax, a little fatter each time.

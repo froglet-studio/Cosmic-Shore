@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Orange When They Put It In Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Orange When They Put It In
+  Description: It began with some plumbers, who had been putting dye down the drains to find a leak. One of them came back with his overalls bright green, and the boss looked at them for a long time. So now, once a year, two small boats go up and down the river very early in the morning tipping orange powder over the back with a flour sieve, and the whole river goes green from one side to the other. It lasts until tomorrow. There are people on all of the bridges, and the ducks do not know what to think.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 923945fc20c3d5d4501a358bb5b2fe0e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ad23841e2d436f830d144c96c6be2355, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13300
+    RestlessExit: 13100
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 80716200
+    RestlessExitVolume: 80713000
+    FrenzyEnterVolume: 80763600
+    FrenzyExitVolume: 80754000
