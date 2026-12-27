@@ -5786,6 +5786,36 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 8d99e94b38fbeaa47fff34a840bfffa5, type: 2}
     - {fileID: 11400000, guid: d4e957dd86994e8405e58e7a48f4fb46, type: 2}
     - {fileID: 11400000, guid: 57dd1569cd13096e371aa8bde3e72100, type: 2}
+  - Name: CubeInCube
+    ElementConfigs:
+    - {fileID: 11400000, guid: 566e58a676f4a710d232dcc607676feb, type: 2}
+    - {fileID: 11400000, guid: 736b9502dd9909014da7e1082382dbba, type: 2}
+    - {fileID: 11400000, guid: 911db1a3d203ca54871b6761bf7d1e2a, type: 2}
+    - {fileID: 11400000, guid: 654dbba30fb53f1ae1ac887323477be4, type: 2}
+  - Name: TrefoilKnot
+    ElementConfigs:
+    - {fileID: 11400000, guid: dc7afb65189a9796738af1c387f6cd3b, type: 2}
+    - {fileID: 11400000, guid: 0bc7c02dd48db848f07f7141ef86d682, type: 2}
+    - {fileID: 11400000, guid: 57a8b66863317dba00bc6287f485c142, type: 2}
+    - {fileID: 11400000, guid: b9eeef0607a976e897d4a2d609fd7411, type: 2}
+  - Name: NoInside
+    ElementConfigs:
+    - {fileID: 11400000, guid: 07ee3c02a6e638196b3c9bc9daf14a0a, type: 2}
+    - {fileID: 11400000, guid: 0f44086063f990670489c5b84b388c5c, type: 2}
+    - {fileID: 11400000, guid: 7a98b397a59ec0294c543f1b7a862261, type: 2}
+    - {fileID: 11400000, guid: 6b3a7bc5e59101474eb2728e60d92951, type: 2}
+  - Name: Atom
+    ElementConfigs:
+    - {fileID: 11400000, guid: d05241e2c0cff879f7147054191b7c5b, type: 2}
+    - {fileID: 11400000, guid: 171b56805af2f95dddf50b7c9fdcb11f, type: 2}
+    - {fileID: 11400000, guid: c136a5690792e14fb00083952c158f62, type: 2}
+    - {fileID: 11400000, guid: 65c2446ad338dce8499ea68102a0ceb3, type: 2}
+  - Name: OneSide
+    ElementConfigs:
+    - {fileID: 11400000, guid: 851a07ad27046263c96321dccd20f24d, type: 2}
+    - {fileID: 11400000, guid: 4d1cd144b3cb16d5f878dd8a271f301a, type: 2}
+    - {fileID: 11400000, guid: d254f629c8d248fdb7d182ab08a10274, type: 2}
+    - {fileID: 11400000, guid: c641469032e4822b4212ce5a53c88deb, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7747,6 +7777,16 @@ MonoBehaviour:
     Description: "Follow the two at the end and you will never be lost, only far away. Each element is its own plant."
   - Species: BlackHole
     Description: "It is all right to look. It is not all right to lean. Each element is its own plant."
+  - Species: CubeInCube
+    Description: "This is only its shadow. The rest of it is over there. Each element is its own plant."
+  - Species: TrefoilKnot
+    Description: "It cannot be undone. People have checked. Each element is its own plant."
+  - Species: NoInside
+    Description: "It holds nothing, and everything is already in it. Each element is its own plant."
+  - Species: Atom
+    Description: "It is not like this at all. Everyone agrees to draw it anyway. Each element is its own plant."
+  - Species: OneSide
+    Description: "Fly along it until you are back where you began. You will be upside down. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
