@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Slid In Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Slid In Again
+  Description: A ditch between two oceans, and as soon as anybody digs a piece of it out the hill falls in again. They have got a hundred steam shovels, and each of them takes a bite the size of a cottage. There are trains on seven shelves one above another to carry it all off. On Tuesday night the whole side came down and buried four trains and the railway, so on Wednesday they started again from the top. The man in charge was asked what they were going to do now. He said, dig it out again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 256565b3a3f236417c52530d5ae1091a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57d2d44ac33dc69378a512b0a51c3189, type: 3}
+  Sky: {fileID: 2100000, guid: 8190c032b8c546c337e6388dad219714, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9752088ddc47778cd517fcc356a8987d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a72b12fd2e98044e89333e5c010db5e6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 62282200
+    RestlessExitVolume: 62279000
+    FrenzyEnterVolume: 62329600
+    FrenzyExitVolume: 62320000

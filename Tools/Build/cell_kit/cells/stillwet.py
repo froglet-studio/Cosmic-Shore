@@ -167,7 +167,7 @@ SHOTS = {
     "leaves": eye(at(0.25, 560, 380), at(2.4, 600, -80), 106),
     "drops": eye([-1000, -120, 460], [-200, 0, 0], 108),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Mudflat", "cytoplasm": ("Bubbles", "layers"), "sky": "Raindrop"}
+PARTS = {"nucleus": "Showers", "membrane": "Mudflat", "cytoplasm": ("Bubbles", "layers"), "sky": "Raindrop"}
 FLORA = [
     {"species": "Hibiscus", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Banksia", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

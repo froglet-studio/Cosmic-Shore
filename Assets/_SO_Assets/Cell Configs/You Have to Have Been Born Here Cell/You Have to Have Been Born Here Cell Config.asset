@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Have Been Born Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Have Been Born Here
+  Description: Grown up people running through a village at night with a barrel on their back, and the barrel is on fire. It is tar. It started a very long time ago and nobody wrote down why. You wear your mother's oven gloves and an old jumper that you did not like. When it gets too hot you give it to your cousin. The barrels get bigger until midnight, and the last one takes three to get it up. Everybody stands in the road, and it just comes at you, so then nobody is standing in the road. It is on the fifth of November unless that is a Sunday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e6fc0e4782d72b5551d66752f634a470, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d211977378603ac5adf7cdd80bbe5d51, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5fd6e7cd8512b4177a3dad8705a592f1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 59173200
+    RestlessExitVolume: 59170000
+    FrenzyEnterVolume: 59220600
+    FrenzyExitVolume: 59211000

@@ -17,7 +17,7 @@ SEED = 1347
 NAME = "Somebody Had to Swallow the Stone"
 DESCRIPTION = "There was a time when an avocado was nearly all stone, with a bit of green on it, and the tree had a plan. Somebody very large would come and eat the whole thing, in one, and walk about for a day, and then leave the stone a long way off with a good deal of manure. It was as big as an elephant and it stood up on its back legs and its tail and pulled the branch down. It went ten thousand years ago. Nobody told the tree. It goes on making them, every year, with a stone in the middle that is far too big for anybody, and it drops them on the ground, and it waits."
 SUBJECT = "A giant ground sloth, Megatherium, eating an avocado and carrying its seed away."
-PARTS = {"nucleus": "Husk", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Husk", "membrane": "Woodgrain", "cytoplasm": ("Windfalls", "even"), "sky": "Longnecks"}
 ORIGIN = {
     "maker": "living ground sloths, of which there are none left",
     "today": "a plant whose seed only a giant can carry",

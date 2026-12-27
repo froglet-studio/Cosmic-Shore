@@ -175,7 +175,7 @@ SHOTS = {
     "shells": by(4, (420, 60), 30),
     "ground": by(11, (-300, 330), 150, 88),
 }
-PARTS = {"nucleus": "Atom", "membrane": "Filings", "cytoplasm": ("Spore", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "Atom", "membrane": "Filings", "cytoplasm": ("Spore", "streams"), "sky": "Listeners"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Blowball", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

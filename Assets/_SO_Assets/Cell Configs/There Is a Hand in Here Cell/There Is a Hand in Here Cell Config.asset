@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Hand in Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Hand in Here
+  Description: He is a crocodile, and he has done nine hundred shows, and he has never known. He thought that everybody had one. He thought it was nerves. The core is the thumb, with a nail, and a bit of a plaster on it from the sausages. It has got four friends. They have come up through the floor all together, and they are warm, and they smell of vinegar. Two of them have gone up into his head, where his thoughts are. One has gone down each arm. He has stopped dead. He has just had a thought, and it was not his. He wanted to say good afternoon, boys and girls, and something said it for him. Somebody has sewn a name in him, and it is not his name, it is a shop. There is a moth in here who has known for years. She has never liked to say.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c8f520ccd0fd640b7a722b154238d102, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bb092a647c9242117f929ea8bc0cc30d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 619c84fd58f19ee76370c6744074e681, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 55268200
+    RestlessExitVolume: 55265000
+    FrenzyEnterVolume: 55340600
+    FrenzyExitVolume: 55331000

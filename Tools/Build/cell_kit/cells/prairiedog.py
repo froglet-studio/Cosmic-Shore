@@ -17,7 +17,7 @@ SEED = 1332
 NAME = "He Started It and Now They Are All Doing It"
 DESCRIPTION = "One of them jumps up on his back legs, throws his arms in the air and his head right back, and goes WEE-oo. He goes over backwards sometimes. The one next to him has to do it too then. She can't help it. It goes out across the whole town like that, one after another, the way a yawn goes round a room, and it comes back again from the other end. People thought it meant that a snake had gone. What it does is find out who's awake. The more of them that join in, and the faster, the longer he will go on eating with his head down."
 SUBJECT = "A black-tailed prairie dog doing the jump-yip, a contagious call that spreads through the colony like a wave."
-PARTS = {"nucleus": "Bud", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Bud", "membrane": "Watchers", "cytoplasm": ("Feather", "even"), "sky": "Saguaro"}
 ORIGIN = {
     "maker": "living prairie dogs, a town of them",
     "today": "a creature whose shout is catching",

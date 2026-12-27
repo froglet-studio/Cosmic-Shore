@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Not Allowed to Move Until Six Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Not Allowed to Move Until Six
+  Description: The core is the policeman's lamp. It has come up to the glass and it has stopped. It was a very good evening, up to now. The shop shuts at six, and Miss Marchmont puts out the lights, and she counts to ten on the stairs because she knows, and then everybody can sit down. Bernard had got as far as taking his head off. Celia was pouring the tea. The two at the back had been dancing, and they have stopped on one leg each, and it is not a good leg. There is a hand of cards on the floor and the little one was winning. Nobody has moved for four minutes. They have not got any faces, but you can see how they feel. Constable Dunn has looked at Bernard, and he has looked at what Bernard is holding, and he has written something down, and he has crossed it out. A drop of tea is hanging on the end of the pot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 18ca9fb4531e5065cc101b704a59f111, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5804c276b00820fbc39b9b0af2eebf57, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 85433d5931f621acc7b375ea3840cf66, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 64156200
+    RestlessExitVolume: 64153000
+    FrenzyEnterVolume: 64210600
+    FrenzyExitVolume: 64201000

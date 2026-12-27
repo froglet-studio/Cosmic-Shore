@@ -73,3 +73,7 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   Kapok Fins, the lip of The Lamp). It does nothing for a part that overlaps itself, and nothing is missing from the picture there. Compare before and after, and keep only what shows.
 - **Never stand a post on the line the pilot flies.** Rows read as rows once the poles stand in the rows and the alleys are empty, with one team to a row.
 - **A pattern reads as knitting or paint when it is one solid plate per grid cell**, two teams only, cells near square. Small strokes let the core shine through.
+- **The most reliable layout for a crowd** (thirty-five forests, 2026-12-27): one path wound one and a half to two times round the core, six to twenty figures standing on it,
+  and no floor (`redcarpet`, `toadstools`, `treeherding`). A few big figures beat many small ones.
+- **Draw a picture by leaving the plates out, and let the core light it.** The ship scratched on the whale's tooth (`threeyearsatsea`) was a purple blob until its sails were holes.
+  The far wall has to be open as well, or the holes show more of the same wall and read as nothing.

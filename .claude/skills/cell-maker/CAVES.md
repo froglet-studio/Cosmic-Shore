@@ -1,6 +1,6 @@
 # Caves, rooms and the insides of things
 
-Read this page before you draw a cell that is seen from inside. It is what more than eight hundred caves taught, on one page. The lessons behind it
+Read this page before you draw a cell that is seen from inside. It is what more than nine hundred caves taught, on one page. The lessons behind it
 are in [`caves/`](caves/), sorted by what you are drawing: open the one that you need, not all of them.
 
 | You are drawing | Read |
@@ -9,6 +9,7 @@ are in [`caves/`](caves/), sorted by what you are drawing: open the one that you
 | A face, a head, an animal | [caves/faces-and-animals.md](caves/faces-and-animals.md) |
 | People, hands, a crowd | [caves/people.md](caves/people.md) |
 | Letters, numbers, a picture, a pattern | [caves/pictures-and-letters.md](caves/pictures-and-letters.md) |
+| The inside of a thing (a kettle, a boot, a piano, a taxi) | [caves/insides.md](caves/insides.md) |
 | Water, light, weather, ice, glass | [caves/water-light-weather.md](caves/water-light-weather.md) |
 | A room, a building, a vehicle, a machine | [caves/buildings-and-machines.md](caves/buildings-and-machines.md) |
 | A rock wall, or one thing repeated | [caves/walls-and-rock.md](caves/walls-and-rock.md) |
@@ -27,7 +28,9 @@ are in [`caves/`](caves/), sorted by what you are drawing: open the one that you
 ## 2. Frame
 
 4. **Put the player inside something, and let the core look in.** A car with a bear at the window, a nesting box with a cat's eye at the hole, a pram
-   with an aunt over it. A frame 600 to 800 out, near the way in, fills the edges of the picture and makes the core huge.
+   with an aunt over it. The strongest of all is a thing whose walls run away from you on every side (a drainpipe, a duvet cover, a telescope) with
+   the core at the far end: [caves/insides.md](caves/insides.md) has the measures, and a list of walls that say what the place is.
+   A frame 600 to 800 out, near the way in, fills the edges of the picture and makes the core huge.
 5. **The way in sees about 1.25 to each side of the core and 0.7 up and down** (the core itself is 0.5). What is behind the core is
    hidden; what is close to the way in hides everything. Build the first look first, and give two or three things to it, not ten.
 6. **Something has to go away from you**: rows of seats, ribs that get smaller, a road. The eye runs along it to the core.

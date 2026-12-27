@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is One Match Short Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is One Match Short
+  Description: It is a cathedral. It has got four million matches in it, and every one of them has been licked by Derek. The core is the round window. He left it until the end, because it was going to be the best bit. It has got sixteen petals and he has done fifteen of them, and he has put his hand in the box. He has put his hand in the box again. He has not said anything. Margaret has not had the use of the table since they were married. She has had her dinner on her knees for sixteen years, and she has never once said a word about it. She has got a cake to put in the oven. It is for him, for finishing. She has got her back to him, and she has got something in her hand behind her, and she has just remembered what it was that she lit the gas with. The death watch beetle lives in the north tower. He has always wanted a cathedral, and he has been ever so good.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 417ffd1a3002c0349a75010044ccd80b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 12bc195b49ccf62b5046e5663e719dd2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 72a32517e0e3cae57409a5b18e37d2be, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 55512200
+    RestlessExitVolume: 55509000
+    FrenzyEnterVolume: 55596600
+    FrenzyExitVolume: 55587000

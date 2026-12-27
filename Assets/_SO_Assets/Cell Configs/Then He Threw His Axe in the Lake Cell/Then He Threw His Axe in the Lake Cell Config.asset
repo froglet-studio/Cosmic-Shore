@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Then He Threw His Axe in the Lake Cell Config
+  m_EditorClassIdentifier:
+  CellName: Then He Threw His Axe in the Lake
+  Description: He built it with an axe. There is not one nail in it, only logs cut so that they hold on to each other, and twenty-two domes shaped like onions climbing up on one another's shoulders, each with thousands of little shingles that were cut by hand and shine like silver when it has rained. When it was finished he threw the axe as far as he could into the lake, so that nobody would ever have another one like it. It is all still up. Fly round and round it from the bottom dome to the top one, in under the porch, and out over the lake to look for the axe
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d78b68567262c4a611ad650dffd74770, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e5b563c3b82bbc563d67458d60f3b0af, type: 3}
+  Sky: {fileID: 2100000, guid: 96df0cf645a53a9c1a1e20d8c8494d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d5c89bc45b69d531d182fdef2e29f343, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8dde505c0c939e20fe8e1c034dfddd5c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 40446200
+    RestlessExitVolume: 40443000
+    FrenzyEnterVolume: 40493600
+    FrenzyExitVolume: 40484000

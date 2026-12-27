@@ -16,7 +16,7 @@ KEY = "marabou"
 SEED = 1257
 NAME = "He Came as Soon as He Heard"
 DESCRIPTION = "They call him the undertaker, and he does dress for it, in a long dark coat with his hands behind his back, and a few white hairs combed over the top. He has no feathers on his head because of what he puts it into. The pouch isn't for food. He blows it up when he wants to look important, and nobody has told him. He is very sorry for your loss, and is anybody using that sandwich."
-PARTS = {"nucleus": "Suds", "membrane": "Cilia", "cytoplasm": ("Bee", "clumps"), "sky": "Dawn"}
+PARTS = {"nucleus": "Suds", "membrane": "Flamingos", "cytoplasm": ("Bee", "clumps"), "sky": "Savanna"}
 ORIGIN = {
     "maker": "a living marabou stork at the edge of a town",
     "today": "creatures that clear up afterwards",

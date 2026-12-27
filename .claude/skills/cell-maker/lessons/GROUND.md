@@ -64,3 +64,4 @@ rich with it in one day. What worked:
 - **A flow can be a solid.** Two Winds draws the seam between two streams: one team a leaf, wound round each other, with room between the leaves to fly.
   Fewer, larger scrolls won: nine were too tight to enter, six are not.
 - **A plant cell that looks weak usually has a loud wall and sky, not weak plants.** Snowfall, Sea Fans and Anemones all came right with a quiet wall and sky (not always the same two: see `cell_parts.py list`).
+- **One colour to a floor that figures stand on** (the forests). Two or more turn the figures to camouflage.

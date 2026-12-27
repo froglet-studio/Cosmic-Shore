@@ -17,7 +17,7 @@ SEED = 1355
 NAME = "They Always Waited for Him"
 DESCRIPTION = "It is a nasty bit of water, with rocks in, and a tide that goes the wrong way. He used to come out as soon as he heard an engine. He'd rub himself along the side first, and then he'd go in front, for about five miles, and then he'd go home. If two ships came he went with the faster one. If it was dark they waited for him. People came from England to look at him. Once somebody on a ship shot at him with a rifle, and the passengers very nearly put that person over the side, and there was a law made that week. He went on meeting all the other ships. But he never met that one again, and it hit a rock, and it sank."
 SUBJECT = "Pelorus Jack, a Risso dolphin that escorted ships through French Pass in New Zealand from 1888 to 1912."
-PARTS = {"nucleus": "Sails", "membrane": "Foam", "cytoplasm": ("Bubbles", "streams"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Pod", "membrane": "Compasses", "cytoplasm": ("Moorings", "streams"), "sky": "Tallships"}
 ORIGIN = {
     "maker": "a living dolphin with a job, and ships",
     "today": "a creature that shows you the way through and then goes home",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Captured an Orange Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Captured an Orange
+  Description: It was at the bottom of a stocking. They surrounded it at a quarter past nine. The core is the orange. It has not said anything. They have tied it up with wool, and they have asked it for its name and its number, and the general has walked all the way round it, which took him some time. There are three hundred of them, and they are all the same man. They have got a cannon that fires peas. The sergeant has only got one leg, and he is the bravest, and he says that it is the biggest one he has ever seen. In the end somebody looked under the wool. It has gone very quiet in the cupboard. There is a smell of holidays. They have written it down as a victory, and every man is going to have a piece, and there is a bit left over for the horse. The moth in the general's hat thinks this is the only war that she has ever liked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 98e1c69944973605618d20cfd1bbe0dc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0259873fd988e872e6ea7c8d39605d12, type: 3}
+  Sky: {fileID: 2100000, guid: 6a9e16d4edf319b2d884d40eec3b7eca, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 630a00d9010d6553af7a0f1d91d533e5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63548b1ce4327b409cfe8b9a5723dbae, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 69893200
+    RestlessExitVolume: 69890000
+    FrenzyEnterVolume: 69960600
+    FrenzyExitVolume: 69951000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Hold On Till It Comes Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: Hold On Till It Comes Back
+  Description: There is a hut in a tree, for a man who watches the mountain in case it goes off. He got bored, so he put a swing on it. It is a plank and two ropes. You sit down, and somebody pulls you back as far as the fence, and lets go, and then the hill is not there any more. There are clouds, and they are underneath your feet. There is a whole other mountain, with smoke coming out of the top. For a moment you do not weigh anything. Then it comes back, and the man says next please, and there is a queue all down the path. Go out with the swing, let go at the far end, and look back at the tree.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2e28f3249ee375385e414d8ebdbbb630, type: 3}
+  Sky: {fileID: 2100000, guid: 699c0a50054e82f58daa16c1dd31419b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50bd09fdfc212946e6c1bdddfa5e9d6e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e741e2d6e50fbe9079a5fff451b6cfe0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 56533200
+    RestlessExitVolume: 56530000
+    FrenzyEnterVolume: 56580600
+    FrenzyExitVolume: 56571000

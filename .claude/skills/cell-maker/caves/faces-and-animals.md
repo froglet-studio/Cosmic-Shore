@@ -120,3 +120,76 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **The part of a face that is widest goes in the open** (example, It Is Mostly Bubbles but You Can Dance to It). Seen from the way in, a big low mouth with a thick lip makes a fish at once, before its eyes or fins do; put the hole in the coat there, so that the core is what is in its mouth. A row of wires with birds on them makes a tune only if each bird is as tall as the gap between two wires.
 - **Tip a small face up to where you come from** (the runner in The Sheep Are Not Carrying Anything). The way in looks down a little, so a head under the core that faces straight out shows only its hair. Give it a frame of its own, tipped up by about 40 degrees, and put every feature in that frame. Two rows of big square teeth say more than any mouth line.
 - **One feature of a face can be the whole core** (example, It Says It Is From the Council). A cat's eye needs no cat round it: a green ring, an upright slit that takes a third of its width, a light in it, and the hole it is looking through. Close it off with a wall all round so that nothing beside it gives its size away, then put the small frightened things at the bottom.
+- **Speed is ears** (example, He Has Got His Own Goggles). Everything that the wind can move goes the same way: two long ears straight out, a scarf, a
+  tongue to one side, rain in lines. The dog itself is only a pale ball with two very large round goggles, and it reads from across the cell.
+- **Two animals, one core** (example, He Came Every Day for Seventy-Six Days). The second head rests on the first one: its nose low enough to touch
+  the forehead of the core, its face straight up from there, and its antlers level at 500 to each side. Tipped forward, the nose hid the whole of the
+  face.
+- **A face below you must look up at you** (the same). The head of the tortoise is 250 under the way in, and a face drawn straight ahead showed only
+  its top. Turn the eyes, nose and mouth 20 degrees up, about the middle of the head.
+- **An animal in its nest needs a team to itself** (example, There Is a Mouse on Middle C). In paper of four colours the mouse was gone. In plain
+  paper with a little gold, all of the mouse in cyan, she reads at once: two ears of 88, eyes of 36, whiskers past the edge of the core.
+- **A nose can be the whole of it** (example, It Is the Bottom of the Bag That He Likes). Two nostrils 0.40 to each side, each of them three rings
+  that lean out and a dark floor behind, and nobody asks where the eyes are.
+- **A head with a long jaw** (example, He Is Down in the Book as One Handbag). The core is the back of the head; the eyes stand on top as two balls of
+  110, and the jaw comes out at the bottom to 770 and gets narrower. The ribs of the aeroplane, gold and violet in turn, make the tunnel.
+- **A sleeping animal is only its face** (the same). A head laid on a body in the same colours is a heap. Use the whole core for the face: two shut
+  eyes as arcs of nine plates, a nose, a mouth, ears that stand off the top.
+- **A face the other way up** (example, He Has Told Her Not to Turn It On) is a man on his back at once, as long as the hair, the brows and the floor
+  are where they should be.
+- **A face pressed on glass** (example, You Can Not Tell Who It Is) has its nose and cheeks drawn as flat pale discs in front of everything else.
+- **The back of a head** (example, You Will Never Guess Who He Had in the Back) needs a cap, two ears, rolls at the neck, and a pair of eyes in a
+  mirror over it.
+
+- **One thing that sticks out makes the face** (examples, He Had Kippers, Do Not Touch That One). A moustache whose points curl past the cheeks, a beak that
+  comes 230 out of the ball: with that, the eyes only finish it, and the ball can stay in one team.
+- **A face in white needs other teams for its parts** (example, She Has Been Told to Practise). Gold rings for eyes, a cyan nose and heavy brows that slope
+  down to it make a cross plaster head. White eyes on white are not there. A painted face the same (It Says Do Not Bend).
+- **A small face at the edge** (examples, There Are No Gloves in It, It Is the Good Tablecloth) is a gold ball of 100, two pale rings with a dark middle, and a
+  fringe of hair OUTSIDE the ball. Fingers on the edge beside it say that it is looking in.
+- **A hand on a ball** (example, That Is Not My Arm): four fingers in one team lie apart across a back in another, end in pale nails, and one thumb comes from
+  the other side. Fingers from both sides at once are only stripes.
+- **A long animal curled up** (example, It Is Not a Violin) is a coil of rings on the front of the ball, thick in the middle, with the head on the start of it.
+- **A face in a round window** (example, This Was for Accounts): face, rim, ring of screws, one outside the other, and nothing behind the face.
+- **Ears, wings and horns lie in front of the core or clear above it** (example, She Only Wore It Once). The bird on the hat was not there until it came 210
+  nearer.
+
+## More faces and animals (2026-12-27, later)
+
+- **Eyes on a near ball go at 0.3 of its width, not at half.** The camera is so close that eyes at half the width land on the edge of the face.
+- **Worry is two eyebrows that rise towards the middle and two pink cheeks** (There Is No Rule About It). An animal in water is never the colour of the water.
+- **Round spectacles read from anywhere**: two pale rings under a dark hat brim, with a moustache below (He Is Nearly at the Top).
+- **A dog is its folds**: a dark nose in steps high up, two thick curves that fall from it to the lip, brows that go up in the middle, ears folded over.
+- **A bird as the core needs a head a third as large as its body**, in front of it and turned to the side; without it a body of feathers is a striped ball.
+- **A long neck** is rings along a curve nearer the camera than the body, with the head turned to the side.
+- **A secret is one eye wide open and one shut.** What is missing tells a story too: a bear in ice cream with one ear.
+- **A small animal beside the core needs its head clear of its body**, about one head away and in another colour, or it is a heap (the goat, It Only Wants the Dandelion).
+- **Mouse and small bird eyes are one plate each.** Rings that small lose their pieces to each other.
+
+## More animals (2026-12-27, batches 344 to 357)
+
+- **Elephant**: a plain ball, a trunk that comes at you and curls up (its first rings in the colour of the head, or they look like lips), two pale tusks, wide ears in a second colour.
+- **Tiger**: stripes that come in from the sides and point at the nose, whiskers, a pale muzzle in two halves. **Lion**: a mane of tapering tufts in two colours and half closed lids.
+- **Dragon**: a box of a nose that comes a long way forward; send its smoke to the sides, because rising smoke covers the eyes.
+- **Fox**: a long nose of rings, white cheeks, tall ears. **Bull**: a broad pale nose that stands out, a gold ring, calm eyes set wide.
+- **Crocodile from the front**: eyes on TOP of the ball, a flat snout like a long box, big square teeth across its end.
+- **Octopus**: eight arms that leave low down, each through five points on a smooth curve, thinned to a third, ending in the thing it holds.
+- **Penguin**: a body of rings with a shirt of pale plates in front, a gold beak and a bow tie.
+- **Hen**: lay the comb and the tail before the body, or the body eats them.
+- **Eyes behind glasses** are placed by eye line: scale the place of the eye by the ratio of the two distances from the way in. A pupil moved to one side says that he cannot turn his head.
+- **A face that is a landscape**: rock in broad courses, pine woods for eyebrows and beard, small lit houses to give the size.
+
+## Dogs, cats and long beasts (2026-12-27, batches 358 to 371)
+
+- **Dog**: a muzzle with a nose at its end, a tongue, ears by its sort (hanging, folded, pompoms), two straight front legs, a collar. **Cat**: ears, whiskers, stripes, and sitting up to face you; curled up it is a lump.
+- **Cow from behind**: one ball, two square patches, a tail in a long curve, a gold udder, two legs, and her name on a board.
+- **Moth, standing**: big eyes, feathery feelers, wings folded down the sides in four plates that get wider. Nine of them with one bag each made the warmest crowd of the batch.
+- **A long beast round the room** is rings along a line of about fifteen points that starts beside you, goes round behind the core and shows its tail on the other side. The head looks ACROSS the view, never at the way in, or its snout fills the picture. Feet stand 112 out from the middle of the body, or the body hides them.
+- **A bird from the side** must bank, or its wings are two lines.
+
+## Sheep, sharks, ducks and dragons (2026-12-27, batches 372 to 383)
+
+- **Sheep**: a dark long face of three plates, ears out to the sides, a cap of three pale plates, a body of FOUR rings of seven large plates. Wool drawn as many small curls is noise.
+- **Shark**: a profile. The snout goes across the view, a cone of nine rings, two rows of pale teeth, one eye and a fin behind; from the front it is a ball.
+- **Duck**: a round head, a bill of three plates that get wider, a body of four rows of twelve plates, three wing plates a side; body, head and bill each in a colour of their own.
+- **A beast curled round the core** goes BEHIND it: from the head in front on one side, round the back, to a thin tail in front on the other. Across the front it hides everybody. The head is half turned to the side, so that snout, horn and ear are outline, at 1.36 times life.

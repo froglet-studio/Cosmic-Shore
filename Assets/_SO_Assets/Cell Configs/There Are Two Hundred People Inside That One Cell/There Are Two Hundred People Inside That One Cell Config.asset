@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are Two Hundred People Inside That One Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are Two Hundred People Inside That One
+  Description: It is as high as three houses, it is a sort of giant with its hand out, and every bit of it down to the eyelids is made of dahlias, half a million of them, each one pinned on by hand in the last three days. The whole village grows them all summer in order to do this. There is no engine. If you look underneath there are two hundred pairs of feet, and they can not see where they are going, so somebody walks in front with a whistle. Fly down the street between the giants, up over the hand of the first one, and low past all of the feet
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 133e38186e45a77014cbc659d620f1ed, type: 3}
+  Sky: {fileID: 2100000, guid: 5a09aaa87577ed8e5a8a2c687049990a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eea794a1f10f0ec21625fa8af63f7e85, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f8851b020188027ce0e13845d6229b16, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 44100200
+    RestlessExitVolume: 44097000
+    FrenzyEnterVolume: 44146600
+    FrenzyExitVolume: 44137000

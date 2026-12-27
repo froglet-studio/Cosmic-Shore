@@ -32,3 +32,4 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A NAME has at most 58 characters.** The Toy Box looks up none over 60; `cell.py` refuses a longer one, and `fly.py` now says when the game did not take a cell instead of filming the one before it.
 - **Do not name a function after a module.** The top of a cell file imports `room` and `land`; a function called `room` in the same file breaks the check with "no attribute 'open_starts'". The same goes for `KEY`, which is the cell's own name.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
+- **`cell.py near` takes the whole batch at once**, `near a.py b.py c.py`: eight ideas in 40 seconds. It reads every story once, so one run for each file is eight times the work.

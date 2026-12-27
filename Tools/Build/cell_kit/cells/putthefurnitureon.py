@@ -329,7 +329,7 @@ SHOTS = {
     "bank": look(at(0.50, 0.74, 600), at(0.02, 0.0, 630), 104, at(0.2, 0.5)),
     "far": look(at(-1.1, -0.5, 1150), at(-0.1, 0.0, 520), 104, UP),
 }
-PARTS = {"nucleus": "Luggage", "membrane": "Plumage", "cytoplasm": ("Ash", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Luggage", "membrane": "Oars", "cytoplasm": ("Ash", "streams"), "sky": "Harbour"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

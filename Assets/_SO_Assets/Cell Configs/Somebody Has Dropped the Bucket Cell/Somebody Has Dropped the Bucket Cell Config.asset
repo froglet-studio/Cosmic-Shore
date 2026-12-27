@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Dropped the Bucket Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Dropped the Bucket
+  Description: There is a frog who lives here. He thinks that the sky is about as big as a plate, and that it is round, and that twice a day somebody lowers it a bucket. That is how he has always understood it. The core is the bucket. It is not being lowered. The rope is coming down after it in loops, all of it, and the handle at the top is going round by itself so fast that you can not see it. There are three faces round the edge of the sky. One of them has got his hand over his mouth, and that will be the one. There are ferns between the stones, and rungs that stop half way. There are pennies down here with four kings on them, and a boot, and a wedding ring from 1911 that a lady has still not said anything about. A goldfish was let go down here by a kind boy. He is as long as your arm now. He has seen it. He is not in the way. The frog has not worked out yet that he is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d6db7ec70e61620e9b2716d166815722, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f1ab113a6ccc6140f956d35a21ff5abb, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ff7e7950f6a13a2a89b30e7beda42c36, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 57e431bf26ba1d110718d499716bcb44, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 15800
+    FrenzyExit: 15200
+    RestlessEnterVolume: 160501200
+    RestlessExitVolume: 160498000
+    FrenzyEnterVolume: 160558600
+    FrenzyExitVolume: 160549000

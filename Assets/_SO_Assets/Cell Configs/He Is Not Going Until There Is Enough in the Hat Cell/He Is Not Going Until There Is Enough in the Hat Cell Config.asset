@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Not Going Until There Is Enough in the Hat Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Not Going Until There Is Enough in the Hat
+  Description: It is twenty four metres down, and the water comes out of the mountain and is as cold as a fridge. The boys of the town have been jumping off this bridge for four hundred and fifty years, because the girls are watching. Now it is the tourists. He stands on the edge, and shivers a bit, and somebody goes round with a hat, and he says that he will go in a minute. It is a beautiful bridge. It goes up in the middle like a cat's back. Go off it, feet first, and arms out until the last moment.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5bad7a374339172558016591cd5256d6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efb5263c668cf7ba31b25c4275149f2c, type: 3}
+  Sky: {fileID: 2100000, guid: 5a09aaa87577ed8e5a8a2c687049990a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 94c4f0a32f2c0af408f80d60cf022b39, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 613beabfd38f4add55ddcd456eae1caa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 69214200
+    RestlessExitVolume: 69211000
+    FrenzyEnterVolume: 69261600
+    FrenzyExitVolume: 69252000

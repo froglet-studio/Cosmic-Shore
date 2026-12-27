@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Dog Knows and the Sheep Do Not Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Dog Knows and the Sheep Do Not
+  Description: Five sheep, a gate, and somebody a long way away with a stick who is only allowed to whistle. The dog goes out round the back in a very big curve like a pear. Then it lies down. Then it gets up. The sheep have to come through the first gate and round the post and through the other two, and into a pen the size of a car, in fifteen minutes. One of them has got ideas. You are not allowed to touch them. Everybody on the hill has stopped breathing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e9e2499d7e6a82e0dcfa2e3bf7542902, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ca3c12ffedd9b0e3ff4cf6d968fc976c, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: abe2a9444d640da1bf19940395d6b14b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e3f7ba9bd52aac93c3bdbbea4f245e16, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 47970200
+    RestlessExitVolume: 47967000
+    FrenzyEnterVolume: 48017600
+    FrenzyExitVolume: 48008000

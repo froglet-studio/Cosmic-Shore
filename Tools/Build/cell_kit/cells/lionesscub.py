@@ -17,7 +17,7 @@ SEED = 1401
 NAME = "You Just Have to Go Limp"
 DESCRIPTION = "They're moving house. They do it every few days, before the old one starts to smell of lions. She's got three, and one mouth. So it's one at a time, two hundred yards through the grass in the dark, and then back, and she can't count, so when she's fetched the last one she goes back once more to see. This is the second trip. She's got it by the loose bit at the back of the neck, in teeth that can go through a buffalo. It has stopped being anybody. All its legs have gone soft, and it's swinging, and it's got an expression. You could hang it on a hook. The other two are under a bush with their eyes shut, which is how you hide. One of them's got the hiccups."
 SUBJECT = "A lioness carrying her cub in her mouth."
-PARTS = {"nucleus": "Pollen", "membrane": "Veins", "cytoplasm": ("Leaf", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Elephants", "membrane": "Pawprints", "cytoplasm": ("Tracks", "even"), "sky": "Savanna"}
 ORIGIN = {
     "maker": "living lions, and long grass to be put down in",
     "today": "something terrible being very careful",

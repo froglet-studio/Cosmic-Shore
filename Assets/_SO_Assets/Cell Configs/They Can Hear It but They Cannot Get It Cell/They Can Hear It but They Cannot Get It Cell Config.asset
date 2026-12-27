@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Can Hear It but They Cannot Get It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Can Hear It but They Cannot Get It
+  Description: It went over the greenhouse, and it bounced on the coal bunker, and it went straight down the pipe, and nobody could do that again if they tried all summer. They have been trying. It is the only ball. They can hear it when they shout, because it hums. She has got the longest arm, and it is this much too short. He has gone and got a coat hanger. The little one has let down a sausage on a string, and nobody has asked why, and a frog is thinking about it. There are things in here from other summers. There is a marble, and a soldier with a parachute, and a shuttlecock, and a tooth brush, and a ball from before the war with moss on it. The core is the ball. It is quite dry in here, and it is out of the sun, and a snail has been very kind. It has not told them that it would come out at the other end if somebody ran the bath.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e69db768d1177cbf9530716b71300f70, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b58d839a0eef84ed15db073ca54b2c66, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cb2c4a70cf296956fbac9bd80ac2dff7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d15d5496af86ed2e4161df447a2e20a1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 14800
+    FrenzyExit: 14200
+    RestlessEnterVolume: 130112200
+    RestlessExitVolume: 130109000
+    FrenzyEnterVolume: 130165600
+    FrenzyExitVolume: 130156000

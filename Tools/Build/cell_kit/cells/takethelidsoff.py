@@ -1,0 +1,403 @@
+"""Three thousand big brown jars standing in rows in a yard in the sun, with pointed straw hats on, and half of them have got their hats off.
+"""
+import math
+
+import numpy as np
+
+import land
+import room
+import world as W
+
+KEY = "takethelidsoff"
+SEED = 4355
+NAME = "Hats On, It Is Going to Rain"
+DESCRIPTION = "There are beans in there, and salt, and water, and nothing else, and they went in three years ago. Every jar has a hat like a small roof. When it is sunny the hats come off, so that the sun can look in, and when it rains the hats go on, and there are three thousand jars and four people and a cloud. Grandmother does not look at the sky. She looks at her knee. She has been round every jar every morning with a stick that is taller than she is, and given each one a stir, and told them the news. She says that they can tell if you are in a mood. The one at the end is a hundred years old and nobody is allowed to say how much of it is left."
+ORIGIN = {
+    "maker": "a grandmother with a bad knee",
+    "today": "three thousand hats",
+    "needs": "three years, and no peeping",
+}
+G0 = 456.0
+H = W.frame([0.24, 0.92, 0.32], [0.92, 0.18, 0.36])
+X, Z, Y = H[:, 0], H[:, 1], H[:, 2]
+A, B, C = W.TEAMS
+
+
+def eye(q, r, y):
+    return (X * math.cos(q) + Z * math.sin(q)) * r + Y * y
+
+
+def frame(q):
+    return X * math.cos(q) + Z * math.sin(q), Z * math.cos(q) - X * math.sin(q)
+
+
+def at(q, r, t):
+    """q round, r out, t up or down as an angle."""
+    return (frame(q)[0] * math.cos(t) + Y * math.sin(t)) * r
+
+
+def ball(w, rows, size, hue, lift=0.0):
+    """The core in courses; hue(lat, q) says what colour a place is."""
+    w.part = "core"
+    for j in range(rows):
+        lat = math.pi / 2 - math.pi * (j + 0.5) / rows
+        r = G0 * math.cos(lat)
+        n = max(6, size * max(1, round(math.tau * r / 60 / size)))
+        for i in range(n):
+            q = math.tau * (i + 0.5) / n
+            d = Y * math.sin(lat) + (X * math.cos(q) + Z * math.sin(q)) * math.cos(lat)
+            t, up = hue(lat, q)
+            w.plate(d * (G0 - 14 + up), d, Z * math.cos(q) - X * math.sin(q), (math.pi * G0 / rows * 0.94, 9, math.tau * r / n * 0.94), t)
+            if (3 * i + 5 * j) % 11 == 0 and abs(lat) > 0.3:
+                w.sow(d * (G0 - 4), d, (W.BED, W.CLIMB, W.LEDGE)[(i + j) % 3])
+
+
+def dirn(q, t):
+    """q round and t up, both as angles."""
+    return W.unit(at(q, 1.0, t))
+
+
+def ground(w, rise, rows, paint, turn=None):
+    """Lay the whole ground in courses round `turn`, tilted to its own slope. paint(d, i, h) gives (part, team, sow, sink)."""
+    up = Y if turn is None else W.unit(turn)
+    e = W.tangent_pair(up)[0]
+    g = np.cross(up, e)
+    for h in range(rows):
+        t = math.pi * ((h + 0.5) / rows - 0.5)
+        n = max(5, round(math.tau * math.cos(t) * 560 / 66))
+        for i in range(n):
+            a = math.tau * (i + 0.5 * (h % 2)) / n
+            d = W.unit((e * math.cos(a) + g * math.sin(a)) * math.cos(t) + up * math.sin(t))
+            got = paint(d, i, h)
+            if got is None:
+                continue
+            part, team, sow, sink = got
+            r = rise(d) - sink
+            s = g * math.cos(a) - e * math.sin(a)
+            v = np.cross(d, s)
+            m = 0.02
+            gs = (rise(W.unit(d + s * m)) - rise(W.unit(d - s * m))) / (2 * m * r)
+            gv = (rise(W.unit(d + v * m)) - rise(W.unit(d - v * m))) / (2 * m * r)
+            u = W.unit(d - s * gs - v * gv)
+            along = W.unit(s - u * (s @ u))
+            w.part = part
+            w.plate(d * r, u, along, (math.pi * r / rows * 0.96 * min(1.5, math.sqrt(1 + gv * gv)), 14, math.tau * math.cos(t) * r / n * 0.95 * min(1.5, math.sqrt(1 + gs * gs))), team)
+            if sow:
+                w.sow(d * (r + 9), d, (W.BED, W.CLIMB, W.LEDGE)[i % 3])
+
+
+def smooth(a, b, x):
+    k = min(1.0, max(0.0, (x - a) / (b - a)))
+    return k * k * (3 - 2 * k)
+
+
+def set_up(d, r, toward):
+    """Where to stand: the spot, up, forward, and right as you look forward."""
+    u = W.unit(d)
+    f = W.unit(toward - u * (toward @ u))
+    return u * r, u, f, np.cross(u, f)
+
+
+def block(w, c, u, f, size, team):
+    """A box of four walls and a lid: size is across, high, deep, and c is the middle of its foot."""
+    s = np.cross(u, f)
+    a, h, b = size
+    for z in (-1, 1):
+        w.plate(c + s * z * (a / 2 - 5) + u * h / 2, s, f, (h * 0.96, 9, b - 22), team)
+        w.plate(c + f * z * (b / 2 - 5) + u * h / 2, f, s, (h * 0.96, 9, a), team)
+    w.plate(c + u * (h + 5), u, f, (a, 8, b), team)
+
+
+def bar(w, a, b, n, th, team, other=None):
+    """A straight thing from here to there."""
+    v = W.unit(b - a)
+    L = np.linalg.norm(b - a)
+    s = W.tangent_pair(v)[0]
+    for i in range(n):
+        w.plate(a + v * L * (i + 0.5) / n, s, v, (th, th, L / n * 0.93), team if other is None or i % 2 else other)
+
+
+def turned(d, hint):
+    """A way to look, lying flat on the ground at d."""
+    return W.unit(hint - d * (hint @ d))
+
+
+UP = Y
+F, S = X, Z
+R = 464.0
+LEV = R + 4.0
+
+
+def spot(a, r):
+    return UP * math.cos(r) + (F * math.cos(a) + S * math.sin(a)) * math.sin(r)
+
+
+def P(x, z, h):
+    return UP * (LEV + h) + F * x + S * z
+
+
+def stick(w, p, q, a, b, t, k=0.97):
+    """from here to there"""
+    v = W.unit(q - p)
+    o = UP if abs(v @ UP) < 0.8 else F
+    w.plate((p + q) / 2, W.unit(o - v * (o @ v)), v, (a, b, np.linalg.norm(q - p) * k), t)
+
+
+def hoop(w, c, v, ref, r, n, wide, thick, cols, tilt=0.0, off=0.0, flat=1.0):
+    """a ring of plates round v. Most bodies are made of these"""
+    a = W.unit(ref - v * (ref @ v))
+    b = np.cross(v, a)
+    for j in range(n):
+        g = math.tau * (j + off) / n
+        o = a * math.cos(g) + b * math.sin(g) * flat
+        t = W.unit(-a * math.sin(g) + b * math.cos(g) * flat)
+        m = W.unit(np.cross(t, v))
+        if m @ o < 0:
+            m = -m
+        w.plate(c + o * r, W.unit(m + v * tilt), t, (wide, thick, math.tau * r * (1 + flat) / 2 / n * 0.95), cols[j % len(cols)])
+
+
+def run(t, z=0.0, h=0.0):
+    # along the street, and across it
+    return W.unit(UP * math.cos(t) + F * math.sin(t) + S * (z / R)) * (R + h)
+
+
+def at(x, z, h, t0=0.0):
+    # x along the river, z across it, h above the water, all bent round the world
+    t = t0 + x / (R + 40)
+    q = z / (R + 40)
+    d = (UP * math.cos(t) + F * math.sin(t)) * math.cos(q) + S * math.sin(q)
+    return d * (R + h)
+
+
+def axes(x, z, t0=0.0):
+    d = W.unit(at(x, z, 0, t0))
+    f = W.unit(at(x + 1, z, 0, t0) - at(x - 1, z, 0, t0))
+    f = W.unit(f - d * (f @ d))
+    return d, f, np.cross(d, f)
+
+
+def home(w, d, f, hue, tile, k, floors=1, glass=A):
+    s = np.cross(d, f)
+    c = d * (rise(d) + 2)
+    high = 50 * floors
+    w.part = "window"
+    for h in range(floors):
+        for g in (-1, 1):
+            w.plate(c + (f * 37 + s * g * 21 + d * (28 + 48 * h)) * k, f, d, (17 * k, 5 * k, 23 * k), glass)
+    w.part = "house"
+    for h in range(floors):
+        for g in (-1, 1):
+            w.plate(c + (f * g * 29 + d * (25 + 49 * h)) * k, f, s, (46 * k, 9 * k, 84 * k), hue)
+            w.plate(c + (s * g * 40 + d * (25 + 49 * h)) * k, s, f, (46 * k, 9 * k, 47 * k), hue)
+    w.part = "roof"
+    for g in (-1, 1):
+        w.plate(c + (f * g * 23 + d * (high + 15)) * k, W.unit(d + f * g * 0.7), s, (56 * k, 9 * k, 100 * k), tile)
+
+
+def spread(w, n, clear, put):
+    # the rest of the world, evenly, keeping out of the way
+    k = 0
+    for v in W.fibonacci(n):
+        d = W.unit(X * v[0] + Y * v[1] + Z * v[2])
+        x, z = math.atan2(d @ F, d @ UP) * R, math.asin(max(-1.0, min(1.0, d @ S))) * R
+        if clear(d, x, z):
+            continue
+        k += 1
+        put(k, d, x, z)
+
+
+def flat(d):
+    return math.atan2(d @ F, d @ UP) * R, math.asin(max(-1.0, min(1.0, d @ S))) * R
+
+
+def on(x, z):
+    """the ground there, and up"""
+    d = W.unit(at(x, z, 0))
+    return d * rise(d), d
+
+
+SHOWER = W.unit(F * 0.62 + S * 0.55 + UP * 0.56)
+
+
+def wet(d):
+    return d @ SHOWER
+
+
+def rise(d):
+    return R + 4 + 5 * math.sin(7 * (d @ F)) * math.sin(6 * (d @ S))
+
+
+def jar(w, c, d, f, n, K, hat, k):
+    """one jar. hat is 1 on, 0 off and leaning on it, and between is on its way"""
+    s = np.cross(d, f)
+    w.part = "jar"
+    hoop(w, c + d * 14 * K, d, f, 22 * K, n, 27 * K, 7 * K, (C,), -0.26)
+    hoop(w, c + d * 40 * K, d, f, 25 * K, n, 25 * K, 7 * K, (C,), 0.2)
+    if hat < 1:
+        w.part = "sauce"
+        w.plate(c + d * 47 * K, d, f, (25 * K, 5 * K, 25 * K), A)
+    h, v = c + d * (62 + 46 * hat * (1 - hat) * 4) * K, d
+    if hat == 0:
+        h, v = c + (f * 41 + d * 25) * K, W.unit(f * 0.95 + d * 0.3)
+    w.part = "straw"
+    e = W.unit(np.cross(v, s))
+    hoop(w, h, v, e, 22 * K, 7, 32 * K, 5 * K, (B,), 0.95)
+    w.part = "knob"
+    w.plate(h + v * 17 * K, v, e, (10 * K, 9 * K, 10 * K), C)
+
+
+def yard(w):
+    # in rows, all the way round
+    n = 0
+    rows = 15
+    for i in range(rows):
+        t = math.pi * (i + 0.5) / rows
+        if t < 0.52:
+            continue
+        m = max(1, int(math.tau * R * math.sin(t) / 100))
+        for j in range(m):
+            q = math.tau * (j + 0.25 * (i % 2)) / m
+            d = W.unit(UP * math.cos(t) + (F * math.cos(q) + S * math.sin(q)) * math.sin(t))
+            n += 1
+            if (n * 5) % 23 == 0:
+                continue
+            f = turned(d, UP)
+            x = wet(d)
+            K = 0.95 + 0.12 * math.sin(2.3 * n)
+            jar(w, d * (rise(d) + 3), d, f, 7, K, 1 if x > 0.42 else 0.5 if x > 0.32 else 0, n)
+            if 0.1 < x < 0.46 and n % 3 == 0:                     # four people and a cloud
+                s = np.cross(d, f)
+                g = turned(d, SHOWER)
+                person(w, d * (rise(d) + 4) + s * 48, d, g, (A, W.BLUE)[n % 2], C, (2.4, 2.4), 0.7)
+                w.part = "straw"
+                hoop(w, d * (rise(d) + 88) + s * 48, d, f, 18, 6, 28, 5, (B,), 0.95)
+
+
+def cloud(w):
+    e1 = turned(SHOWER, UP)
+    e2 = np.cross(SHOWER, e1)
+    for k in range(17):
+        r = 0.115 * math.sqrt(k)
+        q = 2.39996 * k
+        d = W.unit(SHOWER + (e1 * math.cos(q) + e2 * math.sin(q)) * r)
+        c = d * (R + 330 + 26 * math.sin(2.1 * k))
+        w.part = "cloud"
+        for h in range(2):
+            hoop(w, c + d * (26 * h - 4), d, e1, 48 - 14 * h, 9, 30, 9, (B, W.BLUE) if (h + k) % 3 else (B,), 0.5 if h else -0.35)
+    for k in range(150):
+        r = 0.041 * math.sqrt(k)
+        q = 2.39996 * k + 0.4
+        d = W.unit(SHOWER + (e1 * math.cos(q) + e2 * math.sin(q)) * r)
+        w.part = "rain"
+        for m in range(2):
+            w.plate(d * (R + 130 + 80 * m + 31 * ((k * 0.618) % 1)), d, e1, (4, 34, 4), A)
+
+
+def oldest(w):
+    # which is a hundred years old, and she is telling it the news
+    c = UP * (R + 6)
+    w.part = "wall"
+    for k in range(16):
+        a = math.tau * k / 16
+        o = F * math.cos(a) + S * math.sin(a)
+        if k not in (0, 1):
+            w.plate(c + o * 176 + UP * 12, o, np.cross(UP, o), (36, 14, 64), W.BLUE if k % 2 else C)
+            w.plate(c + o * 176 + UP * 35, UP, np.cross(UP, o), (26, 7, 66), B)
+    w.part = "jar"
+    for h in range(7):
+        r = (44, 58, 68, 73, 71, 62, 52)[h]
+        hoop(w, c + UP * (14 + 25 * h), UP, F, r, 18, 24, 9, (C,) if h != 3 else (C, W.BLUE), 0)
+    w.part = "sauce"
+    for k in range(7):
+        a = math.tau * k / 6
+        w.plate(c + UP * 158 + (F * math.cos(a) + S * math.sin(a)) * (30 if k < 6 else 0), UP, F, (27, 6, 27), A)
+    w.part = "step"
+    for h in range(5):
+        for m in range(h + 1):
+            w.plate(c - F * (84 + 24 * (4 - h)) + UP * (10 + 21 * m), UP, S, (23, 19, 62), W.BLUE if (h + m) % 2 else B)
+    person(w, c - F * 84 + UP * 100, UP, F, A, W.BLUE, (2.0, 1.5), 1.15)
+    w.part = "spoon"
+    stick(w, c - F * 34 + UP * 238, c + F * 12 + UP * 96, 8, 8, C)
+    w.part = "hat"
+    p = c + S * 128 + UP * 74                                     # his hat is leaning on the wall
+    v = W.unit(S * 0.9 + UP * 0.45)
+    for h in range(4):
+        hoop(w, p + v * (16 * h - 20) , v, F, 74 - 19 * h, 14 - 3 * h, 23, 6, (B,) if h % 2 else (B, W.BLUE), 0.75)
+    for k in range(3):
+        o = F * math.cos(2.2 + 0.8 * k) - S * math.sin(2.2 + 0.8 * k)
+        person(w, c + o * 128, UP, -o, (B, W.BLUE, A)[k], (C, A, C)[k], (0.4, 2.2), 0.6)
+
+
+def earth(w):
+    def paint(d, i, h):
+        x = wet(d)
+        if x > 0.42:
+            return ("land", A if (i + h) % 4 else W.BLUE, (i + h) % 2 == 0, 0)
+        return ("land", W.BLUE if (i + 2 * h) % 3 == 0 else B if x < -0.25 else C, (i + h) % 2 == 0, 0)
+    ground(w, rise, 48, paint, UP)
+
+
+def core(w):
+    ball(w, 32, 12, lambda lat, q: (W.BLUE, 0) if math.sin(7 * lat + math.sin(3 * q)) < 0.2 else (C, 0))
+
+
+def build(w):
+    oldest(w)
+    yard(w)
+    cloud(w)
+    earth(w)
+    core(w)
+
+
+def core(w):
+    ball(w, 32, 12, lambda lat, q: (W.BLUE, 0) if math.sin(7 * lat + math.sin(3 * q)) < 0.4 else (A, 0))
+
+
+def build(w):
+    oldest(w)
+    yard(w)
+    cloud(w)
+    earth(w)
+    core(w)
+    land.first(w, "knob", "sauce", "head", "arm", "man", "spoon", "hat", "straw", "jar", "step", "wall", "cloud", "rain", "land", "core", "core")
+    room.open_starts(w)
+
+
+def person(w, c, u, f, hue, hat, arms=(0.5, 0.5), K=1.0):
+    f = W.unit(f - u * (f @ u))
+    s = np.cross(u, f)
+    P = lambda x, y, z: c + (s * x + f * y + u * z) * K
+    w.plate(P(0, 0, 20), f, u, (24 * K, 15 * K, 38 * K), W.BLUE)
+    w.plate(P(0, 0, 55), f, u, (30 * K, 17 * K, 29 * K), hue)
+    w.plate(P(0, 1, 81), f, u, (18 * K, 18 * K, 18 * K), W.BLUE)
+    w.plate(P(0, -2, 94), u, f, (24 * K, 8 * K, 30 * K), hat)
+    for z, a in zip((-1, 1), arms):
+        v = W.unit(-u * math.cos(a) + f * math.sin(a) + s * z * 0.3)
+        w.plate(P(z * 19, 0, 64) + v * 18 * K, s, v, (9 * K, 9 * K, 34 * K), hue)
+
+
+def look(p, t, fov=82, up=None):
+    p, t = np.array(p, float), np.array(t, float)
+    return {"pos": p.tolist(), "target": t.tolist(), "fov": fov, "up": (Y if up is None else np.asarray(up)).tolist()}
+
+
+
+
+SHOTS = {
+    "whole": look(F * 900 + S * 200 + UP * 700, UP * 300 + S * 120, 104, UP),
+    "news": look(UP * (R + 330) + F * 190 + S * 40, UP * (R + 130) - F * 20, 104, UP),
+    "cloud": look(SHOWER * (R + 120) - S * 230, SHOWER * (R + 210) + S * 40, 104, SHOWER),
+    "rows": look(at(-560, -120, 118), at(-300, 0, 40), 104, axes(-560, -120)[0]),
+    "edge": look(SHOWER * 520 + UP * 330 - F * 170, SHOWER * 560, 104, UP),
+    "far": look(-F * 900 - S * 640 + UP * 420, UP * 260, 104, UP),
+}
+PARTS = {"nucleus": "Hats", "membrane": "Drizzle", "cytoplasm": ("Tomb", "even"), "sky": "Pagodas"}
+FLORA = [
+    {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
+    {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
+    {"species": "SeaHolly", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.26},
+]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Silkmoth", "Charge", 4), ("Swallow", "Space", 4), ("Hare", "Time", 3), ("Beetle", "Mass", 3))]
+HIVES = []

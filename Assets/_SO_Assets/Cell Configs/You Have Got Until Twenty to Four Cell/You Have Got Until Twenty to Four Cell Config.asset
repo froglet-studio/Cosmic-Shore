@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have Got Until Twenty to Four Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have Got Until Twenty to Four
+  Description: A lighthouse being built on a rock that is only there for two hours a day. The rest of the time it is sea. They row out, and they put on one stone, and each one is cut like a piece of a puzzle so that it can't be pulled out again. Then somebody shouts and they pick up the anvil and run. The blacksmith's fire has gone out four times this morning. One of the boats has just come loose, and there are thirty-two of them and two boats.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 53df0877fecdbba20faeae95098c1d34, type: 3}
+  Sky: {fileID: 2100000, guid: 36d2772bd9cf36e341a6f022cc97cbec, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7041eebafd496b4b0b70f5e492d0648e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 47bad336bc83f0996b3207f4faf5ce70, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 16900
+    FrenzyExit: 16300
+    RestlessEnterVolume: 38887200
+    RestlessExitVolume: 38884000
+    FrenzyEnterVolume: 38934600
+    FrenzyExitVolume: 38925000

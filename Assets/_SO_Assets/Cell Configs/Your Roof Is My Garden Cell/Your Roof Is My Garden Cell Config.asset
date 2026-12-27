@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Your Roof Is My Garden Cell Config
+  m_EditorClassIdentifier:
+  CellName: Your Roof Is My Garden
+  Description: An architect had a very good idea with some toy bricks, and nobody stopped him. Every house is the same box, and they are piled up any way at all, sticking out and leaning over, so that everybody's roof is the garden of whoever lives on top. No two are the same way round. You go home along a bridge, up some stairs, round the back of the Tremblays' kitchen and down again. The postman has a map. Go in through the holes in the middle, where the sky comes down, and see if you can find number two hundred and eight.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21d12f6c7affaebe2c123863292d40aa, type: 3}
+  Sky: {fileID: 2100000, guid: 8190c032b8c546c337e6388dad219714, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7d9bd95651da35989de9047b89b986b1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9b34b11540a0c0a61fa2a3cba9953ae2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 61988200
+    RestlessExitVolume: 61985000
+    FrenzyEnterVolume: 62035600
+    FrenzyExitVolume: 62026000

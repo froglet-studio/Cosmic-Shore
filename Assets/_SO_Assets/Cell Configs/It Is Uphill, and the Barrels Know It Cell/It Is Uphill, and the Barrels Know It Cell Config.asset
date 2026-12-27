@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Uphill, and the Barrels Know It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Uphill, and the Barrels Know It
+  Description: Teams from every part of one town, pushing enormous wine barrels up the main street to see who has the biggest bruises. It takes two people to a barrel. It is a mile, and it goes up all the way, and it has bends. If you let go for a moment to wave to your aunt it is coming back, and it weighs as much as a piano, and there are seven others behind you. Everybody hangs their own colours out of the windows and nobody speaks to their neighbour for a week. The winners get a painted cloth. They have not got anywhere to put it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e5b563c3b82bbc563d67458d60f3b0af, type: 3}
+  Sky: {fileID: 2100000, guid: 5a09aaa87577ed8e5a8a2c687049990a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ee82b52b4ae1f5ff78c1b492b77198d3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 718ea2cbca7d59a21bfa31dfa862399d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 75291200
+    RestlessExitVolume: 75288000
+    FrenzyEnterVolume: 75337600
+    FrenzyExitVolume: 75328000

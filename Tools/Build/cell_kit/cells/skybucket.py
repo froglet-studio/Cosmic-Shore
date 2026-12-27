@@ -328,7 +328,7 @@ SHOTS = {
     "hose": look(at(-0.22, -0.78, 640), HUT * (rise(HUT) + 60), 104, HUT),
     "far": look(UP * 620 + S2 * 940 + S1 * 180, UP * 120 + S1 * 60, 104, UP),
 }
-PARTS = {"nucleus": "Peaks", "membrane": "Canopy", "cytoplasm": ("Ash", "streams"), "sky": "Stillwater"}
+PARTS = {"nucleus": "Peaks", "membrane": "Stags", "cytoplasm": ("Kindling", "streams"), "sky": "Tipis"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

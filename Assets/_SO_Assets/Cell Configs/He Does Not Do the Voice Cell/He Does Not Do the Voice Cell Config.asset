@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Does Not Do the Voice Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Does Not Do the Voice
+  Description: Eight of them have hired the suit. You can tell by the zip. They have been told to wait on the chairs and that it will be about ten minutes each. The core is the star on the door. The first one went in and growled, and they said thank you, and the second one growled and fell over. The seventh from the end has not hired anything. He saw it on a card in a window. He has brought a photograph, and a letter from his mother, and he has had a wash. The others have all told him how good it is, and asked him where he got it, and one of them has felt the sleeve. They called him in at twenty past two and he stood in the middle of the floor and did not say anything, and there was a long silence. They have written down that he was a bit stiff. He was the only one who shut the door behind him. He would like to know if there is any soup.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8b593c8318fc9b2df0d73abbcc14b4c8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6312d3dd7e27d1b4a5762b48fcb7c2a5, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a07ced1c42aea830e3cbf0987d3d5cef, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 59d15e62845b810dc0323c6bed1e94f8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 54132200
+    RestlessExitVolume: 54129000
+    FrenzyEnterVolume: 54187600
+    FrenzyExitVolume: 54178000

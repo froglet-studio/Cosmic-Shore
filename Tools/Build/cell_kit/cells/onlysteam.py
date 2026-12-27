@@ -321,7 +321,7 @@ SHOTS = {
     "fish": look(at(math.pi - 0.72, 0.5, 600), at(math.pi - 0.2, 2.2, 520), 104, at(math.pi - 0.5, 1.0)),
     "far": look(S2 * 1080 - UP * 300, UP * 160, 104, UP),
 }
-PARTS = {"nucleus": "Waterwheel", "membrane": "Steam", "cytoplasm": ("Drop", "layers"), "sky": "Cloudtops"}
+PARTS = {"nucleus": "Waterwheel", "membrane": "Steam", "cytoplasm": ("Drop", "layers"), "sky": "Pylons"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

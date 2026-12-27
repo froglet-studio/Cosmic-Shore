@@ -23,3 +23,6 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **Dress from measured numbers** (the cell parts thread). `cell_parts.py covered <key>` says how much of the core the subject hides. A core
   with a name and a face of its own pays only where less than about 45% is covered; deeper in, take a plain one. After a batch is dressed run
   `cell_parts.py twins`, which lists cells wearing the same set. Behind a thick wall a sky with a thing in it is wasted.
+- **A generic wall is a wall nobody chose** (the cell parts thread): ask what would hang on the walls of this place before taking strata or ripples.
+- **One near thing in the sky** (a world, an eclipse) beats a pattern: it gives the pilot a direction and leaves the rest dark for the prisms.
+- **The sky says how big you are.** Grass over your head makes a beetle of you; cloud tops below make you a bird.
