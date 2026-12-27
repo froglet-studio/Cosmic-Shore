@@ -1044,6 +1044,15 @@ from the `--in-game` picture, in two drafts at most):
   Sabine's gull and swallow-tailed kite, both judges right, up to 5 and 5): `rib` outlines for the dark wing and body, a filled `shape` for each
   white patch, in the places a field guide points at. A dark forked tail stays dark but gets BROAD blades with a thicker rib (2.8). Rows of
   small squares down the back read as a spine (Cape petrel, dropped), and there is no grey: a web is always solid.
+- **Do not write such a bird by hand: `python3 Tools/Build/fauna_kit/flyer.py my_bird.py`** (2026-12-27) builds the whole spec, banked and with
+  solid wing edges, from one pattern file: the outline, two wing edges, the light patches. `--example` prints a file to start from. Nineteen birds
+  came out of this recipe in one afternoon, each named by two fresh judges. What decided it:
+  - An OUTLINE nobody else has beats any pattern: pennants on the wings, scissors or ribbons for a tail, a scythe of a wing (all 4 or 5 of 5).
+  - A long bill and a ragged crest settled the pied kingfisher after its breast bands had read as a killdeer.
+  - A big patch on the lower back is taken for a belly seen from below. Keep a rump small, and lay shoulder stripes in a V along the back.
+  - Ducks are the hardest: only a head pattern nobody else has worked (bufflehead). Egyptian goose and king eider were dropped.
+  - When both judges agree on ANOTHER bird the game lacks, that is the bird you drew: check the name and make it that one (Abdim's stork, woodchat
+    shrike, long-tailed sylph, brown booby and Wilson's petrel all came about so).
 - **A bird drawn from above is a sheet of paper from the side: bank it** with `P = K.aloft(a)` in place of `K.polar` (one wing up, the other
   down; both up in a V breaks L6, the body must not have an up). Its dark wing edges are hairlines in the game: `K.stout([...], a, (0.9, 0.6),
   every=2.6)` makes them solid. At (2.6, 1.2) a judge took them for extra limbs and named three of seven; at 0.9 two judges named all six.
