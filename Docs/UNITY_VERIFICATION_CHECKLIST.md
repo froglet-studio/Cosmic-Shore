@@ -44921,3 +44921,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **His Mum Said That He Had Got His Uncle's Ears**: does he read as rather bigger than he was?
 31. **He Had Been Told That It Would Only Stop Her Flying**: can you follow the scarf all the way round?
 32. **He Had Been Brought Up Not to Ask Things**: can you find who should have asked?
+
+## 🔴 Thirty-two more small worlds: giants, tricksters, operas and old epics (2026-12-27, `claude/small-worlds-55`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **It Said Go Round Me and He Went Up Its Nose**: does the head read as a head?
+2. **He Said That There You Are Then It Is a Man**: does it read as a chicken with nothing on?
+3. **He Had Had His Arm Up Like That for a Year**: can you find the oil can?
+4. **He Asked If He Could Do One More Before He Went**: can you find the dolphin?
+5. **It Did Say to Open Them Near a Tap**: does it read as an orange with somebody in it?
+6. **She Got Off Her Wolf and She Gave It One Push**: does it read as a ship?
+7. **He Has Been Meaning to Answer That Since the Summer**: can you find the slipper?
+8. **The Ones in the Hedge Have Had to Hold on to Each Other**: can you see the garters?
+9. **He Had Got So Big That He Put His Head Through the Lid**: does it read as a barrel in the sea?
+10. **He Did Think That Her Hand Was a Bit Cold**: can you find the key in her back?
+11. **He Left the Mule to His Good Friend Him**: does it read as a four-poster bed?
+12. **She Had Said That She Would Cough**: can you find him under the table?
+13. **They Have Moved to Another Building and He Has Not**: does it read as a window onto a wall?
+14. **They Said It Is Not Our Business to Open It**: does it read as an envelope?
+15. **He Shouted Give Me a Bit and They Did**: can you find the man lying down?
+16. **She Had Got Both of Her Girls on the Back**: does it read as a chariot wheel?
+17. **It Had Feathers on It as Big as a Wood**: does it read as a helmet?
+18. **He Thought That It Was a Bit of Fluff and Then It Fired**: can you find the ship?
+19. **He Said Where Are My Forks I Want to See Him**: does it read as an eye held open?
+20. **He Only Opened It to Say So**: does the fox read as a fox?
+21. **He Said That He Could Feel the Wind on His Face**: does it read as a horse from the front?
+22. **He Has Got All of the Shopkeepers on the Second Shelf**: does it read as a jar?
+23. **He Was Told That He Could Have as Much as He Liked**: does the bear read as stuck?
+24. **They Had Been Told Not to Laugh and They Had Laughed**: do both birds read as storks?
+25. **She Had Put Nine Locks on It and Kept Her Hand There**: can you find the locks?
+26. **He Had Built His Nest Across Seven Oak Trees**: does he read as whistling?
+27. **They All Went Over Him and One of Them Had a Cart**: can you find the cart?
+28. **She Said It Was From the Pedal and He Looked at the Bride**: can you find the foot, the lip and the thumb?
+29. **He Let March Have the Stick for a Minute**: can you find March?
+30. **He Asked Him Where He Had Been and He Said in Your Mouth**: does it read as a mouth?
+31. **They Had All Gone Down to See Where the Beer Was**: can you find the axe?
+32. **Everybody Had a Go and It Only Worked for Him**: does it read as a harp?
