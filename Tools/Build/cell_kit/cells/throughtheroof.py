@@ -125,7 +125,7 @@ SHOTS = {
     "above": eye([-420, 900, -520], [40, 0, 0], 106),
     "under": eye([780, -420, -560], [0, -200, 0], 106),
 }
-PARTS = {"nucleus": "Atom", "membrane": "Beads", "cytoplasm": ("Meteors", "streams"), "sky": "Downtown"}
+PARTS = {"nucleus": "Teslacoil", "membrane": "Beads", "cytoplasm": ("Meteors", "streams"), "sky": "Downtown"}
 FLORA = [
     {"species": "Banksia", "element": "Charge", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

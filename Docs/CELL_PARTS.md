@@ -279,6 +279,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Stargazers | an observatory with its telescope out, and the queue | stars, night, eyes, lenses |
 | Trampoline | five people on one trampoline, and a queue with a dog in it | jumping, frogs, nets, springs |
 | Seesaw | an elephant on a seesaw, and every mouse there is | balance, elephants, weight |
+| Dinohall | a long-necked skeleton in a museum, and a school trip | dinosaurs, fossils, bones |
+| Eggtooth | a dinosaur half out of its egg, and the family come to look | eggs, nests, hatching, dinosaurs |
+| Storybook | a pop-up book with a castle in it, and everybody who lives there | fairy tales, castles, wolves, goats |
+| Birdcage | a birdcage with its door open, and one who likes it in there | birds, parrots, letting go |
+| Safarijeep | a safari jeep, everybody looking the wrong way | big animals of the plains, cameras |
+| Greenhouse | a greenhouse full of pots, and its gardeners | flowers, leaves, orchids, rain |
+| Anatomy | a skeleton on a stand, waving, and a class taking notes | the inside of a body, bones, doctors |
+| Teslacoil | a coil throwing sparks, and hair standing on end | electricity, magnets, atoms, lightning |
+| Tophat | a top hat with a rabbit in it, and cards in the air | tricks, impossible things, hats, rabbits |
+| Ark | an ark, and two of everything on the way up | animals, rain, boats, pairs |
+| Lobstercatch | a lobster pot, and a discussion about getting out | claws, the sea floor, harbours |
+| Boiledegg | a boiled egg, and the toast soldiers coming | breakfast, kitchens, eggs, tea |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |

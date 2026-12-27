@@ -17,7 +17,7 @@ SEED = 1334
 NAME = "It Was Not Hungry"
 DESCRIPTION = "It lives in an aquarium in Japan, and it's a woodlouse as big as a shoe. On the second of January it had a mackerel. Then it stopped. They gave it another mackerel, and it went over and put its face on it, and thought, and went away again. They tried it with squid. It did that for five years and forty-three days. People came to see it not eating. Somebody made a hat. It was exactly the same weight at the end, and they never found out why. Down where it comes from there might be one whale in a lifetime, so it may only have been waiting for somebody to ask it properly."
 SUBJECT = "Giant isopod No. 1, Bathynomus, at Toba Aquarium in Japan, which fasted for five years and refused its mackerel."
-PARTS = {"nucleus": "Husk", "membrane": "Rigging", "cytoplasm": ("Bubbles", "even"), "sky": "Portholes"}
+PARTS = {"nucleus": "Lobstercatch", "membrane": "Rigging", "cytoplasm": ("Bubbles", "even"), "sky": "Portholes"}
 ORIGIN = {
     "maker": "living giant isopods and something that has sunk",
     "today": "a creature that can go for years on one meal",

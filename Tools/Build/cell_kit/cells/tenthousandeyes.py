@@ -191,7 +191,7 @@ SHOTS = {
     "ring": eye([480, 150, -560], [-700, 0, 120], 104),
     "up": eye([-430, -520, 380], [120, 260, 0], 104),
 }
-PARTS = {"nucleus": "Atom", "membrane": "Spacestation", "cytoplasm": ("Spark", "layers"), "sky": "Giantrise"}
+PARTS = {"nucleus": "Teslacoil", "membrane": "Spacestation", "cytoplasm": ("Spark", "layers"), "sky": "Giantrise"}
 FLORA = [
     {"species": "Mistletoe", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
 ]
