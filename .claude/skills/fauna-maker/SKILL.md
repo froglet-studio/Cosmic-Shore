@@ -933,3 +933,13 @@ element should look like, how it should feel under a rider, and what the engine 
 
 **Not available yet for any grown creature:** a Codex page. The lab's light running down a limb is the lab's stand-in
 for the game's own lace on the spindle shader; it is not ported and is not meant to be.
+
+**Six drawn solid from the start** (2026-12-27: `gypaetus`, `heteroconger`, `antennarius`, `bipes`, `heterocephalus`, `amphioctopus`; both judges named each one
+from the `--in-game` picture, in two drafts at most):
+- **Fill as you draw, in the same loop**: every part is a closed outline, and one `K.fill` list at the end names them all. A solid first draft shows at
+  once what the shape says; an open one hides a bad outline behind its lines.
+- **A slim body (an eel, an arm, a neck) is one middle line and a list of half widths**: `strip` in `heteroconger`, the arms in `amphioctopus`. Moving the
+  middle line keeps the width right.
+- **A row of necks out of one base is a hydra.** Tall and short by turns, heads no wider than the neck, and a lip round each hole made them eels.
+- **What is carried must be held.** The bone floated behind the vulture and one judge saw a fish; two legs with the feet closed round it, and both were sure.
+- **Long front teeth are rabbit ears** until they are short, touch each other and stand in front of a clear lip. Two, not four.

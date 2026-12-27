@@ -157,7 +157,7 @@ reached, five species released from the Spawn Matrix). Not opened in Unity.
 6. Two players: the host releases a creature that the cell does not list; the guest should see the same one.
 7. Codex > Life: every species is still listed, with its description.
 
-## 🔴 126 creatures with solid bodies (`claude/solid-creatures-109`, 2026-12-27, Garrett) — SIX SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY
+## 🔴 163 creatures with solid bodies (`claude/solid-creatures-109`, 2026-12-27, Garrett) — SIX SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY
 
 A creature's limbs are thinner than a pixel from a normal distance, so open outlines came apart in play. These bodies now have a web between their outlines. No prism moved or changed size. Seen in Amoebius: Bear, Vanessa, Lynx, Goliathus, Portunus, Vanellus (Time forms).
 
@@ -166,6 +166,7 @@ A creature's limbs are thinner than a pixel from a normal distance, so open outl
 3. Fly close along a wing: the web is see-through, and the markings show as brighter areas.
 4. Release about twenty of one of them. Frame time should be close to twenty of a creature that did not change (the webs cover more of the screen than bare limbs did).
 5. Kill one: the body withers as before and the crystal is free to take.
+6. Six new ones, drawn solid from the start: Gypaetus (a vulture with a bone), Heteroconger (garden eels), Antennarius (frogfish), Bipes, Heterocephalus, Amphioctopus. Each is named at a glance, in all four elements.
 
 ## 🔴 Nuclei with working parts (`claude/cell-parts-5`, 2026-12-25, Garrett) — FILMED IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 

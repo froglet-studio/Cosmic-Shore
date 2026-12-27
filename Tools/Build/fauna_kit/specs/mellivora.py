@@ -66,6 +66,10 @@ for k, a in enumerate(K.angles(N)):
     paw = limbs[-4]
     for q in range(3):          # very long front claws
         limbs.append(rib(f"Thorn{k}_{q}", f"Stride{k}_3", [K.along(paw, 0.42 + 0.04 * q)[0], P(80.0 + 1.0 * q, 24.0 - 2.0 * q), P(86.0 + 1.5 * q, 27.0 - 2.5 * q)], (1.4, 0.5), 3.0, normal=out))
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Stride{k}_0", f"Stride{k}_1", f"Stride{k}_2", f"Stride{k}_3",):
+        K.fill(outline, limbs, membranes, prisms)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Ring{k}_0", "Vane{k}", "VaneIn{k}", "Crest{k}", "Peak{k}", "Thorn{k}_0", "Thorn{k}_1", "Thorn{k}_2"]
 FORMS = {

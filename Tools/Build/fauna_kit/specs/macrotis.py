@@ -82,6 +82,8 @@ for k, a in enumerate(K.angles(N)):
     for q in range(6):          # the white brush, a crest of hairs along the end of the tail
         a0 = K.along(up, 0.66 + 0.06 * q)[0]
         limbs.append(rib(f"Bar{k}_{q}", f"Mask{k}", [a0, P(8.0 + 3.0 * q, -62.0 - 3.6 * q)], (0.8, 0.4), 4.0, normal=out, sway=WAG))
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Ring{k}_0", "Turn{k}_0", "TurnIn{k}_0", "Peak{k}_0", "PeakIn{k}_0", "Peak{k}_1", "PeakIn{k}_1"] + [f"Talon{{k}}_{q}_{i}" for q in range(2) for i in range(3)] + [f"Bar{{k}}_{q}" for q in range(6)]
 FORMS = {

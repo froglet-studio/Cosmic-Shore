@@ -72,6 +72,10 @@ for k, a in enumerate(K.angles(N)):
     for q, (r0, f) in enumerate(((62.0, 3.0), (69.0, 5.0))):          # four legs, each a post with a foot
         a0, a1 = (min((K.along(top, v / 120)[0] for v in range(121)), key=lambda p: math.dist(p, P(r0 + d, 0.0))) for d in (-1.8, 1.8))
         limbs.append(rib(f"Paw{k}_{q}", f"Fore{k}", [a0, P(r0 - 1.3 + f, 15.0), P(r0 - 1.3 + f, 30.0), P(r0 + 2.7 + f, 30.0), P(r0 + 1.1 + f, 24.0), P(r0 + 1.1 + f, 12.6), a1], (1.8, 1.8), 7.0, normal=out, sway=WALK))
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Paw{k}_0", f"Paw{k}_1",):
+        K.fill(outline, limbs, membranes, prisms)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Ring{k}_0", "Turn{k}", "Crest{k}", "CrestIn{k}", "Peak{k}_0", "PeakIn{k}_0"]
 FORMS = {

@@ -68,6 +68,8 @@ for k, a in enumerate(K.angles(N)):
         membranes.append(K.web(g0, g1, 4))
         for q, (t, pts) in enumerate(((0.80, ((96.0, 32.0), (84.0, 38.0), (70.0, 36.0), (60.0, 40.0))), (0.52, ((52.0, 26.0), (42.0, 29.0), (30.0, 27.0), (20.0, 33.0))), (0.22, ((20.0, 14.0), (14.0, 22.0), (8.0, 22.0), (7.0, 32.0))))):          # the whips
             limbs.append(rib(f"Whip{k}_{i}_{q}", f"{name}{k}", [K.along(side, t)[0]] + [P(r, c + s * z) for r, z in pts], (1.8, 0.6), 6.0, normal=out, sway=WALK))
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = [f"{w}{{k}}_{i}" for w in ("Ring", "RingIn") for i in range(2)] + ["Bar{k}", "BarIn{k}", "Flank{k}", "FlankIn{k}"]
 FORMS = {

@@ -62,6 +62,8 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Turn{k}_{q}", o["name"], [p0, K.lerp(p0, p1, 0.5), p1], (0.8, 0.8), 7.0, normal=out))
     x = rib(f"Whip{k}", f"Fore{k}", [a0, P(84.0, c + 2.0), P(98.0, c - 6.0), P(112.0, c - 4.0), P(118.0, c + 8.0), P(110.0, c + 16.0)], (3.0, 1.6), 6.0, normal=out, sway=WALK)          # the one tentacle
     limbs.append(x)
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Ring{k}", "RingIn{k}"] + [f"Turn{{k}}_{q}" for q in range(8)]
 FORMS = {

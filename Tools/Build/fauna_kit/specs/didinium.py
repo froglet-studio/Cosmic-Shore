@@ -67,6 +67,8 @@ for k, a in enumerate(K.angles(N)):
         for q, (t, r2, z2) in enumerate(((0.26, 20.0, 37.0), (0.30, 27.0, 39.5), (0.34, 35.0, 39.5), (0.56, 62.0, 38.0), (0.60, 69.0, 35.0), (0.64, 77.0, 31.0))):          # the hairs of the belts, at the sides
             a0 = K.along(side, t)[0]
             limbs.append(rib(f"Quill{k}_{i}_{q}", f"{name}{k}", [a0, K.lerp(a0, P(r2, c + s * z2), 0.5), P(r2, c + s * z2)], (1.0, 0.4), 5.0, normal=out))
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Crest{k}", "CrestIn{k}", "Lobe{k}", "LobeIn{k}"] + [f"Bar{{k}}_{q}" for q in range(2)] + [f"Quill{{k}}_{i}_{q}" for i in range(2) for q in range(6)]
 FORMS = {

@@ -52,10 +52,10 @@ for k, a in enumerate(K.angles(N)):
     limbs += [top, low]
     prisms += K.plates(low, (0.24, 0.32, 0.40, 0.48), (0.5, 1.9, 4.6))
     prisms += K.plates(low, (0.12,), (0.5, 1.9, 4.6))
-    for q, (r0, x0) in enumerate(((13.0, 10.0), (13.0, -10.0), (24.0, 15.0), (24.0, -15.0), (17.0, 22.0), (17.0, -22.0), (34.0, 20.0), (34.0, -20.0))):          # the string of eggs, wound about his legs
+    for q, (r0, x0) in enumerate(((13.0, 11.0), (13.0, -11.0), (28.0, 16.0), (28.0, -16.0), (18.0, 25.0), (18.0, -25.0))):          # the string of eggs, wound about his legs
         side, name = (top, "Fore") if x0 > 0 else (low, "Hind")
         a0 = min((K.along(side, i / 80)[0] for i in range(1, 40)), key=lambda p: math.dist(p, P(r0, c + x0)))
-        limbs.append(rib(f"Seed{k}_{q}", f"{name}{k}", [a0] + [P(r0 + 5.4 * math.cos(x), c + x0 + 5.4 * math.sin(x)) for x in [math.copysign(1.0, -x0) * math.pi / 2 + math.pi * 2 * j / 8 for j in range(9)]], (1.5, 1.5), 7.0, normal=out))
+        limbs.append(rib(f"Seed{k}_{q}", f"{name}{k}", [a0] + [P(r0 + 6.4 * math.cos(x), c + x0 + 6.4 * math.sin(x)) for x in [math.copysign(1.0, -x0) * math.pi / 2 + math.pi * 2 * j / 8 for j in range(9)]], (1.5, 1.5), 7.0, normal=out))
     for i, (side, name, s) in enumerate(((top, "Fore", 1.0), (low, "Hind", -1.0))):
         limbs.append(rib(f"Ring{k}_{i}", f"{name}{k}", [K.along(side, 0.90)[0], P(99.0, c + s * 13.0), P(94.0, c + s * 8.0), P(89.0, c + s * 13.0), P(94.0, c + s * 17.0), P(99.0, c + s * 13.0)], (2.4, 2.4), 4.0, normal=out))          # a bulging eye
         x = rib(f"Stride{k}_{i}_0", f"{name}{k}", [K.along(side, 0.36)[0], P(60.0, c + s * 33.0), P(46.0, c + s * 38.0), P(28.0, c + s * 32.0)], (3.0, 2.2), 6.0, normal=out, sway=WALK)          # a folded hind leg
@@ -64,10 +64,14 @@ for k, a in enumerate(K.angles(N)):
         limbs += [x, y, z]
         membranes.append(K.web(x, y, 2))
         for q, (leg, r2, z2, d) in enumerate(((x, 28.0, 32.0, -1.0), (z, 98.0, 27.0, 1.0))):
-            for j in range(3):
-                limbs.append(rib(f"Talon{k}_{i}_{q}_{j}", f"Stride{k}_{i}_{q}", [K.along(leg, 1.0)[0], P(r2 + d * (5.0 + j), c + s * (z2 + 5.0 - 4.0 * j))], (1.0, 0.8), 5.0, normal=out))
+            for j in range(2):
+                limbs.append(rib(f"Talon{k}_{i}_{q}_{j}", f"Stride{k}_{i}_{q}", [K.along(leg, 1.0)[0], P(r2 + d * (5.0 + j), c + s * (z2 + 5.0 - 7.0 * j))], (1.0, 0.8), 5.0, normal=out))
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in [f"Seed{k}_{q}" for q in range(6)]:
+        K.fill(outline, limbs, membranes, prisms, across=2, every=9.0)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=4.0))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
-SKIN = ["Ring{k}_0", "Ring{k}_1"] + [f"Seed{{k}}_{q}" for q in range(8)] + [f"Talon{{k}}_{i}_{q}_{j}" for i in range(2) for q in range(2) for j in range(3)]
+SKIN = ["Ring{k}_0", "Ring{k}_1"] + [f"Seed{{k}}_{q}" for q in range(6)] + [f"Talon{{k}}_{i}_{q}_{j}" for i in range(2) for q in range(2) for j in range(2)]
 FORMS = {
     "Time": K.form(limbs, N, "walks to the pond.", grow=[("stream", "Stride{k}_0_1", 0.5, (0.5, 0.0, -1.0), 5.0)]),
     "Charge": K.form(limbs, N, "dips them.", grow=[("blade", "Stride{k}_1_1", 0.5, (1.0, 0.0, -0.3), 5.0)], thorns=["Stride{k}_0_1"], bare=SKIN),

@@ -62,6 +62,8 @@ for k, a in enumerate(K.angles(N)):
     disc(6, 59.0, -4.0, 8.5, 6.0, f"Hind{k}")          # the nucleus
     disc(7, 91.0, 4.5, 4.2, 3.0, f"Fore{k}")          # the red spot
     limbs.append(rib(f"Whip{k}", f"Hind{k}", [K.along(low, 0.985)[0], P(112.0, c - 4.0), P(120.0, c + 6.0), P(130.0, c + 2.0), P(138.0, c - 8.0), P(146.0, c - 4.0)], (2.0, 0.6), 6.0, normal=out, sway=WALK))          # the one whip
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = [f"{w}{{k}}_{n}" for w in ("Lobe", "LobeIn") for n in range(8)]
 FORMS = {
