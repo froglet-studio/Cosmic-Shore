@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They All Had One Hand on Their Heart and It Was Hot Cell Config
+  m_EditorClassIdentifier:
+  CellName: They All Had One Hand on Their Heart and It Was Hot
+  Description: He had five palaces, one for each of the things that you can do, and he had done all of them. And he had a tower with eleven thousand stairs. And somebody came with some swords, and they had writing on, and it was different every day. And they said that he could have everything. They said that there was a place under the ground, and it had got all of the treasure in it. And he only had to do some very bad things first. And he did them. And there was a rock, and it opened, and there were stairs, and they were marble, and there were candles all down them. And they went down, and they went faster and faster, and it was more like falling. And it was the biggest room that there was. And it was so big that you could not see the other side. And it was full of people. And they were all walking about, and nobody was talking to anybody, and they had all got their right hand on their heart. And he asked one of them why. And he did not say. He just opened his coat. And you could see right in, like through a window. And it was on fire. And he thought, well, that is them. And he had three days to have a look round. And he put his hand on his chest, just to see. And it was a bit warm.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 77674c4a4dd31a21fd3b41119e64581b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 386f0b31224988a25262d670cb478091, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bfe7e80e5f41b0fdd50ac08310a6d908, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9e3d4c71e581f8822a5c0d67ab15ce1a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 39184200
+    RestlessExitVolume: 39181000
+    FrenzyEnterVolume: 39230600
+    FrenzyExitVolume: 39221000
