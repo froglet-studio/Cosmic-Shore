@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Like It Next to the Trolleys Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Like It Next to the Trolleys
+  Description: There's a wood. It's just over there, it's got oaks in, it's been there since the Normans. And there's a tree outside the supermarket about as thick as your arm, with a bit of wire round it, between the trolleys and the disabled bays. And at four o'clock in December they start coming in. They come in one at a time, bouncing, and they land on the roof of somebody's car and run about on it, and then they all go up at once and they're in the tree. There's five hundred. It looks as if it's got its leaves back. It's two degrees warmer, it's the lights, and it's the bakery. And an owl won't come here, it doesn't like the tannoy. There's a woman with her bags who's been standing there for ten minutes. She's stopped looking for her keys. They've all gone quiet. And then one of them moves up a bit and they have to start again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9bdb7af062ba719a7ef16167bfd8028a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2dddcda582f0b83f455a9be9da0a10e2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 16500
+    FrenzyExit: 15900
+    RestlessEnterVolume: 16327200
+    RestlessExitVolume: 16324000
+    FrenzyEnterVolume: 16375600
+    FrenzyExitVolume: 16366000
