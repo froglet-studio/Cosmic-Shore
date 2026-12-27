@@ -16,7 +16,7 @@ KEY = "greyparrot"
 SEED = 1302
 NAME = "What Is Different, It Said, Colour"
 DESCRIPTION = "She got him in a pet shop, and she asked the man to pick, so nobody could say that she'd got a clever one. She'd hold up two things and say what's the same, and he said shape. What's different. Colour. If he got bored he gave her all of the wrong ones, one after another, and that takes some doing. He asked what colour he was himself, and they told him, and he only had to be told six times. At night she put him in his cage and he always said the same thing. You be good, see you tomorrow."
-PARTS = {"nucleus": "Birdcage", "membrane": "Birdcages", "cytoplasm": ("Tropics", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Birdcage", "membrane": "Birdcages", "cytoplasm": ("Tropical", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living parrot at a table with somebody it likes",
     "today": "a creature that answers back",

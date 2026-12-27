@@ -857,6 +857,26 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Bedtime | stars and new moons | Star, one in 4 a Crescent |
 | Tether | stars and somebody in a space suit | Star, one in 4 an Astronaut |
 | Broomcupboard | ash and broomsticks | Ash, one in 4 a Broomstick |
+| Catflap | feathers and cats | Feather, one in 4 a Cat |
+| Walkies | leaves and dachshunds | Leaf, one in 4 a Dachshund |
+| Trunkcall | dust and elephants | Grain, one in 4 a Elephant |
+| Longago | spores and dinosaurs | Spore, one in 4 a Dinosaur |
+| Gallop | leaves and horses | Leaf, one in 4 a Horse |
+| Swanlake | feathers and swans | Feather, one in 4 a Swan |
+| Saltlake | salt and flamingos | Salt, one in 4 a Flamingo |
+| Seabreeze | thistledown and paper windmills | Pappus, one in 4 a Pinwheel |
+| Teahouse | petals and fans | Petal, one in 4 a Fan |
+| Regattaday | bubbles and dinghies | Bubbles, one in 4 a Dinghy |
+| Airshow | smoke and biplanes | Ash, one in 4 a Biplane |
+| Overthehills | thistledown and hot air balloons | Pappus, one in 4 a Airballoon |
+| Takeaway | salt and slices of pizza | Salt, one in 4 a Pizzaslice |
+| Bakersdozen | salt and pretzels | Salt, one in 3 a Pretzel |
+| Tropical | drops and pineapples | Drop, one in 4 a Pineapple |
+| Matchpoint | shuttlecocks and rackets | Shuttlecock, one in 3 a Racket |
+| Prizegiving | confetti and cups | Confetti, one in 4 a Trophy |
+| Washday | bubbles and T-shirts | Bubbles, one in 4 a Teeshirt |
+| Lockandkey | keys and padlocks | Key, one in 2 a Padlock |
+| Campfire | sparks and guitars | Spark, one in 4 a Guitar |
 
 | Sky | What it is | Good for |
 |---|---|---|
@@ -1172,6 +1192,9 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
   motes, they were dressed in one sitting with four twins left to fix: the table shows a repeat that a cell at a time hides.
 - **Look for the weather everybody wears.** On 2026-12-27 eight plain motes (Snowflake, Drop, Feather, Petal, Ash, Leaf, Splinter, Grain) drifted in 1,095 cells. Keep the plain mote as the
   weather and pair it with the one thing the cell's story has in it: a boat yard's drops carry anchors, a stone forest's sand carries ammonites. The pair costs one draw call.
+- **A mote is a silhouette, and it shows its side.** One outline of about twenty points, cut out and stood up (`side`, `flat` and `clipped` in `parts/sundries.py`, 4 n - 4 triangles for n points),
+  says elephant sooner than a body built of boxes at the same cost. A mote faces the crystal and so does the pilot, so an animal left alone shows its tail: `abeam` turns it to show its side, and
+  `facing` hangs a flat thing up like a sign. 2026-12-27.
 - **A flat mote leans.** A mote faces the crystal with its top up, so a flat one hangs level and a pilot flying level sees its edge: petals, coins and stars all read as
   the same dash. `FLAT` (50 degrees) and `WINGED` (30) in `parts/shards.py` lean them over; add a new flat drawing to one of them. Found on 2026-12-27 by cropping pictures from the game.
 - **A mote is a speck from more than a few hundred units off (judged by eye in pictures from the game).** Named shapes (swallows, paper cranes, kites: `parts/flotsam.py`) read as themselves only near by, and from its side: the ones straight ahead show the pilot their narrow end. So the common mote sets the
