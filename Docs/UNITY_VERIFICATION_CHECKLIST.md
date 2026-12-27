@@ -4910,6 +4910,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 SameAgain, RedTide, VenusRose (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. SameAgain: the crystal floats just in front of the filled heart; the three contour rings stand toward you, so you fly down into it
+2. RedTide: three separate cells, each held by its own thread; the crystal is between them
+3. VenusRose: one line that winds round eight times and crosses itself without touching; the crystal is in the middle
+
 ## 🔴 HalfFlower, FourRooms, SkinDeep (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
