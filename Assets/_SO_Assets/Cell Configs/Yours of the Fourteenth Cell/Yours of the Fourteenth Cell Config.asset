@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Yours of the Fourteenth Cell Config
+  m_EditorClassIdentifier:
+  CellName: Yours of the Fourteenth
+  Description: The core is the postmaster's shell. He has had it done out in brass. There is a letter on the counter that is marked urgent, and it is in reply to one of the fourteenth, and nobody can say of what. All of the letters here are answers. No one is left who remembers the questions. Most of them say yes. The tortoise has come in to ask if there is anything for him, and he has said that there is no hurry. The postman has got his cap on and he is ready to go, and he has been ready to go since the spring. There is a faster service. It costs double, and it is a different snail. Every so often somebody opens one that was posted to his grandfather, and it says that they would love to come, and he goes and puts the kettle on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e69db768d1177cbf9530716b71300f70, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c36245d65bdf16493271a980e1cc6781, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c4471aaddcf53daeb70e1f14c6e22720, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 79776200
+    RestlessExitVolume: 79773000
+    FrenzyEnterVolume: 79830600
+    FrenzyExitVolume: 79821000

@@ -65,6 +65,198 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Nineteen more caves, from She Would Like Hers Back, Please to Pieces of String Too Short to Use (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **She Would Like Hers Back, Please**: what has been lost here, and what is kept in the cages and jars?
+2. **They Have Not Hit Any Orange Since 1911**: what do they dig up here?
+3. **Nobody Will Go to the Cat's Window**: what is in the vault, and which window has nobody at it?
+4. **Monday Is Made from What Is Left Over**: what day are they making, and what is it made of?
+5. **Please Put the Lid Back on Wet Dog**: what is stored in the jars?
+6. **Mothers Get the Ends**: what is being handed out, and who gets the ends?
+7. **He Did Say Left at the Church**: where have all these people come from?
+8. **It Has Come On Lovely Since Easter**: what are they growing or making here?
+9. **The Dog One Has Been Out Too Many Times**: what is for sale?
+10. **That One Has Kept Since 1641**: what is laid down in the cellar?
+11. **They Have Told the Horse That It Might Be a Boat**: who is waiting, and what has not been made up yet?
+12. **By the Third Floor It Is About a Vicar**: what is in the tank, and how does it get out?
+13. **Somebody Has Got Juggling Again**: what are they queueing for?
+14. **It Will Come Back to You on the Stairs**: why is everybody standing still?
+15. **You Must Not Look Straight at It**: when would you see all this?
+16. **It Was Here a Minute Ago**: what is on the head, and who has the scissors?
+17. **Would the Last One Out of Tuesday Turn It Off**: what is being taken down?
+18. **He Can See Your Feet**: what has just rung, and where is everybody?
+19. **Pieces of String Too Short to Use**: what is the ball made of?
+
+### 🔴 Twenty more caves, from It Is the Humidity to The First Thing Is Not to Struggle (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **It Is the Humidity**: who is staying here for the summer, and how are they coping?
+2. **He Can Have the Small Hill Until Wednesday**: what is this a store of, and what is the round thing on the hook?
+3. **It Has Been Dear Aunt for an Hour**: what has been spilt or stored, and what is not getting written?
+4. **It Does That About Four in the Morning**: what turns here, and who is looking after it?
+5. **It Will Not Stand Still for the Tail**: what is being groomed, and which end is giving trouble?
+6. **Whatever You Do, Do Not Put It Down**: what do they keep on the shelves?
+7. **They Look So Thin Afterwards**: what is being sheared?
+8. **Mind You Do Not Wake the Tenor**: what are the big shapes, and are they awake?
+9. **It Has Had a Bus**: what lives in the kennel?
+10. **Two Pounds of It for a Couple in Leeds**: what is being cut, and what is the big round piece?
+11. **It Is Only the Coats**: what is standing in the hall, and is it somebody?
+12. **Everybody Knows About the Seventh**: what is on the big trolley, and what is about to happen to it?
+13. **Somebody Has Pulled the Bucket Too Hard**: what has come up into the middle of the well?
+14. **They Have Run Out of Flying**: what is in the parcels, and what is looking out of the open one?
+15. **We Do Not Discuss the One in the Corner**: what is made here, and what is under the sheet?
+16. **It Is Mostly Jam at This Depth**: what is the mine in, and what is coming through the wall?
+17. **It Has Dreamt That It Is a Boat**: what is in the tunnel, and what is it tied to?
+18. **So Far It Can Do Left**: where does the river go, and what does it have to go round?
+19. **Somebody Has Left It on Sideways**: which way is down for each of the offices?
+20. **The First Thing Is Not to Struggle**: what is the ceiling, and who is just arriving?
+
+### 🔴 Twenty-one more caves, from There Is Nothing Up There to It Is Only Trying Them On (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **There Is Nothing Up There**: which way up is it, and who is up there?
+2. **She Is a Very Good Listener**: who is talking, and is she listening?
+3. **You Tune It by Moving the Lake**: are they strings, and what tunes them?
+4. **Bring Your Own Bucket**: what has everybody brought, and why?
+5. **It Was Only a Hill When They Started**: what was it before it was this?
+6. **It Has Been a Quarter to Nine for Years**: what has stopped, and who is still waiting?
+7. **She Has Dropped a Stitch Where the Pub Was**: what is she knitting, and what is missing from it?
+8. **That Was the Good Spoon**: which way does the town hang, and what fell?
+9. **He Is Waiting for Page Two**: where does he have to go for the next page?
+10. **The One in the Wall Got There First**: what is the mine for, and who is in the wall?
+11. **They Are Putting It Back In at the Top**: what is it, and what are they putting back?
+12. **One of Them Will Have to Eat Something**: what do the two baskets do, and why has it stopped?
+13. **They Were Going to Put It Back**: where did the sea go?
+14. **It Comes In Lumps, to Start With**: what are the mills grinding?
+15. **It Has to Be Back Up by the First**: what is in the dock, and what is being done to it?
+16. **Every Way Was Down**: does every flight of stairs go down, and has each its own way up?
+17. **It Will Be Down by Thursday**: is the water hanging still, and can you find the boat?
+18. **That One Would Go Through a Greenhouse**: how was the big one made, and what is under the hatch?
+19. **There Is One More Than There Was**: what is the ledge going round, and which child is the extra one?
+20. **Nobody Likes to Be the One Who Wakes Summer**: which season is which, and who is asleep?
+21. **It Is Only Trying Them On**: what is wearing the hat, and where did the others come from?
+
+### 🔴 Twenty-five more caves, from He Pays by the Week to Who Put This In (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **He Pays by the Week**: who has taken the room, and who has come about it?
+2. **Would You Use It in a Sentence**: who is asking the small one to spell?
+3. **They Have Moved the Balloons**: why have they been moved?
+4. **Yours of the Fourteenth**: what are the letters about?
+5. **He Has Been Asked Not to Wag**: what shop is he in?
+6. **She Has Looked Everywhere but Up**: what has she lost, and where is it?
+7. **She Has Got the Map the Right Way Up**: who is leading, and does it look like the right way?
+8. **He Has Been Told to Look Fierce**: what is he for?
+9. **Neither of Them Has Blinked**: who is going to win?
+10. **He Was Fine Until Somebody Asked**: what has he got on his feet?
+11. **They Have Both Come as Each Other**: which one is the cat?
+12. **He Was Only Asked to Hold It for a Minute**: what is he holding up?
+13. **It Went In at the Top and Did Not Come Out**: what is the branching thing, and what made it?
+14. **He Is Quite Happy Where He Is, Thank You**: what is he afraid of?
+15. **Everybody Up the Other Side**: what is about to happen to the iceberg?
+16. **Four Hats and a Cat**: which way up is the boat, and can you see its ribs?
+17. **There Are Three Pairs of Boots in the Window**: what has come down on whom?
+18. **It Takes Nine Hens**: what are the hens winding up, and what is wrong with the cockerel?
+19. **It Has to Be Folded Before Six**: what are the two owls folding?
+20. **Would Everybody Please Not Cough**: what is everybody waiting for, and which way up are they in the drop?
+21. **He Has Come In for Half a Pound Off**: what is the shop selling, and where is the stock?
+22. **He Has Had a Letter About It**: who is the doctor?
+23. **Nobody Had Mentioned a Kitchen**: are the two plans the same way up?
+24. **Nobody Is to Let Go**: what do the posts think they are doing?
+25. **Who Put This In**: what is wrong with the cloud, and who is in the bucket?
+
+### 🔴 Twenty-four more caves, from He Is Only Little and He Is Doing His Best to He Is Early and Nobody Is Ready (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **He Is Only Little and He Is Doing His Best**: what is the core, and is anybody getting wet?
+2. **Please Do Not Look at His Hands**: how many things is the bear keeping in the air?
+3. **You Do Hear About Mice**: what has he eaten?
+4. **None of Them Is Allowed to Move**: who has come up in the middle of the parade?
+5. **There Will Be a Ring Round It Afterwards**: what is the man in the boat doing with his hat?
+6. **He Thinks That It Is Shy**: who is in love, and with what?
+7. **He Was Told There Would Be a Ceiling**: whose head is it, and what is hanging from his ear?
+8. **It Was the Only One in His Size**: who is trying on the hat?
+9. **They Have Sent Him Somewhere Warm**: what is on his head, and what has the man round his neck?
+10. **Nobody Has Ever Asked Him for Pepper**: who is doing the toast?
+11. **He Would Like It to Look As If He Had Not Bothered**: what has he got in his mane?
+12. **He Is Worried About the One in the Red Hat**: who is looking at whom?
+13. **They Are All to His Mother**: how many letters can you count?
+14. **They Have Got a Village in It**: who has come out of the coat?
+15. **They Both Say That They Saw It First**: whose two flags are on the island, and what is it really?
+16. **She Is Keeping One Foot on the Floor**: what is she being weighed for, and why does the needle say so little?
+17. **The Barn Is Now Boarding at Gate Four**: which way up are you, and where is the first flight going?
+18. **Do Not Knock Before April**: what is outside the doors?
+19. **It Has Got to Be Up There by Four**: who is in the bubble?
+20. **You Have to Breathe on It First**: which half has been done, and where is the small star?
+21. **It Has Got Her Father's Chin**: what is she really sitting on?
+22. **This May Take Ten Thousand Years**: who is waiting behind him?
+23. **This Is Where the Other One Goes**: what is the sock doing here?
+24. **He Is Early and Nobody Is Ready**: which one is the reflection?
+
+### 🔴 Twenty-four more caves, from Not Known at This Address to He Does the Snoring for the Whole Street (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **Not Known at This Address**: what is purring?
+2. **The Cat Comes on Fridays**: what are they dancing on?
+3. **That Is Not One of Ours**: whose egg is it?
+4. **They Have the Night Off**: who is cheating?
+5. **They Come On When You Clap**: what is hanging from the arms of the chandelier?
+6. **Second Violins, That Was a Leaf**: what is the drum made of?
+7. **It Is His First Day as a Mountain**: can you see his father?
+8. **He Gives Them Until Ten Past**: what is being taken off the moon?
+9. **It Is Mostly String Now**: what is caught in the wind?
+10. **The Bells Will Be Along on Thursday**: who is the groom?
+11. **Never Mind, It Is Rather Nice**: what is on her forehead?
+12. **From the Top, and Lighter on the Roofs**: what is the conductor?
+13. **Move Right Down Inside, Please**: where are you?
+14. **They Are Expecting a Dog**: who lives on top of the cat?
+15. **It Is Always the Pilot Light**: what are you looking into?
+16. **He Has Never Once Put It Down**: what is on his arm?
+17. **They Share a Peg**: who is on the right?
+18. **Nobody Is to Hoover Behind the Piano**: what are the two in front made of?
+19. **It Was Only Supposed to Be the One Pond**: what has been left on?
+20. **Grandfather Has the Helmet, Because of the View**: who is in the helmet?
+21. **It Goes Off at Ten to Seven**: what time is it, and can you see the head of the heron?
+22. **They Think That It Is the Weather That Changes**: what is on her back?
+23. **If He Hatches Now It Does Not Count**: who is in the egg?
+24. **He Does the Snoring for the Whole Street**: what is on the quilt?
+
+### 🔴 Twenty-four more caves, from They Would Like to See It in Water to It Only Rings When Nobody Is Near (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **They Would Like to See It in Water**: which one has the bucket?
+2. **He Has Never Hit Anybody**: what has he stopped for?
+3. **She Has Papered Over the Cat**: can you find the cat?
+4. **Whoever Gets There Second Pays**: who took the cream slice?
+5. **One of Them Is Holding His Breath**: which one is holding his breath?
+6. **She Has Kissed Eleven of Them So Far**: which of them is the toad?
+7. **The One on the End Is a Walrus**: which of them is she looking at?
+8. **I Would Not Hear of It**: who has brought a piano?
+9. **Half a Pound of the Fluffy Sort**: what is in the jar?
+10. **They Have Let Her Do the Dangerous Bit**: who cannot look?
+11. **The Other Half Is in the Kitchen**: which end gets the carrot?
+12. **They Rise at Four**: who has pulled the cloth back over his head?
+13. **He Only Wants the Left One**: what do the two captains not know?
+14. **It Is Their Tea Break**: who is leading the charge?
+15. **She Has Got a Cold**: is she really still ill?
+16. **He Eats the Stock**: who else has come about the job?
+17. **One of Them Has Just Sneezed**: which one is breathing?
+18. **The End Is at Half Past Four**: what does the lady in the middle do about it?
+19. **The Small One Does All the Talking**: whose hand is in whose jacket?
+20. **He Lives in the Eleven**: which number is missing, and who has left the door open?
+21. **He Is Not Allowed In the Big Tank Any More**: what does the note on the bowl say, and which fish in the big tank is Kevin?
+22. **It Has Been in There a While**: what is the core, and what is coming in at the top?
+23. **He Did Not Know That He Would Melt**: can you see that he is a snowman, and that he is running?
+24. **It Only Rings When Nobody Is Near**: can you read the sign from the gate, and find the two red tail lights?
+
 ### 🔴 Twenty-four more caves, from You Can Tell Who Is Cheating to Somebody Has Fallen Asleep on the Low Note (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and

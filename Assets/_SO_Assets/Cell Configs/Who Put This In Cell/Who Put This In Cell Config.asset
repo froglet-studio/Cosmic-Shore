@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Who Put This In Cell Config
+  m_EditorClassIdentifier:
+  CellName: Who Put This In
+  Description: The core is a cloud, and it has got a leak. It has been dripping since the weekend. It is very embarrassed, and it has gone pink. It said that it would sort itself out. The village underneath has rung up twice. So the plumber has come, up the ladder, with his bag. He has had a look. He has sucked his teeth. He has said, dear oh dear, who put this in. It was the sea who put it in, but the cloud does not like to say. He can do it by Thursday, but he will have to send away for the part. There is a frog in the bucket, and he has got a duck with him. He says that he is not in any hurry. He has asked if they could leave it on a bit longer, and whether there is a warm one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2de6b479e2e817b244293fd4170bd5b, type: 3}
+  Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2ef7bb554bc07cd8ebef19c12002b489, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dbbd7615179029cc6eb4b976611d26bb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 89253200
+    RestlessExitVolume: 89250000
+    FrenzyEnterVolume: 89305600
+    FrenzyExitVolume: 89296000
