@@ -44101,3 +44101,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **He Would Like Somebody to Hang Everybody**: does he read as holding on to it?
 31. **She Said That They Were in the Dance**: can you count the spiders?
 32. **She Said That His Chin Was Like a Beak**: can you see his chin?
+
+## 🔴 Thirty-two more small worlds: fables, plays, ballets and true stories (2026-12-27, `claude/small-worlds-54`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Said That There Must Be One Somewhere**: does it read as an onion being peeled?
+2. **He Said That It Could Go Slower Than That**: can you see the ropes on it?
+3. **He Made a Hook Out of the Torch**: does it read as a raft?
+4. **It Was Butch Who Went Under the Fence**: can you find both pigs?
+5. **He Had Not Blown That Far Since He Was Young**: can you find the candle?
+6. **He Did Not Even Take His Feet Down**: can you find his feet?
+7. **He Was the Last One in the Basket**: does the pigeon read as a pigeon?
+8. **He Was Going to Be Late as Well**: does it read as a beetle on its back?
+9. **He Had His Own Front Door and a Man to Answer It**: does the head read as a horse?
+10. **He Said That It Was Not His Fault That She Was Pretty**: can you tell which of the two horses is Loki?
+11. **He Wore It Round His Neck Like a Collar**: does it read as wearing the millstone?
+12. **They Asked for Two Thousand and Then for Fifteen Hundred**: can you find both kidnappers?
+13. **He Was Not to Comb His Hair for Seven Years**: does he read as a man in a skin?
+14. **She Asked Him Whether It Went Over or Under the Heel**: does it read as a shadow being sewn on?
+15. **She Said the Same as You Like Meat Likes Salt**: does it read as somebody in a hood?
+16. **They Said That He Must Not Move Any of His Arms**: does it read as a man in an armchair?
+17. **It Said Hiss When He Went In**: does he read as too big for it?
+18. **He Asked It What Its Name Was and That Was a Mistake**: can you find the raven?
+19. **She Was Not Allowed to Give Him a Clue**: can you find the picture?
+20. **He Said to Tell Him When to Stop**: does the frog read as about to burst?
+21. **It Was All Right Until He Said Something**: can you tell that it is not a lion?
+22. **The Next One Has Got to Be a Bit Smaller**: can you find the crow?
+23. **She Had Only Meant to Shake Her Head at Him**: does it read as milk going everywhere?
+24. **The Bed Had Been Screwed to the Floor**: does it read as a snake?
+25. **He Said That He Was Sorry She Was Not Hungry**: can you see that the fox cannot get in?
+26. **It Says Exit and Then It Says What Is After Him**: can you find the bear?
+27. **She Asked If It Could Be Something Difficult**: does it read as a fire?
+28. **He Said It Had Been Three Weeks at the Most**: does the horse read as a horse?
+29. **My Uncle Got the News on a Thursday and Lost by Tea**: do the boots read as boots?
+30. **His Mum Said That He Had Got His Uncle's Ears**: does he read as rather bigger than he was?
+31. **He Had Been Told That It Would Only Stop Her Flying**: can you follow the scarf all the way round?
+32. **He Had Been Brought Up Not to Ask Things**: can you find who should have asked?

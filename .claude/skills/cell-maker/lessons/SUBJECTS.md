@@ -81,3 +81,4 @@ Most cells need three or four rounds. Show the person the pictures, not a descri
   put up in rolls like wallpaper (`runoutofstars`). They also draw better, because the whole globe can be the thing: the core ball is the moon, the sky is what is being built.
 - **Give a landscape one plain human trouble.** A mountain that is in the way of the view (`abittotheleft`), a sea that has been asked to wait until four (`onlyuntilfouroclock`). One great simple shape does it,
   and one or two small people beside it are being nice about it. The trouble says what to draw, and the size of the people says how big the shape is.
+- **One line to `near` is a sieve, not an answer.** Birnam Wood and Hannibal's elephants came back free on one line and were doubles once the whole story was in. Run the finished text again before the first prism is drawn.

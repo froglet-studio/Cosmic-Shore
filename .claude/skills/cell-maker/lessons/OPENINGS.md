@@ -88,3 +88,5 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   Two walls of sea with a road at the bottom (`onlyuntilfouroclock`), a street with a rainbow hung over rails (`hangthemupbycolour`), a street of umbrellas (`noteventheshopkeepers`).
   Draw the sheet from one side view: eight or nine (distance, height) points joined by a smooth curve, swept across. Its underside is what the pilot sees, so put the patches and the lamps there.
 - **A real hall is seen down its length and a tower from the floor, straight up** (`fourmilesofbeds`, `sixtyfeetofsilk`, `seventeenthfloorweather`). From one corner either is only a box.
+- **A coil, a pail or a jar round the core needs its front left empty** (`hegaveittwotapsandawhistle`, `shehadgotasfarasthedress`). Take the passage from one loop to the next behind the core, and turn the mouth of the pail to the camera.
+- **A window that is nowhere to be seen is at the back.** A hollow laid in rows along X has its third axis along -Z, so the front is the plus side of it. Look from behind before moving anything else.
