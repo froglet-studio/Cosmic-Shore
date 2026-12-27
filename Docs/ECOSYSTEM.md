@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Went Under the Church, Do Not Anybody Breathe On It, Do Not Sit It by the Fire, I Did Not See You There, And Hold It, and Breathe, Mind, Some of Them Are Sharp** (2026-12-25), six cells:
+
+- **It Went Under the Church**: The village has seen a mouse. All of the houses are up on chairs with their steps held up. The church is on a table. It went under there, says the post office, pointing with its flag. The mouse is having its lunch and does not know what all the noise is about.
+- **Do Not Anybody Breathe On It**: The desert has found a drop of water. It is the only one it has ever had. All of the dunes have come from miles away and are standing round it on tiptoe. The oldest has got a hand cupped round it. Do not anybody breathe on it, it says. A camel has gone very quiet at the back.
+- **Do Not Sit It by the Fire**: An iceberg has come to stay for the week. They have given it the good chair. It said that it was not a bit warm and it is up to its ankles already. There are forty buckets. The penguin has gone up to lie in the bath. Only the top of it takes tea, and the rest is in the cellar.
+- **I Did Not See You There**: A hill came along in the night with sore feet and sat down on a town. It did not see it there. There are chimneys sticking out on both sides, and a steeple that made it jump. Everybody has come up through the attic. It has gone red and it does not know if it would be worse to get up.
+- **And Hold It, and Breathe**: Nine bridges are at their keep fit. They are all in a row, touching their toes over nothing at all. And hold it, says the lady, and breathe. The old stone one at the back can only get down as far as its knees. Something went ping in the suspension one.
+- **Mind, Some of Them Are Sharp**: This is where the old moons go. There is a new one every month and they have to put the last one somewhere. They are stacked up like plates, the big round ones at the bottom, and all the thin ones are in the shed because they are sharp. A man comes round for them. He makes stars.
+
 **There Is a Man With a Board, Do Not Tell It the One About the Vicar, Two Hours, It Says, Quite Clearly, It Is Only Stopping Till Morning, It Will Not Put Its Face In, Mirror, Signal, Then Thunder** (2026-12-25), six cells:
 
 - **There Is a Man With a Board**: They have dug up the Milky Way to look for a leak. It is down to one lane. There is a man with a board that says stop on one side, and eleven hundred comets waiting behind him with their engines on. He goes for his tea at four. The hole goes down a long way and you can see tomorrow in it.

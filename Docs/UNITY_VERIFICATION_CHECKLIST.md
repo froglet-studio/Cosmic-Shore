@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Went Under the Church, Do Not Anybody Breathe On It, Do Not Sit It by the Fire, I Did Not See You There, And Hold It, and Breathe, Mind, Some of Them Are Sharp (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Went Under the Church, Do Not Anybody Breathe On It, Do Not Sit It by the Fire, I Did Not See You There, And Hold It, and Breathe, Mind, Some of Them Are Sharp". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Went Under the Church**: Fly in between the legs of the chairs, under the table, and round the mouse.
+2. **Do Not Anybody Breathe On It**: Fly in between two dunes, very slowly, and once round the drop.
+3. **Do Not Sit It by the Fire**: Fly in past the teacup and the good chair, then down in the cellar to see the rest.
+4. **I Did Not See You There**: Fly round the edge of the hill past all the chimneys, over its knees and its feet.
+5. **And Hold It, and Breathe**: Fly in under all nine of them, from the front of the class to the back.
+6. **Mind, Some of Them Are Sharp**: Fly up the shed between the thin ones, very carefully, then round the stacks to the bench.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 There Is a Man With a Board, Do Not Tell It the One About the Vicar, Two Hours, It Says, Quite Clearly, It Is Only Stopping Till Morning, It Will Not Put Its Face In, Mirror, Signal, Then Thunder (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "There Is a Man With a Board, Do Not Tell It the One About the Vicar, Two Hours, It Says, Quite Clearly, It Is Only Stopping Till Morning, It Will Not Put Its Face In, Mirror, Signal, Then Thunder". Never run in Unity. Toy Box, Cell Selector.
