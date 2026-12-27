@@ -16,7 +16,7 @@ KEY = "woodcock"
 SEED = 1279
 NAME = "She Is Coming Back for the Other Three"
 DESCRIPTION = "For about four hundred years people said that they had seen it, and other people said that they hadn't. It is always just after the sun has gone. Something the shape of a flying teapot comes down between the trees with a baby held between its knees, puts it down on the other side of the ditch, and goes back. She has eyes so far round her head that she can see behind her. There are four chicks and she can count."
-PARTS = {"nucleus": "Agate", "membrane": "Roots", "cytoplasm": ("Nesting", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Agate", "membrane": "Moonvillage", "cytoplasm": ("Nesting", "even"), "sky": "Moonrise"}
 ORIGIN = {
     "maker": "a living woodcock moving house",
     "today": "a creature that carries its young one at a time",

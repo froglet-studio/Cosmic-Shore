@@ -341,6 +341,7 @@ with `places.py`: cells about streets and railways close a ball round the middle
 for every cell; give it a hundred names at a time, a few at once) before drawing a set, and draw for the open cells.
 On 2026-12-27 it was slipped on again: a set chosen by subject under 80% was hidden in five of the twelve cells flown, and the next, chosen under 48%, read in
 nine of ten. So the number goes into the script that picks the cells, not into the head of whoever reads the list.
+A third set the same day put a finer edge on it: eight cells under 33% all read, and the two at 41% and 46% were hidden. Pick under 35%, and fly any above it.
 A flat end of an `M.skin` is cut into triangles from its first corner, and from its last at the near end: if either lies in one line with the corners after it, those
 triangles are dropped and the end has a hole ("not closed"). Bow the straight side by a hair.
 The second number `covered` prints is how much of the wall and the sky a pilot's own view loses to the prisms. Under 50% the sky is the place and
@@ -623,6 +624,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Insideflower | one flower cut down the middle, with the bees coming in | still | pollen, seeds, petals, moths, pollinators |
 | Seacliff | a sea cliff in June, with every ledge taken | still | sea birds, cliffs, nests, eggs, wind |
 | Weatherworks | the works where the weather is made, and they are behind with the snow | still | rain, snow, clouds, lightning, rainbows |
+| School | a school with its front off, at ten to four | still | learning, music, paint, games |
+| Barn | a barn with its side off, from the mice up to the owl | still | farm animals, hay, mice, owls, crops |
+| Funfair | a funfair after dark, with everybody on something | still | wheels, rides, balloons, toys, crowds |
+| Plains | the plains when everybody comes down to drink, and who lives under them | still | antelope, lions, elephants, burrows, grass |
+| Attic | an attic, and everything that was going to be sorted out at the weekend | still | old things, toys, moths, cats, houses |
+| Mangrove | a mangrove at half tide, with somebody on every root | still | roots, crabs, rays, crocodiles, fish |
+| Canyon | a canyon with a town half way up it and a river at the bottom | still | rock, desert, eagles, rivers, bridges |
+| Terminus | a railway terminus, and the other railway under it | still | trains, clocks, travellers, tunnels, signals |
+| Moonvillage | a village on the moon, with a cow | still | space, planets, rockets, tunnels, gardens |
+| Laboratory | a laboratory on the day that it worked | still | molecules, atoms, electricity, medicine, cells |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |
@@ -1127,7 +1138,7 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
   place is on the pole, so turning it carries it along the wall: a train, a caravan, a sea serpent. Six or eight copies close the band, five bands fill the wall,
   each smaller as it stands higher. `LOOPS` gives the seconds of one round; between 120 and 360 reads as walking pace. Draw what travels with a ground line that
   is the same all along, so only the figures seem to move.
-- **A wall can be one tall picture, floor to roof**, as in `parts/murals.py`, `parts/storeys.py`, `parts/cutaways.py`, `parts/crosssections.py`, `parts/insides.py` and `parts/outsides.py`: `tall` lays a drawing 2,000 units high on the ball itself, four to six times round. A
+- **A wall can be one tall picture, floor to roof**, as in `parts/murals.py`, `parts/storeys.py`, `parts/cutaways.py`, `parts/crosssections.py`, `parts/insides.py`, `parts/outsides.py` and `parts/whereabouts.py`: `tall` lays a drawing 2,000 units high on the ball itself, four to six times round. A
   beanstalk, the whole depth of the sea, a gorilla on a tower. It stands still and has one subject, so give it to a cell with open sky (`covered` under 60%).
 - **A thing cut open is the best tall picture**: flats with the front off, a mountain cut in half, a clock tower with one wall gone. Every room or shelf
   is a small scene, so the wall goes on giving from near as well as far. Leave the middle of a net or a web open for whoever lives there, and leave out

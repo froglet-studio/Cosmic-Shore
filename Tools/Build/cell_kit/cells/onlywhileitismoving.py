@@ -146,7 +146,7 @@ SHOTS = {
     "needle": eye([-420, -420, -1040], [-240, -640, -600], 92),
     "end": eye([-1080, 260, 260], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Magnet", "membrane": "Filings", "cytoplasm": ("Rod", "even"), "sky": "Phonographs"}
+PARTS = {"nucleus": "Magnet", "membrane": "Laboratory", "cytoplasm": ("Rod", "even"), "sky": "Phonographs"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
