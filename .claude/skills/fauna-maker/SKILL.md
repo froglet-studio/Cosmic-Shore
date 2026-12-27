@@ -1040,6 +1040,15 @@ from the `--in-game` picture, in two drafts at most):
   name: `ls specs/<name>.py` and `twins.py` again. A drawing script should refuse a name that has a spec.
 - **A duck on the water from in front is an owl on a branch** (2026-12-27: a spectacled eider read as a spectacled owl, a smew as a
   barn owl). Round face, round eyes, one flat line underneath. Draw a duck side on, or pick another bird.
+- **A boldly marked bird is easiest IN FLIGHT, from above or below, drawn by its pattern** (2026-12-27: ruddy turnstone, harlequin duck,
+  Sabine's gull and swallow-tailed kite, both judges right, up to 5 and 5): `rib` outlines for the dark wing and body, a filled `shape` for each
+  white patch, in the places a field guide points at. A dark forked tail stays dark but gets BROAD blades with a thicker rib (2.8). Rows of
+  small squares down the back read as a spine (Cape petrel, dropped), and there is no grey: a web is always solid.
+- **A bird drawn from above is a sheet of paper from the side: bank it** with `P = K.aloft(a)` in place of `K.polar` (one wing up, the other
+  down; both up in a V breaks L6, the body must not have an up). Its dark wing edges are hairlines in the game: `K.stout([...], a, (0.9, 0.6),
+  every=2.6)` makes them solid. At (2.6, 1.2) a judge took them for extra limbs and named three of seven; at 0.9 two judges named all six.
+- **A ragged edge survives as a zigzag RIB webbed to a smooth inner rib** (the bald eagle's hackles, the Maine Coon's ruff); as one filled `shape`
+  its points are smoothed away, and as separate tufts it falls apart.
 - **White marks on a dark face do the whole job for an antelope** (nyala, nilgai, both named at once): a chevron or stacked cheek spots,
   a pale lip, a bib, bands on the legs. Root each mark on the head limb at its outer edge; a mark rooted on the core is pulled to
   the middle line and becomes a rib cage.
