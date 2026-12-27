@@ -17232,6 +17232,110 @@ And ten more, from a giraffe having a drink to a goose with a postman:
 
 They ask for a neck that doesn't reach, a friend who can't open his mouth, somebody who hits people at dinner, and a bird that can do bins.
 
+And ten more, from a dog on a surfboard to a marmot on watch:
+
+- **All Four Feet, and Then You Lean**: a dog on a surfboard inside a wave, with the core in the barrel of it.
+- **There Is Another Log Over There**: terrapins piled on each other in an arch over the core, on one log.
+- **It Happens at About Six O'Clock**: lambs racing in a ring round the core.
+- **This One Is About a Biscuit**: a dog with its nose up, howling at a piano that's bent round the core.
+- **She Only Wanted a Go**: a cow stuck in a baby's swing over the core.
+- **He Never Once Got One Wrong**: a baboon in a signal box with one hand on a lever. It's a true story.
+- **It Has to Be That Stone**: a song thrush with a snail in its beak, and the core is the stone it hits it on.
+- **Your Father Is Down There Somewhere**: guillemots in rows on a cliff round the core, and the chicks stepping off.
+- **It Says That This Is Its Roof**: a blackbird singing on an aerial over the core, with the roofs underneath.
+- **Everybody In, There Is a Man in a Hat**: a marmot standing up on watch, and the rest of them lying flat on the rocks.
+
+They ask for a board to stand on, a turn on the swing, a train that whistles four times, and somebody to look out while the others lie down.
+
+And nine more, from quail asleep in a ring to a horse asleep on its feet:
+
+- **Everybody Take a Direction**: quail asleep in a ring round the core, with their tails together and their heads out.
+- **It Could Do This All Day**: a gazelle bouncing over the core on four straight legs, while a cheetah looks the other way.
+- **It Is a Snake, and That Is That**: a wryneck's neck coming out of a hole in a tree and going right round the core.
+- **She Gets Off at the Trough**: a pig standing over the core with a chicken on its back.
+- **It Is Not Speaking to Anybody**: an owl that's had a bath, in a towel wound round the core.
+- **He Has Been Told About the Sun**: a uakari's bald red face, with the core for a nose.
+- **There Is a Whole Field Either Side of It**: a pheasant running round a lane in front of three cars, with the core in the middle.
+- **One of Them Has Got to Stay Up**: jackdaws round the top of a chimney, dropping sticks down it past the core.
+- **You Go and Tell It**: a carthorse asleep on its feet over the core, with one hoof tipped up.
+
+They ask for a gap in the ring, a towel by the boiler, a gate that's open, and one stick that goes across and stays there.
+
+And ten more, from a dog chasing its tail to a bonobo with a marshmallow:
+
+- **It Had It a Minute Ago**: a dog going round the core after its own tail, seen from above.
+- **There Was Somebody Thin in There**: a sheep being shorn, with the fleece gone right round the core in one piece.
+- **They Had Only Gone In for Milk**: a small car with the core inside it and a goat standing on the roof.
+- **It Knew Before You Did**: a cat along the top of a radiator with its legs hanging down, and the core inside.
+- **He Is With the Council**: a langur with both arms round the core. The city of Delhi did employ them to keep other monkeys off.
+- **It Has Got Something for You**: a fulmar chick with its beak open round the core, about to spit oil.
+- **Do Not Make Any Sudden Socks**: polecats hopping sideways round the core with their backs up.
+- **There Is a Queue, You Know**: vultures all round the core with their wings out, and a jackal jumping into the gap.
+- **Somebody Has Ordered Forty Light Bulbs**: a grey parrot holding on to the core, which is the thing on the shelf that does your shopping. It's a true story.
+- **He Likes His Done on Both Sides**: a bonobo holding a marshmallow by a fire he's lit himself. It's a true story too.
+
+They ask for enough floor, the heating on, a sock coming round a door, and some matches out of somebody's bag.
+
+And ten more, from a beaver with an armful of mud to an oriole's nest:
+
+- **It Has to Go Up There Before Tea**: a beaver walking up the bank on its back legs with the core, a load of mud, held against its chest.
+- **What Are We Running From**: guineafowl running round the core in a ring, seen from above.
+- **We Have Been Looking at You for Some Time**: three owlets round the core, each with its head on at a different angle.
+- **You Said a Word It Knows**: a dog's face with its head over on one side, and the core for its nose.
+- **You Will Not Believe What They Charge for It**: a palm civet curled round the core in a coffee bush, with a cherry in its mouth.
+- **There Was a Gate, As It Happens**: a kudu going over the core and an eight foot fence, with its horns laid back.
+- **She Is Not Broken Down**: a zebu lying on a roundabout round the core, with the traffic going round, seen from above.
+- **It Goes for the Highest Bit**: a great skua coming down on the core, which is your hat.
+- **It Just Dries Like That**: a white-faced saki's face, nearly all fringe, with the core for its nose.
+- **Somebody Has Unpicked a Hat**: an oriole's nest with its side open and the core lying in it, and the oriole on the edge with a piece of red wool.
+
+They ask for a pond with a good bottom, a leaf, somebody on the telephone, a field of something green, and a hat.
+
+And ten more, from a trogon in a wasps' nest to a baby elephant and its trunk:
+
+- **The Neighbours Are Already Furious**: a wasps' nest with the core in the middle, and a trogon at the door taking the wall down.
+- **There Was Going to Be Blossom**: two bullfinches in a cherry tree, eating the buds.
+- **It Is Full on the Underneath Too**: a net of peanuts with siskins hanging all the way round it.
+- **Nobody Said Left**: a flock of dunlin in one twisting band round the core, half of it turned white.
+- **Hold On to Somebody's Foot**: fire ants holding on to each other as a raft, with the core in the middle.
+- **It Has Been Going On Since Two**: a muntjac curled round the core in a flower bed, barking.
+- **He Would Like to Do Another One**: a rock hyrax's face with its mouth wide open and the core for its song.
+- **You Can Hear Him Coming, That Is the Idea**: an eland bull walking over the core, with a ring going out from every knee.
+- **He Has Signed It Here, and Here**: two dik-diks, one each side of the core, marking a twig with a tear.
+- **It Came With This and Nobody Has Said**: a baby elephant with its own trunk wound round the core.
+
+They ask for a bough to hang a nest on, a bag of peanuts, some mud, a flood, and forty tulips.
+
+And ten more, from a mink with an eel to a zebra foal and its mother:
+
+- **There Is More of It Than There Was**: a mink going round the core with an eel, and the eel going round it the other way.
+- **Somebody Put Up an Umbrella**: a goat flat on its back with four stiff legs round the core, under an umbrella.
+- **It Is Right Behind It**: a cat running over the core with its head through the handle of a paper bag.
+- **She Said She Would Only Be a Minute**: a cow leaning on a big turning brush, with the core for the middle of it.
+- **He Has Not Eaten Since April**: an emu standing over the core with ten striped chicks round his feet, one of them not his.
+- **It Was Her Idea**: a macaque sitting in the sea with its arms round the core, washing it.
+- **That Is Dinner and It Is Going Home**: a rat taking a slice of pizza down some steps, with the core for the topping.
+- **That Went Better Than Last Night**: a shearwater that has landed on its front with its wings up round the core.
+- **You Can Feel It Through the Floor**: a puma lying round the core with three spotted kittens, and a purr going out from them.
+- **I Would Know You Anywhere**: a zebra and her foal nose to nose, making a ring round the core.
+
+They ask for a river bank, an umbrella, a paper bag, a barn brush, and a slice of pizza.
+
+And ten more, from an alpaca minding hens to bumblebees asleep in a flower:
+
+- **It Thinks They Are Its Sisters**: an alpaca standing over the core with nine hens going about underneath it.
+- **Everybody Hold On to the Rope**: a ring of people holding one long rope round the core, with seven vicunas running inside it.
+- **You Can See the Shed From Up Here**: a goat standing over the core with her kid standing on her back.
+- **They Like It Next to the Trolleys**: a small bare tree in a car park with the core in its branches, full of wagtails.
+- **Somebody Is Lying on My Foot**: eight degus asleep in a ring round the core, with ten babies in the middle.
+- **It Had the Ones Off the Ground First**: a moose stuck in an apple tree with the core among the apples.
+- **He Does Not Say Much**: a black swan and a pedal boat shaped like a swan, heads together over the core.
+- **He Has Put Five Thousand of Them Somewhere**: a jay with an acorn in its beak, and the rest of them under the grass.
+- **Is This the One for Norfolk**: a woodcock flying over the sea with a goldcrest sitting on its back.
+- **They Could Not Be Bothered to Go Home**: seven bumblebees asleep in a flower, heads in, with the core for the middle of it.
+
+They ask for a hen run, a mile of rope, some shopping trolleys, a pedal boat, and an apple tree.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
