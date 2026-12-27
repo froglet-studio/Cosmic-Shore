@@ -16770,6 +16770,21 @@ And ten more, from a whale in the air to a tortoise on wheels:
 
 They ask for an animal that's better at this than the people who made the box, one that's holding its breath till you go, and somebody who can knit for a horse.
 
+And ten more, from a cow washing her own nose to an elephant throwing dust:
+
+- **She Does Each One in Turn**: a cow's face with the core for a nose, and her tongue coming up round the side to lick it.
+- **It Does Not Want to Get Its Feet Wet**: a grey seal bent like a banana under the core, with both ends up out of the tide.
+- **Then It Struck One**: a clock face round the core at five to one, and a mouse on the minute hand.
+- **You Only Looked Away for a Second**: a herring gull over the core with somebody's chips, which are falling out.
+- **It Will Not Remember**: a hippopotamus asleep on the bottom of the river round the core, with fish seeing to its feet.
+- **Well, the Cat Can Do It**: a dog stuck half way through a cat flap, at the core, with a kitchen on one side and a wet garden on the other.
+- **It Asked Very Nicely**: a carpet python twice round the core with its mouth up to a dripping tap.
+- **He Was Only Looking After It**: a fox with one foot on a golf ball, which is the core.
+- **That One Is Taken, Actually**: straight down on nine sparrows having a dust bath in a ring round the core.
+- **It Has Only Just Had a Bath**: an elephant over the core throwing dust along its own back, and a calf who can't do it yet.
+
+They ask for a tongue as long as your arm, somebody who's half way there, a snake that waits its turn, and a thief who keeps golf balls for his children.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

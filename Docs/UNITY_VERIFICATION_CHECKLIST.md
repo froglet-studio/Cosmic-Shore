@@ -3641,6 +3641,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 She Does Each One in Turn, It Does Not Want to Get Its Feet Wet, Then It Struck One, You Only Looked Away for a Second, It Will Not Remember, Well, the Cat Can Do It, It Asked Very Nicely, He Was Only Looking After It, That One Is Taken, Actually, It Has Only Just Had a Bath (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **She Does Each One in Turn**: does it read as a cow, and do you see what the tongue is doing?
+2. **It Does Not Want to Get Its Feet Wet**: does it read as a seal?
+3. **Then It Struck One**: does it read as a clock, and do you find the mouse?
+4. **You Only Looked Away for a Second**: do the chips read as chips?
+5. **It Will Not Remember**: does it read as a hippo asleep?
+6. **Well, the Cat Can Do It**: do you see the door, and do you find the cat?
+7. **It Asked Very Nicely**: do you see the tap?
+8. **He Was Only Looking After It**: does it read as a fox with a golf ball?
+9. **That One Is Taken, Actually**: do they read as sparrows from above?
+10. **It Has Only Just Had a Bath**: do you see the dust, and do you find the calf?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Nobody Knows Why It Does That, It Says Squirrel-Proof on the Box, I Was Just Looking at It, It Can Hear You Laughing, Come In, It Is Lovely, It Is Only for a Few Weeks, It Is Not Lost, There Was Some Wool Left Over, You Would Not Have Known, It Is Twice as Fast Now (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
