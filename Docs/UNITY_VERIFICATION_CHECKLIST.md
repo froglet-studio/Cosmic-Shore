@@ -45032,3 +45032,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **They All Tied a Pillow on Their Head and They Went Outside**: does the cloud read as a tree?
 31. **It Was Up a Hill and It Had Still Got Its Kettle On**: does it read as a ship?
 32. **He Sent Them to the Hottest Place There Was and They Sold**: does it read as a pan of treacle?
+
+## 🔴 Thirty-two more small worlds: true stories, novels, plays and old tales (2026-12-27, `claude/small-worlds-58`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **The King Was on the Windowsill and That Is Why**: is the hole in the floor clear, and the king above it?
+2. **There Was Only One Path and They Had Put a Guard on It**: does the mountain read, and the men on the vines?
+3. **He Had It Made to Measure and Then He Felt a Bit Better**: does it read as a coffin on a whirlpool?
+4. **They Were All Looking at the Other End**: does it read as an ear with somebody coming out?
+5. **He Had Told Him That It Was Going to Rain a Lot**: can you tell that the tubs hang from the roof?
+6. **He Was Thirty Foot High and He Did Ever So Much Carrying**: is the giant clear, and the people under the arm?
+7. **It Was Nearly High Enough and They Had Been So Careful**: does the bird go out over the top of the hedge?
+8. **Somebody Shouted for Proof So He Took the Lid Off**: do the wings read from the first view?
+9. **She Said It Was Quite Safe and She Would Go In First**: does the flame go all the way round the core?
+10. **It Had a Look at Him and Then It Turned Round Again**: does the lion read through the open cage?
+11. **She Could Not Sing and They Threw Their Diamonds at Her**: do the two arms of the spiral lead to the eyes?
+12. **There Was a Light On Right at the Back**: does it feel like the inside of a fish?
+13. **They Had Filled Their Pockets and Then They Heard the Door**: is the stone door clearly coming down?
+14. **He Told Them Where to Look and He Was Quite Right**: does the oak read, and the gold at its foot?
+15. **Whoever Had Got It Was the King So He Would Not Get Down**: does the gun's mouth read from the front?
+16. **He Had Got a Bonnet On and Nobody Said a Word**: does it read as a toad in a bonnet?
+17. **She Wrote Her Name in the Mud With Her Foot**: does the cow's head read under the ring of eyes?
+18. **He Was Doing a Trick With It and It Went Down**: is the man upside down at first sight?
+19. **He Said That They Could Not Get Him Out There**: do the mice read on the tower?
+20. **You Only Had to Press the Lock and It Went Up the Chimney**: does it read as an open trunk with somebody in it?
+21. **He Was the First One On It and He Was Made of Wood**: does the great disc with its holes read?
+22. **He Sang the First Half Outside Every Single One**: is the one lit window easy to find?
+23. **They Fitted Him as Soon as He Put His Foot In**: do the boots frame the core?
+24. **He Knew How to Start It but He Had Not Asked the Rest**: does it read as a mill with a lid?
+25. **He Said That He Hoped There Would Be a Really Big One**: does the lighthouse read above the waves?
+26. **She Climbed Up on the Roof to Say Her Prayers**: does the great turban read?
+27. **He Had Been a King in the Spring and Now He Did the Meat**: does the meat go round the core on its spit?
+28. **He Had Shouted at Them and Then They Put Him in a Boat**: can you count the men, and is the boat low in the water?
+29. **It Went Off One Way and He Went Home the Other Way**: does it read as a bent leg?
+30. **One of Them Had a Horse Inside It and It Fell Through**: does it read as an engine with one big wheel?
+31. **He Said That He Could Do That Trick as Well**: does it read as a giant holding a bowl?
+32. **He Had Never Been Poorly Until They Made Him a Nice Dinner**: does the bed read, and the horses at each end?
