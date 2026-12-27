@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Will Be Ready by the Spring to Whatever You Do, Do Not Grab Hold of Anything (2026-12-27, `claude/forest-cells-135`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{scaffwood,honourwood,drumstickwood,stockswood,octopustree,cookpines,matadorwood,rollerwood,dummywood,abseilwood,arecawood,devilsclub}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Will Be Ready by the Spring: in between the poles, up the ladders, over the top through the bare ribs, right round the light, and do not touch that, it is wet.
+- [ ] Fifty One Years and He Never Once Sat Down: in underneath after him, down between the two rows, right round the light with the spades going over you, and wipe your feet.
+- [ ] Somebody Has Put a Drum Under It: in low over the drums while they are going, up between the sticks, right round the light, and count us in.
+- [ ] All Proceeds to the Church Roof: round behind the ones who are throwing, in with the tomatoes, right round the light, and duck.
+- [ ] I Am Not Whatever It Is That You Think That I Am: down between the arms, in under the light where they all begin, up the inside and out, and do not splash.
+- [ ] No, It Is the House That Is Crooked: up along the lean of them, in over the top where they nearly touch, right round the light, and put your head on one side.
+- [ ] She Only Wants to Know If It Is Wool: along the inside of the cape, all the way round, in and out of the folds with the light behind it, and mind Susan.
+- [ ] He Was Waving at Somebody: low along the road over the flat ones, up past the roller, right round the light, and breathe in.
+- [ ] You Can See Its Lips Move: in low along the lights, up between the two of them, right round behind the curtain past the light, and say good evening.
+- [ ] There Was a Snail Up There Already: up along the ropes, in between the bark and the light, over the top past the flag, right round and down, and wipe your feet, he lives there.
+- [ ] He Has Not Touched the Ground Since Breakfast: along with him from top to top, out over the gap, right round the light, and do not look down until you have got hold of the next one.
+- [ ] Whatever You Do, Do Not Grab Hold of Anything: in between the stems with your elbows in, under the big leaves, right round the light, and do not grab hold of anything.
+
 ## 🔴 Twelve forests, For the Hand of a Lady Who Is Not Bothered to That Is the Only One Left and It Is Up There (2026-12-27, `claude/forest-cells-134`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{joustwood,fandance,swingboats,hopperwood,scarfwood,permwood,smoketree,gumtears,cottonwood,capstone,chorustrees,cherrylift}.py`.
