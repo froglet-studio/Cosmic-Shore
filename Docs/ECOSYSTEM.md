@@ -16710,6 +16710,21 @@ And ten more, from a bugling elk to a goshawk:
 
 They ask for a big animal with a small voice, a line that gets longer because it is a line, eggs that hatch in somebody's mouth, and a pack that nobody leads.
 
+And ten more, from caterpillars going round a flowerpot to a flying fox having a drink:
+
+- **It Was Seven Days**: straight down on nine caterpillars going round the rim of a flowerpot, with the core for the plant.
+- **Ninety Flats and No Stairs**: the underneath of a weavers' nest as big as a haystack, with birds at the front doors.
+- **It Is Usually Very Cross**: a black rhino standing in a pond over the core, and five terrapins doing its feet.
+- **Lefty Loosey**: a horn shark's egg, which is a screw, with the core for the yolk and somebody small asleep round it.
+- **His Father Was a Hammerer**: an oystercatcher standing over the core and hitting a mussel.
+- **They Had It Finished by the Weekend**: an ovenbird's mud house with the front taken off and the core in the bedroom.
+- **Nobody Had Given Her a Hook**: a crow leaning into a glass tube with a bent wire, to get the bucket out.
+- **Grey, and With Their Knees On**: a nursery of flamingo chicks walking round the core, and two grown-ups.
+- **It Has Put the Bed in Its Tail**: a potoroo hopping home over the core with a bundle of straw.
+- **Just the Front, Then Home**: a flying fox with its wings out over the core, dipping its front in the river.
+
+They ask for a line with no front to it, a house with ninety front doors, an animal that is only cross with some people, and a bed that can be carried home.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
