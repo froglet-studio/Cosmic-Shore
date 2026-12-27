@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Tamandua
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 434431cc0c3278adbb02a051049eb4ee, type: 2}
+  - {fileID: 11400000, guid: 8451de889a0349db33becae6efad5450, type: 2}
+  - {fileID: 11400000, guid: a07f0161ce98037550530668158d2de3, type: 2}
+  - {fileID: 11400000, guid: bf7a53e8992b180cc47ab18a45a0e4c0, type: 2}
+  floras: []
