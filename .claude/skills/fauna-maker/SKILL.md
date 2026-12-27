@@ -947,6 +947,21 @@ for the game's own lace on the spindle shader; it is not ported and is not meant
 
 **Six drawn solid from the start** (2026-12-27: `gypaetus`, `heteroconger`, `antennarius`, `bipes`, `heterocephalus`, `amphioctopus`; both judges named each one
 from the `--in-game` picture, in two drafts at most):
+- **A face from the front is DARK inside a bright ring** (2026-12-27; snow monkeys in a hot spring, named to the species and the
+  place by both judges). Solid eyes on a solid head cannot be seen: the first try was a blob. Draw the fur as one closed loop, the
+  bare face as a second closed loop inside it (same number of points, both starting on the same side), and web the two into a ring.
+  Then put solid eyes and a solid muzzle in the dark. Ears must stand clear of the ring. The place tells the species: water to the
+  chest and steam made it a snow monkey, a hole in a mound made it a burrowing owl.
+- **Or the other way round: dark eyes are HOLES in a bright face** (seal pup). Web the head's outline to an inner line that goes
+  round the OUTSIDE of the eye and down beside the muzzle, fill the bridge of the nose and the whisker pads, and what is left
+  open is the eye. Put one small solid light in it, two units wide, high up. Keep the hole a quarter of the face or it is a skull.
+- **One animal from in front is the easiest body there is** (snow monkey, orangutan, bushbaby, hamster, seal pup: all named on the
+  first picture). It is made of two mirrored halves, so give every line `k` and web half to half across the belly. The heart sits
+  on the brow. Nothing may be on one side only: a tail that curls to the left breaks the no-up law, so hang it straight down.
+- **A barred tail or cape: web the BARS, not the tail.** Draw pairs of short lines across it and web each pair; the gaps stay dark
+  (golden pheasant). A bird's foot needs a toe behind, or the bird is a small dinosaur.
+- **An odd part that looks like a limb needs the real limb beside it.** The emperor tamarin's moustache was read as arms until
+  it had arms.
 - **Two animals and one thing between them** (2026-12-27; robins and one worm, boobies bill to bill, storks on one nest were
   named by both judges on the first draft). With N = 2 the crystal is the thing they share: the middle of the worm, the point
   where the bills meet, the ridge of the tent. The act names the animal, so pick one people already know from a picture.
