@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Never Once Got One Wrong Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Never Once Got One Wrong
+  Description: The signalman had lost his legs, and he'd bought a baboon at the market, because he saw it leading an oxcart. That's how it began. It pushed him to work. It learnt to do the pump, and it did the garden, and then one day a train whistled four times and it got up and pulled the lever. It was the right lever. It'd been listening. So it did that for nine years. A lady on a train looked out and saw who it was and she wrote to the railway, and they sent a man down to put a stop to it, and he tried it out, he whistled this and he whistled that, quicker and quicker, and it looked at him, and it looked down the line to see, and it got all of them. They gave it a number. It got twenty cents a day and half a bottle of beer on Saturdays. His name was Jack.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3607667b5655669662d610e4c9da2b70, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e7bc2ef61c9861d1fc20e9e742cbc021, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 41889200
+    RestlessExitVolume: 41886000
+    FrenzyEnterVolume: 41939600
+    FrenzyExitVolume: 41930000
