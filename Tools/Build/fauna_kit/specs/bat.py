@@ -105,6 +105,7 @@ def nightfall():
     return {"feeling": "nightfall: loneliness. Threads drifting off each fingertip into the dark.", "add": add}
 
 SPEC = {
+    "thin": True,
     "species": "Strobe Bat",
     "premise": "A night hunter on two scalloped hands, strobing light down its fingers as it calls. It hears everything "
                "round it and turns on a coin: it is for the thrill of being found.",

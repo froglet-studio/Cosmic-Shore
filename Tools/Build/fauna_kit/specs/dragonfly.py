@@ -62,6 +62,7 @@ def hawker():
     return {"feeling": "the hawker: danger. Two blades rise off its back, swept like knives.", "add": add}
 
 SPEC = {
+    "thin": True,
     "species": "Dragonfly",
     "premise": "A tandem-winged darter: four long glassy vanes cross a short bright hub, and a long segmented tail "
                "trails straight behind. It is for precision: it hangs, then dashes.",

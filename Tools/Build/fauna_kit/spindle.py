@@ -87,10 +87,11 @@ def mesh_data(wire):
     src = wire["verts"]
     if wire.get("membrane"):      # a membrane is its own mesh: its lattice points and its fill
         across = wire.get("across") or 1
-        rows = max(1, len(src) // across)
+        one = len(src) // (wire.get("sides") or 1)      # a rounded web is two such sheets, and the lace lies alike on both
+        rows = max(1, one // across)
         run = sum(C.norm(C.sub(src[(i + 1) * across], src[i * across])) for i in range(rows - 1)) if across and rows > 1 else 0.0
         for i, v in enumerate(src):
-            U.append([(i // across) / max(1, rows - 1) * run / LACE_SPAN, (i % across) / max(1, across - 1)])
+            U.append([(i % one // across) / max(1, rows - 1) * run / LACE_SPAN, (i % across) / max(1, across - 1)])
         return [list(v) for v in src], [tuple(t) for t in wire.get("tris", [])], list(range(len(src))), U
     w0, w1 = wire.get("wire", [0.09, 0.04])
     for idx, kind in wire.get("lines", []):

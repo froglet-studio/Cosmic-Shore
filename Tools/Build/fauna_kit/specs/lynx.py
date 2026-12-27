@@ -93,7 +93,7 @@ for k, a in enumerate(K.angles(N)):
 for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
     for outline in (f"Stride{k}_0", f"Stride{k}_1", f"Stride{k}_2", f"Stride{k}_3",):
         K.fill(outline, limbs, membranes, prisms)
-    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=3.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Ring{k}_0", "Band{k}_9", "BandIn{k}_9"] + [f"{w}{{k}}_{i}" for w in ("Peak", "PeakIn") for i in range(2)] + [f"{w}{{k}}_{q}" for w in ("Spot", "SpotIn") for q in range(5)]
 FORMS = {

@@ -86,6 +86,7 @@ FORMS = {
 
 
 SPEC = {
+    "thin": ["Fore", "Hind"],
     "species": "Aglais",
     "premise": "Two peacock butterflies, tail to tail.",
     "role": "predator",

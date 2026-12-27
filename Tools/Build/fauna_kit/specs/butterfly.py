@@ -57,6 +57,7 @@ FORMS = {
 }
 
 SPEC = {
+    "thin": True,
     "species": "Butterfly",
     "premise": "A painted migrant grown round its crystal: one great ribbed fan of a wing on each face, far wider than it "
                "is long, and two club-tipped feelers held ahead. It is for the slow river of a migrating cloud.",

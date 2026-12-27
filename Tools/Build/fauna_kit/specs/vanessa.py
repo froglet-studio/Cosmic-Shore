@@ -84,6 +84,7 @@ FORMS = {
 
 
 SPEC = {
+    "thin": ["Fore", "Hind"],
     "species": "Vanessa",
     "premise": "Two red admirals, tail to tail.",
     "role": "predator",

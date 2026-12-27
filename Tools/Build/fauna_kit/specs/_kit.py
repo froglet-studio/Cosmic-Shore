@@ -174,13 +174,10 @@ def splay(limb, a, out, by=0.3):
 
 
 def round_out(membranes, names, puff=0.6):
-    """Give flat webs a body's thickness: each web named (`Web` + its two limbs) bulges by `puff` of its half width to one
-    side, and a second one bulges to the other. No limb and no prism moves. A figure drawn in one plane is a sheet of
-    paper from its edge, and nothing in the world looks flat: do this to the trunk of every body that `domed` does not bend."""
+    """Say how round these webs are (`Web` + its two limbs): each bulges to both sides by `puff` of its half width. A flat
+    body is rounded without being asked (rounding.py); this is for a part that should be rounder or thinner, or 0 for flat."""
     for name in names:
-        one = next(m for m in membranes if m["name"] == name)
-        one["puff"] = puff
-        membranes.append(dict(one, name=name + "Far", puff=-puff))
+        next(m for m in membranes if m["name"] == name)["puff"] = puff
 
 
 def fill(name, limbs, membranes, prisms=(), across=3, every=2.6):

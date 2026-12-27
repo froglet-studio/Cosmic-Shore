@@ -79,6 +79,7 @@ FORMS = {
 
 
 SPEC = {
+    "thin": ["Fore", "Hind"],
     "species": "Anthocharis",
     "premise": "Two orange tips, tail to tail.",
     "role": "predator",

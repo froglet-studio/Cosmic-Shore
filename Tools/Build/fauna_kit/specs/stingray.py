@@ -51,6 +51,7 @@ FORMS = {
     "Space": K.form(limbs, N, "the whole lagoon to itself.", grow=[("thread", "Ruffle{k}", 0.5, (1.0, 0.0, 0.0), 26.0)]),
 }
 SPEC = {
+    "thin": True,
     "species": "Stingray",
     "premise": "A round disc with one long ruffle for an edge, rings within rings on its skin and a barbed whip behind. It is for the ground that suddenly lifts and glides away.",
     "role": "predator",

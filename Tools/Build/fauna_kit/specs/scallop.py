@@ -62,6 +62,7 @@ FORMS = {
 
 
 SPEC = {
+    "thin": True,
     "species": "Scallop",
     "premise": "A ribbed fan with a waved rim and a fringe of feelers, and it flies. It is for the surprise of seeing a shell get up and leave.",
     "role": "herbivore",

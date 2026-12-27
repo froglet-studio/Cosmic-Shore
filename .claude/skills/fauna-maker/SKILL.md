@@ -323,6 +323,13 @@ named by both readers at the first try, the other two after one redraw. Read the
   sides out of three. Keep the plan, and bend the limbs off it: `K.lifted(r, a, z, h)` with `K.arch(r, reach, up, down)` for
   a jointed limb (up to a knee, down to a foot), a V or an arched wing for a flyer, antlers one way and limbs the other. The view
   from above does not change. It also raised the outline number of nearly every form at no cost to the animal.
+- **A flat body is rounded for you** (`rounding.py`, 2026-12-27). Drawn in one plane, a trunk was a sheet of paper from its edge:
+  539 of 690 bodies were. Now every web of a flat body bulges to both sides inside its own mesh; no limb or prism moves. Trunks,
+  heads and legs get round; a web named like a wing, fin or feather (Sail, Hem, Fan, Vane, Blade ...) stays thin; a marking stays flat.
+  Name your limbs so. An animal flat by nature says `"thin": True` in its SPEC (a ray), or names its wings, `"thin": ["Fore", "Hind"]`
+  (a butterfly, whose body stays round). Rounder or flatter for one part: `K.round_out(membranes, ["WebDrum0Drum0In"], 0.85)`, 0 for flat.
+  A wing, flipper, leg or ear to each side of the body: `K.splay(limb, a, +5)` and `-5` on its twin, before anything is seated on it.
+  LOOK at all four views (`ladder/view.py <name> out.png --in-game`), not only the one the judges see.
 - **Give a flat trunk a keel**: `K.keel(k, a, parent, outline, depth)` is its outline turned a quarter; weave it to the two flanks
   with four webs and the trunk is a solid with two limbs more.
 - **Write the four forms as a table**: `K.form(limbs, N, feeling, grow=[(kind, limb, share, (out, along, off the plane), length)],

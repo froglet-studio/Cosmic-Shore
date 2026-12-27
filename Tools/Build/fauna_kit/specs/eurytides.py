@@ -78,6 +78,7 @@ FORMS = {
 
 
 SPEC = {
+    "thin": ["Fore", "Hind"],
     "species": "Eurytides",
     "premise": "Two zebra swallowtails, nose to nose.",
     "role": "predator",

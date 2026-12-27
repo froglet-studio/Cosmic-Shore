@@ -70,6 +70,7 @@ FORMS = {
 
 
 SPEC = {
+    "thin": True,
     "species": "Guitarfish",
     "premise": "A pointed shovel of a snout, a flat heart of a disc, and behind it the whole back half of a shark. It never chose.",
     "role": "predator",

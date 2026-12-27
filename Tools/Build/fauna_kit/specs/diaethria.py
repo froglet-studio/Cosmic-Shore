@@ -79,6 +79,7 @@ FORMS = {
 
 
 SPEC = {
+    "thin": ["Fore", "Hind"],
     "species": "Diaethria",
     "premise": "Two eighty-eight butterflies, tail to tail.",
     "role": "predator",

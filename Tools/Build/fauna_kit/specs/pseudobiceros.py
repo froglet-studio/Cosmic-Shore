@@ -70,6 +70,7 @@ FORMS = {
 
 
 SPEC = {
+    "thin": True,
     "species": "Pseudobiceros",
     "premise": "It has no heart of its own. It is carrying yours.",
     "role": "predator",

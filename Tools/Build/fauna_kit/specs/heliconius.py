@@ -78,6 +78,7 @@ FORMS = {
 
 
 SPEC = {
+    "thin": ["Fore", "Hind"],
     "species": "Heliconius",
     "premise": "Two zebra longwings, tail to tail.",
     "role": "predator",

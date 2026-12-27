@@ -72,6 +72,7 @@ FORMS = {
 
 
 SPEC = {
+    "thin": True,
     "species": "EagleRay",
     "premise": "It is covered in rings, as if it had been set down on a wet table.",
     "role": "predator",

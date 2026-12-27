@@ -170,12 +170,14 @@ def tube(spindle, base=None, base_end=None):
     return verts, edges, sway, glow, lines
 
 
-def sheet(a, b, across=9, base_a=None, base_b=None, every=1.3, puff=0.0):
+def sheet(a, b, across=9, base_a=None, base_b=None, every=1.3, puff=0.0, most=1e9):
     """A membrane woven between limb a and limb b: (verts, edges, sway, glow, tris). `every` is the units from row to row.
-    `puff` rounds it out of its plane, as a share of its own half width: +0.6 and -0.6 on the same two limbs make a body."""
+    `puff` rounds it out of its plane, as a share of its own half width and never past `most` units (rounding.py)."""
     n = max(8 if every <= 1.3 else 5, int(max(length(a["path"]), length(b["path"])) / every) + 1)
     A, B = smooth(a["path"], n), smooth(b["path"], n)
     na, nb = C.unit(a.get("normal", [0, 1, 0])), C.unit(b.get("normal", [0, 1, 0]))
+    if puff:          # too deep a body is made shallower all over, not cut off flat
+        puff *= min(1.0, most / max(1e-6, abs(puff) * 0.5 * max(map(math.dist, A, B))))
     verts, edges, sway, glow, tris = [], [], [], [], []
     for i in range(n):
         s = i / (n - 1)
@@ -191,7 +193,7 @@ def sheet(a, b, across=9, base_a=None, base_b=None, every=1.3, puff=0.0):
             square = [v / size for v in side] if size > 1e-6 else square
         for j in range(across):
             u = j / (across - 1)
-            out = puff * math.sqrt(max(0.0, 1.0 - (2.0 * u - 1.0) ** 2)) * wide * 0.5
+            out = puff * wide * 0.5 * math.sqrt(max(0.0, 1.0 - (2.0 * u - 1.0) ** 2))
             verts.append([A[i][c] + (B[i][c] - A[i][c]) * u + out * square[c] for c in range(3)])
             sway.append([sa[c] + (sb[c] - sa[c]) * u for c in range(6)])
             glow.append([0.55 * (ga[0] + (gb[0] - ga[0]) * u), ga[1] + (gb[1] - ga[1]) * u])

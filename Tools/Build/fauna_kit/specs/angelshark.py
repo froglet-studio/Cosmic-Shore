@@ -74,6 +74,7 @@ FORMS = {
 
 
 SPEC = {
+    "thin": True,
     "species": "AngelShark",
     "premise": "It has been lying there the whole time. You flew over it twice.",
     "role": "predator",
