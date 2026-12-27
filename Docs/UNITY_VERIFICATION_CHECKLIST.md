@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has to Be Level All the Way Round, It Is Always Teatime at Number Nineteen, Mind the Fish at That End, It Has Got About a Week Left in It, It Is Rather Strong on the Dark Side, That One Always Hangs About at the Back (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has to Be Level All the Way Round, It Is Always Teatime at Number Nineteen, Mind the Fish at That End, It Has Got About a Week Left in It, It Is Rather Strong on the Dark Side, That One Always Hangs About at the Back". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has to Be Level All the Way Round**: Fly round the line behind the brushes to the part they have not got to yet, where three ships have sailed off up into the sky.
+2. **It Is Always Teatime at Number Nineteen**: Fly down the road from breakfast to lunch to supper and on into the dark, where only the postman is up.
+3. **Mind the Fish at That End**: Fly along the empty bed under the bridges, over the things that have been found, and in through the middle of the roll.
+4. **It Has Got About a Week Left in It**: Fly in where the plate was, between the gears and over the spring, then up to the top and through the two rings of the key.
+5. **It Is Rather Strong on the Dark Side**: Fly down the railway into the cheese, then in at one hole and out at a different one.
+6. **That One Always Hangs About at the Back**: Fly along with the flock between the walls to the gate, then back for the black one at the end that does the rain.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Do Not Water It in the Daytime, He Has Got His Head Back, Do You Want It with a Goat, It Will Not Go Back the Way It Was, And the Thunder Comes In on Four, It Does Get Dark When He Sits Down (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Do Not Water It in the Daytime, He Has Got His Head Back, Do You Want It with a Goat, It Will Not Go Back the Way It Was, And the Thunder Comes In on Four, It Does Get Dark When He Sits Down". Never run in Unity. Toy Box, Cell Selector.

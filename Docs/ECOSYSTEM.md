@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has to Be Level All the Way Round, It Is Always Teatime at Number Nineteen, Mind the Fish at That End, It Has Got About a Week Left in It, It Is Rather Strong on the Dark Side, That One Always Hangs About at the Back** (2026-12-25), six cells:
+
+- **It Has to Be Level All the Way Round**: Nine painters on ladders in small boats, painting in the line where the sea stops and the sky starts, all the way round the world.
+- **It Is Always Teatime at Number Nineteen**: A street that goes right round the world under a sun that does not move, so it is a different time at every house.
+- **Mind the Fish at That End**: Forty men rolling up a river like a carpet with the fish still in it, and nine bridges with nothing under them.
+- **It Has Got About a Week Left in It**: The world with a plate taken off so that you can see the wheels inside, being wound up by eight horses walking round an enormous key.
+- **It Is Rather Strong on the Dark Side**: A mine on the moon where the cheese is cut with wires and brought out in wedges on little trucks.
+- **That One Always Hangs About at the Back**: Two shepherds and a dog bringing a flock of clouds down a lane between stone walls to the yard, where three of them are being clipped.
+
 **Do Not Water It in the Daytime, He Has Got His Head Back, Do You Want It with a Goat, It Will Not Go Back the Way It Was, And the Thunder Comes In on Four, It Does Get Dark When He Sits Down** (2026-12-25), six cells:
 
 - **Do Not Water It in the Daytime**: A glass house as big as a hill with the sun in it, in a tub of straw, looked after for the winter by seven gardeners in dark glasses.
