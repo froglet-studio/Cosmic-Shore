@@ -55,3 +55,8 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **Weigh the three teams before the details.** A big smooth surface (a hand, a foot, an apple) weighs five times what its
   owner's things do. Give it plates 3 to 6 thick, or give another team a big plain thing of its own (the Monkey King's
   sleeve), before drawing the small parts.
+- **Judge a wall in the real game.** `cell.py look` shows a wall far brighter than the game does, and a thin line drawing
+  can all but vanish there. Fly the cell before you keep or drop its wall.
+- **A mark that has to be read gets a colour of its own.** The word on the Golem's forehead and the 7 on the tailor's belt
+  were lost in the colour of what they sat on. In the third team, on a large plain surface, they read at once. Then keep
+  them within about 500 of the middle's height, or the game's nearer camera cuts them off.
