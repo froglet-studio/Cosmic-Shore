@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Only for the Day, It Has to Be Back by Six, Do Not Lean on It, The House Is Coming on Thursday, Mind the Drips, Hold the Rain Up a Bit, Alan, I Only Want It for the Weekend (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Only for the Day, It Has to Be Back by Six, Do Not Lean on It, The House Is Coming on Thursday, Mind the Drips, Hold the Rain Up a Bit, Alan, I Only Want It for the Weekend". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Only for the Day, It Has to Be Back by Six**: Fly in from the pier, under the boards between the wheels, and round by the snow.
+2. **Do Not Lean on It**: Fly along the path, through the holes, and then straight up between the drops to the cloud.
+3. **The House Is Coming on Thursday**: Fly up the middle of the tallest, off the top step, and down between the others as they turn.
+4. **Mind the Drips**: Fly round a street between the candles, up through the middle past every ring, and out under the strings of glass.
+5. **Hold the Rain Up a Bit, Alan**: Fly in at the back, under the cloth and between the poles, through the rain, and out at the front round the sun.
+6. **I Only Want It for the Weekend**: Fly down the middle of the street, under both the bridges, round the lighthouse, and all the way back to where you began.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Moved a Bit in the Spring, From the Top, and This Time Run, It Has Got to Go Where the River Is Blue, Nobody Has Been Cold Since April, How Much Do You Need, and Is It for the Sea, Mind the Wet Paint, and the Whale (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Moved a Bit in the Spring, From the Top, and This Time Run, It Has Got to Go Where the River Is Blue, Nobody Has Been Cold Since April, How Much Do You Need, and Is It for the Sea, Mind the Wet Paint, and the Whale". Never run in Unity. Toy Box, Cell Selector.

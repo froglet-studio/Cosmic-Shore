@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Only for the Day, It Has to Be Back by Six, Do Not Lean on It, The House Is Coming on Thursday, Mind the Drips, Hold the Rain Up a Bit, Alan, I Only Want It for the Weekend** (2026-12-25), six cells:
+
+- **It Is Only for the Day, It Has to Be Back by Six**: A mountain that had never seen the sea has been brought to it on wheels. It has kept its snow on, its hat is a marquee, and the goats have come too. The horses are having a sit down on the sand, somebody has put out a deckchair to be polite, and seven children are going up the mountain instead of on the beach.
+- **Do Not Lean on It**: A shower of rain that stopped half way down on a Tuesday and has not come down since. Every drop is where it was. There are paths through it, a room in it with chairs, a dog half way through shaking itself, and two holes in the rain, one the shape of somebody with an umbrella and one the shape of a bus.
+- **The House Is Coming on Thursday**: Nineteen lots of stairs have been delivered to a field, and the houses have not. People have moved in anyway. They say good night and go up, and then they stand about. There is a front door at the top of one, and somebody has hung a picture on the sky.
+- **Mind the Drips**: A town in a chandelier, in an empty house, and it is lit every evening for nobody. The streets go round, one above another, and everybody has a candle to look after. When a door shuts downstairs all the glass rings and the whole town plays something. A moth came once, and there is a day for it.
+- **Hold the Rain Up a Bit, Alan**: The weather is a sheet as big as a county, and thirty people walk along underneath it and hold it up on poles. Some of them are the thunder and have tin trays. The lightning is somebody on a ladder, and there is only the one. At the front they are doing the sun, and all the cows have sat down.
+- **I Only Want It for the Weekend**: Everybody in the street has borrowed something from next door, and by now it is all at the wrong house. There is a lighthouse in one garden, a pier in another, and a bridge where there is no river. Everyone is walking up and down the road carrying something and looking the other way. Nobody has asked about the elephant.
+
 **It Moved a Bit in the Spring, From the Top, and This Time Run, It Has Got to Go Where the River Is Blue, Nobody Has Been Cold Since April, How Much Do You Need, and Is It for the Sea, Mind the Wet Paint, and the Whale** (2026-12-25), six cells:
 
 - **It Moved a Bit in the Spring**: A traffic jam that has gone on so long that it is a town. There are beans on the roofs of the buses, a school in a lorry, a chimney on the blue car and a washing line between every pair of lamps. Nobody remembers where it was going. At the very front there is somebody looking for some keys, and the road ahead is empty.
