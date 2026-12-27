@@ -4910,6 +4910,15 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 CutEye, BackBone, RiverLoops, DivingPlate (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. CutEye: a round wall cut through, a clear bulge at the front, a lens behind a gap in a ring, a cord leaving at the back; the far half stands behind in thin hoops. Fly in through the open near side to the crystal.
+2. BackBone: a long easy S of stacked bones, small at the top and large at the bottom, a blade pointing back from each.
+3. RiverLoops: a flat square of land with pines, one river swinging across it in loops, and a bent lake beside one loop. Plant it with its top toward open space.
+4. DivingPlate: a flat slab that bends and slides down under a thick wedge with a volcano on it.
+
 ## 🔴 SaltLattice, RolledNet, InnerEar, SplitGround (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

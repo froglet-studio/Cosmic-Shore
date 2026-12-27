@@ -6038,6 +6038,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 50f3da4d200cc1db0a1d61a3fdaff4a4, type: 2}
     - {fileID: 11400000, guid: 2accf2e1e559ad3127e8b7e14d0f353d, type: 2}
     - {fileID: 11400000, guid: ef290689e78876f58d90a6da9df180fd, type: 2}
+  - Name: RiverLoops
+    ElementConfigs:
+    - {fileID: 11400000, guid: bce961fb457bfe06b9ef8395b4609465, type: 2}
+    - {fileID: 11400000, guid: 2f6777d181f09af0d5732aecb3315140, type: 2}
+    - {fileID: 11400000, guid: 1c2083bdec6ea449184597334929065c, type: 2}
+    - {fileID: 11400000, guid: c9239de5985169a8c7baa589a9684c36, type: 2}
+  - Name: CutEye
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5ffdbd91b058f6f20fd46c11efcf0a21, type: 2}
+    - {fileID: 11400000, guid: 8d05ac51c9cb66d30eafc1f356c288be, type: 2}
+    - {fileID: 11400000, guid: 98aa9295a5cc92afdb4d9953f9b2732c, type: 2}
+    - {fileID: 11400000, guid: b046102714a9b3e3cdf54eab138a4a5d, type: 2}
+  - Name: BackBone
+    ElementConfigs:
+    - {fileID: 11400000, guid: a144feafdf4ba3ae27c37006075275bd, type: 2}
+    - {fileID: 11400000, guid: f5ceed8239640646252c7dab1b84af27, type: 2}
+    - {fileID: 11400000, guid: 54c03e5b49f0af26ace7aa530ea621eb, type: 2}
+    - {fileID: 11400000, guid: be21a0bf65ebfe8ac0fd260bdb4f12a2, type: 2}
+  - Name: DivingPlate
+    ElementConfigs:
+    - {fileID: 11400000, guid: ec7333dd09561dc38e2d6bf38de150ba, type: 2}
+    - {fileID: 11400000, guid: 4d72bc1a2459b2b0382f952480b27c91, type: 2}
+    - {fileID: 11400000, guid: 5bfb51ff9da716aad5b53cc23b700598, type: 2}
+    - {fileID: 11400000, guid: 9acd0b0b6f3c5f5dee1192af226022e7, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8083,6 +8107,14 @@ MonoBehaviour:
     Description: "It knows which way is up, and it will not tell you. Each element is its own plant."
   - Species: SplitGround
     Description: "It took one second, after ten thousand years of nothing. Each element is its own plant."
+  - Species: RiverLoops
+    Description: "It is not lost. It has never been in a hurry. Each element is its own plant."
+  - Species: CutEye
+    Description: "In here you are upside down, and it has decided not to mention it. Each element is its own plant."
+  - Species: BackBone
+    Description: "Stand up straight. Each element is its own plant."
+  - Species: DivingPlate
+    Description: "An inch a year, and it wins every time. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
