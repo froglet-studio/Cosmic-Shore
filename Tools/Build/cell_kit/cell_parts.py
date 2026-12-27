@@ -37,9 +37,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, borders as BD, murals as ML, storeys as SO, cutaways as CA, outings as OU  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, borders as BD, ribbons as RB, murals as ML, storeys as SO, cutaways as CA, outings as OU  # noqa: E402
 
-MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES, **BD.BORDERS, **ML.MURALS, **SO.STOREYS, **CA.CUTAWAYS})
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES, **BD.BORDERS, **RB.RIBBONS, **ML.MURALS, **SO.STOREYS, **CA.CUTAWAYS})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -617,6 +617,18 @@ ABOUT = {
     "Bigdipper": "a big dipper with no way off",
     "Rooftops": "the tops of houses, with cats",
     "Glyphs": "a wall covered in writing that is all birds and eyes",
+    "Sleddogs": "a sled, five dogs, and somebody holding on",
+    "Monkeyvines": "monkeys going along a creeper hand over hand",
+    "Dinosaurs": "dinosaurs on the way somewhere, the small one late",
+    "Circusparade": "the circus coming in by the high street",
+    "Witches": "witches on a clear night, two with cats",
+    "Biggerfish": "six fish, each about to be eaten, and a net",
+    "Trafficjam": "a traffic jam: a bus, hay, a piano on a lorry",
+    "Cranesover": "cranes going over the reeds",
+    "Wagontrain": "covered wagons and oxen",
+    "Penguinslide": "penguins sliding down to the sea",
+    "Chaseindoors": "the cheese, the mouse, the cat, the dog and a broom",
+    "Shipanddolphins": "a ship under full sail, and dolphins",
     "Cavehunt": "bison off a cave roof, and the hunt behind them",
     "Bloodstream": "the inside of a vein, with everything loose in it",
     "Woodside": "the edge of a wood, deer in the gaps",
@@ -1167,7 +1179,7 @@ def membrane_files(name):
     piece, at, _R, size, turn = parts
     still = turn is not None and not np.abs(turn(0.3)).any()
     frames = 2 if still else FRAMES
-    travels = {**FZ.LOOPS, **BD.LOOPS}
+    travels = {**FZ.LOOPS, **BD.LOOPS, **RB.LOOPS}
     loop, hz = travels.get(name, LOOP), 60 if name in travels else 20    # a wall that travels is slow, and must not be seen to step
     q = np.stack([W.quaternion(MB.posed(parts, f / frames)) for f in range(frames)])
     for f in range(1, frames):                                 # neighbours on one side, so the blend takes the short way
@@ -1385,7 +1397,7 @@ QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Br
          "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
-         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, *BD.BORDERS, *ML.MURALS, *SO.STOREYS, *CA.CUTAWAYS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, *BD.BORDERS, *RB.RIBBONS, *ML.MURALS, *SO.STOREYS, *CA.CUTAWAYS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
 PICTURES = (QUIET & set(MB.MEMBRANES)) - {"Veins", "Knitting", "Crazing", "Stitches", "Woodgrain", "Netting"}    # walls drawn a step lighter; these six cover too much for it
 CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
 
