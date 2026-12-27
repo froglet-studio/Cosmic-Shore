@@ -3657,13 +3657,13 @@ Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
 10. **Keep Him on Your Left**: do his two sides look different from each other?
 11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
 
-## 🔴 The Ones in Shops Do Not Know About This, They Are All Going Because He Went, It Is Not for You, Whose Leg Is This, She Is Doing the Lawn, Something Died on Tuesday, He Was Told Not to Go In That Far, It Was Her Mother's Idea, It Only Needs One More Stick, It Is Not Actually Pleased to See You (2026-12-25)
+## 🔴 The Ones in Shops Do Not Know About This, They Are All Going Because He Went, He Put It Back Twice, Whose Leg Is This, She Is Doing the Lawn, Something Died on Tuesday, He Was Told Not to Go In That Far, It Was Her Mother's Idea, It Only Needs One More Stick, It Is Not Actually Pleased to See You (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
 
 1. **The Ones in Shops Do Not Know About This**: do they read as a flock of small parrots, and do you find the hawk?
 2. **They Are All Going Because He Went**: do they read as wildebeest, and do you find both crocodiles?
-3. **It Is Not for You**: does it read as a heron, and do you see the fish coming in?
+3. **He Put It Back Twice**: does it read as a heron, and do you see the fish coming in?
 4. **Whose Leg Is This**: do they read as puppies, and how many do you count?
 5. **She Is Doing the Lawn**: does it read as a dugong, and do you see the mown stripes?
 6. **Something Died on Tuesday**: does it read as a big lizard, and do you see both ends of its tongue?
