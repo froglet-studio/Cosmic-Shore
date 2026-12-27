@@ -629,7 +629,7 @@
   },
   "Space": {
    "ability": "Catch Orbit",
-   "does": "Hold the right stick where you want the hole (let go and the reticle returns to rest) and place a black hole there with RT: fly past it and it swings you round toward it, then lets you go on that heading with the swing's speed. A tap is a half turn; hold and squeeze for more. Place a second hole on the other side while the first is up and a pass between them slingshots you straight forward. The left stick alone flies.",
+   "does": "Hold the right stick where you want the hole (let go and the reticle returns to rest) and place a black hole there with RT: fly past it and it swings you round toward it, then lets you go on that heading with the swing's speed. With the stick at rest the hole is on your nose and throws you straight on, faster; the more you tilt the stick the further the swing turns you, a half circle at full tilt. Push the left stick against a swing to stop it early. Place a second hole on the other side while the first is up and a pass between them slingshots you straight forward. The left stick alone flies.",
    "trigger": "Right stick aims, RT places; hold RT to pick the angle, release mid-swing to leave at once",
    "scales": "More Space starts the swing from further out and lets the reticle reach further.",
    "source": "Docs/Stoat/CONTROLS_PLAN.md; Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md section 1 (the placed hole)"
@@ -642,10 +642,10 @@
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md"
   },
   "Omni": {
-   "ability": "Fulmen",
-   "does": "Fires a branching thunderbolt from your cell's centre that sets prisms along it burning; any omni crystal a branch reaches sends off a smaller bolt of its own.",
-   "trigger": "Pick up an omni crystal",
-   "source": "Assets/_Scripts/Controller/Environment/Fulmen/README.md"
+   "ability": "Lookout",
+   "does": "A super-shielded prism of your colour stands where the crystal was and the view pulls far back for 5 seconds while the Stoat flies itself. Move the reticle onto any prey on screen and bite: the Neck Bite's lunge flies at it however far it is.",
+   "trigger": "Pick up an omni crystal; the right stick (or the mouse) moves the reticle, LT bites",
+   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_OMNI_HUNT.md"
   }
  },
  "Swordfish": {

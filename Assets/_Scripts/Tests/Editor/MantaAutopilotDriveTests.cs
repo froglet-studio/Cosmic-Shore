@@ -119,6 +119,58 @@ namespace CosmicShore.Tests
             }
         }
 
+        // ── Time's turn dial on the trigger turn (2026-12-27). Until then only the touch turn
+        //    (YawsteryActionExecutor) read YawsteryActionSO.turnRateMultiplier, so on a pad, a keyboard
+        //    or a mouse the Time card's "whips the flat turns round faster" did nothing.
+
+        const string MantaPrefabPath = "Assets/_Prefabs/Spacevessels/Manta.prefab";
+        const string YawsteryRightMetaPath = "Assets/_SO_Assets/VesselActions/Manta/YawsteryAction-Right.asset.meta";
+
+        [Test]
+        public void TriggerYaw_AtRest_IsTheAuthoredRate()
+        {
+            Assert.AreEqual(1f, MantaAnalogTurnBoostExecutor.TriggerYawDegrees(1f, 60f, 1f, 1f / 60f), Eps);
+            Assert.AreEqual(-1f, MantaAnalogTurnBoostExecutor.TriggerYawDegrees(-1f, 60f, 1f, 1f / 60f), Eps);
+            Assert.AreEqual(0f, MantaAnalogTurnBoostExecutor.TriggerYawDegrees(0f, 60f, 1.5f, 1f / 60f), Eps);
+        }
+
+        [Test]
+        public void TriggerYaw_FollowsTheTimeDial_AndNeverReverses()
+        {
+            // x1.5 at Time 10: 60 -> 90 degrees a second, either way.
+            Assert.AreEqual(1.5f, MantaAnalogTurnBoostExecutor.TriggerYawDegrees(1f, 60f, 1.5f, 1f / 60f), Eps);
+            Assert.AreEqual(-0.75f, MantaAnalogTurnBoostExecutor.TriggerYawDegrees(-0.5f, 60f, 1.5f, 1f / 60f), Eps);
+            // The floor on the asset (x0.5) is the slowest the dial reads; a broken negative read stops the turn, never flips it.
+            Assert.AreEqual(0.5f, MantaAnalogTurnBoostExecutor.TriggerYawDegrees(1f, 60f, 0.5f, 1f / 60f), Eps);
+            Assert.AreEqual(0f, MantaAnalogTurnBoostExecutor.TriggerYawDegrees(1f, 60f, -2f, 1f / 60f), Eps);
+        }
+
+        [Test]
+        public void MantaPrefab_WiresTheTriggerTurnToTheYawsteryDial()
+        {
+            // Text read, so the check needs no component lookup: the executor's block names the Yawstery asset's guid.
+            string meta = System.IO.File.ReadAllText(YawsteryRightMetaPath);
+            var guid = System.Text.RegularExpressions.Regex.Match(meta, @"guid: ([0-9a-f]{32})").Groups[1].Value;
+            Assert.IsNotEmpty(guid, "YawsteryAction-Right.asset.meta carries a guid");
+
+            string yaml = System.IO.File.ReadAllText(MantaPrefabPath);
+            StringAssert.Contains("yawsteryTuning: {fileID: 11400000, guid: " + guid + ", type: 2}", yaml,
+                "Manta.prefab's MantaAnalogTurnBoostExecutor follows the Yawstery asset's Time turn dial; " +
+                "unwired, Time stops speeding the flat turn on every device but touch.");
+        }
+
+        [Test]
+        public void EveryTriggerDevice_ReachesTheTriggerTurn()
+        {
+            // The pad, the keyboard and both mouse schemes resolve their trigger presses against the gamepad
+            // overrides, where the Manta binds only the analog turn-boost action: the per-frame executor is their
+            // whole turn and Soar. Until 2026-12-27 it named the pad and the keyboard alone.
+            string source = System.IO.File.ReadAllText(
+                "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/MantaAnalogTurnBoostExecutor.cs");
+            StringAssert.Contains("ActiveInputDevice == InputDeviceType.Touch) return;", source);
+            StringAssert.DoesNotContain("device != InputDeviceType.Gamepad", source);
+        }
+
         [Test]
         public void BoostBandOfZero_StillDisablesTheSoar()
         {
