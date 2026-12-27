@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Herb, and You Can Sleep in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Herb, and You Can Sleep in It
+  Description: It is as big as a house, and it is in the same family as the stuff that comes up by the bins. It has got no wood in it. It has got no rings. If you try and burn it, it does not burn, it just looks at you. It holds a lot of water, and a fire comes right across the plain and gets to it, and goes round. So everybody lives under it. The cows have got one side. The man rides up at dinner time with a kettle, and he gets off, and the horse gets off as well, in a way. And he sits down in one of the roots like an armchair. And they say that a house with one of these by it will never do any good. And they always build the house by it. Fly up over the foot and in between the boughs, there are seven, and round the light. And it is very quiet. There is nothing at all until the mountains. And then the kettle goes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0ea589d17e292e1e7989ec59cda8d13c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cfa41091afd61d756207e105d32bd5c9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 22696200
+    RestlessExitVolume: 22693000
+    FrenzyEnterVolume: 22742600
+    FrenzyExitVolume: 22733000
