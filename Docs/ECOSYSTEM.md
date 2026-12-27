@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Hill Is Not at Home to Visitors, It Would All Come Down Otherwise, It Keeps Looking for Ships, That One Can Go Backwards, It Is Not Late, It Is Winter, The Small One Has Got Thunder in It** (2026-12-25), six cells:
+
+- **The Hill Is Not at Home to Visitors**: The hill has hung a notice on itself. It has pulled the path up like a ladder. There is somebody at the bottom with a cake, and he can hear that the wireless is on. It is a very good cake.
+- **It Would All Come Down Otherwise**: They have put braces on the city, because of the big dinner. It would all come down otherwise. There is a button on the town hall that is doing the work of four. Nobody is to laugh before Tuesday.
+- **It Keeps Looking for Ships**: They have sent it inland for a fortnight, for its nerves. It has got a deck chair and a hanky with knots. It keeps looking for ships. A cow came round the corner last night and it saved it.
+- **That One Can Go Backwards**: They have been at it since the ice went. That one can go backwards now, because it got to the river. The people who live in it have been told to hold on to their cups. It is not your go.
+- **It Is Not Late, It Is Winter**: It comes in by the side gate with its lunch on the handlebars. It is not late, it is winter. Somebody has got the kettle on. The night is putting its coat on and it has left everything how it found it.
+- **The Small One Has Got Thunder in It**: That is the big one, and it is mostly air. The small one has got thunder in it. They are not to touch until Saturday. Everybody has brought an umbrella to be on the safe side.
+
 **It Was a Grey One, Everybody Has Sat on the Same Side, Mind the Village, I Make It Ten To, No Lumps, Please, Do the Back Ones as Well** (2026-12-25), six cells:
 
 - **It Was a Grey One**: The clouds are all behind the counter with a number on. It was a grey one, says the hill. They are all grey ones. There is a nice pink one that nobody has come for since the summer, and the lady tries it on when it is quiet.

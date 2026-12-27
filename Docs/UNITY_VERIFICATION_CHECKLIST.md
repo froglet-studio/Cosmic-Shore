@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Hill Is Not at Home to Visitors, It Would All Come Down Otherwise, It Keeps Looking for Ships, That One Can Go Backwards, It Is Not Late, It Is Winter, The Small One Has Got Thunder in It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Hill Is Not at Home to Visitors, It Would All Come Down Otherwise, It Keeps Looking for Ships, That One Can Go Backwards, It Is Not Late, It Is Winter, The Small One Has Got Thunder in It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Hill Is Not at Home to Visitors**: Fly round to the back, where the door is open, and in past its chair. Do not say that you have seen it.
+2. **It Would All Come Down Otherwise**: Follow one brace up the front, over all of the roofs, and down the back where the two of them cross.
+3. **It Keeps Looking for Ships**: Go down the inside of the beam to the cow, and come back under the chair.
+4. **That One Can Go Backwards**: Fly low over the board between the houses, and up past whoever is having a think.
+5. **It Is Not Late, It Is Winter**: Go out through the gate as the sun comes in, and keep to the left of the bicycle.
+6. **The Small One Has Got Thunder in It**: Fly between the two of them while they are staring, then down the chains and over the umbrellas.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Was a Grey One, Everybody Has Sat on the Same Side, Mind the Village, I Make It Ten To, No Lumps, Please, Do the Back Ones as Well (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Was a Grey One, Everybody Has Sat on the Same Side, Mind the Village, I Make It Ten To, No Lumps, Please, Do the Back Ones as Well". Never run in Unity. Toy Box, Cell Selector.
