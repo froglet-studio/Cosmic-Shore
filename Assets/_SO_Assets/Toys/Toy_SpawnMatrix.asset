@@ -6470,6 +6470,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ce0cd0da5956dd4025677952c0949746, type: 2}
     - {fileID: 11400000, guid: 90d7e2c8616a247e339c02aefb50d114, type: 2}
     - {fileID: 11400000, guid: 55eae2f787d2560262632f82a95eb9bd, type: 2}
+  - Name: LastGoodbye
+    ElementConfigs:
+    - {fileID: 11400000, guid: e3f8b4f1f30e2540e876db4d59476497, type: 2}
+    - {fileID: 11400000, guid: d340053f690ce348e40e47019b13e159, type: 2}
+    - {fileID: 11400000, guid: 1d49378af37370f404a990565b6f58d3, type: 2}
+    - {fileID: 11400000, guid: 2aa2b2ffa80b625f0e242c7d173a57ef, type: 2}
+  - Name: AllTheWayOut
+    ElementConfigs:
+    - {fileID: 11400000, guid: 74da2443559c1a2cd2a4631d27acff86, type: 2}
+    - {fileID: 11400000, guid: ac44bb8e64c1f86c0f8b7285630fb654, type: 2}
+    - {fileID: 11400000, guid: ff7642b81336d0a6a450f2f0569bbab6, type: 2}
+    - {fileID: 11400000, guid: 29016c1e9c3cc2c2f1a0daf946da7efd, type: 2}
+  - Name: TheWayToWater
+    ElementConfigs:
+    - {fileID: 11400000, guid: df5e28adf7f323f8dba2882fe31e96b1, type: 2}
+    - {fileID: 11400000, guid: f12d8802c47ee8b23fe870e5dd2d90a2, type: 2}
+    - {fileID: 11400000, guid: 8c07ca7606b739040fc12c3410e6897f, type: 2}
+    - {fileID: 11400000, guid: 8cfaeab0c67b3e87cce0ba90d9dc7f97, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8659,6 +8677,12 @@ MonoBehaviour:
     Description: "It is not sad. It is asking who else is out here. Each element is its own plant."
   - Species: NobodysCat
     Description: "It lets several people think it is theirs. Each element is its own plant."
+  - Species: LastGoodbye
+    Description: "It will be an hour before anyone sees it again. Each element is its own plant."
+  - Species: AllTheWayOut
+    Description: "There is no good reason to do it. It does it every evening. Each element is its own plant."
+  - Species: TheWayToWater
+    Description: "Her mother showed her the way, and her mother before that. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
