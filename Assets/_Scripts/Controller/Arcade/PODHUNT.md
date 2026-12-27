@@ -87,6 +87,18 @@ every candidate, by the search itself):
 | shipped | 1, 2, 3 | 300 s | **0.983** (0.787, 1.188, 0.925) | 0.683 / 0.85 / 0.55 / 0.75 | 0.017 / 0.017 / 0.067 / 0.083 | none |
 <!-- podhunt-search-table:end -->
 
+**What the 300 s baseline shows (shipped, Legendary, seeds 1, 2, 3).** Composite by seed 0.79, 1.19 and 0.93: the
+seed-to-seed swing is 0.40 (lowest to highest; standard deviation 0.20), on a three-seed composite of 0.98. That swing
+is the bar a candidate must clear. No match reached the target of 15, so no time to win exists. Blasts keep landing
+after the opening: on seed 1 the 300 s rate is at or above the 120 s rate on three rungs of four (from match totals;
+the log holds no time for each blast).
+
+**Why most blasts take no petal.** Petals are taken, but rarely: 11 petals over the twelve matches against 170 blasts.
+A scoring blast does drain its victim (`CombatHitDrain.Apply`), and the petal ledger counts only what the victim
+holds. Every hull starts Pod Hunt at level 0 in all four elements (the card has no starting-elements table and the
+judge starts hulls the same way), so a victim has a petal to lose only after it has collected crystals. That is the
+game's own rule and nothing here changes it.
+
 **The first three runs, before those settings** (a 4-core, 16 GB cloud machine, one player process at a time, engine built from this branch):
 
 | Run | Rung | Seed | Result | Wall |
