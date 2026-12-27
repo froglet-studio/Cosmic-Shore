@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Will Have to Come Down Some Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Will Have to Come Down Some Time
+  Description: You can see how it happened. There was one cat, and it was going home. And it looked up, and there were four hundred tails. And it sat down. And another cat came by and said, what is it. And it said, shh. And they are all in there, you see, head first. All you can see is the tails. And there is a bit of a breeze and they all go like that. And one of the cats makes a very small noise, it does not know that it is doing it. And they have got a rota. There is one who does nights. And there is an old one with half of an ear, he has seen this before, he says that they have got to come up for air. And there is a kitten who said, are they not leaves. And nobody spoke to it for a week. And the palm knows. It has known for ages. It did think about saying something. But they are very good company, and there has not been a rat since March. And once a day, at about four o clock, when it is quiet, it lets one drop. And there is ever such a fuss. Fly round over their heads, in among the tails, right round the light and out at the top, and do not make a splash.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 145c805861d391c0413044f5df786d56, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3b6d8d39a4a82f19f8f6ccb3cbed86a4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 11500
+    FrenzyExit: 10900
+    RestlessEnterVolume: 17930200
+    RestlessExitVolume: 17927000
+    FrenzyEnterVolume: 17978600
+    FrenzyExitVolume: 17969000

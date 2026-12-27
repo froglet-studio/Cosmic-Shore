@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, One of These Is the Real One to Outside Leg First, I Said Outside (2026-12-27, `claude/forest-cells-136`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{tupelowood,raffiapalm,cabbagetree,seagrape,pohutukawa,fishtailpalm,bottlepalm,treadmillwood,cancanwood,coraclewood,hottubwood,threelegged}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] One of These Is the Real One: along the line where they join, in and out of the fat ones, right round the light, and see if you can go through without a ripple.
+- [ ] Can You Hold the Other End of This: in at the back where they all begin, and pick one, and go the whole way along it, up over the light, and wave to the boy.
+- [ ] It Has Got a Feeling About the Summer: in round the forks, between the tufts, up out of the flowers, right round the light, and take a hat.
+- [ ] Not That Way, That Is the Hotel: low over the sand with them, in under the grapes and out again, down to the light, and mind the one at the back.
+- [ ] It Is Boiling Hot and It Is Christmas: in over the edge, out along the boughs with the red coming down, right round the light, and hang up your coat.
+- [ ] They Will Have to Come Down Some Time: round over their heads, in among the tails, right round the light and out at the top, and do not make a splash.
+- [ ] Two Please, and Have You Got Any Cream: low along the doorsteps, in between the bottles, right round the light behind the float, and shut the gate.
+- [ ] He Only Came in to Ask the Way: along the belt the wrong way, in between the runners, right round the light, and have a drink of water.
+- [ ] And Now the Splits: along the line under all of the legs, up over the frills, right round the light, and go ooh.
+- [ ] Have You Been Past Us Before: in low down the river, round this one and round that one, right round the light, and good morning.
+- [ ] You Get In First and Tell Us What It Is Like: in over the edge, through the steam, right round the light, and mind, it is hot.
+- [ ] Outside Leg First, I Said Outside: along the track in between them, over the ones who have fallen down, right round the light, and out, in, out, in.
+
 ## 🔴 Twelve forests, It Will Be Ready by the Spring to Whatever You Do, Do Not Grab Hold of Anything (2026-12-27, `claude/forest-cells-135`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{scaffwood,honourwood,drumstickwood,stockswood,octopustree,cookpines,matadorwood,rollerwood,dummywood,abseilwood,arecawood,devilsclub}.py`.
