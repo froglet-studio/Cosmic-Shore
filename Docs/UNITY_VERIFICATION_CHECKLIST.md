@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Is the Next One Along to Nothing Personal, It Is the Smell (2026-12-27, `claude/forest-cells-123`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{wrongtree,moneytree,dryad,ragtree,honeyfungus,larchgold,sandalwood,caratseeds,robinsleaves,standanddeliver,nowood,camphor}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Is the Next One Along: round the light between the trunks, and go up through the leaves of the next one along, and do not say anything, it would only upset them.
+- [ ] He Has Said That It Does Not: in along the boughs, under the notes and between the bunches, right round the light, and you may take one, but only a ripe one.
+- [ ] She Has Only Popped Out for a Minute: round after her, between the trees and the light, and go past the sleepy ones quietly, and look in at the gap.
+- [ ] You Must Not Use Nylon: in under the boughs, and let them all go over your back, right round the light, and do not undo anything.
+- [ ] There Is Only One of It: in through the laces, and round the light, and out again between two trees, and mind who you tread on.
+- [ ] They Do It Every Year: up along the path through the gold, twice round the light, and you will have some in your hair till spring.
+- [ ] It Is Only Borrowing: down through the lawn, in between the roots and right round the light, and count how many of them are its own.
+- [ ] One of Them Is a Bean: in along the boughs with the pods all knocking, round the light, and down between the two pans, and try to come out level.
+- [ ] Tuck Them In at the Edges: down with them out of the trees, twice round the light, and put yours on last.
+- [ ] Is That You, Nigel: along the road in the moonlight, under the bough and past the coach, all the way round the light, and do not stop for anybody.
+- [ ] Excuse Me, Have You Seen a Wood: up and down between the trunks and right round the light, and if you get out at the edge then have a look back, and there it is, and he can not hear you.
+- [ ] Nothing Personal, It Is the Smell: out of the door after them, right round the light and round again, and do not say anything to the tree about it.
+
 ## 🔴 Twelve forests, There Will Not Be Any for Ten Years to It Has Gone Out of Tune and Into Leaf (2026-12-27, `claude/forest-cells-122`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{appleman,cidermill,hedgeonlegs,oldolive,squirrelandmarten,balsaman,poplarriver,ropeswing,busqueue,beechtunnel,cloudtree,pianowood}.py`.
