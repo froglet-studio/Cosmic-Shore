@@ -71,6 +71,7 @@ for k, a in enumerate(K.angles(N)):
 for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
     membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=4.0))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
+K.stout_all(["Claw#_#"], limbs, membranes, N, (2.4, 1.8), every=6.0)          # wide enough to see in the game
 SKIN = [f"{w}{{k}}_{q}" for w in ("Bar", "BarIn") for q in range(4)] + [f"Thorn{{k}}_{i}_{q}" for i in range(2) for q in range(2)] + ["Belt{k}", "Mask{k}_0", "Mask{k}_1", "Stride{k}_0_0", "Stride{k}_1_0"]
 FORMS = {
     "Time": K.form(limbs, N, "the memory of the blue.", grow=[("stream", "Thumb{k}_0", 0.6, (0.5, 0.0, -1.0), 5.0)]),

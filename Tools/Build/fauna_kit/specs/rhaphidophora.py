@@ -64,6 +64,7 @@ for k, a in enumerate(K.angles(N)):
         for q, (t, pts) in enumerate(((0.28, ((10.0, -30.0), (4.6, -51.0))), (0.42, ((40.0, -28.0), (48.0, -51.0))))):
             limbs.append(rib(f"Stride{k}_{i}_{q}", f"Hind{k}", [K.along(low, t)[0], V(pts[0][0], 14.0 * up, pts[0][1] + 13.0), V(pts[0][0], 19.0 * up, pts[0][1]), V(pts[1][0], 18.0 * up, pts[1][1])], (2.6, 1.0), 7.0, sway=WALK))          # a stilt of a leg
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
+K.stout_all(["Stride#_#_#"], limbs, membranes, N, (1.6, 1.2), every=6.0)          # wide enough to see in the game
 SKIN = ["Lamp{k}"] + [f"Case{{k}}_{q}" for q in range(5)] + [f"{w}{{k}}_{i}" for w in ("Fringe", "Barb") for i in range(2)]
 FORMS = {
     "Time": K.form(limbs, N, "jump at you.", grow=[("stream", "Claw{k}_0", 0.6, (0.5, 0.0, -1.0), 5.0)]),

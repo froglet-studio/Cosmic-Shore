@@ -48,6 +48,7 @@ membranes += [K.web("Face0", "Face1", 3), K.web("Side0", "Side1", 3)]
 prisms += K.plates(core, tuple(0.14 + 0.112 * j for j in range(8)), (0.7, 5.2, 5.6))
 prisms.append(K.sting(pith, -LONG - 23.6, 6.0))
 STRIDES = [f"Stride{{k}}_{j}" for j in range(SEGMENTS)]
+K.stout_all(["Stride#_#"], limbs, membranes, N, (1.8, 1.0), every=6.0)          # wide enough to see in the game
 FORMS = {
     "Time": K.form(limbs, N, "the whole wave at once.", grow=[("stream", "Trail{k}", 0.96, (0.4, 0.0, -1.0), 44.0)]),
     "Charge": K.form(limbs, N, "do not pick it up.", grow=[("blade", "Hook{k}", 0.4, (1.0, 0.2, 0.2), 12.0)], thorns=["Hook{k}"], bare=["Side{k}"] + STRIDES),

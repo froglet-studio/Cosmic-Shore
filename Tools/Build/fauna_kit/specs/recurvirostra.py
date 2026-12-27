@@ -58,6 +58,7 @@ for k, a in enumerate(K.angles(N)):
         shift = 5.0 * up
         limbs.append(rib(f"Stride{k}_{i}", f"Hind{k}", [K.along(low, 0.40)[0], V(41.0 + shift, 5.0 * up, -30.0), V(38.0 + shift, 6.0 * up, -45.0), V(41.0 + shift, 6.0 * up, -62.0), V(43.0 + shift, 6.0 * up, -80.0), V(53.0 + shift, 7.0 * up, -83.0)], (2.6, 1.4), 6.0, sway=WALK))          # a very long leg
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
+K.stout_all(["Stride#_#"], limbs, membranes, N, (1.4, 1.2), every=6.0)          # wide enough to see in the game
 SKIN = ["Lamp{k}", "Case{k}"]
 FORMS = {
     "Time": K.form(limbs, N, "drive off a cow.", grow=[("stream", "Crest{k}", 0.5, (0.5, 0.0, -1.0), 6.0)]),

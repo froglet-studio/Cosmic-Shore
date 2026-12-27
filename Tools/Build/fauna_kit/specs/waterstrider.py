@@ -43,6 +43,7 @@ for k, a in enumerate(K.angles(N)):
 membranes += [K.web("Brow0", "Brow1", 3), K.web("Keel0", "Flank0", 2), K.web("Flank0", "Keel1", 2), K.web("Keel1", "Flank1", 2), K.web("Flank1", "Keel0", 2)]
 prisms += K.plates(core, (0.34, 0.56, 0.78), (0.8, 3.0, 5.4))
 prisms.append(K.sting(tail, -67.6, 5.0))
+K.stout_all(["Rudder#", "Oar#"], limbs, membranes, N, (1.8, 1.4), every=5.0)          # wide enough to see in the game
 FORMS = {
     "Time": K.form(limbs, N, "one long skate: ribbons off its steering oars.", grow=[("stream", "Rudder{k}", 0.72, (0.8, 0.1, -1.0), 34.0)]),
     "Charge": K.form(limbs, N, "a spike at each knee.", grow=[("blade", "Oar{k}", 0.42, (0.3, 1.0, 0.4), 28.0)], bare=["OarDent{k}1", "RudderDent{k}1", "Feeler{k}"]),

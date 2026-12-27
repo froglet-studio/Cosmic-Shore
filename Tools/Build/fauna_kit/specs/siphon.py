@@ -48,6 +48,7 @@ for k, a in enumerate(K.angles(N)):
     prisms += K.plates(under, (0.62,), (0.5, 1.2, 3.2))
 prisms += K.plates(core, (0.55,), (0.5, 1.2, 3.2))
 prisms.append(K.sting(tail, -LONG - 41.6, 6.0))
+K.stout_all(["Line#_#"], limbs, membranes, N, (1.4, 1.0), every=6.0)          # wide enough to see in the game
 SKIN = ["Sail{k}", "Mouth{k}_0", "Mouth{k}_1", "Mouth{k}_2", "Line{k}_0", "Line{k}_1", "Line{k}_3"]
 FORMS = {
     "Time": K.form(limbs, N, "the squall: a quick bright fringe on a slow thing.", grow=[("stream", "Top{k}", 0.97, (0.5, 0.0, -1.0), 22.0)]),

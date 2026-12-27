@@ -6,6 +6,7 @@ the four element forms from the body itself: Mass's scale is solved from the shi
 """
 import math
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -233,6 +234,18 @@ def stout(names, limbs, membranes, a, wide=(5.0, 3.2), every=3.4):
         other = dict(leg, name=name + "In", parent=name, path=twin, to=list(twin[-1]), filled=True)
         limbs.insert(next(i for i, s in enumerate(limbs) if s is leg) + 1, other)
         membranes.append(web(leg, other, 2, every=every))
+
+
+def stout_all(families, limbs, membranes, n, wide=(1.4, 1.0), every=5.0):
+    """`stout` for every limb of a family, each in its own half of the body: "Stilt#_#" is all the stilts. A limb that is one
+    bare line is under a pixel wide in the game, so a spider was a dot without legs. No limb and no prism moves."""
+    for family in families:
+        names = [s["name"] for s in limbs if re.fullmatch(family.replace("#", r"\d+"), s["name"])]
+        if not names or len(names) % n:
+            raise ValueError(f"{family}: {len(names)} limbs do not share out over {n} halves")
+        for i, name in enumerate(names):
+            stout([name], limbs, membranes, angles(n)[i * n // len(names)], wide, every)
+            find(limbs, name + "In")["shell"] = True      # the strip is part of its limb: it must not count as a limb the attack whips
 
 
 def sting(limb, z, long=5.0):

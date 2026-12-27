@@ -70,6 +70,7 @@ for k, a in enumerate(K.angles(N)):
 for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
     membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
+K.stout_all(["Stride#_#"], limbs, membranes, N, (1.6, 1.1), every=6.0)          # wide enough to see in the game
 SKIN = ["Keel{k}"] + [f"{w}{{k}}_{i}" for w in ("VaneIn", "Vein", "Frill", "Lamp") for i in range(2)]
 FORMS = {
     "Time": K.form(limbs, N, "cannot fold it away.", grow=[("stream", "Horn{k}", 0.6, (0.5, 0.0, -1.0), 5.0)]),

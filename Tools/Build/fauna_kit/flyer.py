@@ -15,6 +15,7 @@ reads in the game; a patch is a solid shape, which is how LIGHT reads. So draw o
            a WING patch must have "front" or "hem": rooted on the centre it is stretched to the middle of the body
            names: Nose Mask Dome Rim Cheek Cheek0 Band Band0 Band1 Band2 (a name with Wing in it breaks law L9)
   tail     the light part of the tail; "dark_tail": True leaves it dark, with an edge
+  coarse   1.6 or so for a butterfly: fewer points on every line, so big wings stay under the vertex limit
   fingers  spread wing-tip feathers of a soaring bird, or long thin tail feathers: (parent, root, tip);
            "stout_fingers": True makes them wide enough to see in the game (a tail needs it, wing tips do not)
 
@@ -73,12 +74,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
 N, LONG = 2, {long}
+COARSE = {coarse}          # how far apart the points of a line are: more for big soft shapes, or the body is too heavy
 BOB = {{"dir": [0, 0, 1], "amp": 3.0, "waves": 0.2, "pow": 1.2}}
 SWING = {{"dir": [0, 1, 0], "amp": 3.0, "waves": 0.5, "pow": 1.8}}
 
 
 def rib(name, parent, points, girth=(1.4, 1.0), step=3.0, **own):
-    return K.grown(name, parent, points, girth=girth, design="rib", section=2, step=step, **own)
+    return K.grown(name, parent, points, girth=girth, design="rib", section=2, step=step * COARSE, **own)
 
 
 def near(limb, p):
@@ -129,7 +131,7 @@ SPEC = {{
     "steering_up": "carried",
     "mouth": "front",
     "clade": {{"real": {real}, "kept": {kept},
-              "changed": ["the heart at its bill", "one bird made of two mirrored halves"], "vessel": "Squirrel"}},
+              "changed": {changed}, "vessel": "Squirrel"}},
     "spindles": [core] + limbs + [tail],
     "membranes": membranes,
     "prisms": prisms,
@@ -185,7 +187,8 @@ def write(bird):
         f0=f[0], f1=f[1], f2=f[2], f3=f[3], species=quoted(bird["species"]), premise=quoted(bird["premise"]), role=quoted(bird["role"]),
         real=quoted(bird["real"]), kept="[" + ", ".join(quoted(x) for x in bird["kept"]) + "]", feel=quoted(bird["feel"]),
         sway_hz=bird.get("sway_hz", 0.7), top_speed=bird.get("top_speed", 80.0), turn_rate=bird.get("turn_rate", 12.0),
-        speed_ease=bird.get("speed_ease", 0.35))
+        speed_ease=bird.get("speed_ease", 0.35), coarse=float(bird.get("coarse", 1.0)),
+        changed="[" + ", ".join(quoted(x) for x in bird.get("changed", ("the heart at its bill", "one bird made of two mirrored halves"))) + "]")
 
 
 def main():

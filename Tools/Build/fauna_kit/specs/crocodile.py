@@ -44,6 +44,7 @@ for k, a in enumerate(K.angles(N)):
 membranes += [K.web("Snout0", "Snout1", 6), K.web("Keel0", "Flank0", 3), K.web("Flank0", "Keel1", 3), K.web("Keel1", "Flank1", 3), K.web("Flank1", "Keel0", 3), K.web("Hem0", "Hem1", 5)]
 prisms += K.plates(core, (0.30, 0.45, 0.60, 0.75, 0.90), (1.0, 8.4, 3.4)) + K.plates(tail, (0.08, 0.20, 0.32, 0.44, 0.56), (1.0, 5.0, 3.2))
 prisms.append(K.sting(tail, -107.6, 6.0))
+K.stout_all(["Hind#", "Fore#"], limbs, membranes, N, (1.8, 1.3), every=6.0)          # wide enough to see in the game
 FORMS = {
     "Time": K.form(limbs, N, "the lunge: ribbons off its hind feet.", grow=[("stream", "Hind{k}", 0.95, (0.8, -0.2, -1.0), 40.0)]),
     "Charge": K.form(limbs, N, "all teeth: a tusk at each side of the jaw.", grow=[("blade", "Snout{k}", 0.30, (0.9, 0.5, 1.0), 32.0)], bare=["ForeToe{k}0", "ForeToe{k}2", "HindToe{k}0", "HindToe{k}2"]),

@@ -63,6 +63,7 @@ for k, a in enumerate(K.angles(N)):
     limbs.append(keel)
 membranes += [K.web("Side0", "Side1", 2), K.web("Face0", "Face1", 2)]
 prisms.append(K.sting(tail, -LONG - 21.6, 5.0))
+K.stout_all(["Steer#", "Row#"], limbs, membranes, N, (1.8, 1.4), every=6.0)          # wide enough to see in the game
 SKIN = ["Lamp{k}", "Case{k}", "Feeler{k}"] + [f"{n}Ring{{k}}_{i}" for n in ("Row", "Steer") for i in range(2)]
 FORMS = {
     "Time": K.form(limbs, N, "it is standing still somewhere else.", grow=[("stream", "Steer{k}", 0.9, (0.5, 0.0, -1.0), 18.0)]),

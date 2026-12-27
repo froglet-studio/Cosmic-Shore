@@ -70,6 +70,7 @@ for k, a in enumerate(K.angles(N)):
     prisms += K.plates(shield, (0.62,), (0.6, 1.9, 3.8)) + K.plates(drum, (0.26, 0.50, 0.74), (0.6, 1.9, 4.0))
 membranes += [K.web("Shield0", "Shield1", 3), K.web("Drum0", "Drum1", 3)]
 prisms.append(K.sting(tail, -LONG - 51.6, 5.0))
+K.stout_all(["Stilt#_#", "Cane#"], limbs, membranes, N, (1.8, 1.2), every=6.0)          # wide enough to see in the game
 SKIN = ["Ridge{k}", "Lamp{k}"] + ["Band{k}_0", "Band{k}_1"] + [f"Hoop{{k}}_{j}" for j in range(6)] + [f"Tooth{{k}}_{j}" for j in range(3)]
 FORMS = {
     "Time": K.form(limbs, N, "tap, tap, tap, and then not tapping.", grow=[("stream", "Cane{k}", 0.9, (0.5, 0.0, -1.0), 14.0)]),

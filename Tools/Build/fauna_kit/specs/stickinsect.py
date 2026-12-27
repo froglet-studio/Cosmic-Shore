@@ -54,6 +54,7 @@ for k, a in enumerate(K.angles(N)):
     prisms += [p for j in (1, 3, 5) for p in K.plates(knots[j], (0.50,), (0.5, 1.2, 3.4))] + K.plates(knots[0], (0.50,), (0.5, 1.2, 3.0))
 membranes += [K.web(f"Knot0_{j}", f"Knot1_{j}", 2) for j in range(8)] + [K.web("Face0", "Face1", 2)]
 prisms.append(K.sting(tail, -LONG - 8.6, 5.0))
+K.stout_all(["Hind#", "Mid#", "Fore#"], limbs, membranes, N, (1.6, 1.2), every=5.0)          # wide enough to see in the game
 SKIN = ["Face{k}", "Lamp{k}", "Feel{k}", "Thorn{k}"] + [f"Knot{{k}}_{j}" for j in range(8)]
 FORMS = {
     "Time": K.form(limbs, N, "one step an hour, unless you blink.", grow=[("stream", "Knot{k}_6", 0.5, (0.5, 0.0, -1.0), 22.0)]),

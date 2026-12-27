@@ -85,6 +85,7 @@ for k in range(N):          # solid, or it is under a pixel wide in the game (vi
     for outline in (f"Palm{k}", f"Thumb{k}",):
         K.fill(outline, limbs, membranes, prisms, across=2, every=9.0)
 prisms.append(K.sting(tail, -LONG - 29.6, 5.0))
+K.stout_all(["Reach#"], limbs, membranes, N, (2.0, 1.4), every=6.0)          # wide enough to see in the game
 SKIN = [f"FurA{{k}}_{i}" for i in range(11)] + [f"FurB{{k}}_{i}" for i in range(10)] + [f"Seam{{k}}_{j}" for j in range(3)] + [f"Stilt{{k}}_{j}Hook" for j in range(3)]
 FORMS = {
     "Time": K.form(limbs, N, "a slow wave. It is not to you.", grow=[("stream", "Reach{k}", 0.7, (0.5, 0.0, -1.0), 14.0)]),

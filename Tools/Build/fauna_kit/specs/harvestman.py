@@ -36,6 +36,7 @@ for k, a in enumerate(K.angles(N)):
             prisms += K.plates(rise, (0.86,) if j == 1 else (0.56, 0.86), (0.5, 1.5, 3.8)) + K.plates(fall, (0.24,), (0.5, 1.3, 3.6))
     limbs.append(K.grown(f"Palp{k}", "Core", [Q(0.8, -3.0, 0.0), Q(4.0, 1.0, 0.5), Q(5.6, 5.0, 0.0), Q(3.0, 8.6, -0.5)], girth=(0.6, 0.15), design="spar", section=2, sway={"dir": "radial", "amp": 1.2, "waves": 0.4}))
 prisms.append(K.sting(tail, -57.6, 5.0))
+K.stout_all(["Fall#", "Rise#"], limbs, membranes, N, (1.6, 1.0), every=5.0)          # wide enough to see in the game
 FORMS = {
     "Time": K.form(limbs, N, "the quick step: ribbons off its longest feet.", grow=[("stream", "Fall{k}1", 0.96, (0.7, -0.9, 0.6), 38.0)]),
     "Charge": K.form(limbs, N, "eight needles: a blade raised from the high knees.", grow=[("blade", "Rise{k}1", 0.97, (0.5, 0.1, 1.0), 32.0)], thorns=["Fall{k}2", "Fall{k}3"]),

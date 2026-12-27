@@ -38,6 +38,7 @@ membranes += [K.web(f"Tube{k}", f"Tube{(k + 1) % N}", 2) for k in range(N)] + [K
 prisms += K.plates(core, (0.40, 0.72), (0.7, 4.0, 5.0))
 prisms.append(K.sting(pith, -61.6, 7.0))
 KNUCKLES = [f"Knuckle{{k}}_{s}_{q}" for s in (0, 1) for q in (0, 1, 2)]
+K.stout_all(["Stilt#_#"], limbs, membranes, N, (2.4, 1.6), every=6.0)          # wide enough to see in the game
 FORMS = {
     "Time": K.form(limbs, N, "drifting off: ribbons where it stood.", grow=[("stream", "Side{k}", 0.6, (0.8, 0.0, -1.0), 42.0)]),
     "Charge": K.form(limbs, N, "every joint lit.", grow=[("blade", "Side{k}", 0.4, (1.0, 0.0, -0.5), 18.0)], thorns=["Stilt{k}_1"], bare=["Side{k}", "Tube{k}"]),

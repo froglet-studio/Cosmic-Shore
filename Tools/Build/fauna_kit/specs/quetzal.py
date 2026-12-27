@@ -83,6 +83,7 @@ for k in range(N):          # solid, or it is under a pixel wide in the game (vi
     for outline in (f"Quill{k}_0", f"Quill{k}_1", f"Quill{k}_2", f"Quill{k}_3",):
         K.fill(outline, limbs, membranes, prisms)
 prisms.append(K.sting(tail, -LONG - 64.6, 5.0))
+K.stout_all(["Plume#"], limbs, membranes, N, (2.4, 2.0), every=6.0)          # wide enough to see in the game
 SKIN = ["Lamp{k}", "Fan{k}"] + [f"Hoop{{k}}_{j}" for j in range(3)] + [f"Crest{{k}}_{j}" for j in range(5)]
 FORMS = {
     "Time": K.form(limbs, N, "the bird went by. The rest is still going by.", grow=[("stream", "Plume{k}", 0.9, (0.5, 0.0, -1.0), 26.0)]),
