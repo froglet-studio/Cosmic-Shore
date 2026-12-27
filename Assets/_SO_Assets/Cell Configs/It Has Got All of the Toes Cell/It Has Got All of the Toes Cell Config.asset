@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got All of the Toes Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got All of the Toes
+  Description: He had been there for fifteen years. He had got a goat, and an umbrella, and a parrot that could say his name. And he had got a post, and he cut a line in it every day, so that he would not lose Sunday. And he was going to his boat, and he looked down. And there was a foot. It was just in the sand, in the middle, and there was only one. And he looked for the next one. And he put his own foot next to it, and it was too big. And he had wanted somebody to come every single day. And he ran home, and he did not come out for three days. And I said, why was he not pleased? And my sister said, because it was not somebody. It was a foot. And how is there only one! She says that it is a mistake, and a lot of clever people have written to the newspaper. There might have been a wave. And there was a real one, he was called something else, and he was on an island for four years with some cats. And when he got home he could not do it. He dug a cave in his dad's garden and he sat in there. And there is a footprint in some mud and it is three and a half million years old. There are two of them walking. And there is a little one, and it has put its feet in the big one's feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12827fc1fc9c9975b50c4b5eb9c02096, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3213cb67325897ff42168a229ba02e6d, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cd812ef44c177d8b8b4f83e60fa1aeed, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c729fd27ce493a24a4b60a93582a5a6b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 21502200
+    RestlessExitVolume: 21499000
+    FrenzyEnterVolume: 21548600
+    FrenzyExitVolume: 21539000
