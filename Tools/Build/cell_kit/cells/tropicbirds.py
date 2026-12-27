@@ -17,7 +17,7 @@ SEED = 1358
 NAME = "They Do This Bit Backwards"
 DESCRIPTION = "They can hardly walk. On land they shove themselves along on their fronts, like somebody looking for a contact lens. But they've come up here, over the edge of the island, where the wind hits the cliff and has to go up, and one of them has stopped in the air. Then it goes backwards. It goes backwards in a circle, over the top of the other one, and lets its tail hang down and swing across, two long white feathers, longer than all the rest of it, and just touches. And the other one drops underneath and does the same. They might keep it up for half an hour. Nobody else can do it. They are making a good deal of noise about it, to be fair."
 SUBJECT = "White-tailed tropicbirds, two of them in courtship display flight, flying backwards round each other with long tail streamers."
-PARTS = {"nucleus": "Boxingring", "membrane": "Kites", "cytoplasm": ("Parade", "even"), "sky": "Cloudtops"}
+PARTS = {"nucleus": "Boxingring", "membrane": "Kites", "cytoplasm": ("Parade", "even"), "sky": "Nextcounty"}
 ORIGIN = {
     "maker": "living tropicbirds, and wind coming up a cliff",
     "today": "a bird that flies backwards to be admired",
