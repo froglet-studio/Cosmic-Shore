@@ -5,9 +5,14 @@ pathfinder); these draw what the Stoat flies today, in parts `StoatHUDView.Refre
 hull, so it is dilated (lesson 82) and drawn side-on where its legs read (Ripple, Heavy Launch) and from above on the orbit.
 Picks made by the session on Garrett's go-ahead to choose:
 
-  Charge  Ripple            the pair let go - the attractor (solid) and repulsor (ring) meeting - throws a space-time
-                            ripple (white arcs) at a fauna (danger), anti vessel and fauna only; Siphon (Charge 5): the
-                            stripped petals coming back. The plate stays the ripple a let-go would throw.
+  Charge  Neck Bite         (redrawn 2026-12-27, Yash: "fix the Charge card icon"; the card still drew the ripple, retired
+                            2026-12-10.) The Stoat (domain, side-on so its legs read) lunging left to right onto the neck
+                            of its prey (a creature, danger) inside the LOCK RING (white, four arcs: faint with nothing in
+                            the ring, bright while a prey is locked - StoatLatchExecutor.HasLock). Big Game (Charge 5): the
+                            ring holds a school, the giant the bite is taken out of. The plate is the latch's cooldown,
+                            full when the left trigger will jump (StoatLatchExecutor.Ready01). The parts keep the ripple's
+                            file and field names so no guid, prefab or view field moves; RipplePair is the retired hole
+                            pair, which StoatHUDView never draws.
   Mass    Heavy Launch      the Stoat (domain) flung out of the orbit, side-on and leaping, its kick (white) behind it and
                             its wake (domain prisms) laid along the line; Armoured Wake (Mass 5): the wake rimmed white.
   Space   Catch Orbit       the pair - the attractor (solid) and repulsor (ring) - with the Stoat caught on the orbit round
@@ -44,12 +49,15 @@ def grown(m, px):
     return toy_portraits.grown(m, px)
 
 
-# ---- Charge: Ripple ---------------------------------------------------------------------------------------------------------
-RC = (40, 64)
+# ---- Charge: Neck Bite (the parts keep the ripple's names) --------------------------------------------------------------
+RC = (40, 64)                # the retired hole pair's centre (RipplePair only)
+LOCK, LOCK_R = (90, 76), 32  # the lock ring round the prey
+PREY, PREY_S = (92, 70), 12
 
 
 def r_stoat():
-    return stoat(72, 40, 104, dil=2.4, side=True)
+    """The lunge: side-on, nose down onto the prey's neck, flying left to right."""
+    return stoat(80, 56, 44, roll=20, dil=3.0, side=True)
 
 
 def r_pair():
@@ -57,22 +65,20 @@ def r_pair():
 
 
 def r_rings():
+    """The lock ring: four arcs with a gap on each axis, cut clear of the Stoat that crosses it."""
     out = empty()
-    for r, w in ((24, 6), (38, 5.5), (52, 5)):
-        out |= band(RC[0], RC[1], r, -50, 50, w=w)
-    return out
+    for k in range(4):
+        out |= band(LOCK[0], LOCK[1], LOCK_R, 90 * k + 14, 90 * k + 76, w=5.5)
+    return out & ~grown(r_stoat(), 3)
 
 
 def r_fauna():
-    return toy_portraits.fish(104, 64, 15)
+    return toy_portraits.fish(PREY[0], PREY[1], PREY_S) & ~grown(r_stoat(), 2.5)
 
 
 def r_siphon():
-    out = empty()
-    for i in range(4):
-        t = (i + 0.5) / 4
-        out |= disc(96 - t * 30, 76 + t * 22, 3.2)
-    return out
+    """Big Game: the rest of the school the ring now holds, under the one being bitten."""
+    return toy_portraits.fish(80, 93.5, 6.2) | toy_portraits.fish(102, 93.5, 6.2)
 
 
 # ---- Mass: Heavy Launch -----------------------------------------------------------------------------------------------------
@@ -189,14 +195,15 @@ def fulmen():
 PART_EXEMPT = {"at40": "a part: the HUD draws the card whole", "components": "a part", "gap": "a part",
                "coverage": "a part", "box_fill": "a part", "in_box": "a part", "thin": "a part", "specks": "a part"}
 
-RIPPLE_PARTS = [("RippleStoat", "Stoat_RippleStoat", "rippleStoatIcon", r_stoat, "the Stoat side-on (domain)"),
+RIPPLE_PARTS = [("RippleStoat", "Stoat_RippleStoat", "rippleStoatIcon", r_stoat,
+                 "Neck Bite: the Stoat lunging onto its prey's neck (domain)"),
                 ("RipplePair", "Stoat_RipplePair", "ripplePairIcon", r_pair,
-                 "the pair meeting: attractor and repulsor (white)"),
+                 "the retired hole pair (never drawn since 2026-12-10)"),
                 ("RippleRings", "Stoat_RippleRings", "rippleRingsIcon", r_rings,
-                 "the ripple (white; faint with no pair held)"),
-                ("RippleFauna", "Stoat_RippleFauna", "rippleFaunaIcon", r_fauna, "a fauna it reaches (danger)"),
+                 "Neck Bite: the lock ring (white; faint with nothing in the ring, bright on a lock)"),
+                ("RippleFauna", "Stoat_RippleFauna", "rippleFaunaIcon", r_fauna, "Neck Bite: the prey (danger)"),
                 ("RippleSiphon", "Stoat_RippleSiphon", "rippleSiphonIcon", r_siphon,
-                 "Siphon: the stripped petals coming back (danger; Charge 5)")]
+                 "Big Game: the school the ring holds (danger; Charge 5)")]
 LAUNCH_PARTS = [("LaunchStoat", "Stoat_LaunchStoat", "launchStoatIcon", h_stoat, "the Stoat leaping (domain)"),
                 ("LaunchKick", "Stoat_LaunchKick", "launchKickIcon", h_kick, "the launch's kick (white; launched)"),
                 ("LaunchWake", "Stoat_LaunchWake", "launchWakeIcon", h_wake, "its wake (domain; faint at rest)"),
@@ -234,22 +241,25 @@ ICONS += [dict(name="Stoat_Fulmen", element="Omni", subdir="Core", family=False,
                        "gap": "the omni crystal's plate seams, small beside the bolt"})]
 
 _parts = lambda lst: {n: d for n, _i, _f, d, _a in lst}   # noqa: E731
-LET_GO = [("RippleStoat", "domain"), ("RipplePair", "white"), ("RippleRings", "white"), ("RippleFauna", "danger")]
+LOCKED = [("RippleRings", "white"), ("RippleFauna", "danger"), ("RippleStoat", "domain")]
 LAUNCHED = [("LaunchStoat", "domain"), ("LaunchKick", "white"), ("LaunchWake", "domain")]
 CAUGHT = [("OrbitStoat", "domain"), ("OrbitAttractor", "white"), ("OrbitRepulsor", "white"), ("OrbitRing", "white")]
 GONE = [("SlingAttractor", "white", 0.35), ("SlingOrbit", "white", 0.35), ("SlingWindow", "white", 0.35),
         ("SlingStoatGone", "domain"), ("SlingSpeed", "white")]
 
 CARDS = [
-    dict(name="ripple", element="Charge", before=ICON_DIR + "Stoat_Ripple.png", before_gauge=True,
-         gauge={"no pair held": (0.0, None), "a pair let go": (0.7, None), "Charge 5: Siphon": (0.7, None)},
-         title="Ripple (Charge): the pair let go throws a space-time ripple (white) at a fauna (danger); Siphon brings the "
-               "stripped petals back; the plate is the ripple a let-go would throw",
+    dict(name="bite", element="Charge", before=ICON_DIR + "Stoat_Ripple.png", before_gauge=True,
+         gauge={"nothing in the ring": (1.0, None), "a prey locked": (1.0, None), "just bitten": (0.25, None),
+                "Charge 5: Big Game": (1.0, None)},
+         title="Neck Bite (Charge): the Stoat (domain) lunges onto the neck of the prey (danger) in its lock ring "
+               "(white, bright on a lock); Big Game: the ring holds a school; the plate is the latch's cooldown",
          parts=_parts(RIPPLE_PARTS),
-         states=[("no pair held", [("RippleStoat", "domain"), ("RipplePair", "white", 0.35),
-                                   ("RippleRings", "white", 0.35), ("RippleFauna", "danger")]),
-                 ("a pair let go", LET_GO),
-                 ("Charge 5: Siphon", LET_GO + [("RippleSiphon", "danger")])],
+         states=[("nothing in the ring", [("RippleRings", "white", 0.35), ("RippleFauna", "danger"),
+                                          ("RippleStoat", "domain")]),
+                 ("a prey locked", LOCKED),
+                 ("just bitten", [("RippleRings", "white", 0.35), ("RippleFauna", "danger"), ("RippleStoat", "domain")]),
+                 ("Charge 5: Big Game", [("RippleRings", "white"), ("RippleSiphon", "danger"), ("RippleFauna", "danger"),
+                                         ("RippleStoat", "domain")])],
          lockup_state=1),
     dict(name="launch", element="Mass", before=ICON_DIR + "Stoat_Modes.png",
          title="Heavy Launch (Mass): the Stoat flung out of the orbit, its kick behind it and its wake laid along the "
@@ -285,7 +295,7 @@ CARDS = [
          parts=dict(i=fulmen), states=[("an omni crystal collected", [("i", "white")])]),
 ]
 LOCKUP = dict(
-    Charge=dict(parts=_parts(RIPPLE_PARTS), state=LET_GO, gauge=0.7),
+    Charge=dict(parts=_parts(RIPPLE_PARTS), state=LOCKED, gauge=1.0),
     Mass=dict(parts=_parts(LAUNCH_PARTS), state=LAUNCHED),
     Space=dict(parts=_parts(ORBIT_PARTS), state=CAUGHT),
     Time=dict(parts=_parts(SLING_PARTS), state=GONE),

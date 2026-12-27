@@ -1727,6 +1727,10 @@ button bites (LT), Space holds still.
    on the other seats. Nobody has flown the Stoat here and nothing was measured. Say: does a hole placed in the nucleus
    eat rival mass there, does the stone it leaves count toward your claim, and at Space 5 do the stolen prisms count
    as yours? Can a Stoat team win a brood, and do AI Stoats do anything useful for their team?
+6. **The Charge card is redrawn as the Neck Bite (2026-12-27; art only, never seen on the HUD).** Fly the Stoat and look at
+   the Charge card (first of the four): the Stoat in your colour lunging onto a red fish inside a ring of four white
+   arcs. The arcs are faint with nothing in your lock ring and bright while a creature or rival is locked. At Charge 5
+   two more small fish appear in the ring. Say whether it reads as a bite at HUD size, on PC and on a phone.
 
 ### 🔴 Stoat: the feel pass - slower, a smaller aim area, a gentler bend (`claude/stoat-feel-pass`, 2026-12-10, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
 
