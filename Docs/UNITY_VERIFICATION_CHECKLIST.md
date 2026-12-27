@@ -4232,6 +4232,117 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Thinks They Are Its Sisters, Everybody Hold On to the Rope, You Can See the Shed From Up Here, They Like It Next to the Trolleys, Somebody Is Lying on My Foot, It Had the Ones Off the Ground First, He Does Not Say Much, He Has Put Five Thousand of Them Somewhere, Is This the One for Norfolk, They Could Not Be Bothered to Go Home (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Thinks They Are Its Sisters**: does it read as an alpaca, and do the hens read as hens?
+2. **Everybody Hold On to the Rope**: do they read as people holding a rope, and do you see what is inside it?
+3. **You Can See the Shed From Up Here**: do they read as goats, and do you find both kids?
+4. **They Like It Next to the Trolleys**: do they read as birds in a tree, and do you find the trolleys?
+5. **Somebody Is Lying on My Foot**: do they read as animals asleep, and do you find the one that is awake?
+6. **It Had the Ones Off the Ground First**: does it read as a moose, and do you see that it is stuck in a tree?
+7. **He Does Not Say Much**: do you see which one is the boat?
+8. **He Has Put Five Thousand of Them Somewhere**: does it read as a bird, and do you find the acorns under the grass?
+9. **Is This the One for Norfolk**: does it read as a bird flying, and do you find the small one?
+10. **They Could Not Be Bothered to Go Home**: do they read as bees in a flower?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 There Is More of It Than There Was, Somebody Put Up an Umbrella, It Is Right Behind It, She Said She Would Only Be a Minute, He Has Not Eaten Since April, It Was Her Idea, That Is Dinner and It Is Going Home, That Went Better Than Last Night, You Can Feel It Through the Floor, I Would Know You Anywhere (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **There Is More of It Than There Was**: does it read as a mink, and do you see where the eel goes?
+2. **Somebody Put Up an Umbrella**: does it read as a goat on its back, and do you see the umbrella?
+3. **It Is Right Behind It**: does it read as a cat, and does the thing behind it read as a bag?
+4. **She Said She Would Only Be a Minute**: do they read as a cow and a brush, and do you find the queue?
+5. **He Has Not Eaten Since April**: does it read as a tall bird with chicks, and do you find the one that isn't his?
+6. **It Was Her Idea**: does it read as a monkey in the water?
+7. **That Is Dinner and It Is Going Home**: do they read as a rat and a slice of pizza?
+8. **That Went Better Than Last Night**: does it read as a bird on its front with its wings up?
+9. **You Can Feel It Through the Floor**: does it read as a big cat, and do you find the three kittens?
+10. **I Would Know You Anywhere**: do they read as two zebras, one big and one small?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 The Neighbours Are Already Furious, There Was Going to Be Blossom, It Is Full on the Underneath Too, Nobody Said Left, Hold On to Somebody's Foot, It Has Been Going On Since Two, He Would Like to Do Another One, You Can Hear Him Coming, That Is the Idea, He Has Signed It Here, and Here, It Came With This and Nobody Has Said (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **The Neighbours Are Already Furious**: does it read as a bird at a nest, and do you see the wasps?
+2. **There Was Going to Be Blossom**: do they read as two fat birds, and do you see the buds?
+3. **It Is Full on the Underneath Too**: do they read as birds on a net, and do you see that some are upside down?
+4. **Nobody Said Left**: does it read as a flock, and do you see where it turns white?
+5. **Hold On to Somebody's Foot**: do they read as ants?
+6. **It Has Been Going On Since Two**: does it read as a deer, and do you see the bark?
+7. **He Would Like to Do Another One**: does it read as a face with its mouth open?
+8. **You Can Hear Him Coming, That Is the Idea**: does it read as a big antelope, and do you see the rings at its knees?
+9. **He Has Signed It Here, and Here**: do they read as two small antelopes, and do you find the tear?
+10. **It Came With This and Nobody Has Said**: does it read as an elephant, and does the ring read as its trunk?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has to Go Up There Before Tea, What Are We Running From, We Have Been Looking at You for Some Time, You Said a Word It Knows, You Will Not Believe What They Charge for It, There Was a Gate, As It Happens, She Is Not Broken Down, It Goes for the Highest Bit, It Just Dries Like That, Somebody Has Unpicked a Hat (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has to Go Up There Before Tea**: does it read as a beaver, and does the core read as something it's carrying?
+2. **What Are We Running From**: do they read as birds running, and do you find the one looking round?
+3. **We Have Been Looking at You for Some Time**: do they read as owls, and do you see the heads are at different angles?
+4. **You Said a Word It Knows**: does it read as a dog with its head on one side?
+5. **You Will Not Believe What They Charge for It**: does it read as an animal in a bush, and do you see the cherry?
+6. **There Was a Gate, As It Happens**: does it read as an antelope jumping, and do you see the horns?
+7. **She Is Not Broken Down**: does it read as a cow, and do you see the traffic?
+8. **It Goes for the Highest Bit**: does it read as a bird coming down, and does the core read as a hat?
+9. **It Just Dries Like That**: does it read as a monkey's face?
+10. **Somebody Has Unpicked a Hat**: does it read as a nest, and do you see the bird and the chicks?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Had It a Minute Ago, There Was Somebody Thin in There, They Had Only Gone In for Milk, It Knew Before You Did, He Is With the Council, It Has Got Something for You, Do Not Make Any Sudden Socks, There Is a Queue, You Know, Somebody Has Ordered Forty Light Bulbs, He Likes His Done on Both Sides (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Had It a Minute Ago**: does it read as a dog after its tail?
+2. **There Was Somebody Thin in There**: does it read as a sheep, and does the fleece read as one piece?
+3. **They Had Only Gone In for Milk**: does it read as a car, and do you see the goat?
+4. **It Knew Before You Did**: does it read as a cat on a radiator?
+5. **He Is With the Council**: does it read as a monkey, and do you find the small ones leaving?
+6. **It Has Got Something for You**: does it read as a chick with its beak open?
+7. **Do Not Make Any Sudden Socks**: do they read as polecats, and do you find the sock?
+8. **There Is a Queue, You Know**: do they read as vultures, and do you find the jackal?
+9. **Somebody Has Ordered Forty Light Bulbs**: does it read as a parrot, and do you see the kite?
+10. **He Likes His Done on Both Sides**: do you see the stick and the marshmallow?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Everybody Take a Direction, It Could Do This All Day, It Is a Snake, and That Is That, She Gets Off at the Trough, It Is Not Speaking to Anybody, He Has Been Told About the Sun, There Is a Whole Field Either Side of It, One of Them Has Got to Stay Up, You Go and Tell It (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Everybody Take a Direction**: do they read as birds in a ring?
+2. **It Could Do This All Day**: does it read as a gazelle in the air, and do you find the cheetah?
+3. **It Is a Snake, and That Is That**: do you see that it's a bird?
+4. **She Gets Off at the Trough**: does it read as a pig, and do you see the chicken?
+5. **It Is Not Speaking to Anybody**: does it read as an owl in a towel?
+6. **He Has Been Told About the Sun**: does it read as a monkey's face?
+7. **There Is a Whole Field Either Side of It**: do the cars read as cars?
+8. **One of Them Has Got to Stay Up**: does it read as a chimney with birds round it?
+9. **You Go and Tell It**: does it read as a horse asleep?
+10. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 All Four Feet, and Then You Lean, There Is Another Log Over There, It Happens at About Six O'Clock, This One Is About a Biscuit, She Only Wanted a Go, He Never Once Got One Wrong, It Has to Be That Stone, Your Father Is Down There Somewhere, It Says That This Is Its Roof, Everybody In, There Is a Man in a Hat (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **All Four Feet, and Then You Lean**: does it read as a dog on a board, and does the wave read as a wave?
+2. **There Is Another Log Over There**: do they read as terrapins?
+3. **It Happens at About Six O'Clock**: do they read as lambs?
+4. **This One Is About a Biscuit**: does it read as a piano, and as a dog?
+5. **She Only Wanted a Go**: does it read as a cow in a swing?
+6. **He Never Once Got One Wrong**: does it read as a baboon, and do you see the levers?
+7. **It Has to Be That Stone**: do you see the snail?
+8. **Your Father Is Down There Somewhere**: do the chicks look as if they're falling?
+9. **It Says That This Is Its Roof**: does it read as an aerial with a bird on it?
+10. **Everybody In, There Is a Man in a Hat**: does it read as a marmot standing up, and do you see the flat ones?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has to Think About It First, It Will Not Let You Have It, There Was a Bird, It Does Not Really Want to Fly, So That Is Where They All Go, It Was Not Even Doing Anything, It Is Much Too Hot to Get Up, He Does Not Know How Big He Is, There Was a Brick on That, He Has Got One for Number Twelve (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
