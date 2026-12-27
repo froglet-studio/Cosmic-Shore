@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Wait, I Only Went to Look at a Cow, Whichever Way It Is Facing, That Is the Front, He Said Afterwards That It Was the Tail, He Has Been Doing the Left Eyebrow Since Friday, It Has Got Two of Them, but Never Mind, Whatever You Do, Do Not Say Good Evening** (2026-12-25), six cells:
+
+- **Wait, I Only Went to Look at a Cow**: A walled town at sunset, with its one great gate half shut, and a long line of people and donkeys running for it.
+- **Whichever Way It Is Facing, That Is the Front**: A city made of tents that is moved every night, with the king's striped palace in the middle and another one going up further along the road.
+- **He Said Afterwards That It Was the Tail**: A monk with big patched wings is gliding from the top of an abbey tower, over the wall, to a field of cabbages.
+- **He Has Been Doing the Left Eyebrow Since Friday**: A wall as high as six houses, with four people on hanging planks painting one enormous face on it for the cinema.
+- **It Has Got Two of Them, but Never Mind**: A giraffe in a ribbon being led up a long flight of steps to a palace, with a man holding an umbrella over it on a very long pole.
+- **Whatever You Do, Do Not Say Good Evening**: A town in the middle of the night, with everybody in it walking in their sleep along the tops of the roofs.
+
 **Nobody Tell Them That It Is a Boat, The Soup Is Leaning, The Empress Wants Another Go, It Is Much Better When Somebody Has Driven Over It, He Always Did Want to Go in an Aeroplane, It Was Bigger When We Set Off** (2026-12-25), six cells:
 
 - **Nobody Tell Them That It Is a Boat**: Elephants crossing a wide river on big rafts covered with earth and grass, so that they will think that they are still on the bank.

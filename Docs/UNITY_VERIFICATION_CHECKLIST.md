@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Wait, I Only Went to Look at a Cow, Whichever Way It Is Facing, That Is the Front, He Said Afterwards That It Was the Tail, He Has Been Doing the Left Eyebrow Since Friday, It Has Got Two of Them, but Never Mind, Whatever You Do, Do Not Say Good Evening (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Wait, I Only Went to Look at a Cow, Whichever Way It Is Facing, That Is the Front, He Said Afterwards That It Was the Tail, He Has Been Doing the Left Eyebrow Since Friday, It Has Got Two of Them, but Never Mind, Whatever You Do, Do Not Say Good Evening". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Wait, I Only Went to Look at a Cow**: Run down the road with them, past the bride and the geese, and get in through the gap before the four men have finished pushing. Inside there are narrow houses, a tall keep and a wall to fly round.
+2. **Whichever Way It Is Facing, That Is the Front**: Fly through the tent streets to the palace and up inside it to the top of the pole. Then follow the elephants down the road to where tomorrow's palace has only got half of its roof on.
+3. **He Said Afterwards That It Was the Tail**: Jump off the tower after him, fly over his wings and then under them, and come down along the rows of cabbages. The other monks are all standing on the grass looking up.
+4. **He Has Been Doing the Left Eyebrow Since Friday**: Fly up the face past the planks, over the top, and down among the sticks that hold it up. One corner is not done yet and has only got the squares. The buses in the road can see who it is.
+5. **It Has Got Two of Them, but Never Mind**: Come up the orange path between the two crowds, go under the giraffe and round its neck, and look in at the palace. Round the shore there are big ships with ribbed sails.
+6. **Whatever You Do, Do Not Say Good Evening**: Fly along the roofs beside them, over the washing lines from house to house, then down through the street with the lamps. A policeman is standing there with his hat off, and there is a moon.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Tell Them That It Is a Boat, The Soup Is Leaning, The Empress Wants Another Go, It Is Much Better When Somebody Has Driven Over It, He Always Did Want to Go in an Aeroplane, It Was Bigger When We Set Off (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nobody Tell Them That It Is a Boat, The Soup Is Leaning, The Empress Wants Another Go, It Is Much Better When Somebody Has Driven Over It, He Always Did Want to Go in an Aeroplane, It Was Bigger When We Set Off". Never run in Unity. Toy Box, Cell Selector.
