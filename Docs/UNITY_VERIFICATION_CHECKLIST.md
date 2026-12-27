@@ -44995,3 +44995,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **She Said That She Had Lost Her Way on the Moor**: does it read as two hands holding on?
 31. **A Lovely Idea but He Had Not Thought About When to Stop**: do the petals read as petals?
 32. **Go Round It Three Times and Not the Way a Clock Does**: does it read as a hill with a door in it?
+
+## 🔴 Thirty-two more small worlds: true stories, novels, plays and old tales (2026-12-27, `claude/small-worlds-57`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Cleaned Them Every Day and He Was Still Not On His Own**: do they read as teeth?
+2. **They Were Nearly Home and They Thought It Was His Money**: does it read as a bag coming undone?
+3. **She Did All of Him Except for the Bit That She Was Holding**: does it read as a baby upside down?
+4. **He Had Thought of the Windows and He Thought of the Door**: does the gold read as falling?
+5. **They Said Put In the Best Thing That You Have Got**: does it read as a horse jumping in?
+6. **He Had Beaten Everybody and Then He Was Rude to Her Boy**: can you find the lady with the tile?
+7. **He Said a Name Three Times and Then It Started to Spit**: does it read as a stack of logs?
+8. **They Had a Hundred of Them and Now They Have Got the One**: does it read as a sheep?
+9. **He Took His Shoes Off First and He Said That It Was Grip**: does the bridge read as a sword?
+10. **She Had Never Been on One Until the Day Before She Went**: does it read as a bicycle?
+11. **He Had Only Gone to Fill the Jug and They Liked His Face**: do they read as faces?
+12. **They All Had a Go at the Beads and One of Them Had a Sword**: does it read as a big girl with a shield?
+13. **She Had Asked for What They Had on Their Arms**: does it read as a heap of shields?
+14. **They Put the River Back After and Nobody Said Where**: does the river read as going over the top?
+15. **He Had Come Two Thousand Miles and He Got Up on the Bed**: does it read as a dog asleep?
+16. **They Had Got the Slippers and They Had Got the Spoons**: do the spoons read as spoons?
+17. **She Had Been Told to Have a Rest and to Look at the Wall**: does she read as being behind the bars?
+18. **He Said He Had Not Even Told Them the Half of It**: can you follow the road round?
+19. **She Had Come Down for a Drink and There Were Two of Them**: does it read as a wolf standing over you?
+20. **He Had Tied the Saucepans On and He Said He Was Thunder**: can you find the saucepans?
+21. **He Had No Idea and They Named It After the Captain**: does the bush read as flowers?
+22. **They Had All Paid to Be in It and It Did Not Fit**: does it read as a picture in a frame?
+23. **He Had No Shoes On and He Always Got There Before Them**: do they read as apple trees?
+24. **They All Had One Hand on Their Heart and It Was Hot**: does it feel like a very big room?
+25. **He Said He Had Got a Fountain and Would They Like Some**: does it read as a mirror up some stairs?
+26. **They Had Come for a Battle and Somebody Brought a Flute**: do they read as horses on their back legs?
+27. **She Had Her Own Farm and They Washed the Eggs for Her**: does it read as a mill?
+28. **She Waved at Them and They Were the Same Ones as Yesterday**: can you see that they have no backs?
+29. **She Never Came Down Until the Afternoon**: does it read as a cat?
+30. **They All Tied a Pillow on Their Head and They Went Outside**: does the cloud read as a tree?
+31. **It Was Up a Hill and It Had Still Got Its Kettle On**: does it read as a ship?
+32. **He Sent Them to the Hottest Place There Was and They Sold**: does it read as a pan of treacle?
