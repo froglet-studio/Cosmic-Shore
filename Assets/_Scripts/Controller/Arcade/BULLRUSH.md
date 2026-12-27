@@ -104,7 +104,13 @@ seed-to-seed swing is the bar), the one-gene sweeps with a drop after seed 1, a 
 then a confirm on seeds 101-103 with shipped as the control. Nothing below is a result until the confirm says so.
 
 <!-- bullrush-search:begin -->
-No match of the search has landed yet.
+**Search, Legendary, 300 s matches or to the gore target** (gores a seat a minute, petals taken a seat a minute in brackets; mean of the seeds flown on all four rungs):
+
+| Candidate | seeds | I1 | I2 | I3 | I4 | composite, per seed | composite, mean |
+|---|---|---|---|---|---|---|---|
+| shipped | 1 | 0.00 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 0.00 | 0.00 |
+
+4 matches scored; 0 reached the gore target.
 <!-- bullrush-search:end -->
 
 **To continue on a bigger machine** (32 GB or more lets `REGATTA_JUDGE_WORKERS` rise by one a 10 GB):
