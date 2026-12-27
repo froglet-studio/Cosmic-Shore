@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Sit on the Lid, Everybody Cell Config
+  m_EditorClassIdentifier:
+  CellName: Sit on the Lid, Everybody
+  Description: The hotels go in flat, with the balconies tucked under. The pier rolls up. They wrap the lighthouse in a towel. The donkeys go in the pocket with a carrot. The sand is shaken out first, but there is always some left. The band is still playing in one corner because no one told them. It has got labels on it from all the other places it thought about going. Eleven people are sitting on the lid. Fly in over the hinge, down between the folded streets, and out by the handle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 641c4cbf9bb6277e1213d3d5e6aa157c, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c18f8873fb494e4988f61b7663074783, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0ea19e2b81f6d397b4971be4fb65194e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 40904200
+    RestlessExitVolume: 40901000
+    FrenzyEnterVolume: 40951600
+    FrenzyExitVolume: 40942000

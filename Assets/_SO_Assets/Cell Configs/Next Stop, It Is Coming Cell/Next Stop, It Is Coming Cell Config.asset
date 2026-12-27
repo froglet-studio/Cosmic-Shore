@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Next Stop, It Is Coming Cell Config
+  m_EditorClassIdentifier:
+  CellName: Next Stop, It Is Coming
+  Description: The train does not go. It is too heavy. It stands there with its steam up and they pull the country past it on a rope. Here comes the church. Here come four fields and a bridge. A hundred and ten men are at the end of it with their feet dug in, and Birmingham is stuck.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 24386a29b1d15575c443b73b789662c0, type: 3}
+  Sky: {fileID: 2100000, guid: cf6df654e3ece3cb71a731db8241329e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 38102b28990a11992cae2d82d213f00b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c4ba84bf60806b1bb5f59ea8a75105f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 49672200
+    RestlessExitVolume: 49669000
+    FrenzyEnterVolume: 49719600
+    FrenzyExitVolume: 49710000
