@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Still August in Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Still August in Here
+  Description: The core is a peppermint. He always has one. He blew it up on the last day of the holidays, he is her grandfather, and he had to sit down half way. It is all his breath in here. It is quite warm, it is a little bit damp, and there is some sand, and somebody has got shut in with it. He is a sand hopper, he is called Mr. Wick. He has got a deck chair. He has got no idea. It is snowing out there, there are people going by in scarves, and he is lying in here in the red light and the yellow light with his hat over his eyes. And there is a small girl who comes in the cupboard on a bad day. She has got a new school. She sits on the hoover, and she takes the stopper out, and she lets out a very little bit, and she shuts her eyes. It is peppermint, and it is him, and it is the sea. And then she puts it back quick. It was going down. By March there was a dent. By May it was like a hat, and Mr. Wick had to lie on his side. And then there was a taxi, and there were some very big feet in the hall. He had come on the train with a bucket. He looked at it. She did not say anything. He said, dear me, it has gone down, and he put in a peppermint. And he said, give it here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d784f956f6684f8d0611f41751355f28, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7950ec893a65599da94e79604d71377b, type: 3}
+  Sky: {fileID: 2100000, guid: 6b7227e12ae275a4b2d8a079e7d71b04, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 57965971429c029944ac758dbdb4e74d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e68a74f6671fd8626340758e1571a570, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 108992200
+    RestlessExitVolume: 108989000
+    FrenzyEnterVolume: 109047600
+    FrenzyExitVolume: 109038000
