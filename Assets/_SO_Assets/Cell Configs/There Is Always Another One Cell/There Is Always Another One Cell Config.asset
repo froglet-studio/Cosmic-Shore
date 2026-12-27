@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Always Another One Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Always Another One
+  Description: You twist it. It squeaks. And there is another one, and it looks just like the first one but it is a bit surprised. And you twist that. It has got an apron on, with a robin, and the next one has got an apron on with a robin, and he is smaller. And you think, that must be the last of them. And that is what it is like if you are a tree, only nobody can take it apart. They have got themselves inside. The one that it was last year is in there, all of it, with its arms up, and there is one inside that who was eleven, and it had a very bad winter, and there is one inside that who had a fort. They are all still in there and they are all still that. It has only ever put on another coat. And if you go in, and you go in, and you keep going, there is one right in the middle that is about as big as a match. It has two leaves on. It is a Tuesday in April. It has just come up, and it is looking at it. It has never been told about any of the others. Fly along the line, right round the light, from the big one down to the bean, and tell the little one that it goes ever so well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c7361b2aa1051e5ae7b0f0716c1f85bb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4a2d8f365c64f6887d86b681fec51f72, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 12256200
+    RestlessExitVolume: 12253000
+    FrenzyEnterVolume: 12303600
+    FrenzyExitVolume: 12294000

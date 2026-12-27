@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Did Say That It Was Only Popping Down to It Was the Sea When They Tied Up (2026-12-27, `claude/forest-cells-130`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{mesquiteroot,sassafras,pawpaw,treecourt,quartetwood,treedolls,weightlifter,picketwood,windphone,snowballwood,oilpalm,tamarisk}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Did Say That It Was Only Popping Down: down it, right round the light, three times, and when you get to the wet bit do not drink it all.
+- [ ] Has Anybody Seen My Other Mitten: in under the mittens, right round the light, and try one on.
+- [ ] It Tastes of What Bananas Were Trying to Be: in under the ears, right round the light, and be there on the Wednesday.
+- [ ] The Handle Has Asked to Say Something: in past the jury, right round the light, and take your hat off, and sit at the back.
+- [ ] That Is Uncle Raymond: in through the strings, right round the light, down by the low one, and you will feel it in your teeth.
+- [ ] There Is Always Another One: along the line, right round the light, from the big one down to the bean, and tell the little one that it goes ever so well.
+- [ ] He Had His Porridge: under the bar, right round the light, and do not even think about landing on it.
+- [ ] What Do We Want: round with them, right round the light, and give them a toot.
+- [ ] It Is Not Joined On to Anything: along the wire, right round the light, up the hill, and go in if you want to, you do not have to know what you are going to say.
+- [ ] That One Had a Stone in It: between the walls, right round the light, and keep your head down, and if it is the holly, run.
+- [ ] There Used to Be More of It: down between them, right round the light, until you get to the crooked one, and have a look at the back of the packet.
+- [ ] It Was the Sea When They Tied Up: in under the feathers, right round the light, over the boat, and lick your lips when you come out.
+
 ## 🔴 Twelve forests, It Was Only White From the Road to Knock Once for Yes (2026-12-27, `claude/forest-cells-129`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{ghostgum,umbrellathorn,longbow,schoolphoto,treewedding,boxingwood,fishingtrees,seesawwood,candelabratree,silkfloss,tightropewood,seancewood}.py`.
