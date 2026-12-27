@@ -65,6 +65,52 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Forty-one more caves, from He Only Went Down for the Hat to Good Night, Number Two Hundred and Six (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **He Only Went Down for the Hat**: is it a hat, and who is still at the top?
+2. **It Has Got Its Legs in the Air**: is it a deer, and which way up is it?
+3. **It Was Not About a Goat When It Started**: can you make out the carving?
+4. **It Was the Shovel**: what is it made of?
+5. **He Took a Wrong Turn at the Glacier**: is it a cornet, and is there a flake?
+6. **Handbags, Gloves and Underground Lakes**: what does the dial point at?
+7. **He Said to Wait and He Would Be Five Minutes**: what is on the meter, and does it look full?
+8. **It Has Come Up Lovely**: can you see which half?
+9. **It Was Only the One Coin**: is it a coin, and is the dragon asleep round it?
+10. **Mine Was Taller**: can you read the number on the label?
+11. **He Is Waiting for Him to Go First**: who is standing on the other side?
+12. **They Have All Come Up Here to Be Alone**: is it the moon, and how many caves are lit?
+13. **It Is the Nile**: does it look like a submarine that knows the answer?
+14. **He Kissed It in 1974 and He Has Not Stopped Since**: is it a pair of lips?
+15. **It Was Only Ever for the Post**: is it plain that it is a letter box?
+16. **It Rained Once in 1998**: is it a frog, and is it asleep?
+17. **There Were Nine Sets of Keys and a Duke**: can you see the arm coming through the bars?
+18. **The Way Out Was on the Fold**: can you see where the hole in the map is?
+19. **Nobody Screams at Him Any More**: is it a ghost, and what is its face like?
+20. **They Were Saving the Batteries**: can you read the letter on the sign?
+21. **They Had Been Told to Bring a Rock**: is it a drum, and is everybody holding something?
+22. **He Knows That It Is in Here Somewhere**: is it a marble, and how many more are there?
+23. **And Three Million of Them Said Bless You**: is it a bat, and is it the right way up for one?
+24. **It Is the Only Bit That Is Level**: is it a billiard ball, and does all the rest lean?
+25. **It Said That There Was Room for Eight Persons**: is it a tuba?
+26. **The Drip Was the Best Thing in It**: is it a drip, and does it look pleased?
+27. **It Is Marked on the Map as a Small Puddle**: is it a hat on some water?
+28. **Only Until Somebody Finds a Plank**: whose boots are those on the back?
+29. **He Has Run Out of Blue**: is it a thumb print?
+30. **It Was Only the Two Teas**: is it a teapot, and how many teas are there?
+31. **It Is Still Tuesday Down Here**: can you see that the clock has no hands?
+32. **It Had Only Been Going for Nine Thousand Years**: does it look like an uncle who has nodded off?
+33. **He Could Have Done It in Nine**: is there a big cross on the stone?
+34. **The Bucket Always Comes Up with Something Else**: what is in the bucket?
+35. **He Was Only Going Next Door**: is it a mole, and can you find the cake?
+36. **She Has Got to the Bit with the Dragon**: can you see the shadow on the tent, and what is behind it?
+37. **It Is Looking for a Signal**: is it a troll, and is there a queue on the bridge?
+38. **They All Breathe Out at Five**: is he breathing out?
+39. **None of Them Has Written a Letter**: is there a penguin on the stamp?
+40. **Every One of Them Says Stone**: can you read the label?
+41. **Good Night, Number Two Hundred and Six**: is it a lamp, and are the far ones lit?
+
 ### 🔴 Forty-one more caves, from He Has Read the Sign to It Has Been in Tune Ever Since (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and

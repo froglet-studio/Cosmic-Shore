@@ -294,3 +294,13 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **Thin rods do not make a wing.** At the size of a flying thing a wing is a panel, with a rib or two in another colour.
 - **A gesture that goes all the way round is worth more than another object in front**: a queue, a hose, a line of lamps, a staircase, a train.
 - **Search the finished drafts in parts, and not while the list of known cells is being written**: two runs that started together read half a file and stopped.
+
+## Forty-one more real caves (2026-12-27, batches 588 to 608)
+
+- **A word on the core works with five letters, and no more.** Write it in tall narrow squares (0.047 of the radius wide, 1.8 times as high) in a band of one other colour, and leave a whole column between the letters.
+- **+x is on the LEFT from the way in.** Lay a drawing out with `(middle - i)`, or letters come out backwards.
+- **Give a collection one long shelf that winds up the cave**, not rings of shelves: it reads as one thing, and it takes the eye all the way round.
+- **A curl of wire, a strap or a string on a round thing soon turns into a face.** If it does, use fewer bends and more straight pieces.
+- **Two jokes with the same first line are a double, whatever the score says.** A second first wheel that nobody could see the use of was dropped here.
+- **Search the finished drafts with one fresh list and then without `--fresh`**: every `--fresh` run reads GitHub again, and three at once are slower than one.
+- **Fly eight cells to one start of the player.** Forty-one took seventeen minutes.
