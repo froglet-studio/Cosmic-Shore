@@ -17366,6 +17366,21 @@ And ten more, from a Highland cow's fringe to a cheetah and its dog:
 
 They ask for a reception desk, a small boat, a hammock, a trampoline, a bicycle, and a helicopter.
 
+And ten more, from an owl in a Christmas tree to a frog and a rocket:
+
+- **It Came With the Tree**: a very small owl looking out of a Christmas tree, with the core in the middle of the branches.
+- **They Could Have Walked**: otters going round and round the core on a slide.
+- **There Have Been Nine Twiggys**: a squirrel on water skis, being pulled round the core by a toy boat.
+- **He Is Back, Put the Sardines Out**: a penguin and an old man in a straw hat, either side of the core.
+- **They Came From the Other End of the Field**: cows with their heads over a fence, and somebody playing them the trombone.
+- **It Knows Which Stop**: a dog asleep round the core on the floor of an underground train, with everybody's shoes round the outside.
+- **He Has It With Two Sugars**: a horse with its neck through a cafe window, over the core, and a very big cup of tea.
+- **It Saves Getting the Mower Up There**: a shop with a lawn on its roof, goats on the lawn, and the core in the shop.
+- **He Is Trying All the Buttons**: a bear at the wheel of a small car, with the core on the passenger seat.
+- **It Wanted to Know What the Noise Was**: a frog in the air with its arms and legs out, the core for its tummy, and a rocket behind.
+
+They ask for a slide, a toy boat, a trombone, an underground carriage, a very big cup, and a car.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
