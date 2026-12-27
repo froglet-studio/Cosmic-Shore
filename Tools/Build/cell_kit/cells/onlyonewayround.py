@@ -105,7 +105,7 @@ SHOTS = {
     "back": eye([-560, 420, 900], [0, 0, 0], 108),
     "after": eye([330, -960, -560], [0, -300, 0], 106),
 }
-PARTS = {"nucleus": "Padlocks", "membrane": "Beads", "cytoplasm": ("Whelk", "clumps"), "sky": "Shallows"}
+PARTS = {"nucleus": "Padlocks", "membrane": "Beads", "cytoplasm": ("Whelk", "clumps"), "sky": "Tiles"}
 FLORA = [
     {"species": "Coccolith", "element": "Space", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.6},
     {"species": "Spirogyra", "element": "Time", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.6},

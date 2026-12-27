@@ -17,7 +17,7 @@ SEED = 1398
 NAME = "It Was Only a Brown Bird a Minute Ago"
 DESCRIPTION = "It walks about at the edge of the stream, and it's brown. It's got a bit of grey. You could look at it for an hour and tell somebody afterwards that you hadn't seen anything. Then something comes too close to the nest, and it opens. There's an eye on each side as big as a plate, with red round it, and gold, and black bars, and a whole sunset going off round the edge. It's got its head down underneath and it's hissing. The thing that came too close has remembered an appointment. It stays like that for a while in case, and then it folds one side, and then the other, and it's got a bit of grey on it, and it goes back to looking for a snail."
 SUBJECT = "A sunbittern spreading its wings and tail in a threat display with eyespots."
-PARTS = {"nucleus": "Iris", "membrane": "Fronds", "cytoplasm": ("Feather", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Iris", "membrane": "Butterflies", "cytoplasm": ("Reedbed", "even"), "sky": "Overgrown"}
 ORIGIN = {
     "maker": "living sunbitterns, and a stream with somewhere to stand",
     "today": "a plain creature that has been keeping something folded up",

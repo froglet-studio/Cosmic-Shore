@@ -188,7 +188,7 @@ SHOTS = {
     "taker": eye([460, 300, -1060], [620, 80, 0], 96),
     "above": eye([80, 1090, -420], [0, 0, 0], 110),
 }
-PARTS = {"nucleus": "Luggage", "membrane": "Tendrils", "cytoplasm": ("Haunting", "layers"), "sky": "Colony"}
+PARTS = {"nucleus": "Toytrain", "membrane": "Toyshop", "cytoplasm": ("Haunting", "layers"), "sky": "Colony"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

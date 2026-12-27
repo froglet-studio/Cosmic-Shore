@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Told About the Sun Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Told About the Sun
+  Description: There's a tree standing in the river up to its neck, it's flooded, it does that half the year. And in the top of it there's a man of about seventy who's fallen asleep on a beach. That's what you see. He's bald and he's as red as a post box, and he's got a big ginger coat on, with the collar up. He looks at you. He looks as if you'd asked him for money. It's a monkey. It's blood, it's all just under the skin, and the redder he is the better he's feeling, so if there's one who's gone a bit pink they all give him a wide berth, and nobody marries him. He's got hardly any tail. All the others have got a lovely tail. He's got a nut that you couldn't open with a hammer, and he puts it in his mouth, and there's a crack, and he goes on looking at you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ea55121a14234948041973ebf248b61e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 97643582176f1064b605ab8cfe16d2bb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 20879200
+    RestlessExitVolume: 20876000
+    FrenzyEnterVolume: 20927600
+    FrenzyExitVolume: 20918000

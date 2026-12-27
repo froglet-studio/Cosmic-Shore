@@ -91,3 +91,29 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **Somebody looking out of the core reads from the side** (a goose coming out of a shell). Turned towards you the beak is a lump; with the head turned a quarter away, the beak, the cheek and the bend of the neck all show.
 - **A line that starts in somebody's hands and goes all the way round** (the five gold lines out of the trumpet, There Is an End to It, but Nobody Has Heard It) ties a small person to a big room. The eye finds the person by going back along it.
 - **A long road goes under the heart, not round it**. A spiral that climbed round the moon hid its hat and showed the road from below. A flat spiral, low at the front and high at the back, shows every skater and leaves the face free.
+
+## Hats, hands and faces (2026-12-27, batches 344 to 357)
+
+- **A hat seen from below** hides its cone and whatever lies on it. Tip the brim down at the front by about 0.30. A three cornered hat must rise at both ends, or it looks like parted hair.
+- **A hand** is a small palm of few pieces and five fingers 230 to 375 long and 38 wide, spread from 1.10 to -0.72 (angles). Shorter, fatter fingers turn into a lump.
+- **A singer** is closed lashes, two red cheeks and a very round mouth. **Tears** are three pale rods side by side that run round the face and end in a splash.
+- **Old armour** is pale with patches of gold for the rust. In cyan it does not read.
+- **One person at every door**, always the same one, tells a joke without a word (Everybody Turned Out for the Meeting).
+
+## Coats, crowds and hoods (2026-12-27, batches 358 to 371)
+
+- **A shadow** is a flat violet shape as wide as the road that bends up on a wall and shows its head and hat there.
+- **Umbrellas from behind**, in rows and four colours, are a crowd in the rain.
+- **Shop dummies** are coats of rings with a plain pale ball for a head: no face at all, and the pose does the work.
+- **A head under a hood** (a dryer) needs 65 units between its middle and the rim.
+- **A pirate** is a wide hat that is higher in the middle, a patch, a beard of seven tapered rods and a hook. **A Viking** is a beard of three plaits, wide horns, wide shoulders and a cup that is far too small.
+- **Somebody who waves**: one arm out and up with an open glove, the other hand holding the thing, close to the body.
+- A hat or hair that starts at the edge of the head is eaten by the head: start it at 1.25 times the head's radius.
+
+## Snowmen, suits and collars (2026-12-27, batches 372 to 383)
+
+- **Snowman**: two balls of rings with the coal, carrot and buttons laid FIRST and half as large again as looks right, in a chair of one plain colour.
+- **A man in an animal suit** needs a pale face in a round hole and a pale zip, or it is only another animal.
+- **Hair and curls** sit at 1.7 times the radius of the head. A cardigan, ruff or scarf goes outside the body, inner edge 20 beyond it, and before the body in the file.
+- **Eyes shut and both arms up** in front of everybody is a conductor.
+- **People up in the air**, each tilted another way with arms and legs out, explain a bouncy castle; a row of boots in pairs along the bottom does the rest.

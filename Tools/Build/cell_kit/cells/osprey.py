@@ -16,7 +16,7 @@ KEY = "osprey"
 SEED = 1282
 NAME = "It Likes Them Facing the Front"
 DESCRIPTION = "It goes in feet first, all the way under, and comes up with a fish, and shakes itself in the air like a dog. Then it does a thing that nobody else does. It turns the fish round. One foot in front, one foot behind, so that its nose is pointing the way that they're going. It goes through the air much better like that. The fish gets a very good view of the whole lake, for the first time, and has a lot of questions."
-PARTS = {"nucleus": "Koi", "membrane": "Foam", "cytoplasm": ("Drop", "streams"), "sky": "Shallows"}
+PARTS = {"nucleus": "Koi", "membrane": "Kelpforest", "cytoplasm": ("Drop", "streams"), "sky": "Moonroad"}
 ORIGIN = {
     "maker": "a living osprey over a lake",
     "today": "a creature that carries what it has caught with care",

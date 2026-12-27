@@ -17,7 +17,7 @@ SEED = 1380
 NAME = "It Has Got Something on Its Chin"
 DESCRIPTION = "Somebody stuck a yellow spot on it, on the black bit under its beak, where it couldn't see. Then they put a mirror in. A robin would have a fight with it. A cat would look round the back. The magpie went up to it, and tipped its head, and the other one did as well. It went left and so did that. It walked up and down a bit. Then it looked at that bird's chin, and it stopped, and it put its foot up and scratched its own. It got the spot off, and looked at it, and looked again in the mirror to make sure. There are some apes who can do it, and elephants, and dolphins, and people from about a year and a half. Everybody was very surprised. It did its hair while it was there."
 SUBJECT = "A magpie passing the mirror test, seeing the yellow mark on its own throat in its reflection."
-PARTS = {"nucleus": "PuzzleBall", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Window"}
+PARTS = {"nucleus": "PuzzleBall", "membrane": "Dragonhoard", "cytoplasm": ("Pockets", "even"), "sky": "Nearmoon"}
 ORIGIN = {
     "maker": "living magpies, and somewhere to look at themselves",
     "today": "a creature that knows who it's looking at",

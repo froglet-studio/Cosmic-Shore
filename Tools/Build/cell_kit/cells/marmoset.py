@@ -17,7 +17,7 @@ SEED = 1369
 NAME = "He Has Them Until Six"
 DESCRIPTION = "There are always two. They weigh a quarter of what she does, it's as if you'd had a pair of eight year olds, so she hands them over. He's got one on each side with a fist in his hair. He carries them all day, up and down, along the thin bits, over the gaps, and he can't put them down because there's nowhere that is down. He gives them back at mealtimes. They're sticky. They have a good look at whatever he's eating and then they've got it. He puts on weight before they're born, he does it to be ready, and he has lost it all again by the second week. He's a very small person with an enormous amount of hair, and he looks at you as if you'd said that he was babysitting."
 SUBJECT = "A common marmoset father carrying twin babies, with white ear tufts and a ringed tail."
-PARTS = {"nucleus": "Suds", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Gauze"}
+PARTS = {"nucleus": "Suds", "membrane": "Monkeys", "cytoplasm": ("Orchard", "even"), "sky": "Skylights"}
 ORIGIN = {
     "maker": "living marmosets, two at a time",
     "today": "a father who does the carrying",

@@ -338,7 +338,7 @@ SHOTS = {
     "wrong": look(at(FIRST + math.tau * 7.0 / N - 0.40, -0.42, 860), at(FIRST + math.tau * 7.7 / N, 0.0, 740), 104, at(FIRST + math.tau * 7.5 / N)),
     "far": look(UP * 1080 + at(0.4) * 0.5, at(0.4) * 0.2, 104, at(2)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Pappus", "layers"), "sky": "Aurora"}
+PARTS = {"nucleus": "Mills", "membrane": "Clocktower", "cytoplasm": ("Pappus", "layers"), "sky": "Lighthouses"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

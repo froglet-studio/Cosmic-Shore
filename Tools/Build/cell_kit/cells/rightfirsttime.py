@@ -172,7 +172,7 @@ SHOTS = {
     "wing": eye([1010, 260, 250], [330, 40, 640], 100),
     "above": eye([-120, 1060, -430], [0, -80, 80], 104),
 }
-PARTS = {"nucleus": "Satellites", "membrane": "Bottles", "cytoplasm": ("Fireworks", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "Spacewalk", "membrane": "Moonshot", "cytoplasm": ("Fireworks", "streams"), "sky": "Listeners"}
 FLORA = [
     {"species": "Mistletoe", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "PricklyPear", "element": "Charge", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

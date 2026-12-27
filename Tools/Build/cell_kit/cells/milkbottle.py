@@ -16,7 +16,7 @@ KEY = "milkbottle"
 SEED = 1301
 NAME = "They Have Been at the Cream Again"
 DESCRIPTION = "The milk came before it was light and it was left on the step, and the cream was at the top. One of them found out in 1921. It went through the lid and had a drink, and the one next to it was watching. By the war they were doing it all over the country, and nobody had taught them, except each other. Some of them used to follow the cart. People put a stone on top, and a yoghurt pot, and they learned those too. Then the milk stopped coming to the door. They've probably forgotten by now."
-PARTS = {"nucleus": "Splash", "membrane": "Fronds", "cytoplasm": ("Snowflake", "even"), "sky": "Rooftops"}
+PARTS = {"nucleus": "Saucers", "membrane": "Fronds", "cytoplasm": ("Castaway", "even"), "sky": "Rooftops"}
 ORIGIN = {
     "maker": "a living blue tit on a doorstep on a cold morning",
     "today": "a creature that learns something by watching next door",

@@ -17,7 +17,7 @@ SEED = 1377
 NAME = "He Can't Be Bothered with the Red Ones"
 DESCRIPTION = "There used to be only red ones. Then somebody let some grey ones out in a park, because they were smart, and in a hundred years there were hardly any of the other sort left. Nobody could do anything about it. They tried traps. They tried asking people to eat them. And then the martens came back, on their own, by night, over the hills. The grey ones had never met one. They're fat, and they spend all day on the ground, and they don't look up. The red ones have known about martens for ten thousand years, and they weigh nothing, and they go out along the thin bits where he can't. So now there are red ones again. She's sitting at the very end of it having a nut. She has seen all this before."
 SUBJECT = "A pine marten chasing a grey squirrel while a red squirrel looks on."
-PARTS = {"nucleus": "Nest", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Veil"}
+PARTS = {"nucleus": "Oakchase", "membrane": "Squirrels", "cytoplasm": ("Oakfall", "even"), "sky": "Redwoods"}
 ORIGIN = {
     "maker": "living martens and two sorts of squirrel",
     "today": "a hunter that puts something right without meaning to",

@@ -17,7 +17,7 @@ SEED = 1392
 NAME = "That Is Everybody"
 DESCRIPTION = "They're called Najin and Fatu. Najin is the mother, she's the one who leans on things. There were two thousand of them when somebody last thought to worry, and now there's a field in Kenya with a good fence, and that's everybody. They don't know. They think it's a quiet part of the day. They have grass, and a mud bath, and a rhino of another sort next door to talk to, and a man called Zacharia who knows which ear likes scratching, and people with torches who walk round them all night. There's something in a freezer in Berlin at a hundred and ninety-six below that's got their name on. People are working very hard on it. She has put her chin down on the grass, and the small one, who's twenty-six, has put hers next to it."
 SUBJECT = "The last two northern white rhinos, Najin and Fatu, with their guard."
-PARTS = {"nucleus": "SeedHead", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Elephants", "membrane": "Familytree", "cytoplasm": ("Waiting", "even"), "sky": "Savanna"}
 ORIGIN = {
     "maker": "living rhinos, and somebody to sit up with them",
     "today": "the last two of something, being looked after",

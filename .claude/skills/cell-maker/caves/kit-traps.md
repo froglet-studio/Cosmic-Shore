@@ -17,3 +17,15 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **`cell.py write` answers `FAIL - 1 of 4 cells` when one cell passed**, not when one failed, and writes nothing for the rest. Read each cell's own line.
   `fly.py` now ends with an error when the selector does not offer a cell; before, a cell that was never written looked flown.
 - **When one team's volume is too large, thin its edges first**: `write` refused the snowball cell until its cyan rims went from 15 thick to 11.
+
+- Never give a drawing function a name that the kit uses (`room`, `at`, `eye`, `window`, `ball`, `FACE`). It fails only later, when the sites are found.
+- `write_` takes the size of one DOT, not of one letter. A letter is 6 dots wide, so 15 fits five letters on a board of 480.
+- A new key may be in use already: `ls` it in `cell_kit/cells` before drawing, or the pictures you look at are of another cell.
+- When one team is thinned hard, look for the team that is short, not for the one that is thinned. Give the short one a band of the big thing, or make its big surfaces thicker (tent canvas 34 instead of 14).
+- Each picture is 1 to 2 MB and a container has a fixed allowance: a full disk cuts files short without an error in the file. Delete old flight pictures after a merge.
+
+- A plate's size is (across, thick, along). With the wrong order a wall turns into slats, and neighbours crush each other.
+- A cloth that is carried (veil, sheet, carpet) is one smooth slope of plates laid FIRST. Folds down its length make the plates cut into each other, and two thirds of them go.
+- A filled disc made of rings eats itself: use one square plate inside a ring.
+- Figures in front of a table hide it: stand them at x 320 and start the table at x 600.
+- A name can score as free in the search and still be taken: grep for the exact words in `cell_kit/cells` as well.

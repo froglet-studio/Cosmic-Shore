@@ -408,7 +408,7 @@ SHOTS = {
     "road": look(spot(0.9, 1.55) * (R + 170), spot(0.72, 2.05) * (R + 40), 104, spot(0.8, 1.8)),
     "far": look(-F * 940 - S * 260 + UP * 380, UP * 220, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Masonry", "cytoplasm": ("Snowflake", "layers"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Horses", "membrane": "Cartwheels", "cytoplasm": ("Farriery", "layers"), "sky": "Snowfirs"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

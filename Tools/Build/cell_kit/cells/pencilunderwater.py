@@ -351,7 +351,7 @@ SHOTS = {
     "back": eye(X * 520 + UP * 120 - Z * 260, -Z * 1000, UP, 100),
     "up": eye(Z * 700 - UP * 260, UP * 900 - Z * 300, UP, 110),
 }
-PARTS = {"nucleus": "Koi", "membrane": "Starfish", "cytoplasm": ("Bubbles", "streams"), "sky": "Shallows"}
+PARTS = {"nucleus": "Koi", "membrane": "Fathoms", "cytoplasm": ("Bubbles", "streams"), "sky": "Culvert"}
 FLORA = [
     {"species": "MermaidCup", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "SeaFan", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

@@ -17,7 +17,7 @@ SEED = 1419
 NAME = "It Only Eats the Bones"
 DESCRIPTION = "Everybody else has been. There were wolves, and then ravens, and then the bald ones, and now there's only the bones left, and that's when this one comes. It wants the bones. It'll swallow one as long as your arm. If it's longer than that it carries it up, turns into the wind, looks down for its favourite rock and lets go. Then it follows it down in a spiral to see. It takes them years to get good at it. It's nearly white underneath and it's painted itself orange, on purpose, in a rusty puddle, and it won't be seen doing it. A tortoise was dropped on a playwright once, and he'd gone outside because he'd been told that a house would fall on him. They say it was an eagle. It was probably this one."
 SUBJECT = "A bearded vulture (lammergeier) dropping bones on rocks to break them."
-PARTS = {"nucleus": "Shattered", "membrane": "Strata", "cytoplasm": ("Bone", "even"), "sky": "Edge"}
+PARTS = {"nucleus": "Vultures", "membrane": "Danse", "cytoplasm": ("Dig", "even"), "sky": "Sierra"}
 ORIGIN = {
     "maker": "living vultures with beards, and a mountain with a flat rock on it",
     "today": "a bird that comes when everybody has finished",

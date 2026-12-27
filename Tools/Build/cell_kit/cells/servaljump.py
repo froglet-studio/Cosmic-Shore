@@ -17,7 +17,7 @@ SEED = 1435
 NAME = "She Heard It Turn Over"
 DESCRIPTION = "She hasn't seen it. She's been standing in the long grass with her eyes shut, with those ears, listening to a mouse decide something. Then she went straight up. She can go up nine feet. And she's coming down on a place that's only a noise, with both front feet together, and it's going to be the right place about half the time, which is better than a lion does. She's got the longest legs of any cat for the size of her and the biggest ears, and no money left over for a tail. The mouse has just heard the grass stop. It doesn't know what that means. There's a hole eight inches to its left. It's thinking it might go and see if there are any seeds over there."
 SUBJECT = "A serval pouncing on a mouse in long grass."
-PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Grain", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Mills", "membrane": "Wheat", "cytoplasm": ("Crumbs", "even"), "sky": "Savanna"}
 ORIGIN = {
     "maker": "living servals, and living mice in long grass",
     "today": "a jump that lands on a sound",

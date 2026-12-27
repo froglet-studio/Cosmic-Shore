@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Gone On Ahead Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Gone On Ahead
+  Description: He said one more, and that was at nine o'clock. The core is the street lamp. It has watched them walk home on every night for thirty years, the two of them, one of them upright and one of them flat. Tonight there is only Mr Pugh. His shadow stood about outside the Three Bells for as long as it could. It is a good shadow, but it has its own feet to think of. It has gone home. It has gone down the hill, and over the road, and it has bent itself up against the door of number eleven, very quietly, and got out the shadow of the key. Mrs Pugh has seen it from the bedroom. She has said, and where is the rest of him? The cat has got its shadow. The post box has got its shadow. Mr Pugh is standing under the lamp, and he is looking all the way round his own feet. He is sure that he had it when he came out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d4aa306d7f46d153a55fd4afe15629ad, type: 3}
+  Sky: {fileID: 2100000, guid: b63b9c5a4537a7f782b76eda57a1bf91, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cbbf2e16e06a76706c18c98dc6b662e0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: efe97614d531505d8ff71c45fefa5360, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 114192200
+    RestlessExitVolume: 114189000
+    FrenzyEnterVolume: 114245600
+    FrenzyExitVolume: 114236000

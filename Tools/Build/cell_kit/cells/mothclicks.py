@@ -17,7 +17,7 @@ SEED = 1362
 NAME = "It Can Do His Voice"
 DESCRIPTION = "He can't see it, he can hear it. He shouts, and listens to what comes back, and that's how big it is and that is how far away, and in a moment he'll have it. He's shouting faster and faster. Then the moth starts. It has a little drum in its side, and it clicks, about four thousand times a second, all over the top of him, and now he can hear eleven moths. Or a wall. Or nothing. He goes straight past with his mouth open and gets a mouthful of dark. They've been having this argument for sixty-five million years, up there, over your garden, at the tops of their voices. You can't hear any of it."
 SUBJECT = "A bat echolocating at a tiger moth which jams its sonar with ultrasonic clicks."
-PARTS = {"nucleus": "Moths", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Owlery", "membrane": "Bats", "cytoplasm": ("Lamplight", "even"), "sky": "Nearmoon"}
 ORIGIN = {
     "maker": "a living bat and a tiger moth, both out late",
     "today": "a creature that hunts by shouting and one that shouts back",

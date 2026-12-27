@@ -19,7 +19,7 @@ MAT = "Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat"
 # [HDR] in the shader: the material holds light. Every other colour is held as sRGB and Unity makes light of it.
 HDR = {"_GalacticEmission", "_NebulaColor1", "_NebulaColor2", "_NebulaColor3", "_CoreColor", "_CoreHaloColor",
        "_AndromedaDiskColor", "_AndromedaNucleusColor"}
-VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection", "_CanvasDirection", "_DrapeDirection", "_SeaDirection", "_CloudDirection", "_WheelDirection", "_PipeDirection", "_GlobeDirection", "_GlobeLight", "_GlobePole"}
+VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection", "_CanvasDirection", "_DrapeDirection", "_SeaDirection", "_CloudDirection", "_WheelDirection", "_StandDirection", "_PipeDirection", "_GlobeDirection", "_GlobeLight", "_GlobePole"}
 
 
 def numbers(name=None):
@@ -841,12 +841,730 @@ def _pipe(m, d):
     return st * (1 - out)[:, None] * (wall[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"]), 1 + (out - 1) * min(st, 1.0)
 
 
+def _reach(x, y, ax, ay, bx, by):
+    """How far a point is from the line between two others."""
+    ux, uy = bx - ax, by - ay
+    t = np.clip(((x - ax) * ux + (y - ay) * uy) / np.maximum(ux * ux + uy * uy, 1e-6), 0, 1)
+    return np.sqrt((x - ax - ux * t) ** 2 + (y - ay - uy * t) ** 2)
+
+
+def _oval(x, y, w, h):
+    """How far outside an oval a point is, near enough."""
+    q = np.sqrt((x / w) ** 2 + (y / h) ** 2)
+    return (q - 1) * q / np.maximum(np.sqrt((x / w / w) ** 2 + (y / h / h) ** 2), 1e-3)
+
+
+def _past(edge, x):
+    """1 from the edge on, 0 before it."""
+    return (x >= edge) * 1.0
+
+
+def _unit(x):
+    return np.clip(x, 0, 1)
+
+
+def _grain(x, y, z):
+    return noise(np.stack([x, y, np.zeros_like(x) + z], -1))
+
+
+def _standing(kind, x, y, a, b):
+    """How far outside one standing thing a point is, the thing being one tall; below nought is inside. And its lamps."""
+    lamp = np.zeros_like(x)
+    if kind == 0:                                               # a tree with a flat top
+        lean = (a - 0.5) * 0.24
+        crown = np.minimum(_oval(x - lean, y - 0.80, 0.46, np.where(y > 0.80, 0.13, 0.045)), _oval(x - lean * 2 - 0.10, y - 0.90, 0.25, np.where(y > 0.90, 0.10, 0.04)))
+        crown = crown + 0.011 * np.sin(x * 47 + a * 40) * np.sin(y * 31 + b * 30)
+        limbs = np.minimum(_reach(x, y, 0, 0, lean * 0.4, 0.42) - 0.030, _reach(x, y, lean * 0.4, 0.42, lean - 0.32, 0.82) - 0.014)
+        limbs = np.minimum(limbs, np.minimum(_reach(x, y, lean * 0.4, 0.42, lean + 0.28, 0.82) - 0.014, _reach(x, y, lean * 0.4, 0.42, lean + 0.02, 0.82) - 0.012))
+        return np.minimum(crown, limbs), lamp
+    if kind == 1:                                               # a palm
+        lean = (a - 0.5) * 0.7
+        trunk = np.abs(x - lean * y * y) - 0.022 - 0.012 * (1 - y)
+        trunk = np.maximum(trunk, np.maximum(y - 0.80, -y))
+        px, py = x - lean * 0.64, y - 0.80
+        r = np.sqrt(px * px + py * py)
+        turn = np.arctan2(px, py + r * r * 1.6 + 1e-6) * 11 / 6.2831853 + b      # each leaf hangs over at its end
+        leaf = np.abs(turn - np.floor(turn + 0.5)) / 11 * 6.2831853 * r
+        leaf = leaf - 0.035 * np.maximum(1 - (r / 0.36) ** 2, 0)
+        return np.minimum(trunk, np.maximum(leaf, r - 0.36)), lamp
+    if kind == 2:                                               # a cactus with its arms up
+        ya, yb = 0.28 + 0.22 * a, 0.30 + 0.24 * b
+        d = _reach(x, y, 0, 0, 0, 0.94) - 0.062
+        d = np.minimum(d, np.minimum(_reach(x, y, 0, ya, -0.20, ya), _reach(x, y, -0.20, ya, -0.20, ya + 0.20 + 0.22 * b)) - 0.042)
+        if_b = np.minimum(_reach(x, y, 0, yb, 0.19, yb), _reach(x, y, 0.19, yb, 0.19, yb + 0.16 + 0.24 * a)) - 0.040
+        return np.where(b > 0.3, np.minimum(d, if_b), d), lamp
+    if kind == 3:                                               # a pylon
+        half = 0.13 * (1 - y) ** 2 + 0.022
+        s = np.abs(x)
+        v = y * 9 * (0.6 + 0.4 * y)
+        zig = np.abs(v - np.floor(v) - 0.5) * 2                 # the lacing between its legs
+        d = np.minimum(np.abs(s - half), np.abs(s - half * zig) * 0.55) - 0.006
+        d = np.maximum(d, np.maximum(y - 1, -y))
+        for h, w in ((0.62, 0.20), (0.76, 0.25), (0.90, 0.17)):
+            d = np.minimum(d, np.minimum(_reach(s, y, 0, h, w, h), _reach(s, y, 0, h + 0.05, w, h)) - 0.006)
+        return d, np.exp(-np.sqrt(x * x + (y - 1.01) ** 2) / 0.012)
+    if kind == 4:                                               # a windmill
+        d = np.maximum(np.abs(x) - 0.13 + 0.07 * y, np.maximum(y - 0.62, -y))
+        d = np.minimum(d, np.sqrt(x * x + (y - 0.62) ** 2) - 0.085)
+        px, py = x, y - 0.62
+        t = (a - 0.5) * 1.5
+        px, py = px * np.cos(t) - py * np.sin(t), px * np.sin(t) + py * np.cos(t)
+        q = np.where(np.abs(px) > np.abs(py), 1.0, 0.0)          # the sail this is nearest
+        along = np.where(q > 0.5, np.abs(px), np.abs(py))
+        off = np.where(q > 0.5, py * np.sign(px), -px * np.sign(py))
+        sail = np.maximum(np.maximum(np.abs(off - 0.035) - 0.035, along - 0.42), 0.09 - along)
+        grid = np.minimum(np.abs(off - 0.035), np.abs(along * 18 - np.floor(along * 18) - 0.5) / 18)
+        sail = np.maximum(sail, 0.008 - grid)
+        d = np.minimum(d, np.minimum(sail, np.maximum(np.abs(off) - 0.008, along - 0.43)))
+        lx, ly = (np.abs(x) - 0.0) / 0.026, (y - 0.27) / 0.034
+        return d, np.exp(-np.maximum(np.maximum(np.abs(lx), np.abs(ly)) - 1, 0) * 3) * (b > 0.4)
+    if kind == 5:                                               # a crane on a quay
+        h = np.where(a > 0.5, 1.0, -1.0)
+        x = x * h
+        legs = np.minimum(np.abs(x + 0.10), np.abs(x - 0.10)) - 0.011
+        legs = np.maximum(legs, np.maximum(y - 0.56, -y))
+        d = np.minimum(legs, np.minimum(_reach(x, y, -0.10, 0.30, 0.10, 0.30), _reach(x, y, -0.10, 0.02, 0.10, 0.30)) - 0.007)
+        tip = 0.56 + 0.30 * b
+        d = np.minimum(d, _reach(x, y, -0.26, 0.56, 0.12, 0.56) - 0.020)
+        d = np.minimum(d, _reach(x, y, 0.10, 0.57, 0.52, tip) - 0.011)
+        d = np.minimum(d, _reach(x, y, -0.02, 0.56, 0.02, 0.96) - 0.010)
+        d = np.minimum(d, np.minimum(_reach(x, y, 0.02, 0.96, 0.50, tip), _reach(x, y, 0.02, 0.96, -0.24, 0.57)) - 0.004)
+        drop = 0.16 + 0.3 * a
+        d = np.minimum(d, np.minimum(_reach(x, y, 0.42, tip - 0.05, 0.42, drop) - 0.003, np.maximum(np.abs(x - 0.42) - 0.050, np.abs(y - drop) - 0.026)))
+        return d, np.exp(-np.minimum(np.sqrt((x - 0.52) ** 2 + (y - tip) ** 2), np.sqrt((x + 0.02) ** 2 + (y - 0.50) ** 2)) / 0.013)
+    if kind == 6:                                               # a big wheel
+        px, py = x, y - 0.54
+        r = np.sqrt(px * px + py * py)
+        t = np.arctan2(px, py + 1e-6) / 6.2831853 * 16 + a
+        f = t - np.floor(t + 0.5)
+        spoke = np.maximum(np.abs(f) / 16 * 6.2831853 * r - 0.0035, r - 0.42)
+        d = np.minimum(np.minimum(np.abs(r - 0.42), np.abs(r - 0.37)) - 0.006, spoke)
+        d = np.minimum(d, np.minimum(_reach(np.abs(x), y, 0, 0.54, 0.20, 0.0) - 0.013, r - 0.030))
+        cx, cy = np.abs(f) / 16 * 6.2831853 * 0.42, r - 0.445
+        d = np.minimum(d, np.sqrt(cx * cx + cy * cy) - 0.026)
+        g = (t * 3 - np.floor(t * 3 + 0.5)) / 48 * 6.2831853 * 0.395
+        return d, np.exp(-np.sqrt(g * g + (r - 0.395) ** 2) / 0.009) + 0.5 * np.exp(-np.maximum(np.sqrt(cx * cx + cy * cy) - 0.018, 0) / 0.007)
+    if kind == 7:                                               # two stones and the one across them
+        lump = 0.012 * np.sin(x * 21 + a * 30) * np.sin(y * 15 + b * 20)
+        d = np.maximum(np.abs(np.abs(x) - 0.21 - 0.03 * a * (1 - y)) - 0.085 - 0.02 * (1 - y), np.maximum(y - 0.80, -y))
+        top = np.maximum(np.abs(x) - 0.36, np.abs(y - 0.885) - 0.075)
+        return np.where(b > 0.35, np.minimum(d, top), np.maximum(d, x * np.where(a > 0.5, 1.0, -1.0) - 0.05)) + lump, lamp
+    if kind == 8:                                               # a ship under sail
+        h = np.where(a > 0.5, 1.0, -1.0)
+        x = x * h
+        d = np.maximum(np.abs(y - 0.055 - 0.10 * x * x) - 0.050, np.abs(x) - 0.40 - 0.5 * (y - 0.05))
+        d = np.minimum(d, _reach(x, y, 0.40, 0.12, 0.62, 0.22) - 0.006)
+        for c, tall in ((-0.25, 0.78), (0.02, 1.0), (0.26, 0.84)):
+            d = np.minimum(d, _reach(x, y, c, 0.08, c, tall) - 0.006)
+            for low, high, w in ((0.16, 0.42, 0.125), (0.45, 0.66, 0.105), (0.69, 0.86, 0.080)):
+                t = np.clip((y - low * tall) / ((high - low) * tall), 0, 1)
+                sail = np.abs(x - c - 0.045 * np.sin(t * 3.14159)) - w * tall * (1 - 0.18 * t)
+                d = np.minimum(d, np.maximum(sail, np.abs(y - 0.5 * (low + high) * tall) - 0.5 * (high - low) * tall))
+        d = np.minimum(d, np.minimum(_reach(x, y, 0.27, 0.80, 0.60, 0.21), _reach(x, y, 0.27, 0.56, 0.50, 0.17)) - 0.003)
+        return d, np.exp(-np.sqrt((x + 0.40) ** 2 + (y - 0.16) ** 2) / 0.012)
+    if kind == 9:                                               # an onion dome, and its tower
+        w = 0.10 + 0.05 * a
+        d = np.maximum(np.abs(x) - w, np.maximum(y - 0.56, -y))
+        d = np.minimum(d, np.maximum(np.abs(x) - w - 0.03, np.abs(y - 0.56) - 0.014))
+        t = np.clip((y - 0.57) / 0.30, 0, 1)
+        onion = np.maximum(np.abs(x) - w * (0.78 + 1.5 * t * (1 - t) * (1 - t) * 2.2) * np.sqrt(np.maximum(1 - t ** 1.6, 0)), np.maximum(y - 0.87, 0.57 - y))
+        d = np.minimum(d, np.minimum(onion, _reach(x, y, 0, 0.84, 0, 1.0) - 0.005))
+        d = np.minimum(d, np.maximum(np.abs(x) - 0.30 - 0.12 * b, np.maximum(y - 0.20 - 0.12 * b, -y)))
+        lx, ly = np.abs(x) / 0.022, np.abs(y - 0.45) / 0.045
+        return d, np.exp(-np.maximum(np.maximum(lx, ly) - 1, 0) * 3)
+    if kind == 10:                                              # a dish that listens
+        d = np.minimum(_reach(np.abs(x), y, 0.0, 0.50, 0.20, 0.0) - 0.012, _reach(np.abs(x), y, 0.0, 0.18, 0.13, 0.18) - 0.008)
+        t = 0.5 + 0.5 * a
+        px, py = x * np.cos(t) - (y - 0.54) * np.sin(t), x * np.sin(t) + (y - 0.54) * np.cos(t)
+        bowl = np.maximum(np.abs(py - 1.0 * px * px + 0.02) - 0.022 * (1.2 - 2.4 * np.abs(px)), np.abs(px) - 0.42)
+        d = np.minimum(d, np.minimum(bowl, _reach(np.abs(px), py, 0.26, 0.06, 0.0, 0.40) - 0.005))
+        return np.minimum(d, np.sqrt(px * px + (py - 0.40) ** 2) - 0.022), np.exp(-np.sqrt(px * px + (py - 0.43) ** 2) / 0.010)
+    if kind == 12:                                              # a great stone head
+        h = np.where(a > 0.5, 1.0, -1.0)
+        x = x * h - 0.02
+        d = np.maximum(np.maximum(-x - 0.13 - 0.04 * y, x - 0.15 + 0.10 * np.abs(y - 0.62)), np.maximum(y - 0.96 - 0.12 * x, 0.18 - y))
+        d = np.minimum(d, np.maximum(_oval(x + 0.01, y - 0.04, 0.24, 0.24), -y))                     # chest
+        d = np.minimum(d, _reach(x, y, 0.10, 0.80, 0.19, 0.79) - 0.030)                              # brow
+        d = np.minimum(d, np.minimum(_reach(x, y, 0.13, 0.74, 0.24, 0.52) - 0.026, _reach(x, y, 0.12, 0.50, 0.22, 0.51) - 0.022))
+        return np.minimum(d, np.minimum(_reach(x, y, 0.10, 0.415, 0.19, 0.42) - 0.024, _reach(x, y, 0.06, 0.32, 0.18, 0.31) - 0.040)), lamp
+    if kind == 13:                                              # a pagoda
+        s = np.abs(x)
+        k = np.clip(np.floor(y / 0.17), 0, 4)
+        t = y - k * 0.17
+        w = 0.20 - 0.026 * k
+        d = np.maximum(s - w * 0.62, np.maximum(y - 0.86, -y))
+        roof = np.maximum(np.abs(t - 0.125 - 0.55 * np.maximum(s - w * 0.55, 0) ** 2 / w) - 0.022 * np.maximum(1.5 - s / w, 0.25), s - w * 1.28)
+        d = np.minimum(d, np.where(y < 0.88, roof, 9.0))
+        d = np.minimum(d, _reach(x, y, 0, 0.84, 0, 1.0) - 0.008)
+        lx = np.abs(s - 0.045) / 0.018
+        return d, np.where((y > 0) & (y < 0.84), np.exp(-np.maximum(np.maximum(lx, np.abs(t - 0.055) / 0.026) - 1, 0) * 3), 0) * (b > 0.25)
+    if kind == 14:                                              # a church
+        h = np.where(a > 0.5, 1.0, -1.0)
+        x = x * h
+        d = np.maximum(np.abs(x + 0.20) - 0.075, np.maximum(y - 0.56, -y))
+        d = np.minimum(d, np.maximum((np.abs(x + 0.20) - 0.088 * (0.98 - y) / 0.42) * 0.95, np.maximum(y - 0.98, 0.55 - y)))
+        d = np.minimum(d, np.maximum(np.abs(x - 0.07) - 0.22, np.maximum(y - 0.22, -y)))
+        d = np.minimum(d, np.maximum(np.maximum(np.abs(x - 0.07) - 0.24 + 0.25 * (y - 0.22), y - 0.36), 0.21 - y))
+        d = np.minimum(d, np.minimum(_reach(x, y, -0.20, 0.96, -0.20, 1.06), _reach(x, y, -0.225, 1.03, -0.175, 1.03)) - 0.005)
+        q = np.abs((x - 0.07) / 0.11 - np.clip(np.floor((x - 0.07) / 0.11 + 0.5), -1, 1)) * 0.11
+        return d, np.exp(-np.maximum(np.maximum(q / 0.017, np.abs(y - 0.12) / 0.045) - 1, 0) * 3) * (b > 0.35)
+    if kind == 15:                                              # a lighthouse on its rock
+        s = np.abs(x)
+        d = np.maximum(s - 0.075 + 0.035 * y, np.maximum(y - 0.80, -y))
+        d = np.maximum(d, 0.004 - np.abs(np.abs(y - 0.42) - 0.12))
+        d = np.minimum(d, np.minimum(np.maximum(s - 0.075, np.abs(y - 0.80) - 0.012), np.maximum(s - 0.036, np.abs(y - 0.86) - 0.055)))
+        d = np.minimum(d, np.maximum(s - 0.060 * (0.99 - y) / 0.08, np.maximum(y - 0.99, 0.91 - y)))
+        d = np.minimum(d, _oval(x - 0.05 * (a - 0.5), y, 0.30, 0.10) + 0.012 * np.sin(x * 40 + a * 9))
+        far = np.sqrt(x * x + (y - 0.86) ** 2)
+        beam = np.abs(y - 0.86 - (b - 0.5) * 0.16 * np.abs(x)) / (0.012 + 0.10 * s)
+        return d, np.exp(-far / 0.025) + 0.34 * np.exp(-beam * beam) * np.exp(-s * 1.8) * step(0.92, 0.45, s) * np.where(x * (a - 0.5) > 0, 1.0, 0.25)
+    if kind == 16:                                              # a rocket and its tower
+        s = np.abs(x)
+        d = np.maximum(s - 0.060 * np.sqrt(np.maximum(1 - (np.maximum(y - 0.72, 0) / 0.24) ** 2, 0)), np.maximum(y - 0.96, 0.07 - y))
+        d = np.minimum(d, np.maximum(s - 0.060 - 0.55 * np.maximum(0.24 - y, 0), np.maximum(y - 0.24, 0.05 - y)))
+        tx = x - 0.21
+        zig = np.abs(y * 8 - np.floor(y * 8) - 0.5) * 2 * 0.09 - 0.045
+        tower = np.minimum(np.abs(np.abs(tx) - 0.045), np.abs(tx - zig) * 0.75) - 0.005
+        d = np.minimum(d, np.maximum(tower, np.maximum(y - 0.90, -y)))
+        k = np.clip(np.floor(y / 0.22 + 0.5), 1, 3) * 0.22
+        d = np.minimum(d, np.minimum(_reach(x, y, 0.05, k, 0.17, k) - 0.007, np.maximum(np.abs(x - 0.06) - 0.30, np.abs(y - 0.02) - 0.022)))
+        return d, np.exp(-np.sqrt(tx * tx + (y - 0.92) ** 2) / 0.012) + 0.7 * np.exp(-np.sqrt((s - 0.02) ** 2 + (y - 0.05) ** 2) / 0.030)
+    if kind == 17:                                              # a tent of skins, a fire inside
+        s = np.abs(x)
+        d = np.maximum((s - 0.46 * (0.88 - y)) * 0.9, np.maximum(y - 0.84, -y))
+        d = np.minimum(d, np.minimum(_reach(s, y, 0.0, 0.88, 0.10, 1.06), _reach(x, y, 0.02, 0.84, 0.03, 1.10)) - 0.006)
+        door = np.maximum(s - 0.11 * (1 - y / 0.42), np.maximum(y - 0.42, -y))
+        band = np.abs(np.abs(y - 0.50) - 0.06)
+        return d, np.where(d < 0, 0.10 * np.exp(-np.maximum(y, 0) / 0.45) + 0.12 * np.exp(-band / 0.008) + 0.85 * np.exp(-np.maximum(door, 0) / 0.012), 0)
+    if kind == 18:                                              # weed, taller than anything
+        bend = 0.07 * np.sin(y * 5 + a * 6) * y
+        d = np.full_like(x, 9.0)
+        for k, tall in ((-1.0, 0.78), (0.0, 1.0), (1.0, 0.62)):
+            px = x - k * 0.13 * (0.5 + 0.5 * y) - bend * (1 + 0.4 * k)
+            f = y * 13 + k * 0.4
+            side = np.where(np.floor(f) - 2 * np.floor(np.floor(f) / 2) > 0.5, 1.0, -1.0)
+            t = f - np.floor(f)
+            leaf = np.abs(t - 0.30 - 5.0 * px * side) / 13 * 0.5 - 0.013 * np.maximum(1 - np.abs(px * side - 0.055) / 0.055, 0)
+            leaf = np.where((px * side > 0) & (px * side < 0.11), leaf, 9.0)
+            d = np.minimum(d, np.maximum(np.minimum(np.abs(px) - 0.006, leaf), y - tall))
+        return d, lamp
+    if kind == 19:                                              # toadstools as tall as trees
+        d = np.full_like(x, 9.0)
+        for px, tall in ((-0.10 + 0.1 * a, 1.0), (0.22, 0.55 + 0.15 * b), (-0.34, 0.40 + 0.15 * a)):
+            q, r = (x - px) / tall, y / tall
+            stem = np.maximum(np.abs(q - 0.05 * np.sin(r * 3 + a * 6)) - 0.040 - 0.03 * (1 - r) ** 3, np.maximum(r - 0.80, -r))
+            cap = np.maximum(_oval(q - 0.02, r - 0.70, 0.33, 0.28), 0.70 + 0.35 * (q - 0.02) ** 2 - r)
+            d = np.minimum(d, np.minimum(stem, cap) * tall)
+        gill = np.abs(x + 0.10 - 0.1 * a - 0.02)
+        return d, 0.5 * np.exp(-np.abs(y - 0.69 - 0.3 * gill * gill) / 0.014) * step(0.29, 0.20, gill)
+    if kind == 20:                                              # firs
+        s = np.abs(x)
+        t = y * 6 * (1.25 - 0.25 * y)
+        k = t - np.floor(t)
+        w = 0.27 * (1 - y) * (0.72 + 0.42 * (1 - k)) + 0.004 + 0.012 * np.sin(y * 60 + a * 20)
+        d = np.maximum((s - w) * 0.85, np.maximum(y - 1.0, 0.08 - y))
+        return np.minimum(d, np.maximum(s - 0.022, np.abs(y - 0.05) - 0.05)), lamp
+    if kind == 21:                                              # a pump that nods over an oil well
+        h = np.where(a > 0.5, 1.0, -1.0)
+        x = x * h
+        t = (b - 0.5) * 0.5
+        px, py = x * np.cos(t) + (y - 0.70) * np.sin(t), -x * np.sin(t) + (y - 0.70) * np.cos(t)
+        d = _reach(px, py, -0.36, 0, 0.36, 0) - 0.024
+        d = np.minimum(d, np.maximum(np.abs(np.sqrt((px - 0.02) ** 2 + py * py) - 0.40) - 0.030, np.maximum(0.30 - px, np.abs(py) - 0.16)))
+        d = np.minimum(d, np.minimum(_reach(x, y, 0, 0.70, -0.14, 0), _reach(x, y, 0, 0.70, 0.12, 0)) - 0.014)
+        d = np.minimum(d, _reach(x, y, 0.43, 0.70 + 0.4 * np.sin(t) - 0.1, 0.43, 0) - 0.005)
+        d = np.minimum(d, _reach(x, y, -0.34 * np.cos(t), 0.70 - 0.34 * np.sin(t), -0.30, 0.20) - 0.009)
+        d = np.minimum(d, np.minimum(np.sqrt((x + 0.33) ** 2 + (y - 0.17) ** 2) - 0.085, np.maximum(np.abs(x + 0.06) - 0.42, np.abs(y - 0.02) - 0.022)))
+        return d, np.exp(-np.sqrt(x * x + (y - 0.76) ** 2) / 0.012)
+    if kind == 22:                                              # something with a very long neck
+        h = np.where(a > 0.5, 1.0, -1.0)
+        x = x * h
+        t = np.clip((x - 0.14) / 0.36, 0, 1)
+        neck = np.where((x > 0.10) & (x < 0.50), np.abs(y - 0.44 - (0.40 + 0.08 * b) * t * t * (3 - 2 * t)) / np.sqrt(1 + (3.6 * t * (1 - t)) ** 2) - 0.060 + 0.034 * t, 9.0)
+        t2 = np.clip((-x - 0.16) / 0.50, 0, 1)
+        tail = np.where((x < -0.12) & (x > -0.66), np.abs(y - 0.40 + 0.24 * t2 * (1.6 - t2)) - 0.075 * (1 - t2) ** 1.5 - 0.004, 9.0)
+        d = np.minimum(np.minimum(neck, tail), _oval(x + 0.02, y - 0.40, 0.25, 0.145))
+        d = np.minimum(d, _oval(x - 0.53, y - 0.835 - 0.08 * b, 0.062, 0.030))
+        legs = np.minimum(np.minimum(_reach(x, y, -0.15, 0.36, -0.17, 0), _reach(x, y, 0.13, 0.36, 0.15, 0)) - 0.034, np.minimum(_reach(x, y, -0.09, 0.32, -0.06, 0), _reach(x, y, 0.08, 0.32, 0.04, 0)) - 0.028)
+        return np.minimum(d, legs), lamp
+    if kind == 23:                                              # a mountain that is awake
+        s = np.abs(x)
+        side = 0.09 + 0.62 * np.maximum(1 - y / 0.62, 0) ** 1.7
+        d = np.maximum((s - side) * 0.7, np.maximum(y - 0.62 + 0.03 * np.cos(x * 40 + a * 9), -y)) + 0.006 * np.sin(x * 50 + a * 30) * np.sin(y * 40)
+        run = np.abs(x - 0.05 * np.sin(y * 14 + a * 9) - (a - 0.5) * 0.5 * (0.62 - y))
+        px = x - 0.12 * np.maximum(y - 0.62, 0) * (1 + b)
+        cloud = noise(np.stack([px * 9, y * 9, np.zeros_like(x) + 7 * a], -1)) * 0.6 + noise(np.stack([px * 24, y * 24, np.zeros_like(x) + 9 * b], -1)) * 0.4
+        puff = np.exp(-(px / (0.05 + 0.42 * np.maximum(y - 0.62, 0))) ** 2) * step(0.30, 0.62, cloud) * np.exp(-np.maximum(y - 0.62, 0) * 3.4) * (y > 0.60)
+        return d, 0.8 * np.exp(-run / 0.007) * np.exp(-np.maximum(0.60 - y, 0) * 3.0) * (y < 0.60) + 0.65 * puff + 0.8 * np.exp(-np.sqrt((x / 2.5) ** 2 + (y - 0.62) ** 2) / 0.022)
+    if kind == 24:                                              # a bridge hung between two towers
+        s = np.abs(x)
+        q = np.abs(s - 0.80)
+        sag = 0.30 + 0.68 * np.minimum((s / 0.80) * (s / 0.80), 1)
+        hang = np.maximum(1 - np.maximum(s - 0.80, 0) / 0.85, 0)
+        rope = sag * (1 - _past(0.80, s)) + (0.22 + 0.76 * hang * hang) * _past(0.80, s)
+        d = np.maximum(np.minimum(np.abs(q - 0.035) - 0.016, np.maximum(q - 0.045, np.abs(np.abs(y - 0.63) - 0.22) - 0.014)), np.maximum(y - 1, -y))
+        d = np.minimum(d, np.maximum(np.abs(y - 0.22) - 0.020, s - 1.75))
+        d = np.minimum(d, np.maximum(np.abs(y - rope) * 0.6 - 0.005, s - 1.65))
+        p = s * 14
+        d = np.minimum(d, np.maximum(np.maximum(np.abs(p - np.floor(p) - 0.5) / 14 - 0.0025, np.maximum(y - rope, 0.22 - y)), s - 1.60))
+        u = s * 6
+        lamp = np.exp(-np.sqrt((u - np.floor(u) - 0.5) * (u - np.floor(u) - 0.5) / 36 + (y - 0.26) * (y - 0.26)) / 0.011) * (1 - _past(1.75, s)) + np.exp(-np.sqrt(q * q + (y - 1.02) * (y - 1.02)) / 0.013)
+        return d, lamp
+    if kind == 25:                                              # pyramids, a great one and its small one
+        x = x * np.sign(a - 0.5)
+        s = np.abs(x)
+        t = x - 0.95
+        one = np.maximum((s - 0.80 * (1 - y)) * 0.78, -y)
+        two = np.maximum((np.abs(t) - 0.80 * (0.42 + 0.2 * b - y)) * 0.78, -y)
+        d = np.minimum(one, two) + 0.004 * np.sin(y * 95) + 0.003 * np.sin(x * 60 + y * 40)
+        edge = x - 0.26 * (1 - y)
+        row = np.abs(y * 16 - np.floor(y * 16) - 0.5)
+        lamp = (1 - _past(-0.004, one)) * _past(0, edge) * (0.16 + 0.10 * row) + (1 - _past(-0.004, two)) * _past(0, t - 0.26 * (0.42 + 0.2 * b - y)) * (0.12 + 0.08 * row)
+        return d, lamp
+    if kind == 26:                                              # a tall mast and its three blades
+        t = a * 2.0944
+        q = y - 0.70
+        d = np.maximum(np.abs(x) - 0.012 - 0.012 * (1 - y), np.maximum(y - 0.70, -y))
+        d = np.minimum(d, _reach(x, q, 0, 0, 0.30 * np.sin(t), 0.30 * np.cos(t)) - 0.020 + 0.045 * np.sqrt(x * x + q * q))
+        d = np.minimum(d, _reach(x, q, 0, 0, 0.30 * np.sin(t + 2.0944), 0.30 * np.cos(t + 2.0944)) - 0.020 + 0.045 * np.sqrt(x * x + q * q))
+        d = np.minimum(d, _reach(x, q, 0, 0, 0.30 * np.sin(t + 4.1888), 0.30 * np.cos(t + 4.1888)) - 0.020 + 0.045 * np.sqrt(x * x + q * q))
+        d = np.minimum(d, np.sqrt(x * x + q * q) - 0.024)
+        lamp = np.exp(-np.sqrt(x * x + (q - 0.03) * (q - 0.03)) / 0.013)
+        return d, lamp
+    if kind == 27:                                              # a castle on its hill
+        x = x * np.sign(a - 0.5)
+        s = np.abs(x)
+        notch = 0.020 * _past(0.5, x * 14 - np.floor(x * 14))
+        d = np.maximum(s - 0.42, np.maximum(y - 0.44 - notch, -y))
+        d = np.minimum(d, np.maximum(np.abs(x + 0.10) - 0.13, np.maximum(y - 0.70 - notch, -y)))
+        d = np.minimum(d, np.maximum(np.abs(s - 0.42) - 0.060, np.maximum(y - 0.58, -y)))
+        d = np.minimum(d, np.maximum((np.abs(s - 0.42) - 0.085 * (0.80 - y) / 0.22) * 0.9, 0.57 - y))
+        d = np.minimum(d, np.maximum(np.abs(x - 0.16) - 0.050, np.maximum(y - 0.80, -y)))
+        d = np.minimum(d, np.maximum((np.abs(x - 0.16) - 0.075 * (1.02 - y) / 0.23) * 0.9, 0.79 - y))
+        d = np.minimum(d, np.maximum(np.maximum(np.abs(x + 0.045) - 0.050, np.abs(y - 0.90) - 0.026), (x + 0.045) * 0.4 + np.abs(y - 0.90) - 0.030))
+        d = np.minimum(d, _reach(x, y, -0.10, 0.68, -0.10, 0.93) - 0.005)
+        d = np.minimum(d, _oval(x, y - 0, 0.85, 0.17) + 0.012 * np.sin(x * 23 + b * 9))
+        u = x * 9
+        v = y * 7
+        lamp = np.exp(-np.maximum(np.maximum(np.abs(u - np.floor(u) - 0.5) / 9 / 0.012, np.abs(v - np.floor(v) - 0.5) / 7 / 0.020) - 1, 0) * 3) * _past(0.45, np.sin(np.floor(u) * 12.9 + np.floor(v) * 78.2 + b * 40)) * (1 - _past(0.60, y)) * _past(0.20, y) * (1 - _past(0.42, s))
+        return d, lamp
+    if kind == 28:                                              # an iceberg, lit from somewhere inside
+        x = x * np.sign(a - 0.5)
+        top = 0.93 - 1.9 * np.abs(x + 0.10) * _past(x, -0.10) - 0.95 * (x + 0.10) * _past(-0.10, x)
+        back = 0.60 - 1.25 * np.abs(x - 0.36)
+        top = np.maximum(np.maximum(top, back), 0.20 - 0.30 * np.maximum(np.abs(x) - 0.45, 0) - 3 * np.maximum(np.abs(x) - 0.72, 0))
+        d = np.maximum((y - top) * 0.55, -y) + 0.014 * np.abs(np.sin(x * 17 + a * 20)) + 0.006 * np.sin(x * 60 + y * 25)
+        crack = np.minimum(np.abs(x + 0.10 - 0.33 * (0.93 - y) + 0.02 * np.sin(y * 30)), np.abs(x - 0.36 + 0.28 * (0.60 - y)))
+        band = np.abs(y - 0.24 - 0.10 * x - 0.03 * np.sin(x * 9 + b * 9))
+        lamp = (1 - _past(-0.004, d)) * (0.08 + 0.30 * np.exp(-crack / 0.02) + 0.22 * np.exp(-np.maximum(y, 0) / 0.10) + 0.18 * np.exp(-band / 0.012))
+        return d, lamp
+    if kind == 29:                                              # a switchback, all hills and trestles
+        s = np.abs(x)
+        track = 0.50 + 0.40 * np.cos(x * 4.2 + 0.7) * np.exp(-0.35 * (x + 1) * _past(-1, x)) + 0.05 * np.sin(x * 9 + a * 6)
+        track = track * (1 - step(1.15, 1.50, s)) + 0.03
+        d = np.maximum(np.abs(y - track) * 0.55 - 0.012, s - 1.50)
+        u = x * 9
+        v = y * 9
+        post = np.abs(u - np.floor(u) - 0.5) / 9 - 0.004
+        cross = np.minimum(np.abs(u - np.floor(u) - v + np.floor(v)), np.abs(u - np.floor(u) + v - np.floor(v) - 1)) / 9 * 0.7 - 0.0028
+        d = np.minimum(d, np.maximum(np.maximum(np.minimum(post, cross), y - track), s - 1.45))
+        c = x - 0.45 + 0.9 * b
+        d = np.minimum(d, np.maximum(np.abs(c) - 0.16, np.abs(y - track - 0.045) - 0.025 - 0.010 * np.sin(c * 60)))
+        w = x * 12
+        lamp = np.exp(-np.sqrt((w - np.floor(w) - 0.5) * (w - np.floor(w) - 0.5) / 144 + (y - track - 0.012) * (y - track - 0.012)) / 0.010) * (1 - _past(1.46, s))
+        return d, lamp
+    if kind == 30:                                              # a bonfire, and people round it
+        s = np.abs(x)
+        stick = np.minimum(_reach(x, y, -0.24, 0, 0.06, 0.34), _reach(x, y, 0.24, 0, -0.06, 0.34)) - 0.016
+        stick = np.minimum(stick, np.minimum(_reach(x, y, -0.13, 0, 0.03, 0.38), _reach(x, y, 0.13, 0, -0.04, 0.36)) - 0.014)
+        f = s - 0.62
+        g = f - 0.20
+        man = np.minimum(np.minimum(_reach(f, y, 0, 0.10, 0, 0.17) - 0.026, np.sqrt(f * f + (y - 0.225) * (y - 0.225)) - 0.022), np.minimum(_reach(f, y, -0.012, 0.10, -0.025, 0), _reach(f, y, 0.012, 0.10, 0.025, 0)) - 0.010)
+        man = np.minimum(man, _reach(f, y, 0, 0.17, -0.055, 0.24) - 0.008)
+        man = np.minimum(man, np.minimum(np.minimum(_reach(g, y, 0, 0.08, 0, 0.13) - 0.022, np.sqrt(g * g + (y - 0.175) * (y - 0.175)) - 0.019), _reach(g, y, 0, 0.08, 0, 0) - 0.016))
+        d = np.minimum(stick, man)
+        sway = x + 0.05 * np.sin(y * 9 + a * 20) * y
+        wide = 0.27 * (1 - 0.95 * y) * (0.55 + 0.9 * np.sqrt(np.maximum(y, 0) + 0.02)) + 0.09 * (_grain(x * 8, y * 5, 9 * a) - 0.5)
+        torn = _grain(x * 13, y * 6 + 3 * b, 5) - 0.75 * y
+        fire = step(0, 0.07, wide - np.abs(sway)) * step(0.02, 0.30, torn) * _past(0, y)
+        lamp = fire * (1.15 - 0.75 * y) + 0.16 * np.exp(-np.sqrt(x * x + (y - 0.25) * (y - 0.25)) / 0.26)
+        return d, lamp
+    if kind == 31:                                              # a giant in stone, one arm up
+        x = x * np.sign(a - 0.5)
+        s = np.abs(x)
+        d = np.maximum(s - 0.17, np.maximum(y - 0.16, -y))
+        d = np.minimum(d, np.maximum(s - 0.20, np.abs(y - 0.165) - 0.014))
+        d = np.minimum(d, np.minimum(_reach(x, y, -0.030, 0.46, -0.050, 0.18), _reach(x, y, 0.030, 0.46, 0.055, 0.18)) - 0.028)
+        d = np.minimum(d, np.maximum(s - 0.062 - 0.05 * np.maximum(y - 0.44, 0), np.maximum(y - 0.70, 0.40 - y)))
+        d = np.minimum(d, np.sqrt(x * x + (y - 0.765) * (y - 0.765)) - 0.038)
+        d = np.minimum(d, _reach(x, y, 0, 0.66, 0, 0.76) - 0.022)
+        d = np.minimum(d, _reach(x, y, -0.055, 0.685, 0.055, 0.685) - 0.026)
+        d = np.minimum(d, np.minimum(_reach(x, y, 0.065, 0.68, 0.125, 0.80), _reach(x, y, 0.125, 0.80, 0.105, 0.95)) - 0.019)
+        d = np.minimum(d, np.minimum(_reach(x, y, -0.065, 0.68, -0.130, 0.56), _reach(x, y, -0.130, 0.56, -0.085, 0.46)) - 0.018)
+        d = np.minimum(d, np.maximum(np.maximum(-0.040 - x - 0.30 * (0.70 - y), x - 0.02), np.maximum(y - 0.70, 0.22 - y)))
+        d = np.minimum(d, np.maximum(np.abs(x - 0.105) - 0.022, np.abs(y - 0.965) - 0.012))
+        lamp = np.exp(-np.sqrt((x - 0.105) * (x - 0.105) * 2 + (y - 1.01) * (y - 1.01)) / 0.024) * (0.4 + b)
+        return d, lamp
+    if kind == 32:                                              # a mill with its chimneys going
+        x = x * np.sign(a - 0.5)
+        u = x * 7
+        saw = 0.24 + 0.09 * (u - np.floor(u))
+        d = np.maximum(np.maximum(-0.62 - x, x - 0.30), np.maximum(y - saw, -y))
+        d = np.minimum(d, np.maximum(np.abs(x - 0.40) - 0.045 + 0.018 * y, np.maximum(y - 0.98, -y)))
+        d = np.minimum(d, np.maximum(np.abs(x - 0.55) - 0.042 + 0.018 * y, np.maximum(y - 0.78, -y)))
+        d = np.minimum(d, np.minimum(np.maximum(np.abs(x - 0.40) - 0.036, np.abs(y - 0.96) - 0.012), np.maximum(np.abs(x - 0.55) - 0.036, np.abs(y - 0.76) - 0.012)))
+        over = np.maximum(y - 0.98, 0)
+        px = (x - 0.40 - 0.7 * over) / (0.03 + 0.35 * over)
+        low = np.maximum(y - 0.78, 0)
+        qx = (x - 0.55 - 0.65 * low) / (0.03 + 0.32 * low)
+        cloud = step(0.32, 0.60, _grain(x * 9 - y * 7, y * 12, 7 * a))
+        lamp = 0.36 * cloud * (np.exp(-px * px) * _past(0.98, y) * np.exp(-over * 5) + np.exp(-qx * qx) * _past(0.78, y) * np.exp(-low * 5))
+        v = y * 11
+        w = x * 14
+        lamp = lamp + np.exp(-np.maximum(np.maximum(np.abs(w - np.floor(w) - 0.5) / 14 / 0.018, np.abs(v - np.floor(v) - 0.5) / 11 / 0.022) - 1, 0) * 3) * _past(0.1, np.sin(np.floor(w) * 12.9 + np.floor(v) * 78.2 + b * 40)) * (1 - _past(0.182, y)) * _past(-0.57, x) * (1 - _past(0.28, x))
+        return d, lamp
+    if kind == 33:                                              # a poplar, straight up
+        lean = 0.03 * np.sin(y * 3 + a * 6)
+        q = _unit(y / 1)
+        wide = 0.125 * np.sqrt(np.maximum(q * (1 - q) * 4, 0)) * (1.12 - 0.55 * q)
+        d = np.maximum(np.abs(x - lean) - wide - 0.012 * np.sin(y * 55 + a * 40) * np.sin(x * 70) - 0.008 * np.sin(y * 23 + b * 9), np.maximum(y - 1, 0.07 - y)) * 0.9
+        d = np.minimum(d, np.maximum(np.abs(x) - 0.014, np.maximum(y - 0.2, -y)))
+        return d, lamp
+    if kind == 34:                                              # a firework, open
+        q = y - 0.45 - 0.75 * b
+        r = np.sqrt(x * x + q * q)
+        big = 0.30 + 0.14 * a
+        turn = np.arctan2(x, q + 0.0001) / 6.2831853
+        u = turn * 22 + a
+        v = turn * 13 + b
+        f = np.abs(u - np.floor(u) - 0.5) / 22 * 6.2831853 * r
+        g = np.abs(v - np.floor(v) - 0.5) / 13 * 6.2831853 * r
+        fall = q + 0.5 * r * r
+        far = np.sqrt(x * x + fall * fall)
+        lamp = np.exp(-f / 0.0045) * step(0.12 * big, big, r) * (1 - step(0.93 * big, big, r)) * 0.8 + 1.2 * np.exp(-np.sqrt(f * f + (r - big) * (r - big)) / 0.012)
+        lamp = lamp + 0.7 * np.exp(-g / 0.004) * (1 - step(0.40 * big, 0.55 * big, r)) + 0.20 * np.exp(-r / 0.13)
+        lamp = lamp + 0.35 * np.exp(-np.abs(x - 0.03 * np.sin(y * 9)) / 0.004) * _past(0, y) * (1 - _past(0, q)) * _unit(y * 1.2)
+        d = 9 + 0 * x
+        return d, lamp
+    if kind == 35:                                              # a camel, one of a string of them
+        t = 0.05 * np.sin(a * 20)
+        d = _oval(x, y - 0.58, 0.27, 0.120)
+        hump = (x + 0.02) / 0.17
+        d = np.minimum(d, np.maximum((y - 0.62 - 0.24 * np.exp(-hump * hump * 1.6)) * 0.75, np.maximum(np.abs(x + 0.02) - 0.25, 0.56 - y)))
+        d = np.minimum(d, np.minimum(_reach(x, y, 0.20, 0.58, 0.35, 0.51) - 0.062, np.minimum(_reach(x, y, 0.35, 0.50, 0.42, 0.62) - 0.044, _reach(x, y, 0.42, 0.62, 0.43, 0.85) - 0.031)))
+        d = np.minimum(d, np.minimum(_oval(x - 0.49, y - 0.86, 0.085, 0.034), _reach(x, y, 0.43, 0.88, 0.425, 0.93) - 0.010))
+        d = np.minimum(d, np.minimum(_reach(x, y, 0.19, 0.54, 0.20 + t, 0.28), _reach(x, y, 0.20 + t, 0.28, 0.17 + 2 * t, 0)) - 0.022)
+        d = np.minimum(d, np.minimum(_reach(x, y, 0.13, 0.54, 0.13 - t, 0.28), _reach(x, y, 0.13 - t, 0.28, 0.08 - 2 * t, 0)) - 0.020)
+        d = np.minimum(d, np.minimum(_reach(x, y, -0.20, 0.56, -0.17 + t, 0.28), _reach(x, y, -0.17 + t, 0.28, -0.22 + 2 * t, 0)) - 0.022)
+        d = np.minimum(d, np.minimum(_reach(x, y, -0.13, 0.54, -0.10 - t, 0.28), _reach(x, y, -0.10 - t, 0.28, -0.14 - 2 * t, 0)) - 0.020)
+        d = np.minimum(d, np.minimum(_reach(x, y, -0.26, 0.60, -0.30, 0.38) - 0.008, np.maximum(np.abs(np.abs(x + 0.02) - 0.13) - 0.055, np.abs(y - 0.60) - 0.075)))
+        lamp = np.exp(-np.sqrt((x + 0.02) * (x + 0.02) + (y - 0.93) * (y - 0.93)) / 0.014) * _past(0.72, b)
+        return d, lamp
+    if kind == 36:                                              # a viaduct, and now and then a train
+        s = np.abs(x)
+        arch = np.maximum(np.sqrt(x * x + np.maximum(y - 0.52, 0) * np.maximum(y - 0.52, 0)) - 0.375, y - 0.90)
+        d = np.maximum(0 - arch, np.maximum(y - 0.96, -y))
+        d = np.minimum(d, np.maximum(s - 0.6, np.abs(y - 0.965) - 0.018))
+        d = np.minimum(d, np.maximum(np.abs(s - 0.5) - 0.150, np.abs(y - 0.50) - 0.012))
+        train = _past(0.60, b)
+        d = np.minimum(d, np.maximum(np.maximum(s - 0.485, np.abs(y - 1.055) - 0.050), 9 * (1 - train)))
+        w = x * 7
+        lamp = train * np.exp(-np.maximum(np.maximum(np.abs(w - np.floor(w) - 0.5) / 7 / 0.042, np.abs(y - 1.068) / 0.018) - 1, 0) * 3) * (1 - _past(0.44, s))
+        return d, lamp
+    if kind == 37:                                              # hot water going up
+        over = np.maximum(y - 0.02, 0)
+        wide = 0.030 + 0.16 * over * over + 0.20 * step(0.55, 1, y) * (0.6 + 0.4 * b)
+        px = (x - 0.10 * over * over * (a - 0.5)) / wide
+        tall = 1 - 0.45 * px * px * 0.5
+        torn = _grain(x * 15, y * 7, 9 * a) * 0.55 + _grain(x * 34, y * 17, 7 * b) * 0.45
+        lamp = np.exp(-px * px) * step(0.05, 0.62, torn + 0.30 * (1 - y)) * _past(0, y) * (1 - step(tall * 0.80, tall * 1.12, y)) * (1.05 - 0.45 * y)
+        lamp = lamp + 0.30 * np.exp(-np.abs(x) / 0.12) * np.exp(-over / 0.05) * _past(0, y)
+        d = _oval(x, y, 0.34, 0.055) + 0.010 * np.sin(x * 33 + a * 9)
+        return d, lamp
+    if kind == 38:                                              # a scarecrow, not managing it
+        t = 0.12 * (a - 0.5)
+        x = x - t * y
+        s = np.abs(x)
+        d = np.maximum(s - 0.013, np.maximum(y - 0.92, -y))
+        d = np.minimum(d, _reach(x, y, -0.34, 0.66, 0.34, 0.68) - 0.011)
+        rag = 0.030 * np.abs(np.sin(x * 30 + b * 9))
+        d = np.minimum(d, np.maximum(s - 0.10 - 0.10 * (0.70 - y), np.maximum(y - 0.71, 0.34 + rag - y)))
+        d = np.minimum(d, np.maximum(np.maximum(s - 0.30, 0.08 - s), np.maximum(y - 0.71, 0.58 + rag - y)))
+        d = np.minimum(d, np.sqrt(x * x + (y - 0.80) * (y - 0.80)) - 0.066)
+        d = np.minimum(d, np.maximum(s - 0.150, np.abs(y - 0.865 + 0.03 * s) - 0.011))
+        d = np.minimum(d, np.maximum(s - 0.072 + 0.10 * (y - 0.87), np.maximum(y - 0.97, 0.86 - y)))
+        p = x - 0.27
+        d = np.minimum(d, np.minimum(_oval(p, y - 0.735, 0.052, 0.027), np.minimum(np.sqrt((p - 0.045) * (p - 0.045) + (y - 0.765) * (y - 0.765)) - 0.020, _reach(p, y, -0.04, 0.73, -0.10, 0.70) - 0.009)))
+        d = np.minimum(d, np.minimum(_reach(s, y, 0.34, 0.67, 0.385, 0.69), _reach(s, y, 0.34, 0.67, 0.375, 0.64)) - 0.005)
+        return d, lamp
+    if kind == 39:                                              # a gate with nothing on either side of it
+        s = np.abs(x)
+        d = np.maximum(np.abs(s - 0.30 + 0.05 * y) - 0.030, np.maximum(y - 0.90, -y))
+        d = np.minimum(d, np.maximum(s - 0.38, np.abs(y - 0.70) - 0.022))
+        d = np.minimum(d, np.maximum(s - 0.45, np.abs(y - 0.885 - 0.10 * s * s) - 0.020))
+        d = np.minimum(d, np.maximum(s - 0.52 + 0.3 * (0.94 - y), np.abs(y - 0.94 - 0.14 * s * s) - 0.030))
+        d = np.minimum(d, np.maximum(s - 0.028, np.abs(y - 0.79) - 0.075))
+        d = np.minimum(d, np.maximum(np.abs(s - 0.30) - 0.048, np.maximum(y - 0.05, -y)))
+        lamp = np.exp(-np.maximum(np.maximum(np.abs(s - 0.17) / 0.024, np.abs(y - 0.61) / 0.036) - 1, 0) * 2.5) * _past(0.35, b)
+        d = np.minimum(d, np.maximum(np.abs(s - 0.17) - 0.004, np.abs(y - 0.665) - 0.03))
+        return d, lamp
+    # a balloon, some way up
+    y = y - 0.95 * b
+    q = y - 0.30
+    r = np.sqrt(x * x + q * q)
+    wide = np.where(q > 0, 0.150, 0.150 * np.sqrt(np.maximum(1 - (q / 0.21) ** 2, 0)) * 0.6 + 0.4 * np.maximum(0.150 + q * 0.62, 0))
+    d = np.where(q > 0, r - 0.150, np.maximum(np.abs(x) - wide, -q - 0.19))
+    seam = np.abs(np.sin(x / np.maximum(wide, 0.02) * np.where(q > 0, 0.150 / np.sqrt(np.maximum(0.0225 - q * q, 1e-4)), 1.0) * 5.0))
+    basket = np.maximum(np.abs(x) - 0.024, np.abs(y - 0.055) - 0.020)
+    lines = np.maximum(np.abs(np.abs(x) - 0.022) - 0.002, np.abs(y - 0.095) - 0.024)
+    return np.minimum(d, np.minimum(basket, lines)), np.where(d < 0, (0.10 + 0.55 * np.exp(-np.maximum(q + 0.20, 0) / 0.11)) * (0.45 + 0.55 * np.minimum(seam * 1.5, 1)), 0) + np.exp(-np.sqrt(x * x + (y - 0.105) ** 2) / 0.012)
+
+
+def _stand(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_StandStrength"] < 0.001:
+        return light, show
+    flat = np.maximum(np.sqrt(d[:, 0] ** 2 + d[:, 2] ** 2), 1e-3)
+    up = d[:, 1] / flat - m["_StandHeight"]
+    way = m["_StandDirection"]
+    toward = (d[:, 0] * way[0] + d[:, 2] * way[2]) / flat / max((way[0] ** 2 + way[2] ** 2) ** 0.5, 1e-4)
+    behind = 0.30 + 0.70 * np.maximum(toward * 0.5 + 0.5, 0) ** 3       # the light it all stands against
+    glow = m["_StandGlow"] * behind * np.exp(-np.maximum(up, 0) / 0.20 - np.maximum(-up, 0) / 0.03) * 0.62
+    cool = glow * 0.55
+    warm = glow * m["_StandWarm"] * np.exp(-np.maximum(up, 0) / 0.08)
+    lamps = np.zeros(len(d))
+    kind = int(np.floor(m["_StandKind"] + 0.5))
+    turn = np.arctan2(d[:, 0], d[:, 2] + 1e-6) / 6.2831853 + 0.5
+    for k in range(2):                                          # far ones, then near ones in front of them
+        if k == 0 and m["_StandFar"] < 0.01:
+            continue
+        near = 1.0 if k == 1 else 0.0
+        many = np.floor(m["_StandCount"] * (1.0 if k == 1 else 1.9) + 0.5)
+        size = m["_StandTall"] * (1.0 if k == 1 else 0.42)
+        u = turn * many + 0.37 * near
+        spot = np.floor(u)
+        at = spot - many * np.floor(spot / many)
+        roll = lambda n: hash31(np.stack([at, np.full_like(at, k * 7.0 + m["_StandSeed"]), np.full_like(at, n)], -1))
+        r1, r2, r3 = roll(1.0), roll(2.0), roll(3.0)
+        loose = 1 - m["_StandEven"]
+        tall = size * (1 - 0.5 * loose * r1)
+        wide = 6.2831853 / many
+        x = (u - spot - 0.5 - 0.35 * loose * (r2 - 0.5)) * wide / tall
+        away, lamp = _standing(kind, x, up / tall, r2, r3)
+        here = ((r3 < 0.93 - 0.35 * loose * (1 - m["_StandFull"])) | (m["_StandEven"] > 0.99)) * 1.0
+        away = away * tall + (1 - here) * 9
+        lamp = lamp * here
+        if kind == 3:                                           # the wires from each to the next
+            t = np.abs(u - spot - 0.5)
+            for h, w in ((0.62, 0.20), (0.76, 0.25), (0.90, 0.17)):
+                e = w * tall / wide
+                s = np.clip((t - e) / (0.5 - e), 0, 1)
+                away = np.minimum(away, np.abs(up / tall - h + 0.20 * s * (2 - s)) * tall * (0.9) - 0.0002 + 9 * (t < e))
+        body = step(0.0016, -0.0010, away) * (up > 0)
+        rim = np.exp(-np.abs(away) / 0.0035) * (up > 0)
+        edge = rim * (0.05 + 0.40 * behind * m["_StandGlow"]) * (0.55 + 0.45 * near)
+        haze = (1 - near) * 0.35
+        cool = cool * (1 - body * (1 - haze)) + edge
+        warm = warm * (1 - body * (1 - haze)) + edge * m["_StandWarm"] * 0.6
+        lamps = lamps * (1 - body) + lamp * (0.45 + 0.55 * near) * (0.55 + 0.45 * r1) * (up > 0)
+        show = show * (1 - body * (1 - haze))
+    ground = (up < 0) * m["_StandGround"]
+    if m["_StandGround"] > 0.001:
+        px, pz = d[:, 0] / flat / np.maximum(-up, 1e-3), d[:, 2] / flat / np.maximum(-up, 1e-3)
+        fade = np.exp(-np.maximum(-up, 0) * 2.2)
+        rough = noise(np.stack([px * 1.6, pz * 1.6, np.zeros(len(d)) + m["_StandSeed"]], -1)) - 0.5
+        rough = rough * np.exp(-0.035 / np.maximum(-up, 1e-3))
+        lit = (0.022 + 0.17 * behind * m["_StandGlow"] * fade * fade) * (1 + 1.3 * rough)
+        cool = cool * (1 - ground) + ground * lit
+        warm = warm * (1 - ground) + ground * lit * m["_StandWarm"] * 0.8 * fade
+        show = show * (1 - ground)
+    pale = float(kind in (28, 37))                              # ice and steam are lit half by the sky, everything else by its own lamps
+    cool = cool + m["_StandLamps"] * lamps * pale
+    warm = warm + m["_StandLamps"] * lamps * (1 - 0.5 * pale)
+    st = m["_StandStrength"]
+    return st * (cool[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"]), 1 + (show - 1) * min(st, 1.0)
+
+
+def _pen(x, y, seed):
+    """How far a point is from a line of joined writing a unit high that runs along x."""
+    x = x + 3.4 * hash31(np.stack([np.floor(seed), np.zeros_like(x), np.zeros_like(x) + 3], -1))      # no two rows break in the same place
+    word = np.floor(x / 3.4)
+    long = 1.2 + 1.8 * hash31(np.stack([word, np.floor(seed), np.zeros_like(x) + 1], -1))
+    f = x - word * 3.4
+    k = np.floor(x * 1.6)
+    h = hash31(np.stack([k, np.floor(seed), np.zeros_like(x) + 2], -1))
+    t = (x * 1.6 - k) * 6.2831853
+    high = 0.15 + 0.38 * step(0.62, 0.80, h)                    # some letters stand up, some hang down
+    drop = 0.36 * step(0.26, 0.12, h)
+    wave = -0.10 + high * (0.5 - 0.5 * np.cos(t)) - drop * (0.5 - 0.5 * np.cos(t))
+    slope = np.abs(high - drop) * 0.5 * np.abs(np.sin(t)) * 10.05
+    d = np.abs(y - wave) / np.sqrt(1 + slope * slope)
+    return np.where(f < long, d, 9.0)
+
+
+def _figure(pick, x, y, a, b):
+    """How far a point is from one of the figures people draw on a board. The figure fills about one."""
+    r = np.sqrt(x * x + y * y)
+    axes = np.minimum(_reach(x, y, -0.40, -0.34, 0.42, -0.34), _reach(x, y, -0.34, -0.40, -0.34, 0.42))
+    curve = np.abs(y + 0.30 - 0.62 * np.exp(-((x - 0.02) * 4.2) ** 2)) / np.sqrt(1 + (0.62 * 35.3 * (x - 0.02) * np.exp(-((x - 0.02) * 4.2) ** 2)) ** 2)
+    curve = np.where(np.abs(x) < 0.36, curve, 9.0)
+    ring = np.minimum(np.abs(r - 0.36), np.minimum(_reach(x, y, 0, 0, 0.36 * np.cos(a * 6), 0.36 * np.sin(a * 6)), _reach(x, y, -0.42, 0, 0.42, 0)))
+    tip = -0.2 + 0.5 * a
+    three = np.minimum(np.minimum(_reach(x, y, -0.40, -0.30, 0.40, -0.30), _reach(x, y, 0.40, -0.30, tip, 0.36)), _reach(x, y, tip, 0.36, -0.40, -0.30))
+    three = np.minimum(three, _reach(x, y, tip, 0.36, tip, -0.30))
+    box = np.minimum(np.abs(np.maximum(np.abs(x + 0.06), np.abs(y + 0.06)) - 0.27), np.where((x > -0.33) & (y > -0.33), np.abs(np.maximum(np.abs(x - 0.09), np.abs(y - 0.09)) - 0.27), 9))
+    box = np.minimum(box, np.minimum(_reach(x, y, 0.21, 0.21, 0.36, 0.36), np.minimum(_reach(x, y, -0.33, 0.21, -0.18, 0.36), _reach(x, y, 0.21, -0.33, 0.36, -0.18))))
+    orbit = np.minimum(np.abs(np.sqrt(x * x + 7 * y * y) - 0.38) * 0.6, np.abs(np.sqrt((x * 0.5 + y * 0.866) ** 2 + 7 * (y * 0.5 - x * 0.866) ** 2) - 0.38) * 0.6)
+    orbit = np.minimum(np.minimum(orbit, np.abs(np.sqrt((x * 0.5 - y * 0.866) ** 2 + 7 * (y * 0.5 + x * 0.866) ** 2) - 0.38) * 0.6), np.maximum(r - 0.05, 0))
+    return np.where(pick < 1, np.minimum(axes, curve), np.where(pick < 2, ring, np.where(pick < 3, three, np.where(pick < 4, box, orbit))))
+
+
+def _page(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_PageStrength"] < 0.001:
+        return light, show
+    flat = np.maximum(np.sqrt(d[:, 0] ** 2 + d[:, 2] ** 2), 1e-3)
+    up = d[:, 1] / flat - m["_PageHeight"]
+    many = np.floor(m["_PageCount"] + 0.5)
+    u = (np.arctan2(d[:, 0], d[:, 2] + 1e-6) / 6.2831853 + 0.5) * many
+    v = up * many / 6.2831853
+    edge = 1 - step(m["_PageTall"] - 0.02, m["_PageTall"], np.abs(up))
+    far = 1 / (1 + up * up)                                     # it shrinks so, above and below
+    pen = 0.0022 * many / 6.2831853 / np.maximum(far, 0.15)     # the width of a line, in cells
+    cu, cv = np.floor(u), np.floor(v)
+    x, y = u - cu - 0.5, v - cv - 0.5
+    cu = cu - many * np.floor(cu / many)
+    roll = lambda n, i=cu, j=cv: hash31(np.stack([i, j + m["_PageSeed"], np.full_like(i, n)], -1))
+    r1, r2, r3 = roll(1.0), roll(2.0), roll(3.0)
+    kind = int(np.floor(m["_PageKind"] + 0.5))
+    cool, warm, dark = np.zeros(len(d)), np.zeros(len(d)), np.ones(len(d))
+    line = lambda e, w=1.0: np.exp(-np.maximum(e, 0) / (pen * w))
+    if kind == 0 or kind == 1:                                  # a blackboard, or a drawing office's blue sheet
+        fig = _figure(np.floor(r2 * 5), x * 1.12, y * 1.12, r3, r1) / 1.12
+        row = np.floor(v * 4)
+        words = _pen(u * 6.0, (v * 4 - row - 0.5) * 1.3, row + 40 * np.floor(u / 3) + m["_PageSeed"]) / 5.2
+        words = np.where(np.abs(x) < 0.47, words, 9.0)
+        d1 = np.where(r1 < 0.45, fig, words)
+        if kind == 0:
+            dust = noise(np.stack([u * 1.3, v * 2.6, np.zeros(len(d)) + 5], -1)) * 0.6 + noise(np.stack([u * 5.0, v * 9.0, np.zeros(len(d)) + 8], -1)) * 0.4
+            grain = 0.45 + 0.9 * noise(np.stack([u * 60, v * 60, np.zeros(len(d)) + 2], -1))
+            cool = 0.035 + 0.10 * np.maximum(dust - 0.35, 0) + 0.40 * line(d1, 1.1) * grain
+            warm = (0.10 + 0.22 * (r3 > 0.75)) * line(d1, 1.1) * grain
+        else:
+            g1 = np.minimum(np.abs(x * 8 - np.floor(x * 8 + 0.5)), np.abs(y * 8 - np.floor(y * 8 + 0.5))) / 8
+            g2 = 0.5 - np.maximum(np.abs(x), np.abs(y))
+            d1 = np.where(r1 < 0.75, fig, 9.0)
+            cross = np.minimum(np.where(np.abs(x) < 0.47, np.abs(y), 9), np.where(np.abs(y) < 0.47, np.abs(x), 9))
+            cross = np.where(np.sin((x + y) * 90) > -0.3, cross, 9.0)
+            cool = 0.10 + 0.05 * line(g1, 0.6) + 0.10 * line(g2, 0.7) + 0.42 * line(d1, 1.1) + 0.10 * line(cross, 0.7) * (r1 < 0.75)
+            warm = 0.20 * line(d1, 1.1) + 0.03 * line(g2, 0.7)
+    elif kind == 2:                                             # a circuit board
+        run = np.where(r1 < 0.36, np.minimum(_reach(x, y, -0.5, 0, 0, 0.5), _reach(x, y, 0.5, 0, 0, -0.5)),
+              np.where(r1 < 0.72, np.minimum(_reach(x, y, -0.5, 0, 0, -0.5), _reach(x, y, 0.5, 0, 0, 0.5)), np.minimum(np.abs(x), np.abs(y))))
+        pad = np.where(r2 > 0.80, np.abs(np.sqrt(x * x + y * y) - 0.20), 9.0)
+        run = np.where((r2 > 0.80) & (np.sqrt(x * x + y * y) < 0.20), 9.0, run)
+        big = 6.0
+        U, V = np.floor(u / big), np.floor(v / big)
+        X, Y = u - (U + 0.5) * big, v - (V + 0.5) * big
+        U = U - np.floor(many / big) * np.floor(U / np.floor(many / big))
+        c1, c2 = roll(5.0, U, V), roll(6.0, U, V)
+        w, h = 0.9 + 1.2 * c2, 0.9 + 1.2 * roll(7.0, U, V)
+        body = np.maximum(np.abs(X) - w, np.abs(Y) - h) + (c1 < 0.55) * 9
+        pins = np.maximum(np.abs(X) - w - 0.45, np.abs(Y) - h)
+        pins = np.maximum(pins, np.abs(Y * 2 - np.floor(Y * 2) - 0.5) / 2 - 0.10) + (c1 < 0.55) * 9
+        clear = step(0.4, 0.6, body)
+        trace = (line(np.maximum(run - 0.05, 0), 1.0) * 0.26 + line(np.maximum(pad - 0.06, 0), 1.0) * 0.35) * clear
+        cool = 0.035 + trace + 0.20 * line(np.maximum(pins, 0), 1.0) * step(-0.01, 0.01, body) + 0.30 * line(np.abs(body), 1.0) + 0.02 * (body < 0)
+        dot = np.sqrt((X + w - 0.25) ** 2 + (Y - h + 0.25) ** 2) + (c1 < 0.55) * 9
+        warm = 0.9 * line(dot - 0.06, 2.0) * (c2 > 0.4) + 0.12 * line(np.maximum(pad - 0.06, 0), 1.0) * clear
+    elif kind == 3:                                             # a chart of the stars
+        near, star = np.full(len(d), 9.0), np.full(len(d), 9.0)
+        U, V = np.floor(u), np.floor(v)
+        def at(i, j):
+            I, J = U + i, V + j
+            I2 = I - many * np.floor(I / many)
+            return I + 0.5 + 0.7 * (roll(1.0, I2, J) - 0.5), J + 0.5 + 0.7 * (roll(2.0, I2, J) - 0.5), roll(3.0, I2, J)
+        for i in (-1, 0, 1):
+            for j in (-1, 0, 1):
+                ax, ay, ah = at(i, j)
+                bx, by, _ = at(i + 1, j)
+                cx, cy, _ = at(i, j + 1)
+                near = np.minimum(near, np.where(ah < 0.62, _reach(u, v, ax, ay, bx, by), 9))
+                near = np.minimum(near, np.where((ah > 0.42) & (ah < 0.80), _reach(u, v, ax, ay, cx, cy), 9))
+                star = np.minimum(star, np.sqrt((u - ax) ** 2 + (v - ay) ** 2) - 0.03 - 0.05 * ah)
+        net = np.minimum(np.abs(u / 3 - np.floor(u / 3 + 0.5)) * 3, np.abs(v / 3 - np.floor(v / 3 + 0.5)) * 3)
+        cool = 0.02 + 0.10 * line(net, 0.7) + 0.45 * line(near, 0.9) * step(0.10, 0.16, star) + 0.25 * line(star, 2.5)
+        warm = 0.75 * line(star, 1.0) + 0.10 * line(near, 0.9) * step(0.10, 0.16, star)
+        dark = np.zeros(len(d)) + 0.75
+    elif kind == 4:                                             # tiles
+        g = 0.5 - np.maximum(np.abs(x), np.abs(y))
+        q = np.sqrt((np.abs(x) - 0.5) ** 2 + (np.abs(y) - 0.5) ** 2)
+        lit = d[:, 0] * -0.5 + d[:, 2] * 0.85
+        shine = np.maximum(lit * 0.5 + 0.5, 0) ** 3
+        tone = 0.04 + 0.07 * r1
+        flower = np.minimum(np.abs(q - 0.36), np.abs(np.abs(x) + np.abs(y) - 0.16)) * 1.0
+        bevel = np.exp(-g / 0.05) * np.where((x + y) > 0, 1.0, 0.25)
+        cool = (tone * (0.5 + 1.2 * shine) + 0.16 * bevel * (0.35 + shine)) * step(0.012, 0.030, g) + 0.22 * line(flower, 1.6) * (r2 > 0.72) * (0.5 + shine)
+        warm = (0.06 * r1 * shine + 0.05 * bevel * shine) * step(0.012, 0.030, g) + 0.10 * line(flower, 1.6) * (r2 > 0.72)
+    elif kind == 5:                                             # patchwork
+        g = 0.5 - np.maximum(np.abs(x), np.abs(y))
+        s = np.where(r2 > 0.5, x + y, x - y)
+        half = (s > 0) * 1.0
+        four = (((x > 0) ^ (y > 0))) * 1.0
+        side = np.where(r3 < 0.6, half, np.where(r3 < 0.85, four, 1.0 * (np.abs(x) + np.abs(y) < 0.36)))
+        tone = 0.05 + 0.20 * np.abs(side - r1) ** 1.5
+        spots = np.sin((x + y * 0.5) * 60) * np.sin((y - x * 0.5) * 60)
+        tone = tone * (1 + 0.35 * spots * (roll(4.0) > 0.5)) * (0.75 + 0.5 * step(0, 0.10, g))
+        stitch = np.abs(g - 0.05)
+        along = np.where(np.abs(x) > np.abs(y), y, x) * 14
+        cool = tone + 0.32 * line(stitch, 0.9) * (np.abs(along - np.floor(along) - 0.5) < 0.30)
+        warm = 0.30 * tone * (roll(7.0) > 0.70) + 0.08 * line(stitch, 0.9)
+    elif kind == 6:                                             # a letter
+        row = np.floor(v * 2)
+        y2 = v * 2 - row - 0.5
+        words = _pen(u * 3.0, y2 * 1.25, row * 3 + np.floor(u / 12) * 7 + m["_PageSeed"]) / 2.6
+        gap = u / 12 - np.floor(u / 12)
+        words = np.where((gap > 0.08) & (gap < 0.90), words, 9.0)
+        margin = np.minimum(np.abs(gap - 0.055), 9) * 12
+        cool = 0.05 + 0.03 * noise(np.stack([u * 2, v * 2, np.zeros(len(d)) + 4], -1)) + 0.05 * line(np.abs(y2 + 0.18) / 2, 0.6) + 0.46 * line(words, 1.2) + 0.10 * line(np.minimum(gap, 1 - gap) * 12 - 0.02, 1.0)
+        warm = 0.16 * line(margin, 0.8) + 0.13 * line(words, 1.2)
+    else:                                                       # a control room
+        g = 0.5 - np.maximum(np.abs(x), np.abs(y))
+        r = np.sqrt(x * x + y * y)
+        t = (roll(4.0) - 0.5) * 4.0
+        dial = np.minimum(np.abs(r - 0.34), _reach(x, y, 0, 0, 0.30 * np.sin(t), 0.30 * np.cos(t)))
+        a = np.arctan2(x, y + 1e-6) / 6.2831853 * 20
+        tick = np.where((r > 0.27) & (r < 0.34) & (np.abs(a) < 7), np.abs(a - np.floor(a + 0.5)) / 20 * 6.2831853 * 0.3, 9.0)
+        i, j = np.floor(x * 5), np.floor(y * 5)
+        lx, ly = x * 5 - i - 0.5, y * 5 - j - 0.5
+        on = hash31(np.stack([cu * 5 + i, cv * 5 + j, np.zeros_like(x) + 9 + m["_PageSeed"]], -1))
+        lamp = np.where((np.abs(x) < 0.4) & (np.abs(y) < 0.4), np.sqrt(lx * lx + ly * ly) / 5, 9.0)
+        frame = np.abs(np.maximum(np.abs(x) - 0.40, np.abs(y) - 0.30))
+        wave = np.abs(y - 0.16 * np.sin(x * (14 + 30 * r2)) * np.exp(-(x * 2.6) ** 2 * r3 * 2)) * 0.45
+        wave = np.where((np.abs(x) < 0.38) & (np.abs(y) < 0.28), wave, 9.0)
+        lever = np.where(np.abs(x) < 0.4, np.abs(x * 5 - np.floor(x * 5) - 0.5) / 5, 9.0)
+        lever = np.where(np.abs(y) < 0.25, lever, 9.0)
+        knob = np.maximum(np.abs(lx) / 5 - 0.055, np.abs(y - 0.4 * (hash31(np.stack([cu * 5 + i, cv, np.zeros_like(x) + 3], -1)) - 0.5)) - 0.03)
+        thin = np.where(r1 < 0.3, 0.32 * line(dial, 1.0) + 0.2 * line(tick, 0.8), np.where(r1 < 0.6, 0.12 * line(np.abs(lamp - 0.055), 0.8),
+               np.where(r1 < 0.8, 0.22 * line(frame, 1.0) + 0.42 * line(wave, 1.4), 0.12 * line(lever, 0.8) + 0.30 * line(np.where(np.abs(x) < 0.4, knob, 9.0), 1.0))))
+        cool = 0.04 + 0.03 * r2 + 0.10 * line(np.abs(g - 0.02), 0.8) + thin
+        warm = 0.22 * thin + np.where((r1 >= 0.3) & (r1 < 0.6) & (on > 0.80 - 0.35 * r2), (0.35 + 0.6 * r3) * line(lamp - 0.040, 1.4), 0.0)
+    bright = 0.35 + 0.65 * far
+    show = 1 - edge * dark
+    st = m["_PageStrength"]
+    cool = cool * edge * bright + 0.25 * np.exp(-np.abs(np.abs(up) - m["_PageTall"]) / 0.012)
+    warm = warm * edge * bright * m["_PageWarm"]
+    return st * (cool[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"]), 1 + (show - 1) * min(st, 1.0)
+
+
 def _over(m, d, soft):
     """The soft part of the sky at the directions `d`, with all that is drawn finely laid in it."""
     back, dust, front = soft
     light, show = _sisters(m, d)
     sky = ((back + _stars(m, d)) * dust + front + _net(m, d) + _currents(m, d)) * show[:, None] + light + _halos(m, d)
-    for before in (_globe, _ridges, _clouds, _sea, _town, _trunks, _rock, _panes, _pipe, _arches, _shelf, _wheels, _grass, _canvas, _drapes):
+    for before in (_globe, _ridges, _clouds, _sea, _town, _trunks, _rock, _panes, _pipe, _stand, _page, _arches, _shelf, _wheels, _grass, _canvas, _drapes):
         light, show = before(m, d)
         sky = sky * show[:, None] + light
     return sky
