@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**This One Is Due Back When the Camel Is, Everybody Said That It Would Look Silly, Dear Sir, With Reference to Yours of the Fourth, It Is Four Miles, or Seven Hundred, It Is Past the Boot and Under the Fish, There Is Only One Tune and It Is Coming Back** (2026-12-25), six cells:
+
+- **This One Is Due Back When the Camel Is**: Nine camels bringing a library across a desert to children who have no road, with the shelves on their backs and the first camel eating a detective story.
+- **Everybody Said That It Would Look Silly**: A glass pyramid in the yard of a very old palace, with a stair down from it into a hall full of pictures and another pyramid hanging upside down.
+- **Dear Sir, With Reference to Yours of the Fourth**: One enormous room with rows and rows of people typing the same letter, and a belt that carries all of the letters round the world.
+- **It Is Four Miles, or Seven Hundred**: A paved road with two grooves goes over a hill between two seas, and a ship with a curled tail and a square sail is being pulled along it on a cart, by a hundred men on two ropes.
+- **It Is Past the Boot and Under the Fish**: A crooked street goes all the way round the world between leaning old houses, and every shop has hung out a giant one of whatever it sells.
+- **There Is Only One Tune and It Is Coming Back**: Pipers and drummers march up and down in front of a castle on a black rock, with steep seats and torches on both sides.
+
 **Wet Until Morning, From Down Here It Is Only Wet, Somebody Tell Them There Is a Lift, It Is the Skeleton They Come For, A Man With a Pushchair Has Just Overtaken Them, Now Find Your Own** (2026-12-25), six cells:
 
 - **Wet Until Morning**: Three people and a slow lorry painting the line down the middle of a road that goes all the way round the world, at night, with everybody else stuck behind them.

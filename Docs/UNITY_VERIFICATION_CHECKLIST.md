@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 This One Is Due Back When the Camel Is, Everybody Said That It Would Look Silly, Dear Sir, With Reference to Yours of the Fourth, It Is Four Miles, or Seven Hundred, It Is Past the Boot and Under the Fish, There Is Only One Tune and It Is Coming Back (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "This One Is Due Back When the Camel Is, Everybody Said That It Would Look Silly, Dear Sir, With Reference to Yours of the Fourth, It Is Four Miles, or Seven Hundred, It Is Past the Boot and Under the Fish, There Is Only One Tune and It Is Coming Back". Never run in Unity. Toy Box, Cell Selector.
+
+1. **This One Is Due Back When the Camel Is**: Fly down the line of camels between the bookshelves to the one in front, then over the running children to the reading tent.
+2. **Everybody Said That It Would Look Silly**: Go in through the glass and down round the stair, along the pictures, and under the point of the pyramid that hangs down.
+3. **Dear Sir, With Reference to Yours of the Fourth**: Fly down the room over the desks from one clock to the other, look for the one who is typing something else, and leave with the letters.
+4. **It Is Four Miles, or Seven Hundred**: Come up the road between the two ropes and over the heads of the men, then drop down beside the ship and look for the captain, who is still holding the steering oar.
+5. **It Is Past the Boot and Under the Fish**: Fly along the street and under the signs. There is a boot, a key, a fish, a tooth and a good many hats. Near the top the glove maker is building a hand that fills the whole street.
+6. **There Is Only One Tune and It Is Coming Back**: Go in low against the march and pass between the rows, through the gate under the two round towers, then climb over the wall and look for the one piper who is up there with nobody else.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Wet Until Morning, From Down Here It Is Only Wet, Somebody Tell Them There Is a Lift, It Is the Skeleton They Come For, A Man With a Pushchair Has Just Overtaken Them, Now Find Your Own (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Wet Until Morning, From Down Here It Is Only Wet, Somebody Tell Them There Is a Lift, It Is the Skeleton They Come For, A Man With a Pushchair Has Just Overtaken Them, Now Find Your Own". Never run in Unity. Toy Box, Cell Selector.
