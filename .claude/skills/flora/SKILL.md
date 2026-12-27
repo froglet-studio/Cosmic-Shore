@@ -957,6 +957,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **Stripes are cut in a face, not in a body.** Stripes cut through a round trunk vanish, because the lit far wall shows in every slot. A tiger's face on a shallow curved shield one tile thick, with nothing behind it, keeps every stripe, both eyes and the mouth dark from any side.
 * **A fish is built along its length.** One tiled like a ball read as a flower at the end of a bill, and made a kingfisher a hummingbird. Lofted from nose to tail with a wide fork and a hole for the eye, both judges saw a fish.
 * **Leave the ground open under a small thing.** A mouse on tiles is one more lump of tiles.
+* **The maker has to be as big as the thing it made.** A small pufferfish at the rim of its ring was a spider in a web. Three times the size, side on, clear above the ring, both judges knew fish and ring at once.
+* **Rings on a tail are fat and thin, not there and not there.** A tail with rings left out falls into loose lumps.
+* **Cut the scene open for the half that is under water.** Taking away the near half of the ice shows the whole narwhal; a head through a hole was a seed.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

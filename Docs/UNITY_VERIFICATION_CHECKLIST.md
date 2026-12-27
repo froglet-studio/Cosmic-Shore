@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 RhinoBirds, BowerBird, NarwhalHole, RaccoonWash, GorillaSit, PufferRing (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NarwhalHole**: is the tusk joined to the head from every side, and do the ice slabs left and right read as ice rather than wings?
+2. **RaccoonWash**: raccoon or armadillo? The curved rows on the back are the risk.
+3. **GorillaSit**: does the crest read as part of the skull? At 1,126 prisms it is one of the heaviest scenes: watch the frame time.
+4. **PufferRing**: fly over the ring and look down. Do the ridges read as sand?
+5. **BowerBird**: from behind, is the avenue still an arch?
+6. **RhinoBirds**: are the two birds seen from 250 units?
+
 ## 🔴 HedgehogLeaves, HeronEdge, OstrichEggs, KingfisherRise, MantisStem, WalrusHaul, IbexCrag, OrangVine, DragonflyReed, TigerGrass, OwlPounce, TurtleJelly (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

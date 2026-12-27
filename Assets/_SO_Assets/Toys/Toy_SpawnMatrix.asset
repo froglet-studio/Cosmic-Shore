@@ -22457,6 +22457,90 @@ MonoBehaviour:
     - shelf: TurtleJellyFlora
       config: TurtleJelly Flora Time
       id: c2a6cdfc96856aedba5e7eb51350171f
+  - Name: RhinoBirds
+    configs:
+    - shelf: RhinoBirdsFlora
+      config: RhinoBirds Flora Charge
+      id: 5fd1b98ae4d108744ef37d071b02b357
+    - shelf: RhinoBirdsFlora
+      config: RhinoBirds Flora Mass
+      id: fe257077bdad724f0c2fb9bafe62b7e3
+    - shelf: RhinoBirdsFlora
+      config: RhinoBirds Flora Space
+      id: a53554cf7b2cfff136c96cc8669aa2f4
+    - shelf: RhinoBirdsFlora
+      config: RhinoBirds Flora Time
+      id: 51444a5b41068e4919736e84ab3668ec
+  - Name: NarwhalHole
+    configs:
+    - shelf: NarwhalHoleFlora
+      config: NarwhalHole Flora Charge
+      id: 599782ddad78b48bdfadbbda3cb498af
+    - shelf: NarwhalHoleFlora
+      config: NarwhalHole Flora Mass
+      id: 4308f4571ab57c3778b045eb1dcbc825
+    - shelf: NarwhalHoleFlora
+      config: NarwhalHole Flora Space
+      id: 23a89c620aade8e9fe9aaa018b46d2f1
+    - shelf: NarwhalHoleFlora
+      config: NarwhalHole Flora Time
+      id: e954932756c48d2d44f259271ce80d5b
+  - Name: BowerBird
+    configs:
+    - shelf: BowerBirdFlora
+      config: BowerBird Flora Charge
+      id: 7fd429d6d7afaf19e206100f934f5ccf
+    - shelf: BowerBirdFlora
+      config: BowerBird Flora Mass
+      id: 015405e2e3241fd8ba69d5bf5fde835b
+    - shelf: BowerBirdFlora
+      config: BowerBird Flora Space
+      id: ae98fc1da50c4ae61f09dd091c99b80b
+    - shelf: BowerBirdFlora
+      config: BowerBird Flora Time
+      id: a26c7a941a27ecb8032243a6dc3504a7
+  - Name: RaccoonWash
+    configs:
+    - shelf: RaccoonWashFlora
+      config: RaccoonWash Flora Charge
+      id: 568c2f06651e6ea025e614506b5a5982
+    - shelf: RaccoonWashFlora
+      config: RaccoonWash Flora Mass
+      id: 94f8b1bc223261f1fdcd44e9eefdd80b
+    - shelf: RaccoonWashFlora
+      config: RaccoonWash Flora Space
+      id: a80c1bc4f6eab99883c85eef80a1d3ae
+    - shelf: RaccoonWashFlora
+      config: RaccoonWash Flora Time
+      id: 829037ebd62d09294486f0f70af82fb4
+  - Name: GorillaSit
+    configs:
+    - shelf: GorillaSitFlora
+      config: GorillaSit Flora Charge
+      id: fcf101d93faa0ad7e3ca5c97700ce4d7
+    - shelf: GorillaSitFlora
+      config: GorillaSit Flora Mass
+      id: 38ba54a7d0facf4c6692e63be30b72dd
+    - shelf: GorillaSitFlora
+      config: GorillaSit Flora Space
+      id: d34f316b3099510fa2607d7806ee2a5d
+    - shelf: GorillaSitFlora
+      config: GorillaSit Flora Time
+      id: dbe87ccc6f6e3fde96c3590f08bf1187
+  - Name: PufferRing
+    configs:
+    - shelf: PufferRingFlora
+      config: PufferRing Flora Charge
+      id: c88432cb1c687efce83c7504f6207df5
+    - shelf: PufferRingFlora
+      config: PufferRing Flora Mass
+      id: 96d1b4824aba2cf028053f458c5ea7c6
+    - shelf: PufferRingFlora
+      config: PufferRing Flora Space
+      id: 1dfcca8022598c278926a74b3802a3b7
+    - shelf: PufferRingFlora
+      config: PufferRing Flora Time
+      id: 968d3252f17fc5dc19acbabb4ddbdd67
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -25724,6 +25808,18 @@ MonoBehaviour:
     Description: "You would not have heard it either. Each element is its own plant."
   - Species: TurtleJelly
     Description: "Lunch, if it holds still. Each element is its own plant."
+  - Species: RhinoBirds
+    Description: "They do the talking. Each element is its own plant."
+  - Species: NarwhalHole
+    Description: "It only came up to breathe. Each element is its own plant."
+  - Species: BowerBird
+    Description: "Please take your time and look at everything. Each element is its own plant."
+  - Species: RaccoonWash
+    Description: "Clean enough. One more rinse. Each element is its own plant."
+  - Species: GorillaSit
+    Description: "It has seen you. It is eating. Each element is its own plant."
+  - Species: PufferRing
+    Description: "Nine days, with its fins. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
