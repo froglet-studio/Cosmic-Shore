@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Was Only After a Worm, You Can Tell Nobody Taught It, It Cannot Remember Which Level, Nobody Has Liked to Say Anything, It Was All Right Till It Rained, They Have Eaten a Birthday Card, It Has Got a Better Board Than Him, Whose Is the Blue One With the Sausage In, He Had Only Come for the Quiet, You Are Not Allowed to Say Anything (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Was Only After a Worm**: does it read as a badger, and do you see the coins?
+2. **You Can Tell Nobody Taught It**: does it read as a bear, and do you see the piano keys?
+3. **It Cannot Remember Which Level**: does it read as a kangaroo, and do you see that it is a car park?
+4. **Nobody Has Liked to Say Anything**: does it read as a pony, and do you see that it is on a train?
+5. **It Was All Right Till It Rained**: does it read as a donkey, and do you see that the stripes are painted on?
+6. **They Have Eaten a Birthday Card**: does it read as a post box, and do you see the snails?
+7. **It Has Got a Better Board Than Him**: does it read as an otter, and do you see the surfboard?
+8. **Whose Is the Blue One With the Sausage In**: does it read as a beagle, and do you see the cases and the sausages?
+9. **He Had Only Come for the Quiet**: does it read as a seal, and do you see the octopus and the man?
+10. **You Are Not Allowed to Say Anything**: do you see that the crane is a glove, and do you see the chick?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Had to Go On to Soup, It Was All Right Until It Barked, Number Five Has Put a Bell On, It Will Only Give Its Number, There Is a Queue, There Is Always a Queue, She Would Like It Done Before Lunch, It Came On to Rain at the Reception, It Did Not Have the Right Money, There Was Nothing Wrong With Its Wings, They Are Having to Use a Saucepan (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

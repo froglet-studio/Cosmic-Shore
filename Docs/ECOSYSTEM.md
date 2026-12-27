@@ -18131,6 +18131,21 @@ And ten more, from a mouse with somebody's false teeth to a robin who has moved 
 
 They ask for the inside of a wall where a mouse lives, a lion house with bars, a ring of small gardens, a police yard, a tiled washroom, a weighing day at a zoo, a village wedding, a harbour bridge, a ditch gone over with grass, and a garden shed.
 
+And ten more, from a badger who dug up some Roman money to a keeper dressed as a crane:
+
+- **It Was Only After a Worm**: a badger with both arms round the core in a crack in the rock, and a heap of Roman coins in front of it.
+- **You Can Tell Nobody Taught It**: a bear sitting behind the core with its paws on a piano, and the keys going round in front.
+- **It Cannot Remember Which Level**: a kangaroo standing up in a car park with its tail round under the core, two parked cars and a barrier.
+- **Nobody Has Liked to Say Anything**: a small pony standing over the core on a train with its fringe in its eyes, and people looking at their papers.
+- **It Was All Right Till It Rained**: a donkey standing over the core with stripes painted on it, the paint running down its legs, and the man with the brush.
+- **They Have Eaten a Birthday Card**: a post box with its door open and the core inside, three snails on it, and letters with holes in all round.
+- **It Has Got a Better Board Than Him**: an otter lying on a surfboard over the core with a wave coming, and the man whose board it is in the water.
+- **Whose Is the Blue One With the Sausage In**: a beagle with its chin over the core at baggage reclaim, the cases going round and a string of sausages in front.
+- **He Had Only Come for the Quiet**: a seal up out of the water with an octopus in its teeth, swinging it over the core at a man in a canoe.
+- **You Are Not Allowed to Say Anything**: somebody in a white sheet with a crane's head on the end of their arm, reaching over the core to feed a chick.
+
+They ask for a crack in a rock, a front room at night, one floor of a car park, the inside of a train, a small zoo with a fence, a village post box, a bay with a good wave in it, a baggage hall, a flat calm sea, and a marsh with reeds.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
