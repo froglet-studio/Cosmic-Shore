@@ -304,3 +304,12 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **Two jokes with the same first line are a double, whatever the score says.** A second first wheel that nobody could see the use of was dropped here.
 - **Search the finished drafts with one fresh list and then without `--fresh`**: every `--fresh` run reads GitHub again, and three at once are slower than one.
 - **Fly eight cells to one start of the player.** Forty-one took seventeen minutes.
+
+## Forty-two more real caves (2026-12-27, batches 609 to 629)
+
+- **Draw a figure on the core in squares, not in slanted bars.** A falling man made of bars came apart; the same man in a grid of squares read at once.
+- **Earlier prisms win.** Where two marks cross, draw the one that must stay whole first, or it is cut to pieces without a word.
+- **Vary the big gesture round the core.** Ledges with people on them are the easy answer. Tubes coming out of it, roots gripping it, crystals pointing in, a snake or a kite's tail wound round it were each fresher.
+- **One warm plain disc with one violet mark reads best in flight**, from the furthest away.
+- **The word search does not know that a glove and a boot are the same joke.** Look for the object's relations by hand as well: glove, mitten, boot, sock.
+- **A story ends better on what somebody does than on what somebody says about it.**
