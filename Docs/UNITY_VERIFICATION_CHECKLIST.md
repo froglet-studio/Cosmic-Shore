@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nobody Is Looking, You Hang Up First, Not on My Clean Floor, It Will Come to Me in a Minute, Off the Low One First, Tell It I Am Not Speaking to It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Is Looking, You Hang Up First, Not on My Clean Floor, It Will Come to Me in a Minute, Off the Low One First, Tell It I Am Not Speaking to It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Is Looking**: Fly round the side that is holding, in under the towel past the ankles, and out to where the others are looking at the pier.
+2. **You Hang Up First**: Fly along the cord over the hills, round the cow, and in at one of the receivers.
+3. **Not on My Clean Floor**: Fly along the row, down into the tall one, up over the pegs, and round by the door.
+4. **It Will Come to Me in a Minute**: Fly in up the high street over the water, round behind the tide where the bucket is, and out past the beds it has looked under.
+5. **Off the Low One First**: Fly down the steps with the river, across the pool, up the real cliff, and over the edge past the toes.
+6. **Tell It I Am Not Speaking to It**: Fly along the low road and under all three crossings, then up round the knot and past the traffic lights.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Left a Ring, So That Is Where the Other Comet Went, It Is Whatever Time You Like, We Find That It Was Behind a Cloud, We Only Had a Bit Left, Just the One Step, Then I Will See (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Left a Ring, So That Is Where the Other Comet Went, It Is Whatever Time You Like, We Find That It Was Behind a Cloud, We Only Had a Bit Left, Just the One Step, Then I Will See". Never run in Unity. Toy Box, Cell Selector.

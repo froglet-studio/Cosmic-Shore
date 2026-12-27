@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Is Looking, You Hang Up First, Not on My Clean Floor, It Will Come to Me in a Minute, Off the Low One First, Tell It I Am Not Speaking to It** (2026-12-25), six cells:
+
+- **Nobody Is Looking**: A hill is getting changed on a beach, under a very small towel. It has one end of the towel in its teeth, a wood has come down round its ankles, and it is hopping. Eleven sheep have been asked to hold the corner. The other hills have all turned round to look at the pier.
+- **You Hang Up First**: Two rivers who have never met are on the telephone. One of them found the number on a bridge. The cord goes over nine hills and a cow has got it round one leg. The other receiver is off, on the bank, with a small sea coming out of it. Neither of them will hang up.
+- **Not on My Clean Floor**: This is the porch where hills leave their boots before they go in. There is mud on everything up to the knee, and it is somebody's farm. There is a pair that is far too small. A scarf is hung up with a village still knitting it, and you can hear them all through the door having their tea.
+- **It Will Come to Me in a Minute**: The tide has come right up into the town and stopped, because it cannot remember what it came in for. It has looked under the beds and in the bread bin. It has a finger on its chin. Everybody has suggested things. It was the bucket, and the bucket is behind it.
+- **Off the Low One First**: A river has to be a waterfall next week and it has never done one. It is practising down a flight of steps, with armbands on, off the low one first, and an old waterfall is shouting from the side with a whistle. At the top of the real one there is a small stream with its toes over the edge.
+- **Tell It I Am Not Speaking to It**: Two roads have fallen out, and they used to be a crossroads. One goes three times over the top of the other in a great knot so as not to touch it. The traffic lights are in the middle, passing on messages. The signpost points at each of them and says it started it.
+
 **It Has Left a Ring, So That Is Where the Other Comet Went, It Is Whatever Time You Like, We Find That It Was Behind a Cloud, We Only Had a Bit Left, Just the One Step, Then I Will See** (2026-12-25), six cells:
 
 - **It Has Left a Ring**: A desert has got into the bath, and it has never had one. They had to ask it to take its camels off first. All the dunes have gone flat and it can feel its toes, which it did not know it had. It wants to know what the duck is for. Eleven men are waiting with a towel.
