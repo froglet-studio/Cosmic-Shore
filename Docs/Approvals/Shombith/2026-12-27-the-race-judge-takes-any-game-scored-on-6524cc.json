@@ -4,7 +4,7 @@
   "by": "Yash",
   "date": "2026-12-27T18:06:55+00:00",
   "area": "Amoebius race judge (Port/src/CosmicShore.Player/RaceJudge.cs)",
-  "summary": "The race judge takes any game scored on combat points when the spec says \"combat\": true (the scene's own controller, the mode's own point target or limit_s). The five named combat games behave as before. Compiled in the player build, no match flown.",
+  "summary": "The race judge takes any game scored on combat points when the spec says \"combat\": true (the scene's own controller, the mode's own point target or limit_s). The five named combat games behave as before. Compiled in the player build; one Undertow match flown on it.",
   "why": "Charge AI training (AI plan step charge-arcade) needs each hull's own Charge game in the judge; only five were whitelisted.",
   "branch": "claude/funny-mayer-bv1bl5",
   "commit": "f22242819",

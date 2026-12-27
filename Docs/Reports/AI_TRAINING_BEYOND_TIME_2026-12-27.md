@@ -8,14 +8,16 @@ in the Unity editor.
 ## 1. In one paragraph
 
 The Time AIs are mostly trained (14 of 23 vessels built, 3 in work). Outside Time almost nothing is: Charge has 2 of
-23, Mass 5, Space 6. Today's attempt to train the others found the reason no training ran this week: **the real game
-no longer boots outside Unity on a normal machine.** The headless player (Amoebius, the judge every AI search races in)
-parses the whole fauna and cell catalogue before it shows the menu. That catalogue grew from 261 lifeform assets on
-December 19 to 3,337 today, with 24,748 fauna mesh files (2.2 GB of text). One player process now takes 10.5 GB and
-did not reach the menu in 8 minutes of two tries, so no match flew. This is not an AI task and not Yash's: it is the
-engine's loader (Shombith's Amoebius) meeting the December creature and cell growth (Garrett's lane). Until it is
-fixed, or the paused Froglet Compute is replaced by a machine that can carry it, no AI in any element can be trained in
-the real game.
+23, Mass 5, Space 6. Today's attempt to train the others found the reason no real-game training ran this week, and by
+the end of the hour a way through it. **The headless player (Amoebius, the judge every AI search races in) ran out of
+memory while loading the menu**, then waited for a menu that never came. It parses the whole fauna and cell catalogue
+at menu load, and that catalogue grew from 261 lifeform assets on December 19 to 3,337 today, with 24,748 fauna mesh
+files (2.2 GB of text). One player now holds about 10 GB. **Three .NET memory settings, now in the shared judge, get it
+to the menu in about 150 seconds, and matches fly again**: one at a time on a 16 GB machine, about 3 minutes a match.
+The first Charge matches outside Sentry flew today (Bullrush and Undertow, shipped AIs, baselines only). No AI number
+was changed. What is left is machine time, not a missing tool: about 44 AIs at one match at a time, with Froglet
+Compute paused. The loader's cost (10 GB and a 150 s boot for every match) is still Shombith's engine meeting the
+December creature and cell growth, and fixing it would make every search about three times faster.
 
 ## 2. Step 3 (an AI on I1-I4) per element, from the loop board
 
@@ -32,9 +34,9 @@ No step is `done`: every "built" still waits for a person's check in Unity. 44 A
 
 | # | Blocker | Measured or read | Whose | What unblocks it |
 |---|---|---|---|---|
-| 1 | **The real game does not boot outside Unity today** | 2026-12-27, `Ys-work`, 4 cores and 16 GB: one player 10.5 GB resident, still loading after 480 s (killed by the judge's own timeout) and again after 420 s by hand. The file trace shows it reading every `Assets/_SO_Assets/Lifeforms/* Fauna <Element>.asset`, its prefab and its meshes in alphabetical order (about 2 minutes), then every cell config and its part meshes, then several more minutes with no file read. The menu reaches them through `Toy_SpawnMatrix.asset` (Toybox and Codex, 3,389 references) and each game scene through `EcologySpeciesCatalog.asset` (4,645 references). On 2026-12-13 three players ran side by side on this machine size | The loader is Amoebius (Shombith). The catalogue growth is the creature and cell work merged 2026-12-24 to 27 (Garrett's lane) | Catalogue references loaded on first use, not at scene load (engine); or the catalogues hold names and load a species when a cell sows it (game). Either one. Until then, a machine with far more memory and patience per match |
-| 2 | **Froglet Compute is paused** (Shombith, 2026-11-06) | Every search since has been a hand search in one session on one machine. The Sentry search was about 21 candidates | Shombith | His call. With blocker 1 fixed, a 16 GB machine again holds about three players |
-| 3 | The judge knew only five combat games (Broadside, Pod Hunt, Jackstraw, Riposte, Sentry) | Read from `RaceJudge.cs` | Yash's tooling, in Shombith's engine | **Done today on this branch** (section 4): any game scored on combat points can be judged. Compiled, no match flown (blocker 1) |
+| 1 | **One headless player holds 10 GB and takes 150 s to reach the menu** (it did not boot at all until the fix below) | 2026-12-27, `Ys-work`, 4 cores and 16 GB. With .NET's default heap limit: `OutOfMemoryException` while loading `Menu_Main`, the menu reached after 600 to 890 s of wall time or never, every match `scene-not-ready` (seven tries across five sessions). The file trace shows the menu load reading every `Assets/_SO_Assets/Lifeforms/* Fauna <Element>.asset`, its prefab and its meshes (about 2 minutes), then every cell config and its part meshes. The menu reaches them through `Toy_SpawnMatrix.asset` (Toybox and Codex, 3,389 references) and each game scene through `EcologySpeciesCatalog.asset` (4,645 references). On 2026-12-13 three players ran side by side on this machine size; today one does, and a second match in the same process ran out of memory | The loader is Amoebius (Shombith). The catalogue growth is the creature and cell work merged 2026-12-24 to 27 (Garrett's lane) | **Worked round today**: `regatta_judge.py` sets `DOTNET_GCHeapHardLimitPercent=5A`, `DOTNET_GCConserveMemory=7`, `DOTNET_gcConcurrent=0` and runs as many players as memory holds (one on 16 GB). The real fix is still open: catalogue references loaded on first use, not at scene load (engine), or catalogues that hold names and load a species when a cell sows it (game) |
+| 2 | **Froglet Compute is paused** (Shombith, 2026-11-06) | Every search since has been a hand search in one session on one machine, and that machine now flies one match at a time. The Sentry search was about 21 candidates | Shombith | His call. This is now the biggest limit on how many AIs get trained |
+| 3 | The judge knew only five combat games (Broadside, Pod Hunt, Jackstraw, Riposte, Sentry) | Read from `RaceJudge.cs` | Yash's tooling, in Shombith's engine | **Done today on this branch** (section 4): any game scored on combat points can be judged. One Undertow match flown on it |
 | 4 | Seven Charge games need more than numbers | The Bends, Snap, Dog Fight and Railrush have no settings asset with AI numbers; Joust, Dustup and Hood are not scored on combat points | Yash (each game's AI) | One session a game: give the AI its numbers in a settings asset, or a judge for its own score |
 | 5 | Decisions that are Garrett's | What the Mass and Space skills are (`AI_PLAN.md` section 7.3); nine vessels flagged for redesign (Angler, Honeyguide, Jacks, Manta, Meerkat, Orca, Serpent, Tiger Moth, Wrasse); Grizzly Charge needs a different ending before it can train; whether Charge is scored on petals or the game's points while a Charge 0 start cannot lose a whole petal (Sentry used points) | Garrett | His answers |
 | 6 | The order of the loop | Steps 1 and 2 (fun, the I1-I4 ladder) come before step 3. Twelve fun passes wait for a person to fly them and answer the fun card | Any of the core four | A flight and a card each |
@@ -42,50 +44,90 @@ No step is `done`: every "built" still waits for a person's check in Unity. 44 A
 
 ## 4. What was done on 2026-12-27
 
-- **Found and measured blocker 1.** A stack sample and a file trace of the stuck player; the numbers above.
+- **Found, measured and worked round blocker 1.** A stack sample and a file trace of the stuck player gave the cause
+  of the memory; the Bullrush session found the three .NET settings that let it boot; they are now in the shared judge
+  (`Tools/Compute/evaluators/regatta_judge.py`), so every judge script gets them, with a worker count that follows
+  free memory.
 - **The judge takes any combat-point game** (`Port/src/CosmicShore.Player/RaceJudge.cs`, spec `"combat": true`): the
-  scene's own controller, combat points, the mode's own target or the time limit. The player builds with it (0 errors).
+  scene's own controller, combat points, the mode's own target or the time limit. The player builds with it (0
+  errors); `unity_refcompile` RESULT OK. **Flown once**: Undertow, four Scarabs 2v2, Legendary, I2, seed 1200. The
+  match ended at 28.6 s of game time on the game's own 12-point target (Ruby 3 and 9, Jade 0 and 0; 4 petals taken,
+  all by Ruby), 184 s of wall time, no exception.
 - **One Charge judge and one Charge search for eleven games** (`Tools/Compute/evaluators/charge_judge.py`,
   `charge_ai_search.py`): Shockfront (Stoat), Undertow (Scarab), Corona (Manta), Kelpwood (Angler), Flatline (Brittle
   Star), Standoff (Grizzly), Flitstrike (Honeyguide), Stingherd (Jacks), Marionette (Jewel Wasp), Larder (Shrike),
   Cleaner Ram (Wrasse). Mirror matches, 2v2, the game's own AI, I1-I4 scored together (mean plus half the worst rung),
   grown from the shipped numbers, confirmed against the untouched asset on fresh seeds, written only by `write`.
-  Neither has flown a match.
-- **Four parallel sessions** were started for the games that already had a judge: Thresher in Jackstraw, Orca in Pod
-  Hunt, Rhino in Bullrush (Charge), and the Scarab in Tollway and Wrecking Ball (Mass-Space). All four meet blocker 1.
-  Their branches: `claude/ai-train-jackstraw-1227`, `claude/ai-train-podhunt-1227`, `claude/ai-train-bullrush-1227`,
-  `claude/ai-train-scarab-massspace-1227`. Section 6 records what each returned.
+  **The judge has flown its first baseline** (`charge_judge.py --game Undertow`; the search script has not run):
+
+  | Undertow, shipped Scarab AI, Legendary, 60 s, one seed | Points a seat a minute | Petals taken a seat a minute | Ended |
+  |---|---:|---:|---|
+  | I1 | 0.75 | 0 | time limit |
+  | I2 (the hand-flown match above) | 6.29 | 2.10 | 12-point target at 28.6 s |
+  | I3 | 3.00 | 1.00 | time limit |
+  | I4 | 3.75 | 1.25 | time limit |
+
+  One seed a rung is a floor, not a score: I2 against I3 shows how far one seed swings. A search needs two seeds or
+  more a rung and 180 s matches. I1 starts at Charge 0, where a strike cannot take a whole petal (blocker 5).
+- **Four parallel sessions** for the games that already had a judge. Section 6 records what each returned.
 
 No AI number was changed. No loop step was marked.
 
 ## 5. What to do next, one session each, in this order
 
-1. **Make the real game boot again** (blocker 1). Shombith's engine, with whoever owns the catalogues. Done when
-   `python3 Tools/Compute/evaluators/sentry_judge.py --levels Legendary --intensities 2 --seeds 1 --limit 120` prints a
-   match on a 16 GB machine and three run side by side.
-2. **Charge, the five PC vessels first:** `charge_ai_search.py run --game Undertow --out DIR`, then `confirm`, then
-   `write` (Scarab); the same for Shockfront (Stoat) and Corona (Manta). The first run of each also proves the open
-   combat path on that game.
-3. **Charge, the games with a judge already:** continue the four parallel sessions' searches from their branches.
-4. **Charge, the other eight games on the list** in section 4, one session a game.
-5. **The seven Charge games of blocker 4**, one session a game, The Bends and Joust first (PC vessels).
-6. **Mass and Space:** `massspace_ai_search.py run --hull <hull>` for the hulls it lists and the board marks to do
+Every command needs the player built first (`.claude/skills/vessel-ai/SKILL.md`). One session, one game, one match at
+a time on a 16 GB machine.
+
+1. **Charge, the PC vessels first:** `charge_ai_search.py run --game Undertow --out DIR`, then `confirm`, then
+   `write` (Scarab); the same for Shockfront (Stoat) and Corona (Manta).
+2. **Charge, the games with a judge and a search script already on a branch:** Bullrush (Rhino), Jackstraw
+   (Thresher), Pod Hunt (Orca): fly the search from section 6's branches.
+3. **Charge, the other eight games on the list** in section 4, one session a game.
+4. **The seven Charge games of blocker 4**, one session a game, The Bends and Joust first (PC vessels).
+5. **Mass and Space:** `massspace_ai_search.py run --hull <hull>` for the hulls it lists and the board marks to do
    (Scarab, Sparrow, Urchin, Honeyguide, Wrasse); then add the hulls it lacks (Squirrel in Treeline, Rhino, Thresher,
    Orca, Angler, Brittle Star, Jacks, Jewel Wasp, Manta).
-7. **Time, the six to do:** Brittle Star, Grizzly, Jewel Wasp, Orca, Scarab, Tiger Moth (`time_ai_search.py`).
+6. **Time, the six to do:** Brittle Star, Grizzly, Jewel Wasp, Orca, Scarab, Tiger Moth (`time_ai_search.py`).
+7. **Make the player light again** (blocker 1's real fix; Shombith's engine, with whoever owns the catalogues). Not
+   needed to start, but it turns one match at a time into three and removes the 150 s boot's memory risk.
 
-With blocker 1 fixed and three players a machine, one game's search (a baseline, about 20 candidates, a confirm; about
-200 matches of 3 minutes) is about 4 hours on one machine. Forty-four AIs are about a week of one machine, or a night
-of the team's machines if Compute runs again.
+What it costs today: one match is about 3 minutes (2.5 of them the boot). One candidate on I1-I4 with two seeds is 8
+matches, about 25 minutes. One game's search (a baseline, about 20 candidates, a confirm) is about 9 hours on one
+16 GB machine. Forty-four AIs are about 17 machine-days one after another; six sessions side by side, each on its own
+cloud machine, bring that to about 3 days. With Compute running, or the loader fixed, it is a night or two.
 
 ## 6. What the parallel sessions returned
 
-Filled in as they report (see the commit that follows this one).
+All four first met the boot wall (blocker 1 before the fix). No AI number was changed by any of them.
+
+| Session | Branch (pushed, no PR) | What it has | Matches flown |
+|---|---|---|---|
+| Rhino, Bullrush (Charge) | `claude/ai-train-bullrush-1227` | `bullrush_judge.py`, `bullrush_search.py` (Bullrush launches through the Jackstraw path with its own card, no C# change), a write-up in `BULLRUSH.md`. **Found the three .NET settings** | **Shipped baseline, Legendary, 60 s, one seed a rung: I1 0.25, I2 0.50, I3 0.25, I4 0.50 gores a seat a minute, composite 0.50. No petal taken in any match.** One gore moves a rung by 0.25, so it is a floor, not a score to compare candidates on |
+| Thresher, Jackstraw (Charge) | `claude/ai-train-jackstraw-1227` | `jackstraw_judge.py`, `jackstraw_search.py` with a 28-candidate one-gene sweep, a write-up in `JACKSTRAW.md` | None before the fix (menu at 890 s, `scene-not-ready`, 13 out-of-memory exceptions). Told of the fix at about 18:26 UTC and asked for the baseline |
+| Orca, Pod Hunt (Charge) | `claude/ai-train-podhunt-1227` | `podhunt_search.py`, `podhunt_judge.py` takes the AI level, a write-up in `PODHUNT.md`, two candidates to fly first (`aiScanRange` 2000, `aiStandoff` 120, from reading the helm, not measured) | None before the fix (two matches hit the 600 s limit). Told of the fix at about 18:26 UTC |
+| Scarab, Tollway and Wrecking Ball (Mass-Space) | `claude/ai-train-scarab-massspace-1227` | Write-ups in `TOLLWAY.md` and `WRECKING_BALL.md`. Two findings: the earlier search in `Docs/AI_SYSTEM/massspace_ai.json` marks the Scarab `"ship": false` because timing, aggression and throttle do not move either game, so the Scarab needs different genes; and `massspace_ai_search.py` records a baseline with no rates when a match times out and carries on | None before the fix (menu at 608 s, no seats). Told of the fix at about 18:26 UTC |
+
+The Bullrush baseline's zero petals matter: the plan scores Charge on petals taken, and Bullrush's gores took none in
+four matches, while Undertow's one match took four. Which score each game is trained on is one of Garrett's open
+decisions (blocker 5).
 
 ## 7. Not done, not checked
 
-- No match was flown, in Unity or outside it. Every number in sections 1 and 3 is a measurement of the boot, not of an AI.
-- The open combat path and both Charge scripts are compiled or syntax-checked only.
-- The boot was measured on one machine type (4 cores, 16 GB). A larger machine may reach the menu; how long it takes
-  there is not known.
-- Where the time goes after the file reads end was not found (the stack sampler timed out twice).
+- **No AI was trained.** Baselines only, on one seed, 60 s matches. Nothing here is a tuned number and no loop step
+  moved.
+- Nothing was flown or looked at in the Unity editor.
+- `charge_ai_search.py` has not run a search: its `run`, `confirm` and `write` are syntax-checked only.
+- The open combat path is flown on Undertow only. The other ten games on the list are unflown.
+- The boot fix is measured on one machine type (4 cores, 16 GB). The settings trade speed for memory; what they cost
+  a match in frame time was not measured. A second match in the same process ran out of memory, so every script
+  must keep one seed a process.
+- Why the player stalls for minutes after the file reads end, with the default settings, was not found (the stack
+  sampler timed out there). With the settings it does not stall.
+- The first commit on this branch says the player was stopped "after 480 s and again after 600 s" and that two gate
+  failures were seen. The second stop was at about 560 s, and the final count is five failures (next bullet).
+- `gates.sh` FAILED on this branch with five failures: `arcade_contract_self_test`, `colour_grade` (a stale
+  `colour_grade.json`), `cell.py --check` (no scipy on the machine), `refcompile editor`
+  (`Assets/_Scripts/Editor/QuietImportsInPlay.cs`, error CS0117) and `generated_assets`. This work touches none of
+  the files they read; they were not re-run on a clean `Ys-work` to prove it.
+- `approvals.py check --me Yash` exits 2 (a swim lane collision) on this branch: the Amoebius lane is occupied by
+  Garrett's open PR 3684. The work is on the session branch only and is not merged anywhere.

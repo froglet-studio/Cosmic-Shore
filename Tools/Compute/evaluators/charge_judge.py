@@ -111,9 +111,9 @@ def judge(game, levels=("Legendary",), intensities=(1, 2, 3, 4), seeds=(1, 2), l
                 if overrides:
                     spec["overrides"] = overrides
                 jobs.append((f"{game}_{level}_i{intensity}_s{seed}", level, intensity, spec))
-    workers = workers or int(os.environ.get("REGATTA_JUDGE_WORKERS", 0)) or 4
+    workers = workers or int(os.environ.get("REGATTA_JUDGE_WORKERS", 0)) or rj._memory_workers() or 4
     with concurrent.futures.ThreadPoolExecutor(workers) as ex:
-        results = list(ex.map(lambda j: rj._run_one(j[3], 240 + 2 * limit_s, workdir, j[0]), jobs))
+        results = list(ex.map(lambda j: rj._run_one(j[3], 600 + 2 * limit_s, workdir, j[0]), jobs))
     out, notes = [], []
     for (tag, level, intensity, _), res in zip(jobs, results):
         notes += res.get("notes", [])
