@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Never Dropped One Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Never Dropped One Yet
+  Description: His name is Anselm and he has been a waiter for forty-four years. He does not make two journeys. The core is the plates. There are sixty of them, and he has got them on one hand, and he is looking straight ahead, because if you look at them they know. He has never dropped one yet. People come here for the soup, but they stay for that. The whole room goes quiet when he comes through the door. Tonight there is a banana skin. There is a roller skate, and there is a small dog who has seen a sausage, and somebody has just washed a bit of the floor and put up a sign. He knows. He has seen all of it. He has got a plan for the skate. What he does not know about is the lady at table four, who is about to push back her chair, and what she does not know is that she has been his whole reason for coming to work since April.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8c20324f0e6689321d0afe109341fc53, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9f1780b7cec6a663026b9c3308858775, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6075dd2773d50ef8ee9a9a9e9e10748e, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6ae8eedf2b697c9795bb80879fd068b6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e1df8586b8e2bc835a679da9531c578c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 94034200
+    RestlessExitVolume: 94031000
+    FrenzyEnterVolume: 94088600
+    FrenzyExitVolume: 94079000

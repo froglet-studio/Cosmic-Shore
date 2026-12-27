@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Two Mornings a Year, if It Is Not Cloudy Cell Config
+  m_EditorClassIdentifier:
+  CellName: Two Mornings a Year, if It Is Not Cloudy
+  Description: There is a hole in the mountain. It goes straight through near the top, and it is as big as a house, and nobody knows how it got there, although there is a story about a giant and a stick. Twice a year the sun comes up exactly behind it, and one beam comes through over the valley and lands on the church tower for two minutes and no longer. The whole village is standing in the churchyard with coffee. Last year there was a cloud. Fly up the beam of light from the tower to the mountain, through the hole to the other side, and back over the heads of everybody waiting
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 877d1e0a7f6e36029ef44fb8bd132418, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7df4e45a5411195d1b9e017fb7c0760f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e1a974fd59ad025ba007a4edc570bc38, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 51806200
+    RestlessExitVolume: 51803000
+    FrenzyEnterVolume: 51853600
+    FrenzyExitVolume: 51844000

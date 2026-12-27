@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Put the Head on the Wrong End Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 3ff1a3734ed6f2cdd46f018a6533a423, type: 2}
+  - {fileID: 11400000, guid: bce79beb6fb2a4c82cf263cd0bcdb9f4, type: 2}
+  - {fileID: 11400000, guid: b776b81cba6e7aa99a277423c6408a73, type: 2}
+  - {fileID: 11400000, guid: 4f5870e2627e3d909f530ad530714c7a, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 176d1b458744504d03acc681f1a6e59c, type: 2}
+  - {fileID: 11400000, guid: 5cad71e239fea688190592f710a4060d, type: 2}
+  - {fileID: 11400000, guid: 9b5f61b99db0311701fa088e440f90ad, type: 2}
+  - {fileID: 11400000, guid: 88b6fcb3f0ec57dc2a48dab99469cb74, type: 2}

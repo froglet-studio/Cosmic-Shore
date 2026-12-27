@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Galloping All Day and It Is Still Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Galloping All Day and It Is Still Here
+  Description: It is a rocking horse. He has got real hair, and it came off a real horse, and he has got a red mouth and all of his teeth. And one of his eyes is a bit mad. And he is not on those bendy things, he is on two iron ones, on a stand, so he goes forwards and backwards, and he does not go over anybody's foot. And he has got a hole under his saddle. It is for the lady who made him. She puts something in there, before she shuts him up, and she does not tell you. And everybody has had him. My mum had him and my grandad had him, and there was a boy before that who did not come back. And they have all worn off his ear. It is quite smooth. You hold on to it when you are going round the bend. And the thing is that you have to push at the right time. If you push at the wrong time it is only a horse. But if you push just when he is coming back, just a little one, every time, then he goes higher and higher, and it does not cost anything. And my brother says that it does not go anywhere. And I said, you did not look out of the window. It was Spain.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 019803b1f6a9b8bd1822db4b81f5a7ab, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c483856e4415c5d991e2a636ab45e823, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 16f17e6695e3e536b927054edea68f44, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 44e0b943e82f212b33d027fb52e3b977, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eb2c77feba0c49c8e40e2eac47653b8b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 43949200
+    RestlessExitVolume: 43946000
+    FrenzyEnterVolume: 43995600
+    FrenzyExitVolume: 43986000

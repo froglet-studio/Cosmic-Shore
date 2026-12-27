@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Can Do His Voice Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Can Do His Voice
+  Description: He can't see it, he can hear it. He shouts, and listens to what comes back, and that's how big it is and that is how far away, and in a moment he'll have it. He's shouting faster and faster. Then the moth starts. It has a little drum in its side, and it clicks, about four thousand times a second, all over the top of him, and now he can hear eleven moths. Or a wall. Or nothing. He goes straight past with his mouth open and gets a mouthful of dark. They've been having this argument for sixty-five million years, up there, over your garden, at the tops of their voices. You can't hear any of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6663b7421c4ae50a20c09ef1bb4eb98d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 15cc6c37fe633ec8f810f625c2b094cc, type: 3}
+  Sky: {fileID: 2100000, guid: 52ddbaf11cf381568ef25cc960d47cc9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 78ed229a1f31bebda3070880f5608ee1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c048a57aefb3a2444f45d513114c579e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 10762200
+    RestlessExitVolume: 10759000
+    FrenzyEnterVolume: 10812600
+    FrenzyExitVolume: 10803000

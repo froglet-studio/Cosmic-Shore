@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Thinks That It Is Hidden Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Thinks That It Is Hidden
+  Description: It's bright orange. It's got about twelve white stripes that look as if they were poured on from above, and white socks, and a white moustache, and two big horns with a twist in them, and it lives in the dark and it believes that you can't see it. You can't, is the funny thing. There were people who'd lived in that forest all their lives and had only ever seen where it'd been. When it runs it puts its horns down flat along its back so that they don't catch, and the old ones have got two bald patches where they've done it. It likes a tree that's been hit by lightning. It eats the burnt bits. If you stroke one the orange comes off on your hand, though you'd have to be introduced.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9b8df3cc2e80842fc214eac52075c10c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3aa7f87d53be4b17f80795cd3f4bea5a, type: 3}
+  Sky: {fileID: 2100000, guid: bda5dc865756e573c64e069904e5972c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f9bcea1dcb2476769b025625168dd90d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 365bfadd7bd82234af5d290c97424d03, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 13684200
+    RestlessExitVolume: 13681000
+    FrenzyEnterVolume: 13732600
+    FrenzyExitVolume: 13723000

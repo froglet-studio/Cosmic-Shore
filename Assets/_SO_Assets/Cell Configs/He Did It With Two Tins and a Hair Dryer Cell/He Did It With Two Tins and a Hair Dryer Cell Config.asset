@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did It With Two Tins and a Hair Dryer Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did It With Two Tins and a Hair Dryer
+  Description: He had got a cat food tin and he put it inside a coffee tin, and he blew in it with a hair dryer, over the kitchen scales. And it pushed harder than it should have, because the air came out in a ring, and it made a sort of a wall, and it kept the rest of it in. So he thought, you could sit on that. And he told the navy, and they said, it is not a boat, and he told the air force, and they said that it is not an aeroplane. So they put it on the secret list and then they forgot about it. It does not touch. It goes over the sea and it goes up the beach, and it does not notice. It has got a skirt on. It is very loud, and you can not see out of the windows.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 86a26791e49d1c937538bd386b5e45c7, type: 3}
+  Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b9d6f462562a3fcdc3fb1982f721061f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bf26a6eef00b0a9b599aaec46e773fb1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 7700
+    FrenzyExit: 7100
+    RestlessEnterVolume: 50593200
+    RestlessExitVolume: 50590000
+    FrenzyEnterVolume: 50640600
+    FrenzyExitVolume: 50631000

@@ -12,6 +12,7 @@ KEY = "couldhavebeen"
 SEED = 2685
 NAME = "It Could Have Been Anything Until About There"
 DESCRIPTION = "At the top of the hill sits one cell that could be any part of you. It rolls. The hill has a valley in it, and the valley parts in two, and each of those parts in two again, and at every fork it goes one way and gives up everything that was down the other. At the bottom there are eight of them, and one is nerve and one is bone and one is skin and one is blood, and none can remember choosing. There is a small ladder leaning on the side of the hill. Somebody found out in 2006 that you can carry one back up."
+SUBJECT = "A stem cell choosing what to become, rolling down Waddington's landscape of forking valleys."
 ORIGIN = {
     "maker": "one cell, with nothing decided",
     "today": "at the fork, leaning a little to the left",
@@ -150,7 +151,7 @@ SHOTS = {
     "foot": eye([-420, 40, -900], [100, -640, -260], 104),
     "front": eye([60, 300, -1100], [0, -60, 100], 100),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Webs", "cytoplasm": ("Pappus", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Masks", "membrane": "Puzzle", "cytoplasm": ("Pappus", "streams"), "sky": "Blueprint"}
 FLORA = [
     {"species": "Liverwort", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "PassionFlower", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

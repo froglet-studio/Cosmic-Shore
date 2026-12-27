@@ -169,7 +169,7 @@ SHOTS = {
     "between": look(X * 1010 + Y * 105, Z * 640 + X * 120 + Y * 90, 96, Y),
     "wheel": look((X * math.cos(0.9) + Z * math.sin(0.9)) * 1000 + Y * 560, (X * math.cos(0.9) + Z * math.sin(0.9)) * 740 + Y * 250, 88, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Ring", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Bicycles", "cytoplasm": ("Ring", "even"), "sky": "Abyss"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

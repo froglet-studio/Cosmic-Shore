@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Told Her Not to Turn It On Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Told Her Not to Turn It On
+  Description: You live here. You are behind the bleach. The doors have come open, and all the light has come in, and with it a man on his back. The core is his face. It is the other way up. He has got a torch in his mouth, so nothing that he says is any use to anybody. He said that he did not need to pay someone. He has watched a man do it on a film, and the man on the film did it in four minutes, and he had both his doors on the same side. He has undone the big nut. He has undone the other one, that did not need undoing. He has got a bucket, and it is the one with the hole in it. He has told her not to turn it on, very clearly, round the torch. You can see her slippers from here. You can hear her say, what, love. You have started to move your things up to the top shelf.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ea93d45447327e90928be250741a8aea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9f1780b7cec6a663026b9c3308858775, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 949531a8011c8e03938c06edf36fb76a, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0045c22306450dec6f6228ea33a98d93, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b7a07ea6e8f6addc743a49d87a4e3773, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 120522200
+    RestlessExitVolume: 120519000
+    FrenzyEnterVolume: 120582600
+    FrenzyExitVolume: 120573000

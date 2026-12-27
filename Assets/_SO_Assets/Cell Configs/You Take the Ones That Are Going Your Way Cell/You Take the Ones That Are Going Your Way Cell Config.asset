@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Take the Ones That Are Going Your Way Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Take the Ones That Are Going Your Way
+  Description: The whaling ships used to be away for three years. They would stop here for water and tortoises, and somebody put up a barrel. If you were on your way out you put a letter in it. If you were on your way home you had a look through, and took any that were for somewhere near you, and when you got there you walked round and gave it to them yourself. That was all it was. There was no stamp, and nobody was in charge. Some of them took years. One captain went through it in 1813 to see which ships were about, and then he went and caught them. The whales are mostly left alone these days, but the barrel is still there. It is not the same one. People get off a boat and put in a postcard with an address on it, and look through all of the others, and somebody says, oh, that is only two streets from me. It works better than you would think. A woman in Germany had one brought to the door by a man who had cycled. The iguanas have never had any post, and they do not mind. The core is what is in the barrel. There is one in there for you, I should think. Somebody has to be going that way.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: de576410bc1fb9d4c715de15643b25c1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b0c07e951e655680bb0953497570f3ac, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: 39010340abaa77706250dc8960777d70, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b1e15ad624d8e6cd582c7c7320178a2d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 18714a9d484326bef26150576feb674d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 62434200
+    RestlessExitVolume: 62431000
+    FrenzyEnterVolume: 62508600
+    FrenzyExitVolume: 62499000

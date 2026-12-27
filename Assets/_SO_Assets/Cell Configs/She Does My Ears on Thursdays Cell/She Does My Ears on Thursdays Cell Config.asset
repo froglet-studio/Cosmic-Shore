@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Does My Ears on Thursdays Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Does My Ears on Thursdays
+  Description: The horns go right across the top of his head like a bad parting, down past his ears, and up again at the ends. They are as wide as a door. He is an old bull and he lives by himself and is not pleased to see anybody, except the oxpeckers, who live on him. They take off his ticks and clean his ears, and hang from his nostrils, and if a lion is coming they hiss. They also drink a little of his blood, and he thinks that he does not know. Come up from under his chin, over his nose, in through one curl of the horns, round the core and out through the other.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b5ce1fc6216232c0ce9990599b26d43b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b82c5a4c984a7a8df9cfed5243244e0f, type: 3}
+  Sky: {fileID: 2100000, guid: 348427b1b5ab801b0dff0ba273288d5c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 791c76d0963b67743b7bc44a76f76489, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c6ee5b0559bd776ea8b7a3877d19c49f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 25300
+    FrenzyExit: 24700
+    RestlessEnterVolume: 43352200
+    RestlessExitVolume: 43349000
+    FrenzyEnterVolume: 43402600
+    FrenzyExitVolume: 43393000

@@ -12,6 +12,7 @@ KEY = "pushedbynothing"
 SEED = 2694
 NAME = "Two Plates Being Pushed Together by Nothing"
 DESCRIPTION = "Take everything out of a box, the air and the light and the warmth, and what is left still shivers. There are waves in it of every length there is. Now hang up two plates, very close and very flat. Outside them any wave will fit. Between them only the ones that go in exactly, so there are fewer in there than out here, and the many lean on the few and the plates are pushed together. Nobody is pushing. Hendrik Casimir worked it out in 1948 and it was fifty years before anyone could hang two plates well enough to feel it."
+SUBJECT = "The Casimir effect, two plates in a vacuum pushed together by quantum waves outside them."
 ORIGIN = {
     "maker": "nothing, which cannot keep still",
     "today": "two plates, a hair apart, and getting closer",
@@ -133,7 +134,7 @@ SHOTS = {
     "outside": eye([-1010, 260, -520], [0, 0, 0], 108),
     "above": eye([180, 1120, -120], [0, 0, 0], 110),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Beads", "cytoplasm": ("Dust", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Suds", "membrane": "Beads", "cytoplasm": ("Sherd", "streams"), "sky": "Blackboard"}
 FLORA = [
     {"species": "Maidenhair", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "QuiverTree", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

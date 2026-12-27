@@ -3,7 +3,8 @@
 The CELL PARTS: nuclei, membranes and cytoplasm any cell can wear, drawn in Python and written as Unity assets.
 
     python3 Tools/Build/cell_kit/cell_parts.py list                    # every part, one line each, and how many cells wear it
-    python3 Tools/Build/cell_kit/cell_parts.py covered [key,key]       # how much of the nucleus each cell's own prisms hide
+    python3 Tools/Build/cell_kit/cell_parts.py covered [key,key]       # how much of the nucleus, then of the wall and sky, each cell's own prisms hide
+    python3 Tools/Build/cell_kit/cell_parts.py twins                   # cells that wear the same nucleus, wall and sky as another
     python3 Tools/Build/cell_kit/cell_parts.py look [Name,Name] [dir]  # pictures: a nucleus or membrane from outside and in
     python3 Tools/Build/cell_kit/cell_parts.py write                   # author the game's files
     python3 Tools/Build/cell_kit/cell_parts.py --check                 # hold every shipped file to its Python (ship gate)
@@ -21,6 +22,8 @@ from __future__ import annotations
 
 import base64
 import collections
+import functools
+import glob
 import hashlib
 import os
 import re
@@ -34,9 +37,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, borders as BD, ribbons as RB, murals as ML, storeys as SO, cutaways as CA, crosssections as XS, insides as IN, outings as OU  # noqa: E402
 
-MB.MEMBRANES.update(WL.WALLS)
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES, **BD.BORDERS, **RB.RIBBONS, **ML.MURALS, **SO.STOREYS, **CA.CUTAWAYS, **XS.CROSSSECTIONS, **IN.INSIDES})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -54,13 +57,668 @@ BRIGHT = (0.36976376, 0.39671606, 0.9559748, 1)                      # the spind
 DEEP = (0, 0.015686275, 0.25, 1)                                        # and two dark blues the game already draws with
 SHADE = (0.0060816035, 0.13338894, 0.38679248, 1)
 # face, edge, rim, chosen in the real game. The nucleus's face is the bright blue because NucleusControlTint paints
-# the holder's colour there; a wall is dark all through, because it fills the view behind a world that must stand out
-PAINT = {"Nucleus": (BLUE, NAVY, LAVENDER), "Membrane": (DEEP, DEEP, SHADE), "Shard": (NAVY, BRIGHT, BRIGHT)}
+# the holder's colour there; a wall is dark all through, because it fills the view behind a world that must stand out;
+# a wall of thin open drawings (PICTURES) is mostly empty and is there to be read, so it is a step lighter
+PAINT = {"Nucleus": (BLUE, NAVY, LAVENDER), "Membrane": (DEEP, DEEP, SHADE), "Picture": (SHADE, SHADE, LAVENDER), "Shard": (NAVY, BRIGHT, BRIGHT)}
 
 BUDGET = {"Nucleus": 16000, "Membrane": 320000, "Shard": 80}         # triangles: a nucleus, a whole wall, one mote
 OPEN = 0.40                                   # share of the lines through a nucleus that must be clear: play goes on in it
 
 ABOUT = {
+    "Cats": "cats sitting up, walking, and one asleep",
+    "Dice": "dice in the air, no two showing the same",
+    "Post": "letters shut and open, parcels, a pillar box",
+    "Hands": "hands: open, pointing, waving, a thumb up",
+    "Telephones": "telephones with dials, some off the hook",
+    "Shears": "scissors, blades out",
+    "Flasks": "a chemist's flasks and tubes, some bubbling over",
+    "Cakes": "tiered cakes, slices and little ones in paper",
+    "Ducks": "ducks and their ducklings",
+    "Hearts": "plump hearts, some with an arrow through",
+    "Padlocks": "padlocks, sprung and shut",
+    "Candles": "candles alight in their saucers",
+    "Owlery": "owls on posts, all looking out",
+    "Pod": "small whales going round, blowing",
+    "Tortoises": "tortoises all over a small world",
+    "Frogchorus": "frogs on their leaves with their throats full",
+    "Huddle": "penguins, some with a chick on their feet",
+    "Fountains": "three-basin fountains playing outward",
+    "Waterlilies": "water lilies open on their pads",
+    "Sunheads": "sunflowers, faces out",
+    "Mills": "windmills, their sails at every angle",
+    "Showers": "small clouds raining",
+    "Beehives": "straw hives with their bees out",
+    "Hedgehogs": "hedgehogs, noses down",
+    "Elephants": "elephants, some with trunks up",
+    "Seahorses": "seahorses with their tails curled",
+    "Snailrace": "snails, all in the lead",
+    "Birdhouses": "bird boxes on poles, a bird at each",
+    "Fiveroofs": "pagodas of five roofs",
+    "Paperlamps": "paper lamps on poles, round and long",
+    "Drums": "drums, their sticks lying ready",
+    "Barrels": "barrels on end, and one or two that got away",
+    "Baskets": "baskets, something in every one",
+    "Marquees": "show tents, a pennant on each",
+    "Palms": "palm trees with a few coconuts",
+    "Snowpeople": "snowmen in somebody's hat",
+    "Camels": "camels with a load on",
+    "Horses": "horses out for a trot",
+    "Pumpkins": "pumpkins, some with a face",
+    "Crowns": "crowns, plain and arched",
+    "Lightkeepers": "lighthouses and the keeper's house",
+    "Campfires": "campfires, a pot over some of them",
+    "Pianos": "grand pianos, lids up",
+    "Pennyfarthings": "penny-farthings",
+    "Saucers": "a cow in the air and the saucers that came for her",
+    "Wagontrain": "covered wagons round a camp fire",
+    "Lightship": "a lighthouse, its two beams and ships going round",
+    "Dragons": "a castle with dragons round it",
+    "Picnic": "a cake, and two lines of ants",
+    "Penguinmarch": "an igloo and penguins walking round it",
+    "Oakchase": "an oak and the squirrels chasing round it",
+    "Bigparade": "elephants going round a circus tent",
+    "Trawler": "a trawler with its net up, and every gull there is",
+    "Turtlereef": "a coral head, its small fish and turtles",
+    "Sheepdog": "a pen, a flock and one dog",
+    "Marchingband": "a band walking round its bandstand",
+    "Goldfishbowl": "a goldfish in a bowl and six cats",
+    "Cheeseboard": "a cheese with holes in it, and mice",
+    "Haunted": "a house and its ghosts",
+    "Whalewatch": "an iceberg and the whales round it",
+    "Phagehunt": "a bacterium and a great many phages",
+    "Spacewalk": "a space station with everybody outside",
+    "Belfry": "a bell and the bats it wakes",
+    "Minehead": "a seam of crystal and the mine tubs going round it",
+    "Waltz": "a grand piano and the last dance",
+    "Pearldive": "a giant clam, its pearl and the submarines",
+    "Pterosaurs": "a volcano and the pterosaurs who live on it",
+    "Sauropods": "one tall tree and everybody who can reach it",
+    "Cauldron": "something on the boil, and nine cats",
+    "Rushhour": "a statue on a roundabout, and the traffic",
+    "Eights": "an island with the eights rowing round it",
+    "Toadstool": "a house in a toadstool, and snails",
+    "Scarecrow": "a scarecrow, and the crows it doesn't bother",
+    "Smallworld": "a very small world with rings, a rose and rockets",
+    "Bathtime": "a bath with too many bubbles, and the ducks",
+    "Countingsheep": "a bed, and the sheep going over it",
+    "Snowglobe": "a house in a snow globe, just shaken",
+    "Dodgems": "the dodgems, going both ways",
+    "Roundtable": "ten knights at a round table, and six riding round it",
+    "Stormcloud": "a storm cloud over one person, and everybody else's umbrellas",
+    "Pillarbox": "a pillar box, and the pigeons who used to do it",
+    "Moonbase": "a base on the moon, a rocket, and the cars going round",
+    "Treehouse": "a tree house, and bicycles below",
+    "Oilrig": "an oil rig, its ships and its helicopters",
+    "Hippopool": "a hippopotamus in its pool, with crocodiles",
+    "Wishingwell": "a wishing well winding up its bucket, and frogs",
+    "Grindstone": "a knife grinder at the wheel",
+    "Catherinewheel": "a catherine wheel, and children with sparklers",
+    "Tractor": "a tractor ploughing, and the gulls behind it",
+    "Sandcastle": "a sandcastle, and the crabs who are looking it over",
+    "Igloo": "an igloo with somebody in it, and bears going round",
+    "Treasurechest": "a treasure chest an octopus has moved into",
+    "Cuckooclock": "a cuckoo clock at four, with everybody out",
+    "Washingline": "a washing line on a good drying day",
+    "Stonecircle": "standing stones on the longest day, and the procession",
+    "Birdbath": "a birdbath, one at a time please",
+    "Beetleball": "the biggest dung ball anybody has seen, and the others",
+    "Anthill": "an anthill, and the leaves coming home",
+    "Microscope": "a microscope, and what was under it",
+    "Heartbeat": "a heart at work, and the blood going round",
+    "Waterhole": "a waterhole at five o'clock, when nobody eats anybody",
+    "Weddingcake": "a wedding cake, and the mice who have found it",
+    "Flowerpot": "a sunflower in a pot, and the gnomes who look after it",
+    "Fairwheel": "the big wheel, everybody in it, and the queue",
+    "Hamsterwheel": "a hamster, at five past three in the morning",
+    "Paddlesteamer": "a paddle steamer and the ducks who race it",
+    "Spinningwheel": "a spinning wheel, and a cat who is helping",
+    "Logrollers": "two men on one log, and the log is winning",
+    "Unicycle": "a bear on one wheel on one wire, and eight sea lions",
+    "Schoolglobe": "the globe off the top of the cupboard, turning",
+    "Teacups": "a teapot, and the ride nobody should go on after lunch",
+    "Carpets": "a palace at rush hour, for those who have carpets",
+    "Piedpiper": "a man with a tune, and everyone it is meant for",
+    "Krakenship": "a ship, and what has hold of it",
+    "Wolfpack": "the one who sings, and those who run",
+    "Henhouse": "a house on legs, ten hens and a fox",
+    "Icecreamvan": "a van playing a tune, and everybody running",
+    "Cranes": "a building site with lorries going round it",
+    "Derby": "a horse race, riders up",
+    "Velodrome": "cyclists on a banked track",
+    "Skaters": "skaters round a fire, both ways",
+    "Maypole": "a maypole and the eight who are dancing it",
+    "Hive": "a straw hive with its bees out",
+    "Sharks": "a small boat and what is going round it",
+    "Koipond": "a lotus with koi going round under it",
+    "Sushibelt": "a cook, and the plates going round",
+    "Toytrain": "a fir tree and the train under it",
+    "Broomsticks": "witches, cats and bats round the new moon",
+    "Sleigh": "a sleigh and its reindeer over a village",
+    "Vultures": "vultures over a cactus and a skull",
+    "Biplanes": "biplanes round an airship",
+    "Butterflybush": "a bush in flower, and its butterflies",
+    "Swifts": "swifts round a church tower",
+    "Hareandtortoise": "hares lapping tortoises",
+    "Hats": "bowlers, top hats, sun hats, a witch's and a crown",
+    "Books": "books fallen open, and piles of shut ones",
+    "Gramophones": "gramophones, horns out, a record on each",
+    "Luggage": "suitcases, trunks and a hat box in the air",
+    "Bells": "bells with their clappers flying",
+    "Peaks": "a small world all mountains",
+    "Viaducts": "three viaducts going right round, arch after arch",
+    "Bakes": "loaves, plaits, buns, pretzels and long sticks",
+    "Sheaves": "corn in sheaves, ears out",
+    "Cattle": "cows standing out all over",
+    "Signposts": "signposts, no two agreed about the way",
+    "Chairs": "kitchen chairs, ladder backs and stools",
+    "Fly": "flies",
+    "Eggshell": "broken halves of eggshell",
+    "Tooth": "sharks' teeth, point first",
+    "Fishbone": "fish bones, head to tail",
+    "Toadcap": "small toadstools",
+    "Ladybird": "ladybirds with their wing cases up",
+    "Dragonfly": "dragonflies",
+    "Trio": "water molecules, one large ball and two small",
+    "Umbrella": "open umbrellas",
+    "Envelope": "letters in envelopes",
+    "Balloon": "balloons on strings",
+    "Teacup": "teacups",
+    "Paw": "paw prints",
+    "Scallop": "scallop shells",
+    "Duckling": "bath ducks",
+    "Gingerbread": "gingerbread men",
+    "Mitten": "mittens",
+    "Brick": "toy bricks",
+    "Pawn": "chess pawns",
+    "Cherries": "cherries in pairs",
+    "Pip": "pips",
+    "Amphora": "jars with two handles",
+    "Candle": "candles, lit",
+    "Seahorse": "seahorses",
+    "Sock": "odd socks",
+    "Emmet": "ants",
+    "Tumbleweed": "tumbleweeds",
+    "Pumpkin": "small pumpkins",
+    "Snowman": "snowmen",
+    "Moth": "a moth coming to the light",
+    "Ghost": "a ghost with a hem",
+    "Bulb": "a light bulb, screw first",
+    "Froglet": "a very small frog, half way through a jump",
+    "Cog": "a cog out of a clock",
+    "Chilli": "a chilli, point first",
+    "Die": "a die, corner first",
+    "Phage": "a virus on its legs",
+    "Antibody": "a Y, each arm of it double",
+    "Corpuscle": "a red cell of the blood",
+    "Skyrocket": "a firework going up on its stick",
+    "Pencil": "a pencil, sharp end first",
+    "Mouse": "a mouse, tail out",
+    "Bat": "a bat, wings out",
+    "Peg": "a clothes peg, jaws first",
+    "Nail": "a nail, point first",
+    "Fishhook": "a fish hook with its barb",
+    "Shoe": "a horseshoe",
+    "Cork": "a champagne cork",
+    "Arrow": "an arrow, three feathers to it",
+    "Quill": "a goose quill, nib first",
+    "Swallow": "a swallow",
+    "Penguin": "a penguin, under water",
+    "Hatchling": "a turtle, one day old",
+    "Squid": "a small squid",
+    "Beetle": "a stag beetle",
+    "Peapod": "a pea pod, open",
+    "Tulip": "a tulip on its stalk",
+    "Holly": "two leaves of holly and the berries",
+    "Kite": "a kite with bows on its tail",
+    "Papercrane": "a crane folded out of paper",
+    "Rocket": "a rocket, its fire behind it",
+    "Satellite": "a satellite with its wings out",
+    "Wineglass": "a wine glass",
+    "Skillet": "a frying pan with an egg in it",
+    "Axe": "an axe",
+    "Shovel": "a spade",
+    "Jigsaw": "one piece of a jigsaw",
+    "Violin": "a violin",
+    "Skull": "a skull",
+    "Parachute": "a parachute, and whoever it is",
+    "Migration": "feathers and swallows",
+    "Icefloe": "bubbles and penguins",
+    "Firstswim": "bubbles and small turtles",
+    "Inkcloud": "spores and squid",
+    "Leaflitter": "leaves and stag beetles",
+    "Shelling": "fern ends and pea pods",
+    "Bulbfield": "petals and tulips",
+    "Advent": "snow and holly",
+    "Blowyday": "leaves and kites",
+    "Folding": "petals and paper cranes",
+    "Liftoff": "sparks and rockets",
+    "Overhead": "stars and satellites",
+    "Toasting": "bubbles and wine glasses",
+    "Fryup": "salt and frying pans",
+    "Woodcutting": "shavings and axes",
+    "Digging": "sand and spades",
+    "Lastpiece": "buttons and pieces of a jigsaw",
+    "Recital": "notes and violins",
+    "Catacomb": "ash and skulls",
+    "Airdrop": "dandelion seeds and parachutes",
+    "Popcorn": "a piece of popcorn",
+    "Clover": "a clover with four leaves",
+    "Rose": "a rose on a short stem",
+    "Shuttlecock": "a shuttlecock, cork first",
+    "Carrot": "a carrot, point first",
+    "Lantern": "a lantern with its handle up",
+    "Firefly": "a firefly, lamp behind",
+    "Ticket": "a ticket with a corner clipped",
+    "Icicle": "three icicles off one ledge",
+    "Iceskate": "a skating boot on its blade",
+    "Bauble": "a glass ball off a tree",
+    "Handbell": "a handbell",
+    "Welly": "a rubber boot",
+    "Bucket": "a bucket, handle up",
+    "Anchor": "a ship's anchor",
+    "Lilypad": "a lily pad and its flower",
+    "Lifebelt": "a lifebelt",
+    "Bowler": "a bowler hat, blown along",
+    "Saturn": "a world with a ring round it",
+    "Crown": "a crown",
+    "Bugle": "a bugle",
+    "Screw": "a wood screw",
+    "Spanner": "a spanner",
+    "Mallet": "a mallet",
+    "Match": "a lit match",
+    "Ammonite": "an ammonite",
+    "Trilobite": "a trilobite",
+    "Barley": "an ear of barley",
+    "Toast": "buttered toast",
+    "Apple": "an apple",
+    "Banana": "a banana",
+    "Heart": "a heart",
+    "Thunderbolt": "a bolt of lightning, as on a warning sign",
+    "Specs": "a pair of spectacles",
+    "Bottle": "a corked bottle",
+    "Sandglass": "an hourglass",
+    "Fork": "a table fork",
+    "Comet": "a comet and its tail",
+    "Book": "a book fallen open",
+    "Suitcase": "a suitcase with two straps",
+    "Locomotive": "a small steam engine",
+    "Crab": "a crab, claws up",
+    "Doughnut": "a ring doughnut",
+    "Cheese": "a wedge of cheese",
+    "Icecream": "two scoops in a cone",
+    "Strawberry": "a strawberry under its green star",
+    "Pinecone": "a pine cone, open",
+    "Snail": "a snail, horns first",
+    "Spider": "a spider, all eight legs",
+    "Caterpillar": "a caterpillar, humped",
+    "Chair": "a plain wooden chair",
+    "Scissors": "scissors, a little open",
+    "Reel": "a reel of thread",
+    "Sword": "a sword, point first",
+    "Shield": "a knight's shield",
+    "Scroll": "a scroll, half unrolled",
+    "Flask": "a chemist's flask",
+    "Magnet": "a horseshoe magnet",
+    "Telescope": "a brass telescope on three legs",
+    "Nest": "a nest with two eggs in it",
+    "Cactus": "a cactus in a pot, arms up",
+    "Ladder": "a short ladder",
+    "Cobweb": "down, and now and then a fly",
+    "Hatchery": "feathers and eggshell",
+    "Feeding": "fish bones and teeth",
+    "Quayside": "rain and fish bones",
+    "Toadwood": "spores and toadstools",
+    "Lawn": "sprigs and ladybirds",
+    "Reedbed": "drops and dragonflies",
+    "Solution": "bubbles and water molecules",
+    "Downpour": "rain and umbrellas",
+    "Mailroom": "confetti and letters",
+    "Fairground": "confetti and balloons",
+    "Teatime": "petals and teacups",
+    "Tracks": "dust and paw prints",
+    "Seabed": "sand grains and scallops",
+    "Bathtime": "bubbles and bath ducks",
+    "Bakery": "sugar and gingerbread men",
+    "Snowday": "snow and lost mittens",
+    "Playroom": "scraps and toy bricks",
+    "Endgame": "draughts and pawns",
+    "Cordial": "juice and cherries",
+    "Harvest": "leaves and small pumpkins",
+    "Slicing": "juice and pips",
+    "Tomb": "sherds and whole jars",
+    "Vespers": "soot and candles",
+    "Eelgrass": "bubbles and seahorses",
+    "Laundry": "suds and odd socks",
+    "Foragers": "cut leaves and ants",
+    "Drought": "dust and tumbleweeds",
+    "Snowmen": "snow and snowmen",
+    "Lamplight": "dust and moths",
+    "Haunting": "soot and ghosts",
+    "Filament": "sparks and light bulbs",
+    "Croaking": "rain and small frogs",
+    "Horology": "brass shavings and cogs",
+    "Spice": "salt and chillies",
+    "Wager": "coins and dice",
+    "Infection": "germs and the viruses that land on them",
+    "Immunity": "drops and antibodies",
+    "Bloodstream": "plasma and red cells",
+    "Fireworks": "sparks and rockets",
+    "Schoolroom": "shavings and pencils",
+    "Crumbs": "crumbs and mice",
+    "Roost": "splinters and bats",
+    "Linen": "petals and clothes pegs",
+    "Joinery": "shavings and nails",
+    "Angling": "drops and fish hooks",
+    "Farriery": "sparks and horseshoes",
+    "Uncorked": "bubbles and corks",
+    "Volley": "splinters and arrows",
+    "Scriptorium": "sand for the ink, and quills",
+    "Matinee": "salt and popcorn",
+    "Luck": "sprigs and four-leaved clovers",
+    "Valentine": "petals and whole roses",
+    "Rally": "feathers and shuttlecocks",
+    "Kitchengarden": "soil and carrots",
+    "Procession": "sparks and lanterns",
+    "Glowflies": "spores and fireflies",
+    "Fare": "what the clippers cut out, and tickets",
+    "Thaw": "drops, and icicles letting go",
+    "Rink": "snow and skating boots",
+    "Yuletide": "snow and glass balls",
+    "Ringing": "notes and handbells",
+    "Splashing": "rain and rubber boots",
+    "Bailing": "drops and buckets",
+    "Moorings": "bubbles and anchors",
+    "Lilypond": "drops and lily pads",
+    "Overboard": "bubbles and lifebelts",
+    "Commuters": "rain and bowler hats",
+    "Spaceflight": "stars and ringed worlds",
+    "Coronation": "confetti and crowns",
+    "Fanfare": "confetti and bugles",
+    "Fixings": "splinters and screws",
+    "Repairs": "shavings and spanners",
+    "Carpentry": "splinters and mallets",
+    "Kindling": "ash and lit matches",
+    "Fossils": "sand and ammonites",
+    "Ordovician": "sand and trilobites",
+    "Threshing": "chaff and ears of barley",
+    "Breakfast": "salt and buttered toast",
+    "Windfalls": "leaves and apples",
+    "Tropics": "drops and bananas",
+    "Sweethearts": "petals and hearts",
+    "Thunderstorm": "rain and bolts of lightning",
+    "Reading": "feathers and spectacles",
+    "Castaway": "drops and corked bottles",
+    "Waiting": "sand and hourglasses",
+    "Supper": "salt and forks",
+    "Meteors": "sparks and comets",
+    "Bookshop": "feathers, and books fallen open",
+    "Departures": "paper scraps and suitcases",
+    "Trainset": "ash and small steam engines",
+    "Rockpool": "drops and crabs",
+    "Elevenses": "sugar and doughnuts",
+    "Larder": "crumbs and wedges of cheese",
+    "Promenade": "drops and dropped ice creams",
+    "Strawberries": "leaves and strawberries",
+    "Firwood": "snow and pine cones",
+    "Afterrain": "rain, and the snails that come out in it",
+    "Webbing": "silk, and what made it",
+    "Nibbling": "leaves, and what is eating them",
+    "Movingday": "splinters and chairs",
+    "Haircut": "feathery snips and scissors",
+    "Haberdashery": "buttons and reels of thread",
+    "Duelling": "sparks and swords",
+    "Heraldry": "petals and shields",
+    "Decrees": "ash and scrolls",
+    "Laboratory": "bubbles and flasks",
+    "Filings": "iron filings and magnets",
+    "Stargazing": "stars, and telescopes to see them with",
+    "Nesting": "feathers and nests",
+    "Mirage": "sand and cactuses",
+    "Scrumping": "leaves, and ladders to reach them",
+    "Clutch": "eggs on the day they hatch",
+    "Moon": "the month: eight moons from new to full round a full one",
+    "Coral": "staghorn coral, forking to blunt tips",
+    "Bones": "long bones crossed, a spine wound round them",
+    "Web": "orb webs across a frame of twigs, a spider or two",
+    "Scallops": "scallop shells standing out like a grotto's roof",
+    "Tuft": "tufts of bent grass, a few in flower",
+    "Acorns": "acorns in their cups, on twigs with oak leaves",
+    "Plumes": "plumes with barbed vanes, all lying one way",
+    "Cactus": "round cacti, ribbed and spined, a few in flower",
+    "Jaws": "two round jaws of teeth facing one another",
+    "Molecule": "a folded molecule, balls on sticks",
+    "Caps": "toadstools with their feet together",
+    "Jellies": "jellyfish drifting round on three levels",
+    "Firs": "a wood of small firs in skirts",
+    "Grove": "round-headed trees, as a child draws them",
+    "Posy": "open flowers on short stalks",
+    "Band": "horns, drums and bells pointing outward",
+    "Toolbox": "hammers, spanners, saws and screwdrivers",
+    "Reels": "cotton reels, each one's thread going to the next",
+    "Flutter": "butterflies going round on three tilted ways",
+    "Marchers": "ants in file on hoops of twig, some with a leaf",
+    "Clocks": "six clock faces, no two agreeing",
+    "Atom": "balls racing round a knot of balls on tilted hoops",
+    "Crockery": "teapots, jugs and stacks of cups, feet together",
+    "Boots": "laced boots standing out every way",
+    "Castle": "six small castles on one world, each with its flag",
+    "Fruitbowl": "apples, pears, bananas and grapes",
+    "Allotment": "carrots, turnips, leeks and radishes, pulled up",
+    "Chessmen": "the whole rank of chessmen, back to back",
+    "Anchors": "anchors on their chains, let go every way",
+    "Crabs": "crabs with their claws up",
+    "Rockets": "rockets of the old kind, leaving",
+    "Traffic": "toy cars, lorries and buses on three ring roads",
+    "Satellites": "satellites going round a small striped world",
+    "Carousel": "a fairground carousel of horses, two rows going round",
+    "Lamp": "the lens out of a lighthouse, going round",
+    "Village": "houses, steeples and lanes, right round the ball",
+    "Waterwheel": "a waterwheel turning between its trestles",
+    "Flotilla": "three fleets sailing past each other",
+    "Feast": "six places laid, a glass at every corner",
+    "Icebloom": "snow crystals edge to edge, no two alike",
+    "Ziggurat": "six step pyramids back to back",
+    "Vault": "the ribs and rose windows of a round church",
+    "Railway": "three round railways with a train on each",
+    "Balloons": "hot air balloons, all let go at once",
+    "Pomegranate": "a pomegranate torn open on its seeds",
+    "Masks": "carnival masks, cut through at the eyes and mouth",
+    "Pendulums": "rows of pendulums, each a little faster than the last",
+    "Weathercocks": "weathercocks swinging to one wind",
+    "Sunflowers": "sunflowers turning to a sun that goes round them",
+    "Watchers": "pairs of eyes, following something behind you",
+    "Compasses": "compasses hunting for a north that wanders",
+    "Brollies": "umbrellas from above, being twirled",
+    "Carillon": "bells rung in rounds",
+    "Mobiles": "hanging mobiles, arms under arms",
+    "Dominoes": "rows of dominoes going down and getting up",
+    "Kites": "kites leaning on one wind",
+    "Cranes": "tower cranes slewing over a town",
+    "Herds": "a painted cave's bulls, horses and deer",
+    "Hands": "hands stencilled on a cave's wall",
+    "Starfish": "starfish on a rock at low water",
+    "Slices": "oranges and lemons cut across, tipping",
+    "Fishbones": "backbones and ribs, head and tail",
+    "Beetles": "a collector's beetles in level rows",
+    "Autumn": "maple leaves rocking down",
+    "Whales": "pods of whales, calves beside",
+    "Puzzle": "a jigsaw half done, its loose pieces turning over",
+    "Cutlery": "a place laid, over and over",
+    "Planets": "ringed worlds, a moon round each",
+    "Germs": "rods with tails, shivering",
+    "Wheat": "ripe wheat in gusts",
+    "Geckos": "geckos going up a wall",
+    "Bamboo": "clumps of jointed bamboo with sprays of leaves",
+    "Pines": "the edge of a pine wood, three trees deep",
+    "Owls": "owls on branches, putting their heads on one side",
+    "Snails": "snails and the roads they have made",
+    "Hares": "hares running, and one in three sitting up to look",
+    "Frogs": "frogs from above, sitting and jumping",
+    "Bicycles": "bicycles rocking to and fro",
+    "Suits": "hearts, clubs, diamonds and spades, turning over",
+    "Keys": "old keys hanging up, no two alike",
+    "Dinghies": "small boats leaning over on their own bit of water",
+    "Chromosomes": "chromosomes, doubled and banded",
+    "Neurons": "nerve cells reaching for one another",
+    "Bottles": "shelves of bottles and flasks",
+    "Moons": "the moon's whole month in rows",
+    "Spiders": "spiders let down on their threads",
+    "Washing": "washing out on its lines",
+    "Starbursts": "shells bursting, each at another moment",
+    "Chandeliers": "chandeliers on their chains, two tiers alight",
+    "Birdcages": "birdcages, a bird on the perch in each",
+    "Hourglasses": "hourglasses, turned over before the sand is out",
+    "Fiddles": "fiddles and their bows, hung up to dry",
+    "Rungs": "ladders put up against nothing",
+    "Casements": "the windows across the street, flowers under each",
+    "Gaslights": "a street's lamps, going away round the corner",
+    "Swans": "swans on still water, each over its reflection",
+    "Paperdolls": "chains of paper dolls, hand in hand",
+    "Grapes": "a vine on its wires, bunches under the leaves",
+    "Horseshoes": "horseshoes nailed up, a few the wrong way round",
+    "Penguins": "penguins in rows, keeping warm",
+    "Skulls": "skulls over crossed bones, on shelves",
+    "Thistles": "thistles gone over a hillside",
+    "Swords": "two swords crossed behind a shield",
+    "Buoys": "bell buoys in a swell",
+    "Stags": "stags on the skyline, listening",
+    "Monkeys": "monkeys swinging along a creeper by one arm",
+    "Crocodiles": "crocodiles, yawning now and then",
+    "Turtles": "sea turtles on their way back",
+    "Mantas": "mantas flying wing over wing",
+    "Dragonflies": "dragonflies holding still, then not",
+    "Squirrels": "squirrels sitting up with something",
+    "Flamingos": "flamingos on one leg each",
+    "Bison": "bison off a cave roof",
+    "Stalactites": "stone dripping down to stone growing up",
+    "Baretrees": "winter trees, every twig showing",
+    "Twisters": "twisters going round on their toes",
+    "Rainclouds": "rainclouds in a row, raining",
+    "Dandelions": "dandelion clocks, going",
+    "Oars": "rowing eights from above, pulling",
+    "Teapots": "teapots pouring and stopping",
+    "Alleycats": "cats along the top of a fence",
+    "Signals": "railway signals changing their minds",
+    "Breakers": "great waves, about to come down",
+    "Icicles": "icicles along a gutter, some dripping",
+    "Arches": "an aqueduct, arches on arches",
+    "Palmgrove": "palms along a front, all leaning one way",
+    "Cactusrow": "cactuses with their arms up",
+    "Cartwheels": "cartwheels going round",
+    "Carpstreamers": "cloth carp swimming up the wind",
+    "Fans": "paper fans fluttering",
+    "Festmasks": "masks for one night, hung by the door",
+    "Knotwork": "rope tied in a figure of eight",
+    "Skiers": "skiers, none able to stop",
+    "Climbers": "climbers on one rope",
+    "Dancers": "dancers, skirts out, going round",
+    "Gables": "tall thin canal houses, no two gables alike",
+    "Trams": "trams under their wires",
+    "Elephantwalk": "elephants walking in line",
+    "Nightmail": "the night mail going round, smoke and all",
+    "Caravan": "camels nose to tail, and one who knows the way",
+    "Twobytwo": "everybody, two by two",
+    "Seaserpent": "a sea serpent in hoops, and a small boat",
+    "Longdog": "a dog that goes all the way round",
+    "Paperdragon": "the new year's dragon on its poles",
+    "Tapestry": "an invasion, sewn",
+    "Chariots": "four horses and a chariot, round a jar",
+    "Jousting": "knights, all of them late",
+    "Conga": "everybody at the party, holding on",
+    "Longships": "longships in line, oars down",
+    "Ducklings": "a duck and eleven more",
+    "Scrollwork": "a vine carved along the top of a wall, birds in it",
+    "Bigdipper": "a big dipper with no way off",
+    "Rooftops": "the tops of houses, with cats",
+    "Glyphs": "a wall covered in writing that is all birds and eyes",
+    "Sleddogs": "a sled, five dogs, and somebody holding on",
+    "Monkeyvines": "monkeys going along a creeper hand over hand",
+    "Dinosaurs": "dinosaurs on the way somewhere, the small one late",
+    "Circusparade": "the circus coming in by the high street",
+    "Witches": "witches on a clear night, two with cats",
+    "Biggerfish": "six fish, each about to be eaten, and a net",
+    "Trafficjam": "a traffic jam: a bus, hay, a piano on a lorry",
+    "Cranesover": "cranes going over the reeds",
+    "Wagontrain": "covered wagons and oxen",
+    "Penguinslide": "penguins sliding down to the sea",
+    "Chaseindoors": "the cheese, the mouse, the cat, the dog and a broom",
+    "Shipanddolphins": "a ship under full sail, and dolphins",
+    "Cavehunt": "bison off a cave roof, and the hunt behind them",
+    "Bloodstream": "the inside of a vein, with everything loose in it",
+    "Woodside": "the edge of a wood, deer in the gaps",
+    "Undersoil": "what is under a field: carrots, rabbits, a mole, a dinosaur",
+    "Factory": "a line that makes teapots",
+    "Ascent": "the ascent of somebody, ending in a chair",
+    "Towpath": "a painted boat behind a horse",
+    "Seabed": "the bottom of the sea: a wreck, a diver, an octopus",
+    "Beetlemarch": "a stag beetle, ants with a leaf, a snail, a caterpillar",
+    "Balloonrace": "hot air balloons of every size",
+    "Highstreet": "a street at half past five",
+    "Harvesthome": "a hay cart, a windmill, a scarecrow with friends",
+    "Hurdles": "a hurdles race with no last hurdle",
+    "Minecarts": "full tubs and tired miners, on the way out",
+    "Danse": "skeletons, dancing",
+    "Orchestra": "the whole orchestra in a row",
+    "Beanstalk": "a beanstalk with somebody half way up it",
+    "Fathoms": "the sea from the top to the bottom",
+    "Downbelow": "one small house and everything under it",
+    "Kingofthecity": "a gorilla on the tallest tower, and aeroplanes",
+    "Moonshot": "a rocket, the way it went, and the moon",
+    "Cataract": "a waterfall, salmon and two bears",
+    "Treetown": "one tree with a town in it",
+    "Snakesladders": "snakes and ladders, half played",
+    "Bigtent": "a circus, all of it at once",
+    "Rocklight": "a lighthouse in a storm, and arms",
+    "Marblerun": "a marble run",
+    "Talltale": "eight animals and one biscuit",
+    "Flats": "twenty one flats with the front off, at a quarter past seven",
+    "Potholers": "five people on one rope, and what is at the bottom",
+    "Insidepyramid": "the way in, the wrong way, and who is at the end",
+    "Livingcell": "one living cell, with all its rooms",
+    "Dresser": "a kitchen dresser, and a mouse on most of the shelves",
+    "Skimountain": "everybody coming down, and one who has gone wrong",
+    "Firemountain": "a fire mountain cut in half, to see where it keeps it",
+    "Webweaver": "a web with the dew on, its maker, and the callers",
+    "Bookstacks": "books up to the ceiling, two ladders and a cat",
+    "Clocktower": "the works of a clock tower, and who winds it",
+    "Familytree": "everybody, all the way back",
+    "Kelpforest": "a kelp forest from its feet to the otter on top",
+    "Pondwater": "a drop of pond water, and everybody in it",
+    "Workbasket": "a workbasket with the sock still on the needles, and a cat",
+    "Marshdawn": "geese going up out of a marsh at first light",
+    "Streetparty": "a street party, with the band on the roof",
+    "Buildingsite": "a tower going up, and lunch on the girder",
+    "Headoffice": "a head from the side, with the staff at work in it",
+    "Deeptime": "the ground all the way down, from the picnic to the ammonites",
+    "Galleon": "a galleon with her side off, and what lives under her",
+    "Windmill": "a windmill with its side off, corn at the bottom",
+    "Theatre": "a theatre from the side: the stage, the flies, the pit and the stalls",
+    "Allthewayup": "the sky from the chimneys to the Moon",
+    "Fourseasons": "one tree in each of the four seasons",
+    "Nightwood": "a wood at night, and everybody who has just got up",
+    "Restaurant": "a restaurant: calm upstairs, and what it takes downstairs",
+    "Observatory": "an observatory with its dome open and its wall off",
+    "Museum": "a museum after closing, when the mummy goes for a walk",
+    "Reefwall": "the wall of a reef, with somebody in every hole",
+    "Bodyworks": "somebody standing still, and the staff inside who are not",
+    "Baobab": "a baobab in the dry season, and all who have an arrangement with it",
+    "Contraption": "a machine for boiling one egg",
+    "Symphony": "an orchestra stacked to the roof, and the triangle, counting",
+    "Rainforest": "a rainforest from the river to the sun, every floor let",
+    "Welldeep": "a well with its side off, and the frog at the bottom",
+    "Spacestation": "a space station with its wall off, and the cat adrift",
+    "Whaleinside": "a whale, and those who have been swallowed and are managing",
+    "Submarinecut": "a submarine with its side off, at tea time",
+    "Beehivecut": "a hive with the front off, one queen, one asleep",
+    "Robot": "a robot, and the small people working it",
+    "Cuckooclock": "a cuckoo clock as big as a house, striking",
+    "Castlecut": "a castle in slices, dungeon to bedroom",
+    "Treasuremap": "an island, a dotted line and a cross",
+    "Icebergtall": "an iceberg, all of it, and what is frozen in",
+    "Antnest": "nurseries, larders, a queen and thirteen rooms",
+    "Dragonhoard": "a dragon asleep on everything it has",
+    "Toyshop": "a toyshop's window on the last night",
+    "Churchorgan": "a church organ with everything out",
     "Swings": "a chair swing at full speed",
     "Zoetrope": "a drum of slits, and birds flying on the spot in it",
     "Tumblers": "the wheels of a combination lock",
@@ -213,6 +871,131 @@ ABOUT = {
     "Marbling": "a chart's lines, crowded close",
     "Drifters": "many small cells a long way off", "Twilight": "the last light, and a curtain over it", "Veil": "one slow veil across lit water",
     "Window": "light coming in from one side", "Barometer": "a weather map, and one cell over it",
+    "Sunburst": "a light with rays all round it",
+    "Harbour": "lamps along a shore at night",
+    "Nave": "a few wide beams from high up",
+    "Stormfront": "heavy cloud low down, a light under it",
+    "Rime": "frost on a pane with northern lights behind",
+    "Parting": "a warm light on one side, a galaxy on the other",
+    "Aquarium": "far cells going up through long beams",
+    "Overhang": "one veined cell filling a third of the sky",
+    "Foothills": "four ranges of low hills along the horizon",
+    "Stillwater": "hills round a lake, seen twice",
+    "Sierra": "high mountains with the day behind them",
+    "Fjord": "steep sides, deep water, northern lights",
+    "Sundown": "the last sun behind one line of hills",
+    "Moonring": "a small moon with a ring round it",
+    "Raindrop": "rings going out from one drop",
+    "Grooves": "the whole sky a gramophone record",
+    "Rooftops": "gabled houses all round, some windows lit",
+    "Downtown": "tall blocks, half the offices still at work",
+    "Hamlet": "small houses along the foot of the hills",
+    "Bigtop": "inside a circus tent, the night under its hem",
+    "Parasol": "a striped parasol over one side of the sky",
+    "Curtainup": "a stage's curtains open on the night",
+    "Scenery": "the same stage set with painted hills",
+    "Library": "a round library, open at the top",
+    "Pantry": "shelves of jars, a few of them alight",
+    "Cloister": "a covered walk of arches, three deep",
+    "Galleries": "four storeys of arches, nobody in them",
+    "Undercroft": "tall arches standing in black water",
+    "Moonroad": "the open sea and the moon's road on it",
+    "Heavysea": "great swells under torn cloud",
+    "Longgrass": "long grass from down inside it, the moon behind",
+    "Wildflowers": "long grass in flower",
+    "Rushes": "straight stems far over your head",
+    "Cloudtops": "the tops of the clouds by moonlight",
+    "Thunderhead": "towers of cloud, lit from behind",
+    "Movement": "great toothed wheels, turning",
+    "Clockface": "clocks, no two agreeing",
+    "Giantrise": "a giant with its rings, close enough to count them",
+    "Nearmoon": "a moon near enough to see the holes in it",
+    "Eclipse": "the sun with a moon exactly in the way",
+    "Lowpass": "going low over the top of a moon",
+    "Bedroom": "a papered room at night, the curtains not quite shut",
+    "Seaside": "a front room with the sea outside",
+    "Chapel": "tall windows round a dark hall",
+    "Portholes": "two rows of round windows under water",
+    "Glasshouse": "a glasshouse standing in a wood",
+    "Overgrown": "a glasshouse nobody has cut back",
+    "Office": "a high floor after everybody has gone home",
+    "Attic": "round windows under a roof, and old paper",
+    "Winterroom": "mountains, seen from indoors",
+    "Lanternroom": "the top of a lighthouse in bad weather",
+    "Culvert": "a brick drain with water in the bottom",
+    "Barrel": "a barrel with the end knocked out",
+    "Gullet": "ribbed walls, going down",
+    "Burrow": "a hole dug in earth",
+    "Tube": "iron rings, and a light coming",
+    "Rifling": "the grooves of a gun, from inside",
+    "Wellshaft": "a brick shaft with the night at the top",
+    "Hollowtree": "the inside of an old hollow tree",
+    "Savanna": "flat-topped trees on a plain, the day just gone",
+    "Oasis": "palms along the edge of a desert",
+    "Saguaro": "cactuses with their arms up",
+    "Pylons": "one line of pylons all the way round",
+    "Windmills": "mills on flat land, some with a lamp lit",
+    "Dockside": "the cranes of a port at night",
+    "Bigwheel": "big wheels, all lit",
+    "Trilithons": "old stones put up on a plain",
+    "Tallships": "a fleet under sail by moonlight",
+    "Domes": "an old city of onion domes",
+    "Listeners": "great dishes, all listening",
+    "Balloons": "lit balloons going up before dawn",
+    "Blackboard": "sums and drawings in chalk, never quite wiped",
+    "Blueprint": "a drawing office's sheet, ruled fine",
+    "Circuitboard": "tracks, pads and chips",
+    "Starchart": "the stars, and the lines people draw between them",
+    "Tiles": "a tiled wall, a few with a pattern on",
+    "Patchwork": "a quilt, and the stitches that hold it",
+    "Letter": "a long letter in one hand",
+    "Controlroom": "dials, lamps, screens and sliders",
+    "Moai": "great stone heads on a bare plain",
+    "Pagodas": "pagodas of five roofs, some alight",
+    "Steeples": "a church to every village",
+    "Lighthouses": "lights on rocks at sea",
+    "Launchpads": "rockets on their pads at night",
+    "Tipis": "tents with a fire in each",
+    "Kelpbeds": "weed as tall as a wood",
+    "Fairyring": "toadstools as tall as trees",
+    "Snowfirs": "fir trees on snow",
+    "Pumpjacks": "oil pumps nodding on a plain",
+    "Longnecks": "great beasts with very long necks, far off",
+    "Volcanoes": "volcanoes, all awake",
+    "Longbridge": "bridges hung over dark water, lit along the deck",
+    "Pyramids": "pyramids, the last light on one side",
+    "Windfarm": "tall masts and slow blades",
+    "Castles": "a castle on every hill",
+    "Icebergs": "icebergs, lit from somewhere inside",
+    "Switchback": "a wooden switchback, every light on",
+    "Bonfires": "bonfires, and people round them",
+    "Colossi": "giants in stone, one arm up",
+    "Millchimneys": "mills on the night shift",
+    "Poplars": "poplars, straight up",
+    "Skyrockets": "fireworks, all the way round",
+    "Cameltrain": "camels, one after another",
+    "Longviaduct": "one viaduct, and the night train on it",
+    "Geysers": "hot water going up",
+    "Scarecrows": "scarecrows, and what is not scared",
+    "Gateways": "gates standing in the sea",
+    "Sunflowers": "sunflowers, a field of them, looking at you",
+    "Candlelight": "candles burning down along the horizon",
+    "Flukes": "whales going down, all you see is the tails",
+    "Chessmen": "chessmen as tall as towers",
+    "Streetlamps": "street lamps, lit",
+    "Dandelions": "dandelion clocks, letting go",
+    "Fancorals": "fans of coral in blue water",
+    "Parasols": "striped parasols on a long beach",
+    "Teapots": "teapots, just made",
+    "Skeps": "straw beehives on their benches, a bee or two out",
+    "Headstones": "headstones leaning in the dusk",
+    "Woodland": "old trees with mist between them",
+    "Redwoods": "a few trunks as wide as houses",
+    "Saplings": "hundreds of thin stems, a low moon behind",
+    "Cavemouth": "deep in a cave, stars outside its mouth",
+    "Skylights": "a cavern roof fallen in, in seven places",
+    "Icecave": "northern lights through the way out",
+    "Lookout": "mountains and a lake from a cave's mouth",
     "Abyss": "nearly nothing out there", "Nursery": "clouds as big as the sky", "Starfield": "many small stars",
     "River": "a galaxy from inside, wide and torn", "Lattice": "the net alone, its cells very large", "Tissue": "the net, very fine",
     "Hearth": "the galaxy's heart, near and warm", "Spiral": "another galaxy, seen whole", "Murk": "lit water",
@@ -252,6 +1035,17 @@ def chosen(m):
     return parts
 
 
+@functools.lru_cache(None)
+def strewn():
+    """Every (mote, layout) some cell names, read from the cell files."""
+    out = set()
+    for path in glob.glob(os.path.join(HERE, "cells", "*.py")):
+        with open(path, encoding="utf-8") as fh:
+            line = re.search(r"(?ms)^PARTS\s*=\s*\{.*?\}", fh.read())
+        out |= set(re.findall(r'"cytoplasm":\s*\(\s*"(\w+)",\s*"(\w+)"', line[0])) if line else set()
+    return out
+
+
 def refs(m):
     """{slot: (fileID, guid)} of the prefabs a cell's config points at, for the slots it names."""
     out, p = {}, chosen(m)
@@ -262,7 +1056,10 @@ def refs(m):
     if "sky" in p:
         out["sky"] = (2100000, guid(f"Sky {p['sky']}"))
     if "cytoplasm" in p:
-        out["cytoplasm"] = (IDS["a"], guid("Cytoplasm %s %s" % p["cytoplasm"]))
+        name = "Cytoplasm %s %s" % p["cytoplasm"]
+        if p["cytoplasm"][1] in SH.WORN_ONLY and not os.path.exists(os.path.join(REPO, PREFABS, name + ".prefab")):
+            raise SystemExit(f"{m.KEY}: {name} is not written yet: run cell_parts.py write first")
+        out["cytoplasm"] = (IDS["a"], guid(name))
     return out
 
 
@@ -300,7 +1097,7 @@ def layers(parts, folder, crystal=(0, 0, 0), phase=0.0):
     if "nucleus" in parts:
         add("Nucleus", nucleus(parts["nucleus"]) * NUCLEUS_RADIUS)
     if "membrane" in parts:
-        add("Membrane", MB.laid(MB.MEMBRANES[parts["membrane"]](), phase))
+        add("Picture" if parts["membrane"] in PICTURES else "Membrane", MB.laid(MB.MEMBRANES[parts["membrane"]](), phase))
     if "cytoplasm" in parts and parts["cytoplasm"][0] != "Dust":
         add("Shard", SH.laid(*parts["cytoplasm"], crystal=crystal))
     return out
@@ -431,16 +1228,18 @@ def membrane_files(name):
     piece, at, _R, size, turn = parts
     still = turn is not None and not np.abs(turn(0.3)).any()
     frames = 2 if still else FRAMES
+    travels = {**FZ.LOOPS, **BD.LOOPS, **RB.LOOPS}
+    loop, hz = travels.get(name, LOOP), 60 if name in travels else 20    # a wall that travels is slow, and must not be seen to step
     q = np.stack([W.quaternion(MB.posed(parts, f / frames)) for f in range(frames)])
     for f in range(1, frames):                                 # neighbours on one side, so the blend takes the short way
         q[f] *= np.where((q[f] * q[f - 1]).sum(1, keepdims=True) < 0, -1, 1)
     vec = lambda a: "".join("  - {x: %.7g, y: %.7g, z: %.7g}\n" % tuple(v) for v in a)
-    sig = "".join(f"    {k}: {v}\n" for k, v in SIGNATURE)
+    sig = "".join(f"    {k}: {v}\n" for k, v in {**dict(SIGNATURE), "loopDuration": loop}.items())
     motion = ("%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n"
               "  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n"
               "  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n"
               f"  m_Script: {{fileID: 11500000, guid: {SCRIPTS['motion']}, type: 3}}\n  m_Name: Membrane {name} Motion\n"
-              f"  m_EditorClassIdentifier: \n  capsuleCount: {len(at)}\n  frameCount: {frames}\n  loopDuration: {LOOP}\n"
+              f"  m_EditorClassIdentifier: \n  capsuleCount: {len(at)}\n  frameCount: {frames}\n  loopDuration: {loop}\n"
               f"  signature:\n{sig}  capsuleOffsets:\n{vec(at)}  pieceScales:\n{vec(size)}"
               f"  rotationData: {base64.b64encode(q.astype('<f4').tobytes()).decode()}\n")
     t = template("Assets/_Prefabs/Environment/CapsuleMembrane.prefab")
@@ -452,9 +1251,9 @@ def membrane_files(name):
         f"  subdivisions: {s['subdivisions']}\n  radius: {s['radius']}\n"
         f"  capsuleMesh: {{fileID: 4300000, guid: {guid(f'Membrane {name} Piece')}, type: 2}}\n  capsuleScale: {{x: 1, y: 1, z: 1}}\n"
         f"  placementJitter: 0\n  radialJitter: 0\n  seed: 0\n  noiseFrequency: 0\n  noiseAmplitude: 0\n  pulseSpeed: 0\n"
-        f"  membraneMaterial: {{fileID: 2100000, guid: {guid('CellPartMembrane')}, type: 2}}\n  renderingLayerMask: 1\n"
-        f"  matrixUpdateHz: 20\n  animationPreset: {{fileID: 11400000, guid: {guid(f'Membrane {name} Motion')}, type: 2}}\n"
-        f"  loopDuration: {LOOP}\n  bakeFps: {s['bakeFps']}\n")
+        f"  membraneMaterial: {{fileID: 2100000, guid: {guid('CellPartPicture' if name in PICTURES else 'CellPartMembrane')}, type: 2}}\n  renderingLayerMask: 1\n"
+        f"  matrixUpdateHz: {hz}\n  animationPreset: {{fileID: 11400000, guid: {guid(f'Membrane {name} Motion')}, type: 2}}\n"
+        f"  loopDuration: {loop}\n  bakeFps: {s['bakeFps']}\n")
     return mesh_asset(f"Membrane {name} Piece", piece), motion, prefab
 
 
@@ -520,7 +1319,7 @@ def emit():
             f"Shard {name} Mesh", "CellPartShard", 1), prefab_meta)
     for mote in [*SH.SHARDS, *SH.PAIRS, "Dust"]:
         for layout in SH.LAYOUTS:
-            if (mote, layout) != ("Dust", "even"):
+            if (mote, layout) != ("Dust", "even") and (layout not in SH.WORN_ONLY or (mote, layout) in strewn()):
                 name = f"Cytoplasm {mote} {layout}"
                 add(PREFABS, name, ".prefab", cytoplasm_prefab(mote, layout), prefab_meta)
     return out
@@ -631,7 +1430,6 @@ def look(names, folder):
 
 def wearers():
     """How many cells name each part, read from their PARTS lines."""
-    import glob
     worn = collections.Counter()
     for path in glob.glob(os.path.join(HERE, "cells", "*.py")):
         with open(path, encoding="utf-8") as fh:
@@ -642,16 +1440,19 @@ def wearers():
 
 
 # parts that never crowd the world in front of them: thin, dark and mostly open
-QUIET = {"Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
+QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Brollies", "Carillon", "Mobiles", "Dominoes", "Kites", "Cranes", "Herds", "Hands", "Starfish", "Slices", "Fishbones", "Beetles", "Autumn",
+         "Whales", "Puzzle", "Cutlery", "Planets", "Germs", "Wheat", "Geckos", "Bamboo", "Pines", "Owls", "Snails", "Hares", "Frogs", "Bicycles", "Suits",
+         "Keys", "Dinghies", "Chromosomes", "Neurons", "Bottles", "Moons", "Spiders",
+         "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
-         "Stitches", *WL.WALLS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, *BD.BORDERS, *RB.RIBBONS, *ML.MURALS, *SO.STOREYS, *CA.CUTAWAYS, *XS.CROSSSECTIONS, *IN.INSIDES, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+PICTURES = (QUIET & set(MB.MEMBRANES)) - {"Veins", "Knitting", "Crazing", "Stitches", "Woodgrain", "Netting"}    # walls drawn a step lighter; these six cover too much for it
 CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
 
 
 def backdrops():
     """What each cell stands in front of: {key: (membrane, sky)}, the shared part being None."""
-    import glob
     out = {}
     for path in glob.glob(os.path.join(HERE, "cells", "*.py")):
         with open(path, encoding="utf-8") as fh:
@@ -686,6 +1487,24 @@ def covered(layout, rays=1500):
     return float((ray @ (at[near] / far[near, None]).T > np.cos(width)).any(axis=1).mean())
 
 
+def sky_hidden(layout, rays=400, stands=6, out=620):
+    """How much of its wall and sky the cell's own prisms hide from a pilot, 0 to 1: the same rays, from `stands` places
+    round the middle, `out` units from it, each prism a disc of its broad face's area."""
+    k = np.arange(rays) + .5
+    z, turn = 1 - 2 * k / rays, np.pi * (1 + 5 ** .5) * k
+    ray = np.c_[np.sqrt(1 - z * z) * np.cos(turn), np.sqrt(1 - z * z) * np.sin(turn), z]
+    at, size = np.asarray(layout["pos"], float), np.sort(np.asarray(layout["size"], float), axis=1)
+    broad = np.sqrt(size[:, 1] * size[:, 2] / np.pi)
+    seen = []
+    for a in 2 * np.pi * np.arange(stands) / stands:
+        off = at - (out * np.cos(a), 120 * np.sin(2 * a + 1), out * np.sin(a))
+        far = np.linalg.norm(off, axis=1)
+        near = far > 1
+        width = np.minimum(broad[near] / far[near], 1.2)
+        seen.append((ray @ (off[near] / far[near, None]).T > np.cos(width)).any(axis=1).mean())
+    return float(np.mean(seen))
+
+
 def main(argv):
     if argv[:1] == ["covered"]:
         import cell
@@ -694,8 +1513,21 @@ def main(argv):
             path = os.path.join(cell.REPO, f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell/{m.KEY}.bytes")
             if os.path.exists(path):
                 with open(path, "rb") as fh:
-                    hidden = covered(world.decode(fh.read()))
-                print(f"{hidden:4.0%}  {m.KEY:<24}{(getattr(m, 'PARTS', None) or {}).get('nucleus', 'the shared nucleus')}")
+                    layout = world.decode(fh.read())
+                parts = getattr(m, "PARTS", None) or {}
+                print(f"{covered(layout):4.0%} {sky_hidden(layout):4.0%}  {m.KEY:<24}{parts.get('nucleus', 'the shared nucleus')} / {parts.get('sky', 'the shared sky')}")
+        return 0
+    if argv == ["twins"]:
+        import cell
+        same_look = collections.defaultdict(list)
+        for m in cell.cells(()):
+            parts = getattr(m, "PARTS", None) or {}
+            if parts.get("membrane"):  # a cell with no wall of its own is a room, and hides all three
+                same_look[tuple(parts.get(k, "shared") for k in ("nucleus", "membrane", "sky"))].append(m.KEY)
+        twins = sorted((look_, keys) for look_, keys in same_look.items() if len(keys) > 1)
+        for look_, keys in twins:
+            print(f"  {' / '.join(look_):<40}{' '.join(keys)}")
+        print(f"{sum(len(keys) - 1 for _, keys in twins)} cells wear what another cell wears")
         return 0
     if argv[:1] == ["list"]:
         worn = wearers()

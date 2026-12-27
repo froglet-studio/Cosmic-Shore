@@ -12,6 +12,7 @@ KEY = "roundthetable"
 SEED = 2691
 NAME = "It Came Down the Chimney and Went Round the Table"
 DESCRIPTION = "There was a storm, and they had just sat down. Something the size of a football and the colour of a lamp came down the chimney. It did not hurry. It went once round the table at the height of the plates, hissing a little, and everybody leaned back as it passed. It looked at the clock. It put out the candle, went over the dog, made itself thin and left by the keyhole, and then there was a bang. Nobody knows what ball lightning is. The soup was still hot."
+SUBJECT = "Ball lightning, a glowing ball that comes down the chimney and goes round a room."
 ORIGIN = {
     "maker": "a storm, and a chimney that nobody had swept",
     "today": "the soup, and one candle",
@@ -222,7 +223,7 @@ SHOTS = {
     "door": eye([420, 60, -960], [-640, -160, -120], 104),
     "chimney": eye([620, 760, -330], [-40, -60, 520], 108),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Stitches", "cytoplasm": ("Dust", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Atom", "membrane": "Chaseindoors", "cytoplasm": ("Snowday", "streams"), "sky": "Streetlamps"}
 FLORA = [
     {"species": "Lavender", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Hops", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been to Every Square but One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been to Every Square but One
+  Description: He is a horse, and he goes two along and one up. Or he goes one along and two up. He cannot do anything else, and he has never been able to say why. And he has got to go on every square there is, once, and not on any of them twice. There are sixty-four. It sounds like nothing. You set off, and it goes beautifully, and there he is on fifty-nine and there is nowhere left to go, and there are five of them over in the corners, all by themselves, looking at you. They have been trying since the year eight hundred and something, and one of them made a poem of it, so that you could read it straight, or you could read it as the horse goes, and it was a poem both ways. There are twenty-six million million ways to come home. And most people have not found one. This is the trick. Always go to the one with the fewest ways out of it. Go and see the lonely ones first. It is nearly always all right, and that is how he has done it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 94105d937d422672968fe9651cf0c49c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f8d1e08f157ce20ea4a5a5ab2c5691cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6d9c1fde336ca6bc608fc0670b77b272, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 52a0e67db590f52b86cb222aea658baf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c332ff556b4894a5ef6ed8bca5fde15a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 35184200
+    RestlessExitVolume: 35181000
+    FrenzyEnterVolume: 35230600
+    FrenzyExitVolume: 35221000

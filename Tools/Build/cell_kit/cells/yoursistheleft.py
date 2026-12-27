@@ -12,6 +12,7 @@ KEY = "yoursistheleft"
 SEED = 2692
 NAME = "If Yours Is the Left One Then Mine Is the Right One"
 DESCRIPTION = "One flash goes into a crystal and two come out, and they go off to opposite ends of everything, each with one glove in a box. Nobody has looked. And it is stranger than that, because until somebody looks it is not that they do not know which glove it is, it is that the glove does not know either. Then one box is opened, and it is a left one, and the other, at that same moment, however far, is a right. Einstein did not like it at all. It has been tried many times and it does it every time."
+SUBJECT = "Quantum entanglement, two particles sent far apart like a pair of gloves, measuring one settles the other."
 ORIGIN = {
     "maker": "one flash, that had to be shared out",
     "today": "both the boxes shut, until just now",
@@ -138,7 +139,7 @@ SHOTS = {
     "above": eye([200, 1010, -520], [0, 0, 0], 110),
     "back": eye([-300, 200, 1080], [0, 0, 0], 112),
 }
-PARTS = {"nucleus": "Kusudama", "membrane": "Beads", "cytoplasm": ("Star", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Hands", "membrane": "Deeptime", "cytoplasm": ("Star", "streams"), "sky": "Lookout"}
 FLORA = [
     {"species": "Honesty", "element": "Charge", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Fuchsia", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

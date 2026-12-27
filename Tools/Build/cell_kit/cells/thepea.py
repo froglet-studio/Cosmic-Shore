@@ -12,6 +12,7 @@ KEY = "thepea"
 SEED = 2713
 NAME = "It Is the Size of a Pea and It Runs the Whole House"
 DESCRIPTION = "It hangs under the brain in a small bony saddle, on a stalk, like a cherry. It has two halves, and they do not come from the same place at all. The back one is a piece of brain that came down, and the front one is a piece of the roof of a mouth that went up. It sends letters. Grow a bit. That is enough. Make some milk. Hold on to the water, she has forgotten her bottle. It has never seen any of the people that it writes to, and it knows what they are doing because they write back."
+SUBJECT = "The pituitary gland hanging on its stalk under the brain, giving out hormones."
 ORIGIN = {
     "maker": "a piece of brain coming down, and a piece of the roof of a mouth going up",
     "today": "writing letters",
@@ -164,7 +165,7 @@ SHOTS = {
     "letters": eye([700, 60, -760], [380, -60, -200], 98),
     "sorting": eye([-330, 160, -40 + 640], [560, 0, 700], 104),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Scales", "cytoplasm": ("Drop", "layers"), "sky": "Shallows"}
+PARTS = {"nucleus": "Pomegranate", "membrane": "Scales", "cytoplasm": ("Schoolroom", "layers"), "sky": "Shallows"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

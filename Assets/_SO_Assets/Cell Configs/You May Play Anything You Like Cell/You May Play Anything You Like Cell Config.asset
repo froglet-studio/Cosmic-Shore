@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You May Play Anything You Like Cell Config
+  m_EditorClassIdentifier:
+  CellName: You May Play Anything You Like
+  Description: One day in June the pianos come out. There are a hundred of them, out of front rooms and schools and a ship, and they stand all over the square and down the steps. Anybody may sit down. There is a man in a suit playing something very hard, and next to him a girl who knows the first half of one tune. A baker is playing with floury hands. Two old ladies have not stopped since nine. At six o'clock somebody blows a whistle, and they all play the same thing, more or less. Fly along the rows of black and white keys, under a lid that is propped open, and over the notes as they come up
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3149d040c9a82cf77d7e4fe51249c0b7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 506ab1b3bd6fd3d74e92bdbf6ea2a2e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5a09aaa87577ed8e5a8a2c687049990a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 966f9b6b66beeeff93b7390b48e3c32b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1ac807d9b5da961503a16b869d2e7ba3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 58806200
+    RestlessExitVolume: 58803000
+    FrenzyEnterVolume: 58853600
+    FrenzyExitVolume: 58844000

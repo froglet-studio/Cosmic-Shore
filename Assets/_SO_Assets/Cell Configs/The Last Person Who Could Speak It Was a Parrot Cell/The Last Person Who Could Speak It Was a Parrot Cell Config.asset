@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Last Person Who Could Speak It Was a Parrot Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Last Person Who Could Speak It Was a Parrot
+  Description: A man was going up the river writing down everything. He wrote down the plants, and the height of things, and an eel, and how much the eel hurt. And he came to a village where there was a very old parrot, and he asked what it was saying. They said that nobody knew. They said that it belonged to the people over by the waterfall, and they had all gone, every one of them, and it was speaking what they spoke. So he sat down in front of it. He was there for some time. He wrote down forty words the way that they sounded. Nobody can tell you what one of them means. It might be a story. It might be the name of somebody who used to come in at that time of day. It might just be get down from there. The core is the parrot. It says it all in the evening, in order, with the voices, and then it stops, and puts its head on one side, and waits. It leaves the right amount of time for somebody to say something back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4faebd08cd7df99b4e40a175f3c3d5b7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 50fe9a5e91d2c3fcdc87e177f55106d6, type: 3}
+  Sky: {fileID: 2100000, guid: 5a09aaa87577ed8e5a8a2c687049990a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8d95ba1ccf0790b5285b273778dcd99e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d4a49d5c26301d42d05e04e116259348, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 23100
+    FrenzyExit: 22500
+    RestlessEnterVolume: 80397200
+    RestlessExitVolume: 80394000
+    FrenzyEnterVolume: 80454600
+    FrenzyExitVolume: 80445000

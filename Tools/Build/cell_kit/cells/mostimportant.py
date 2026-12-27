@@ -12,6 +12,7 @@ KEY = "mostimportant"
 SEED = 2693
 NAME = "It Is Not Being Born and It Is Not Getting Married"
 DESCRIPTION = "A little ball of cells, all alike, all on the outside. Then in one place they begin to push in. The dent gets deeper and turns into a pocket, and the pocket into a tube that goes right through, and now there is an inside and an outside and something in between, a front end and a back end, and a mouth to be. You did this when you were a fortnight old and smaller than a full stop. A man who studied it all his life said that this, and not your wedding, is the most important time you will ever have."
+SUBJECT = "Gastrulation, a ball of cells folding in on itself to make a gut and three layers in an embryo."
 ORIGIN = {
     "maker": "a ball of cells, all alike, all on the outside",
     "today": "a fortnight old, and smaller than a full stop",
@@ -127,7 +128,7 @@ SHOTS = {
     "lip": eye([720, 420, -760], [0, 0, 60], 106),
     "above": eye([-200, 1060, -360], [0, 0, 0], 110),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Kelp", "cytoplasm": ("Dust", "streams"), "sky": "Shallows"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Kelp", "cytoplasm": ("Phage", "streams"), "sky": "Shallows"}
 FLORA = [
     {"species": "Pumpkin", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "BleedingHeart", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

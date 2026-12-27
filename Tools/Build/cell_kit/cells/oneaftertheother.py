@@ -12,6 +12,7 @@ KEY = "oneaftertheother"
 SEED = 2701
 NAME = "It Has a List and It Starts at the Head"
 DESCRIPTION = "The first thing a body does is decide which end is which. Then a clock starts in it. In a chick it goes round every hour and a half, and every time it goes round a new block is cut off the end of a long soft rod, one on the left and one on the right, always in pairs, from the head down to the tail. There will be a rib on that one and not on that one. A mouse is cut sixty five times and a snake over three hundred, and all that is different is how fast the clock goes. Nobody has told the last ones yet what they are."
+SUBJECT = "Somites, blocks of an embryo's back cut off one after another by a clock, that become the backbone."
 ORIGIN = {
     "maker": "a clock in the tail",
     "today": "the nineteenth pair, and a bit more rod than yesterday",
@@ -154,7 +155,7 @@ SHOTS = {
     "tail": eye([-420, -480, -950], [-40, -400, 0], 104),
     "above": eye([200, 1100, -160], [0, 0, 0], 110),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Webs", "cytoplasm": ("Dust", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Clocks", "membrane": "Clocktower", "cytoplasm": ("Bone", "hourglass"), "sky": "Eclipse"}
 FLORA = [
     {"species": "LatticeCage", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "CenturyPlant", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

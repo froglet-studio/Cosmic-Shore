@@ -16,7 +16,7 @@ KEY = "superbbird"
 SEED = 1087
 NAME = "There Was a Bird Here a Minute Ago"
 DESCRIPTION = "He is a small black bird. He clicks twice, throws a cape up over his head, and turns into a smile. It is a wide blue smile on a black oval, with two eyes over it, and it goes snap, snap, snap round the lady in a half circle, bouncing. She has a look at it. The core is where its nose would be. Fly along the smile from one corner to the other."
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Feather", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Birdbath", "membrane": "Theatre", "cytoplasm": ("Sweethearts", "layers"), "sky": "Shafts"}
 ORIGIN = {
     "maker": "a living bird of paradise and the log that he keeps clean",
     "today": "a creature has the shape that it has",
@@ -177,7 +177,7 @@ SHOTS = {
 FLORA = [
     {"species": "TreeFern", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "NestFern", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Orchid", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (

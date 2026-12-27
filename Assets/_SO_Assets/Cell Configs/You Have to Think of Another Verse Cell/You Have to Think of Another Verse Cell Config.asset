@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Think of Another Verse Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Think of Another Verse
+  Description: Somebody is knocking, and it is dark, and you open the door, and it is a horse. It is only the skull of a horse. And it is on a pole and it has got a white sheet on, with a man in it, and it has got green glass for eyes and ribbons all down its back and bells, and somebody pulls a string and it goes snap. And there are some men with it, and one of them has got a fiddle, and there is a Punch and there is a Judy with a broom. And they sing at you. And they say, we want to come in. And you are not allowed to just shut the door. You have to sing back, and it has to rhyme, and you have to say why they cannot. And then they sing another one, and that is about how badly you sing. And then you have to do another one. And it goes on like that, and it is freezing, until somebody cannot think of anything. And it is always you. So in it comes. And it runs round the kitchen, snapping, and it chases everybody, and it neighs. And then it has some cake and some beer. And that is good luck, that is, for the entire year.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dc80b20fbd4f09adf84d2d27172dc6c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 515268e4543688ed27bd71a6d5009d8c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f9aa2469d3ba303180d2e57244383a32, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 46024200
+    RestlessExitVolume: 46021000
+    FrenzyEnterVolume: 46070600
+    FrenzyExitVolume: 46061000

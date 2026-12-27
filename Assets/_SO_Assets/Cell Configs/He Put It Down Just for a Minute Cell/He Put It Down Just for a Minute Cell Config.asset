@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Put It Down Just for a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Put It Down Just for a Minute
+  Description: It is the oldest story that there is, and it is on some bricks. And he was a king and he was too much. He would not let anybody have a rest. So they made somebody to be his friend, out of clay, and he was all hairy and he ate grass with the deer. And they had a fight and nobody won. And then they were best friends straight away. And they did everything, they did a giant in a wood and they did a bull. And then his friend got poorly, and it was not in a fight, it was only in bed. And he would not let them take him. He sat there for seven days. And then he put on a lion and he went off to find out how you stop it. And he went through where the sun goes at night, and he ran. And he found an old man who had been in the flood, and he said, there is a plant. It is under the sea. So he tied stones on his feet and he went down. And it pricked him and he got it. And he did not eat it! He said that he would take it home and try it on an old person first. And he was hot, and there was a pool, and he put it down just for a minute. And a snake came up and had it. And the snake took its skin off and it was new. And he sat down and he cried. And then he went home and he showed the man the walls. He said, look how good the bricks are. I like that he did that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ad2c6b6414287f81dbbbd36fe1c17b2a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 32c4b8cfa1cf82c59398b2358dd143e0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 81966200
+    RestlessExitVolume: 81963000
+    FrenzyEnterVolume: 82012600
+    FrenzyExitVolume: 82003000

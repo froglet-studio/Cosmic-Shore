@@ -12,6 +12,7 @@ KEY = "roundthecorner"
 SEED = 2712
 NAME = "There Is More of It If You Lean"
 DESCRIPTION = "There is nothing on the plate but scratches, too fine to see, thousands of them to the width of a finger nail. Shine the right light on it and there is a chess board standing in the air behind, with the pieces on it, and if you lean to the left you can see what was hidden by the king. Drop it and break it. Now you have six small pieces of glass, and in every one of them there is the whole of the room, with a chess board and a king, seen through a smaller window."
+SUBJECT = "A hologram, a picture in light on a flat plate that can be looked round, here a chess board."
 ORIGIN = {
     "maker": "two beams of one light, meeting on a plate",
     "today": "in six pieces, and all of it in every piece",
@@ -161,7 +162,7 @@ SHOTS = {
     "lean": eye([380, 520, -520], [-60, 660, 60], 100),
     "behind": eye([260, 330, 1000], [-60, 0, -60], 108),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Constellation", "cytoplasm": ("Splinter", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Swings", "membrane": "Flats", "cytoplasm": ("Lastpiece", "layers"), "sky": "Chessmen"}
 FLORA = [
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

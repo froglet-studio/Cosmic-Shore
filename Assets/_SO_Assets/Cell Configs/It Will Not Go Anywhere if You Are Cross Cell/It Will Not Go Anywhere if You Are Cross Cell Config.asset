@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Not Go Anywhere if You Are Cross Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Not Go Anywhere if You Are Cross
+  Description: It is a piano, and it is on the wrong side of the road, and there are four men. They have got a strap and a little board with wheels on. And there are stairs. And nobody is lifting it, that is what I noticed. They only lean. One of them does all of the talking and he does not touch it. He says to me. To you. To me. To you. And it goes round the corner on one toe. And every time they go down a step it does a chord, all by itself, all of the notes that it has got. It is never a nice one. And they stop on the landing and they have to have a cup of tea, and it sits there with a blanket on, taking up all of the stairs, and nobody can go to the toilet. And there was one time when they had to take a window out and bring it in on a crane. And it went past upstairs, turning round, in the sky, with a man sitting on the lid. He was playing it. And then when it is in, they push it against the wall, and it is never, never going to move again, and my mum says, can we try it over there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c5f49cf4eca760c0d5e1899ee2bd1351, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6bbb4906599c6cbd9055f41297f7053d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 43317200
+    RestlessExitVolume: 43314000
+    FrenzyEnterVolume: 43364600
+    FrenzyExitVolume: 43355000

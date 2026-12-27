@@ -12,6 +12,7 @@ KEY = "allthesamenight"
 SEED = 2696
 NAME = "They Had to Have Good Weather in Eight Places at Once"
 DESCRIPTION = "To see something that small you would need a dish as wide as the world, and nobody has one. So they used eight that they had already, on a volcano and in a desert and at the bottom of the world, and turned them all to the same place on the same night, each with a clock that loses a second in ten million years. The world went round and the eight of them drew lines across it. It was too much to send, so it went in crates by aeroplane. After two years there was a picture, and it was a ring, a bit thicker at the bottom."
+SUBJECT = "The first picture of a black hole, taken by eight radio telescopes round the world working as one, a bright ring round a shadow."
 ORIGIN = {
     "maker": "eight dishes that were already there",
     "today": "four nights in April, and all of them clear",
@@ -166,7 +167,7 @@ SHOTS = {
     "picture": eye([60, -60, -830], [-474, 412, -814], 92),
     "above": eye([420, 1010, -160], [-40, 100, -60], 108),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Constellation", "cytoplasm": ("Dust", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Atom", "membrane": "Moons", "cytoplasm": ("Star", "disc"), "sky": "Moonring"}
 FLORA = [
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Saguaro", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

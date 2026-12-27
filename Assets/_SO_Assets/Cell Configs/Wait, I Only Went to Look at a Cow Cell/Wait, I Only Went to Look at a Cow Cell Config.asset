@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Wait, I Only Went to Look at a Cow Cell Config
+  m_EditorClassIdentifier:
+  CellName: Wait, I Only Went to Look at a Cow
+  Description: They shut it when the sun goes, and they do not open it until the morning, and it does not matter who you are or what you have got under your arm. There is a bell. When it starts to go you have as long as it takes four men to push. Look at them all coming down the hill. There is somebody with a goose, and a bride, and a whole family on one donkey, and a man who only went out to look at a cow. The left half is shut already. There is an inn outside the wall for the ones who are late, and it is not at all nice, and it belongs to the man who rings the bell.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2e28f3249ee375385e414d8ebdbbb630, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2d1d8634cbde4113af7ab06daeb90c4c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 977f73285c063ecea3d99f7904d2733b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 41277200
+    RestlessExitVolume: 41274000
+    FrenzyEnterVolume: 41324600
+    FrenzyExitVolume: 41315000

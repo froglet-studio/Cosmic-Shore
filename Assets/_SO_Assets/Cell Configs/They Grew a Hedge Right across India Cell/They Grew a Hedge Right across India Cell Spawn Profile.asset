@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Grew a Hedge Right across India Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 735f00eed5da2f5642caa6add7df1fb0, type: 2}
+  - {fileID: 11400000, guid: 2ee2177c4e3858d0d631de6f468637e0, type: 2}
+  - {fileID: 11400000, guid: d2c5f1cd1ec099b658f27a061cd5c787, type: 2}
+  - {fileID: 11400000, guid: 909e52069c005f5c75989d6892e6185a, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 4c88f8cf15e59b1b9c65f2cdab66894f, type: 2}
+  - {fileID: 11400000, guid: 2dbb7b7d508307b35534f0f2ad681913, type: 2}
+  - {fileID: 11400000, guid: f4952e818a79c74fe09569ee9055ebce, type: 2}
+  - {fileID: 11400000, guid: cd389f684390af18a8d58a5dffd120d2, type: 2}

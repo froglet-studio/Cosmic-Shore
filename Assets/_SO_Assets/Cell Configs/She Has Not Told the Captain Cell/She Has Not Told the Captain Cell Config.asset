@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Not Told the Captain Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Not Told the Captain
+  Description: It has got four funnels, and three of them work. The one at the back is for show. The core is an egg. It is speckled, and it is sitting in a nest made of rope and a mop and somebody's braces, on the top of the hooter, and it is a week late. The gull did ask. She asked a sailor, and he said that nothing ever happens in that one. The hooter has not been used since Liverpool. It is for coming in, and they come in at four o'clock. It is ten to. There are three stokers looking up from the bottom. They have all been told. They have been bringing her sardines. One of them has got a spanner, and he has done something to the pipe, and he says that he will tell the captain that it was rust. There is a beak coming through. It is not in any hurry. The barnacle has come a long way up to see this.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5da0f308040280fa2c460aa76857210b, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5406bc26e810d293f37a3472645812a2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c3778068859e2f3ed68f0c921b3eb06, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 88707200
+    RestlessExitVolume: 88704000
+    FrenzyEnterVolume: 88762600
+    FrenzyExitVolume: 88753000

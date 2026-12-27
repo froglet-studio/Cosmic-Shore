@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: We Stopped, and It Is Getting Better Cell Config
+  m_EditorClassIdentifier:
+  CellName: We Stopped, and It Is Getting Better
+  Description: There is something right up at the top, over everything, and it is as thin as two pennies. It is all that there is between you and getting burnt. There were three men in a hut on the ice who measured it every year, with a thing that had a quilt round it to keep it warm, and every year there was less. They thought it was broken. They sent for another one. And that one said so too. There was a hole in it as big as a continent. It was the stuff in fridges, and in hair spray. It was very safe, you could breathe it, you could put it on a baby, and it went up and up and it took fifty years about it, and one bit of it would eat a hundred thousand bits of the sky. So this is the part that nobody ever tells you. They all sat down at a table, every single country that there is. And they signed it. And they stopped. And it is mending. It comes and goes a bit, but it will be shut by the time that you are old. We did do one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0f868a27e23c99fee0d03ad50b938b0f, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d874663df5ab4bb49ccafd1c62808e61, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6a3d0213ff23b2b5b38257086f613fe2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 13500
+    FrenzyExit: 12900
+    RestlessEnterVolume: 32381200
+    RestlessExitVolume: 32378000
+    FrenzyEnterVolume: 32428600
+    FrenzyExitVolume: 32419000

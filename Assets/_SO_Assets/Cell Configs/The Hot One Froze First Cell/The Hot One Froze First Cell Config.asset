@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Hot One Froze First Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Hot One Froze First
+  Description: There was a boy at school in Africa, and they were making ice cream. You had to boil the milk, and you had to wait until it had gone cold, and then you could put it in the freezer. But there was only a little room left, and the others were all pushing. So he put his in hot. And his was done first. He asked the teacher why, and the teacher said that he had got muddled. He asked again when he was older, and they all laughed, and they said, that is not physics, that is your physics. Whenever he got anything wrong after that they said that it was his. And then a real professor came to give a talk, and he put his hand up in front of everybody. They groaned. The professor went home, and he had the boy's name on a bit of paper, and he told somebody to try it. And they came back and said, it is the hot one, but we will keep on until we get it right. It might be the steam. It might be the frost underneath. They are still having a row about it, and some of them say that it does not happen. He got to put his name on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: aa7e8e321d49048fe00fcc590529a44f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 384362efe852b9e35fa1c765faea9881, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c889eca9bbc5d8e0c6e7204a7bcbdca8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 12400
+    FrenzyExit: 11800
+    RestlessEnterVolume: 30788200
+    RestlessExitVolume: 30785000
+    FrenzyEnterVolume: 30834600
+    FrenzyExitVolume: 30825000

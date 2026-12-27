@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Never Late, but It Freezes Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Never Late, but It Freezes
+  Description: The emperor asked for a clock, and he got a building. There is a wheel in the bottom of it with thirty six buckets. One bucket fills up, slowly, and when it is exactly full it tips a lever, and the whole wheel is allowed to move on by one, clack, and stop. That is all it does. That one clack goes up a chain through five floors, and turns a sky with all the stars on it, and a bronze globe on the roof that points at the moon in the daytime. And on the front there are five rows of little doors, and at every quarter somebody in red comes out with a bell, and somebody in purple comes out with a drum, and somebody in green holds up a board. Two old men carry the water back up to the top. It keeps better time than they do.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4865f027d5856552c06da222550eb58b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ab8499dfc0c526e97155b4eda5728583, type: 3}
+  Sky: {fileID: 2100000, guid: 52ddbaf11cf381568ef25cc960d47cc9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c58e28906ff5b34cfb6c048a4f85525a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b819d81025d71733544ce9c100219f39, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 46340200
+    RestlessExitVolume: 46337000
+    FrenzyEnterVolume: 46386600
+    FrenzyExitVolume: 46377000

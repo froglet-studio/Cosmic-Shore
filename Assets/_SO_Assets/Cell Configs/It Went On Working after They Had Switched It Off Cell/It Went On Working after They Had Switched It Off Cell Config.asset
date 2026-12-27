@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went On Working after They Had Switched It Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went On Working after They Had Switched It Off
+  Description: A man in England was looking at the sun, on a piece of paper, which is the way to do it, and two white lights came on in it, like eyes. He ran to get somebody. When he got back they had gone out. That was on the Thursday. It got here on the Friday, at four in the morning. The sky went red as far down as Cuba. In the mountains some gold miners got up, because it was light, and made the bacon, and it was one o'clock at night. The birds started. People in New York read the paper in the street. All the telegraph wires had too much in them, and there were sparks as long as your hand, and the paper caught fire in the machines. A man in Boston said to a man in Portland, please take your battery off. He took it off. He said, I have taken it off. He said, so have I, how are you getting this. And they went on talking for two hours, with nothing plugged in at either end, on what was coming out of the sky. It was better than usual. The core is the sun, who started it. If it did it again tomorrow there would be a good deal more to go wrong.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ae42e01e440216d8a662f34da2d7108a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3fbbab45ea2374779ae6cf91883f70c8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 25300
+    FrenzyExit: 24700
+    RestlessEnterVolume: 42780200
+    RestlessExitVolume: 42777000
+    FrenzyEnterVolume: 42839600
+    FrenzyExitVolume: 42830000

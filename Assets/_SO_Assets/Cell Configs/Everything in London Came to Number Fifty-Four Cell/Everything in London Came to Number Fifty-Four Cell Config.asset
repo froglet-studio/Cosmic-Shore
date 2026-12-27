@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everything in London Came to Number Fifty-Four Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everything in London Came to Number Fifty-Four
+  Description: He had made a bet, for one guinea. He said that he could take any house in London, and it did not matter which, and that inside a week it would be the most talked about house in the city. His friend picked an ordinary one, in Berners Street, with a lady called Mrs Tottenham in it, who had not done anything. Then he and two others sat down and wrote four thousand letters. The chimney sweep came at five in the morning, and she told him that she had not sent for him. Then eleven more sweeps came. Then the coal, a lot of carts of it. Then the wedding cakes, and the man with the boots, and a dozen pianos, and an organ with six men to carry it, and the fishmonger, and forty doctors with their bags, and somebody who had come to measure her for a coffin. It was all for number 54. Nobody could get out again, because of everybody who was getting in. The Governor of the Bank of England came. So did the Lord Mayor, and he did not stay for long. The core is the letters. The one who did it had taken a room over the road, and he is at the window with a friend, and he has got a cup of tea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0cdf9207e7e0740507285516915c34b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1aff52fb108a60499455df2a9662922f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9a29d41ba7e06f6e6e777f4bb1f7a1a2, type: 3}
+  Sky: {fileID: 2100000, guid: bc5fc59bebd40dd6cc77c0c393031e40, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 17b34221eb053a2051c1f414a33ee08b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: da5e8896da9e6a1510f93a275150dcdc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 24600
+    FrenzyExit: 24000
+    RestlessEnterVolume: 66544200
+    RestlessExitVolume: 66541000
+    FrenzyEnterVolume: 66608600
+    FrenzyExitVolume: 66599000

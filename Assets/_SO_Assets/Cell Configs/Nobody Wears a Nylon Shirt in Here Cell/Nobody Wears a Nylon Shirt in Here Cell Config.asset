@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Wears a Nylon Shirt in Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Wears a Nylon Shirt in Here
+  Description: A bucket as big as a house, full of steel as bright as the sun, being carried across a very large shed on a hook. The man who drives the crane is up in the roof with a flask. He tips it a little at a time into a row of moulds, and it goes white and then yellow and then orange. The sparks go everywhere and then go out. Everybody has got a silver coat on. There is a cat, and she knows exactly where to sit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3a8bd5f748b4c89e5c27762d85d8391, type: 3}
+  Sky: {fileID: 2100000, guid: ce2fbc333711178b92690913b08e0cfd, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7feda131143ab9bd3c9a417beb9dc082, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 59b26f2d3d6c45a14c103090572de2ab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 53462200
+    RestlessExitVolume: 53459000
+    FrenzyEnterVolume: 53509600
+    FrenzyExitVolume: 53500000

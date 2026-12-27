@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Is Looking at the Map Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Is Looking at the Map
+  Description: It is a race, but you cannot see the others. You can hear one. You get a map with ten rings on it, and a whistle, and somebody says go, and forty people run off in forty directions, straight into the bushes. And every one of them is sure. And you are looking for a flag. It is orange and white, and it is about as big as a bag of shopping, and it is behind something. It is always behind something. And you come over a wall, and there is a man standing in a stream, with one shoe, turning his map round. And he says, is this the stream. And you both look at it. And your mum did the easy one, with the baby on her back, and she stopped to look at a deer, and she had a sandwich, and she was home first. Fly low, between the trees, from one flag to the next, once round the light, and do not follow anybody. They have been following you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: bdc821631ae16a4b098b09580205e65e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 23bff999b06891d43a760edf194dbbc2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5d58ec762e26bd1ae3f876440cc7a022, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 7300
+    FrenzyExit: 6700
+    RestlessEnterVolume: 23293200
+    RestlessExitVolume: 23290000
+    FrenzyEnterVolume: 23341600
+    FrenzyExitVolume: 23332000

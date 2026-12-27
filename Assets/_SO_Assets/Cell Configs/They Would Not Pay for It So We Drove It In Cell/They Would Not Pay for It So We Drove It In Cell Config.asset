@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Would Not Pay for It So We Drove It In Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Would Not Pay for It So We Drove It In
+  Description: The war had stopped. There was an enormous camp on the island with everything in it that an army might need, and it was a very long way from anywhere, and taking it home would cost more than it was worth. So the navy said to the people who grew coconuts there that they could have the lot, for eight pence in the pound. It was a very good price. The coconut people talked about it. They thought that if they just waited then the navy would have to go home, and leave it, and then it would be free. That was good thinking, and nearly right. The navy built a ramp. They drove everything down it, one at a time, as fast as they could go, and a man jumped off each one at the last moment, and a bulldozer pushed. Jeeps, lorries, cranes, forklifts, tins of meat, plates, crates and crates of a fizzy drink. It took them days. When it was all in, they drove in the bulldozer. The coconut people stood on the beach and watched. Nobody said anything. It is very clear water, and it starts just below your knees, and it goes down and down. You can still sit in a jeep. A fish lives in the glove box. The core is a round coral that has been growing on a steering wheel.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c4421e2b706d2ed2d1cac81e63e309fc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd2d3bfb39b3de5278d7e197385de972, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c2376d16e762980cef53ea04e0d5c77, type: 3}
+  Sky: {fileID: 2100000, guid: 81a1e79d758360cfcb7b05c8f4758f4c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 981431e8b6d82fdfe50e4c291eaf7083, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c56186b5d0c1317408a726c586b47340, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 56170200
+    RestlessExitVolume: 56167000
+    FrenzyEnterVolume: 56229600
+    FrenzyExitVolume: 56220000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Still Wobbling Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Still Wobbling
+  Description: It was the last pudding of the night. The cook put it in, and rang the bell, and pulled, and it went up a bit, and it stopped. The core is the pudding. It is a jelly, with a silver cover, and the cover has slipped, and you can see that it is in three colours and that it has got a cherry in it. Upstairs they were calling for it. Then the band went home. Then somebody bought the house, and somebody else, and they put up a wall. It has not stopped wobbling. It has been ready for a hundred years. There is a small mouse family who have the ropes. They swing, and they ring the bell on Sundays, and they bow when they go past. Nobody has ever touched it. The children did ask, and the grandmother said no. That is for the party, she said. It has not finished yet. Tonight somebody has knocked a hole in the wall, and there is a nose.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ea93d45447327e90928be250741a8aea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b3eb96e1547e931483876873eb4a8166, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59cd606cff93e2e7fa89cf65357010b6, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5eb84214ab82dc02bc9e0ad586d6e72e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4022544d7f50ef67f2105895cfce4587, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 77459200
+    RestlessExitVolume: 77456000
+    FrenzyEnterVolume: 77538600
+    FrenzyExitVolume: 77529000

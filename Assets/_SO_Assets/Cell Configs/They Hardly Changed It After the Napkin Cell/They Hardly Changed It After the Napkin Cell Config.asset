@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Hardly Changed It After the Napkin Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Hardly Changed It After the Napkin
+  Description: Paris had built a tower for theirs, and the people in Chicago wanted something that would make everybody forget it. They got a great many drawings of towers. A man who built bridges was having his dinner, and he drew a wheel on the napkin. They told him that it would fall down, and that it would blow away, and that nobody would get in. It had thirty six cars, and sixty people could stand in every one, and there was a band in one of them on the first day, and a counter for lunch in some of the others. It went round twice for fifty cents. Then there was a storm, and he took his wife and a man from the newspaper up to the top of it, to show them, and it hardly moved. More than a million people had been up by the end. The core is the middle of it, and it has kept the napkin.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6314d631b5ab2f7b74377e3d5cb8b4ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c483856e4415c5d991e2a636ab45e823, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a162edcf5b8152c05dcd36c956b2305e, type: 3}
+  Sky: {fileID: 2100000, guid: 9be25f7ef5bdc6daf077e4bd6ac8a6fc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a2a3ca4afd99dca91e19c9407297f71b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3bd9abe126af2c535286dffa7316f257, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 25900
+    FrenzyExit: 25300
+    RestlessEnterVolume: 42028200
+    RestlessExitVolume: 42025000
+    FrenzyEnterVolume: 42083600
+    FrenzyExitVolume: 42074000

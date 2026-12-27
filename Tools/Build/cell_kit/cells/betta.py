@@ -173,7 +173,7 @@ FLORA = [
     {"species": "TubeWorm", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.4},
     {"species": "Anemone", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},
-    {"species": "GiantKelp", "element": "Space", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Space", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 1.0},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Koi", "Charge"), ("Koi", "Space"), ("Minnow", "Time"), ("WaterStrider", "Mass"))]

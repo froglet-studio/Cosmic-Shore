@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Tasted of Cheese and Then It Was Lovely Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Tasted of Cheese and Then It Was Lovely
+  Description: They were looking for something else. There was a ship lying there that was not on anybody's list, a small one, with her two masts gone, fifty metres down, and it is very cold there and there is hardly any salt, so nothing had eaten her. She was carrying cloth and spices and some plates. One of the divers brought up a bottle, because you have to bring up something, to find out how old it is. It was round and fat and it had been made by hand. He had it on the deck, and the cork popped out by itself. So they poured it into a tooth mug, and they looked at each other, and then somebody drank it. That was a hundred and seventy years old. It still had bubbles in it. They rang up a person who knows about it, in the middle of the night. There were a hundred and sixty-eight of them down there, in the straw. It was champagne, and it was going to Russia, where they liked it with a great deal of sugar in. The experts swirled it round and they said that at first it was like wet hair, and cheese, and then after a while in the glass it was flowers. Now some of the people who make it put a few cases down in the sea on purpose. The core is the one that he left. It has been in the fridge since 1840.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 36bb1b2b35674322215a1737879f8b17, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 524f3b8dc84bcb29de57152a06f1086b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 36470fac8465d7801b98ddcfbb967e43, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 60655200
+    RestlessExitVolume: 60652000
+    FrenzyEnterVolume: 60714600
+    FrenzyExitVolume: 60705000

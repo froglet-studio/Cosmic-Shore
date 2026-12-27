@@ -12,6 +12,7 @@ KEY = "fivedays"
 SEED = 2690
 NAME = "It Breathes Every Five Days, So We Know How Far"
 DESCRIPTION = "There is a kind of star that cannot keep still. Its skin lets the heat out and it sinks, and the sinking shuts the heat in, and it swells, and so on for ever, once in five days for this one. Henrietta Leavitt looked at glass plates of them in 1908 and saw that the slow ones are the bright ones. So if you count how long one takes, you know how bright it is, and if you know how bright it is, you know how far off it must be. Here is one breath of it, in ten slices, going round."
+SUBJECT = "A Cepheid variable star swelling and shrinking, used by Henrietta Leavitt to measure how far away galaxies are."
 ORIGIN = {
     "maker": "a star that cannot keep its heat in or let it out",
     "today": "the third day, and swelling",
@@ -124,7 +125,7 @@ SHOTS = {
     "glass": eye([-240, 1110, 60], [0, 0, 0], 112),
     "back": eye([420, 660, 840], [0, -40, 0], 110),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Constellation", "cytoplasm": ("Dust", "rays"), "sky": "Beacon"}
+PARTS = {"nucleus": "Clocks", "membrane": "Constellation", "cytoplasm": ("Fly", "rays"), "sky": "Beacon"}
 FLORA = [
     {"species": "CenturyPlant", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Dahlia", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

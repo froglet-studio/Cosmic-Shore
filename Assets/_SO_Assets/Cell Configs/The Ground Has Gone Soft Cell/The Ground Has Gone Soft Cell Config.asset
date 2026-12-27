@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Ground Has Gone Soft Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Ground Has Gone Soft
+  Description: They were only going to the bins. And there was this round thing on the lawn, and one of them walked across it, and it moved. It stopped. It looked at it. It put a foot down hard, and the ground came up and hit it, and it went right up in the air with its legs all over the place, and it came down and it did it again. Well. So now there's three of them. You've got one on its back in the middle and it can't get up, because the other two keep landing. They bite it. They've never known a thing like it. The ground's always been the same up to now. And their mother's sat on the edge with a chicken bone, looking at the house. There's a light on upstairs. There's a lady at the window in her nightie, she's been there half an hour, she's got cold feet. She hasn't told anybody. It'd be on at breakfast, wouldn't it. She's left them the net open.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 80453e6e4b3bc103d6b546e21b9b2335, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6e9b0ebf2d16d040a2bf399d9c0d55a2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 15200
+    FrenzyExit: 14600
+    RestlessEnterVolume: 54143200
+    RestlessExitVolume: 54140000
+    FrenzyEnterVolume: 54193600
+    FrenzyExitVolume: 54184000

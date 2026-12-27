@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Whatever You Do, Do Not Put It Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: Whatever You Do, Do Not Put It Down
+  Description: The core is a ball of the big ones. They are kept folded in on each other, so that none of them can get at the floor. A hole is no trouble at all as long as you hold it up. They hang on pegs, by size, buttonholes at that end and wells at this. Golf is a whole wall. You can carry one under your arm, if you mind where your arm goes. Last week a man came in for a small one, for a flute, and the telephone rang, and he put down the one that he had got while he answered it. It was only for a second. They have put a rail round it. That was the ground floor, and they have found some very interesting things down there, and one of them has asked if it could have the light left on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6172e298c9bdf11e3397f839dd3171be, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ae8753ec56e6368d6f7d87a1b6fb9f66, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c6d8e51365dfb6fe1260d46f907e304c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13400
+    RestlessExit: 13200
+    FrenzyEnter: 26700
+    FrenzyExit: 26100
+    RestlessEnterVolume: 95258200
+    RestlessExitVolume: 95255000
+    FrenzyEnterVolume: 95310600
+    FrenzyExitVolume: 95301000

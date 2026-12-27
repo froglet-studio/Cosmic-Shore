@@ -12,6 +12,7 @@ KEY = "knockedloose"
 SEED = 2710
 NAME = "It Came All That Way to Knock Somebody Out of a Chair"
 DESCRIPTION = "It is dark blue glass and under it there are two rooms with a slope between them. In every seat there is somebody small sitting still. Then a piece of light comes in, eight minutes from the sun, and it hits one of them, and he is out of his chair and running, and there is an empty chair. He goes down the slope and the empty chair goes up it. They cannot get back together through the wall, so he has to go all the way round by the wire, and somewhere along the wire there is a kettle."
+SUBJECT = "A solar cell, sunlight knocking an electron loose across a junction in silicon to make a current."
 ORIGIN = {
     "maker": "the sun, eight minutes ago",
     "today": "until about six o'clock",
@@ -194,7 +195,7 @@ SHOTS = {
     "kettle": eye([60, 160, -960], [600, 60, -500], 104),
     "above": eye([-640, 250, -600], [120, -470, 120], 108),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Honeycomb", "cytoplasm": ("Spark", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Chairs", "membrane": "Hourglasses", "cytoplasm": ("Lastpiece", "streams"), "sky": "Controlroom"}
 FLORA = [
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

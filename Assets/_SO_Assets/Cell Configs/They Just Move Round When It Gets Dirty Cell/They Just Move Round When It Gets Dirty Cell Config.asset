@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Just Move Round When It Gets Dirty Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Just Move Round When It Gets Dirty
+  Description: There is a big table and there are only three of them, and they are all squashed up at one corner. And they said, no room, no room! And there was lots of room. And it is because it is always six. He had a row with time, it was at a concert, and somebody said that he was murdering it. And so time was offended and it stopped at teatime, and it will not go on. And they do not have any time to wash up. So when it is dirty they move round one, and the one in front gets a clean one and everybody else gets the one that the last person had. And I asked what happens when they get back to the beginning. And so did she. And they changed the subject. And there is a dormouse, and they rest their elbows on it. And they pour a bit of tea on its nose. And his watch does not say what time it is, it says what day it is, and it is two days wrong, and he put butter in it. And it was the best butter. And she got cross and she went, and she looked back and they were putting it in the teapot. And real hat people did go funny. It was the stuff that they used to make the fur stick, it was mercury, and it got in them and it made them shake and it made them shy. And they did it for two hundred years. So that is not a joke. But the dormouse is. People really did use to keep one in a teapot, with some hay in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 31a0aa3b1f1485f1d6d2f1c25226778d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 687fc1a75e9c4b007161c31ac5053d97, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 42929200
+    RestlessExitVolume: 42926000
+    FrenzyEnterVolume: 42976600
+    FrenzyExitVolume: 42967000

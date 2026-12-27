@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Not Even Him Who Wanted It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Not Even Him Who Wanted It
+  Description: They only got soup. And it was not soup, it was water that had had some oats in it. They got it three times a day and an onion twice a week. And they never had to wash the bowls, because they had licked them. And they sat there and they sucked their fingers. And there was one big boy whose dad used to have a cafe, and he said that if he did not get some more then he was afraid that he might eat the boy in the next bed in the night. And he had got a hungry sort of eye. So they all believed him. And they had a meeting and they picked, and it was Oliver. So people think that he was greedy, and he was not, he was only polite. And the man was so surprised that he had to hold on to the copper. And he hit him with the spoon. And they put a sign up on the gate and it said, five pounds to anybody who wants him. And the one who wrote it knew what it was like. He was twelve, and his dad went to prison for owing people money, and he had to stick labels on pots all day in a place with rats. And there was a boy there who was nice to him. He showed him how to do the string. And he was called Bob Fagin. And then he put his name on the bad one! And he never said why. He never told anybody about any of it, not his wife, not his children. They found it out after. And I would have said. I would have said sorry to Bob.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1d96bf7ea8a3cc744f61e587caf049b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: 386f0b31224988a25262d670cb478091, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3c68591bab6f5d5dc42860b5f1afda9d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6b22d64760c53ee7f86d4934864c3fa6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 46170200
+    RestlessExitVolume: 46167000
+    FrenzyEnterVolume: 46217600
+    FrenzyExitVolume: 46208000

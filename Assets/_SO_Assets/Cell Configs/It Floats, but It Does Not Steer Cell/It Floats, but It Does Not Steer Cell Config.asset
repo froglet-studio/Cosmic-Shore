@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Floats, but It Does Not Steer Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Floats, but It Does Not Steer
+  Description: They grow them all summer, and by October they weigh as much as a horse. Then they cut the top off, scoop out the middle, get in with a paddle, and go once round the buoy and back. A pumpkin has no front. It goes round and round. One of them is dressed as a duck. The one in the lead is only in the lead because of the wind, and somebody has started to eat hers. Come in low over the water, between the pumpkins.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9b8df3cc2e80842fc214eac52075c10c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: bc94f7c900284e7eac472a9b1e2f69cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b4bd37a167abfd8c98d2706823f94d4d, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a50ad3049039619eb709d71d5198afed, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9c97918e716e9da134b8fb60e031edf3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 54687200
+    RestlessExitVolume: 54684000
+    FrenzyEnterVolume: 54733600
+    FrenzyExitVolume: 54724000

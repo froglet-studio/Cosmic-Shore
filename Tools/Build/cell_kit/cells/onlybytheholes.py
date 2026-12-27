@@ -12,6 +12,7 @@ KEY = "onlybytheholes"
 SEED = 2708
 NAME = "It Will Let You In but Only One Thread at a Time"
 DESCRIPTION = "When it is cold enough the metal stops minding about electricity and will not have a magnet in the house. It pushes it out at the walls. But if you lean on it hard enough it gives way a little, and the magnet comes through in threads, all exactly as thick as each other, with a small whirlpool going round every one. They cannot bear to be close. So they stand as far from each other as they can get, and that is in rows, like an orchard, six round every one. If one of them ever slips the whole thing gets warm."
+SUBJECT = "A type two superconductor with magnetic flux going through it in vortices in a lattice, and a magnet floating over it."
 ORIGIN = {
     "maker": "a magnet, leaning",
     "today": "holding, in rows",
@@ -162,7 +163,7 @@ SHOTS = {
     "above": eye([260, 760, -640], [-60, -380, 60], 108),
     "one": eye([-430, -330, -420], [160, -520, 160], 104),
 }
-PARTS = {"nucleus": "PuzzleBall", "membrane": "Girders", "cytoplasm": ("Snowflake", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Padlocks", "membrane": "Girders", "cytoplasm": ("Snowflake", "layers"), "sky": "Rime"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

@@ -12,6 +12,7 @@ KEY = "itisbent"
 SEED = 2700
 NAME = "It Is Bent, and That Is Why There Is Anybody"
 DESCRIPTION = "Water is one big one and two small ones, and it is bent. If it were straight it would be a gas and there would be no sea. Because it is bent it has a front and a back, and every one of them reaches for the backs of its neighbours, and lets go, and reaches for somebody else, a million million times a second. That is all that wet is. It climbs up trees by it, and holds up a pond skater, and pulls itself round into drops. There is one here with its hands full who has never once let go of anybody."
+SUBJECT = "A water molecule, bent, one oxygen and two hydrogens, holding on to its neighbours by hydrogen bonds."
 ORIGIN = {
     "maker": "one big one and two small ones, and a bend",
     "today": "a million million changes of partner a second",
@@ -147,7 +148,7 @@ SHOTS = {
     "above": eye([330, 1040, -330], [0, 0, 0], 110),
     "skin": eye([600, -560, -780], [0, -560, 0], 106),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Beads", "cytoplasm": ("Dust", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Suds", "membrane": "Beads", "cytoplasm": ("Cordial", "streams"), "sky": "Nearmoon"}
 FLORA = [
     {"species": "Fuchsia", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Artichoke", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

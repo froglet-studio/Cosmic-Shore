@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Breathe In, Please Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Breathe In, Please
+  Description: It saves going all the way round, which is four hundred miles. It took them eleven years to cut, and when they had finished, ships had got bigger. This one fits. There is as much room on each side as you would leave for a cat. The captain is out on the end of the bridge looking down at the wall, and somebody at the back is holding a mattress. People up on the edge are dropping flowers on it. They can see the washing. Fly down between the rock and the side of the ship, under the little tug in front with the rope, and up the cliff to the bridge where everybody is looking over
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d57c14d88f940da971a512d234b9cbcd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 36bb1b2b35674322215a1737879f8b17, type: 3}
+  Sky: {fileID: 2100000, guid: 8712e35a6bb95adc2b61cc53a8949341, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dac62486d202a8f3c6e0d94e01a5e5c6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4a38a360e78dcb25877b25d01f68865d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 55758200
+    RestlessExitVolume: 55755000
+    FrenzyEnterVolume: 55805600
+    FrenzyExitVolume: 55796000

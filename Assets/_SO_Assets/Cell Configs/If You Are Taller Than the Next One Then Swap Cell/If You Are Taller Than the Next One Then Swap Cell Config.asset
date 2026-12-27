@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If You Are Taller Than the Next One Then Swap Cell Config
+  m_EditorClassIdentifier:
+  CellName: If You Are Taller Than the Next One Then Swap
+  Description: It is the school photograph, and they have all got to stand in order, and nobody is allowed to shout. He has thought of a way. Look at the one next to you. If you are taller than they are then swap. That is the whole rule. Then do it again. Nobody has to know who is the tallest. Nobody has to stand on a chair and look. The very tall boy who was at the wrong end goes all the way along, one place at a time, saying excuse me. The small ones come back the other way much more slowly. It takes a long time, and there are quicker ways, and people who work with computers get cross if you do it like this. But it always works. Go down through the rows and you can see it getting straight. The last row is the photograph. Somebody has got their eyes shut.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fafee34b90e5c5de295f493be18b855a, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ffcee67b68e9a238bd42e0e6b194711, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fd6a5d7611ba54da41af648ec05baf1e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 27699200
+    RestlessExitVolume: 27696000
+    FrenzyEnterVolume: 27746600
+    FrenzyExitVolume: 27737000

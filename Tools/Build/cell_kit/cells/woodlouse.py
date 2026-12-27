@@ -16,7 +16,7 @@ KEY = "woodlouse"
 SEED = 1051
 NAME = "Go Away I Am a Ball"
 DESCRIPTION = "Turn over a stone and there is one of these, and before you have looked at it properly it is round. Eleven plates slide over each other, the head tucks in, the legs fold away, and there is nothing left to get hold of. This one has the core inside and has not quite shut. Fly in at the gap past its face, among the legs, and round under the plates."
-PARTS = {"nucleus": "Cone", "membrane": "Wicker", "cytoplasm": ("Leaf", "clumps"), "sky": "Tissue"}
+PARTS = {"nucleus": "Marchers", "membrane": "Wicker", "cytoplasm": ("Foragers", "clumps"), "sky": "Tissue"}
 ORIGIN = {
     "maker": "a living woodlouse under a living log",
     "today": "a creature that is struck loses what was struck",

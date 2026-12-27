@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Sent Down Some Cats Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Sent Down Some Cats
+  Description: There was a place where everybody was poorly, because of the mosquitoes. So they sprayed all the houses. And then nobody was poorly, but the roofs fell in, because the spray had got the wasps, and it was the wasps that ate the caterpillars that ate the roofs. And the lizards ate the flies, and the cats ate the lizards, and then there were no cats. And then there were rats. So somebody had to ring up the air force. And the air force went over, and it let out some cats, in baskets, with a parachute each. Nobody wrote down how many. They came down very slowly, all looking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5e04c1f61a2d5ee586b4618bbfa369cd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee1e671a8784ca21b0fa21c65d9842c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2656d314f41ccb1dc4b27b8201e4218, type: 3}
+  Sky: {fileID: 2100000, guid: 699c0a50054e82f58daa16c1dd31419b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 399ba3825dc47a2d85ec59803b254d2c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b7f5a05a46232b1faccf534864988392, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 13100
+    FrenzyExit: 12500
+    RestlessEnterVolume: 41017200
+    RestlessExitVolume: 41014000
+    FrenzyEnterVolume: 41065600
+    FrenzyExitVolume: 41056000

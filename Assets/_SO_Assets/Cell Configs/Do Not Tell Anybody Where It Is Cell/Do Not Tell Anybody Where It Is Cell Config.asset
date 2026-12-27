@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Tell Anybody Where It Is Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Tell Anybody Where It Is
+  Description: There used to be a sign. And then there was one that was older, just along a bit, and a man wanted to know how old. So he had a drill, and his drill got stuck. So he asked if he could cut it down to get his drill back. And they said yes. And he counted, and he had a sit down, and he counted again. So there is not a sign now. If you ask they say oh, up there somewhere. It has never been in a hurry. It puts on about one hair in a year. When it was small they were building the pyramids, and it was not told. All of the soft weather went to other trees. It got the wind, and it turned round to see what that was, and it has kept on turning. There is one strip that is alive, and it is about as wide as you are. It is doing all of this for that. Fly in between the ribbons at the bottom, go round with them, the way that they go, up and round the light, and out at the top where it broke, in about the time of the Romans. You have not seen it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20a73a49b6df784adc81515cde496dbd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b1202b8ef0a274f638d5024c5fe94a5a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: af4aa881b1cdb7aa563a157e5bc59640, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 22504200
+    RestlessExitVolume: 22501000
+    FrenzyEnterVolume: 22550600
+    FrenzyExitVolume: 22541000

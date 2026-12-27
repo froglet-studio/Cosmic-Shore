@@ -16,7 +16,7 @@ KEY = "flounder"
 SEED = 1062
 NAME = "Both Eyes on You"
 DESCRIPTION = "There is nothing here but sand and pebbles. The pebbles are breathing. A flounder is lying flat under the core with every spot on its back turned to match the floor, and the only things that give it away are two eyes, both on the same side, and both of them looking up. Fly low over it from nose to tail and watch the edge ripple."
-PARTS = {"nucleus": "Radiolarian", "membrane": "Foam", "cytoplasm": ("Grain", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Coral", "membrane": "Mudflat", "cytoplasm": ("Seabed", "layers"), "sky": "Veil"}
 ORIGIN = {
     "maker": "a living flounder and the sand that it has taken the pattern from",
     "today": "a creature stands out from where it is",
@@ -154,7 +154,7 @@ FLORA = [
     {"species": "SeaPen", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Halimeda", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "TubeWorm", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
-    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 1.0},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Flounder", "Mass"), ("Minnow", "Time"), ("Brittlestar", "Charge"), ("Seahorse", "Space"))]

@@ -12,6 +12,7 @@ KEY = "passiton"
 SEED = 2711
 NAME = "Here, You Had Better Have a Copy of This"
 DESCRIPTION = "Two of them have been lying side by side in the dark, and one has put out a thin arm and pulled the other close. It is not a kiss. It has got a small ring with a message on it, how to live through something that kills people like us, and it is copying it out as it hands it over, and keeping the first one. In a minute they will both know. They need not even be the same kind of person. In a day everybody in the town will know, and somebody in a hospital will be wondering why the medicine has stopped working."
+SUBJECT = "Bacteria sharing a gene by conjugation, a ring of DNA, a plasmid, passed through a thin tube."
 ORIGIN = {
     "maker": "somebody who had already been ill with it",
     "today": "copying it out",
@@ -162,7 +163,7 @@ SHOTS = {
     "arm": eye([-900, 120, -640], [-420, 0, -120], 96),
     "copy": eye([330, -330, -800], [20, -680, 60], 102),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Beads", "cytoplasm": ("Spore", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Post", "membrane": "Beads", "cytoplasm": ("Spore", "clumps"), "sky": "Parting"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

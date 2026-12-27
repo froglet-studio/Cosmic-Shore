@@ -252,13 +252,13 @@ SHOTS = {
     "gates": eye(at(600, 3.5, middle(600, 3.5) + 40), at(760, 4.1, middle(760, 4.1) - 95), 96),
     "below": eye(at(60, 0.4, -980), at(120, 2.0, -500), 98, F[:, 0]),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Filings", "cytoplasm": ("Spore", "streams"), "sky": "Vigil"}
+PARTS = {"nucleus": "Meander", "membrane": "Headoffice", "cytoplasm": ("Spore", "streams"), "sky": "Vigil"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.4},
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.3},
     {"species": "Haircap", "element": "Space", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
-    {"species": "Radiolarian", "element": "Space", "count": 4, "cap": 6, "sites": W.BASKET, "scale": 0.25},
+    {"species": "Radiolarian", "element": "Space", "count": 4, "cap": 6, "sites": W.BASKET, "scale": 0.35},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Wisp", "Charge"), ("Spore", "Mass"), ("Glasscud", "Time"), ("Isopod", "Mass"), ("Wisp", "Space"))]

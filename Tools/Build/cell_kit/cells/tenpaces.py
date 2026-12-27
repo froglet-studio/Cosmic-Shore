@@ -280,7 +280,7 @@ SHOTS = {
     "ship": look(at(-0.98, 60, 260)[0], at(-0.55, -140, 110)[0], 84, at(-0.8, 0)[1]),
     "compass": look(Y * 1000 + X * 260, Y * 0.0, 74, X),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Pawprints", "cytoplasm": ("Leaf", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Armillary", "membrane": "Pawprints", "cytoplasm": ("Endgame", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "AirPlant", "element": "Time", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Ivy", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.35},

@@ -12,6 +12,7 @@ KEY = "thrownup"
 SEED = 2697
 NAME = "One Second Out Since the Dinosaurs"
 DESCRIPTION = "They cool a ball of atoms until it can hardly be bothered to move, and throw it up in the air, about as high as a door. It goes up through a box where it is asked a question, and slows, and stops, and comes back down through the same box and is asked again. If the tuning is right, all of it gives the same answer. That is what a second is now. If somebody had started it when the dinosaurs went it would be out by less than one, and all of the clocks there are are only guessing at this one."
+SUBJECT = "An atomic clock, a fountain of caesium atoms thrown up through a microwave box."
 ORIGIN = {
     "maker": "a ball of atoms, thrown up in the air",
     "today": "the top of it, where it stops",
@@ -155,7 +156,7 @@ SHOTS = {
     "top": eye([330, 960, -560], [0, 200, 0], 108),
     "side": eye([1010, 60, -500], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Stitches", "cytoplasm": ("Dust", "streams"), "sky": "Beacon"}
+PARTS = {"nucleus": "Balloons", "membrane": "Stitches", "cytoplasm": ("Cordial", "streams"), "sky": "Beacon"}
 FLORA = [
     {"species": "Horsetail", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Artichoke", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
