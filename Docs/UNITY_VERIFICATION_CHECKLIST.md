@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, He Is Only Putting Them Back to Look Both Ways, and Then Wait a Few Years (2026-12-27, `claude/forest-cells-116`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{leafblower,vineswing,canopywalk,toadstools,sleepwalker,birdwatchers,yogawood,musicalstumps,treeherding,redcarpet,mrhenderson,saplingschool}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Is Only Putting Them Back: up through the middle of it, round and round with the leaves, once round the light, and out over the fence.
+- [ ] It Always Looks So Easy: along the swings, down fast and up slow, let go at the top, once round the light, and watch out for the.
+- [ ] Do Not Look Down, He Said, So He Did: along the planks, up over the heads of the queue, down between the trunks where he is not looking, and once round the light.
+- [ ] The House Next Door Has Been Got At: up the street, over the bus, between the stalks and under the hats, once round the light, and in through the roof at number eleven.
+- [ ] Whatever You Do, Do Not Wake Him: along the branch, over the hat, under his arms, off the end, and once round the light.
+- [ ] It Is Behind You: in along the telescopes, over the hats, up through the birch, and once round the light with the bird on it.
+- [ ] Now Breathe Out, and Be a Tree: in under the hands, round one leg after another, in and out, and once round the light, and breathe.
+- [ ] There Is One Fewer Than There Was: round with them, over the stumps, faster, under the stork, in front of the fox, and once round the light, and keep one ear open.
+- [ ] Come By, Come By, No, the Other By: up the hill with them, along their backs, over the gate, and once round the light, and do not make any sudden noises.
+- [ ] And Who Did Your Leaves: up the carpet, between the flashes, under the willow and over the hat, and once round the light, and do not forget to thank your roots.
+- [ ] One of These Is Mr Henderson: in behind the oaks and round, one after another, and look for the shoes, and once round the light.
+- [ ] Look Both Ways, and Then Wait a Few Years: along the top of the cars, over the lorry, under the lollipop, down the line of small hats, and once round the light.
+
 ## 🔴 Nine forests, Keep Your Tips Up to You Can Not See Him (2026-12-26, `claude/forest-cells-115`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{chairlift,windfarmwood,poacher,barcodewood,movingnorth,axehandle,dogtree,goatslog,elephanttree}.py`.
