@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Only Does It on Wednesdays Now, The One on the Top Has Not Eaten Since Tuesday, That Is Eight Hundred and Four Rings, He Has Had a Very Big Breakfast, This Train Is Not in Service, You Have to Wait for the Varnish (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Only Does It on Wednesdays Now, The One on the Top Has Not Eaten Since Tuesday, That Is Eight Hundred and Four Rings, He Has Had a Very Big Breakfast, This Train Is Not in Service, You Have to Wait for the Varnish". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Only Does It on Wednesdays Now**: Fly straight at the open tail and over the top of it to see the silver side, then come down past the owl to find the mushroom.
+2. **The One on the Top Has Not Eaten Since Tuesday**: Follow the stair round from the bottom to the top with the dancers on your inside, then drop back past the curtain and the camera.
+3. **That Is Eight Hundred and Four Rings**: Fly down the deck under the velvet roof and out past the duke, then right round the world to where the rings are.
+4. **He Has Had a Very Big Breakfast**: Fly up between the two pans to the pointer at the top, then once round the king and once round the gold.
+5. **This Train Is Not in Service**: Go in at the end of the top carriage past the big grouper and out through the doors with the fish, then on over the rest of them.
+6. **You Have to Wait for the Varnish**: Go in through the hole in the back of the big violin and look up, then fly down the streets under the lines.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Not Waving at You, Nothing Is on Fire, Somebody Has Taken My Slippers, She Had a Coat Made for the Rain, He Comes Up Out of the Floor, He Said They Were Planted (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Not Waving at You, Nothing Is on Fire, Somebody Has Taken My Slippers, She Had a Coat Made for the Rain, He Comes Up Out of the Floor, He Said They Were Planted". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Only Does It on Wednesdays Now, The One on the Top Has Not Eaten Since Tuesday, That Is Eight Hundred and Four Rings, He Has Had a Very Big Breakfast, This Train Is Not in Service, You Have to Wait for the Varnish** (2026-12-25), six cells:
+
+- **He Only Does It on Wednesdays Now**: A golden peacock in a golden tree, with its tail wide open in feathers of blue and gold, an owl in a round cage, a cockerel, and a clock inside a mushroom.
+- **The One on the Top Has Not Eaten Since Tuesday**: A white staircase winding up and up on a turntable with dancers in ostrich feathers on every step, a gold curtain going up behind it, and a camera on a crane.
+- **That Is Eight Hundred and Four Rings**: A duke on a gold ship with a velvet roof throwing a ring into the sea, with a crowd of small boats all round and every ring from the years before lying on the bottom.
+- **He Has Had a Very Big Breakfast**: A king sitting in one side of an enormous pair of scales in a palace yard while people carry gold up a stair to the other side.
+- **This Train Is Not in Service**: Old underground carriages lying on the bottom of the sea with coral growing on their roofs, fish going in and out of the doors, and one more carriage on its way down.
+- **You Have to Wait for the Varnish**: A town where every street has violins hanging over it to dry, with a violin as high as a tower in the square and two people inside it with a lamp.
+
 **It Is Not Waving at You, Nothing Is on Fire, Somebody Has Taken My Slippers, She Had a Coat Made for the Rain, He Comes Up Out of the Floor, He Said They Were Planted** (2026-12-25), six cells:
 
 - **It Is Not Waving at You**: One enormous hand sticking up out of the desert, with people standing underneath it holding up their own, and a foot sticking out on the far side of the world.
