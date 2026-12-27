@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Cannot Stand Up, So It Has Got Hold of Everybody to It Has Gone Round Eleven Times and Has Not Slipped Once (2026-12-27, `claude/forest-cells-147`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{bryonywood,comfreywood,peonywood,goosegrasswood,pasqueflowerwood,ragwortwood,guelderrosewood,arrowheadwood,frogbitwood,holmoakwood,thriftwood,spirographwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Cannot Stand Up, So It Has Got Hold of Everybody: along a spring, round and round inside it, to where it turns and goes the other way, and on up to the light, and let it have hold of you as well.
+- [ ] It Unrolls a Bit Every Morning and There Is Another Bell: in along the row of bells from the biggest to the smallest, round and round to where they have not been born, out through the light, and up, and see how you get on with that knee.
+- [ ] The Ants Say They Did Not Do It but Thank You Anyway: in over the outside frills, and in, and in, between the pink and the pink, round the light, and up out of the top, and take a bow, somebody has to.
+- [ ] It Is Not That It Is Clingy, It Is Just Very Pleased: round and round with it, up through the green wheels and over the light, past the dog, and if you feel something on your wing, it is only pleased, let it come.
+- [ ] It Is Only April, So It Has Come Out in Its Fur: in over the fur, between two petals, and round the gold where it is warm, and out under the ruff, and do your top button up.
+- [ ] They Have All Come in One Jumper and They Are Starving: up behind the lads, over the backs and under the yellow, once round the light, and do not eat anything.
+- [ ] The Big Ones Do the Door, and the Small Ones Do the Work: in past the ones on the door, say good evening, go through to the back and round the light where it is all going on, and tell somebody that it was lovely.
+- [ ] He Has Followed Every One of Them and He Is Back Here: wherever the first one says, and the next, and the next, and when you get back here again, stop, it is here.
+- [ ] It Is a Very Nice Flat but You Can Hear the Ducks: in under it all, round the hanging roots, mind the feet, and go up by the light, where there is the gap, and have a look.
+- [ ] It Asked Them If They Were Sure and They Said They Were: in under the coat, where it is warm, right round the light and out between the ones with nothing on, and see who has moved up.
+- [ ] Somebody Has Knitted Something Nice for the Cliff: in low over the pompoms, the same way as the wind, round the light and down past the black rock, and sit down for a minute, that is what it is for.
+- [ ] It Has Gone Round Eleven Times and Has Not Slipped Once: along the line, in and out and round, do not press too hard, and see if you can come back to just where you started.
+
 ## 🔴 Twelve forests, You Can See Me From There, It Said, So Wave to They Think It Is a Bud and She Has Not Put Them Right (2026-12-27, `claude/forest-cells-146`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{waratahwood,agapanthuswood,birdsnestfernwood,cornmazewood,bromeliadwood,butterwortwood,mulleinwood,woodsorrelwood,herbpariswood,quakinggrasswood,toadflaxwallwood,globeflowerwood}.py`.
