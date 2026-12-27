@@ -78,3 +78,9 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A chain that goes round the core faces the pilot, all of it.** The falling blocks (`stillatthetop`) wound down round the core like a stair, and were a tangle of
   edges. Laid as one ring with every block's flat side to the first view they read at once, and one side orange and the other teal shows where the turn has got to.
 - **Lay a flat picture in front of and below the core.** The drawing toy (`twoknobs`) is a tray under the core, nearer than the middle, so nothing hides the castle.
+- **A bent sheet is drawn with wide bends and nothing in front of it.** The saw (`outoftheshed`) was a small S behind two knees, and read as nothing. With the bends half as
+  wide again as the core and the knees behind it, the blade and its teeth stand clear on both sides.
+- **Stop the sea a little behind the front.** The whale under the hydrofoil (`onitstoes`) was hidden by the surface; with the water left out nearer than z -150, one view holds the boat,
+  the surface edge on, and what is under it.
+- **A pile round the core needs gaps as tall as its layers.** Nine folded cloths (`apileofsocks`) made a wall; seven with a gap between them let the core shine through every one.
+- **A ribbon that goes round the core passes in front of it low down**, and only climbs at the sides and the back (`fivelittledoors`).

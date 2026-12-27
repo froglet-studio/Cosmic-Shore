@@ -7,6 +7,7 @@ doubles that word searches had passed.
 from __future__ import annotations
 
 import collections
+import functools
 import math
 import os
 import re
@@ -100,8 +101,9 @@ def plainly(text):
     return plain.group(2) if plain else ""
 
 
+@functools.lru_cache(maxsize=None)                                         # `near` asks for the same thousands of stories again for every file it is given
 def stems(text):
-    """The telling words of a text, without their endings."""
+    """The telling words of a text, without their endings. A tuple, because the answer is remembered."""
     found = []
     for word in re.findall(r"[a-z]{3,}", text.lower()):
         if word in PLAIN:
@@ -111,7 +113,7 @@ def stems(text):
                 word = word[:-len(end)]
                 break
         found.append(word[:-1] if word.endswith("e") and len(word) > 3 else word)          # artichoke and artichokes, bake and baking
-    return found
+    return tuple(found)
 
 
 def weigh(cell, common, total):
