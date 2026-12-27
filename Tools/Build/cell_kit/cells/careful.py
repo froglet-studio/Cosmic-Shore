@@ -196,7 +196,7 @@ SHOTS = {
     "tea": eye([260, -420, -1110], [110, -660, -580], 84),
     "hand": eye([-900, 260, 520], [0, -60, 0], 106),
 }
-PARTS = {"nucleus": "Bearfishing", "membrane": "Zellige", "cytoplasm": ("Brewup", "even"), "sky": "Galleries"}
+PARTS = {"nucleus": "Bearfishing", "membrane": "Zellige", "cytoplasm": ("Brewup", "even"), "sky": "Notgettingup"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

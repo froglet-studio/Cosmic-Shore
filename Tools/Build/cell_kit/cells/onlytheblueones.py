@@ -162,7 +162,7 @@ SHOTS = {
     "sun": eye([-180, 420, -1080], [-560, 440, 0], 92),
     "above": eye([-300, 1080, -420], [0, 0, 0], 106),
 }
-PARTS = {"nucleus": "Dodgems", "membrane": "Steam", "cytoplasm": ("Highkicks", "layers"), "sky": "Controlroom"}
+PARTS = {"nucleus": "Dodgems", "membrane": "Steam", "cytoplasm": ("Highkicks", "layers"), "sky": "Mostofhim"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

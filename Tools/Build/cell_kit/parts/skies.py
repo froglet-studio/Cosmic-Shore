@@ -575,6 +575,18 @@ SKIES.update({
     "Knockingoff": {**OUT, "_StandKind": 171.0, "_StandCount": 6, "_StandTall": 0.72, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Likeitnoted": {**OUT, "_StandKind": 172.0, "_StandCount": 7, "_StandTall": 0.74, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Nextcounty": {**OUT, "_StandKind": 173.0, "_StandCount": 6, "_StandTall": 0.72, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Pigsmight": {**OUT, "_StandKind": 174.0, "_StandCount": 6, "_StandTall": 0.72, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Mostofhim": {**OUT, "_StandKind": 175.0, "_StandCount": 7, "_StandTall": 0.72, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Notcomingdown": {**OUT, "_StandKind": 176.0, "_StandCount": 7, "_StandTall": 0.78, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Comingdown": {**OUT, "_StandKind": 177.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Upstairsatthefront": {**OUT, "_StandKind": 178.0, "_StandCount": 6, "_StandTall": 0.70, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Timeofitslife": {**OUT, "_StandKind": 179.0, "_StandCount": 7, "_StandTall": 0.76, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Hehasgotone": {**OUT, "_StandKind": 180.0, "_StandCount": 7, "_StandTall": 0.74, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Everythingtheyown": {**OUT, "_StandKind": 181.0, "_StandCount": 6, "_StandTall": 0.70, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Somewhereelse": {**OUT, "_StandKind": 182.0, "_StandCount": 6, "_StandTall": 0.72, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Notgettingup": {**OUT, "_StandKind": 183.0, "_StandCount": 6, "_StandTall": 0.70, "_StandWarm": 0.9, "_StandLamps": 1.0, "_StandFull": 1.0},
 })
 
 

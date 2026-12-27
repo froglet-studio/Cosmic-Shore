@@ -302,7 +302,7 @@ SHOTS = {
     "caravan": eye([-1000, -260, -780], [-420, -420, 0], 94),
     "car": eye([1040, 60, -560], [340, -240, 200], 94),
 }
-PARTS = {"nucleus": "Traffic", "membrane": "Bicycles", "cytoplasm": ("Bolt", "streams"), "sky": "Longgrass"}
+PARTS = {"nucleus": "Traffic", "membrane": "Bicycles", "cytoplasm": ("Bolt", "streams"), "sky": "Everythingtheyown"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
