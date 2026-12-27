@@ -2305,7 +2305,7 @@ namespace CosmicShore.Gameplay
             int hostIndex = TakeHostConfigIndex();
             var index = hostIndex >= 0 ? hostIndex : cellTypeChoiceOptions switch
             {
-                CellTypeChoiceOptions.Random => Random.Range(0, ConfigCount),
+                CellTypeChoiceOptions.Random => RandomListedIndex(),
                 CellTypeChoiceOptions.IntensityWise => IntensityIndex(),
                 CellTypeChoiceOptions.CourseVariantWise => CourseVariantIndex(),
                 CellTypeChoiceOptions.EnvironmentFree => BootIndex(),
