@@ -37,9 +37,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, borders as BD, ribbons as RB, murals as ML, storeys as SO, cutaways as CA, crosssections as XS, outings as OU  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, borders as BD, ribbons as RB, murals as ML, storeys as SO, cutaways as CA, crosssections as XS, insides as IN, outings as OU  # noqa: E402
 
-MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES, **BD.BORDERS, **RB.RIBBONS, **ML.MURALS, **SO.STOREYS, **CA.CUTAWAYS, **XS.CROSSSECTIONS})
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES, **BD.BORDERS, **RB.RIBBONS, **ML.MURALS, **SO.STOREYS, **CA.CUTAWAYS, **XS.CROSSSECTIONS, **IN.INSIDES})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -681,6 +681,18 @@ ABOUT = {
     "Theatre": "a theatre from the side: the stage, the flies, the pit and the stalls",
     "Allthewayup": "the sky from the chimneys to the Moon",
     "Fourseasons": "one tree in each of the four seasons",
+    "Nightwood": "a wood at night, and everybody who has just got up",
+    "Restaurant": "a restaurant: calm upstairs, and what it takes downstairs",
+    "Observatory": "an observatory with its dome open and its wall off",
+    "Museum": "a museum after closing, when the mummy goes for a walk",
+    "Reefwall": "the wall of a reef, with somebody in every hole",
+    "Bodyworks": "somebody standing still, and the staff inside who are not",
+    "Baobab": "a baobab in the dry season, and all who have an arrangement with it",
+    "Contraption": "a machine for boiling one egg",
+    "Symphony": "an orchestra stacked to the roof, and the triangle, counting",
+    "Rainforest": "a rainforest from the river to the sun, every floor let",
+    "Welldeep": "a well with its side off, and the frog at the bottom",
+    "Spacestation": "a space station with its wall off, and the cat adrift",
     "Whaleinside": "a whale, and those who have been swallowed and are managing",
     "Submarinecut": "a submarine with its side off, at tea time",
     "Beehivecut": "a hive with the front off, one queen, one asleep",
@@ -1420,7 +1432,7 @@ QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Br
          "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
-         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, *BD.BORDERS, *RB.RIBBONS, *ML.MURALS, *SO.STOREYS, *CA.CUTAWAYS, *XS.CROSSSECTIONS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, *BD.BORDERS, *RB.RIBBONS, *ML.MURALS, *SO.STOREYS, *CA.CUTAWAYS, *XS.CROSSSECTIONS, *IN.INSIDES, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
 PICTURES = (QUIET & set(MB.MEMBRANES)) - {"Veins", "Knitting", "Crazing", "Stitches", "Woodgrain", "Netting"}    # walls drawn a step lighter; these six cover too much for it
 CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
 

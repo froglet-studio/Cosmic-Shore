@@ -533,6 +533,18 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Theatre | a theatre from the side: the stage, the flies, the pit and the stalls | still | stages, curtains, show flowers |
 | Allthewayup | the sky from the chimneys to the Moon | still | clouds, kites, balloons, the Moon |
 | Fourseasons | one tree in each of the four seasons | still | trees, blossom, snow |
+| Nightwood | a wood at night, and everybody who has just got up | still | woods, owls, mushrooms, burrows |
+| Restaurant | a restaurant: calm upstairs, and what it takes downstairs | still | food, kitchens, bottles |
+| Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
+| Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
+| Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |
+| Bodyworks | somebody standing still, and the staff inside who are not | still | hearts, lungs, blood, bones |
+| Baobab | a baobab in the dry season, and all who have an arrangement with it | still | dry country, elephants, giraffes |
+| Contraption | a machine for boiling one egg | still | clocks, gears, eggs, machines |
+| Symphony | an orchestra stacked to the roof, and the triangle, counting | still | music, instruments, sound |
+| Rainforest | a rainforest from the river to the sun, every floor let | still | jungle, frogs, big cats, vines |
+| Welldeep | a well with its side off, and the frog at the bottom | still | wells, frogs, digging, wishes |
+| Spacestation | a space station with its wall off, and the cat adrift | still | rockets, satellites, orbits |
 
 Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop, Curtainup, Scenery, Cloister, Galleries, Undercroft, Heavysea, Movement, Controlroom, Blueprint, Letter, Library, Starchart) behind a wall drawn in lines: the two tangle and neither reads.
 
@@ -984,7 +996,7 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
   place is on the pole, so turning it carries it along the wall: a train, a caravan, a sea serpent. Six or eight copies close the band, five bands fill the wall,
   each smaller as it stands higher. `LOOPS` gives the seconds of one round; between 120 and 360 reads as walking pace. Draw what travels with a ground line that
   is the same all along, so only the figures seem to move.
-- **A wall can be one tall picture, floor to roof**, as in `parts/murals.py`, `parts/storeys.py`, `parts/cutaways.py` and `parts/crosssections.py`: `tall` lays a drawing 2,000 units high on the ball itself, four to six times round. A
+- **A wall can be one tall picture, floor to roof**, as in `parts/murals.py`, `parts/storeys.py`, `parts/cutaways.py`, `parts/crosssections.py` and `parts/insides.py`: `tall` lays a drawing 2,000 units high on the ball itself, four to six times round. A
   beanstalk, the whole depth of the sea, a gorilla on a tower. It stands still and has one subject, so give it to a cell with open sky (`covered` under 60%).
 - **A thing cut open is the best tall picture**: flats with the front off, a mountain cut in half, a clock tower with one wall gone. Every room or shelf
   is a small scene, so the wall goes on giving from near as well as far. Leave the middle of a net or a web open for whoever lives there, and leave out
