@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, The Poplar Is Not Going to Manage This to Nobody Eats Two (2026-12-27, `claude/forest-cells-125`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{limbowood,cedarguard,fledgling,scrumping,newtonmoon,bongtree,panreeds,swordoak,hopscotchwood,snowgum,swiftstub,bearmadrone}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] The Poplar Is Not Going to Manage This: under the pole after him, backwards if you can, and then right round behind all of them and past the drums, and if you touch it you are out.
+- [ ] He Was Only Doing His Job: in under the flat boughs, one after another, right round the light, and come out in front of him, and put the axe down.
+- [ ] Do Not Pick It Up It Is Busy: round the tree on the boughs, past the nest, and drop off the end of one, and find out what your arms are for.
+- [ ] Every One of Them Had a Bite Out of It: over the wall, under the boughs, right round the light with your jumper full, and listen for the door.
+- [ ] It Has Been Falling Since He Was Twenty-Three: along with the apple, right round the light, and do not try to steer, you are falling, you are just very good at missing.
+- [ ] A Shilling Would Be Fine: in between the trees and right round it, that is the moon, that one, and give the pig a shilling.
+- [ ] He Only Wanted to Say That He Was Sorry: along the tops of the pipes, from the big one down to the small one, right round, and blow.
+- [ ] You Have to Wiggle It: over the line, and under the boughs, and round the light, and just try it, you never know.
+- [ ] You Were on the Line: up over all of the numbers, right round and round the light, and do not put your foot down, and turn round in the air at the top.
+- [ ] It Is Not That Kind of Tree: along under the boughs, on the side where the snow is not, right round the light, and follow one of the stripes.
+- [ ] Is Everybody In: round with them, round and round the light, and when you get over the hole just stop.
+- [ ] Nobody Eats Two: in under his arm, and up the bark where it is coming off, and right round the light, and have one.
+
 ## 🔴 Twelve forests, They Only Came for the Slow One to He Only Leant on It for a Second (2026-12-27, `claude/forest-cells-124`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{lyretrees,oakandlime,longbeard,applearrow,palmgale,skitracks,looroll,monkeychain,cherryhatchet,fallingwell,treelift,walkingstick}.py`.

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Every One of Them Had a Bite Out of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Every One of Them Had a Bite Out of It
+  Description: They have got apples at home. They have got a bowl of them, on the side, and nobody has touched it. These are different, these are over a wall. And you need three. You need one to be a wall, and one to stand on him, and one with a jumper that he does not mind about. And you go up, and it is all green, and it smells of apples and moss, and you can see the house. And there is nobody. And you put them down your front, and they are cold, and they are all lumpy, and you look like somebody's auntie. And a door goes. It is always a door. And nobody says run. You are over the wall and you do not know how, you have left some of your leg on it, and the dog is not even barking, it is saving its breath. And you get right to the end of the lane and you all fall down. And you have a bite of one, and it is horrible. It is like licking a gate. And nobody says so. That was sixty years ago, and he is the man with the stick now, and he counts to ten behind the door before he opens it. Fly over the wall, under the boughs, right round the light with your jumper full, and listen for the door.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ac9758b5b7f5691fd56d35d3e54c45c0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 49587f1ca2851848e9531642ca31103f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 14051200
+    RestlessExitVolume: 14048000
+    FrenzyEnterVolume: 14098600
+    FrenzyExitVolume: 14089000
