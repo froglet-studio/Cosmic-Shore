@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mind Out Below Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mind Out Below
+  Description: He has got three ropes on. He has got one for if that one goes, and one for if they both do. And he goes up in his spikes and he sits in the top of it, and it moves about, and he says good morning to it. He does. You are cutting up somebody who has been there since before there was a town. He can tell you all about it, he has looked at the inside, there was a bad winter, there, and there is a bit of a fence in it. And he shouts. And everybody underneath says yes. And it goes, and it is just a small noise, it is a creak and then it is a sort of a breath, and the whole tree jumps up because it is lighter. And down it goes on the rope. And there is the machine. The machine does not think about it at all. It eats a branch as long as a bus and it says yum, and it goes past you all as bits, and it smells of Christmas. There is a blackbird on the fence who had a nest in the third one along, and he waited. He looked in it. He is going to do that one in August. Fly out with the chips, round the light, and up past the man on the rope, and wave, but he has not got a hand.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 38b00297b316b6c49581d83fba83b0ca, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7a7e724b6beab95bbac876f1960fcfe0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 16368200
+    RestlessExitVolume: 16365000
+    FrenzyEnterVolume: 16415600
+    FrenzyExitVolume: 16406000

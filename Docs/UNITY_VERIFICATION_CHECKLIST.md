@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Has Eaten Everything It Can Reach to I Do Not Think That Is What They Meant (2026-12-27, `claude/forest-cells-126`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{barometz,frankincense,paperbark,pillowfight,arborist,treecinema,bushboots,babybush,elmrow,neemtree,scoutcamp,forestbath}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Has Eaten Everything It Can Reach: round the light with a mouthful of something, and stop at each one, they will hear you coming.
+- [ ] It Was the One That Nobody Could Think of a Use For: in at the bottom, by the pot, and get in the smoke, and go up with it, right round and round the light, and breathe in.
+- [ ] Do You Want the Rest of This: along it, right round the light, and read it as you go, and see if they ever say.
+- [ ] He Started It: round in the feathers, right round the light, and then get in, and turn over, and breathe very loudly.
+- [ ] Mind Out Below: out with the chips, round the light, and up past the man on the rope, and wave, but he has not got a hand.
+- [ ] Do Not Go in There: down the light, over the rows, right round the back where it is dark, and sit down, we can not see.
+- [ ] That One Was Over There Before: slowly round, in between them, and round the back of the light, and if one of them says what is the password then you say, I am a bird.
+- [ ] Ask Your Father: in under the branches, and right round, and count them, and do not wake that one up.
+- [ ] They Were Just Always There: round between them, and look up, and then go over the stumps, and leave a space.
+- [ ] You Have to Chew the End First: under the boughs, right round the light, in the shade, and say mm to everybody.
+- [ ] Do Not Pull That End: along the rope, right round the light, through the loops, and if Kenneth says anything, tell him tea is at six.
+- [ ] I Do Not Think That Is What They Meant: round with the bubbles, past his toes, right round the light, and if you see his towel, leave it where it is.
+
 ## 🔴 Twelve forests, The Poplar Is Not Going to Manage This to Nobody Eats Two (2026-12-27, `claude/forest-cells-125`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{limbowood,cedarguard,fledgling,scrumping,newtonmoon,bongtree,panreeds,swordoak,hopscotchwood,snowgum,swiftstub,bearmadrone}.py`.
