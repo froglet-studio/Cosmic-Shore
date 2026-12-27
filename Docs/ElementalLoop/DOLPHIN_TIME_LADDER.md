@@ -152,3 +152,31 @@ confirm.
 Blast Run I1 at Medium (Yash, 2026-11-15, with the AI toggle) was 21 of 26 gates when it won, a pace near 145 s. If a
 first-time pilot cannot beat Medium at I1, the intro rung's rival pace (`aiNoseFollowByIntensity` I1, Yash's time
 bands) is the next thing to move. Garrett's playtest above stands, with I3 now the rung to judge as "challenging".
+
+## The I3 rung landed (2026-12-27)
+
+Yash asked for the ladder to be finished, so the held I3 change was brought in on `Ys-work` (the original commit, reverted
+on 2026-11-17 as `02318b3098`, applied again on today's code; the patch file named above was on a cloud disk and is not
+needed). What it is: I3's field takes the step between I2 and the gauntlet (bore 22 to 18 u, 7 to 9 cells deep, fill 50 to
+60 %, caps 3000 to 3800 prisms, 190 to 240 a station, 370 to 460 colliders) and I3 carves a hairpin every second corner up
+to 150 deg. I3's long legs stay. A mode that turns the gauntlet off (Scarab Rally) keeps the I3 field of before: a sixth
+row of the tables. I1, I2 and I4 are untouched. Nothing about the Dolphin changed.
+
+**Re-checked against today's code, matched.** The offline simulator (`switchback_sim_harness/run.sh eval i=1,2,3,4
+level=2,4 nseeds=12`), run twice within five minutes on this machine: once on the branch, once on the same harness over
+`HEAD`'s copies of the course files (`git archive HEAD`). Same 12 course seeds, same simulator. Model seconds: the
+simulator still flies the 347 u/s Dolphin, so these compare two courses and are not lap times.
+
+| Rung | Medium before | Medium after | Legendary before | Legendary after |
+|---|---|---|---|---|
+| I1 | 82.9 | 82.9 | 60.4 | 60.4 |
+| I2 | 119.2 | 119.2 | 102.5 | 102.5 |
+| I3 | 116.5 (0.98x of I2) | **126.1 (1.06x)** | 99.8 (0.97x) | **109.8 (1.07x)** |
+| I4 | 160.7 | 160.7 | 141.8 | 141.8 |
+
+I1, I2 and I4 are identical to the digit, so nothing but I3 moved. Before, I3 was FASTER than I2 for both AIs; after, it
+sits between I2 and the gauntlet. All 96 races finish in both runs; Medium's misses at I3 go from 9 to 4. The step is
+smaller than the 1.16-1.21x measured in the real game on 2026-11-17: since then the rings after a hairpin face the sling
+(2026-12-01), and the model has always read the real game low. `run.sh tests`: 157 passed, 0 failed (it includes the two
+tests this change edits). The Amoebius player build compiles the game's scripts with the change (0 errors). Not run in
+the Unity editor.
