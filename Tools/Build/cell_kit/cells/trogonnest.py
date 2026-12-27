@@ -17,7 +17,7 @@ SEED = 1540
 NAME = "The Neighbours Are Already Furious"
 DESCRIPTION = "She wants somewhere nobody'd come. And there's a wasps' nest up in the tree, it's a good big one, it's grey, it's all in layers like a cabbage, and there's about two thousand of them in there and they're all in a temper. That'll do. So she flies at it, and she takes a bite out of the wall, and she goes away with it. And he has a go. They do that for a week, in turns, first thing in the morning when it's cold and nobody in there can get their legs going. He's green, and he's got a red front, and he's got a wasp in his beak as well, he has those for his lunch. And they've made a room. It's round, it's papered, it's right in the middle. There's two eggs in it. Nothing's going to come up here for those. You'd have to be out of your mind."
 SUBJECT = "A trogon digging its nest hole in a live wasps' nest."
-PARTS = {"nucleus": "Pollen", "membrane": "Fronds", "cytoplasm": ("Bee", "even"), "sky": "Shafts"}
+PARTS = {"nucleus": "Pollen", "membrane": "Fronds", "cytoplasm": ("Bee", "even"), "sky": "Skeps"}
 ORIGIN = {
     "maker": "living trogons, and wasps to live with",
     "today": "somebody who wants to be left alone",
