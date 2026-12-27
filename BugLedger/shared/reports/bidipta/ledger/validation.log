@@ -40,3 +40,15 @@
 2026-12-27T13:27:05.368Z PlayMode session ended (914s play run, exiting play mode): 0 fix(es) waiting; counted: none
 2026-12-27T13:27:21.105Z E-5bf1bf500c: fix 395ae59d6 taken (EditMode); needs 2 clean run(s)
 2026-12-27T13:27:21.344Z E-cdf0c783c1: fix 95abeed5f taken (PlayMode); needs 2 clean run(s)
+2026-12-27T18:01:40.696Z EditMode session ended (292min editor span, script reload): 2 fix(es) waiting; counted: E-5bf1bf500c 1/2; fired: E-ae8d2e4fa2 E-33876f4909
+2026-12-27T18:03:18.860Z editor load: play=False capture=True minPlay=15s issues=18
+2026-12-27T18:46:01.928Z EditMode session ended (44min editor span, script reload): 2 fix(es) waiting; counted: E-5bf1bf500c 2/2; fired: E-ae8d2e4fa2
+2026-12-27T18:46:55.467Z editor load: play=False capture=True minPlay=15s issues=17
+2026-12-27T18:47:51.622Z E-cbee731a01: fix 629dfe289 taken (PlayMode); needs 2 clean run(s)
+2026-12-27T18:47:51.740Z E-d8dcb12dd5: fix 629dfe289 taken (PlayMode); needs 2 clean run(s)
+2026-12-27T18:59:37.972Z editor load: play=False capture=True minPlay=15s issues=17
+2026-12-27T21:32:39.792Z EditMode session ended (153min editor span, script reload): 3 fix(es) waiting; counted: none; fired: E-ae8d2e4fa2
+2026-12-27T21:33:41.964Z editor load: play=False capture=True minPlay=15s issues=17
+2026-12-27T22:25:06.003Z EditMode session ended (52min editor span, script reload): 3 fix(es) waiting; counted: none; fired: E-ae8d2e4fa2
+2026-12-27T22:25:48.757Z editor load: play=False capture=True minPlay=15s issues=17
+2026-12-27T23:04:51.252Z PlayMode session ended (2056s play run, exiting play mode): 3 fix(es) waiting; counted: E-cbee731a01 1/2 E-cdf0c783c1 1/2 E-d8dcb12dd5 1/2; fired: E-fdf6dcdfc7 E-afa8c57ab8 E-fda866d511 E-e5ff2abb8c E-e6054bc064 E-f82689216b

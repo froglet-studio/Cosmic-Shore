@@ -1,10 +1,10 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-26 16:08:33",
+    "timestamp": "2026-12-28 04:10:12",
     "label": "",
-    "secondsSinceSceneLoad": 0.8153048157691956,
-    "floraObjectsInScene": 0,
-    "faunaObjectsInScene": 0,
+    "secondsSinceSceneLoad": 494.7926330566406,
+    "floraObjectsInScene": 21,
+    "faunaObjectsInScene": 14,
     "cells": [
         {
             "id": 0,
@@ -14,13 +14,13 @@
             "configChoice": "EnvironmentFree",
             "isSatellite": false,
             "satelliteEcologyEnabled": false,
-            "postInitialized": false,
+            "postInitialized": true,
             "postInitDeferred": false,
-            "activeSpawner": "",
+            "activeSpawner": "RandomLifeSpawner",
             "phase": "Calm",
-            "liveVolume": 1557958.375,
-            "liveEnvironmentVolume": 1545613.375,
-            "livePrismCount": 3004,
+            "liveVolume": 1381082.5,
+            "liveEnvironmentVolume": 1362386.75,
+            "livePrismCount": 17684,
             "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
@@ -37,47 +37,47 @@
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 0,
-            "faunaLiveTotal": 0,
+            "floraLiveTotal": 21,
+            "faunaLiveTotal": 14,
             "flora": [
                 {
                     "config": "Garland Arbor Flora Config Data",
                     "prefab": "ArborFlora",
-                    "live": 0,
+                    "live": 5,
                     "initialBatch": 3,
                     "seedFloor": 3,
                     "cap": 5,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0
                 },
                 {
                     "config": "Garland Tendril Flora Config Data",
                     "prefab": "TendrilFlora",
-                    "live": 0,
+                    "live": 6,
                     "initialBatch": 4,
                     "seedFloor": 4,
                     "cap": 6,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0
                 },
                 {
                     "config": "Garland Lantern Flora Config Data",
                     "prefab": "LanternFlora",
-                    "live": 0,
+                    "live": 7,
                     "initialBatch": 4,
                     "seedFloor": 4,
                     "cap": 7,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0
                 },
                 {
                     "config": "Garland Spire Flora Config Data",
                     "prefab": "SpireFlora",
-                    "live": 0,
+                    "live": 3,
                     "initialBatch": 2,
                     "seedFloor": 2,
                     "cap": 3,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0
                 }
             ],
@@ -85,20 +85,20 @@
                 {
                     "config": "Garland Brittlestar Fauna Config Data",
                     "prefab": "MassBrittlestarFauna",
-                    "live": 0,
+                    "live": 6,
                     "initialBatch": 3,
                     "cap": 6,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 },
                 {
                     "config": "Garland QuadFish Fauna Config Data",
                     "prefab": "QuadFish",
-                    "live": 0,
+                    "live": 8,
                     "initialBatch": 4,
                     "cap": 8,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 },
@@ -115,7 +115,5 @@
             ]
         }
     ],
-    "notes": [
-        "Cell 0: bootstrap has not run - no crystal has registered with this cell yet."
-    ]
+    "notes": []
 }
