@@ -18206,6 +18206,21 @@ And ten more, from a pine marten asleep on a car engine to a hare sitting out th
 
 They ask for the inside of a car bonnet, a stable yard, a road in India, a road under water, a ski slope, a pipe under a motorway, an underground train, a farm's front door, a wood at night, and a hill in the snow.
 
+And ten more, from a walrus asleep on a submarine to a hippo looking in shop windows:
+
+- **Permission to Come Aboard Was Not Asked For**: a walrus asleep over the top of a submarine, with the core for its tower, and long tusks hanging down one side.
+- **They Clock On at Ten and They Do Not Stop for Lunch**: three tall thin ducks standing bolt upright round the core, between rows of vines.
+- **It Has Got an Appointment with Itself**: a big bird on a window ledge with its huge bill right across the top of the core, and somebody inside at a desk.
+- **It Can See That You Have Got a Pear**: a cassowary at the patio doors with the core in its feathers, its head turned to the side, and a bowl of fruit on the table.
+- **It Has Rung Twice, They Must Be Out**: an alligator standing up on its back legs with one hand on the core, which is the doorbell.
+- **It Has Not Even Got Its Feet Wet**: a husky sitting up in a bath with its nose in the air and its mouth open, and a person at each side.
+- **Do Not Bring It in the House, It Will Thaw**: an iguana on its back over the top of the core with its legs in the air, and a woman underneath with a blanket.
+- **They Have Asked It Nicely and It Has Zipped It Up**: a kangaroo sitting in a tent with its ears out of the top, the core on its lap, and two people outside with a kettle.
+- **Somebody Said Good Morning to It**: an armadillo in the air over the core with all four legs out, a man on one side and a dog on the other.
+- **It Was Only Looking and It Has Not Touched Anything**: a hippo coming straight at you down a street, with the core between its front legs and shops on both sides.
+
+They ask for the deck of a submarine, a vineyard, an office block, a kitchen in Queensland, a front door in Florida, a bathroom, a front garden on a cold morning, a camp site in the rain, a path in Texas, and a high street at night.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

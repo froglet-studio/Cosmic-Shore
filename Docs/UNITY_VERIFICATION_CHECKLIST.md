@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Permission to Come Aboard Was Not Asked For, They Clock On at Ten and They Do Not Stop for Lunch, It Has Got an Appointment with Itself, It Can See That You Have Got a Pear, It Has Rung Twice, They Must Be Out, It Has Not Even Got Its Feet Wet, Do Not Bring It in the House, It Will Thaw, They Have Asked It Nicely and It Has Zipped It Up, Somebody Said Good Morning to It, It Was Only Looking and It Has Not Touched Anything (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Permission to Come Aboard Was Not Asked For**: does it read as a walrus, and do you see that it is on a submarine?
+2. **They Clock On at Ten and They Do Not Stop for Lunch**: do they read as ducks that stand up, and do you see the vines?
+3. **It Has Got an Appointment with Itself**: does it read as a hornbill, and do you see that it is at a window?
+4. **It Can See That You Have Got a Pear**: does it read as a cassowary, and do you see that it is looking in through the doors?
+5. **It Has Rung Twice, They Must Be Out**: does it read as an alligator, and do you see that it is ringing a doorbell?
+6. **It Has Not Even Got Its Feet Wet**: does it read as a husky howling, and do you see that it is in a bath?
+7. **Do Not Bring It in the House, It Will Thaw**: does it read as an iguana, and do you see that it is on its back?
+8. **They Have Asked It Nicely and It Has Zipped It Up**: does it read as a kangaroo, and do you see that it is in a tent?
+9. **Somebody Said Good Morning to It**: does it read as an armadillo, and do you see that it is up in the air?
+10. **It Was Only Looking and It Has Not Touched Anything**: does it read as a hippo, and do you see the shops?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Had the One That Does the Windows, It Will Just Feel a Bit Numb Down the One Side, They Will Get Off When It Is Uphill, It Is Not Getting In That, It Looks Wet, Nobody Has Liked to Ask It for Its Pass, One of Them Is Good at Digging, It Changes at the Next One for the Buns, It Says It Is for the People Before, It Has Put on Nine Grams and It Is Furious, It Will Go When It Is Finished (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
