@@ -89,10 +89,10 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Railway | three round railways, a train on each | trains, roads, belts, pipes |
 | Balloons | hot air balloons, all let go at once | parties, fairs, things that float |
 | Pomegranate | a pomegranate torn open on its seeds | fruit, pods, cones, vegetables |
-| Masks | six faces in six moods | people, jokes, being looked at |
-| Clutch | speckled eggs, points inward | birds, mothers, anything about to hatch |
-| Moon | a small moon's crater rims, open between | night animals, howling, space |
-| Coral | staghorn coral forking outward | reefs, sea slugs, octopuses |
+| Masks | carnival masks, cut through at the eyes and mouth: laughing, weeping, beaked, a cat, the sun | people, jokes, being looked at |
+| Clutch | eggs on the day they hatch, some with a chick looking out | birds, mothers, anything about to hatch |
+| Moon | the month: eight moons from new to full round a full one | night animals, howling, space |
+| Coral | staghorn coral, thick branches forking to blunt tips | reefs, sea slugs, octopuses |
 | Bones | long bones crossed, a spine wound round them | dinosaurs, vultures, X-rays |
 | Web | orb webs across a frame of twigs | spiders |
 | Scallops | ribbed shells like a grotto's roof | crabs, shells, the sea bed |
@@ -182,6 +182,22 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Campfires | campfires, a pot over some of them | camps, watches kept at night |
 | Pianos | grand pianos, lids up | concerts, practising |
 | Pennyfarthings | penny-farthings | bicycles, one big wheel |
+| Derby | a horse race, riders up | horses, racing |
+| Velodrome | cyclists on a banked track | bicycles, laps |
+| Skaters | skaters round a fire, both ways | ice, rinks |
+| Maypole | a maypole and the eight who are dancing it | spring, ribbons, dances |
+| Hive | a straw hive with its bees out | bees, honey, flowers |
+| Sharks | a small boat and what is going round it | sharks, being alone at sea |
+| Koipond | a lotus with koi going round under it | ponds, Japan |
+| Sushibelt | a cook, and the plates going round | kitchens, restaurants, dinners |
+| Toytrain | a fir tree and the train under it | Christmas, toys |
+| Broomsticks | witches, cats and bats round the new moon | moons, magic, bats |
+| Sleigh | a sleigh and its reindeer over a village | snow, winter nights |
+| Vultures | vultures over a cactus and a skull | deserts, bones |
+| Biplanes | biplanes round an airship | flying machines, balloons |
+| Butterflybush | a bush in flower, and its butterflies | gardens, flowers, moths |
+| Swifts | swifts round a church tower | towers, bells, summer |
+| Hareandtortoise | hares lapping tortoises | hares, anything slow, races |
 
 **Where the middle is open, the nucleus is half the cell.** `cell_parts.py covered <key>` prints how much of the nucleus
 the cell's own prisms hide. Under 40% it is seen from everywhere: choose it with care and take a rare one. Over 65% only
@@ -200,7 +216,7 @@ its ribs, or as many small copies standing out from the middle.
 Broad smooth bodies do not work: a ring of breaking waves (tried for `parts/belongings.py`) was a heap of domes from every side. Water reads by its
 drops, as in Splash. A bridge needs thick piers and a wide deck, or its arches look like the spokes of a wheel.
 
-**Thirty of them move**: Swings to Moire above, Lamp, Waterwheel, Flotilla, Railway, Jellies, Flutter, Marchers, Clocks, Atom, Traffic, Satellites, Carousel, and Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
+**Forty-six of them move**: Derby to Hareandtortoise and Swings to Moire above, Lamp, Waterwheel, Flotilla, Railway, Jellies, Flutter, Marchers, Clocks, Atom, Traffic, Satellites, Carousel, and Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
 balls roll) and Peel (the inner ribbon winds). In `parts/working.py` (`WORKING`) and `parts/nuclei.py` such a nucleus is in `MOVING`: its function returns the still body
 and its parts, each with what it hangs from, an axis through the centre and a rate. `NucleusMotion` turns them from the clock, so
 wheels in mesh stay in mesh. Every part turns about the centre and stays inside the ball, so the control zone never changes.
@@ -802,6 +818,11 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 - **Motion is a wave that crosses the wall**, not each piece shaking by itself: near pieces lean nearly alike.
 - **A material colour is stored as the eye sees it.** Convert it to linear before giving it to the kit's renderer.
 
+- **Put one thing in the middle and send its company round it.** Bees and a hive, swifts and a church tower, vultures and a cactus: `parts/processions.py`
+  draws one figure, and `troop` stands a row of them on a circle, facing the way they go, tipped and banked, as one moving part. Two or three rows at
+  different speeds and leans fill the ball; a single flat row leaves it a disc. 2026-12-27.
+- **Look at the whole set side by side now and then.** All 158 nuclei on four sheets took a minute, and four of the early ones (Masks, Moon, Clutch, Coral) stood out as
+  tangles of lines. Drawn again as solid things (`parts/redrawn.py`), they changed 170 cells without touching one of them. 2026-12-27.
 - **Never leave a default on.** 237 landscapes came in with Peel at the middle and one of a few walls and skies, and 87 of those cells wore the same three
   parts as another cell. Dressing them was one table of 237 lines (cell, sky, wall, motes, nucleus), written country first, checked by script, and applied in one go. 2026-12-27.
 - **Things people put up read as fast as trees do.** Bridges, castles, chimneys, a viaduct: the outline has to be told apart at a hundred pixels, so give each
