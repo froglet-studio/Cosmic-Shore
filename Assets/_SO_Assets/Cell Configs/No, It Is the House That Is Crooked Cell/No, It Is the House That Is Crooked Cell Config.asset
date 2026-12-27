@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: No, It Is the House That Is Crooked Cell Config
+  m_EditorClassIdentifier:
+  CellName: No, It Is the House That Is Crooked
+  Description: It is true, this one. Somebody went round and measured them. In Australia they lean to the north and in California they lean to the south, and if you plant one in the middle of the middle it stands up perfectly straight and looks worried. And nobody can find out what it is that they are after. And so there is a man, he has got a hat and a spirit level, and he has come here to put it right. And he has got a rope on one. And he has got it straight. And he has had his sandwiches, and he turns round. And it has gone again. And he says, right. And he does all of the others while he is at it, there are sixteen, and by the time that he is at the end the first one is back over. And he goes home. He puts the level on the kitchen table. And it is out. And he puts it on the shelf, and the shelf is out. And he stands there, and he puts his head on one side, only a very little bit, and it is lovely. Everything is dead straight. And he has been like that ever since. Fly up along the lean of them, in over the top where they nearly touch, right round the light, and put your head on one side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f27c79740c2421a72326009895b25256, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f318415132e4992292f53e214c10ac28, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 13600
+    FrenzyExit: 13000
+    RestlessEnterVolume: 14519200
+    RestlessExitVolume: 14516000
+    FrenzyEnterVolume: 14566600
+    FrenzyExitVolume: 14557000

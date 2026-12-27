@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Thought That You Said a Beech Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Thought That You Said a Beech
+  Description: There was a misunderstanding. He had thought that it was going to be more of a family thing. And here he is, and it is up, it is coming up behind him like a hill that has changed its mind, it is green, and it has got a light in it. And somebody says, now. And he says, now what. And everybody stands up. And, oh. Oh. It is going downhill and the hill is coming with you. And the monkey puzzle has done it before, he has got one hand in the wall, he is not even looking. And the pine is on her toes, right at the very end. And there is one who has gone over, you can see his feet. And the beech has got his arms out and his mouth open and there is a fish in it. And he has not fallen off. And he has not fallen off. And it is a plank, he knows that it is a plank, he has been trying not to think who. And it says, very low, bend your knees. And there is a limpet, he has been on the same rock for eleven years, and he would like everybody to know that he is on the wrong rock. Fly in under the curl, all the way along the green, right round the light, and bend your knees, and do not look behind you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3213cb67325897ff42168a229ba02e6d, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bad5ad50319a16f9a17274dc579ab245, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8b21cca3a8b290a97024aa227c19861c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 6026200
+    RestlessExitVolume: 6023000
+    FrenzyEnterVolume: 6074600
+    FrenzyExitVolume: 6065000

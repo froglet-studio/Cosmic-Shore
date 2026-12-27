@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Your Turn, It Is Behind You Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Your Turn, It Is Behind You
+  Description: It is a game for two. It says it on the box, there is a picture, there are two children with nice hair. And six of them have turned up. And one of them hits it. And it goes off round there, and it is gone. And it is quiet, and you wait, and there is a sort of a whistle, and it comes round from the other side and it has got faster. That is the thing with it. You can hit it as hard as you like and all that you have done is, you have sent it to yourself. And one of them has worked that out. He is lying down. And the string goes up and up, and it is getting shorter, and it is going quicker, and they are all going, mine, mine, leave it, mine. And then it stops. It goes tock. And it is at the top. And they all look at it. And nobody knows who has won, nobody ever has, you hit it back the other way and it all comes undone. And it has been a summer. It has been a whole summer of that. And there is a pigeon who had a nice place up there. Fly in along the string, and round, and round, and up, right round the light, and duck.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 256565b3a3f236417c52530d5ae1091a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9f2369a00b4a930e4a6e0165a8212974, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5ea525afa21c63d64838584bb9675dc0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 61aed2e79ea7bd908ce7c188b1e9eb6c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 7527200
+    RestlessExitVolume: 7524000
+    FrenzyEnterVolume: 7574600
+    FrenzyExitVolume: 7565000

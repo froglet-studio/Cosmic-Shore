@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Nothing Coming Out of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Nothing Coming Out of It
+  Description: Is it on. It is on. Are you sure. I am looking at the tap. Well, there is nothing coming out of it. And he gives it a bit of a shake. And he has a look at it from the side. And then he does the thing, everybody does it, nobody has ever not done it, he holds it up to his eye and has a good look down the end. And round the other side of the garden there is a poplar. He is a good lad. He said, where do you want me, and they said, oh, anywhere, just stand anywhere. And he is standing there, he is very proud, he has got both feet on it. And he can hear them all shouting, and he thinks, I hope that they find it. And it is getting fat, that hose, it has got a sort of a bulge, it has come undone at one of the joins and it is going up like a whale. And there is a worm who has never had such a day in his life. And in a minute somebody is going to say to that poplar, could you just move over a bit. Fly round it with the water, eleven times, right round the light, and come out at the end, all at once, in his face.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4bcf7cb537a8f60d5014e9c5636163c2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6d511a710772b5d7c85b34538731b283, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 10162200
+    RestlessExitVolume: 10159000
+    FrenzyEnterVolume: 10210600
+    FrenzyExitVolume: 10201000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Am Not Whatever It Is That You Think That I Am Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Am Not Whatever It Is That You Think That I Am
+  Description: It is a tree. It would like to get that in first. It has got eleven arms, not eight, you can count them, it does not mind. And they go out along the ground and up, all the way round, and nobody knows who told it to do that. People come from miles off to have a look, and there is a fence and a sign, and there is a man who says that it was the wind. And another man says that it was not. And it has been there for two hundred and fifty years looking at the sea, from the top of the cliff, and it is a spruce, thank you. And every so often there is a bit of a splash. And a small voice says, Mum. And it says, no. And it says, no, dear, I am a spruce. And there is a long wait, and the voice says, but you have got the arms. And it has, it can not say that it has not. And it goes on for an hour. And it is getting dark, and it is cold, and there is a wind coming up. And it says, oh, go on then. Just until she comes. Fly down between the arms, in under the light where they all begin, up the inside and out, and do not splash.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f64383545a83f2cb2ec2895c9f2eb93a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e1a3ad8e05097c4adbe84f5b8c237bef, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e60914a9c24fd61f737ce13c2db997fc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 15100
+    FrenzyExit: 14500
+    RestlessEnterVolume: 15091200
+    RestlessExitVolume: 15088000
+    FrenzyEnterVolume: 15138600
+    FrenzyExitVolume: 15129000

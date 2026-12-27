@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Going to Rain, Is It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Going to Rain, Is It
+  Description: You will want to take one. You take one and it will not rain, that is how it works, and if you leave it in the stand it will come down like a bath. And so somebody has got to take one. And they have been in that stand since the house was built, they are ever so old, there is one that belonged to an uncle. And they have never been opened. They do not talk about it. They stand up very straight in the hall with their elastic on, all rolled up, and they are green, and people come in and go out. And in Italy they plant them down both sides of the road. And it does not rain there at all. And one day there was a man in a hurry, and he had on a new hat, and he took hold of one round the middle and he undid the elastic, and he went, whoomph. And it was ever so big. It went right across the road. There were birds in it, they were very surprised. And it is all pale inside, like an ear. And the ones in the stand all heard it. And not one of them has said anything, but they have moved a bit nearer to the door. Fly down into the stand between them, right round the light, and out under the open one, and see what you can hear.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5104cf691b6eb36b34dbdec9b9abbb66, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c40b020b07ab73b101dad7c7e7b0aa33, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 15249200
+    RestlessExitVolume: 15246000
+    FrenzyEnterVolume: 15296600
+    FrenzyExitVolume: 15287000
