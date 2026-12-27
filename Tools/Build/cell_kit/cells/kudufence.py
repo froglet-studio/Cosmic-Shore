@@ -17,7 +17,7 @@ SEED = 1535
 NAME = "There Was a Gate, As It Happens"
 DESCRIPTION = "There's a fence round the lucerne that's eight feet high. They'd put it up specially. They'd asked in the shop what would keep a kudu out, and the man had looked at them for a while, and sold them that one. And it comes down in the evening and it stands at the bottom of it, and looks up. It doesn't take a run. It isn't going to make a thing of it. It weighs as much as three people and a piano stool, and it folds its front legs up under its chin, and it lays its horns down along its back so they won't catch, and it's on the other side, eating. It's got white stripes, as if somebody'd let the paint run. And they've come out with a torch, and they've counted, and there's nine. There were only eight on the outside."
 SUBJECT = "A kudu antelope jumping a high fence."
-PARTS = {"nucleus": "Safarijeep", "membrane": "Geese", "cytoplasm": ("Rightofway", "even"), "sky": "Giraffes"}
+PARTS = {"nucleus": "Safarijeep", "membrane": "Vikinghall", "cytoplasm": ("Rightofway", "even"), "sky": "Giraffes"}
 ORIGIN = {
     "maker": "living kudu, and a field of something green",
     "today": "somebody who's been told it can't be done",

@@ -17,7 +17,7 @@ SEED = 1616
 NAME = "It Has Got to Second"
 DESCRIPTION = "It's the bottom of the eighth, it's four all, there's forty thousand people. There's a man on the mound with his leg up. And there's a noise goes round, and it isn't for him. It's a squirrel. It's come out of the seats with its tail up, and it's gone past first. It's not looking at anybody. Well, they've stopped. There's a man come out with a bucket, there's a man with a towel, and they're running along behind it with their arms out like they're trying to hug it. It goes left. They both go right. It goes straight between the umpire's feet. It's at second, and they're cheering, there's people standing up that didn't stand up for the anthem. The man on the radio's doing it properly, he says, he's rounding third, he's got a real chance here. And it's home! It went over home plate and it went up the net and it sat on the top and it had a look at them all. It's the only one anybody can remember. It finished five four, in the end, to somebody."
 SUBJECT = "A living squirrel running round a baseball field during a game, chased by ground staff."
-PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Flatout", "even"), "sky": "Edge"}
+PARTS = {"nucleus": "Windings", "membrane": "Vikinghall", "cytoplasm": ("Flatout", "even"), "sky": "Edge"}
 ORIGIN = {
     "maker": "a living squirrel, and forty thousand people",
     "today": "a man with a bucket",

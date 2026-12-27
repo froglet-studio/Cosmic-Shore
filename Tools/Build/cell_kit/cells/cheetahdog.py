@@ -17,7 +17,7 @@ SEED = 1589
 NAME = "The Dog Says It Is All Right"
 DESCRIPTION = "It can do seventy miles an hour and it's frightened of a bucket. They're all like that, cheetahs, they're a bundle of nerves. They've got to be, everything out there's bigger than they are, they spend their whole life about to run away. And you put one in a zoo and there's a lorry goes past, and there's a man with a balloon. So they get it a dog. They get them both at eight weeks old and they put them in together, and they fall over each other, and that's that. It goes everywhere with it. And when there's a noise the cheetah looks at the dog. The dog's wagging. It's a lorry, it's brilliant, it might have sausages in. And so it's all right then. It lies down. It puts its chin on the dog's back. It's the fastest thing there is on legs and it's got somebody. They have their dinner separately, mind. The dog eats both."
 SUBJECT = "Cheetah raised with a labrador companion dog in San Diego zoo, emotional support dog for a nervous cheetah."
-PARTS = {"nucleus": "Linked", "membrane": "Fronds", "cytoplasm": ("Paw", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Linked", "membrane": "Racecourse", "cytoplasm": ("Paw", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "a living cheetah, and its dog",
     "today": "somebody who's frightened of a bucket",

@@ -746,6 +746,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Witchhouse | a witch's crooked house, supper on | still | owls, cats, spiders, moons, dark woods |
 | Weddingday | a wedding with a cake eleven storeys tall | still | weddings, dances, rings, lace, swans |
 | Chimneytops | the tops of the houses at night, with sweeps and cats | still | towns, streets, cats, the small hours |
+| Wildwest | a town in the old west, under a wooden bridge with a train on it | still | deserts, horses, cattle, tolls, hold-ups |
+| Prisonbreak | a prison on the night everybody gets out | still | cages, ropes, tunnels, hats, escapes |
+| Palmhouse | a glass house with the jungle in it | still | jungles, palms, insects, small creatures, flytraps |
+| Pagodatower | a pagoda among pines, one storey for each bell | still | tea, bells, pines, foxes, music |
+| Vikinghall | a longhouse under the great tree, the ships drawn up | still | forests, squirrels, stags, storms, feasts |
+| Skyislands | islands in the sky, with ladders, bridges and falling water | still | trees, birds, balloons, ladders, monkeys |
+| Palazzo | a palace on a canal, with a masked ball | still | dances, masks, lace, boats, evenings |
+| Courthouse | a court in session, the cells underneath | still | judges, wigs, quarrels, scores, police |
+| Racecourse | the races, with the grandstand full | still | horses, running, hats, tickets, contests |
+| Swamphouse | a house on stilts in a swamp | still | herons, turtles, frogs, moss, crocodiles |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

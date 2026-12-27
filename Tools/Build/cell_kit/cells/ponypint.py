@@ -17,7 +17,7 @@ SEED = 1645
 NAME = "It Will Have the Same Again"
 DESCRIPTION = "She'd been tied up outside. She'd only got to stand there. And he's in there with his friends, and it's warm, you can hear them. So she's come in. She's pushed the door with her nose. And there's a pint on the bar and there's nobody looking at it. That was the start of it. She has one on a Friday now. She comes in with her head down like anybody else and people shove along, and she's had the top off it before he's got his money out. She gets it on her nose. She'll have a crisp. There was a new carpet and there was a bit of a discussion. So she stands on the lino. There was a man came in who'd never been before, and he had a half, and he looked along the bar, and he put it down. She's got a very good look when it's empty. She doesn't do anything. She just puts her nose in it and breathes out, and it goes hoo. She had to stop, in the end. It was the doctor. She has a tea."
 SUBJECT = "A living pony drinking a pint of beer at the bar of a pub."
-PARTS = {"nucleus": "Suds", "membrane": "Foam", "cytoplasm": ("Bubbles", "streams"), "sky": "Listening"}
+PARTS = {"nucleus": "Suds", "membrane": "Racecourse", "cytoplasm": ("Bubbles", "streams"), "sky": "Listening"}
 ORIGIN = {
     "maker": "a living pony, and somebody's round",
     "today": "a man looking for his money",
