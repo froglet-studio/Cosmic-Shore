@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Came Out in a Hurry and It Has Forgotten Its Leaves to It Went as a Pineapple and There Was One There Already (2026-12-27, `claude/forest-cells-157`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{forsythiawood,mimosawood,corncocklewood,rosemarywood,stephanotiswood,chickpeawood,ranunculuswood,totarawood,candytuftwood,mahoniawood,watercresswood,pineappleweedwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Came Out in a Hurry and It Has Forgotten Its Leaves: over with the canes and down, and in underneath where it is dry.
+- [ ] She Says That They Are All Hers and She Is Doing Her Best: in between the sprays, soft as you can, and say how like her they are.
+- [ ] It Is Wanted in Nine Counties and It Has Come to the Door: in along the lines, from the edge to the middle, and do not say who you saw.
+- [ ] He Has Tied a Knot in It and He Cannot Think What For: in between the stems, all the way up, and shut your eyes for a minute.
+- [ ] She Threw It Over Her Shoulder and It Has Not Come Down: up under the ribbons, in among the stars, and put your hands out.
+- [ ] There Are Two in There and One of Them Has All the Bed: in at the front, round behind the big one, and take your shoes off.
+- [ ] It Is Very Well Wrapped and She Is Sure It Is a Horse: round and round, in through the paper, a leaf at a time, and have you got a carrot.
+- [ ] It Is Half a Tree and They Have Got In at the Other Half: along the side, from the curls to the leaves, and get in.
+- [ ] They Put Their Elbows Out and There Is Room for One More: round behind them, and then in at the front, and somebody will budge up.
+- [ ] It Has Got Spikes All Over and It Smells of a Summer Dance: in between the ladders, and keep your elbows in, and ask it nicely.
+- [ ] They Stayed Together and Went Down the Step All at Once: down the steps with the water, one, two, three, and stay together.
+- [ ] It Went as a Pineapple and There Was One There Already: round with the spirals, up to the leaves, and breathe in.
+
 ## 🔴 Twelve forests, It Is All Spoons and He Cannot Find the Soup Anywhere to She Saw Who Did It but Her Mouth Is Full of Seeds (2026-12-27, `claude/forest-cells-156`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{pakchoiwood,liatriswood,nectarinewood,gerberawood,freesiawood,deodarwood,celeriacwood,cannawood,cliviawood,iceplantwood,kahikateawood,guavawood}.py`.
