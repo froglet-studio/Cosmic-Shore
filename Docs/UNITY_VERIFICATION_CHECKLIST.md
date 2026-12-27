@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Three Hundred People Have Signed a Letter, Somebody Has Left the Tap On, He Thought He Was Buying the Other One, Everybody Lean a Bit to the Left, Throw It Like You Are Cross With It, He Is Signalling Left with Both Hands Full (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Three Hundred People Have Signed a Letter, Somebody Has Left the Tap On, He Thought He Was Buying the Other One, Everybody Lean a Bit to the Left, Throw It Like You Are Cross With It, He Is Signalling Left with Both Hands Full". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Three Hundred People Have Signed a Letter**: Fly straight up the middle between the four legs, through the first floor and the second, and out at the top past the cranes
+2. **Somebody Has Left the Tap On**: Fly low over the water between the ships and their oars, and then round and up along the rows of people to the cloth
+3. **He Thought He Was Buying the Other One**: Fly under the five arches one after the other, back along the top with the people and the bus, and over the rows of stones
+4. **Everybody Lean a Bit to the Left**: Fly up the inside of the empty rocket from the gap in its side, down past its legs and through the fire, and out over the yachts to the parachutes
+5. **Throw It Like You Are Cross With It**: Fly under each net while it is still open, and then down through a gap in the water to see it all again upside down
+6. **He Is Signalling Left with Both Hands Full**: Fly along the street the same way as the bicycles, between their wheels and under their trays, and up over the great tray of bread in the middle
+7. Frame rate in each with the plants grown.
+
 ## 🔴 You Can See Tomorrow's Town From Here, Nobody Has Told the Wheel, Everybody Who Comes In Looks Up, She Said She Missed the Hills, It Stopped Just Before the Altar, Take Your Coat Off as You Go Down (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "You Can See Tomorrow's Town From Here, Nobody Has Told the Wheel, Everybody Who Comes In Looks Up, She Said She Missed the Hills, It Stopped Just Before the Altar, Take Your Coat Off as You Go Down". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Three Hundred People Have Signed a Letter, Somebody Has Left the Tap On, He Thought He Was Buying the Other One, Everybody Lean a Bit to the Left, Throw It Like You Are Cross With It, He Is Signalling Left with Both Hands Full** (2026-12-25), six cells:
+
+- **Three Hundred People Have Signed a Letter**: A tower of iron on four legs, still going up, with boys hammering in the rivets, two cranes at the top, and a writer who hates it having lunch underneath, which is the only place where it cannot be seen
+- **Somebody Has Left the Tap On**: A round stone theatre filled up with water like a bath, with seven warships fighting in it, thousands of people in their rows, and a cloth pulled over the top to keep the sun off
+- **He Thought He Was Buying the Other One**: An old stone bridge with five arches in the middle of a desert, with a river dug to go underneath it, a red telephone box with a queue, and the stones that are left laid out in rows with their numbers on
+- **Everybody Lean a Bit to the Left**: A rocket coming down backwards on its own fire on to a flat ship with a cross on it, in the middle of the sea at sunset, with everybody watching from another ship and leaning
+- **Throw It Like You Are Cross With It**: A lake at sunrise with twenty small boats on it, and somebody in every one throwing a round net as big as a house. The water is so still that there is another one of everything underneath
+- **He Is Signalling Left with Both Hands Full**: A busy street that goes right round the world, with bakers' boys on bicycles riding both ways through the buses and the goats, each with a big tray of loaves on his head. The one in the middle is as big as a house and has his cousin on the back
+
 **You Can See Tomorrow's Town From Here, Nobody Has Told the Wheel, Everybody Who Comes In Looks Up, She Said She Missed the Hills, It Stopped Just Before the Altar, Take Your Coat Off as You Go Down** (2026-12-25), six cells:
 
 - **You Can See Tomorrow's Town From Here**: Three tall wooden towers full of wheat beside a railway, with their town's name on them, on land so flat that you can see the next town, and the one after, and a dog that ran away on Tuesday
