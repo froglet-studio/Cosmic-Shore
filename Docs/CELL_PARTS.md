@@ -315,6 +315,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Robot | a tin robot with a key in its back, and thirteen small ones | machines, toys, clockwork, factories |
 | Hermitcrab | a hermit crab in a good shell, and a queue for it by size | crabs, shells, houses, moving in |
 | Magnet | a magnet, and the whole of the kitchen drawer | forces, metal, things that stick or pull |
+| Gumball | a gumball machine and a queue of children | sweets, balls, chance |
+| Toaster | a toaster, breakfast walking round it | bread, heat, kitchens, things that pop up |
+| Kangaroo | a kangaroo with a joey, and the mob hopping round | Australia, pockets, jumping, mothers |
+| Frogking | a frog who is king, his court on lily pads | frogs, ponds, fairy tales |
+| Longship | a longship under sail, dolphins round it | the sea, raids, oars, the north |
+| Lionrock | a lion on a rock, his pride walking round it | lions, dry grass, kings |
+| Shoehouse | a boot with a family in it | nursery rhymes, shoes, crowded homes |
+| Accordion | an accordion, and couples dancing | music, folds, things that breathe |
+| Wheelbarrow | a barrow full of pumpkins, and the gardeners | harvest, gardens, seeds |
+| Circuscannon | a circus cannon with somebody in it, and clowns | things thrown or fired, circuses, seeds that burst |
+| Tuba | a tuba, and a band of mice | brass, bands, big low sounds |
+| Boxingring | a boxing ring, two boxers and the crowd | fights, rivals, horns and claws |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |

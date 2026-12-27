@@ -16,7 +16,7 @@ KEY = "colugo"
 SEED = 1214
 NAME = "It Is Mostly Skin"
 DESCRIPTION = "It has skin from its chin to its hands, and from its hands to its feet, and from its feet to the end of its tail, and in between its fingers in case any had been missed. It climbs to the top of a tree and lets go. A hundred and fifty metres later it arrives at another tree. The small round one goes too, holding on to the front, and has never been told that this is unusual. Come up from the treetops, go round the core, slip out past an elbow, over the top of the kite, and down along the tail."
-PARTS = {"nucleus": "Moths", "membrane": "Canopy", "cytoplasm": ("Leaf", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Kangaroo", "membrane": "Canopy", "cytoplasm": ("Leaf", "even"), "sky": "Moonrise"}
 ORIGIN = {
     "maker": "a living colugo over the forest at night",
     "today": "a creature has wings",

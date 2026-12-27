@@ -17,7 +17,7 @@ SEED = 1315
 NAME = "They Are Not Stuck"
 DESCRIPTION = "People stop the car. They think that somebody has done it for a joke, or there's been a flood. There are nine goats in that tree, standing on the ends of the branches as if it was a field. They went up by themselves, after the fruit. It is a thorn tree, it is thirty feet, and they have hooves. They eat the fruit and spit out the stones later on, and the stones have oil in them, and people pay a great deal of money to put it on their hair. The goats have not been told what it is for."
 SUBJECT = "Goats that climb argan trees in Morocco to eat the fruit, argan oil."
-PARTS = {"nucleus": "Cone", "membrane": "Thistles", "cytoplasm": ("Perry", "even"), "sky": "Savanna"}
+PARTS = {"nucleus": "Wheelbarrow", "membrane": "Thistles", "cytoplasm": ("Perry", "even"), "sky": "Savanna"}
 ORIGIN = {
     "maker": "living goats and one tree with fruit on it",
     "today": "a creature that goes up the plants instead of round them",
