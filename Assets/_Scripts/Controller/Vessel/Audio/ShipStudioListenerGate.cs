@@ -31,6 +31,9 @@ namespace CosmicShore.Gameplay.Audio
         [SerializeField, Tooltip("Log activation to the console.")]
         bool debugLog = false;
 
+        /// <summary>The hull the player hears from, or null (menus, spectating). Where one-shots measure "near".</summary>
+        public static Transform ActiveListener { get; private set; }
+
         StudioListener _listener;
         IVesselStatus _status;
 
@@ -42,6 +45,11 @@ namespace CosmicShore.Gameplay.Audio
             // Stay silent until we confirm this is the local player's vessel.
             if (_listener != null)
                 _listener.enabled = false;
+        }
+
+        void OnDisable()
+        {
+            if (ActiveListener == transform) ActiveListener = null;
         }
 
         /// <summary>
@@ -57,6 +65,8 @@ namespace CosmicShore.Gameplay.Audio
 
             // IVesselStatus.Player is null until vessel.Initialize(player) runs.
             bool want = _status?.Player != null && _status.IsLocalUser;
+            if (want) ActiveListener = transform;
+            else if (ActiveListener == transform) ActiveListener = null;
             if (_listener.enabled == want) return;
 
             _listener.enabled = want;
