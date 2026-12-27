@@ -996,6 +996,26 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Waxed | splinters and moustaches | Splinter, one in 4 a Moustache |
 | Sunnyspell | sparks and dark glasses | Spark, one in 4 a Shades |
 | Charmed | grains and cobras | Grain, one in 4 a Cobra |
+| Goodcatch | drops and pelicans | Drop, one in 4 a Pelican |
+| Canopybar | leaves and toucans | Leaf, one in 4 a Toucan |
+| Flatout | grains and ostriches | Grain, one in 4 a Runningbird |
+| Afterlightsout | leaves and kiwis | Leaf, one in 4 a Kiwi |
+| Onduty | grains and meerkats | Grain, one in 4 a Meerkat |
+| Hauledout | snow and walruses | Snowflake, one in 4 a Whiskers |
+| Rightofway | grains and rhinoceroses | Grain, one in 4 a Onehorn |
+| Underice | bubbles and narwhals | Bubbles, one in 4 a Narwhal |
+| Cretaceous | ash and pterodactyls | Ash, one in 4 a Pterodactyl |
+| Herebe | sparks and dragons | Spark, one in 4 a Dragon |
+| Halfandhalf | petals and centaurs | Petal, one in 4 a Centaur |
+| Treasurefleet | drops and galleons | Drop, one in 4 a Tallship |
+| Assemblyline | splinters and robots | Splinter, one in 4 a Tinman |
+| Freshpowder | snow and skiers | Snowflake, one in 4 a Skier |
+| Onewheel | confetti and unicyclists | Confetti, one in 4 a Unicyclist |
+| Nurseryfloor | feathers and rocking horses | Feather, one in 4 a Rocker |
+| Seventyeight | rain and gramophones | Rain, one in 4 a Gramophone |
+| Ploughing | grains and tractors | Grain, one in 4 a Traction |
+| Firstouting | petals and prams | Petal, one in 4 a Babycarriage |
+| Threewishes | sparks and magic lamps | Spark, one in 4 a Genielamp |
 | Walkies | leaves and dachshunds | Leaf, one in 4 a Dachshund |
 | Trunkcall | dust and elephants | Grain, one in 4 a Elephant |
 | Longago | spores and dinosaurs | Spore, one in 4 a Dinosaur |

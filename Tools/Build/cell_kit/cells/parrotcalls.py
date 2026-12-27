@@ -17,7 +17,7 @@ SEED = 1578
 NAME = "Who Is a Good Boy, Come Here"
 DESCRIPTION = "They go out at half past eight. There's the door, and there's the car, and it's quiet. And the parrot waits. It walks along a bit. And it says, Biscuit. It says it just like her. And there's feet, there's claws coming down the hall, and there's the dog, with its whole back end going, and there's nobody there. It looks behind the sofa. It looks at the parrot, and the parrot's looking out of the window. So it goes and lies down again. It has a good sigh. And the parrot gives it ten minutes, and it does the whistle. It does the fridge door. It does the lead coming off the hook, that's a very hard one, it's been working on that. He comes every time. He's never once worked it out, or he has, and he's thought, well, it's nice to be asked. When they get in the parrot says, he's been no trouble."
 SUBJECT = "Pet parrot imitating its owner's voice to call the dog, mimicry, dog fooled into coming."
-PARTS = {"nucleus": "MusicBox", "membrane": "Bazaar", "cytoplasm": ("Feather", "even"), "sky": "Window"}
+PARTS = {"nucleus": "MusicBox", "membrane": "Bazaar", "cytoplasm": ("Canopybar", "even"), "sky": "Window"}
 ORIGIN = {
     "maker": "a living parrot, and somebody else's dog",
     "today": "somebody who can do the voice",

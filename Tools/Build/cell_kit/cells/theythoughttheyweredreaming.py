@@ -476,7 +476,7 @@ SHOTS = {
     "canoes": look(W.unit(UP * 0.5 + F * 0.3 - S * 0.95) * (R + 190), W.unit(UP * 0.2 + F * 0.8 - S * 0.6) * (R + 20), 104, UP),
     "far": look(-F * 860 - S * 640 + UP * 640, UP * 420, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Sunkencity", "cytoplasm": ("Drop", "layers"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Sunkencity", "cytoplasm": ("Halfandhalf", "layers"), "sky": "River"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

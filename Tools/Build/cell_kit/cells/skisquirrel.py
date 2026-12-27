@@ -17,7 +17,7 @@ SEED = 1592
 NAME = "There Have Been Nine Twiggys"
 DESCRIPTION = "They found it after a storm. It'd come down out of a tree, it was a baby, and this couple in Florida had it in the kitchen. And he'd bought their little girl a remote control boat. So he's got a boat, and he's got a squirrel, and he's a man who runs a roller rink. Well, you can see how it happened. He made it two skis out of foam. He put it in the pool, and he went very slowly, and it held on. It leaned back. It looked like it'd been waiting for somebody to ask. And it went on the television, and then it went round the boat shows, and that's forty-five years. There's been nine of them. They're all called Twiggy. She does it now, he drowned, he went in after somebody. So they've all got a little life jacket on and she tells the children, you see, she's wearing hers. It goes round twice and it lets go of the rope, and it swims to her and gets up on her shoulder, and it has a pecan."
 SUBJECT = "Twiggy the water-skiing squirrel, grey squirrel on tiny water skis behind a remote control boat in a pool."
-PARTS = {"nucleus": "Tugboat", "membrane": "Fishingvillage", "cytoplasm": ("Drop", "streams"), "sky": "Nutgatherers"}
+PARTS = {"nucleus": "Tugboat", "membrane": "Fishingvillage", "cytoplasm": ("Freshpowder", "streams"), "sky": "Nutgatherers"}
 ORIGIN = {
     "maker": "a living squirrel, and a remote control boat",
     "today": "somebody who was waiting to be asked",

@@ -499,7 +499,7 @@ SHOTS = {
     "over": look(UP * (R + 420) - F * 330 - S * 90, UP * (R + 80) + F * 40, 104, UP),
     "far": look(-F * 760 - S * 760 + UP * 760, UP * 420, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Snowflake", "streams"), "sky": "Aurora"}
+PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Hauledout", "streams"), "sky": "Aurora"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
