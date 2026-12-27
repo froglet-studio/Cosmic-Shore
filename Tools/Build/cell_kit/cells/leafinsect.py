@@ -16,7 +16,7 @@ KEY = "leafinsect"
 SEED = 1239
 NAME = "Everybody Sway"
 DESCRIPTION = "She has veins, and a brown edge, and a bite out of one side that nobody took. Her legs are leaves as well, smaller ones. When the wind blows she rocks from side to side with the rest of the bush, and when it stops she goes on for a little while so as not to be the first. She does it so well that the others sometimes try to eat her. Come in along the twig, down over her back between the veins, under the core, and up through the real leaves, and see if you can say when you got to them."
-PARTS = {"nucleus": "Marchers", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Glasshouse"}
+PARTS = {"nucleus": "Marchers", "membrane": "Fronds", "cytoplasm": ("Nibbling", "even"), "sky": "Glasshouse"}
 ORIGIN = {
     "maker": "a living leaf insect in a bush",
     "today": "a creature hides behind a leaf",

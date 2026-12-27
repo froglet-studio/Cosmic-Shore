@@ -16,7 +16,7 @@ KEY = "oryx"
 SEED = 1268
 NAME = "It Has Got Two, You Are Standing in the Wrong Place"
 DESCRIPTION = "Somebody saw one from exactly here, a long way off, in a heat haze, and went home and told everybody. It has been in all the books since, with a lady. If they had taken one step to the left it would have been an oryx. It doesn't mind. It can go ten months without a drink, and it lets itself get hotter than you would survive so as not to waste any by sweating."
-PARTS = {"nucleus": "DesertRose", "membrane": "Cilia", "cytoplasm": ("Drop", "streams"), "sky": "Oasis"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Insidepyramid", "cytoplasm": ("Mirage", "streams"), "sky": "Oasis"}
 ORIGIN = {
     "maker": "a living oryx on the edge of a desert",
     "today": "a creature that lives where there is no water",

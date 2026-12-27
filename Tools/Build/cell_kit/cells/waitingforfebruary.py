@@ -440,7 +440,7 @@ SHOTS = {
     "glue": look(UP * (R + 260) + S * 390 + F * 150, UP * (R + 230) + S * 120, 104, UP),
     "far": look(-F * 900 - S * 560 + UP * 420, UP * 380, 104, UP),
 }
-PARTS = {"nucleus": "Masks", "membrane": "Brollies", "cytoplasm": ("Matinee", "clumps"), "sky": "Attic"}
+PARTS = {"nucleus": "Masks", "membrane": "Festmasks", "cytoplasm": ("Matinee", "clumps"), "sky": "Attic"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -17,7 +17,7 @@ SEED = 1442
 NAME = "His Father Was a Hammerer"
 DESCRIPTION = "There are two sorts. There are hammerers and there are stabbers. A stabber waits till the mussel's open a crack and goes in with the point, very quick, and cuts the string. A hammerer turns it over on a hard bit of sand and hits it. It depends who brought you up. If you went about with your father for the first six weeks, and he hammered, then you hammer, and your bill gets a blunt end, and there's no going over to the other lot. They don't marry each other much. He's got orange eyes and an orange nose and pink legs and he looks as if somebody's dressed him up for a party with only the one set of felt tips. He can live to be forty. That's a great many mussels, and he's never once had an oyster."
 SUBJECT = "An oystercatcher hammering open a mussel."
-PARTS = {"nucleus": "Pumice", "membrane": "Shoal", "cytoplasm": ("Tideline", "even"), "sky": "Seaside"}
+PARTS = {"nucleus": "Pearldive", "membrane": "Shoal", "cytoplasm": ("Tideline", "even"), "sky": "Seaside"}
 ORIGIN = {
     "maker": "living oystercatchers, and mussels with a weak bit",
     "today": "a trade that's handed down",

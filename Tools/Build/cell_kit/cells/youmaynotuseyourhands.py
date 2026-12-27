@@ -380,7 +380,7 @@ SHOTS = {
     "rice": look(route(0.25) * (R + 440), route(0.40) * (R + 150), 104, route(0.3)),
     "far": look(-F * 760 + S * 520 + UP * 560, UP * 100, 104, UP),
 }
-PARTS = {"nucleus": "Fruitbowl", "membrane": "Slices", "cytoplasm": ("Windfalls", "streams"), "sky": "Pagodas"}
+PARTS = {"nucleus": "Fiveroofs", "membrane": "Insidepyramid", "cytoplasm": ("Windfalls", "streams"), "sky": "Gateways"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

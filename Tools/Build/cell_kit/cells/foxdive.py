@@ -17,7 +17,7 @@ SEED = 1394
 NAME = "He Does Better Facing North East"
 DESCRIPTION = "There's three feet of snow and there's a mouse under it, going along a corridor. He can't see it. He heard it, he stood there with his head going one way and then the other for about a minute, and now he's gone straight up in the air like something coming out of a toaster. He'll go in up to the tail. He gets one time in five, mostly, but if he's pointing north east it's nearly three in four, and nobody knows why, he may have a compass in him somewhere. He's never mentioned it. The mouse has heard something too. It heard nothing, very suddenly, where there had been a fox. It has turned left. That's north west, if you're keeping count."
 SUBJECT = "A red fox mousing, diving head first into snow after a vole."
-PARTS = {"nucleus": "Orrery", "membrane": "Hares", "cytoplasm": ("Snowday", "even"), "sky": "Snowfirs"}
+PARTS = {"nucleus": "Hamsterwheel", "membrane": "Hares", "cytoplasm": ("Snowday", "even"), "sky": "Snowfirs"}
 ORIGIN = {
     "maker": "living foxes, and snow with corridors in it",
     "today": "a creature that jumps on a sound",

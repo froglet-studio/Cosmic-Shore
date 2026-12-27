@@ -368,7 +368,7 @@ SHOTS = {
     "roofs": look(L(2.6, 0.66, 380), L(2.1, 0.1, 60), 104, W.unit(L(2.3, 0.3))),
     "far": look(-F * 880 + S * 560 + UP * 320, -F * 160 + UP * 120, 104, UP),
 }
-PARTS = {"nucleus": "Elephants", "membrane": "Lampions", "cytoplasm": ("Orchard", "streams"), "sky": "Domes"}
+PARTS = {"nucleus": "Elephants", "membrane": "Elephantwalk", "cytoplasm": ("Orchard", "streams"), "sky": "Domes"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -17,7 +17,7 @@ SEED = 1483
 NAME = "You Only Looked Away for a Second"
 DESCRIPTION = "You were told. There's a sign. You'd walked all the way along to the end for them and you'd sat down on the wall with the paper open and they were too hot. There wasn't a gull anywhere. There was one on a lamp-post looking the other way, whistling. It came from behind, they do, it came over your shoulder with its feet down and it's six foot across and it's got the lot. If you look at them they don't. Somebody did a study, with a bag of chips and a stopwatch, and they take longer if you're staring at them. So you've got to eat your chips and never look at your chips. There's thirty others behind it now. It's dropped most of them in the harbour. It never shares. It's laughing, you can hear it all along the front."
 SUBJECT = "A herring gull stealing a bag of chips at the seaside."
-PARTS = {"nucleus": "Pumice", "membrane": "Cutlery", "cytoplasm": ("Quayside", "even"), "sky": "Seaside"}
+PARTS = {"nucleus": "Trawler", "membrane": "Rocklight", "cytoplasm": ("Quayside", "even"), "sky": "Seaside"}
 ORIGIN = {
     "maker": "living gulls who've read the sign",
     "today": "a robbery that everybody was warned about",

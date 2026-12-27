@@ -150,7 +150,7 @@ SHOTS = {
     "disc": eye(X * 480 + Y * 1020 + UP * 330, X * 460 + Y * 420, 104, UP),
     "side": eye(UP * 1130 + X * 160 + Y * 100, X * 60 + Y * 60, 112, Y),
 }
-PARTS = {"nucleus": "Toolbox", "membrane": "Circuit", "cytoplasm": ("Workbench", "streams"), "sky": "Office"}
+PARTS = {"nucleus": "Hamsterwheel", "membrane": "Bigdipper", "cytoplasm": ("Workbench", "streams"), "sky": "Office"}
 FLORA = [
     {"species": "Thistle", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Muguet", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

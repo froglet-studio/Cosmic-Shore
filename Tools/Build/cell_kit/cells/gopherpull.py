@@ -17,7 +17,7 @@ SEED = 1451
 NAME = "That One Was There a Minute Ago"
 DESCRIPTION = "You're in the garden and there's a row of carrots, and one of them gives a sort of a nod. Then it goes down. It doesn't fall over, it goes straight down, the way that somebody would in a lift, and the leaves go last and shut behind them. There's a small person underneath. It's got fur-lined pockets on the outside of its cheeks, that go right back to the shoulder, and it can turn them inside out to clean them. It can shut its lips behind its teeth, so it can dig with its teeth and not get any in. It's got a larder and a bedroom and a lavatory. It runs backwards as fast as forwards, it feels the way with its tail. The next one's gone."
 SUBJECT = "A pocket gopher pulling a carrot down into its burrow."
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Kitchengarden", "even"), "sky": "Burrow"}
+PARTS = {"nucleus": "Rootball", "membrane": "Undersoil", "cytoplasm": ("Kitchengarden", "even"), "sky": "Burrow"}
 ORIGIN = {
     "maker": "living gophers, and living carrots for them to take",
     "today": "a garden that's being eaten from downstairs",
