@@ -1214,6 +1214,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **A soaring bird shows its wings to you**, never edge on, each time turned another way.
 * **Cut the nest open.** A bird at a hole in a trunk is always a woodpecker; the same trunk cut away, with hen and chick inside, is a sure 5.
 * **Star trails**: rings of arcs with gaps round one still star, over a line of firs, is sure 5.
+* **Young on a back need a gap between each and a head held up**, or they are spines and plates. Four large ones beat six small.
+* **An animal in a burrow must not be cut in the same slabs as the bank**: keep it clear of the floor on a bed of thin tilted leaves, and give it its odd parts at both ends (bill, flat tail).
+* **The crystal eats what is nearest to it**: move the scene until the crystal hangs in a real gap, an open mouth or the air beside a neck.
+* **A clay dome cut open beside two birds is a bowerbird to everybody**, and the game has two bowers. The ovenbird was dropped.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

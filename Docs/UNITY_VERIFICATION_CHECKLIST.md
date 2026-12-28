@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 EverybodyOn, BackInTheBank, OpensAfterTheFire, BackInEverybody, SaysAh, JustAnotherReed (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **EverybodyOn**: do the four on her back read as young, not as spines?
+2. **BackInTheBank**: does the platypus stand out from the bank round it?
+3. **OpensAfterTheFire**: do the flames read as flames?
+4. **BackInEverybody**: do the small fish swim in, not flee?
+5. **SaysAh**: does the reef part from the eel?
+6. **JustAnotherReed**: does the bird show among the reeds, though it is hiding?
+
 ## 🔴 LeavesItWetter, BackwardsSpoon, GrowsWhereItWasWiped, OneStandsStill, ShutInUntilSpring, GoesUpForNothing, OnceInTenYears (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
