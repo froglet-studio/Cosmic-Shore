@@ -19690,6 +19690,17 @@ And eight more, from a finch on a loudspeaker to an octopus on a diving helmet:
 
 They ask for a field with a stage on it, a beach with a village behind it, a barn with a thistle by it, a shop with a jar and a wall outside, a field with a hedge and a tea tent, a lot of wet sand with the tide out, a big house with a bowl of nuts on the piano, and a wreck with a boat over it.
 
+And six more, from a penguin on a postage stamp to a pig on a piggy bank:
+
+- **It Was Facing the Other Way When They Printed It**: a postage stamp with a penguin on it that's turned round to look, and the core's the sun.
+- **It Is the Only One He Has Ever Got to Sit Straight**: the front of a dress shirt with a moth on it for a bow tie, and the core's the knot.
+- **It Has Never Gone So Fast and It Is Every Other One**: the bottom of a boot with a snail in the tread, and the core's a bit of bubblegum that's got stuck.
+- **They Are Both Saying It Is the Other One's Turn to Pull**: a present with a bow on it that's two snakes, and the core's the knot.
+- **She Asked for a Pony and She Has Not Said a Word Since**: a Christmas stocking with a kitten coming out through the toe, and the core's the orange.
+- **It Is the Quietest One They Have Ever Had**: a china piggy bank with a real pig on its back looking in the slot, and the core's what's in it.
+
+They ask for a letter box with a queue, a wardrobe with a door that shuts, a step with a pair of wellingtons on it, a shop with a counter and some string, a nail over a fire, and a bank window with a queue in front of it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

@@ -5293,6 +5293,18 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Was Facing the Other Way When They Printed It, It Is the Only One He Has Ever Got to Sit Straight, It Has Never Gone So Fast and It Is Every Other One, They Are Both Saying It Is the Other One's Turn to Pull, She Asked for a Pony and She Has Not Said a Word Since, It Is the Quietest One They Have Ever Had (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Was Facing the Other Way When They Printed It**: does it read as a stamp, and do you see the penguin and its flipper up?
+2. **It Is the Only One He Has Ever Got to Sit Straight**: does it read as a shirt and jacket, and do you see that the bow tie's a moth?
+3. **It Has Never Gone So Fast and It Is Every Other One**: does it read as the bottom of a boot, and do you see the snail and its shell?
+4. **They Are Both Saying It Is the Other One's Turn to Pull**: does it read as a bow on a parcel, and do you find both the snakes' heads?
+5. **She Asked for a Pony and She Has Not Said a Word Since**: does it read as a stocking, and do you see the kitten's face at the toe?
+6. **It Is the Quietest One They Have Ever Had**: does it read as a piggy bank, and do you see the real pig on its back? From the start place only its legs are in view.
+7. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Did Not Know That It Knew That One, He Is Only Doing It Till They Find the Proper One, It Goes Round and It Gets a Look at Everything Twice, There Were Nine in the Bag and He Had Paid for Eight, Nobody Has Hit It Yet and They Have Stopped Trying To, There Has Been a King All Along and He Goes Sideways, They All Thought It Was Part of It and They Clapped, He Can Tell It Is Friday Because It Changes Hands (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
