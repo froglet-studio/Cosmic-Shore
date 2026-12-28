@@ -25565,6 +25565,76 @@ MonoBehaviour:
     - shelf: PackedLooseOrFreeFlora
       config: PackedLooseOrFree Flora Time
       id: b3433a05140dfdda29e828bf9a146dbb
+  - Name: TurnsPairsOrRings
+    configs:
+    - shelf: TurnsPairsOrRingsFlora
+      config: TurnsPairsOrRings Flora Charge
+      id: 161c354be0ef503cef63937689bffc36
+    - shelf: TurnsPairsOrRingsFlora
+      config: TurnsPairsOrRings Flora Mass
+      id: d49e6b38270ad122ce6bf659775bd1e5
+    - shelf: TurnsPairsOrRingsFlora
+      config: TurnsPairsOrRings Flora Space
+      id: 3a9621af386927dce817d23d8b7aa39d
+    - shelf: TurnsPairsOrRingsFlora
+      config: TurnsPairsOrRings Flora Time
+      id: a67f8ec53aa6a7353d5ec97b5e965cb8
+  - Name: SeaWins
+    configs:
+    - shelf: SeaWinsFlora
+      config: SeaWins Flora Charge
+      id: f87d6707264a1edbb4bc82081c89b10b
+    - shelf: SeaWinsFlora
+      config: SeaWins Flora Mass
+      id: 3287cbe66dec8f25e8205803917a9b23
+    - shelf: SeaWinsFlora
+      config: SeaWins Flora Space
+      id: 75ad97b8b96247fc5bc4acc5b51206b9
+    - shelf: SeaWinsFlora
+      config: SeaWins Flora Time
+      id: f221044ef11fffa30e415f4b52ea12f1
+  - Name: TakenIn
+    configs:
+    - shelf: TakenInFlora
+      config: TakenIn Flora Charge
+      id: 2cc97d0ff60d45497917308688a22095
+    - shelf: TakenInFlora
+      config: TakenIn Flora Mass
+      id: 4d58860babc956532aa3eb665bf0d801
+    - shelf: TakenInFlora
+      config: TakenIn Flora Space
+      id: 8258aec655a1e2544d93be640f5df538
+    - shelf: TakenInFlora
+      config: TakenIn Flora Time
+      id: b4a154c78a2d3c4ed60e39a209b89bef
+  - Name: OpenOrShut
+    configs:
+    - shelf: OpenOrShutFlora
+      config: OpenOrShut Flora Charge
+      id: b32bed835840e14c9263cc01bd546220
+    - shelf: OpenOrShutFlora
+      config: OpenOrShut Flora Mass
+      id: 55c1f209d1725c634bf1514b0caaa17e
+    - shelf: OpenOrShutFlora
+      config: OpenOrShut Flora Space
+      id: aafe97a1174ae4981854f35a0ba63d18
+    - shelf: OpenOrShutFlora
+      config: OpenOrShut Flora Time
+      id: d86cb6cae844003306139fc5de0aa97f
+  - Name: MovingFloor
+    configs:
+    - shelf: MovingFloorFlora
+      config: MovingFloor Flora Charge
+      id: b846d17781eb018fd370c0aa864664fb
+    - shelf: MovingFloorFlora
+      config: MovingFloor Flora Mass
+      id: 9e53f4d9de299556341b75012483fcc6
+    - shelf: MovingFloorFlora
+      config: MovingFloor Flora Space
+      id: 79d1dcba6ef71ec05588a689ce892288
+    - shelf: MovingFloorFlora
+      config: MovingFloor Flora Time
+      id: a653fc40a06760a8ad5e80c7029e7fdc
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -29276,6 +29346,16 @@ MonoBehaviour:
     Description: "One leaf is a town and the other is a railway. Each element is its own plant."
   - Species: PackedLooseOrFree
     Description: "Nothing changed but how much they fidget. Each element is its own plant."
+  - Species: TurnsPairsOrRings
+    Description: "Every plant counts, and none gets past its own number. Each element is its own plant."
+  - Species: SeaWins
+    Description: "The land goes out to meet it and never comes back. Each element is its own plant."
+  - Species: TakenIn
+    Description: "It has no mouth, so it uses all of itself. Each element is its own plant."
+  - Species: OpenOrShut
+    Description: "A leaf is all mouths, and it knows when to keep them closed. Each element is its own plant."
+  - Species: MovingFloor
+    Description: "The fire stays put. It is the floor that leaves. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

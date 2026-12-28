@@ -1074,6 +1074,8 @@ Each of these was wrong in the first picture and right after the change named.
 * **Build small balls from eighteen plates, not from a `shell`.** Six faces and the twelve between them stay round at a radius of 6; rows of small shells melted into columns.
 * **A long leaf must arch and end in a point.** Straight and closed at both ends it was read as a pod twice; bent over at the tip it is grass.
 * **Search the index for how your own drawing would be described.** A second pair of root systems and a second chart of bacteria were drawn before a wider search found the first: try the parts, the whole and the plain word.
+* **A process is drawn as its steps, side by side, with the same thing in each.** Three grains outside, in the bag and in the bubble carried the eye through how a cell swallows; the same three ribbons without grains, meant as a river, were read as that very process.
+* **When a judge names another subject with certainty, look whether it is the better one.** The river was already in the game; the thing the judge saw was not, and it became the drawing.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

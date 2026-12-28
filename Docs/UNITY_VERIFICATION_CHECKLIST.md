@@ -5562,6 +5562,16 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 TakenIn, OpenOrShut, MovingFloor, TurnsPairsOrRings, SeaWins (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TakenIn**: does the double skin read, or does it look like railway track?
+2. **OpenOrShut**: can you fly through the open slot on the left?
+3. **MovingFloor**: do the islands read as volcanoes from the side?
+4. **TurnsPairsOrRings**: do the rings of leaves on the right stem show from the side?
+5. **SeaWins**: can you fly through the arch, and is it a cliff or a ruined castle?
+
 ## 🔴 NetOrLines, PackedLooseOrFree, TwoOrFour, TurnOrFold, JoinOrSplit, ApartTogetherPast, RiverOrIce (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
