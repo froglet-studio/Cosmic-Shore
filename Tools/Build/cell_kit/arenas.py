@@ -237,10 +237,11 @@ def check(keys=None):
     if text is None:
         return [f"{LIBRARY} is missing"]
     bad = mode_problems()
+    waits = cell.waiting.folders()      # read once: it opens a file for every waiting cell, and there are thousands
     rows, later = [], []
     for m, layout in layouts():
         ring = shipped_starts(text, m)
-        if not ring and m.KEY in cell.waiting.folders():
+        if not ring and m.KEY in waits:
             if not keys or m.KEY in keys:
                 later.append((m, layout))
             continue
@@ -264,7 +265,8 @@ def write(keys=None):
     """Author the library. `keys`: search again for these cells only and keep the others' starts. A waiting cell that is not
     among them is left out: it is not in the library, and the search for its starts was thrown away (five minutes for 754)."""
     old = read_library()
-    waits = set(cell.waiting.folders()) - set(keys) if keys is not None else ()
+    markers = cell.waiting.folders()    # read once, as in check()
+    waits = set(markers) - set(keys) if keys is not None else ()
     rows, found = [], {}
     for m, layout in layouts():
         if m.KEY in waits:
@@ -285,7 +287,7 @@ def write(keys=None):
             ring = shipped_starts(old, m) if old else None
             if not ring or len(ring) != PILOTS:
                 continue
-        if m.KEY not in cell.waiting.folders():
+        if m.KEY not in markers:
             rows.append((m, layout, ring))
         print(f"  {m.NAME:<12} starts " + "  ".join(f"{n}: {r:g}u {t:g}deg" for n, (r, t) in enumerate(ring, 1)))
     path = os.path.join(cell.REPO, LIBRARY)
