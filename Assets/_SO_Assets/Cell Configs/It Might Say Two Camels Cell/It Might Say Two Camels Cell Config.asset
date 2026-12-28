@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Might Say Two Camels Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Might Say Two Camels
+  Description: The core is the full stop. They are all agreed about that. The doctor wrote it down for Mr Pym on Thursday. The chemist had a look, and he turned it round, and he had another look, and then he sent for his brother. It has gone up on the wall now so that everybody can have a go. There is a man here from the museum who does Egypt, and he thinks that it is about a king. There is a lady who says that it is twice daily, or else it is two camels. They did ask the doctor. He put his glasses on, and he read it, and he said it was a disgrace and that it was not one of his. Mr Pym is on the chair with one sleeve up. He has been there since Thursday, and he feels a good deal better.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2de6b479e2e817b244293fd4170bd5b, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 08fc472b9a71f9736d35edf270867104, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a9bed0cc007c6c7109f89db36d07d002, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12600
+    RestlessExit: 12400
+    FrenzyEnter: 24100
+    FrenzyExit: 23500
+    RestlessEnterVolume: 268467200
+    RestlessExitVolume: 268464000
+    FrenzyEnterVolume: 268524600
+    FrenzyExitVolume: 268515000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Up for a Taxi Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Up for a Taxi
+  Description: The core is the hand. He wanted to go to the station. He put it up, and there was a taxi coming, and an old lady across the road thought, that is nice, and she waved back. She has not got anybody. So her neighbour looked out to see who it was, and it did not like to be left out. Then it was the whole of that side. By eleven they had let the schools out. There was a band. Somebody said that it was him, and somebody else said, it is never him, and they have both got his picture in the window. Eleven taxis have stopped. He can not get to any of them. A small girl has given him some flowers, and a man has asked him to come and open a bridge. He is ever so tired. He has tried to put it down twice, and both times there was a sort of a sigh.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12827fc1fc9c9975b50c4b5eb9c02096, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d289ead73e5a35517115529a2805dc9e, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 93bee8e687e773c46b1017e0232e03ea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eb6249ee6ac3b7b14b5cf89380c42f33, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 16000
+    RestlessExit: 15800
+    FrenzyEnter: 28200
+    FrenzyExit: 27600
+    RestlessEnterVolume: 349213200
+    RestlessExitVolume: 349210000
+    FrenzyEnterVolume: 349268600
+    FrenzyExitVolume: 349259000

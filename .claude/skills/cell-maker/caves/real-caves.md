@@ -112,3 +112,86 @@ And four more:
 A head that looks out of the core reads from the side, not from the front: draw it in profile with squares 27 across and 52
 deep. A door, a handle and a hand in one place: write down which side each is on before the numbers, or the kit takes two
 of them out.
+
+More of the same (2026-12-28, batches 826 to 833), and what each one taught:
+
+- **Two storeys with the core stuck between them** (`fishsky`): a floor at y -150 with a hole the size of the core, a cave
+  above it, open sky and small fields at y -800 below it. Leave the floor out for 45 degrees each side of the way in,
+  and both storeys can be seen at once. `echofish` does it with water: everybody above has a double below.
+- **A doll's house** (`giraffelift`): six floors as discs, open at the front, and one body that goes through all of
+  them. Give every floor its own colour AND its own striped wall. With pale floors it looked empty at 5,700 prisms;
+  with coloured ones, pans and lamps overhead and a row of boots it was full at 7,300.
+- **One body that leaves the core at one side and comes back at the other** (`snakemoved`): ask the tube for its radius
+  by the distance along it, and what has been swallowed is a bump in the profile, in gold, with a few plates outside.
+- **Things that leave the core in every direction** (`yarnspider`): eight fat sleeves in stripes, each with something
+  different in the hand at the end.
+- **A tunnel seen from its end** (`whalestation`): bands of tiles along the line of sight with every fourth band in
+  another team, platforms at both sides, the river between them. 4,400 prisms, and nothing is missing.
+- **Great rings beside the core, not round it** (`lastkey`): a ring whose plane goes through the middle crosses the
+  face. Move its centre 660 to the side and turn it to face the core.
+- A dial or a sign that must be read stands at z +300 to +500. At z 0 the core hides it. +X is on the LEFT.
+- A rope or a knot on the core has to cross the front. Round the rim it is only a frame.
+- An animal reads best in ONE team with one other for its underside, and never blue against a blue wall.
+- **Two halves that are the same, with one difference** (`windowice`): draw everything in a function of the side, and
+  leave the thing between them out in front of the core, or its edge hides the core from the way in.
+- **A floor of hundreds of small balls** (`ballpitshoe`): one ring of seven and a cap or two is a ball. The pilot is in
+  it, and there is a second storey underneath. Bright teams close to the eye and blue stone far off.
+- **A real knot** (`notsayinganything`): each pair has a shell of its own round the core, 130 apart, and an axis of its
+  own, so the bodies cross and never touch. Squeeze the angle from the way in from 0..180 into 42..180 degrees and the
+  whole knot bends round the opening instead of being cut.
+- **A tower on the core** (`fourthrow`): take the roof away behind it. Dark sky makes it readable, stones do not.
+- Something held up or carried stands in FRONT of what it carries, lower, or the tray hides the one who holds it.
+- A whole curved street or plank reads better than a flat one seen edge on. Houses want bright teams on blue stone.
+- A net or a hoop on the core lies at 520 or more, or it takes the shell away.
+- Letters and hands are mirrored from the way in, so x is negated.
+- Never call a function of the drawing `at`, `eye` or `room`: the kit uses those names for plant places.
+- Before drawing, read the nearest three stories to the end. A waiter with a tray who makes a room go quiet was there
+  already, and the drawing was saved by giving it another story (glasses that fill from the top).
+
+### What batches 826 to 865 added
+- **A broad flight of steps as wide as the cave** (`stairscat`): eleven steps from under the way in to behind the core,
+  with the core asleep on the middle one. A carpet in one team up the middle makes it readable at once.
+- **A wall that cuts the cave in two** (`onlykey`): a door in the plane x = 0 that faces the pilot edge on, with a town
+  in one pair of teams on the left and another pair on the right. Leave the wall out in front of the core.
+- **Cloth that comes out of the top of the core** (`tentbag`): a profile of twelve points from the neck of the bag over
+  the roof to the floor, turned round the middle, with folds from two sines of the angle. The whole roof is one thing.
+- **A tower of people** (`plainones`): twelve rings of people who stand on one another, wide at the floor and one girl at
+  the top. Leave out the front third at the height of the core so that the face is seen.
+- **Things that fly in streams** (`notebacks`): nine streams of 62 to 70 small plates, each stream a spiral that starts at
+  the door, every plate turned a little differently. 4,400 prisms fill the whole air.
+- **Feet towards the pilot** (`nangoswing`): two legs from the core down to z 750 with large shoes, low and to the sides.
+  Nothing else gives so much depth for so few prisms.
+- **Roads that come down to a round place** (`henroad`): eight roads with an odd half step, so that the pilot is between
+  two of them, and the same carts on rings up the wall.
+- **Stone that has grown over people** (`unclesaid`): wide rings round the legs, a point on the hat, and a hanging stone
+  that meets it. Keep the wide rings under a third of the height or the person is gone.
+- **A snowflake, a rosette or a wheel through the core** (`snowchair`): six arms square to the way in. The arms need a team
+  that is not blue, and 80 across, to be seen against blue stone.
+- A big thing behind z -400 is hidden by the core. Side shelves at x 790 either way are seen best.
+- A tail or a comb on top of the core must lean TOWARDS the way in, or the core hides it.
+- The team of the face must not be the team of the beak, the nose or the lamp. Put a second team round the eyes.
+- Rings of six or more plates for cups and wheels add up: two rings of six are enough for a cup.
+- A key can be taken by an old cell with another name (`nobodymove`). Look in cells/ before the first drawing.
+- Search the finished draft BEFORE polishing it. A true double looks finished too.
+
+## What the batches 866 to 885 taught
+
+- **Choose the building from the joke.** The ones that look least like the rest are a house open on three sides with a parade on every floor, a railway on legs that crosses itself, two halves of one bedroom, and a town of stitches coming undone in steps.
+- **A thing that runs through the whole cave holds it together**, such as the dotted way of a bee, a strip of paper on a shoe, or two rivers of cards. Keep its front pass well over the core or well under it, or it hides the core from the way in.
+- **A person who matters is one large head and shoulders** beside the core, at about 850 out and turned a little to the way in. A small person on the floor is only a speck.
+- **The person at the front must not wear the colour of the floor.**
+- **Cut the ground low in front.** Ground that rises towards the way in hides everything behind it.
+- **A star or a cross drawn from the middle of the core loses an arm** to a start place. Draw its outline further out.
+- **Never name a constant FLOOR**: the kit's sowing uses that name, and no plant finds a place.
+- **Words on a board** need `s = cross(f, UP)`, or they read backwards.
+
+## What the batches 889 to 929 taught
+
+- **Give the core an outline of its own.** A hat and boots, a bell, a bill, a bed head, two aerials: anything that stands out past the round core tells the joke from the way in. The best of these were a man between two boards, a duck that is an umbrella handle, a robot, a toast rack and an alarm clock.
+- **One large thing over the whole cave** beats many small ones: an umbrella opened inside a house, a vault of arches, four lots of scaffolding, a carpet laid over a town.
+- **Rows of one thing that hang or stand in racks** (cords, batteries, pendulums, roses on wallpaper) fill the walls at once and stay easy to read.
+- **Letters in the air face the way in**, flat to Z, not to the wall behind them. +X is on the left there.
+- **The core is where a light colour shows.** Gold on blue reads best; blue marks on blue do not show, and three curved gold wedges round a middle look like a danger sign.
+- **Check the plain noun as well as the story.** Three finished drawings (a dog with a tree, a heap of coats, a road that rocks) were doubles that the story search had let through.
+- **"TAKEN" beside a key means the key is in use**, not only the joke. Choose another key before drawing.
+- **Nothing may cross the way in**: a road or a ribbon that goes all round leaves a gap in front, or passes high or low there.

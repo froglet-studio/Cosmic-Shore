@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mind the Tongue Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mind the Tongue
+  Description: The core is the ten past eight, and she is nearly full. You get on at the front. She comes in, and she opens, and you say good morning, and you mind the tongue. There are eleven of them on this line, and they are very good. You can not have one at every station, because they only stop where there is room to breathe. That is what the noise is. It goes right up to the roof, and there is a man with an umbrella who has never got used to it. Then she shuts, and it goes dark, and somebody always says, ooh. Everybody has got a place. There is a lady who has had the same rib since she was at school. Nobody talks. If you hum, she hums, and then you are all late. That small one is the school service, and she is new, and she has got the hiccups. And there is a notice up, and it says, please do not eat on the whales. It took a long time to get the words right. On the first day it was the other way about. It was only a misunderstanding, and everybody got their hat back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1be655522b35b4e425c99ecbb4bf0d72, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e156e3691224213c729889e78392ce22, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec2ea437d6bf5f9ae185da10ea0cc2f1, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 83778d99688a7ac6aa3464255766a85c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7ccb522b99b98aa6024a4a673550ef59, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 125762200
+    RestlessExitVolume: 125759000
+    FrenzyEnterVolume: 125816600
+    FrenzyExitVolume: 125807000
