@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Perfectly Round Hole and She Did It with Her Face Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Perfectly Round Hole and She Did It with Her Face
+  Description: There is a hole in the beam over the porch and it is quite round. And there was a man had come about it, he was a carpenter, he had got a van. And he had looked at the hole, and he had got his gauge out. And it was half an inch. It was half an inch all the way round. And he had said, who did this for you. And there was a bee. She was as big as a grape and she was black and she had got sawdust on. And he had said, what with. And she had shown him. And he had sat down on the step. He had been a carpenter for thirty years and he had been thinking of packing it in, he had got the shakes. He had not told anybody. He could not do a round one any more. And he had come back on the Tuesday. She was doing a wall. She had got a bit of sawdust and she had chewed it, and it went round and round and round like a shell. And there was a baby on the other side with its dinner. And he had put his hand flat on the beam. And it was buzzing. It went right up his arm. And it had stopped, his hand had. And he comes when it is a small job. He puts it on the beam first, and then he goes and does it. Fly in at the round door, turn left, along the hall, through the wall like a shell, round the core, and mind the sawdust.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7043258948ea6563a42ba2a7944f5559, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f20c6af66b0ffdf5d658a6dad7bd6861, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 25842200
+    RestlessExitVolume: 25839000
+    FrenzyEnterVolume: 25890600
+    FrenzyExitVolume: 25881000

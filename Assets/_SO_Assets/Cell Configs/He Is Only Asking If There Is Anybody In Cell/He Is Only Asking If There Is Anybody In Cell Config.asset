@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Only Asking If There Is Anybody In Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Only Asking If There Is Anybody In
+  Description: There was a knock in the wall and it was at night. It went six times, it was quite quick, and then it would stop. And they had all gone white. They were sat up with their gran, she had been bad since the Friday. And they had said that it was counting. They had said that when it stopped, that was that. And it was a beetle. He was as big as a grain of rice, and he had been in that beam for ten years by himself, and he had come out at the front. And he had banged with his head on the floor. It was all he could think of. And he had waited. And nobody had. And he had been at it since the Tuesday and he had got a headache. And there was an old lady and she was awake. She had got her eyes shut so that they would not fuss. And she had heard him go six. And she had thought, well, somebody wants something. And she had got her ring, and she had put her hand down by the side of the bed, it was on the wood. And she had gone six. And it had all gone quiet. And he had said, oh. And he had gone six, he had got them all muddled up. And there was another one. It was right up in the roof, it had been there all the time, it was a lady. And their gran had sat up. She had said, is there any toast. Fly in along the beam, down the tunnels, round the core, and knock.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9f2369a00b4a930e4a6e0165a8212974, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 01071b73393dec882cb459447ecd48a0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ca8885bd5aeaf6289cae91080f5d66ed, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 18596200
+    RestlessExitVolume: 18593000
+    FrenzyEnterVolume: 18643600
+    FrenzyExitVolume: 18634000

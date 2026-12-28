@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Sat Down on All of Them and She Is Not Getting Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Sat Down on All of Them and She Is Not Getting Up
+  Description: There was a leaf on a birch tree and there was a lady sat on it, she was as big as your fingernail. She was the shape of a badge. And she had got thirty nine eggs and they had all got a lid on, and she was sat on the lot. And she had been sat there for three weeks. And there was a thing would come, it was like a needle with wings, and it was after the ones round the outside. And she would tip. She would tip that way and then she would tip this way. And there was an ant had come and he had got a form. And he had said, it is about the leaf. And he had said that she had been on it for longer than you were allowed. And she had not said a word, she had tipped. And he had walked round, and she had gone round with him. And it had started to rain, it was the big sort, one of them would knock you flat. And he had got nowhere to go. And there was a bit of an edge had come up, just the one side. And he had got under it. It was warm. It was all lids. And they had started to go, it was like corks, there was a small one had come out and it had sat on his foot. And he has lost the form. And that is him on the end there, he is being sat on. Fly in under the edge of the shield, over the lids, round the core, and sit still.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f8079eff662d284931bea90211021364, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aecec46ed195fbeb7741f675d946fe2d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 62781200
+    RestlessExitVolume: 62778000
+    FrenzyEnterVolume: 62830600
+    FrenzyExitVolume: 62821000

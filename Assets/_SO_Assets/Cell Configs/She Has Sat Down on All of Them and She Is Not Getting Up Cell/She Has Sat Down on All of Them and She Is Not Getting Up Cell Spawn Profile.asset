@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Has Sat Down on All of Them and She Is Not Getting Up Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 6d759b34999de2590affde6f35ea4421, type: 2}
+  - {fileID: 11400000, guid: 2a31e72319b0aa2a16cef11d4553a7e7, type: 2}
+  - {fileID: 11400000, guid: 7bce8b3972e7e706fb2be03179de1bd5, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: c0ec701e5007f832e9f0ecdea9e8a84e, type: 2}
+  - {fileID: 11400000, guid: 94e10b2d5096147b24d4b935ef2050f4, type: 2}
+  - {fileID: 11400000, guid: f5a330297d4c47eddd8a849219406c09, type: 2}
+  - {fileID: 11400000, guid: 942a34c16e0692f087dcfdd35d9f7c74, type: 2}
+  - {fileID: 11400000, guid: 4467f700aaa8799db2cc64addb0ed710, type: 2}
+  - {fileID: 11400000, guid: 0bf3009e271ba54aa7cf582f2723da93, type: 2}

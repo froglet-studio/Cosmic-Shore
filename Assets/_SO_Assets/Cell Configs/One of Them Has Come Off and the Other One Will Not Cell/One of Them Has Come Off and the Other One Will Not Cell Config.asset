@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Has Come Off and the Other One Will Not Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Has Come Off and the Other One Will Not
+  Description: There was a boot and it was on, and it was going to stop on. It was a long one. And there was a heron in it, and he had been in the river since four, and there was a do. It was his daughter, she was getting married at two. And he had got the one off. And he had pulled it, and she had pulled it, and there was an uncle had held on to the door. And there was a bit of wood under the stairs, it was only a plank with a bite out of it, it had been his dad's. And his dad had been a terrible man for shouting. And they had not spoken, it was over a boat. And he had stood on the one end and he had put his heel in the notch. And it had fitted him. It had fitted as if somebody had got hold of his foot, it was in the two hands. And it had just held on. And he had thought about him, he used to do that when they came in off the water, he was only little, he would kneel down on the mat and he would not be shouting. And he had pulled, and it had come. It went right over the piano. And he was sat there on the stairs in his sock. And she had said, dad, it is ten to. And there was a chair kept at the front, and there was a pair of boots on it. Fly in between the horns, down the leg of the boot, round the core, and pull.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d9bc085df92cf94abcf986e65df2c2be, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b77ee2ba6ac5a3f2154b9e45c58d15d8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 51164200
+    RestlessExitVolume: 51161000
+    FrenzyEnterVolume: 51216600
+    FrenzyExitVolume: 51207000

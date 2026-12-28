@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went Round Her and It Took Him the Rest of the Day Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went Round Her and It Took Him the Rest of the Day
+  Description: There was a man called Amos and he had a scythe and it had been his grandad's. And the handle was bent in two places and it fitted him, and it did not fit anybody else. And you do not chop with it. You swing from here. And it goes hush, and there is a bit of a step, and it goes hush. And there was a machine did the big fields, it did them in an hour. And they gave him the edges. And he was in the corner by the brook, he was nearly done, and it was four o'clock, and there was a stalk with a ball on it. And there was a small face looking out. And she had said, would you mind, it is only that they have just gone off. And he had stood there. And he had looked at the sun. And he had gone round. It was ever so small, he had to do it with the tip. And he had sung a bit so they would not wake up. And it was dark when he got in, and nobody had kept him any dinner, there was nobody there to do it. And he had gone up on the Sunday to have a look. And it was all down but the one bit. It was like a tuft on a bald man. And there were nine of them stood along the top. And they had said, hush. And they had all taken a step. Fly in along the blade, through the grass that is lying down, round the core, and go round her.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ff1788f088c46dcc5f7ad340379058f7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9e1e0087cf108f30e25a606e4799803c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 18837200
+    RestlessExitVolume: 18834000
+    FrenzyEnterVolume: 18885600
+    FrenzyExitVolume: 18876000

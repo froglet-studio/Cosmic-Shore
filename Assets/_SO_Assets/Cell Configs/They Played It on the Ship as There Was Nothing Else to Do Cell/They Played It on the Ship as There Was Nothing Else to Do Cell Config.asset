@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Played It on the Ship as There Was Nothing Else to Do Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Played It on the Ship as There Was Nothing Else to Do
+  Description: There was a ship going to Australia and it took six weeks. And there was the sea, and you had seen that. And there was a stick stuck up on the deck and some rings made out of rope. And there was a lady, she was Mrs Ackroyd, she had all her things in the one trunk and she did not know a soul. And she was going out to marry a man that she had only had letters off. And there was a penguin did the quoits, it had got a jumper on. And she had thrown one and it had gone in the sea. And she had thrown another one. And he had come and he had put his flipper under her elbow. He had said, you want to look at the stick, and not at the ring. And they had done that every day. They had never talked about it. And it was the last night, and there were lights, they were right down along the edge. And she had not slept. And she had said, what if I do not like him. And he had not said anything at all. He had given her a ring, it was only the rope one. And there was a man on the quay in his best hat, he was holding on to a post. He was as white as a sheet. And she had looked at the stick. She had thrown it from the rail. And he has got it still. It went right over his hat. Fly in through the rings, over the rail, round the core, and let go of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9f2369a00b4a930e4a6e0165a8212974, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8ded158cd2831097d972ccde244330e1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 047398b4a72c692247c6c7eb54c169a0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 46120200
+    RestlessExitVolume: 46117000
+    FrenzyEnterVolume: 46168600
+    FrenzyExitVolume: 46159000

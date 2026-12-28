@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Roof with No Roof on It and You Walk Under It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Roof with No Roof on It and You Walk Under It
+  Description: There was a gentleman and he had put up some posts and some beams, and there was no roof. And there was no wall. And his wife had said, it is lovely, dear, and what is it. And he had said that you walked down it. And she had said, and where does it go. And he had said that it did not, it went down there and then you came back. And there was a rose at every post, and they were sticks. And she used to go up and down it, it was before her tea. And he would watch her out of the window, he was in the chair by then. And he could not get out to it. He used to count the beams. And it was the third June. And it had all gone up, it was over the top, you could not see a bit of wood, and it was as white as a wedding. And there was a goose there to stay, and she had got on a hat and she did not hold with fuss. And she had taken the brake off him. She had pushed him right out of the French windows and over the grass, his rug had come off. And there was the lady coming up it, she was on her way back. And there were petals coming down. And he had said, oh. He had said, so that is where it goes. Fly in at the end, down under the beams, post by post, round the core, and then come back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6f0c1c1c194788a97ad6317e1f49a742, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7377f5d434525dd0bc4b29474acf93fc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 14300
+    FrenzyExit: 13700
+    RestlessEnterVolume: 38919200
+    RestlessExitVolume: 38916000
+    FrenzyEnterVolume: 38967600
+    FrenzyExitVolume: 38958000
