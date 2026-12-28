@@ -148,7 +148,7 @@ Difficulty is the seat's AI level (`AIDifficultyFor`), never the intensity; the 
 |---|---|
 | `aiRetargetSeconds` | 1.2, 0.9, 0.6, 0.4 |
 | `aiHuntRange` | 600, 800, 1000, 1400 |
-| `aiLeadSeconds` | 0, 0.15, 0.3, 0.45 |
+| `aiLeadSeconds` | 0, 0.15, 0.3, 2 (Legendary trained 2026-12-28, was 0.45; see "AI (step 3)") |
 | `aiMissRadius` | 45, 30, 15, 5 |
 | `aiRefuelWhenSilencedChance` | 0, 0.5, 1, 1 |
 | `aiSilencedPreyFocus` | 1, 1, 1.5, 2 |
@@ -158,7 +158,51 @@ No offline race model exists for this mode, so `/compute-scout` cannot teach it 
 (`Docs/AI_SYSTEM/AI_PLAN.md`), this is the Thresher's Charge arcade game, where its charge genome would train
 (`charge-arcade`); nothing has been trained here.
 
-## AI (step 3), 2026-12-27: the judge, the search and a three-seed shipped baseline; one candidate did not confirm; NOTHING is written
+## AI (step 3), 2026-12-27/28: the judge, the search, and one confirmed change: Legendary `aiLeadSeconds` 0.45 -> 2
+
+**Result (2026-12-28).** The day-long search (300 s matches, Legendary, I1-I4, three seeds a candidate, one process at a
+time) found one lever: the lead time. Written: **`aiLeadSeconds` Legendary 0.45 -> 2**, through
+`Tools/Build/author_jackstraw_assets.py` (its `--check` passes, 47 files match) and the matching initializer in
+`JackstrawSettingsSO.cs`. Nothing else changed; Easy, Medium and Hard are as shipped and were not scored. No Thresher
+file is touched.
+
+- Shipped on seeds 1-3: composite 0.876 / 0.666 / 0.700, mean 0.747, swing 0.210 (the bar: above 0.957, no rung lost).
+- The one-gene sweep (27 values): only `aiLeadSeconds` 1.2 cleared the bar (3.249). `aiRunOutDistance` 420 reached
+  1.077 on one short I1 match and was below shipped on seed 3; every other value was dropped on seed 1 or ended
+  below the bar. `aiLeadSeconds` 0.8 scored 0.683 on seed 1 and 1.2 scored 3.596: the gain starts between them.
+- The walk from 1.2: `aiLeadSeconds` 1.6 = 3.093, 2.0 = 3.733; 1.2 with `aiRunOutDistance` 300 = 2.421; 1.2 with
+  `aiRunOutArrive` 120 = 2.588 on two seeds (its third was not flown). The combinations add nothing.
+- **The confirm, fresh seeds 101-103, shipped flown on the same seeds:**
+
+Legendary, 300 s matches (or to the target), one match a rung, strikes a seat a minute; petals = petals taken a seat a minute, mean of the rungs.
+
+| Candidate | Seed | I1 | I2 | I3 | I4 | mean | composite | petals | ended | note |
+|---|---|---|---|---|---|---|---|---|---|---|
+| shipped | 101 | 0.61 | 0.50 | 0.55 | 0.45 | 0.53 | 0.752 | 0.30 | 1 of 4 |  |
+| shipped | 102 | 1.19 | 0.35 | 0.99 | 0.55 | 0.77 | 0.945 | 0.42 | 2 of 4 |  |
+| shipped | 103 | 0.27 | 0.50 | 0.35 | 0.20 | 0.33 | 0.429 | 0.16 | 1 of 4 |  |
+| **shipped, 3 seeds** | | | | | | 0.54 | **0.709** | | | swing 0.516 |
+| aiLeadSeconds 1.2 | 101 | 4.71 | 0.90 | 0.90 | 1.61 | 2.03 | 2.479 | 0.61 | 4 of 4 |  |
+| aiLeadSeconds 1.2 | 102 | 0.45 | 0.45 | 3.58 | 2.05 | 1.63 | 1.854 | 1.27 | 3 of 4 |  |
+| aiLeadSeconds 1.2 | 103 | 1.67 | 3.24 | 0.95 | 1.64 | 1.87 | 2.348 | 1.20 | 3 of 4 |  |
+| **aiLeadSeconds 1.2, 3 seeds** | | | | | | 1.84 | **2.227** | | | swing 0.625 |
+| aiLeadSeconds 2.0 | 101 | 1.72 | 5.83 | 3.62 | 2.33 | 3.38 | 4.236 | 2.02 | 4 of 4 |  |
+| aiLeadSeconds 2.0 | 102 | 3.08 | 9.04 | 4.74 | 1.05 | 4.48 | 5.003 | 2.55 | 3 of 4 |  |
+| aiLeadSeconds 2.0 | 103 | 1.55 | 2.83 | 1.64 | 4.55 | 2.64 | 3.420 | 1.37 | 4 of 4 |  |
+| **aiLeadSeconds 2.0, 3 seeds** | | | | | | 3.50 | **4.220** | | | swing 1.583 |
+
+  Rung means, strikes a seat a minute (I1 / I2 / I3 / I4): shipped 0.69 / 0.45 / 0.63 / 0.40; lead 1.2
+  2.28 / 1.53 / 1.81 / 1.77; lead 2.0 2.12 / 5.90 / 3.33 / 2.64. Lead 2.0 is above shipped on every rung on every
+  confirm seed; lead 1.2 loses I1 on seed 102 only. 2.0 beat 1.2 by more than either's swing, so 2.0 is written.
+- With the longer lead most matches reach the game's target (11 of 12 on the confirm; shipped 4 of 12), and petals
+  taken a seat a minute rise from about 0.3 to 1.4-2.6.
+
+**Open, for Yash:** (1) 2.0 is the edge of what was flown, so the best lead may be longer still; (2) the ladder now
+jumps from Hard 0.3 to Legendary 2, and whether Easy-Hard want the same lever was not tested; (3) a Legendary hunter
+now lands about five times the strikes, which no person has felt yet; (4) promotion (`elemental_loop.py set`,
+`loop.json`) is not done and is Yash's.
+
+**History (2026-12-27, before the 300 s search):**
 
 Elemental loop step 3 for the Thresher's Charge (AI plan step `charge-arcade`), in Yash's session
 (`claude/ai-train-jackstraw-1227`). Mode settings only: no Thresher file is read or changed, and
@@ -310,10 +354,10 @@ The sweep is 28 candidates (the first is the shipped Legendary itself), four mat
 
 **Not done:**
 
-- The shipped baseline on Easy, Medium and Hard; the search beyond one candidate (the one flown did not confirm).
-- Nothing written to `JackstrawSettings.asset`; the ladder in "AI: the hunter" above is still the untrained one.
-- `Docs/ElementalLoop/loop.json` is not touched: Thresher Charge step 3 stays where it was.
-- Not flown in Unity.
+- The shipped baseline and any search on Easy, Medium and Hard.
+- A lead longer than 2 s; a second sweep around the new Legendary.
+- `Docs/ElementalLoop/loop.json` is not touched: Thresher Charge step 3 stays where it was until Yash promotes it.
+- Not flown in Unity (see `Docs/UNITY_VERIFICATION_CHECKLIST.md`).
 
 ## Platform changes (all additive)
 
