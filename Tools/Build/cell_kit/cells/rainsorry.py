@@ -536,7 +536,7 @@ SHOTS = {
     "cake": look(F * 560 + UP * 690 - S * 60, UP * 560 + S * 200, 108, UP),
     "under": look(F * 620 + UP * 90 + S * 260, -S * 300 + UP * 420, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Meadow", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Meadow", "even"), "sky": "Croakers"}
 FLORA = [
     {"species": "Strawberry", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Maize", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

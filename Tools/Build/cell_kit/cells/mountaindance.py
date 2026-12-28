@@ -572,7 +572,7 @@ SHOTS = {
     "hand": look(-S * 560 + UP * 760 + F * 260, UP * 620, 112, UP),
     "under": look(-F * 640 + UP * 760 + S * 60, UP * 640, 114, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Parade", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Parade", "streams"), "sky": "Longwaydown"}
 FLORA = [
     {"species": "Houseleek", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Cooksonia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.48},

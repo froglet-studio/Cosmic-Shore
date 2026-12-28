@@ -518,7 +518,7 @@ SHOTS = {
     "gap": look(-S * 130 + UP * 660 + F * 200, S * 300 + UP * 660, 112, UP),
     "under": look(-F * 760 + UP * 860 + S * 240, UP * 700, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Birdsong", "layers"), "sky": "Pleats"}
+PARTS = {"nucleus": "Peel", "membrane": "Woodside", "cytoplasm": ("Birdsong", "layers"), "sky": "Pleats"}
 FLORA = [
     {"species": "Aeonium", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "TortoisePlant", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.54},

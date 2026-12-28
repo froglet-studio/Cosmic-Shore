@@ -580,7 +580,7 @@ SHOTS = {
     "ducks": look(-S * 760 + UP * 760 - F * 300, UP * 660, 106, UP),
     "under": look(-S * 160 + UP * 1080 + F * 300, UP * 520, 108, F),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Pond", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Pond", "even"), "sky": "Nearlythrough"}
 FLORA = [
     {"species": "Salvinia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.46},
     {"species": "NoddingMoss", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

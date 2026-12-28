@@ -545,7 +545,7 @@ SHOTS = {
     "hat": look(F * 440 + UP * 1010 - S * 60, UP * 800 - S * 240, 106, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bulrushes", "cytoplasm": ("Pinewood", "even"), "sky": "Edge"}
+PARTS = {"nucleus": "Peel", "membrane": "Cottagewood", "cytoplasm": ("Pinewood", "even"), "sky": "Edge"}
 FLORA = [
     {"species": "NoddingMoss", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Poinsettia", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

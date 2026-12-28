@@ -581,7 +581,7 @@ SHOTS = {
     "thepughs": look(F * 380 + UP * 620 - S * 120, UP * 820 + S * 40, 112, UP),
     "under": look(-S * 820 + UP * 820 + F * 620, UP * 720, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Brambles", "cytoplasm": ("Midnight", "clumps"), "sky": "Window"}
+PARTS = {"nucleus": "Peel", "membrane": "Seacliff", "cytoplasm": ("Midnight", "clumps"), "sky": "Window"}
 FLORA = [
     {"species": "SeaPalm", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "GooseBarnacle", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.49},

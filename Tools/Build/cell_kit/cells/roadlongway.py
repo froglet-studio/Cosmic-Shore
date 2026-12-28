@@ -543,7 +543,7 @@ SHOTS = {
     "queue": look(-S * 880 + UP * 420 + F * 420, UP * 440 - S * 180, 106, UP),
     "under": look(-S * 660 + UP * 900 - F * 520, UP * 680, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Workbench", "streams"), "sky": "Vigil"}
+PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Workbench", "streams"), "sky": "Saguaro"}
 FLORA = [
     {"species": "Cherry", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.49},
     {"species": "Hollyhock", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

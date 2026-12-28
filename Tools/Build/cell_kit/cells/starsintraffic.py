@@ -553,7 +553,7 @@ SHOTS = {
     "exit": look(-F * 640 - UP * 420 - S * 40, -F * 700 + UP * 420, 110, -F),
     "under": look(F * 380 - UP * 760 - S * 30, -F * 360 - UP * 560, 110, -UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Toadstools", "cytoplasm": ("Midnight", "streams"), "sky": "Coal"}
+PARTS = {"nucleus": "Peel", "membrane": "Straightenthestar", "cytoplasm": ("Midnight", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "AngelTrumpet", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},
     {"species": "BleedingHeart", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

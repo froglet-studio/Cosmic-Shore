@@ -541,7 +541,7 @@ SHOTS = {
     "alone": look(F * 260 + UP * 800 + S * 560, UP * 640 + S * 250, 108, UP),
     "under": look(-F * 760 + UP * 560 - S * 160, UP * 560, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lilypads", "cytoplasm": ("Tideline", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Peel", "membrane": "Nextdoor", "cytoplasm": ("Tideline", "even"), "sky": "Lanterns"}
 FLORA = [
     {"species": "OrganPipe", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.49},
     {"species": "Dahlia", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.59},

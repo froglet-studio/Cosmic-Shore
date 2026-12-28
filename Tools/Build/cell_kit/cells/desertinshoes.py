@@ -564,7 +564,7 @@ SHOTS = {
     "bath": look(-F * 330 + UP * 640 - S * 60, -F * 330 + UP * 200 - S * 500, 108, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Pawprints", "cytoplasm": ("Kitchen", "clumps"), "sky": "Edge"}
+PARTS = {"nucleus": "Peel", "membrane": "Lastcaravan", "cytoplasm": ("Kitchen", "clumps"), "sky": "Edge"}
 FLORA = [
     {"species": "OldManCactus", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Saguaro", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.6},

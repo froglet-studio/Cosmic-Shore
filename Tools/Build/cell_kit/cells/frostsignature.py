@@ -522,7 +522,7 @@ SHOTS = {
     "sign": look(-F * 130 + UP * 680 - S * 60, F * 160 + UP * 680 + S * 180, 100, UP),
     "under": look(F * 440 - UP * 570 + S * 50, F * 10 - UP * 610, 110, F - UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Crazing", "cytoplasm": ("Feather", "layers"), "sky": "Coal"}
+PARTS = {"nucleus": "Peel", "membrane": "Bigcoaster", "cytoplasm": ("Feather", "layers"), "sky": "Coal"}
 FLORA = [
     {"species": "Hollyhock", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Cyclamen", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

@@ -574,7 +574,7 @@ SHOTS = {
     "lastbit": look(F * 420 + UP * 620 - S * 100, UP * 580 + S * 60, 108, UP),
     "under": look(-S * 880 + UP * 860 + F * 480, UP * 680, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Pinwheels", "cytoplasm": ("Kitchen", "clumps"), "sky": "Neighbour"}
+PARTS = {"nucleus": "Peel", "membrane": "Giveitabang", "cytoplasm": ("Kitchen", "clumps"), "sky": "Neighbour"}
 FLORA = [
     {"species": "OldManCactus", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Baobab", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.9},

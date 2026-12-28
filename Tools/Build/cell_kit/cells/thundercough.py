@@ -536,7 +536,7 @@ SHOTS = {
     "flutes": look(F * 20 + UP * 960 - S * 260, -F * 640 + UP * 340, 112, UP),
     "under": look(F * 420 + UP * 1010 - S * 260, UP * 500 - F * 100, 114, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Score", "cytoplasm": ("Midnight", "streams"), "sky": "Well"}
+PARTS = {"nucleus": "Peel", "membrane": "Backrow", "cytoplasm": ("Midnight", "streams"), "sky": "Well"}
 FLORA = [
     {"species": "Hollyhock", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "QuakingGrass", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

@@ -544,7 +544,7 @@ SHOTS = {
     "source": look(-F * 520 + UP * 700 + S * 330, F * 130 + UP * 540, 108, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bulrushes", "cytoplasm": ("Pond", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Peel", "membrane": "Bulrushes", "cytoplasm": ("Pond", "streams"), "sky": "Andpullandpull"}
 FLORA = [
     {"species": "Elkhorn", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "VenusBasket", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

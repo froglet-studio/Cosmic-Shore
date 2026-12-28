@@ -556,7 +556,7 @@ SHOTS = {
     "hall": look(-F * 960 + UP * 330 + S * 130, -F * 500 + UP * 230, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Blossom", "cytoplasm": ("Meadow", "clumps"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Blossom", "cytoplasm": ("Meadow", "clumps"), "sky": "Scenery"}
 FLORA = [
     {"species": "WindPine", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "MorningGlory", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

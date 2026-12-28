@@ -541,7 +541,7 @@ SHOTS = {
     "roundandround": look(-F * 960 + UP * 560, UP * 240, 110, UP),
     "under": look(-S * 900 - UP * 160 + F * 300, UP * 260, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Puddle", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Puddle", "even"), "sky": "Stalagmites"}
 FLORA = [
     {"species": "Pollen", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Teasel", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.55},

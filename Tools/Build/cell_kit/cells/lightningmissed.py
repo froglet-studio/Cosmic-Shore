@@ -564,7 +564,7 @@ SHOTS = {
     "unlucky": look(F * 660 + UP * 760 - S * 420, UP * 680 - S * 420, 96, UP),
     "under": look(-F * 760 + UP * 760 - S * 100, UP * 640, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Swarm", "even"), "sky": "Well"}
+PARTS = {"nucleus": "Peel", "membrane": "Tentomidnight", "cytoplasm": ("Swarm", "even"), "sky": "Well"}
 FLORA = [
     {"species": "Rafflesia", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.7},
     {"species": "Milkweed", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.44},

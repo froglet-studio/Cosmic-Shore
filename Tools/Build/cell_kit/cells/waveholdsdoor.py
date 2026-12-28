@@ -542,7 +542,7 @@ SHOTS = {
     "behind": look(-F * 60 + UP * 1010 + S * 40, -F * 640 + UP * 300, 114, UP),
     "under": look(-S * 700 + UP * 760 - F * 160, UP * 560 - F * 120, 114, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ivy", "cytoplasm": ("Seafront", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "Peel", "membrane": "Toytheatre", "cytoplasm": ("Seafront", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "PipeCoral", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.8},
     {"species": "Mangrove", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

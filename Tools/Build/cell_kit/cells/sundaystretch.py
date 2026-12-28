@@ -543,7 +543,7 @@ SHOTS = {
     "monday": look(F * 330 + UP * 860 + S * 60, F * 960 + UP * 160, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lampions", "cytoplasm": ("Kitchen", "even"), "sky": "Shafts"}
+PARTS = {"nucleus": "Peel", "membrane": "Cottagewood", "cytoplasm": ("Kitchen", "even"), "sky": "Shafts"}
 FLORA = [
     {"species": "SolomonsSeal", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Maidenhair", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

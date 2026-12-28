@@ -552,7 +552,7 @@ SHOTS = {
     "down": look(UP * 1040 + F * 260 + S * 60, UP * 500 + F * 160, 112, F),
     "under": look(-S * 660 + UP * 780 + F * 420, UP * 700, 114, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Birdsong", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Birdsong", "even"), "sky": "Andpullandpull"}
 FLORA = [
     {"species": "WindPine", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Poinsettia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

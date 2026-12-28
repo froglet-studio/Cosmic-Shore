@@ -545,7 +545,7 @@ SHOTS = {
     "plates": look(F * 280 + UP * 960 + S * 300, F * 330 + UP * 380, 108, UP),
     "under": look(-F * 700 + UP * 760 - S * 240, UP * 640, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Fangs", "cytoplasm": ("Kitchen", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Peel", "membrane": "Fangs", "cytoplasm": ("Kitchen", "streams"), "sky": "Mindthepaintwork"}
 FLORA = [
     {"species": "VenusBasket", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "MushroomCoral", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

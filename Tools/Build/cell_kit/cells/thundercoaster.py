@@ -519,7 +519,7 @@ SHOTS = {
     "coaster": look(F * 500 + UP * 900 + S * 420, F * 240 + UP * 540, 100, UP),
     "under": look(F * 720 + UP * 330 - S * 330, UP * 400, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Netting", "cytoplasm": ("Kitchen", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Peel", "membrane": "Bigcoaster", "cytoplasm": ("Kitchen", "even"), "sky": "Horizon"}
 FLORA = [
     {"species": "Cotton", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.46},
     {"species": "TableCoral", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

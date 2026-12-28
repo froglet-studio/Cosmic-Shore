@@ -39,9 +39,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, borders as BD, ribbons as RB, murals as ML, storeys as SO, cutaways as CA, crosssections as XS, insides as IN, outsides as OT, whereabouts as WA, premises as PZ, excursions as EU, destinations as DE, daysout as DY, farafield as FA, bigpictures as BP, talltales as TA, tallorders as TO, farfetched as FF, oversized as OV, extralarge as XL, outsize as OS, fulllength as FL, headroom as HR, fullstretch as FS, overhead as OD, skyhigh as SY, tallstorey as TY, standingroom as SR, highandlow as HL, headandshoulders as HS, leanings as LG, upanddown as UD, takenasread as TR, roomforonemore as RO, nobodysawathing as NS, missedabit as MQ, bothlacesatonce as BL, outings as OU  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, borders as BD, ribbons as RB, murals as ML, storeys as SO, cutaways as CA, crosssections as XS, insides as IN, outsides as OT, whereabouts as WA, premises as PZ, excursions as EU, destinations as DE, daysout as DY, farafield as FA, bigpictures as BP, talltales as TA, tallorders as TO, farfetched as FF, oversized as OV, extralarge as XL, outsize as OS, fulllength as FL, headroom as HR, fullstretch as FS, overhead as OD, skyhigh as SY, tallstorey as TY, standingroom as SR, highandlow as HL, headandshoulders as HS, leanings as LG, upanddown as UD, takenasread as TR, roomforonemore as RO, nobodysawathing as NS, missedabit as MQ, bothlacesatonce as BL, dioramas as DI, outings as OU  # noqa: E402
 
-MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES, **BD.BORDERS, **RB.RIBBONS, **ML.MURALS, **SO.STOREYS, **CA.CUTAWAYS, **XS.CROSSSECTIONS, **IN.INSIDES, **OT.OUTSIDES, **WA.WHEREABOUTS, **PZ.PREMISES, **EU.EXCURSIONS, **DE.DESTINATIONS, **DY.DAYSOUT, **FA.FARAFIELD, **BP.BIGPICTURES, **TA.TALLTALES, **TO.TALLORDERS, **FF.FARFETCHED, **OV.OVERSIZED, **XL.EXTRALARGE, **OS.OUTSIZE, **FL.FULLLENGTH, **HR.HEADROOM, **FS.FULLSTRETCH, **OD.OVERHEAD, **SY.SKYHIGH, **TY.TALLSTOREY, **SR.STANDINGROOM, **HL.HIGHANDLOW, **HS.HEADANDSHOULDERS, **LG.LEANINGS, **UD.UPANDDOWN, **TR.TAKENASREAD, **RO.ROOMFORONEMORE, **NS.NOBODYSAWATHING, **MQ.MISSEDABIT, **BL.BOTHLACESATONCE})
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES, **BD.BORDERS, **RB.RIBBONS, **ML.MURALS, **SO.STOREYS, **CA.CUTAWAYS, **XS.CROSSSECTIONS, **IN.INSIDES, **OT.OUTSIDES, **WA.WHEREABOUTS, **PZ.PREMISES, **EU.EXCURSIONS, **DE.DESTINATIONS, **DY.DAYSOUT, **FA.FARAFIELD, **BP.BIGPICTURES, **TA.TALLTALES, **TO.TALLORDERS, **FF.FARFETCHED, **OV.OVERSIZED, **XL.EXTRALARGE, **OS.OUTSIZE, **FL.FULLLENGTH, **HR.HEADROOM, **FS.FULLSTRETCH, **OD.OVERHEAD, **SY.SKYHIGH, **TY.TALLSTOREY, **SR.STANDINGROOM, **HL.HIGHANDLOW, **HS.HEADANDSHOULDERS, **LG.LEANINGS, **UD.UPANDDOWN, **TR.TAKENASREAD, **RO.ROOMFORONEMORE, **NS.NOBODYSAWATHING, **MQ.MISSEDABIT, **BL.BOTHLACESATONCE, **DI.DIORAMAS})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -58,10 +58,12 @@ NAVY = (0.0733298857, 0.079784937, 0.164468809, 0.411764711)
 BRIGHT = (0.36976376, 0.39671606, 0.9559748, 1)                      # the spindles' bright
 DEEP = (0, 0.015686275, 0.25, 1)                                        # and two dark blues the game already draws with
 SHADE = (0.0060816035, 0.13338894, 0.38679248, 1)
+INK = (0.0063706073, 0.0071669333, 0.02309345, 1)                       # the cage's own rim before it had a property for it
 # face, edge, rim, chosen in the real game. The nucleus's face is the bright blue because NucleusControlTint paints
 # the holder's colour there; a wall is dark all through, because it fills the view behind a world that must stand out;
-# a wall of thin open drawings (PICTURES) is mostly empty and is there to be read, so it is a step lighter
-PAINT = {"Nucleus": (BLUE, NAVY, LAVENDER), "Membrane": (DEEP, DEEP, SHADE), "Picture": (SHADE, SHADE, LAVENDER), "Shard": (NAVY, BRIGHT, BRIGHT)}
+# a wall of thin open drawings (PICTURES) is mostly empty and is there to be read, so it is a step lighter; a wall cut
+# out of card (parts/dioramas.py) has broad faces turned to the pilot, so those are ink, and its lines are lit by their normals
+PAINT = {"Nucleus": (BLUE, NAVY, LAVENDER), "Membrane": (DEEP, DEEP, SHADE), "Picture": (SHADE, SHADE, LAVENDER), "Card": (INK, INK, LAVENDER), "Shard": (NAVY, BRIGHT, BRIGHT)}
 
 BUDGET = {"Nucleus": 16000, "Membrane": 320000, "Shard": 80}         # triangles: a nucleus, a whole wall, one mote
 OPEN = 0.40                                   # share of the lines through a nucleus that must be clear: play goes on in it
@@ -1771,6 +1773,18 @@ ABOUT = {
     "Toughone": "a soldier with a nut that will not, and the squirrels on the lever",
     "Missedabit": "a whale stood on his tail, having his windows done",
     "Bothlacesatonce": "a pair of boots, and the mice who are tying them to each other",
+    "Toytheatre": "a ship at sea in a toy theatre, between rows of cardboard waves",
+    "Cottagewood": "a wood at night, and one lit window a long way in",
+    "Backrow": "the view from the cheap seats: heads, one tall hat, and a very small singer",
+    "Viaductpass": "fir trees, a train on a viaduct, and the mountains it is going through",
+    "Tigerleaves": "great leaves, a tiger who believes that nobody can see it, and a lost temple",
+    "Lastcaravan": "a cactus, a line of camels, and pyramids they will not get to tonight",
+    "Nextdoor": "a garden fence with cats on it, the washing, and everybody at their windows",
+    "Millpond": "reeds with a heron in them, a boat that has stopped for lunch, and a windmill",
+    "Othersideoftheglass": "hands on the glass, a reef, and a whale shark who takes a long time to go by",
+    "Tentomidnight": "railings, the ghosts who are early, and a church clock that says ten to",
+    "Ferncountry": "tree ferns, a very long neck having its breakfast, and a volcano clearing its throat",
+    "Chimneypots": "cats and chimney pots, the houses across the way, and the tall part of town",
     "Onelongone": "a dog with one end of the sausages, and the butcher with the other",
     "Pleasedonottouchhim": "an electric eel up a pole, and the houses he is lighting",
     "Onlyasfarasthewall": "a hen in a catapult, with her goggles on",
@@ -2504,10 +2518,14 @@ def layers(parts, folder, crystal=(0, 0, 0), phase=0.0):
 BLANK = "    - stream: 0\n      offset: 0\n      format: 0\n      dimension: 0\n"
 
 
-def mesh_asset(name, soup, unit=False):
-    """A native mesh, positions and flat normals only: nothing here reads a UV or a tangent. unit: bounds exactly +-1."""
+def mesh_asset(name, soup, unit=False, lit=None):
+    """A native mesh, positions and flat normals only: nothing here reads a UV or a tangent. unit: bounds exactly +-1.
+    lit: the triangles whose normals point out of the cell instead, which paints them in the material's rim colour."""
     n = np.cross(soup[:, 1] - soup[:, 0], soup[:, 2] - soup[:, 0])
-    soup, n = (q[np.linalg.norm(n, axis=1) > 0] for q in (soup, n))    # a triangle with no area has no way to face
+    faces = np.linalg.norm(n, axis=1) > 0                      # a triangle with no area has no way to face
+    if lit is not None:
+        n[lit] = soup[lit].mean(1)
+    soup, n = soup[faces], n[faces]
     n = n / np.linalg.norm(n, axis=1, keepdims=True)
     raw = np.concatenate([soup.reshape(-1, 3), np.repeat(n, 3, 0)], 1)
     key = np.round(raw, 5)
@@ -2648,10 +2666,10 @@ def membrane_files(name):
         f"  subdivisions: {s['subdivisions']}\n  radius: {s['radius']}\n"
         f"  capsuleMesh: {{fileID: 4300000, guid: {guid(f'Membrane {name} Piece')}, type: 2}}\n  capsuleScale: {{x: 1, y: 1, z: 1}}\n"
         f"  placementJitter: 0\n  radialJitter: 0\n  seed: 0\n  noiseFrequency: 0\n  noiseAmplitude: 0\n  pulseSpeed: 0\n"
-        f"  membraneMaterial: {{fileID: 2100000, guid: {guid('CellPartPicture' if name in PICTURES else 'CellPartMembrane')}, type: 2}}\n  renderingLayerMask: 1\n"
+        f"  membraneMaterial: {{fileID: 2100000, guid: {guid('CellPartCard' if name in DI.DIORAMAS else 'CellPartPicture' if name in PICTURES else 'CellPartMembrane')}, type: 2}}\n  renderingLayerMask: 1\n"
         f"  matrixUpdateHz: {hz}\n  animationPreset: {{fileID: 11400000, guid: {guid(f'Membrane {name} Motion')}, type: 2}}\n"
         f"  loopDuration: {loop}\n  bakeFps: {s['bakeFps']}\n")
-    return mesh_asset(f"Membrane {name} Piece", piece), motion, prefab
+    return mesh_asset(f"Membrane {name} Piece", piece, lit=DI.lines(name) if name in DI.DIORAMAS else None), motion, prefab
 
 
 def cytoplasm_prefab(mote, layout):
@@ -2844,7 +2862,7 @@ QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Br
          "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
-         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, *BD.BORDERS, *RB.RIBBONS, *ML.MURALS, *SO.STOREYS, *CA.CUTAWAYS, *XS.CROSSSECTIONS, *IN.INSIDES, *OT.OUTSIDES, *WA.WHEREABOUTS, *PZ.PREMISES, *EU.EXCURSIONS, *DE.DESTINATIONS, *DY.DAYSOUT, *FA.FARAFIELD, *BP.BIGPICTURES, *TA.TALLTALES, *TO.TALLORDERS, *FF.FARFETCHED, *OV.OVERSIZED, *XL.EXTRALARGE, *OS.OUTSIZE, *FL.FULLLENGTH, *HR.HEADROOM, *FS.FULLSTRETCH, *OD.OVERHEAD, *SY.SKYHIGH, *TY.TALLSTOREY, *SR.STANDINGROOM, *HL.HIGHANDLOW, *HS.HEADANDSHOULDERS, *LG.LEANINGS, *UD.UPANDDOWN, *TR.TAKENASREAD, *RO.ROOMFORONEMORE, *NS.NOBODYSAWATHING, *MQ.MISSEDABIT, *BL.BOTHLACESATONCE, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, *BD.BORDERS, *RB.RIBBONS, *ML.MURALS, *SO.STOREYS, *CA.CUTAWAYS, *XS.CROSSSECTIONS, *IN.INSIDES, *OT.OUTSIDES, *WA.WHEREABOUTS, *PZ.PREMISES, *EU.EXCURSIONS, *DE.DESTINATIONS, *DY.DAYSOUT, *FA.FARAFIELD, *BP.BIGPICTURES, *TA.TALLTALES, *TO.TALLORDERS, *FF.FARFETCHED, *OV.OVERSIZED, *XL.EXTRALARGE, *OS.OUTSIZE, *FL.FULLLENGTH, *HR.HEADROOM, *FS.FULLSTRETCH, *OD.OVERHEAD, *SY.SKYHIGH, *TY.TALLSTOREY, *SR.STANDINGROOM, *HL.HIGHANDLOW, *HS.HEADANDSHOULDERS, *LG.LEANINGS, *UD.UPANDDOWN, *TR.TAKENASREAD, *RO.ROOMFORONEMORE, *NS.NOBODYSAWATHING, *MQ.MISSEDABIT, *BL.BOTHLACESATONCE, *DI.DIORAMAS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
 PICTURES = (QUIET & set(MB.MEMBRANES)) - {"Veins", "Knitting", "Crazing", "Stitches", "Woodgrain", "Netting"}    # walls drawn a step lighter; these six cover too much for it
 CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
 

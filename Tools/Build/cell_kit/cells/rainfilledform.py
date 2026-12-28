@@ -554,7 +554,7 @@ SHOTS = {
     "counter": look(-F * 60 + UP * 700 + S * 330, F * 260 + UP * 640, 108, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Girders", "cytoplasm": ("Feather", "layers"), "sky": "Frost"}
+PARTS = {"nucleus": "Peel", "membrane": "Girders", "cytoplasm": ("Feather", "layers"), "sky": "Croakers"}
 FLORA = [
     {"species": "Poinsettia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Holly", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

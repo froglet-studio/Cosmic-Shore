@@ -548,7 +548,7 @@ SHOTS = {
     "stalls": look(-F * 330 + UP * 960 + S * 60, UP * 560 + F * 420, 112, UP),
     "under": look(-S * 800 + UP * 760 + F * 640, UP * 660, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Parade", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Parade", "streams"), "sky": "Brisk"}
 FLORA = [
     {"species": "Dahlia", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.59},
     {"species": "Milkweed", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.44},

@@ -560,7 +560,7 @@ SHOTS = {
     "cake": look(F * 1000 + UP * 160 - S * 60, UP * 420 + F * 80, 106, UP),
     "under": look(-S * 900 + UP * 700 + F * 560, UP * 600, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Brambles", "cytoplasm": ("Cinders", "clumps"), "sky": "Well"}
+PARTS = {"nucleus": "Peel", "membrane": "Trojanhorse", "cytoplasm": ("Cinders", "clumps"), "sky": "Well"}
 FLORA = [
     {"species": "Houseleek", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "ScaleTree", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

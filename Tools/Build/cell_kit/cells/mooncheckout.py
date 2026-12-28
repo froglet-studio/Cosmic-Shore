@@ -569,7 +569,7 @@ SHOTS = {
     "maureen": look(F * 420 + UP * 720 + S * 420, UP * 700 + S * 60, 110, UP),
     "under": look(-S * 900 + UP * 620 + F * 480, UP * 520 - S * 140, 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Kitchen", "even"), "sky": "Pleats"}
+PARTS = {"nucleus": "Peel", "membrane": "Goldmine", "cytoplasm": ("Kitchen", "even"), "sky": "Pleats"}
 FLORA = [
     {"species": "AngelTrumpet", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},
     {"species": "PaperLantern", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

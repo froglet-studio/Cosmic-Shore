@@ -567,7 +567,7 @@ SHOTS = {
     "gull": look(F * 260 + UP * 1080, UP * 480, 108, F),
     "under": look(-S * 660 + UP * 960 + F * 440, UP * 580, 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ivy", "cytoplasm": ("Tideline", "clumps"), "sky": "Tissue"}
+PARTS = {"nucleus": "Peel", "membrane": "Ivy", "cytoplasm": ("Tideline", "clumps"), "sky": "Perfectlysafe"}
 FLORA = [
     {"species": "Mangrove", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Padina", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

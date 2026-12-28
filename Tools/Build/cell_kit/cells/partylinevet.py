@@ -575,7 +575,7 @@ SHOTS = {
     "thevet": look(F * 480 + UP * 620 + S * 200, UP * 560 + F * 60, 108, UP),
     "under": look(-S * 880 + UP * 820 + F * 480, UP * 620, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Fronds", "cytoplasm": ("Birdsong", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Peel", "membrane": "Viaductpass", "cytoplasm": ("Birdsong", "streams"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Columbine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Dahlia", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

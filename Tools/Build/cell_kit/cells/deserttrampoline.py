@@ -560,7 +560,7 @@ SHOTS = {
     "nextdoor": look(-F * 200 + UP * 620 + S * 230, UP * 760 + F * 130 - S * 60, 114, UP),
     "under": look(-S * 900 + UP * 820 + F * 480, UP * 720, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Swarm", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Swarm", "streams"), "sky": "Cameltrain"}
 FLORA = [
     {"species": "OrganPipe", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.49},
     {"species": "QuiverTree", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

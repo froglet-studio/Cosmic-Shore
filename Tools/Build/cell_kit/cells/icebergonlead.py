@@ -577,7 +577,7 @@ SHOTS = {
     "duchess": look(F * 320 + UP * 760 + S * 330, UP * 520 + S * 440 - F * 200, 108, UP),
     "under": look(-S * 900 + UP * 760 + F * 520, UP * 620, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Tideline", "streams"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Tideline", "streams"), "sky": "Gondolas"}
 FLORA = [
     {"species": "Spruce", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.43},
     {"species": "WindPine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

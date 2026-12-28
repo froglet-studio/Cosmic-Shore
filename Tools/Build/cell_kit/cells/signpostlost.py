@@ -522,7 +522,7 @@ SHOTS = {
     "roads": look(-F * 560 + UP * 330 + S * 30, -F * 420 - UP * 640, 112, -F),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Scales", "cytoplasm": ("Meadow", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Peel", "membrane": "Scales", "cytoplasm": ("Meadow", "even"), "sky": "Highplace"}
 FLORA = [
     {"species": "Chestnut", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Carrot", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

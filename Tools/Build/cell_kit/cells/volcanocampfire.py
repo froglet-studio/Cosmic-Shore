@@ -549,7 +549,7 @@ SHOTS = {
     "burnt": look(-S * 420 + UP * 660 + F * 640, UP * 600 + F * 60, 108, UP),
     "under": look(-S * 720 + UP * 860 + F * 420, UP * 780, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Brambles", "cytoplasm": ("Cinders", "streams"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Peel", "membrane": "Ferncountry", "cytoplasm": ("Cinders", "streams"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Dahlia", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.59},
     {"species": "Houseleek", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

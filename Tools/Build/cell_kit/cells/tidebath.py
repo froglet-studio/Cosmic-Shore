@@ -560,7 +560,7 @@ SHOTS = {
     "soup": look(-S * 160 + UP * 1080 + F * 200, UP * 640, 108, F),
     "under": look(-S * 860 + UP * 700 + F * 520, UP * 640, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Pond", "clumps"), "sky": "Aurora"}
+PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Pond", "clumps"), "sky": "Attheplugend"}
 FLORA = [
     {"species": "Pomegranate", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.58},
     {"species": "Pitaya", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.41},

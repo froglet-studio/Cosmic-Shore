@@ -572,7 +572,7 @@ SHOTS = {
     "clock": look(F * 380 + UP * 640 + S * 110, F * 520 + UP * 560 - S * 160, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Masonry", "cytoplasm": ("Tideline", "layers"), "sky": "Vigil"}
+PARTS = {"nucleus": "Peel", "membrane": "Tentomidnight", "cytoplasm": ("Tideline", "layers"), "sky": "Vigil"}
 FLORA = [
     {"species": "SolomonsSeal", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Fritillary", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

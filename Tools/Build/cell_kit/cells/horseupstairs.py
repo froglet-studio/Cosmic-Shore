@@ -17,7 +17,7 @@ SEED = 2053
 NAME = "They Can Go Up but They Can Not Come Down"
 DESCRIPTION = "A horse with its head out of the upstairs window, over the core, which is the hanging basket. It'd only been left in the yard. And the back door was open, and there's a hall, and there's stairs. It went up. There's a horse in the back bedroom. And it's had its head out since dinner time, and it's very pleased, it can see right over to the church. And they can go up. It's coming down that they can't do. It's how their knees go. So they've rung the fire brigade, and the fire brigade's asked which floor. And it's eaten what it can reach."
 SUBJECT = "A horse stuck upstairs in a farmhouse with its head out of the bedroom window, fire brigade ladder"
-PARTS = {"nucleus": "Rootball", "membrane": "Foam", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Rootball", "membrane": "Nextdoor", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living horse, upstairs",
     "today": "a fire brigade, and somebody's mum",

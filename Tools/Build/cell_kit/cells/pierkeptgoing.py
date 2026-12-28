@@ -560,7 +560,7 @@ SHOTS = {
     "holland": look(-F * 700 + UP * 640 - S * 260, UP * 120, 110, UP),
     "under": look(-S * 1040 + UP * 300 + F * 200, UP * 40, 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Seafront", "streams"), "sky": "Window"}
+PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Seafront", "streams"), "sky": "Longnecks"}
 FLORA = [
     {"species": "Mangrove", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "MushroomCoral", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},

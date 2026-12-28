@@ -562,7 +562,7 @@ SHOTS = {
     "nansstring": look(F * 860 + UP * 560 + S * 420, UP * 480 + F * 230, 104, UP),
     "under": look(-S * 860 + UP * 700 + F * 600, UP * 580, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Tideline", "clumps"), "sky": "Edge"}
+PARTS = {"nucleus": "Peel", "membrane": "Harvesthome", "cytoplasm": ("Tideline", "clumps"), "sky": "Edge"}
 FLORA = [
     {"species": "PipeCoral", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.8},
     {"species": "Pineapple", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

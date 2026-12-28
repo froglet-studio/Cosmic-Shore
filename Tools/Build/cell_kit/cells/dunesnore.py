@@ -542,7 +542,7 @@ SHOTS = {
     "snore": look(-F * 1060 + UP * 420 + S * 60, UP * 560 - F * 300, 110, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Tendrils", "cytoplasm": ("Dig", "streams"), "sky": "Vigil"}
+PARTS = {"nucleus": "Peel", "membrane": "Tendrils", "cytoplasm": ("Dig", "streams"), "sky": "Hasallday"}
 FLORA = [
     {"species": "SpiderLily", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.35},
     {"species": "CobraLily", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.7},

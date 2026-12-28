@@ -513,7 +513,7 @@ SHOTS = {
     "that": look(-F * 640 + UP * 430 + S * 330, -F * 400 + UP * 160, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bulrushes", "cytoplasm": ("Pond", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Peel", "membrane": "Millpond", "cytoplasm": ("Pond", "even"), "sky": "Pencil"}
 FLORA = [
     {"species": "Nigella", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
     {"species": "NoddingMoss", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

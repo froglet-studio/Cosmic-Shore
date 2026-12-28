@@ -549,7 +549,7 @@ SHOTS = {
     "boats": look(-S * 700 + UP * 800 + F * 300, UP * 580, 114, UP),
     "under": look(-F * 760 + UP * 820, UP * 600, 114, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Puddle", "streams"), "sky": "Coal"}
+PARTS = {"nucleus": "Peel", "membrane": "Millpond", "cytoplasm": ("Puddle", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "NoddingMoss", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "MermaidCup", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

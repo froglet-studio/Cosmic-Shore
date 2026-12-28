@@ -546,7 +546,7 @@ SHOTS = {
     "sign": look(F * 760 + UP * 620 + S * 200, F * 330 + UP * 560 + S * 120, 104, UP),
     "under": look(F * 660 + UP * 560 - S * 560, F * 200 + UP * 440 - S * 160, 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Puddle", "streams"), "sky": "Drifters"}
+PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Puddle", "streams"), "sky": "Bounceandagain"}
 FLORA = [
     {"species": "GiantPad", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "BubbleCoral", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

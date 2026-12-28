@@ -547,7 +547,7 @@ SHOTS = {
     "shirt": look(F * 600 + UP * 720 + S * 200, UP * 660 + S * 400 - F * 60, 104, UP),
     "under": look(-F * 700 + UP * 800 + S * 200, UP * 480 + S * 80, 114, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Crazing", "cytoplasm": ("Meadow", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peel", "membrane": "Crazing", "cytoplasm": ("Meadow", "clumps"), "sky": "Andpullandpull"}
 FLORA = [
     {"species": "Padina", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.48},
     {"species": "Elkhorn", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

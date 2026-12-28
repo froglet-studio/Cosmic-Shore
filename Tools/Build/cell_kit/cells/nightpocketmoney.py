@@ -555,7 +555,7 @@ SHOTS = {
     "purse": look(S * 600 + UP * 780 + F * 420, UP * 620, 114, UP),
     "under": look(F * 260 + UP * 1040, UP * 500 + F * 160, 114, F),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bats", "cytoplasm": ("Midnight", "even"), "sky": "Marbling"}
+PARTS = {"nucleus": "Peel", "membrane": "Bats", "cytoplasm": ("Midnight", "even"), "sky": "Wolves"}
 FLORA = [
     {"species": "AngelTrumpet", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},
     {"species": "PaperLantern", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

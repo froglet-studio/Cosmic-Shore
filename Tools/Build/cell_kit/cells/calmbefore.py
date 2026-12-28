@@ -527,7 +527,7 @@ SHOTS = {
     "storm": look(-F * 330 + UP * 840 + S * 300, -F * 620 + UP * 260 - S * 30, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lilypads", "cytoplasm": ("Tideline", "layers"), "sky": "Hush"}
+PARTS = {"nucleus": "Peel", "membrane": "Toytheatre", "cytoplasm": ("Tideline", "layers"), "sky": "Hush"}
 FLORA = [
     {"species": "Columbine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "ScaleTree", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

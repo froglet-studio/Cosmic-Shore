@@ -574,7 +574,7 @@ SHOTS = {
     "leeds": look(F * 860 + UP * 180 + S * 300, UP * 330 + F * 200, 106, UP),
     "under": look(-S * 900 + UP * 820 + F * 520, UP * 680, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Kitchen", "clumps"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Kitchen", "clumps"), "sky": "Starchart"}
 FLORA = [
     {"species": "SpiderPlant", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Banana", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

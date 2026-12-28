@@ -580,7 +580,7 @@ SHOTS = {
     "cupboard": look(F * 520 + UP * 680 - S * 420, UP * 660, 112, UP),
     "under": look(-F * 660 + UP * 760 + S * 160, UP * 660, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Columns", "cytoplasm": ("Kitchen", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Millpond", "cytoplasm": ("Kitchen", "even"), "sky": "Nursery"}
 FLORA = [
     {"species": "SeaPalm", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Cypress", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.45},

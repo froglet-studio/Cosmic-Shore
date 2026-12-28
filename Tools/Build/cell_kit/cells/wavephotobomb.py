@@ -553,7 +553,7 @@ SHOTS = {
     "behind": look(-F * 780 + UP * 900 + S * 200, UP * 660, 104, UP),
     "under": look(-S * 640 + UP * 760 + F * 520, UP * 680 - F * 60, 96, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Tideline", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Peel", "membrane": "Toytheatre", "cytoplasm": ("Tideline", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "BubbleCoral", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "SeaSquirt", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.49},

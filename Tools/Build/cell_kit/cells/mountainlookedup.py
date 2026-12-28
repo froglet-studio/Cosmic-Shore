@@ -550,7 +550,7 @@ SHOTS = {
     "knew": look(-F * 860 + UP * 330 + S * 200, -F * 420 + UP * 220, 108, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Pinewood", "streams"), "sky": "Pencil"}
+PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Pinewood", "streams"), "sky": "Onlybit"}
 FLORA = [
     {"species": "WindPine", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "PowderPuff", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

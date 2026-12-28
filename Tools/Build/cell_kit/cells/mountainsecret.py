@@ -526,7 +526,7 @@ SHOTS = {
     "ribbon": look(F * 660 + UP * 640 - S * 260, F * 280 + UP * 500, 104, UP),
     "under": look(-F * 700 + UP * 760 + S * 240, UP * 660, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Parade", "streams"), "sky": "Veil"}
+PARTS = {"nucleus": "Peel", "membrane": "Viaductpass", "cytoplasm": ("Parade", "streams"), "sky": "Veil"}
 FLORA = [
     {"species": "Gentian", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 1},
     {"species": "Clubmoss", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.43},

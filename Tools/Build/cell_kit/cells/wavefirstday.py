@@ -533,7 +533,7 @@ SHOTS = {
     "board": look(-F * 760 + UP * 640 - S * 420, UP * 640 - F * 60, 108, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Trellis", "cytoplasm": ("Tideline", "layers"), "sky": "Horizon"}
+PARTS = {"nucleus": "Peel", "membrane": "Greatwave", "cytoplasm": ("Tideline", "layers"), "sky": "Horizon"}
 FLORA = [
     {"species": "SeaPalm", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "BubbleCoral", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

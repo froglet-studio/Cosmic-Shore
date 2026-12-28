@@ -511,7 +511,7 @@ SHOTS = {
     "legs": look(-F * 500 + UP * 700 - S * 360, UP * 860 + S * 120, 108, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Tussock", "cytoplasm": ("Seafront", "layers"), "sky": "Edge"}
+PARTS = {"nucleus": "Peel", "membrane": "Bothlacesatonce", "cytoplasm": ("Seafront", "layers"), "sky": "Edge"}
 FLORA = [
     {"species": "Milkweed", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.44},
     {"species": "Pollen", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

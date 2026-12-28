@@ -217,7 +217,7 @@ SHOTS = {
     "stone": eye([520, 860, -1300], [0, 260, 0], 74),
     "kitchen": eye([60, -520, -1660], [0, -340, 0], 68),
 }
-PARTS = {"nucleus": "Koi", "membrane": "Dinghies", "cytoplasm": ("Fishhook", "even"), "sky": "Seaside"}
+PARTS = {"nucleus": "Koi", "membrane": "Othersideoftheglass", "cytoplasm": ("Fishhook", "even"), "sky": "Seaside"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

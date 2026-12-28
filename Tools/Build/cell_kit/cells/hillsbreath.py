@@ -528,7 +528,7 @@ SHOTS = {
     "cow": look(-F * 560 + UP * 760 - S * 60, UP * 600 + F * 60, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Tussock", "cytoplasm": ("Meadow", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Tussock", "cytoplasm": ("Meadow", "streams"), "sky": "Tenpaces"}
 FLORA = [
     {"species": "Columbine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Houseleek", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

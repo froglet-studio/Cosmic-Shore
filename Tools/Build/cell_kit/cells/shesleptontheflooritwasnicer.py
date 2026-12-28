@@ -235,7 +235,7 @@ SHOTS = {
     "pineapple": eye([680, -60, -1550], [180, -80, 0], 70),
     "bow": eye([-860, 200, -1500], [-200, 0, -60], 74),
 }
-PARTS = {"nucleus": "Hats", "membrane": "Palmgrove", "cytoplasm": ("Feather", "even"), "sky": "Stillwater"}
+PARTS = {"nucleus": "Hats", "membrane": "Chimneypots", "cytoplasm": ("Feather", "even"), "sky": "Stillwater"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

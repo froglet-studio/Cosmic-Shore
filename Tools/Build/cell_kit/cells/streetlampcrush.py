@@ -557,7 +557,7 @@ SHOTS = {
     "blush": look(F * 420 + UP * 760 + S * 230, UP * 760 + S * 420, 100, UP),
     "under": look(-F * 700 + UP * 760 + S * 160, UP * 700, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Midnight", "even"), "sky": "Smoke"}
+PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Midnight", "even"), "sky": "Upstairsatthefront"}
 FLORA = [
     {"species": "Ginkgo", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.7},
     {"species": "StranglerFig", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

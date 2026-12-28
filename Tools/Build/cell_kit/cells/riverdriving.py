@@ -573,7 +573,7 @@ SHOTS = {
     "pocock": look(-F * 900 + UP * 560 + S * 100, UP * 200, 108, UP),
     "under": look(-S * 860 + UP * 620 + F * 620, UP * 520, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Hedgerow", "streams"), "sky": "Shallows"}
+PARTS = {"nucleus": "Peel", "membrane": "Millpond", "cytoplasm": ("Hedgerow", "streams"), "sky": "Shallows"}
 FLORA = [
     {"species": "Chilli", "element": "Charge", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.45},
     {"species": "Grapevine", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.46},

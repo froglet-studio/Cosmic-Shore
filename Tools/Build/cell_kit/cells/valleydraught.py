@@ -502,7 +502,7 @@ SHOTS = {
     "dog": look(F * 380 + UP * 820 + S * 260, UP * 640 + S * 130, 106, UP),
     "under": look(F * 440 - UP * 570 + S * 50, F * 10 - UP * 610, 110, F - UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Fronds", "cytoplasm": ("Hedgerow", "streams"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Fronds", "cytoplasm": ("Hedgerow", "streams"), "sky": "Hehasseenyou"}
 FLORA = [
     {"species": "MonkeyPuzzle", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Cooksonia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.48},

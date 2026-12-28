@@ -581,7 +581,7 @@ SHOTS = {
     "upstairs": look(-S * 620 + UP * 940 + F * 300, UP * 740 + S * 160, 108, UP),
     "under": look(-S * 800 + UP * 560 + F * 480, UP * 580 - S * 60, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ivy", "cytoplasm": ("Kitchen", "clumps"), "sky": "Frost"}
+PARTS = {"nucleus": "Peel", "membrane": "Departmentstore", "cytoplasm": ("Kitchen", "clumps"), "sky": "Frost"}
 FLORA = [
     {"species": "WindPine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Poinsettia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

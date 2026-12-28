@@ -216,7 +216,7 @@ SHOTS = {
     "frog": eye([640, 420, -1280], [0, 120, 0], 84),
     "side": eye([-1140, 60, -920], [0, -160, 0], 84),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Lilypads", "cytoplasm": ("Tulip", "even"), "sky": "Stillwater"}
+PARTS = {"nucleus": "Suds", "membrane": "Millpond", "cytoplasm": ("Tulip", "even"), "sky": "Stillwater"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

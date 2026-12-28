@@ -533,7 +533,7 @@ SHOTS = {
     "sitting": look(F * 660 + UP * 640 - S * 240, F * 100 + UP * 620, 104, UP),
     "under": look(-F * 680 + UP * 760 - S * 200, UP * 720, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Seafront", "streams"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Arkworks", "cytoplasm": ("Seafront", "streams"), "sky": "Twilight"}
 FLORA = [
     {"species": "GlobeThistle", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Turnip", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

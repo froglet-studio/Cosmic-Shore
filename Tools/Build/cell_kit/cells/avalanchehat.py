@@ -508,7 +508,7 @@ SHOTS = {
     "bottom": look(-F * 160 + UP * 1090 + S * 130, F * 330 + UP * 520, 108, UP),
     "under": look(F * 560 + UP * 800 - S * 460, F * 60 + UP * 700, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Feather", "clumps"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Peel", "membrane": "Fathoms", "cytoplasm": ("Feather", "clumps"), "sky": "Lanterns"}
 FLORA = [
     {"species": "PussyWillow", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Poinsettia", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

@@ -525,7 +525,7 @@ SHOTS = {
     "daves": look(-F * 60 + UP * 1010 - S * 20, F * 260 + UP * 700 + S * 220, 112, F),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Meadow", "even"), "sky": "Colony"}
+PARTS = {"nucleus": "Peel", "membrane": "Bigtent", "cytoplasm": ("Meadow", "even"), "sky": "Colony"}
 FLORA = [
     {"species": "Cotton", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.46},
     {"species": "Moonwort", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

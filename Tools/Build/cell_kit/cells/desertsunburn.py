@@ -544,7 +544,7 @@ SHOTS = {
     "camel": look(F * 160 + UP * 1040, UP * 420, 114, F),
     "under": look(-S * 760 + UP * 560 + F * 420, UP * 440 - S * 160, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Cinders", "streams"), "sky": "Coal"}
+PARTS = {"nucleus": "Peel", "membrane": "Goeswithanything", "cytoplasm": ("Cinders", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "PowderPuff", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "PussyWillow", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

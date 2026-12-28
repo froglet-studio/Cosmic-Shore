@@ -535,7 +535,7 @@ SHOTS = {
     "lid": look(F * 860 + UP * 560 + S * 430, F * 660 + UP * 480 + S * 60, 100, UP),
     "under": look(F * 330 - UP * 540 - S * 330, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bulrushes", "cytoplasm": ("Pond", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Peel", "membrane": "Bulrushes", "cytoplasm": ("Pond", "even"), "sky": "Savanna"}
 FLORA = [
     {"species": "WaterNet", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.49},
     {"species": "Salvinia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.46},

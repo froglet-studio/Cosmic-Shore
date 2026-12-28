@@ -571,7 +571,7 @@ SHOTS = {
     "tenant": look(F * 460 + UP * 580 - S * 260, UP * 740 + S * 30, 112, UP),
     "under": look(-S * 880 + UP * 880 + F * 420, UP * 700, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Birdsong", "clumps"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Birdsong", "clumps"), "sky": "Howmuchisthebigone"}
 FLORA = [
     {"species": "Poinsettia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "WindPine", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

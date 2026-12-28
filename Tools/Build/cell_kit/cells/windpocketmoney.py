@@ -519,7 +519,7 @@ SHOTS = {
     "leaves": look(F * 520 + UP * 560 + S * 330, -F * 330 + UP * 620 + S * 60, 110, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Labyrinths", "cytoplasm": ("Oakfall", "streams"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Prisonbreak", "cytoplasm": ("Oakfall", "streams"), "sky": "Twilight"}
 FLORA = [
     {"species": "PampasGrass", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Cotton", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.46},

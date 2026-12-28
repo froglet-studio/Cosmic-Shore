@@ -542,7 +542,7 @@ SHOTS = {
     "bag": look(F * 760 - UP * 480 + S * 260, F * 420 + UP * 100, 100, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Pawprints", "cytoplasm": ("Midnight", "streams"), "sky": "Well"}
+PARTS = {"nucleus": "Peel", "membrane": "Chimneypots", "cytoplasm": ("Midnight", "streams"), "sky": "Well"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -578,7 +578,7 @@ SHOTS = {
     "gate": look(F * 420 + UP * 620 - S * 60, UP * 640 - S * 260, 110, UP),
     "under": look(-S * 860 + UP * 720 + F * 400, UP * 620, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Puddle", "clumps"), "sky": "Veil"}
+PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Puddle", "clumps"), "sky": "Justbehindtheears"}
 FLORA = [
     {"species": "Boojum", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "SpiralAloe", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

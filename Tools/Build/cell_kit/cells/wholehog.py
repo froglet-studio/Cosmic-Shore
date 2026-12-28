@@ -549,7 +549,7 @@ SHOTS = {
     "ears": look(F * 870 - S * 115 + UP * 600, F * 370 - S * 214 + UP * 742, 88, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bulrushes", "cytoplasm": ("Kitchen", "even"), "sky": "Tissue"}
+PARTS = {"nucleus": "Peel", "membrane": "Bulrushes", "cytoplasm": ("Kitchen", "even"), "sky": "Bounceandagain"}
 FLORA = [
     {"species": "Hogweed", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Chestnut", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

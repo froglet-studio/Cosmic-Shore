@@ -566,7 +566,7 @@ SHOTS = {
     "postman": look(-S * 640 + UP * 760 + F * 460, UP * 560, 114, UP),
     "under": look(F * 200 + UP * 1040, UP * 480 + F * 80, 114, F),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Filings", "cytoplasm": ("Seafront", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Peel", "membrane": "Lastcaravan", "cytoplasm": ("Seafront", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Bottlebrush", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Hydrangea", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},

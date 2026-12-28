@@ -1271,6 +1271,18 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Toughone | a soldier with a nut that will not, and the squirrels on the lever | still | nuts, seeds, squirrels, teeth |
 | Missedabit | a whale stood on his tail, having his windows done | still | whales, towers, windows, tides |
 | Bothlacesatonce | a pair of boots, and the mice who are tying them to each other | still | boots, mice, knots, mornings |
+| Toytheatre | a ship at sea in a toy theatre, between rows of cardboard waves | still, in three depths | ships, stages, storms, toys |
+| Cottagewood | a wood at night, and one lit window a long way in | still, in three depths | woods, owls, fairy tales, being lost |
+| Backrow | the view from the cheap seats: heads, one tall hat, and a very small singer | still, in three depths | music, theatres, crowds, waiting |
+| Viaductpass | fir trees, a train on a viaduct, and the mountains it is going through | still, in three depths | railways, mountains, bridges, snow |
+| Tigerleaves | great leaves, a tiger who believes that nobody can see it, and a lost temple | still, in three depths | jungles, cats, ruins, hiding |
+| Lastcaravan | a cactus, a line of camels, and pyramids they will not get to tonight | still, in three depths | deserts, dunes, long walks, heat |
+| Nextdoor | a garden fence with cats on it, the washing, and everybody at their windows | still, in three depths | gardens, washing, gossip, houses |
+| Millpond | reeds with a heron in them, a boat that has stopped for lunch, and a windmill | still, in three depths | ponds, rivers, birds, slow afternoons |
+| Othersideoftheglass | hands on the glass, a reef, and a whale shark who takes a long time to go by | still, in three depths | the sea, fish, reefs, outings |
+| Tentomidnight | railings, the ghosts who are early, and a church clock that says ten to | still, in three depths | ghosts, graves, bats, clocks |
+| Ferncountry | tree ferns, a very long neck having its breakfast, and a volcano clearing its throat | still, in three depths | dinosaurs, fossils, volcanoes, ferns |
+| Chimneypots | cats and chimney pots, the houses across the way, and the tall part of town | still, in three depths | roofs, towns, smoke, night |
 | Onelongone | a dog with one end of the sausages, and the butcher with the other | still | dogs, strings, loops, shops |
 | Pleasedonottouchhim | an electric eel up a pole, and the houses he is lighting | still | eels, sparks, lamps, wires |
 | Onlyasfarasthewall | a hen in a catapult, with her goggles on | still | birds, launches, targets, nerve |
@@ -2245,6 +2257,14 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
   place is on the pole, so turning it carries it along the wall: a train, a caravan, a sea serpent. Six or eight copies close the band, five bands fill the wall,
   each smaller as it stands higher. `LOOPS` gives the seconds of one round; between 120 and 360 reads as walking pace. Draw what travels with a ground line that
   is the same all along, so only the figures seem to move.
+- **A wall can have real depth**, as in `parts/dioramas.py`: a toy theatre in three layers, the front one near the wall's own radius and the back one a
+  sixth further out (the kit holds a wall to 1,050 to 1,400). Every figure is cut out of card: its outline is drawn and its inside filled, so the front hides
+  the back, and the layers slide past one another as the pilot flies. Compose it like a stage: something tall and near at the sides, the joke in the
+  middle layer, one large plain thing at the back, and a gap in the front to see it through. `stage` stands each cut-out ten units in front of whatever
+  it overlaps; less than that and the outline behind shows through. A broad face turned to the pilot takes the material's first colour, and goes over
+  to the second as he moves off to the side: painted like the other walls the first twelve came out as pale blank shapes with their lines lost (flown,
+  2026-12-28). So card has a material of its own, ink for both, and its lines are lit by their normals: `lines` marks them, `mesh_asset` turns those
+  normals out of the cell, and the material's fresnel then paints them in full rim colour from anywhere inside. Its ground is filled, so it covers the lower sky: give it a quiet sky and a cell whose middle is low.
 - **A wall can be one tall picture, floor to roof**, as in `parts/murals.py`, `parts/storeys.py`, `parts/cutaways.py`, `parts/crosssections.py`, `parts/insides.py`, `parts/outsides.py` and `parts/whereabouts.py`: `tall` lays a drawing 2,000 units high on the ball itself, four to six times round. A
   beanstalk, the whole depth of the sea, a gorilla on a tower. It stands still and has one subject, so give it to a cell with open sky (`covered` under 60%).
 - **The tall pictures told soonest hold one big thing** a person can name, floor to roof (a kraken, an owl, a hand), with small people doing something to it. A busy

@@ -586,7 +586,7 @@ SHOTS = {
     "tail": look(F * 520 + UP * 660 - S * 420, UP * 540 + S * 60, 110, UP),
     "under": look(-S * 860 + UP * 800 + F * 480, UP * 560, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Tideline", "clumps"), "sky": "Drifters"}
+PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Tideline", "clumps"), "sky": "Nothingbutcoppers"}
 FLORA = [
     {"species": "SeaSquirt", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.49},
     {"species": "Padina", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.48},

@@ -553,7 +553,7 @@ SHOTS = {
     "bill": look(F * 760 + UP * 330 + S * 90, F * 260 - UP * 330, 110, UP),
     "under": look(-F * 760 + UP * 640 - S * 160, UP * 620, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Tideline", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Tideline", "even"), "sky": "Perfectlysafe"}
 FLORA = [
     {"species": "SeaPalm", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "SeaLily", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

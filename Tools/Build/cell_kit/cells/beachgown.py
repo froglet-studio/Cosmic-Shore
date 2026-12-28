@@ -553,7 +553,7 @@ SHOTS = {
     "pier": look(F * 260 + UP * 940 - S * 160, UP * 940, 104, UP),
     "under": look(-F * 660 + UP * 760 + S * 160, UP * 640, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Seafront", "clumps"), "sky": "Drifters"}
+PARTS = {"nucleus": "Peel", "membrane": "Tentomidnight", "cytoplasm": ("Seafront", "clumps"), "sky": "Drifters"}
 FLORA = [
     {"species": "PipeCoral", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.8},
     {"species": "PussyWillow", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

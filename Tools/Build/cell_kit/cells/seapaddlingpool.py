@@ -554,7 +554,7 @@ SHOTS = {
     "feetup": look(F * 160 + UP * 1090 + S * 260, UP * 600 + F * 60, 108, F),
     "under": look(-S * 860 + UP * 780 + F * 520, UP * 640, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Puddle", "clumps"), "sky": "Edge"}
+PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Puddle", "clumps"), "sky": "Onlyuptoyourknees"}
 FLORA = [
     {"species": "PowderPuff", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "TableCoral", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

@@ -550,7 +550,7 @@ SHOTS = {
     "mittens": look(F * 900 + UP * 250 - S * 120, F * 420 + UP * 270 + S * 60, 110, UP),
     "under": look(-F * 640 + UP * 640 + S * 330, UP * 640 - S * 60, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Pinwheels", "cytoplasm": ("Feather", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Peel", "membrane": "Pinwheels", "cytoplasm": ("Feather", "even"), "sky": "Whatisleft"}
 FLORA = [
     {"species": "Poinsettia", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Hogweed", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

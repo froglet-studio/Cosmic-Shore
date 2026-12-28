@@ -571,7 +571,7 @@ SHOTS = {
     "trodden": look(-F * 240 + UP * 640 - S * 220, UP * 690 + S * 20 + F * 40, 114, UP),
     "under": look(-S * 860 + UP * 880 + F * 420, UP * 620, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Kitchen", "streams"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Peel", "membrane": "Filmstudio", "cytoplasm": ("Kitchen", "streams"), "sky": "Upwelling"}
 FLORA = [
     {"species": "Bottlebrush", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "GooseBarnacle", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.49},

@@ -17,7 +17,7 @@ SEED = 2025
 NAME = "It Is Looking at You While It Does It"
 DESCRIPTION = "A cat on a shelf with one paw on the core, and it's looking at you while it does it. There were six. They were a wedding present. And it's not knocked them off, you couldn't say knocked. It's just put its paw on, very soft, and it's moved it a bit. And it's stopped. And it's looked at you. And you've said its name in that voice. And it's moved it a bit more. There's five on the floor already, and you did the voice for all of them. And it can see you've got your hands in the sink. It's known all along you've got your hands in the sink."
 SUBJECT = "A cat pushing a glass off a kitchen shelf while staring at its owner."
-PARTS = {"nucleus": "Shattered", "membrane": "Fronds", "cytoplasm": ("Splinter", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Shattered", "membrane": "Othersideoftheglass", "cytoplasm": ("Splinter", "even"), "sky": "Window"}
 ORIGIN = {
     "maker": "a living cat who wants its tea",
     "today": "whoever is doing the washing up",

@@ -529,7 +529,7 @@ SHOTS = {
     "chair": look(F * 860 + UP * 330 + S * 430, F * 660 - UP * 160 + S * 60, 100, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Netting", "cytoplasm": ("Pond", "layers"), "sky": "Window"}
+PARTS = {"nucleus": "Peel", "membrane": "Moonshot", "cytoplasm": ("Pond", "layers"), "sky": "Window"}
 FLORA = [
     {"species": "Houseleek", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "GiantPad", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

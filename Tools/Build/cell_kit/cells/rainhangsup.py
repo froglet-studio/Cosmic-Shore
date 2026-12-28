@@ -550,7 +550,7 @@ SHOTS = {
     "rain": look(F * 620 + UP * 820 + S * 160, F * 100 + UP * 660 + S * 300, 98, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lilypads", "cytoplasm": ("Puddle", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Peel", "membrane": "Lilypads", "cytoplasm": ("Puddle", "streams"), "sky": "Untildark"}
 FLORA = [
     {"species": "JadeVine", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.51},
     {"species": "Cotton", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.46},

@@ -554,7 +554,7 @@ SHOTS = {
     "camel": look(F * 460 + UP * 760 - S * 460, UP * 640 - S * 260, 108, UP),
     "under": look(-S * 860 + UP * 780 + F * 480, UP * 620, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Tideline", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Tideline", "clumps"), "sky": "Fancorals"}
 FLORA = [
     {"species": "Aeonium", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "SeaSquirt", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.49},

@@ -564,7 +564,7 @@ SHOTS = {
     "hands": look(-F * 60 + UP * 830 + S * 420, -F * 360 + UP * 460 - S * 60, 108, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Beads", "cytoplasm": ("Seafront", "clumps"), "sky": "Smoke"}
+PARTS = {"nucleus": "Peel", "membrane": "Beads", "cytoplasm": ("Seafront", "clumps"), "sky": "Straightthrough"}
 FLORA = [
     {"species": "SeaSquirt", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.49},
     {"species": "Padina", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.48},

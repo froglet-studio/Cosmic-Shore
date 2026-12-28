@@ -535,7 +535,7 @@ SHOTS = {
     "tug": look(F * 370 + UP * 660 + S * 190, F * 20 + UP * 640, 108, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lace", "cytoplasm": ("Midnight", "even"), "sky": "Aurora"}
+PARTS = {"nucleus": "Peel", "membrane": "Rooftops", "cytoplasm": ("Midnight", "even"), "sky": "Aurora"}
 FLORA = [
     {"species": "Poinsettia", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "QuakingGrass", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

@@ -17,7 +17,7 @@ SEED = 2040
 NAME = "He Did It First and She Did It Back"
 DESCRIPTION = "A gorilla on one side of the glass and a little girl on the other, with a hand each on it, and the core in between. She'd been frightened of him. She'd gone behind her dad. And everybody's banging and doing the arms. And he's got his back to them, he's seen it, he's seen it every day for thirty years. And it's got to dinner time and they've all gone for chips. And she's come out. And he's turned round. And he's put his hand up on the glass, flat. And she's looked at it. And then she's put hers."
 SUBJECT = "A zoo gorilla and a child putting their hands together on the glass."
-PARTS = {"nucleus": "Morepretendtea", "membrane": "Foam", "cytoplasm": ("Star", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Morepretendtea", "membrane": "Othersideoftheglass", "cytoplasm": ("Star", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living gorilla, aged thirty-four",
     "today": "a girl who had been behind her dad",

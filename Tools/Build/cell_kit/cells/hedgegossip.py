@@ -543,7 +543,7 @@ SHOTS = {
     "tractor": look(F * 652 + UP * 60 - S * 90, F * 240 - UP * 700 - S * 30, 108, F),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bulrushes", "cytoplasm": ("Hedgerow", "streams"), "sky": "Smoke"}
+PARTS = {"nucleus": "Peel", "membrane": "Bulrushes", "cytoplasm": ("Hedgerow", "streams"), "sky": "Onemorefurrow"}
 FLORA = [
     {"species": "Nigella", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Hogweed", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
