@@ -19701,6 +19701,19 @@ And six more, from a penguin on a postage stamp to a pig on a piggy bank:
 
 They ask for a letter box with a queue, a wardrobe with a door that shuts, a step with a pair of wellingtons on it, a shop with a counter and some string, a nail over a fire, and a bank window with a queue in front of it.
 
+And eight more, from a blackbird on a manhole cover to a spider in a boxing glove:
+
+- **It Has Been Listening to the Same Worm for Four Years**: an iron cover in the road with a blackbird on it, listening, and the core's the middle.
+- **He Has Only Come In to Hold the Two Halves Apart**: a round of brie with a rat stood in the gap where the slice was, and the core's the middle.
+- **It Went In at Number Three and It Has Nearly Got There**: a tortoise's face looking out through a cricket helmet, and the core's its nose.
+- **There Were Eleven Boats Out There a Minute Ago**: a ship's radar with a gull stood on it eating the lights, and the core's the ship.
+- **There Has Not Been an Accident Since She Laid It**: a policeman's helmet with a pigeon sat on the top, and the core's in the badge.
+- **It Took the Morning Off and They Got the Same Amount Done**: a round saw with a woodpecker holding on to the edge, and the core's where it turns.
+- **She Has Let Them Think That for Three Rounds Now**: the end of a domino with a ladybird for one of the spots, and the core's the one in the middle.
+- **She Has Had Eleven Fights and Slept Through Them All**: a boxing glove with a spider coming out of the cuff, and the core's in the fist.
+
+They ask for a road that everybody goes round, a long table with grapes on it, a pavilion with a clock, a ship's bridge with the door left open, a crossroads, a tree with an office in it, a table in the corner of a pub, and a gym with a nail in it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

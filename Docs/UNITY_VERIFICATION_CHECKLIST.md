@@ -5293,6 +5293,20 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Been Listening to the Same Worm for Four Years, He Has Only Come In to Hold the Two Halves Apart, It Went In at Number Three and It Has Nearly Got There, There Were Eleven Boats Out There a Minute Ago, There Has Not Been an Accident Since She Laid It, It Took the Morning Off and They Got the Same Amount Done, She Has Let Them Think That for Three Rounds Now, She Has Had Eleven Fights and Slept Through Them All (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Been Listening to the Same Worm for Four Years**: does it read as a manhole cover, and do you see the blackbird and its beak?
+2. **He Has Only Come In to Hold the Two Halves Apart**: does it read as a cheese with a slice gone, and do you see the rat holding both sides?
+3. **It Went In at Number Three and It Has Nearly Got There**: does it read as a face in a helmet, and do you find both the eyes behind the bars?
+4. **There Were Eleven Boats Out There a Minute Ago**: does it read as a radar, and do you see the gull with a boat in its beak?
+5. **There Has Not Been an Accident Since She Laid It**: does it read as a policeman's helmet, and do you see the pigeon on it?
+6. **It Took the Morning Off and They Got the Same Amount Done**: does it read as a circular saw, and do you see the woodpecker?
+7. **She Has Let Them Think That for Three Rounds Now**: does it read as a domino, and do you see that the fifth spot's a ladybird?
+8. **She Has Had Eleven Fights and Slept Through Them All**: does it read as a boxing glove with a thumb, and do you see the spider and its legs?
+9. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Was Facing the Other Way When They Printed It, It Is the Only One He Has Ever Got to Sit Straight, It Has Never Gone So Fast and It Is Every Other One, They Are Both Saying It Is the Other One's Turn to Pull, She Asked for a Pony and She Has Not Said a Word Since, It Is the Quietest One They Have Ever Had (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
