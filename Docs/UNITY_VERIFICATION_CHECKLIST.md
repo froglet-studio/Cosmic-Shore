@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Go South, One of Them Has Got to Go Home, It Is Only a Breeze Now, They Have Sent for a River, There Is a Whole Shelf of Little Ones, He Said Come at Once (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Go South, One of Them Has Got to Go Home, It Is Only a Breeze Now, They Have Sent for a River, There Is a Whole Shelf of Little Ones, He Said Come at Once". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Go South**: Up the line to the golf one, tell him, and come back round to the lake
+2. **One of Them Has Got to Go Home**: In between the two of them, round both hats, and pick a shadow
+3. **It Is Only a Breeze Now**: Round and round up the breeze, along the shelves, and do not slam the door
+4. **They Have Sent for a River**: Under all three arches while there is still nothing in them, then along the river to the end
+5. **There Is a Whole Shelf of Little Ones**: In one hole and out of the next, and mind the one on the floor
+6. **He Said Come at Once**: Round everything on its way down, and under the rainbow before it goes
+7. Frame rate in each with the plants grown.
+
 ## 🔴 They Have Put a Net Round It, It Has Gone Over Next Door, Lift Your Foot Up, They Have Not Brought It, It Wants Another Five Minutes, It Did Look Like It Went Through (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Have Put a Net Round It, It Has Gone Over Next Door, Lift Your Foot Up, They Have Not Brought It, It Wants Another Five Minutes, It Did Look Like It Went Through". Never run in Unity. Toy Box, Cell Selector.

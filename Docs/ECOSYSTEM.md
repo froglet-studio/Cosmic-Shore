@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Go South, One of Them Has Got to Go Home, It Is Only a Breeze Now, They Have Sent for a River, There Is a Whole Shelf of Little Ones, He Said Come at Once** (2026-12-25), six cells:
+
+- **They Go South**: They were not left on trains. They were going south. They go in October, all in a big black line, you can hear them flapping. They winter on a lake. There are a million on the lake with their feet up. And there is a golf one that thinks it is in charge, and it has got them going the wrong way.
+- **One of Them Has Got to Go Home**: They have both turned up. It says Dave on the rota, but it is a different Dave. So there are two, and it is ever so bright, and nobody has got a shadow, or they have got two and they are arguing. The birds have gone round twice. They are both being very nice about it. No, no, you go. I have got my hat on now.
+- **It Is Only a Breeze Now**: They have downgraded the storm. It was a hurricane on Monday. It had a name and a uniform. Now it is a light breeze, and it has had to hand in its hat. It is on the front desk at the library. It does the pages. Now and then it does a door, a bit hard, and everybody looks up.
+- **They Have Sent for a River**: They built the bridge first. It is a lovely bridge. There is nothing to go over. It stands there in a field, being ever so good about it. So they have sent for a river. It has come on eleven lorries, in lengths. A man has got one end of it, and he says left a bit, and the bridge has gone up on its toes to let it under.
+- **There Is a Whole Shelf of Little Ones**: When you fill in a hole, it has got to go somewhere. It is here. They are all stacked up, big ones at the bottom. There is a rack for buttonholes. There is one from the middle of a road in Leeds, they are very proud of that. You have got to watch where you put your feet. He went to get a small one down in March.
+- **He Said Come at Once**: Drop everything, he said. So they have. It was all at the same time, about ten past two. There is a wedding cake on its way down. There is a surgeon says oops. There are nine pianos. They have all come running, they are out of breath, they say what is it, what is it, and he says look, there is a rainbow.
+
 **They Have Put a Net Round It, It Has Gone Over Next Door, Lift Your Foot Up, They Have Not Brought It, It Wants Another Five Minutes, It Did Look Like It Went Through** (2026-12-25), six cells:
 
 - **They Have Put a Net Round It**: It has raised a few eyebrows. They are on ropes. It takes six men to an eyebrow. They have got the vicar one up as far as the clock, and he still has not finished reading it. There is one that will not go. It belongs to a lady in the second row, and she says I have seen worse than that, dear.
