@@ -17,7 +17,7 @@ SEED = 1835
 NAME = "It Got Off at the Right One"
 DESCRIPTION = "There was a circus in Bordeaux and it wasn't doing a lot. And there's five lads been out, and it's four in the morning, and they've gone past and there's a llama. And they've said, are you coming? And it's come. And they walked about a bit, and they got tired, so they've got the tram. And it's got on. It's stood in the middle where you stand if you've a pushchair. And nobody's said a word. There's a woman going to work and she's moved her bag. And it's looked out of the window all the way. And the inspector's got on, and he's gone down the tram, tickets please, and he's got to it. And he's looked in his book. And they put them off at the next one, and tied it to a lamp post. And the man from the circus said he'd never known it go out on its own. He said it had been asking."
 SUBJECT = "llama riding on a tram in Bordeaux with five lads, a circus llama among the passengers"
-PARTS = {"nucleus": "Swings", "membrane": "Foam", "cytoplasm": ("Splinter", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Lastoneleft", "membrane": "Foam", "cytoplasm": ("Splinter", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a living llama that had been asking",
     "today": "five lads and an inspector with a book",

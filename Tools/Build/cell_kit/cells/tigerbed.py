@@ -17,7 +17,7 @@ SEED = 1768
 NAME = "She Has Only Come In to Get Dry"
 DESCRIPTION = "There's a big flood on in Assam, and all of the animals are trying to get up the hill. And there's a tiger, and she's swum, and she's walked, and she's got to the main road and there's lorries. So she's gone over a wall. And there's a house with the door open, at the back of a shop. And there's a bed in it. And she's got on it. The man's come round the corner with his tea. And he's looked at her, and she's looked at him, and he's gone back round the corner. She had the whole day. They stopped all of the traffic and they let off some crackers at teatime, and she got down and had a stretch and she went off up the hill. She'd not touched a thing. And he's kept the sheets. He's kept the pillow, he's not washed it. He said she was only having a lie down, she'd as much right as anybody."
 SUBJECT = "a Bengal tigress resting on a bed in a house in Assam during the Kaziranga floods of 2019"
-PARTS = {"nucleus": "Husk", "membrane": "Roots", "cytoplasm": ("Rain", "even"), "sky": "Gauze"}
+PARTS = {"nucleus": "Dontwakehim", "membrane": "Roots", "cytoplasm": ("Rain", "even"), "sky": "Gauze"}
 ORIGIN = {
     "maker": "a living tiger, wet through",
     "today": "a man coming round the corner with his tea",

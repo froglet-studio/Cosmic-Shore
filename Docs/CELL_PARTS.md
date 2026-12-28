@@ -528,6 +528,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Secondverse | a seal at a row of horns | seals, horns, noise, tunes |
 | Allthecreases | an elephant being ironed, as far as the ear | elephants, folds, bark, cloth |
 | Goodboy | a postman up a lamp post, and the dog with his shoe | dogs, letters, streets, posts |
+| Otherwayround | a parrot on a barrel with a pirate on its shoulder | birds, ships, feathers, treasure |
+| Onesmallstep | somebody with a flag on the moon, and whose lettuces those were | holes, moons, fields, far places |
+| Dontwakehim | somebody asleep at the very end of a plank, and the fire brigade | sleep, roofs, night, heights |
+| Rowsixtytwo | a giraffe with a scarf on, and the end of it still being knitted | long necks, tall trees, coils, wool |
+| Shelovesme | a gorilla with a daisy, and most of the petals on the floor | flowers, petals, friends |
+| Theymatch | a crocodile in a hat, with a handbag that looks out of itself | scales, hats, waiting, swamps |
+| Onlyahat | a goat with most of the washing inside it | thistles, clothes, hats, appetites |
+| Bringitback | a dinosaur who has fetched the wrong stick | branches, logs, ferns, very old things |
+| Orderinthecourt | a judge whose wig is a sheep, and is asleep | arguments, wool, cards, waiting |
+| Andtheyreoff | a snail at the races, with a jockey up | races, shells, spirals, slow things |
+| Lastoneleft | an elephant on the last chair, and everybody who is out | music, dancing, seats |
+| Holdthedoor | a moose in a revolving door | doors, gates, bridges, things that turn |
 | Itislovelyout | a snowman in a deckchair with a tall drink | snow, ice, beaches, hot days |
 | Heisallours | a very big cuckoo in a small nest, and the two who feed it | nests, reeds, eggs, birds |
 | Whoiswalkingwho | one man being walked by eight dogs | dogs, parks, ropes, anything that pulls |

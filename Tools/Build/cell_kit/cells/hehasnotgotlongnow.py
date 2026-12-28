@@ -216,7 +216,7 @@ SHOTS = {
     "fox": eye([420, 220, -1420], [0, 60, 0], 72),
     "side": eye([-1120, 260, -960], [0, -60, 0], 84),
 }
-PARTS = {"nucleus": "Balloons", "membrane": "Bats", "cytoplasm": ("Feather", "even"), "sky": "Bedroom"}
+PARTS = {"nucleus": "Dontwakehim", "membrane": "Bats", "cytoplasm": ("Feather", "even"), "sky": "Bedroom"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

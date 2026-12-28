@@ -17,7 +17,7 @@ SEED = 1679
 NAME = "They Are In at Eight and Out by Five"
 DESCRIPTION = "He's got rice, he's got acres of it, it's all steps up the side of a hill, it's like a cake. And there's snails. And you can put something on it, but then it's on it. So he's got ducks. They're not his, he's hired them. There's a man comes with a lorry and he drops the back and that's that, there's a noise like a football match, there's ten thousand ducks going down a road. They're not looking where they're going. And they get to the rice and they just go straight in, they go up one row and down the next, they do the snails, they do the weeds. They don't touch the rice. It's too scratchy, they don't care for it. And they're stamping about, and that's good for it, and there's the other thing they do, that's good for it as well. And at five o'clock he gets a flag. And they all come out, and they go home, and they've all had such a day. And there's one still in there. There's always one."
 SUBJECT = "rice-duck farming in terraced paddies, hired ducks eating snails and weeds"
-PARTS = {"nucleus": "Meander", "membrane": "Fronds", "cytoplasm": ("Duckling", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Onesmallstep", "membrane": "Fronds", "cytoplasm": ("Duckling", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "seven living ducks, and a man with a flag",
     "today": "whoever does the lorry",

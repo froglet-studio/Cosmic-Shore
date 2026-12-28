@@ -17,7 +17,7 @@ SEED = 1748
 NAME = "She Would Rather Know Before Than After"
 DESCRIPTION = "There's a pool. It wasn't there last year, it's the elephants, they've dug it. And there's a gorilla and she wants to be over there. And she's gone in, and it's come up to here, and she's stopped. And she's gone back out. And you'd think, that's that, then. And she's had a look round and she's pulled a stick up. It was a little tree. And she's stood up on her back legs, and she's gone in again, and she's put the stick in front of her, and she's leaned on it. And she's gone a bit further and she's put it in again. She's feeling for the bottom. And there's a lady in a hut up on legs, she's been sat there ten years with a pencil, and nobody's ever seen one do that. And it's a baby on the bank crying, it wants her back. So she's gone back. But she knows now."
 SUBJECT = "Leah the gorilla using a branch as a walking stick to test the depth of a pool, tool use at Mbeli Bai"
-PARTS = {"nucleus": "Suds", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Shelovesme", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Twilight"}
 ORIGIN = {
     "maker": "a living gorilla called Leah",
     "today": "a lady in a hut, with a pencil",

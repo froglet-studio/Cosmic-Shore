@@ -17,7 +17,7 @@ SEED = 1696
 NAME = "It Is the Low Note That Gets It"
 DESCRIPTION = "It's a church, and there's something the matter with bottom C. It's gone woolly. And they've had a man to it. He's been with a torch and he's been with a stick, and he's put his ear to it. And then somebody said, have you looked in. So he's got the ladder. And it's a pipe, it's sixteen foot, you could get a boy down it, they did use to. And there's a bat. It's got hold of the top edge with its feet and it's hanging down inside, with its nose all in folds like a horseshoe. It's fast asleep. And you think about it. It'll have been there for Sunday. It'll have been there for the Hallelujah Chorus. It'll have had that go up it. And the man said, shall I shift it. And the vicar's thought about it, and he said, no, no. We'll just not have anything in C. They'd a wedding in that week. They came in to it in B flat, and nobody could tell."
 SUBJECT = "A greater horseshoe bat, Rhinolophus, asleep hanging inside the largest pipe of a church organ, bottom C, seen down the pipe."
-PARTS = {"nucleus": "Bronchi", "membrane": "Roots", "cytoplasm": ("Ring", "streams"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Dontwakehim", "membrane": "Roots", "cytoplasm": ("Ring", "streams"), "sky": "Leadlight"}
 ORIGIN = {
     "maker": "a living horseshoe bat, and an organ with one very big pipe",
     "today": "an organist who comes on Wednesdays",
