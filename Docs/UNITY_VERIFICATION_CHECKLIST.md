@@ -46446,3 +46446,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **They Had All Brought Buckets and They Just Stood There**: can you find the two men who are arguing?
 31. **He Was Waiting for a Moth and He Got a Fern**: does it read as a glass bottle?
 32. **The Roof Fell In and She Said Thank You and Swam Home**: can you see that the boat is split down the middle?
+
+## 🔴 Thirty-two more small worlds: a rude shoe to the first film (2026-12-28, `claude/small-worlds-69`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **It Was Only a Number and They Put It on Everything**: can you read the 45 on his shoes?
+2. **It Was the Biggest One There Was and They Put a Pub in It**: do the great stones read?
+3. **He Had to Pick It Up Out of the Jar to Turn It Off**: does it read as a lamp?
+4. **It Was a Penny and You Got a Towel and He Did Your Shoes**: does it read as a basin with a chain?
+5. **She Had a Snake in Her Bag and She Brought It to Parties**: does the snake read, wound round the core?
+6. **He Had Got Spots So They Took His Pony Up in the Lift**: can you see that the pony is looking in a mirror?
+7. **They Sent Her for Dinner and She Got a Lead and a Bath**: does the raccoon read?
+8. **She Lived on the Lawn and That Was the President's Milk**: does the cow read with the core in her side?
+9. **He Stopped Him for Going Too Fast and It Was the President**: do the wheel and the horse read?
+10. **He Was a Very Tall Maid and He Kept Treading on It**: does the bonnet read round the face?
+11. **She Kept Taking Ladies In and Then She Took Him Out as One**: do the bars read as a cell window?
+12. **You Wind It Up and It Bites Him and He Goes Aargh**: does the tiger read?
+13. **It Looks at You and Then It Bends Down and Gets One**: does the bent neck read as a swan?
+14. **You Put a Coin in the Top and You Got a Bit of Holy Water**: can you see the coin tip the arm?
+15. **They Were on a Boat and They Did Fifty Tunes and One Bow**: does the band in the boat read?
+16. **There Was a Fire on Top and Donkeys Went Up With the Wood**: does it read as a lighthouse?
+17. **The Mirror Went Up and Down and It Did a Little Squeak**: do the round mirror and the weight read?
+18. **He Could Spell His Name and He Could Tell You the Time**: does the pig read, and can you find the letters?
+19. **He Rode for Three Days to Say You Are the King Now**: do the ring and the rider read?
+20. **He Made a Bird and He Let It Go and It Went**: does the pigeon read with its wings up?
+21. **He Came Home With a Fork and They All Laughed at Him**: does the fork read?
+22. **They Took Her Candles Away So She Did the Sums in Her Head**: can you find the girl in the bed?
+23. **She Drove the Coach and She Shot the Hats Off People**: does the coach read?
+24. **He Got There First and He Went to Say and Nobody Clapped**: can you see that he is sitting on the core?
+25. **He Had Come All That Way and He Did Not Know What to Say**: does the great hat read?
+26. **He Had to Touch Everybody and You Got a Coin on a Ribbon**: do the two hands read?
+27. **They Put Soot on Him and They Taught Him How to Walk**: does it read as a face with long hair?
+28. **They Had Their Dinner in a Horse Before They Put It Up**: does it read as a horse with people in it?
+29. **He Built Himself a Big Triangle So That He Could Look Out**: does the pointed tower read, with a man in front of it?
+30. **Somebody Had to Go and Tell the Bees That He Had Died**: does the straw hive read, with its black ribbon?
+31. **He Did the Drains Himself and Then He Went Along in a Boat**: do you feel that you are in a tunnel?
+32. **He Said Walk About a Bit and It Was Two Seconds Long**: can you find the people in the film strip?
