@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Just Pop It on the Top, There Is Only Room for One, It Was Lovely, I Have Had It for Lunch, Can You See It From There, It Has Been Past Here Twice, He Cannot Say No, He Cannot Say Anything (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Just Pop It on the Top, There Is Only Room for One, It Was Lovely, I Have Had It for Lunch, Can You See It From There, It Has Been Past Here Twice, He Cannot Say No, He Cannot Say Anything". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Just Pop It on the Top**: Round the edge of it, under the choir, and do not touch the envelopes.
+2. **There Is Only Room for One**: Up round the rock, over their heads, and back down to the bench.
+3. **It Was Lovely, I Have Had It for Lunch**: In amongst them, through the hole in the fence, and up to the doctor.
+4. **Can You See It From There**: Along with them, round and round, and in under the lamp.
+5. **It Has Been Past Here Twice**: Join on behind the goose, and see how long it takes you.
+6. **He Cannot Say No, He Cannot Say Anything**: In over the teeth, round the church, and under the dangly bit.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 That Is Where That Went, There Were Not That Many on the Label, He Has Only Got the One Hat, Only Till Half Past, It Was the Last of It, Not That One Either (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "That Is Where That Went, There Were Not That Many on the Label, He Has Only Got the One Hat, Only Till Half Past, It Was the Last of It, Not That One Either". Never run in Unity. Toy Box, Cell Selector.
