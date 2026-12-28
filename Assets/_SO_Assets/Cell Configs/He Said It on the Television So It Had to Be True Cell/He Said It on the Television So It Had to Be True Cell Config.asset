@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said It on the Television So It Had to Be True Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said It on the Television So It Had to Be True
+  Description: It is a penguin and it is flying, and there are hundreds of them, and they are over the snow, and then they are over the sea, and then they are in the jungle. And a man was on the television, he was a proper one, he had been a python, and he had got his big coat on, and he said, look at this. And they were running along on their tummies, and then they got faster, and then they went up. And he said, the other birds think it is very funny, and the penguins stay all huddled up, but these ones, they have had enough. And they flew thousands of miles to where it was hot, and they sat in a tree with a parrot, and they put their feet up. And everybody in the house said, I never knew that. And my grandpa said, I did. And it was in the morning. And it was the first of April. And then the next day they showed you how they did it, and the man was only standing in front of a green wall, and somebody had drawn the penguins. And my grandpa said, yes, those ones. And he has still got his window open.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6c6cddaf6457fe91c64b3c701f131f22, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 637e6fd8d8596b815359826b4aed1d1d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 36533200
+    RestlessExitVolume: 36530000
+    FrenzyEnterVolume: 36580600
+    FrenzyExitVolume: 36571000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Picked It Up and He Put It in the Net Himself Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Picked It Up and He Put It in the Net Himself
+  Description: It is polo and it is on elephants. And there are two people on each one, and one of them drives, and the other one has got a stick, and it is as long as a bus stop is high, it is ever so long. And it was in Nepal, and two men were in a bar and they were talking about it, and one of them owned some elephants. And at first they had a football. And the elephants thought that it was lovely, and they put their foot on it, and it went bang, and they did it again, they liked the bang. And so it had to be a little ball. And there are some rules. And one says, the elephant is not allowed to pick it up in his trunk. And one says, the elephant is not allowed to lie down in front of the goal. And they only make a rule if somebody has done it. And a lady is allowed to use two hands. And at half time they have sugar cane, and it is the elephants who do. And one team had blue toenails. And it was not very fast. And there was a big one and he did not like running and there was a small one and she was brilliant. And people said, do they want to? And they stopped it. And now they are walking about in the trees, and there is not a whistle. And one of them has found a ball. And bang.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 206afe5aa31ec318865d03386fc0917c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a94c435b1afca752c9bf9e2bed98f862, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 49731200
+    RestlessExitVolume: 49728000
+    FrenzyEnterVolume: 49777600
+    FrenzyExitVolume: 49768000

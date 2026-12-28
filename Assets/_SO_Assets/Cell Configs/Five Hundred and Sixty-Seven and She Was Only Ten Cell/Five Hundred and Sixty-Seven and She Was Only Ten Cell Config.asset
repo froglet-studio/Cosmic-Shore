@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Five Hundred and Sixty-Seven and She Was Only Ten Cell Config
+  m_EditorClassIdentifier:
+  CellName: Five Hundred and Sixty-Seven and She Was Only Ten
+  Description: It is a lawn, and it is all in squares, and everybody has got a fork, and they are wobbling it. And it makes a buzz, in the ground, and the worms come up. And some people say that the worms think that it is rain. And some people say that they think it is a mole, and they are running away. And they have got half an hour. And there are eighteen rules, and one says, you are not allowed any drugs, and washing-up liquid is a drug. And one says that a worm is not yours until it is all the way out. And if you pull it and it snaps, that is two halves and it is nought. And there was a man and he tap-danced, on a plank, in his good shoes. And somebody played a xylophone to them. And there was one with a trombone. And there was a girl, and she was ten, and her daddy wobbled, and she got five hundred and sixty-seven. And nobody has got that many again. And it is a school and it is in Cheshire, and the headmaster was hoping it would sell some cakes. And in the evening, when all the birds have gone to bed, they put them all back. And the worms go down. And they say, that was not rain. And they have said it for forty years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 04940bc489e92c862d004801ac2a0486, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 24176c1edc882840fc30961a4fc6a5b7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 51244200
+    RestlessExitVolume: 51241000
+    FrenzyEnterVolume: 51291600
+    FrenzyExitVolume: 51282000

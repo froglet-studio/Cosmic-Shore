@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Went to Find Out and They Watched for Five Weeks Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Went to Find Out and They Watched for Five Weeks
+  Description: It is the snow and there are hundreds and hundreds of penguins, and they are all on their backs, and there is a man and he is picking them up. And some pilots said that if you fly over some penguins then they look up at you, and they look up, and they look up, and they go over, all of them, like dominoes. And they said that there was a man and it was his job to go round after and stand them up again. And it was in the newspapers, and people wrote in, and they said, I would like that job please. And so some proper scientists went. And they took two helicopters, and they went over the top of a thousand king penguins, for five weeks, and they wrote it down. And do you know how many fell over? Not any. Not one. They went a bit quiet, and some of them walked away, and then they went on with what they were saying. And everybody was ever so sad about it. And so there is not a man. But there is one here. And he has got a special stick with a cushion on it, and he has got a hot drink, and he does a row, and he dusts off the snow, and he says, there you go. And the penguin says thank you. And he can hear one, a long way off. Brrrrr. And they all start to look up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3b6b07fad13c6986f6c0d1a2040e7315, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: babd9c76d008cd077b433e06df93b99b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 39163200
+    RestlessExitVolume: 39160000
+    FrenzyEnterVolume: 39209600
+    FrenzyExitVolume: 39200000

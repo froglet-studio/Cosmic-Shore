@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Rained for Four Months and Somebody Burned the Fiddle Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Rained for Four Months and Somebody Burned the Fiddle
+  Description: There is a mountain in Scotland, and it is a very tidy one, like a tent. And there was a man with a telescope and he wanted to know how heavy it was. And you cannot pick it up. And so he got a string with a weight on the end. And if you hang it up it points straight down. But if there is a mountain next to it, then the mountain says, come here a minute. And it goes over. And it is only a tiny bit, it is as much as a hair. And so he had to do it on one side and then on the other side, and he had to see the stars. And it was four months. And it was cloudy. And he was in a hut, and it was raining in the hut. And all the lords came up to see him and he had to give them their tea. And there were men with poles and they measured it all over, and a man joined up all the bits that were the same high, and that is why there are wiggly lines on a map. And when it was done they had a party. And there was a boy, and he played the fiddle, and there was a barrel, and it was a very good party, and the hut burned down. And the fiddle was in it. And the man sent him a new one, all the way from London. And after that he knew how heavy the whole world was. And he never went back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c4d55b8d15dccb6d9040bbe9c75a58f1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4a111d92b8665b27820c82b800aa1721, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 35437da678936299d6bb519c8e947129, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 46841200
+    RestlessExitVolume: 46838000
+    FrenzyEnterVolume: 46888600
+    FrenzyExitVolume: 46879000

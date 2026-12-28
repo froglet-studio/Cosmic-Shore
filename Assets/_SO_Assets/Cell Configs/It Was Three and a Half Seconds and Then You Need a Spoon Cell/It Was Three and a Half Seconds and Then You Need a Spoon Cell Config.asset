@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Three and a Half Seconds and Then You Need a Spoon Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Three and a Half Seconds and Then You Need a Spoon
+  Description: It is a cup of tea and it is hot. And there is a biscuit and it is going in. And there was a man, and he was a doctor of how things soak, and he said, there must be a sum. And there is. And a biscuit is not one thing. It is a lot of bits of flour, and they are holding hands, and what they are holding hands with is sugar. And there are lots of little tunnels. And the tea comes up the tunnels, and it is going as fast as it can, and it gets to where they are holding hands. And the sugar lets go. And they all let go. And it goes, plop. And there is a hush. And it is not anybody's fault. And he did it with a hundred of them, and a stop watch, and he had to have a lot of tea. And a ginger one is three seconds and a digestive is eight. And he said, do it sideways. And if you do it sideways then the top stays dry and it holds the rest of it up, like a stretcher. And there was a prize for it, and it was for things that make you laugh first and then think. And at the bottom of the cup it is all brown, and it is very quiet, and there is half of a biscuit from Wednesday. And it is still waiting for somebody with a spoon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ebf0f2d461281e219502b3c9d05befdf, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 71f19baf7dd5b9530d63a375b971a5b4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0783efcf1b57acb244a27d47673491b7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 64618200
+    RestlessExitVolume: 64615000
+    FrenzyEnterVolume: 64665600
+    FrenzyExitVolume: 64656000

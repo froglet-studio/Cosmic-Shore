@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Got Twenty-One and He Had to Stop and Scratch Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Got Twenty-One and He Had to Stop and Scratch
+  Description: It is in the north and there is a lake, and it is summer, and it does not get dark. And there is a thing that they have more of than anybody. And so they made it a competition. And there is a chair, and you sit in it, and you have got your shirt off. And a man blows a whistle. And you have five minutes. And you are not allowed a net, or a newspaper, or a spray. It is only your hands. And you go, slap. And you go, slap slap. And there is a lady with a bit of paper, and you have to give them to her, and they have to have all their legs on or they do not count. And the best was twenty-one. And everybody who was watching was doing it as well, for nothing. And it sounded like clapping, and a man thought that it was clapping, and he bowed. And there was one who sat really still and he let them come. And he let them, and he let them, and he was all black with them, and he had such a clever smile. And he went, SLAP. And it was four minutes and fifty nine seconds. And they said, that is six. And in the night there was one in the tent. And it was only one. And it won.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d95d45df3d1acf91d06629eea277b051, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e6781369e86f9d7171ea8c96781053ec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 30249200
+    RestlessExitVolume: 30246000
+    FrenzyEnterVolume: 30295600
+    FrenzyExitVolume: 30286000

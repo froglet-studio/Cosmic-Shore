@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The King Said Good Because He Wanted the Money More Cell Config
+  m_EditorClassIdentifier:
+  CellName: The King Said Good Because He Wanted the Money More
+  Description: It is a table and there is a king at it and there is a very long line of knights, and each one has got a bag, and they are not looking at each other. And if you had a castle, it was because the king had given it to you, and you had to come and fight for him, for forty days, and bring your own horse. And some of them did not want to. And one had a bad knee. And one had only just got married, and one did not like shouting. And so they said, could I give you something instead? And the king thought about it. And he said, how much? And it was called scutage, and that is because of shield. And with the money he got some other men, and they were real ones, and they liked it, and they did not go home after forty days. And there was one king and he said that there was a war when there was not. And he did it eleven times. And they were so cross with him that they wrote it all down on a big piece of paper and they made him put his stamp on it, in a field. And there was one knight and he went anyway. And he was the only one there. And he had a lovely time, and somebody lent him a horse.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cb3c1a880e08bf044a10e7e0dd893d6c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d776a501c4b21123572ff2555b791b64, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 65932200
+    RestlessExitVolume: 65929000
+    FrenzyEnterVolume: 65978600
+    FrenzyExitVolume: 65969000

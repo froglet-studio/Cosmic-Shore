@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Ruined the Best Glasses and Nobody Is Cross Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Ruined the Best Glasses and Nobody Is Cross
+  Description: They wanted a clear thing to look through, for a gun, and so he made some stuff in a pan. And it was no good. And it was no good because it stuck to the pan. And it stuck to the spoon, and it stuck to the man who was holding the spoon. And so they wrote down, useless, sticks to everything, and they put it on a shelf, and it stuck to the shelf. And it was nine years. And there was another man and he put a drop between two bits of glass, and they were very expensive bits, and they were the best ones in the building. And he pulled. And he got a friend and they both pulled. And they got a rope. And he went to the boss and he had gone white. And he said, I have broken the seven hundred dollar thing. And the boss looked at it for a long time. And he said, hang on. And then he was on the television, and there was a big steel bar, and they put on one drop, only one, and they lifted up the man off the ground, and his feet were going. And then everybody had some, in the drawer, in a tiny tube, and it works once. And there is a mug, and it has got its handle on. And there is a lady and she is only trying to mend a duck. And she has got a duck on her thumb. And she went to a wedding like that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a558714647aa2dd3c83f5667199e71d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a6bd2a86b597b809bd06665fb01ae3eb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9f8e2f564c2850e75774600ae5d8c1c5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b851c198c82e193c59b93f7abf081ee9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 32293200
+    RestlessExitVolume: 32290000
+    FrenzyEnterVolume: 32339600
+    FrenzyExitVolume: 32330000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Bought the Dog a Steak and It Was a Very Big One Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Bought the Dog a Steak and It Was a Very Big One
+  Description: It is a dog, he is a policeman, and he is called Bryn, and he is going to bite somebody. And there was a football match, and if they lost then they were out of everything, for ever. And they were losing. And it was nearly the end. And there was a man, he was the back one, and he ran to get the ball, right by the edge. And there was a policeman there with the dog. And the dog thought, he is running at my friend. And so he bit him, on the leg, up at the top. And everybody stopped. And they had to put a bandage on it, and it took four minutes. And the man with the whistle said, I will have to put those four minutes on the end. And in the four minutes they got a goal. It was in the very last one. And so they stayed in, and the other town went out, and it was only because of one tiny bit of a goal. And the man had seventeen stitches and he was cheering. And they all went to see the dog and they brought him a steak. And he did not know why. And he lived for a long time, and there is a picture of him in the pub.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 883c26d90005460b66b375cf67cef499, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 93607d163a711252c9044494dab15738, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 42386200
+    RestlessExitVolume: 42383000
+    FrenzyEnterVolume: 42432600
+    FrenzyExitVolume: 42423000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If It Was on the Left You Did Not Like the Prime Minister Cell Config
+  m_EditorClassIdentifier:
+  CellName: If It Was on the Left You Did Not Like the Prime Minister
+  Description: It is a face, and it is all white, and it has got a black moon on it, and some stars, and a coach with six horses. And they are made of silk, and you lick them and stick them on. And it was because of spots. And if you had a spot then you put a dot over it, and then nobody could see, and they said, what a pretty dot. And then ladies who had not got any spots wanted one. And they had a tiny box with a mirror in it, and a brush, and they carried it to the opera, in case one fell off. And it meant things. And if it was by your eye it meant that you were exciting. And if it was in the middle of your cheek, then you were being good. And there were two sorts of people for the government, and one lot had it on the left side, and the other lot had it on the right side, and they sat on different sides and they did not speak. And there was one lady and she really had got a mole, and it was on the wrong side, and she had to put a patch by it to say sorry. And the men had them too. And one fell in the soup. And he ate it, and it was a coach and six horses.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2b5701e9fb3d5b042e708edccca3d1ca, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c00274888bcf0253aa02e6469c0c8a73, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 34010200
+    RestlessExitVolume: 34007000
+    FrenzyEnterVolume: 34057600
+    FrenzyExitVolume: 34048000

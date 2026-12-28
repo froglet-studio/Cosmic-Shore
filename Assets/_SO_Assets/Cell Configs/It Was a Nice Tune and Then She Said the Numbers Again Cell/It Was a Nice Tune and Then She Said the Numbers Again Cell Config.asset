@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Nice Tune and Then She Said the Numbers Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Nice Tune and Then She Said the Numbers Again
+  Description: If you turn the knob on the radio, a long way, past the music and past the football, there is a hiss. And in the hiss there is a tune. And it is a jolly tune, and it is out of a music box, and it goes round twelve times. And then there is a lady. And she says, three, nine, seven, one, five. And she says it again, in case you did not get it. And she does two hundred. And then the tune comes back and she goes away. And she did it every hour, every day, for years and years, and she never had a cold. And nobody ever said who she was. And people wrote to ask. And they said, what lady. And there is somebody listening. And they are in a room somewhere with the curtains shut, and they have got a pencil and a little pad, and you eat the pad. And it is only for them. And everybody else in the whole world can hear it, and it is still a secret, and that is very clever. And there was a man in a shed who liked it, and he wrote them all down, for thirty years. And he has got them all in books. And he does not know what any of it says. And one night it was the tune, and then nothing. And she did not come. And he left it on. And he sat there till it was light. And he hoped that they had got home all right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5594209d545c607e30d963d223c3d88f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 268d25c9f4531e812b6bc723e2a8f58a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 33990200
+    RestlessExitVolume: 33987000
+    FrenzyEnterVolume: 34036600
+    FrenzyExitVolume: 34027000

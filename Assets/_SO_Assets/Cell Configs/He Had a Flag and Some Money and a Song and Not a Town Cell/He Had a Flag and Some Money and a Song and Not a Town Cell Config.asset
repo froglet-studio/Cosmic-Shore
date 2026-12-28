@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had a Flag and Some Money and a Song and Not a Town Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had a Flag and Some Money and a Song and Not a Town
+  Description: There was a man and he had a very good uniform on, and he said he was the prince of a country. And nobody had heard of it. And he said that is because it is so nice. And there is a town, and it has got a bank with a round roof, and an opera, and the rivers have got gold in, and the corn grows three times. And there was a book about it, and it was three hundred and fifty pages, and he had written it. And there was a flag. And there was money, and it was really pretty, and you gave him your real money and he gave you his. And there was a man who was going to be the royal shoe maker. And a man was going to be in charge of the bank. And they all got on two ships, with their hats, and they sang. And they got there. And there was a beach. And it was trees. And they said, he must have meant round the corner. And they looked round the corner. And a boat came, and it took the ones who were left, and they still said, it was not his fault, it was somebody else. And he had gone to another city. And he had a little table out, and there was a flag on it. And he was the prince of a country.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: db8b6c9629c39945752ac02665ad5fa7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bd42b57c1df0531d63706eb26a5fc643, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 39313200
+    RestlessExitVolume: 39310000
+    FrenzyEnterVolume: 39360600
+    FrenzyExitVolume: 39351000

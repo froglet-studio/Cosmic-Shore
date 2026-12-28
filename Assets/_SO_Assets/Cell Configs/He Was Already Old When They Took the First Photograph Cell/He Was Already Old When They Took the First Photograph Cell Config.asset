@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Already Old When They Took the First Photograph Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Already Old When They Took the First Photograph
+  Description: There is a tortoise and he lives at a big house on an island and he is eating the lawn. And he is nearly two hundred. And when he came there were no light bulbs. And there was a man with a big hat and brass buttons, and he patted him, and he had cold hands. And then there was another man. And there have been a lot of men, and they have all lived in the house, and they have all come out on the grass and said, hello, old boy. And there was one with whiskers, and one with a horse, and one with a car, and there was a king, and there was a lady with a phone. And he has got a photograph and it is brown, and he is in it, and he looks just the same. And everybody else in it has gone. And he cannot see very well now, and he cannot smell. And so there is a man who comes on a Sunday with a glove, and he feeds him with his hand, a banana, and a carrot, and some lettuce. And he has got a friend, and the friend is called David, and for a long time they thought that David was a lady. And he likes the tennis. He likes the noise, tock, tock. And when it is sunny he puts his neck out all the way and he goes to sleep like that. And they come out and they say, is he. And he is not.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aa2f3be8e7bfc69c2f4425da67b75242, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: feab50df5ba72b08022269559b5a9f9f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 40028200
+    RestlessExitVolume: 40025000
+    FrenzyEnterVolume: 40075600
+    FrenzyExitVolume: 40066000

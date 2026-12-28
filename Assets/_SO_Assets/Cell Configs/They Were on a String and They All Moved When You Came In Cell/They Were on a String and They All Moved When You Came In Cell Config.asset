@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were on a String and They All Moved When You Came In Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were on a String and They All Moved When You Came In
+  Description: It is a cave and it is under a pot shop, and you go down the steps, and the roof is hair, and the walls are hair, and it is all in little bunches, and every one has got a card on it. And there was a man and he made pots, and he had a friend and she had to go away. And he was so sad. And she got the scissors, and she cut off a bit, and she pinned it on his wall. And she said, there. And somebody came to buy a jug, and she said, what is that? And he told her. And she got the scissors. And after that they all did it, and there were sixteen thousand of them. And there is yellow, and there is ginger, and there is grey, and there is a green one, and there is one plait and it is as long as a door. And some of the cards say where she lives. And twice a year the first person who comes in the shop goes down and picks ten, and they can come and stay for a week, for nothing, and make a pot. And it is warm down there, and it is very quiet, and it tickles. And a man with no hair came. And he looked at it for a long time. And the first one is still there. It is a brown one, and it is by the door. And nobody knows if she ever came back to see.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7d0516ec84f09620fadd6ae91d954fb4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1de5ecb8a499f2b47db79267a28a6f44, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 88082200
+    RestlessExitVolume: 88079000
+    FrenzyEnterVolume: 88128600
+    FrenzyExitVolume: 88119000

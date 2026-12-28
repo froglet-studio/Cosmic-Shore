@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was the King and Nobody Liked to Say That Is Enough Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was the King and Nobody Liked to Say That Is Enough
+  Description: It was pancake day, and it was the day before you have to be good. And there was a king. And he had lobster. And he had caviar. And he had cabbage, it was sour, and he had smoked fish, and he had fizzy wine with it. And then it was pudding. And his best pudding was a bun. And it has got almond in the middle, and cream on the top, and a little lid, and it sits in a bowl of hot milk. And you have one. And he had one. And he had another one. And the man with the tray went out, and he came back. And he had fourteen. And everybody was watching, and they were counting without moving their mouths. And there was a lady with a fan, and she did it with the fan. And then he put his spoon down. And he said, ooh. And that was the end of the king. And in all the schools they know him, and they do not know anything else that he did, only the buns. And they still have them, on the same day. And everybody has one. And then you look at the plate. And there is one more. And you think about the king. And then you have it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b177819dff66ff14a47a2b80bdbcf36f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fbaae5a78e9b25ccee0d160dd8044092, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 98000200
+    RestlessExitVolume: 97997000
+    FrenzyEnterVolume: 98047600
+    FrenzyExitVolume: 98038000

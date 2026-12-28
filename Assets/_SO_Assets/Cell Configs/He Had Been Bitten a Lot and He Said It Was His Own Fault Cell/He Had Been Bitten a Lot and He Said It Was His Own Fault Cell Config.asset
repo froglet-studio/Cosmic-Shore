@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Been Bitten a Lot and He Said It Was His Own Fault Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Been Bitten a Lot and He Said It Was His Own Fault
+  Description: It is a man, and he has got a snake by the back of its neck, and there is a jam jar with a bit of cloth on the top, and the snake is biting it. And it is called milking and it is not milk. And it goes, plip, down the inside, and it is yellow, like honey. And if a snake bites you, you need some medicine, and the only way that you can make it is out of the same snake. And so somebody has to get it. And he has got four thousand of them, and they are in drawers, like socks, and he does a drawer, and then he does the next one. And he has been doing it since he was a boy. And they put a tiny bit in a horse, and the horse does not mind, it is a big horse, and the horse's blood learns how to fight it, and that is the medicine. And so it was a snake, and a man, and a horse, and it takes all of them. And there was a man with a snake place in Florida, and he got bitten a hundred and seventy-two times, and he lived till he was a hundred. And they rang him up from hospitals, and he sent his own blood on an aeroplane. And the snake gets its dinner after, it is a mouse. And it goes back in its drawer. And it says on the front, Tuesday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 054e97cbf5d677d31bd395f93b3ae639, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e5c9db924690895c33cae863fa02a29a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e504964938efc38ac780b2c5d164d527, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e22fe64c8c4dacc6f296a42cb6c2a5ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 101794200
+    RestlessExitVolume: 101791000
+    FrenzyEnterVolume: 101840600
+    FrenzyExitVolume: 101831000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Said on the Side Cut Round the Top With a Chisel Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Said on the Side Cut Round the Top With a Chisel
+  Description: It is a tin and it is as big as a tower, and there are some people and they want what is in it, and they can not get in. And a man made the first tins, and they were made of iron, and they were so thick, and the tin was heavier than the dinner. And he was so proud. And they said, how do you open it? And he said, ah. And they sent them to the soldiers, and the soldiers did it with a sword, and with a stone, and one of them did it with a gun, and there was soup on everybody. And they took some to the North Pole, and one of them came back again, and they opened it a hundred years later, and it was a cat who tried it and the cat was fine. And at the shop there was a man, and he opened it for you, and you had to carry it home without a lid. And it was nearly fifty years. And then somebody made a thing with a spike, and it had a cow's head on it. And everybody said, oh, thank goodness. And the soldiers said, now you tell us. And I can do it by myself. And you have to mind the edge.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0e91417e571ea6ab197c2ae641a1809, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 174784428701f3b499662f0029435345, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7e826c72b89a1df4d4b2a50cf2d11e9e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 54495200
+    RestlessExitVolume: 54492000
+    FrenzyEnterVolume: 54541600
+    FrenzyExitVolume: 54532000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Not Charge if It Was Very Sad Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Not Charge if It Was Very Sad
+  Description: It is a shop and it is a hospital, and all of the people in the beds are umbrellas. And there was one that had been inside out, and there was one that a dog had, and there was one that somebody sat on. And they come in dripping. And the man has got glasses on the end of his nose and he puts each one on the table, and he opens it, very gently, and he says, aah. And he listens to its spring. And there are thousands of ribs in drawers, and there are handles, and there is a duck one, and there is a parrot one. And he sews it, with a long needle, and he puts a label on it with your name. And then it has to have a lie down. And some of them have been there since before the war, and nobody has come. And he says that they are very good company. And there was a lady and she brought him one, and it had only got two ribs left, and it had been her daddy's. And it took him three weeks. And he would not have any money. And when it rains he looks out of the window, and he can tell you which ones are his.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 170a7d11b8a120877771c2fa104f60c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0112ee4f6fab6fb07317c410f8b336b1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 176e7e92af4b6c948365e57baf803fe2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 66302200
+    RestlessExitVolume: 66299000
+    FrenzyEnterVolume: 66348600
+    FrenzyExitVolume: 66339000

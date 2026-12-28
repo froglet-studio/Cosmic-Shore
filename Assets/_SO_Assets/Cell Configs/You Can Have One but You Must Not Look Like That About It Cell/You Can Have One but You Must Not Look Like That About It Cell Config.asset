@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Have One but You Must Not Look Like That About It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Have One but You Must Not Look Like That About It
+  Description: It is a policeman and he has got a torch and he is under a bridge, and there is a man there, and he has got a very big coat on, and there is a tail coming out of the bottom of it. And there is a law and it is a real one. And it says that you are not allowed to handle a salmon in suspicious circumstances. And you can have a salmon. And you can have circumstances. But if it is two o'clock in the morning, and you are up to your knees, and you are holding it like a baby, and you say, it is my cousin, then that is suspicious. And the salmon is looking at the policeman as well. And there is a van with its lights off. And there is another man, and he is up a tree, and he has got two. And there is one behind the bush with a trolley. And it is because people were taking them out of the river when they were not theirs, in the dark, with a big light and a hook, and selling them round the back of the hotel. And so a lady in a big hat signed it. And all the lawyers think it is the best one. And they write it on a mug. And the policeman says, what is that? And the man says, what is what? And the tail goes, flap.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 96c17b3949c0c2ee884e5fa6cb20dc81, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 58475cc813374ac79ab03f0ad680fab2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 55920200
+    RestlessExitVolume: 55917000
+    FrenzyEnterVolume: 55967600
+    FrenzyExitVolume: 55958000

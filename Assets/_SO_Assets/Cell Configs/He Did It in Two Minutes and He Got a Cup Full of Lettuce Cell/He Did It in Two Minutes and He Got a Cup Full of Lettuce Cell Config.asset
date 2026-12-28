@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did It in Two Minutes and He Got a Cup Full of Lettuce Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did It in Two Minutes and He Got a Cup Full of Lettuce
+  Description: It is a table and it has got a wet cloth on it, and there is a red circle in the middle and a big red circle on the outside, and it is the World Championship. And there is a man in a flat hat, and he says, ready, steady, SLOW. And then nothing happens. And everybody is shouting. And they have all got a number on, it is a little sticker on the shell. And they go from the middle out to the edge and they can go any way they like. And number eleven has gone back. And number four is going round and round the line and he is not over it. And two have gone to sleep, and one has gone up another one. And they have to water it, or else they stick. And the record is two minutes, and he was called Archie, and nobody has done it since. And the one who wins gets a silver cup, and it is full of lettuce, and he goes in it. And there was a year it was too dry. And there was a year it was too wet, and that is not a thing you hear about snails. And a lady said, is there a photo finish. And there was. And it took nine minutes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c08a9af20742193464a4e9cc3d39d3b4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f62b380c5e01d8473185dbcba017479f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 50318200
+    RestlessExitVolume: 50315000
+    FrenzyEnterVolume: 50364600
+    FrenzyExitVolume: 50355000

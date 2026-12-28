@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Only Went in the Dark and in the Day They Had Birds Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Only Went in the Dark and in the Day They Had Birds
+  Description: It is a ship and it is an island. And there was a war and there were four ships, and three of them went, and this one was the slowest. And there were aeroplanes looking for it. And there were a lot of islands there, there were eighteen thousand. And the captain said, nobody will count them. And so they went to an island and they cut down some trees, and they put them all over the ship, and the bits that showed they painted grey like rocks. And in the day they stopped, right up close to the edge, and they did not move at all, and forty-five men sat very still under a bush. And an aeroplane came over. And it looked. And it went away. And in the night they went as fast as they could, and it was not very fast. And in the morning there was a different island and nobody had noticed. And they had to keep getting new leaves because the old ones went brown. And a bird came to live on it. And it took them eight days. And they got to Australia. And the man there said, what is that? And they said, please may we come in. And it is in a museum now, and it has not got the trees on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2ec52d87b8cb902e399b7700c557b5d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 15a4306f08e627382c4da49a9021bc7a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 38ece208beaad67a407af45aa8d574a6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 53881200
+    RestlessExitVolume: 53878000
+    FrenzyEnterVolume: 53928600
+    FrenzyExitVolume: 53919000

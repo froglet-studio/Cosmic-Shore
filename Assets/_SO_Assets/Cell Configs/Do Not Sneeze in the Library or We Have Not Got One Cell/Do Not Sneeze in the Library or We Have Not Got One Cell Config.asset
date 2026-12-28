@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Sneeze in the Library or We Have Not Got One Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Sneeze in the Library or We Have Not Got One
+  Description: It is a museum of books, and it is three rooms, and it would all go in your school bag. And the lady has got them in glass cases and there are magnifying glasses on strings. And there is one that is as big as a stamp, and one that is as big as a ladybird, and there is one that is as big as nothing. And you think there is a bit of dust. And she says, that is about flowers. And it has got twenty two pages. And you have to turn them with a needle, and you have to hold your breath. And there is a cookery book for a mouse. And there is one that went to the moon. And there is one, and it is very old, and a traveller had it up his sleeve on a long road so he could look at it on his horse. And she started when she was a teacher and the children would not read. And she got one out of her pocket. And they all came up very close. And it went quiet. And she has got thousands. And there is a man with a big beard and he is not allowed near case nine. And a lady opened the window. And they are still looking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c4d55b8d15dccb6d9040bbe9c75a58f1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 89444ac65c9505de065da9e3c683f764, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4e15ce1d70ab44724241f5ce09d8b2f9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 70613200
+    RestlessExitVolume: 70610000
+    FrenzyEnterVolume: 70659600
+    FrenzyExitVolume: 70650000
