@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Have Not Asked the Cat, It Is About the Bins, It Is the Last Two Minutes, He Is Very Good at It, He Says It Will Rain on Thursday, It Is Only Round the Ankles (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Have Not Asked the Cat, It Is About the Bins, It Is the Last Two Minutes, He Is Very Good at It, He Says It Will Rain on Thursday, It Is Only Round the Ankles". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Have Not Asked the Cat**: Along the wall, both sides, and do not catch the cat's eye.
+2. **It Is About the Bins**: Round after the bee, out past the brim, and back in for the bins.
+3. **It Is the Last Two Minutes**: Under all the feet, round the clock, and wait.
+4. **He Is Very Good at It**: Off the end of his nose, down one side, and take the boat.
+5. **He Says It Will Rain on Thursday**: In at the teeth, along the tongue, and do not say who told you.
+6. **It Is Only Round the Ankles**: Up past his buttons, along his arm, and catch the quarter to.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 He Says He Will Wait, They Have Asked for a Blanket, He Says It Is a Better View, He Has Brought the Same Ladder, He Does Not Know Anybody Either, It Is the Eleventh One Today (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Says He Will Wait, They Have Asked for a Blanket, He Says It Is a Better View, He Has Brought the Same Ladder, He Does Not Know Anybody Either, It Is the Eleventh One Today". Never run in Unity. Toy Box, Cell Selector.

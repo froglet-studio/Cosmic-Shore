@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Have Not Asked the Cat, It Is About the Bins, It Is the Last Two Minutes, He Is Very Good at It, He Says It Will Rain on Thursday, It Is Only Round the Ankles** (2026-12-25), six cells:
+
+- **They Have Not Asked the Cat**: There is more than one way to do it, he says, and he has drawn them all on a wall, there are ninety. There are arrows. They have come from the university to see. And the cat is sat on top of the wall with his back to it, washing, and every so often he knocks a bit off.
+- **It Is About the Bins**: She has got a bee in her bonnet. You can hear it from the road. It is a very big bonnet and a very big bee, and it goes round and round, and it is always the same thing with it, it is the bins. There is some honey. There is a small man at the back with a chair, waiting for it to stop.
+- **It Is the Last Two Minutes**: They are all on tenterhooks. There are four hundred, by the collar, in rows, with their feet swinging. It is the last two minutes and nobody knows. They have been the last two minutes since half past nine. A boy comes round with a tray of ices and they all lift their feet up.
+- **He Is Very Good at It**: Those are crocodile tears. He does them every afternoon. He thinks about something sad, he thinks about a shut chip shop, and then he is off, and it is all down the steps and through the library. There is a lady with a mop. She has seen it before. She has brought a boat.
+- **He Says It Will Rain on Thursday**: This is it straight from the horse's mouth. You go in at the teeth. It is warm, and it smells of apples, and all the news is stacked up at the back in bundles. There is a queue of reporters with hats on. He says it will rain Thursday. He says, and you did not hear it from me.
+- **It Is Only Round the Ankles**: He was a very great man, they put up a statue, it is ninety foot. And it turns out he had feet of clay. It has been raining since Sunday. He has gone down about a yard. He is still pointing, but it is at the bus station now. A little lad has made one of his toes into an ashtray.
+
 **He Says He Will Wait, They Have Asked for a Blanket, He Says It Is a Better View, He Has Brought the Same Ladder, He Does Not Know Anybody Either, It Is the Eleventh One Today** (2026-12-25), six cells:
 
 - **He Says He Will Wait**: They are keeping the wolf from the door. There are eleven of them with their feet against it and a piano. He is a very big wolf. He has knocked twice. He has sat down on the step now, with his tail round him, and he has got their parcel, it came to his by mistake.
