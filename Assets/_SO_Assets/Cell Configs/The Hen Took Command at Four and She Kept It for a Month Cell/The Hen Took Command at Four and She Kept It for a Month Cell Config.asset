@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Hen Took Command at Four and She Kept It for a Month Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Hen Took Command at Four and She Kept It for a Month
+  Description: There was a ship and she had come to bits. It was in the night and it was quite quick. And in the morning there was a door, and there was half of a boat. There was a barrel and there was a crate and a hatch, and there was the top of a piano. And they were going up and down. They had not been out like that before. They had always been somewhere and had something on them. And there was a man on the door, and there was a boy on the hatch with a cat. And there was the chair of the captain, it had gone round and round and it had come up the right way. And there was a hen in it. She was the only one who was dry. And nobody had said it, but it was the chair. And she had looked at one of them and then she had looked at the other. And they had tied up the door to the hatch, and they had got the barrel in. And there was an egg every morning. She would stand up and she would look at it, and she would look at you. And it went to a different one of them each day and there was no arguing. And there was a gale and she had put her head under. And there was a morning with a smell. It was mud, it was lovely. And there was sand came up under the door. And they had carried her up the beach in it. Fly in over the swell, round by the piano, round the core, and that is an order.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: be7a4bda4f15802e72c02f66d51c907f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4f9179aca0ce1b1ce76ea50ac0df1511, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 31118200
+    RestlessExitVolume: 31115000
+    FrenzyEnterVolume: 31165600
+    FrenzyExitVolume: 31156000

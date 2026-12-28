@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All She Saved From the Fire Was a Box With a Hat in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: All She Saved From the Fire Was a Box With a Hat in It
+  Description: There was a man who had a plane, and he had taken one long shaving off a pine and it was as thin as a card. And he had bent it round and he had sewn it. And there was wallpaper on it, with a coach. And it was for a hat. There was a hat had come from Paris, and it had a whole bird on. And it had gone in and there was paper all round it, and there was a lid. And it had gone up on the top. And she had worn it to a wedding, and she had worn it to the other thing. And then there was a night with a bell. And there was smoke on the stairs, and there was silver and there was a picture of the king, there was a clock. And she had come down out of there in her nightgown with a box. And they had all stood there on the grass in the light of it. And somebody had said, is that the money. And she had said no. And it was cold. And there was a small boy had started to cry, he was from the next house and he had no shoes on. And she had sat down on the box with him, and she had thought, and she had got up. And she had took off the lid. And she had put it on him. It came down to his nose. And there was a bird on him, and he had stopped. Fly in at the lid, round by the coach, round the core, and it suits you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f49431232ae6f3fd0ae16cd0922ba3ab, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6e9ca18adfeaaf8b6c9314eb984e5dd2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 37032200
+    RestlessExitVolume: 37029000
+    FrenzyEnterVolume: 37079600
+    FrenzyExitVolume: 37070000

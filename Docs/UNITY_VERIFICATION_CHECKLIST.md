@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, She Had Rocked It Eleven Miles and Never Left the Porch to The Hen Took Command at Four and She Kept It for a Month (2026-12-27, `claude/forest-cells-195`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{rockingchairwood,bandboxwood,cricketbatwood,birdbathwood,moschatelwood,butterburwood,twaybladewood,chervilwood,oxlipwood,dutchelmwood,clapboardwood,flotsamwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] She Had Rocked It Eleven Miles and Never Left the Porch: in over the arm, up between the sticks, round the core, and mind the cat.
+- [ ] All She Saved From the Fire Was a Box With a Hat in It: in at the lid, round by the coach, round the core, and it suits you.
+- [ ] It Went up on a Saturday and It Has Not Come Down Yet: in past the bat, up over the green, round the core, and nobody catch it.
+- [ ] There Was a Queue and the Robin Had Got a Rubber Duck: in over the rim, under the drops, round the core, and do behind your ears.
+- [ ] Five Green Clocks and Every One of Them Was Right: in by the south face, round by the east, round the core, and it is still spring.
+- [ ] She Took the Butter the Long Way and Most of It Got There: in under the big leaf, round by the stalks, round the core, and save a bit for gran.
+- [ ] It Had Held Both Its Hands Out for You the Whole Time: in between the hands, up the stick, round the core, and mind your boots.
+- [ ] It Tasted of Something and Nobody Has Ever Said What: in through the lace, round between the fronds, round the core, and it is nearly aniseed.
+- [ ] They All Hung Their Heads on the One Side to Hear Better: in under the bells, up in the one of them, round the core, and sh.
+- [ ] Twenty Five Million of Them and Now It Is Mostly Sky: in by the green side, out by the bare side, round the core, and meet you at the elm.
+- [ ] She Had Painted It Yellow so That He Could Not Miss It: in at the front, up through the roof, round the core, and wipe your feet.
+- [ ] The Hen Took Command at Four and She Kept It for a Month: in over the swell, round by the piano, round the core, and that is an order.
+
 ## 🔴 Twelve forests, Eight Minutes From the Sun and Straight Into a Sandwich to They Were All Facing the Same Way for the First Time (2026-12-27, `claude/forest-cells-194`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{chloroplastwood,pollentubewood,driftwoodwood,cambiumwood,newelwood,trugwood,narrowboatwood,galleonwood,hockeystickwood,saniclewood,alexanderswood,logyardwood}.py`.

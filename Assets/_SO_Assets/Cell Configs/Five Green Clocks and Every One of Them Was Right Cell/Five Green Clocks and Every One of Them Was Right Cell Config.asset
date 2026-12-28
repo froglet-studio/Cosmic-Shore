@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Five Green Clocks and Every One of Them Was Right Cell Config
+  m_EditorClassIdentifier:
+  CellName: Five Green Clocks and Every One of Them Was Right
+  Description: There was a town and it was in the moss, and it was as high as your thumb. And there was a tower. And there was a clock on the front of it and there was one on the back and there was one on each side, and it was so that nobody had an excuse. And there was one on the top and it looked straight up. That was for the larks. And they were green, and you could not see them, you could go past that town on your way to your work for forty years. And there was a snail who had to be at a wedding. And he had set off on the Tuesday. He had come round by the west side and it had said spring. And he had gone on a good while, and he had come by the south side and it had said that it was still spring. And there was a bit of musk about in the evening, it was only when it was damp. And there was a girl who was on her stomach in the wet. And she had got her chin on her hands. And she had looked at the front, and she had looked round the side. And she had said to somebody, what time have you got. And he had looked at his wrist. And she had said, no. And there was a wedding. They had waited for him. Fly in by the south face, round by the east, round the core, and it is still spring.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ea0ea543ec1adc4f410fbf99fc05ba66, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fd99671351cd821d1bd12b1bce25acf8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 7700
+    FrenzyExit: 7100
+    RestlessEnterVolume: 29933200
+    RestlessExitVolume: 29930000
+    FrenzyEnterVolume: 29980600
+    FrenzyExitVolume: 29971000

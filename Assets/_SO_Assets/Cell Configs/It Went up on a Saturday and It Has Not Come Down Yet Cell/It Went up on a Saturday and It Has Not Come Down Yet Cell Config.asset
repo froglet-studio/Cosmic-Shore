@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went up on a Saturday and It Has Not Come Down Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went up on a Saturday and It Has Not Come Down Yet
+  Description: There was a willow and it stood by a river, and there was a man came once a year and put his hand on it. And it was fifteen. And it was cut and it was pressed, and it had a handle of cane from the other side of the world. And there was a boy had sat up in bed with it, and he had a pot of oil. And he had done that every night for a week and it shone. And there was a green, and there were two trees that you were not allowed to hit. And there were old men in chairs. And they had him in last because there was nobody else. And they wanted five. And there was a man the size of a door who came in off the road to bowl it, and he had started at the church. And the boy had shut his eyes. And it was not a loud noise. It was like when you shut a good box. And everybody had stood up. And it had gone over the pond and it had gone over the trees and it was over the church, and there was a rook had looked at it. And they had all got a hand up against the sun. And it was tea. And they had come back out and they had looked up. And there was one old man said, that is six then. And the boy said, was that me. Fly in past the bat, up over the green, round the core, and nobody catch it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 86a26791e49d1c937538bd386b5e45c7, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bba2e949a5f7a6b3b650e0ab4f291e30, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a21ae3d46a05b0d54d01833b747fba23, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 15322200
+    RestlessExitVolume: 15319000
+    FrenzyEnterVolume: 15369600
+    FrenzyExitVolume: 15360000

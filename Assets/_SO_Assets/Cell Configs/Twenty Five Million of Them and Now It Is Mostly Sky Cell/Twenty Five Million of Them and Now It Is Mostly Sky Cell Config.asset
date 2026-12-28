@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Twenty Five Million of Them and Now It Is Mostly Sky Cell Config
+  m_EditorClassIdentifier:
+  CellName: Twenty Five Million of Them and Now It Is Mostly Sky
+  Description: There was a tree and it was in all of the paintings. If there was a cow then it was behind the cow. And it was like a great lot of green smoke, one lump on top of the other. And there was one in the corner of the field and there was one at the back of the school, and people had said that they would meet you at the elm. And there was a boat had come in with some logs. And there was a beetle got off. He was as long as a grain of rice and he had a small bag. And he had only wanted a bit of supper. And it had gone yellow in the June on the one side. And it was one twig. And then there were men with saws, and it was every day, and there was smoke. And there were twenty five million. And there was a lady looked up from the sink and she said, that is funny. And it was the sky. There was such a lot of it. And there was a rook going round and round over a gap. And people do not say it any more, they say by the garage. But there is a hedge. And there are thin ones in it, they come up off the old roots. And they get to about as high as a bus, and the beetle comes. And they go down. And they come up. There is one in the hedge this morning. And it has said, now then. Fly in by the green side, out by the bare side, round the core, and meet you at the elm.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d7dd24634852fb6cb59b37b4f013b419, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a9d7a29a5e1e846753a01228e8543067, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 25952200
+    RestlessExitVolume: 25949000
+    FrenzyEnterVolume: 25999600
+    FrenzyExitVolume: 25990000
