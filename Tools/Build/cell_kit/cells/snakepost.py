@@ -17,7 +17,7 @@ SEED = 1802
 NAME = "There Was No Stamp on It"
 DESCRIPTION = "There's a postman in Devon, and he's come to this house, and he's lifted the flap. And something's lifted it back. He's put his hand in, as you do, with a gas bill. And it was cool, he said, and it was going somewhere. And he's looked through. And there was a snake in there, it was four foot, it was all in the letterbox like it was a sleeping bag. It'd got out of next door's. It'd been missing since the August. And it'd found the one place in the street that was the right size. And he's knocked. And she's come to the door, and she's said, is it a parcel? And he said, not as such. He's still got the round. He opens them with a stick now. He puts it in, and he waits, and he says, morning. Just to be on the safe side."
 SUBJECT = "a pet snake found curled in a letterbox by a postman"
-PARTS = {"nucleus": "Androundthechest", "membrane": "Itwasallverynice", "cytoplasm": ("Leaf", "even"), "sky": "Callboxes"}
+PARTS = {"nucleus": "Androundthechest", "membrane": "Doublewindsor", "cytoplasm": ("Leaf", "even"), "sky": "Callboxes"}
 ORIGIN = {
     "maker": "a living snake that had been missing since August",
     "today": "a postman with a gas bill",

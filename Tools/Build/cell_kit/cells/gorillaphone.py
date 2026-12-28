@@ -17,7 +17,7 @@ SEED = 1849
 NAME = "Go Back One, That Was Her Sister"
 DESCRIPTION = "There's a gorilla at the zoo and somebody's got their phone out. And he's put it against the glass, he's showing it a picture of a gorilla. And it's sat down. It's come right up. And he's gone to the next one with his finger. And it's looked at him, and it's done it. It's done it with its finger on the glass. So he's given it the next one. And he's stood there twenty five minutes and his arm's gone. He's shown it lady gorillas, he's shown it babies. And it's nudging him. And there's one it doesn't care for and it's gone, next. And his wife's in the cafe. And he got to the end of the gorillas and he'd got on to his holidays. And it's still looking. It was Tenerife. And it's put its big finger on the glass, on one, and it's left it there. It was him. He'd fell asleep with his mouth open."
 SUBJECT = "gorilla looking at pictures on a visitor's mobile phone through the glass at a zoo"
-PARTS = {"nucleus": "Fromthetop", "membrane": "Fronds", "cytoplasm": ("Splinter", "even"), "sky": "Saysitagain"}
+PARTS = {"nucleus": "Fromthetop", "membrane": "Doublewindsor", "cytoplasm": ("Splinter", "even"), "sky": "Saysitagain"}
 ORIGIN = {
     "maker": "a living gorilla who wants the next one",
     "today": "a man whose arm has gone",

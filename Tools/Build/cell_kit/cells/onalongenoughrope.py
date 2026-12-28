@@ -508,7 +508,7 @@ SHOTS = {
     "bridge": look(at(560, 10, 130), at(280, 0, 80), 104, axes(480, 0)[0]),
     "far": look(-F * 860 - S * 640 + UP * 640, UP * 420, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Palacebyelephant", "cytoplasm": ("Onceuponatime", "clumps"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Peel", "membrane": "Shehasletitgrow", "cytoplasm": ("Onceuponatime", "clumps"), "sky": "Upwelling"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

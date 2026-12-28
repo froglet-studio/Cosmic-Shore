@@ -1142,6 +1142,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Itwaslikethat | a cat and the whole of a roll of paper | still | cats, paper, rolls, who did it |
 | Thelastcleanone | a ghost having its hem let down | still | ghosts, sheets, washing, moths, night |
 | Heisstandingin | a firefly standing in for a lighthouse | still | lamps, lighthouses, moths, ships |
+| Onetoomanyinthelegs | a crocodile with the zip down, and five ducks in it | still | ducks, crocodiles, swimming, dressing up |
+| Shehasletitgrow | a plait from the top of a tower, and who is on it | still | hair, towers, ropes, vines, waiting |
+| Hecametostay | an elephant who has come to stay in a small house | still | houses, elephants, visitors, no room |
+| Iusuallycutitup | a flamingo and one length of spaghetti | still | long necks, long legs, string, dinners |
+| Walkingthedog | a monkey on a roof with a yo-yo as big as a cart | still | monkeys, wheels, string, roofs |
+| Goldenallover | a dragon toasting for everybody, on a very long fork | still | fires, dragons, smoke, supper out of doors |
+| Itisquitesafe | a jelly six floors high, with an uncle in it | still | spoons, parties, things that wobble |
+| Lethimoutabit | a kite flying its boy | still | wind, kites, balloons, clouds, gliding |
+| Doublewindsor | a gorilla whose tie is a python | still | snakes, apes, mirrors, getting dressed |
+| Upperiscope | a mole with a periscope, and the gardener over the wrong hole | still | moles, roots, gardens, worms, under things |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

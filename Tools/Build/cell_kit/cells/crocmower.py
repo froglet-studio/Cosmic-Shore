@@ -17,7 +17,7 @@ SEED = 1941
 NAME = "It Did Not Want It but It Is Not Having It Back"
 DESCRIPTION = "There's a park in Australia, it's a crocodile park. And there's two men come in to cut the grass, one's got a mower and one's got a rake, that's for the crocodile. And it's come out of the water. And it's not gone for the man, and it's not gone for the rake. It's gone for the mower. And it's took it back in the pond with it. And it's sat on the bottom with it. It was still going for a bit. And it's come up now, and it's got it in its mouth, and there's two teeth stuck in the lid. And the man's said, well, I'm not getting it. And the boss has come down. And he's gone in. And he's got the mower, and he's gone back and he's got the teeth."
 SUBJECT = "saltwater crocodile that stole a lawnmower from a keeper at a reptile park and lost two teeth in it"
-PARTS = {"nucleus": "Couldyougetthat", "membrane": "Roots", "cytoplasm": ("Splinter", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Couldyougetthat", "membrane": "Onetoomanyinthelegs", "cytoplasm": ("Splinter", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "a living crocodile who has gone for the mower",
     "today": "a man with a rake",
