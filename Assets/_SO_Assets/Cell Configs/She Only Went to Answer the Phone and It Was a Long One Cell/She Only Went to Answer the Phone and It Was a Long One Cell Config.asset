@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Only Went to Answer the Phone and It Was a Long One Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Only Went to Answer the Phone and It Was a Long One
+  Description: She put the apple juice on to get warm, for a treat, with a stick of cinnamon in. And the phone went. And it was her friend. And it was a very good phone call. And when she came back it was not juice, and it was standing up. It was all black, and it had gone up in the pan like a tower with a hole in it, and it was shiny, and it was the best thing she had ever made. And so she did not throw it away. She put it on a shelf and she put a label on it. And then everybody sent her theirs. And there is a pizza, and it is called Why Sure You Can Bake a Quiche in the Toaster. No, that is the quiche. And there is a shrimp kebab and it is only the idea of one. And there is a toast that is so old it is a fossil. And they have to dust them with a very soft brush, because one of them sneezed and it was gone. And nobody is allowed a biscuit. And there is a sign on the wall and it says, to cook the exhibits properly you must first forget them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4c56779acfe61ad87cf045bdbfc78c9e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bbf1c79494859af9d4029ad2c0e8cef4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 78954200
+    RestlessExitVolume: 78951000
+    FrenzyEnterVolume: 79000600
+    FrenzyExitVolume: 78991000

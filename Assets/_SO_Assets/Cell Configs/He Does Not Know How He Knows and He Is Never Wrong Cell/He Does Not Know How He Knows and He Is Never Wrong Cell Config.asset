@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Does Not Know How He Knows and He Is Never Wrong Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Does Not Know How He Knows and He Is Never Wrong
+  Description: It is a day-old chick and it is yellow and it goes cheep. And is it a boy or is it a girl. And you do not know. And its mummy does not know. But he knows. And he picks it up and he turns it over and he has a look and he goes, girl, and she goes in that box, and he has already got the next one. And it is a thousand an hour. And he has got a lamp very close and a clip on his nose. And there was a school for it, and it was in Japan, and it took two years. And nobody can tell you how. The teacher stands behind you, and you say, boy, and he says, no. And you say, girl, and he says, yes. And that is the lesson. And then one day you just know. And you say, but how, and he says, eat your dinner. And clever people came and they wrote books about it, because there is a thing you can know and you cannot say it. And there is a river of them, all yellow. And there is one that is a duck. And he stopped. And he looked at it for a long time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bd94a6585eddc3538c766a66f564a112, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ca9c6e030e18196e6d8c52ec98250371, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 13600
+    FrenzyExit: 13000
+    RestlessEnterVolume: 49880200
+    RestlessExitVolume: 49877000
+    FrenzyEnterVolume: 49926600
+    FrenzyExitVolume: 49917000

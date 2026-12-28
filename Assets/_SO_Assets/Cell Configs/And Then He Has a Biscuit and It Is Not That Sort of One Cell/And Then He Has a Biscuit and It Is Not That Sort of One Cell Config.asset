@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: And Then He Has a Biscuit and It Is Not That Sort of One Cell Config
+  m_EditorClassIdentifier:
+  CellName: And Then He Has a Biscuit and It Is Not That Sort of One
+  Description: He has got a white coat on and a napkin and a silver spoon, and there is a row of bowls, and they have all got a name on, and it is Rex. And he smells it first. And he shuts his eyes. And then he has a bit. And he goes round and round with it in his mouth like the wine people, and he goes, chunks, and he writes down, chunks. And somebody has got to. Because the dog cannot fill the form in. The dog says ten. The dog says ten for all of them, and he said ten for the slipper. And so there is a man. And he does the cat as well, and he says the cat is harder. And he does not swallow it. Mostly. And there are six dogs in a row, and they are sitting very very nicely, and they are watching the spoon. And it goes up and all the noses go up. And it goes down. And it is the saddest thing they have ever seen. And he goes home, and his wife has made a pie. And he says, hmm. And she says, do not you dare.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 82507840499e3f7cc1f63be575a9a3c1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 95581ffdf3cb4df79d21d10d80e5b526, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 57943200
+    RestlessExitVolume: 57940000
+    FrenzyEnterVolume: 57990600
+    FrenzyExitVolume: 57981000
