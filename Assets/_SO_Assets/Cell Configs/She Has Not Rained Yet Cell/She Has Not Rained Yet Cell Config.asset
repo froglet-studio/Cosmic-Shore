@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Not Rained Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Not Rained Yet
+  Description: The core is Dot. They come in when it is sunny. You have wondered where they were. There are three hundred of them, on shelves, and it is ever so soft, and they put their feet up and they tell each other what they have done. One of them did a wedding. One of them has done the same cricket match for nineteen years. There is a big grey one by the door who waited until a man had got his whole map unfolded. And they all look at Dot, and they say, and what about you, dear. And she has not. She has been out, and she has gone over the top of things. She has held her breath and she has gone quite dark, and nothing came. They said, it will happen when it is ready. They said, try thinking of something sad. And there was a day in July, and it was that hot, and she had gone out on her own, she was not much bigger than a pillow. And there was an old man in a string vest, and he had one lettuce. It was lying down. He had been all along the row, and he was standing there and looking at it with his hat off. And she thought, oh. It was only eleven drops. It went on the lettuce, and it went on the top of his head. And he did not run in. He put his face up. He said, oh, you beauty. She rained the whole of the way home. She rained on a bus. They could not get a word in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 019803b1f6a9b8bd1822db4b81f5a7ab, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b0d079491dd5307fec16299f629edc49, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a73c3e8571da9f50c0b7971319240999, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 24300
+    FrenzyExit: 23700
+    RestlessEnterVolume: 194990200
+    RestlessExitVolume: 194987000
+    FrenzyEnterVolume: 195042600
+    FrenzyExitVolume: 195033000
