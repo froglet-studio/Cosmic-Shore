@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nobody Else Thinks So, That Is Only Eight, It Was a Spoon, You Did Tick the Box, They Have Asked Him to Come Down, It Comes Up to Here (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Else Thinks So, That Is Only Eight, It Was a Spoon, You Did Tick the Box, They Have Asked Him to Come Down, It Comes Up to Here". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Else Thinks So**: All the way out along it, but go gently past the last bit.
+2. **That Is Only Eight**: Over the roll and along the whole of it, and count.
+3. **It Was a Spoon**: Join the queue, go round the spoon once, and do not touch it.
+4. **You Did Tick the Box**: Along the lines, under the goose, and out at the full stop.
+5. **They Have Asked Him to Come Down**: Between its legs, up to the saddle, and tell him he was right.
+6. **It Comes Up to Here**: Lean, and keep going, it is only a bit further.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 He Has Rubbed Out the Hill, He Is Getting to It, We Said This in March, It Says Four Hours on the Tin, It Has Had Eleven, Not That One, the Other One (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Has Rubbed Out the Hill, He Is Getting to It, We Said This in March, It Says Four Hours on the Tin, It Has Had Eleven, Not That One, the Other One". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Else Thinks So, That Is Only Eight, It Was a Spoon, You Did Tick the Box, They Have Asked Him to Come Down, It Comes Up to Here** (2026-12-25), six cells:
+
+- **Nobody Else Thinks So**: He has gone out on a limb here. It is quite a thin one, and it is a long way from the tree. Everybody else is back at the trunk with a flask. He has said what he thinks and he is not going to un-say it. It has started to make a noise.
+- **That Is Only Eight**: He said he wanted the whole nine yards. So they are giving it to him. Yard one is mostly a hedge. Yard five has got a swimming pool in. They have got to the end and she has measured it twice with her arms, and it is only eight.
+- **It Was a Spoon**: Everybody says it is the best thing since sliced bread. So what was the best thing before it? It was a spoon. It is still here. It is on a hill with a rope round it, and there is a man who sells the tickets, and he will not have toast in the house.
+- **You Did Tick the Box**: Nobody ever reads the small print. That is because you have to go down there. It goes on for miles, in very straight rows, and there is a lamp post at every full stop. A family have been in here since they bought a toaster. They have got as far as except in the case of geese.
+- **They Have Asked Him to Come Down**: It is a very high horse. You can see right into everybody's garden. He got up there on Sunday, over something to do with a hedge. They have asked him to come down and he would like to, really, but it is a long way, and the horse has started agreeing with him.
+- **It Comes Up to Here**: He said he was in the thick of it. He was not joking. It comes up to here. You can go forwards but you have to lean. There was a table in here somewhere. There is a phone going, very slowly, and all of the rings are still hanging about, in a row, from the ones before.
+
 **He Has Rubbed Out the Hill, He Is Getting to It, We Said This in March, It Says Four Hours on the Tin, It Has Had Eleven, Not That One, the Other One** (2026-12-25), six cells:
 
 - **He Has Rubbed Out the Hill**: It did not work, so it is back to the drawing board. It is a big one. The river is still only a pencil line and there is a tree with a question mark by it. He has his sleeves rolled up. He is rubbing out the hill, and there were people on it.
