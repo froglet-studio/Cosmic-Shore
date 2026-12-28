@@ -1174,6 +1174,12 @@ Each of these was wrong in the first picture and right after the change named.
 * **Cut the hiding place open and put the seeker on top** (a wasp, its drill, the wood, the grub): both judges sure 5, down to the kind of wasp.
 * **A snake from above needs a wedge of a head, a forked tongue and a tail that ends in something.** With a round head it was a kidney tubule.
 * **Few ripples, broken.** Nine full rows were water or skin.
+* **Ask the index in a SHORT sentence and read all ten lines.** A heart was drawn twice and named at once by both judges: the older one came third, not first. `--like` now counts what a drawing says it is in its opening words three times.
+* **From above, a shaggy animal is a beetle.** Musk oxen in a ring failed on sight; three from in front, with a wolf below, were named by both judges.
+* **An animal in outline with only one organ system filled in** (a cow and her four stomachs) is named down to each stomach. Give the outline the one part that settles the animal: here the udder.
+* **Field lines are beads in nested bows**, broken where something lies in them.
+* **The whole animal above, one part of it very large below** (a fly on a ceiling, its foot): the lower one alone is a face, the pair is sure 5.
+* **The same thing twice with one cause moved** (a seedling, the sun) is sure 5.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

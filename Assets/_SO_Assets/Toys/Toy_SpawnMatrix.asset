@@ -27525,6 +27525,104 @@ MonoBehaviour:
     - shelf: RoundAndRoundInsideFlora
       config: RoundAndRoundInside Flora Time
       id: cf9a64f40246a42ff9450a4e2089c811
+  - Name: TheWholeRiverKnows
+    configs:
+    - shelf: TheWholeRiverKnowsFlora
+      config: TheWholeRiverKnows Flora Charge
+      id: 9b5bcb8d6d1735f25f5a6a6d628dbb25
+    - shelf: TheWholeRiverKnowsFlora
+      config: TheWholeRiverKnows Flora Mass
+      id: f9123978516e7b413f93450e918d0e00
+    - shelf: TheWholeRiverKnowsFlora
+      config: TheWholeRiverKnows Flora Space
+      id: 28c84195f0fe47fd5b6f853922e2485d
+    - shelf: TheWholeRiverKnowsFlora
+      config: TheWholeRiverKnows Flora Time
+      id: 3ceffe887b2b2bba8a7545ecc1c7b9ed
+  - Name: TwiceRound
+    configs:
+    - shelf: TwiceRoundFlora
+      config: TwiceRound Flora Charge
+      id: 167093edfab59734dcbe8c9da212892d
+    - shelf: TwiceRoundFlora
+      config: TwiceRound Flora Mass
+      id: cf17e97d739c0c4ed5d581633e802b44
+    - shelf: TwiceRoundFlora
+      config: TwiceRound Flora Space
+      id: 58c86fb396705a3da671161235584ffb
+    - shelf: TwiceRoundFlora
+      config: TwiceRound Flora Time
+      id: be87830f2064da3cf82c3c1a1b95ffdf
+  - Name: FloorEnough
+    configs:
+    - shelf: FloorEnoughFlora
+      config: FloorEnough Flora Charge
+      id: 650667af0fffa2ce3049ab47c1761d93
+    - shelf: FloorEnoughFlora
+      config: FloorEnough Flora Mass
+      id: a18edf184d3dcf4f617abbefe6b93d2d
+    - shelf: FloorEnoughFlora
+      config: FloorEnough Flora Space
+      id: 70d97b1a4ccbb580576bf91b1cd72e07
+    - shelf: FloorEnoughFlora
+      config: FloorEnough Flora Time
+      id: 20caf8f62fb15bdc8f522384e41c5b7a
+  - Name: BendsToIt
+    configs:
+    - shelf: BendsToItFlora
+      config: BendsToIt Flora Charge
+      id: 978549ccc8cf9a510b8bfe1c1fce7265
+    - shelf: BendsToItFlora
+      config: BendsToIt Flora Mass
+      id: 01b92566bc386bed048fe13d04dbbac5
+    - shelf: BendsToItFlora
+      config: BendsToIt Flora Space
+      id: 4f4a00fcd6c032caf5363a23a8a65a93
+    - shelf: BendsToItFlora
+      config: BendsToIt Flora Time
+      id: 5dbf4c8f4e4ace7f22ac1a5bfc5fbb51
+  - Name: ShoulderToShoulder
+    configs:
+    - shelf: ShoulderToShoulderFlora
+      config: ShoulderToShoulder Flora Charge
+      id: 27fddf38c9c90027cc9aa0b7122a8d40
+    - shelf: ShoulderToShoulderFlora
+      config: ShoulderToShoulder Flora Mass
+      id: 9ffa1bb682273e1449b183c29abc44d2
+    - shelf: ShoulderToShoulderFlora
+      config: ShoulderToShoulder Flora Space
+      id: b3150abcd29e66c660143600034b1665
+    - shelf: ShoulderToShoulderFlora
+      config: ShoulderToShoulder Flora Time
+      id: 9a5511985bf786b1ef3b4dec897af4f8
+  - Name: OneBlow
+    configs:
+    - shelf: OneBlowFlora
+      config: OneBlow Flora Charge
+      id: 59ac698b1fb17b450dc51acd9d182c09
+    - shelf: OneBlowFlora
+      config: OneBlow Flora Mass
+      id: 3b7f9c8ef946bf50420ebb2f1a7fd9d1
+    - shelf: OneBlowFlora
+      config: OneBlow Flora Space
+      id: 3266a1e4b72cdfbc20a8768e698430b0
+    - shelf: OneBlowFlora
+      config: OneBlow Flora Time
+      id: 6f60e53ddbc9977891b084b9ad5928b7
+  - Name: FindsAHold
+    configs:
+    - shelf: FindsAHoldFlora
+      config: FindsAHold Flora Charge
+      id: 2b6fe1ffd9571df2c0471784b5879408
+    - shelf: FindsAHoldFlora
+      config: FindsAHold Flora Mass
+      id: d4162f70db2898ffa1ab9135f9464c46
+    - shelf: FindsAHoldFlora
+      config: FindsAHold Flora Space
+      id: efd91ce7d5ea3d2ae4f2bceeae759264
+    - shelf: FindsAHoldFlora
+      config: FindsAHold Flora Time
+      id: 6e0f0fe168d937d1863fd1248b723b9f
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -31516,6 +31614,20 @@ MonoBehaviour:
     Description: "It left you something to look at. Each element is its own plant."
   - Species: RoundAndRoundInside
     Description: "It went round again for one more coat. Each element is its own plant."
+  - Species: TheWholeRiverKnows
+    Description: "It is felt before it is seen. Each element is its own plant."
+  - Species: TwiceRound
+    Description: "Dinner, and then the same dinner. Each element is its own plant."
+  - Species: FloorEnough
+    Description: "Up is a matter of opinion. Each element is its own plant."
+  - Species: BendsToIt
+    Description: "It grows fastest where it is dark. Each element is its own plant."
+  - Species: ShoulderToShoulder
+    Description: "None of them has ever turned its back. Each element is its own plant."
+  - Species: OneBlow
+    Description: "Over before the water knows. Each element is its own plant."
+  - Species: FindsAHold
+    Description: "It holds on first and pulls itself up after. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

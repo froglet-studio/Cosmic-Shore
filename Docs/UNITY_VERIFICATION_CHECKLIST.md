@@ -5562,6 +5562,18 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 ShoulderToShoulder, OneBlow, TheWholeRiverKnows, TwiceRound, FloorEnough, BendsToIt, FindsAHold (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ShoulderToShoulder**: do the horns read against the hair?
+2. **OneBlow**: does the folded club read as an arm?
+3. **TheWholeRiverKnows**: do the lines break where a fish lies?
+4. **TwiceRound**: do the four stomachs read as inside her?
+5. **FloorEnough**: does the lower figure read as a foot, not a face?
+6. **FindsAHold**: does the spring between plant and stick read as a spring?
+7. **BendsToIt**: does the sun read as a sun, not a flower?
+
 ## 🔴 AStepBackEveryYear, NobodyHereButInk, RoundAndRoundInside, StraightThroughTheWood, NothingTouchesButTwice (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
