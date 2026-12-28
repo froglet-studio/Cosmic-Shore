@@ -1086,6 +1086,8 @@ Each of these was wrong in the first picture and right after the change named.
 * **Things on shelves are a shelf.** A mountain pulled apart into floors needed its own craggy outline up both sides before it was a mountain.
 * **One animal caught four times along its path reads as movement.** A frog's leap and a gull's wingbeat were both named as stages of one action.
 * **Day over night, with the arrows turned round, says why.** Two small pictures that differ in one thing explain more than one large one.
+* **A famous sequence is named at once.** The falling cat, the galloping horse and the inchworm's loop were each named by both judges with the words of the lesson itself.
+* **A horse small in the picture is a dog.** Give it a long straight face, a hanging mane and a tail of several strands.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

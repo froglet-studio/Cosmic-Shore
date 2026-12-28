@@ -5562,6 +5562,15 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 LandsOnItsFeet, FourFeetOff, MeasuresTheTwig, ByMorning (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LandsOnItsFeet**: can you follow the turn from the top cat to the one on the floor?
+2. **FourFeetOff**: horses, or dogs?
+3. **MeasuresTheTwig**: can you fly through the high loop on the second twig?
+4. **ByMorning**: does the last flower look open and like a poppy?
+
 ## 🔴 UnderTheWood, DuneWalks, ThereAndBack, OneLeap, OneWingbeat (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

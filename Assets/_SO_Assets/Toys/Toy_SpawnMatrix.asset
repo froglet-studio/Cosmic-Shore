@@ -25957,6 +25957,62 @@ MonoBehaviour:
     - shelf: DuneWalksFlora
       config: DuneWalks Flora Time
       id: 637fa0bac7da44ef4502869e1e090a78
+  - Name: LandsOnItsFeet
+    configs:
+    - shelf: LandsOnItsFeetFlora
+      config: LandsOnItsFeet Flora Charge
+      id: 8c080b7d067b5d5f18bd729572ab4b52
+    - shelf: LandsOnItsFeetFlora
+      config: LandsOnItsFeet Flora Mass
+      id: 94b2aa20f0622091b4f84a5023f5bf07
+    - shelf: LandsOnItsFeetFlora
+      config: LandsOnItsFeet Flora Space
+      id: 51277340e15556e7fa130d57f2e7abf6
+    - shelf: LandsOnItsFeetFlora
+      config: LandsOnItsFeet Flora Time
+      id: d4dafaf43eeb9938fd89315a41c2af10
+  - Name: FourFeetOff
+    configs:
+    - shelf: FourFeetOffFlora
+      config: FourFeetOff Flora Charge
+      id: 2ccccbbd212db3622f99133b2ea555c7
+    - shelf: FourFeetOffFlora
+      config: FourFeetOff Flora Mass
+      id: aa83ee89f742633816e2e5ffbd70b5b1
+    - shelf: FourFeetOffFlora
+      config: FourFeetOff Flora Space
+      id: bdf65a5728fef902cf04b23fc36b56a1
+    - shelf: FourFeetOffFlora
+      config: FourFeetOff Flora Time
+      id: cee8ab4b6e7c31a64780f22b658e0bc5
+  - Name: MeasuresTheTwig
+    configs:
+    - shelf: MeasuresTheTwigFlora
+      config: MeasuresTheTwig Flora Charge
+      id: 50ddea27488a44b5aea7122af90cbde7
+    - shelf: MeasuresTheTwigFlora
+      config: MeasuresTheTwig Flora Mass
+      id: b966e4aae64596ead87da81a995cd289
+    - shelf: MeasuresTheTwigFlora
+      config: MeasuresTheTwig Flora Space
+      id: 0eb7a6f36198b1dacea0bbcd2cc13e0c
+    - shelf: MeasuresTheTwigFlora
+      config: MeasuresTheTwig Flora Time
+      id: ad725888bcecbd5475b043442d3335c2
+  - Name: ByMorning
+    configs:
+    - shelf: ByMorningFlora
+      config: ByMorning Flora Charge
+      id: 2be89075a697b4cf1d5192920303305e
+    - shelf: ByMorningFlora
+      config: ByMorning Flora Mass
+      id: 80568ed943631571c70e9807933df138
+    - shelf: ByMorningFlora
+      config: ByMorning Flora Space
+      id: d651a517a6face29e4f1fb0784f1e6c7
+    - shelf: ByMorningFlora
+      config: ByMorning Flora Time
+      id: 0cde93736e95a870c7f6abf4c9f6bbb6
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -29724,6 +29780,14 @@ MonoBehaviour:
     Description: "Nobody up here has noticed them talking. Each element is its own plant."
   - Species: DuneWalks
     Description: "It has nowhere to be and goes there all the same. Each element is its own plant."
+  - Species: LandsOnItsFeet
+    Description: "It has nothing to push against, and pushes. Each element is its own plant."
+  - Species: FourFeetOff
+    Description: "People argued about it for two thousand years, and it was too fast to ask. Each element is its own plant."
+  - Species: MeasuresTheTwig
+    Description: "It is measuring something and will not say for whom. Each element is its own plant."
+  - Species: ByMorning
+    Description: "It was folded in the dark by someone in a great hurry. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
