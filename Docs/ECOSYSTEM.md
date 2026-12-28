@@ -19607,6 +19607,16 @@ And five more, from a tiger in a paper hoop to an elephant at a window:
 
 They ask for a big tent, a hall with a mat in it, a house with a glass door, a hedge with a gate in it, and a bedroom at the front.
 
+And five more, five whole faces, from a badger to a mouse:
+
+- **It Is Half Past Nine and It Has Smelt a Peanut**: the whole face of a badger come up out of its hole, and the core's its nose.
+- **It Has Been in There Three Weeks and It Has Got a List**: the whole face of a chick with half the egg still on, and the core's what it's shouting.
+- **It Has Never Seen You and It Is Very Pleased You Came**: the whole face of an old sheepdog with its hair in its eyes, and the core's its nose.
+- **He Has Said Good Afternoon and It Has Started at the End**: the whole face of a goat with somebody's tie going in at its mouth, and he's still got it on.
+- **It Has Lived Here Longer Than You and It Is Not Cross**: the whole face of a mouse looking out of the skirting board, and the core's its nose.
+
+They ask for a garden with a hole at the bottom, a shed with the sun coming in, a farm with eleven years of sheep, a wall with a drain by it, and a front room with a carpet down.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

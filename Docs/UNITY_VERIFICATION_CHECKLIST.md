@@ -5293,6 +5293,17 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Is Half Past Nine and It Has Smelt a Peanut, It Has Been in There Three Weeks and It Has Got a List, It Has Never Seen You and It Is Very Pleased You Came, He Has Said Good Afternoon and It Has Started at the End, It Has Lived Here Longer Than You and It Is Not Cross (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Half Past Nine and It Has Smelt a Peanut**: does it read as a badger's face, and do you see the two stripes?
+2. **It Has Been in There Three Weeks and It Has Got a List**: does it read as a chick, and do you see the shell under it and the bit on its head?
+3. **It Has Never Seen You and It Is Very Pleased You Came**: does it read as a sheepdog, and do you see its one eye where the hair's held up?
+4. **He Has Said Good Afternoon and It Has Started at the End**: does it read as a goat's face, and do you see the tie and who's on the other end?
+5. **It Has Lived Here Longer Than You and It Is Not Cross**: does it read as a mouse's face, and do you see the hole that it's looking out of?
+6. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Stopped Half Way to See Who Is Clapping, It Has Got a Flap and It Has Got a Key, You Were Four Minutes and He Has Told Everybody, There Is a Gate and It Is Open and It Knows, It Wants to Know If You Have Finished with That Apple (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
