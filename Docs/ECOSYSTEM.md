@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Will Not Say Aah, There Is Always One Missing, It Is On Till Ten, It Does Not Say Anything About Snow, It Breaks Every Morning, And No Getting Up** (2026-12-25), six cells:
+
+- **It Will Not Say Aah**: It's the front of a row of houses and it's all icicles. There's a man with a mirror on a stick. One of them's a milk one.
+- **There Is Always One Missing**: It's windsocks. They're all orange. There's never a pair. There's a pilot looking for one with a hole in the other end.
+- **It Is On Till Ten**: It's got to punch its card. There's two of them, there's the one coming in and the one going out, and they pass in the corridor. They don't say much.
+- **It Does Not Say Anything About Snow**: They put flakes. It should've been drops. There's a counter, and there's a cloud at it with a pen on a string, and it's all still coming down behind it, white.
+- **It Breaks Every Morning**: It goes about ten to six. There's a man comes with a tin of glue. He's got all the bits on a sheet of newspaper, and there's a bit of Tuesday that won't go anywhere.
+- **And No Getting Up**: It does them all the way along. It's got a blanket of its own for each one and it's only mist. There's one that wants a drink of water and it's on a reservoir.
+
 **Nobody Goes Round There, He Won't Hurt You, Has Anybody Seen a Cloud, It Used to Fit It, They Go Quiet If There Is a Tractor, It Is Half Past, I Said Half Past** (2026-12-25), six cells:
 
 - **Nobody Goes Round There**: It looks lovely from the front. It's all round the back, there's a mangle and somebody's bicycle and a bath. It's got one foot against the cupboard door.

@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Will Not Say Aah, There Is Always One Missing, It Is On Till Ten, It Does Not Say Anything About Snow, It Breaks Every Morning, And No Getting Up (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Will Not Say Aah, There Is Always One Missing, It Is On Till Ten, It Does Not Say Anything About Snow, It Breaks Every Morning, And No Getting Up". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Will Not Say Aah**: Between the top ones and the bottom ones, all the way round
+2. **There Is Always One Missing**: Up inside the socks, one after another
+3. **It Is On Till Ten**: Down the corridor between the two of them, and past the clock
+4. **It Does Not Say Anything About Snow**: Down past the flakes to the counter, and round the form
+5. **It Breaks Every Morning**: Out at the bit that's missing and back in by a crack
+6. **And No Getting Up**: All along the valley over the blankets, and be quiet
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Goes Round There, He Won't Hurt You, Has Anybody Seen a Cloud, It Used to Fit It, They Go Quiet If There Is a Tractor, It Is Half Past, I Said Half Past (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nobody Goes Round There, He Won't Hurt You, Has Anybody Seen a Cloud, It Used to Fit It, They Go Quiet If There Is a Tractor, It Is Half Past, I Said Half Past". Never run in Unity. Toy Box, Cell Selector.
