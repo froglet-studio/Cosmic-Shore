@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Still Got the Fox Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Still Got the Fox
+  Description: The core is the corn. You can not leave the goose with the corn, and you can not leave the fox with the goose, and it is a very small boat. He took the goose over, and he came back, and he took the fox, and then he had to have a sit down. That was some time ago. There are a hundred geese now, and there are a good many foxes. They have got the one bank each. He has drawn it all out on the back of his hand. It works, he says, there is a way of doing it, it is only that he has still got the fox. The foxes have been very nice about it. Every so often one of the geese gets up, and has a stretch, and flies across to see how he is getting on, and flies back again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 435fee683185892a3591d2f12cfc88b3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 395b0f0adab40398f73f98bc312846a7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8328d4ef645daeb1b6912df184139cf7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15300
+    RestlessExit: 15100
+    FrenzyEnter: 26200
+    FrenzyExit: 25600
+    RestlessEnterVolume: 331234200
+    RestlessExitVolume: 331231000
+    FrenzyEnterVolume: 331289600
+    FrenzyExitVolume: 331280000
