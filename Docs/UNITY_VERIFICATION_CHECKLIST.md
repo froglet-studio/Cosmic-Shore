@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 NeatLittleDiscs, LivesInItsOwnFroth, SharesTheBurrow, WalksOnTheBottom, StandsUpTall, MindTheSting (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NeatLittleDiscs**: do the bites in the rose leaves read as cut out round?
+2. **LivesInItsOwnFroth**: does the bug show inside the bubbles, and the grown one above read as an insect?
+3. **SharesTheBurrow**: does the crested reptile stand clear of the ground it walks on?
+4. **WalksOnTheBottom**: does the lower bird read as the same bird, under water?
+5. **StandsUpTall**: does the ringed tail show, so that it is a red panda and not a cat?
+6. **MindTheSting**: do the two long bills end at the bee, and not run into one garland?
+
 ## 🔴 HouseOfTwigs, RoundRoom, DressesUp, OpensItsFans, NeatRoundHole, WinterUnderneath (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
