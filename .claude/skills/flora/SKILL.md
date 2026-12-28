@@ -1120,6 +1120,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **A small fish says 'under water' at once.** Without it an anemone is a palm tree.
 * **A story needs its second character.** An opossum on its back is a mound; with the fox walking off, both judges said 'playing dead', sure 5.
 * **A map from above fails in one colour**: a river delta was a wall of tiles with gaps. Draw what stands up.
+* **Two large pictures beat three small ones.** The squirrel was read as a fire twice at 60 units; at 80, with one picture fewer, both judges were sure 5.
+* **Give an animal's tail its own stack of plates**, three across and fluffed out, not an outline: an outlined tail beside an outlined body is two flames.
+* **Keep two animals that touch a hand apart**, or they become one animal with a crest.
+* **Name a thing what the judges call it, when that is as true.** Drawn as a crow and a walnut, both judges said a gull and a sea urchin, which gulls do as well; the spines were made longer and the text changed.
+* **An animal the colour of what it sits on vanishes.** The squirrel landed on the trunk is the weakest of the three; put a landed animal at the edge, against the sky.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

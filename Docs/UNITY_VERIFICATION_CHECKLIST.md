@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 ForgotOne, FarShore, NotHerChild, DownForDinner, LetsItFall, BetweenTwoTrees (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ForgotOne**: does the buried acorn read as an acorn, not as a beetle?
+2. **FarShore**: do the waves read as water from the side?
+3. **NotHerChild**: does the small bird stand clear of the great chick?
+4. **DownForDinner**: is the sheet of water thin enough to see the third duck through?
+5. **LetsItFall**: does the falling urchin read as falling?
+6. **BetweenTwoTrees**: can you fly between the trunks, over the glider?
+
 ## 🔴 CaseThenWing, BuildsAllAfternoon, PullsItselfIn, RidesTheWind, TwoTreesInOne, NotWorthEating (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

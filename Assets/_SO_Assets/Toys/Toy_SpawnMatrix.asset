@@ -26657,6 +26657,90 @@ MonoBehaviour:
     - shelf: NotWorthEatingFlora
       config: NotWorthEating Flora Time
       id: a5964ebcecdf3fbc9550b920604feb2c
+  - Name: DownForDinner
+    configs:
+    - shelf: DownForDinnerFlora
+      config: DownForDinner Flora Charge
+      id: 5afe00b850ab500b6b8f61e70a085514
+    - shelf: DownForDinnerFlora
+      config: DownForDinner Flora Mass
+      id: 46b58842d00969290bc4c8e8e9804a33
+    - shelf: DownForDinnerFlora
+      config: DownForDinner Flora Space
+      id: db2b498337345a345caa5b6e97cba7ce
+    - shelf: DownForDinnerFlora
+      config: DownForDinner Flora Time
+      id: e49142b49814e3a44117f3bcf7d70e18
+  - Name: LetsItFall
+    configs:
+    - shelf: LetsItFallFlora
+      config: LetsItFall Flora Charge
+      id: 8f8761eda7190b4c4392d0cccad73568
+    - shelf: LetsItFallFlora
+      config: LetsItFall Flora Mass
+      id: 82cfa44e7f9f09b4595e984b917f7b29
+    - shelf: LetsItFallFlora
+      config: LetsItFall Flora Space
+      id: f7dde045e25b230f0b7f1f6390ad890f
+    - shelf: LetsItFallFlora
+      config: LetsItFall Flora Time
+      id: ef2b0e0ef5e44fd326256b7456682dd1
+  - Name: BetweenTwoTrees
+    configs:
+    - shelf: BetweenTwoTreesFlora
+      config: BetweenTwoTrees Flora Charge
+      id: dad8fb005b28cebbccdc0091f370148b
+    - shelf: BetweenTwoTreesFlora
+      config: BetweenTwoTrees Flora Mass
+      id: 55a8f0713111b4802bdb0a0c48f24cf3
+    - shelf: BetweenTwoTreesFlora
+      config: BetweenTwoTrees Flora Space
+      id: dee418acce4e6485d00e493601c4d9c9
+    - shelf: BetweenTwoTreesFlora
+      config: BetweenTwoTrees Flora Time
+      id: c094c3389815ee18e11a4d4372f8e8e2
+  - Name: ForgotOne
+    configs:
+    - shelf: ForgotOneFlora
+      config: ForgotOne Flora Charge
+      id: 8ac0b98f33c6cc83a047f920d51b3ad4
+    - shelf: ForgotOneFlora
+      config: ForgotOne Flora Mass
+      id: 730a728949ea57e22574e2ffd81959f5
+    - shelf: ForgotOneFlora
+      config: ForgotOne Flora Space
+      id: b6fbd65248a3d16ade744e7bd9c3b4e0
+    - shelf: ForgotOneFlora
+      config: ForgotOne Flora Time
+      id: 3295f76f65db007ac92c7fa4e6731ea0
+  - Name: FarShore
+    configs:
+    - shelf: FarShoreFlora
+      config: FarShore Flora Charge
+      id: e8b638c910d39b301599f48dcf88eb24
+    - shelf: FarShoreFlora
+      config: FarShore Flora Mass
+      id: 03fbb672c825fcd9f10d340f7a9efdf3
+    - shelf: FarShoreFlora
+      config: FarShore Flora Space
+      id: 792343008597fb55f6e8ecb5e26edb0d
+    - shelf: FarShoreFlora
+      config: FarShore Flora Time
+      id: 295685da0a09a3ed8288efd44e448dc1
+  - Name: NotHerChild
+    configs:
+    - shelf: NotHerChildFlora
+      config: NotHerChild Flora Charge
+      id: 66adb09b89b560ec0ef6c976f091fbb9
+    - shelf: NotHerChildFlora
+      config: NotHerChild Flora Mass
+      id: 272fcface5ff03f98f21e296eb94ac5b
+    - shelf: NotHerChildFlora
+      config: NotHerChild Flora Space
+      id: 308c9bae88595116ac84e5ce8dd30b31
+    - shelf: NotHerChildFlora
+      config: NotHerChild Flora Time
+      id: 26912284b537f4a99208c131d6190206
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -30524,6 +30608,18 @@ MonoBehaviour:
     Description: "The roots of one and the fruit of the other. Each element is its own plant."
   - Species: NotWorthEating
     Description: "The best actor in the wood gives one show. Each element is its own plant."
+  - Species: DownForDinner
+    Description: "Ask it a question now and you get the other end. Each element is its own plant."
+  - Species: LetsItFall
+    Description: "It learned about gravity before we wrote it down. Each element is its own plant."
+  - Species: BetweenTwoTrees
+    Description: "It never learned to fly, only to be late in landing. Each element is its own plant."
+  - Species: ForgotOne
+    Description: "Half the wood was put there by somebody with a bad memory. Each element is its own plant."
+  - Species: FarShore
+    Description: "It carries its own water and asks no one the way. Each element is its own plant."
+  - Species: NotHerChild
+    Description: "She has never once asked it why. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
