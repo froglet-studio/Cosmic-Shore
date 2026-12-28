@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Does Start Off Very Small, Room for One More, Breathe In, He Was All Right Until Lunch, And Everything Is Shut, Go On, Just This Once, Number Nine Is Upside Down** (2026-12-25), six cells:
+
+- **It Does Start Off Very Small**: This is the thin end of the wedge. You can step over it. There is a nice little path up it with a handrail and a tea room, and it gets a tiny bit steeper, and then a tiny bit steeper, and by the thick end you can see three counties and nobody can remember agreeing to any of it.
+- **Room for One More, Breathe In**: This is the nick of time. It is a small notch in the rim, about as wide as a person with a bag, and it only comes round once. Everybody gets here just before it does. There is a great deal of room on either side of it, for the people who set off when they said they would.
+- **He Was All Right Until Lunch**: Everybody has a tether. They are all tied to the same post in the middle and they go out in every direction to the edge of the sky, and at the end of each is a person leaning. Some have got quite a lot left. That one there has just asked nicely, for the last time, who has had the scissors.
+- **And Everything Is Shut**: This is a month of Sundays. There are thirty of them, end to end, and they go right round. It is quiet. There is a smell of gravy at one end, and somebody is mowing something a long way off, and on every one of them it gets to about four o'clock and you remember your homework.
+- **Go On, Just This Once**: This is where they give people the benefit of the doubt. It is kept in great round jars up the walls, right up to the roof, and a man on a ladder on wheels weighs you out a quarter in a paper bag. You are supposed to bring a note. He says never mind.
+- **Number Nine Is Upside Down**: The whole town is at sixes and sevens. The sixes are all on this side and the sevens are all on that side, and they have been meaning to sort it out. The postman has got a letter for number eight. He has been walking up and down the middle with it since a week last Tuesday.
+
 **There Were Only Two of Us in Here, It Must Be Somewhere, Hang On, Hang On, Whoever Blinks Does the Dishes, I Only Wrote That Down to Cross It Off, I Have Been This Way Before** (2026-12-25), six cells:
 
 - **There Were Only Two of Us in Here**: You are inside a secret. It was only a small one with two people in it. It has had to be made bigger, twice, and there is a car park now. The walls have got ears, dozens of them, and they are all leaning in. Everybody in here thinks that there are two people in it.

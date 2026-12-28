@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Does Start Off Very Small, Room for One More, Breathe In, He Was All Right Until Lunch, And Everything Is Shut, Go On, Just This Once, Number Nine Is Upside Down (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Does Start Off Very Small, Room for One More, Breathe In, He Was All Right Until Lunch, And Everything Is Shut, Go On, Just This Once, Number Nine Is Upside Down". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Does Start Off Very Small**: Start where you can step over it, and go up a bit, and a bit more.
+2. **Room for One More, Breathe In**: Round with everybody else, and through the notch sideways with your bag in front.
+3. **He Was All Right Until Lunch**: Out along any of the ropes, and do not ask who has had the scissors.
+4. **And Everything Is Shut**: Follow the suns round, and do not look at the clock.
+5. **Go On, Just This Once**: Along the shelves, up the ladder, and take the bag as you go past.
+6. **Number Nine Is Upside Down**: Round the middle road with the letter, and look for an eight.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 There Were Only Two of Us in Here, It Must Be Somewhere, Hang On, Hang On, Whoever Blinks Does the Dishes, I Only Wrote That Down to Cross It Off, I Have Been This Way Before (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "There Were Only Two of Us in Here, It Must Be Somewhere, Hang On, Hang On, Whoever Blinks Does the Dishes, I Only Wrote That Down to Cross It Off, I Have Been This Way Before". Never run in Unity. Toy Box, Cell Selector.
