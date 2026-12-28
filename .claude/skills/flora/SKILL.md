@@ -1375,6 +1375,8 @@ Each of these was wrong in the first picture and right after the change named.
 * Birds stacked nose to tail read as a totem: leave a clear gap of sky between them.
 * An animal drawn as a thick edge with one filled thing inside is read as a lesson about that thing. Put the crystal in the empty room of the outline.
 * Legs may not cross the part that is being explained.
+* Oval bags inside an animal read as eggs: draw the pipe that joins them and leave the lung solid.
+* An outlined bird needs its feathers: a fan for a tail and a row hung from the front edge of the wing, or it reads as an insect.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
