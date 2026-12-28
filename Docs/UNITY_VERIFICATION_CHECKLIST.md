@@ -5562,6 +5562,16 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 UnderTheWood, DuneWalks, ThereAndBack, OneLeap, OneWingbeat (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **UnderTheWood**: are the fungus threads thick enough to follow from tree to tree?
+2. **DuneWalks**: is the dashed outline seen as the next place of the dune?
+3. **ThereAndBack**: do the two rings of arrows turn opposite ways?
+4. **OneLeap**: are the four frogs one frog, caught four times?
+5. **OneWingbeat**: do the four gulls hold together from the side?
+
 ## 🔴 UnderTheIce, EyeGoesOver, WebByDegrees, AntlerYear, MountainFloors, AskingTheDark (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

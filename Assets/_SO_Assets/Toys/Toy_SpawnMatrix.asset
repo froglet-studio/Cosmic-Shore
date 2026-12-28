@@ -25887,6 +25887,76 @@ MonoBehaviour:
     - shelf: AskingTheDarkFlora
       config: AskingTheDark Flora Time
       id: 36f3591aa625f3c2892c6389f7d6f24c
+  - Name: ThereAndBack
+    configs:
+    - shelf: ThereAndBackFlora
+      config: ThereAndBack Flora Charge
+      id: f94b9fa0e8c803dccbc225a21d225140
+    - shelf: ThereAndBackFlora
+      config: ThereAndBack Flora Mass
+      id: 510d10d3e9b5c6914e8385ca93384054
+    - shelf: ThereAndBackFlora
+      config: ThereAndBack Flora Space
+      id: 5d1e4fb37384236936e14f389ecfffc3
+    - shelf: ThereAndBackFlora
+      config: ThereAndBack Flora Time
+      id: 9226fb50f525ec3a1764227261174d48
+  - Name: OneLeap
+    configs:
+    - shelf: OneLeapFlora
+      config: OneLeap Flora Charge
+      id: c6b3421331f00d6ba72e3b6cd4cb21ea
+    - shelf: OneLeapFlora
+      config: OneLeap Flora Mass
+      id: 01129287a72ff1c82dc16a91fe63285b
+    - shelf: OneLeapFlora
+      config: OneLeap Flora Space
+      id: dd12c058f24474fbb0240f86e0878b23
+    - shelf: OneLeapFlora
+      config: OneLeap Flora Time
+      id: 45fede756fb873649c4e0d4361d3c1ca
+  - Name: OneWingbeat
+    configs:
+    - shelf: OneWingbeatFlora
+      config: OneWingbeat Flora Charge
+      id: 268b85c4f5df53fa41b876456836ff89
+    - shelf: OneWingbeatFlora
+      config: OneWingbeat Flora Mass
+      id: ff463277105e8d798bf23559501ccde9
+    - shelf: OneWingbeatFlora
+      config: OneWingbeat Flora Space
+      id: 6c313e6147fb6455ebe9db5ad43ef540
+    - shelf: OneWingbeatFlora
+      config: OneWingbeat Flora Time
+      id: 5f4d2c7debe745ae7560a1fd7ea3dd8a
+  - Name: UnderTheWood
+    configs:
+    - shelf: UnderTheWoodFlora
+      config: UnderTheWood Flora Charge
+      id: ba79736caf3f22d99e63ccfa3831184e
+    - shelf: UnderTheWoodFlora
+      config: UnderTheWood Flora Mass
+      id: 5f4112b8983d1f7006834801317b801f
+    - shelf: UnderTheWoodFlora
+      config: UnderTheWood Flora Space
+      id: 81a212ea189587a3083acf68b7e97385
+    - shelf: UnderTheWoodFlora
+      config: UnderTheWood Flora Time
+      id: b809600e4898aa676bcf974f742f72d2
+  - Name: DuneWalks
+    configs:
+    - shelf: DuneWalksFlora
+      config: DuneWalks Flora Charge
+      id: 004bf0a76d53a750af1e8b2560b71fab
+    - shelf: DuneWalksFlora
+      config: DuneWalks Flora Mass
+      id: 589adf6a763f3919e14effa30f7fa0e3
+    - shelf: DuneWalksFlora
+      config: DuneWalks Flora Space
+      id: 6cdbfe1a7e842e7685d8dd37aba53b6e
+    - shelf: DuneWalksFlora
+      config: DuneWalks Flora Time
+      id: 637fa0bac7da44ef4502869e1e090a78
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -29644,6 +29714,16 @@ MonoBehaviour:
     Description: "To climb it is to walk a thousand miles north in a morning. Each element is its own plant."
   - Species: AskingTheDark
     Description: "It says one thing over and over, and the sea tells it everything. Each element is its own plant."
+  - Species: ThereAndBack
+    Description: "It has never once kept what it took. Each element is its own plant."
+  - Species: OneLeap
+    Description: "It decided to be over there, and most of the work was already done. Each element is its own plant."
+  - Species: OneWingbeat
+    Description: "Down is the word that keeps it up. Each element is its own plant."
+  - Species: UnderTheWood
+    Description: "Nobody up here has noticed them talking. Each element is its own plant."
+  - Species: DuneWalks
+    Description: "It has nowhere to be and goes there all the same. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
