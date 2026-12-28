@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Got As Far As the Handle Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Got As Far As the Handle
+  Description: The core is the one in charge, with his mask on. They went in on the third of March. It was all planned to the minute. There are five of them, and they came down through the ceiling on a rope, and they were on the floor by Whitsun. And there is a guard. He is called Mr Bellamy. He comes by at six with his tea, and he shines his torch in, and it is always just the same. There is some money, and there are five coat stands. He does not remember who ordered them. They are very good ones. So he hangs up his hat. And it is a long night, and he has got into the way of telling them things. He has told them about his knee, and about Maureen, and what the doctor said. The alarm went in June, and they ran for it. They are still running. One of them has got a foot off the ground. They have only got the one bag, and with the interest it has gone up by four pounds since they picked it up. And it is Friday, and it is Mr Bellamy's last day. They have given him a clock. He came in to get his hat. He said, well, that is me, then. And there was an arm round him. It had got all the way round, and it was giving him a squeeze. He worked it out on the bus. It must have started doing that in August.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e373fc0ad7898818ab4e1ecf2415e982, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2dabe9ff9428995adfad43c1bdf415a0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d4f8aa357f6cd92589d89dc469c4bd8e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 23100
+    FrenzyExit: 22500
+    RestlessEnterVolume: 214378200
+    RestlessExitVolume: 214375000
+    FrenzyEnterVolume: 214433600
+    FrenzyExitVolume: 214424000
