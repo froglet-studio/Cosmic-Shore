@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Said That There Were Hurdles and She Had Trained Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Said That There Were Hurdles and She Had Trained
+  Description: There was a notice on the gate, and it said hurdles, and it said Saturday. And there was a sheep and she had never been picked. And she had thought about it, and she had gone and got some shorts. And she was up at five. She had done the ditch, and she had done the ditch the other way. And she had had an egg. And there was a tortoise and he had held the watch, and he had never said that she was slow, he had said that it was a very thorough one. And it had got to the Saturday. And she had come in on her toes. And there was a man with a bill hook, and he was weaving some sticks together. He was making a fence. He went in and out, and in and out, and it was as neat as a basket. And there was a pen, and there were some other sheep in it, they were just standing. And she had looked at it. And she had looked at her shorts. And you could have heard a leaf. And she had thought, well. And she had gone right back to the wall. And she had come up that field like a train. And she had gone over the first one, and she had gone over all the rest of them, and she had gone over the man. And there was a silence. And the tortoise had looked at the watch. And he had said, that was very thorough. And there was a cup, it was for marrows. They had crossed it out. Fly in over the top, in and out of the sticks, once round, round the core, and up on your toes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f6af806d3440e70f8eee062c7b3a0de9, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf0aeed58f547474755a1eacb1393e09, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a2980454654eec05d3980dd128e68514, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 31112200
+    RestlessExitVolume: 31109000
+    FrenzyEnterVolume: 31162600
+    FrenzyExitVolume: 31153000

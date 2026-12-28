@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Had Every Hat There Was and Never Been Out in One Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Had Every Hat There Was and Never Been Out in One
+  Description: There was a shop, and there was a shelf at the back, and there were six heads on it. And they were made of lime. And they had not got any faces, nobody had thought that they would want one. And a man would come in with a kettle and there would be steam, and there would be a bit of felt, and then you were a duke. It lasted until about four. And then he would lift it off, and there you were again. And they had all been a bishop. And the one on the left had been an admiral, and he had not got over it, he had wanted to know where everybody was. And at night they told each other. One of them would say, I was at a wedding, I think. I could smell cake. And there was one and he was for bowlers. It was always bowlers. And nobody said anything. And there was a hard winter, and there was a new boy. And he had come down for his gloves, and the lamp was on, and he had seen them there, all in a row with their bare heads. And he had stood there. And he had got a scarf out, and he had got his own cap. And there was a tea cosy. And in the morning there were six of them, and they were all done up, and there was one in a paper crown. And that was him that did the bowlers. And they had carried them out on the step. It was snowing. Fly in along the shelf, over a brim, round the core, and take them out for a bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 00a4cdd63217e3091c24070a68bd46a5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 164bd86e64a3df382e5c225e7a44618c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 15131200
+    RestlessExitVolume: 15128000
+    FrenzyEnterVolume: 15179600
+    FrenzyExitVolume: 15170000

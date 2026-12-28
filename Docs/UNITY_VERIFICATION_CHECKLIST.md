@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, There Were Seven Slots and There Were Six of Them to It Had Got His Name On and So He Had to Come Back (2026-12-27, `claude/forest-cells-213`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{knifeblockwood,platerackwood,snuffboxwood,cutlerycanteenwood,bilimbiwood,blackcapwood,canopywalkwood,hatblockwood,honeydipperwood,woodovenwood,hurdlewood,napkinringwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] There Were Seven Slots and There Were Six of Them: in down a slot, along the flat of a blade, round the core, and count them.
+- [ ] They Had Been Drying Since the Wedding and It Was Fine: in between the plates, one after another, through the gap, round the core, and mind the chip.
+- [ ] He Had Got It Open and Then We Had All Had to Wait: in under the lid, through the cloud of it, round the core, and wait.
+- [ ] They Had Been Kept for Best and There Had Not Been One: in between two forks, along a spoon, round the core, and take it in turns.
+- [ ] They Had Come Straight Out of the Wall and They Were Sour: in up the trunk, between the bunches, round the core, and only have the one.
+- [ ] He Had Never Once Taken It Off and Now She Had to Ask: in under a handle, down into the basket, round the core, and do not say anything about it.
+- [ ] It Was Quite Safe and It Moved When Anybody Breathed: in at the steps, along the planks, from one tree to the next, round the core, and do not run.
+- [ ] They Had Had Every Hat There Was and Never Been Out in One: in along the shelf, over a brim, round the core, and take them out for a bit.
+- [ ] You Had to Keep Turning It Round and Not Think About It: in along the handle, round a groove, between two of them, round the core, and keep turning.
+- [ ] You Said Sorry to the Wood and Then You Had Your Supper: in at the mouth, over the logs, round the fire, round the core, and say that you can.
+- [ ] They Had Said That There Were Hurdles and She Had Trained: in over the top, in and out of the sticks, once round, round the core, and up on your toes.
+- [ ] It Had Got His Name On and So He Had to Come Back: in down the middle of the flower, through the ring, round the core, and wipe your mouth.
+
 ## 🔴 Twelve forests, The Sea Had Come to Stay and the Trees Had Been Polite to She Had Got All the Way Along and Then She Had Seen Us (2026-12-27, `claude/forest-cells-212`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{ghostforestwood,drownedforestwood,crownfirewood,frostflowerwood,langsatwood,climbingframewood,rootandbranchwood,zebrawoodwood,satinwoodwood,pothoswood,irokowood,balancebeamwood}.py`.

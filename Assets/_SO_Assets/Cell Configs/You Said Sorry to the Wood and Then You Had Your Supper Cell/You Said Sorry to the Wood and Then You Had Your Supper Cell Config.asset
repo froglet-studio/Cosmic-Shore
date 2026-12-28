@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Said Sorry to the Wood and Then You Had Your Supper Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Said Sorry to the Wood and Then You Had Your Supper
+  Description: There was a yard and there was an oven in it, it was like an egg that somebody had buried. And it had got a mouth. And you put an olive log in, and you put another one. And it was black in there, and then it was red, and then it went white all over, and that was when it was ready, it had gone right through and out the other side. And there was a man and he had got arms. And he threw it up. He threw it up in the air and it went round, and it came down bigger. And everybody had said, oh. And there was a cat and she had come about the anchovies. And he had slid it in, he had a shovel as long as a boat. And it was in there about as long as it takes to say it. And there were some logs waiting, in a row by the wall. And they had been a tree, and it had been a very old one, it was there when there were Romans. And one of them had said, what is it like. And the one at the front had looked in. And he had said, it is lovely and warm, and it smells of somebody's mother. And he had said, I think that they are all having a nice time. And he had gone in. And there was a crackle, and there was a bit of a blue one. And somebody at the end table had said, can you taste the wood. And they had stopped, all of them, with their mouths full. Fly in at the mouth, over the logs, round the fire, round the core, and say that you can.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 06853d428c73ec3ddfaa7728b4f61da5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 281cbe194806dd196f65941b5fe8de49, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 37009200
+    RestlessExitVolume: 37006000
+    FrenzyEnterVolume: 37056600
+    FrenzyExitVolume: 37047000

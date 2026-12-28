@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Seven Slots and There Were Six of Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Seven Slots and There Were Six of Them
+  Description: It was a block, and it was beech, and it stood by the bread. And it had seven slots and it had seven knives. And it counted them. It was all that it did. There was the big one and the bread one and the one that nobody knew what it was for. And at night when they had all been washed they came home, and it said each of them, like a hen. And there was a Sunday, and there was a joint, and there had been some shouting about a caravan. And it had got to six. And it had counted them again. And it had not slept. And it had looked over at the sink, and it had looked at the drawer, and the drawer had not said anything, the drawer was full of string. And there was a policeman, and he had sat on the stool. And he had said, does anybody know anything about this. And nobody had. And the block had wanted to put its hand up. It had not got one. And it was a long time, it was two winters. And somebody had gone down to the bottom of the garden to do the marrows. And there was the little one with the yellow handle, somebody had used it for some twine. It had gone quite brown. And she had wiped it on her skirt, and she had brought it in. And it had gone in the slot, it had made that noise. And the block had said, seven. Fly in down a slot, along the flat of a blade, round the core, and count them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aa321148793bc9fb657a78a2b0052193, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 89b5754ff0b019027b44bf7e8ac24af3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 13845200
+    RestlessExitVolume: 13842000
+    FrenzyEnterVolume: 13894600
+    FrenzyExitVolume: 13885000

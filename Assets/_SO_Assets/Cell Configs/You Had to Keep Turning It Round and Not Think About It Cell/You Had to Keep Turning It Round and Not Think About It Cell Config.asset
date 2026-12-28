@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Had to Keep Turning It Round and Not Think About It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Had to Keep Turning It Round and Not Think About It
+  Description: It had come in a box with a pot. And nobody had known what it was. And they had used it for the back of somebody's neck. And there was a bear and he was going to be good. He had said so. He had always just used his arm. And there was a wren and she had said that there was a stick for it, and he had looked at the stick. And he had put it in the pot and he had taken it out, and he had looked at it, and it had gone down his front. And she had said, you have got to keep turning it. And he had turned it. And it had stayed on. It had gone round and round and it had not known which way was down. And he had stood there. And he had walked all across the kitchen with it, he was going round himself a bit by then. And there was a piece of toast. And you had to stop. And that was the thing, nobody had told him about stopping. And he had stood over the toast and he could not do it. It was so nice up there. It was gold, it had got the window in it. And there was a clock. And he had thought about his grandmother, he did not know why. And he had stopped. And it had come down like a rope, it had folded itself up. It had done him a rose. And he had not liked to eat it. He had had his arm. Fly in along the handle, round a groove, between two of them, round the core, and keep turning.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7a9f767eb84312f9010bd784919864df, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e18f0c80f59519a2552a34c5e7713b1e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 37024200
+    RestlessExitVolume: 37021000
+    FrenzyEnterVolume: 37073600
+    FrenzyExitVolume: 37064000

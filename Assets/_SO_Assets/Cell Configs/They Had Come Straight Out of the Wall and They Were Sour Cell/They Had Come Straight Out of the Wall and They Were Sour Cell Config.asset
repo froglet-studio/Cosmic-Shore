@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Come Straight Out of the Wall and They Were Sour Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Come Straight Out of the Wall and They Were Sour
+  Description: You know where you are with a tree. There is the trunk and there are the twigs, and if there is anything to eat then it is on the end. And there was one that had not been told. And it had got to the trunk, and it had stopped, and there they were. They came straight out of it, it was like finding somebody in the wardrobe. And they were green, and they were as long as a finger, and there were about nine hundred. And there was a gecko and he had a restaurant, it had got the one table. And he had bitten one. And one of his eyes had gone round the back. And he had held on to the tree. And when he could see again it was the next day. And he had thought, well, you could clean a tap with that. And he had put it in the soup. He had only put the one in. And there was a frog at the table and he had not spoken since his wife had gone. And he had had a spoonful. And his feet had come up. And he had said, OH. And he had looked at the spoon, and he had looked at the window, and he had said, has it been raining. And he had had another one. And he had started to tell them about her, and he was still there at ten. And there is a queue now. You can see them from the road, with their feet up. Fly in up the trunk, between the bunches, round the core, and only have the one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 544681a98844e9bba1718b69fcc54d23, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b5951f59f534afc21844c5d1339cd34c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 12500
+    FrenzyExit: 11900
+    RestlessEnterVolume: 15787200
+    RestlessExitVolume: 15784000
+    FrenzyEnterVolume: 15835600
+    FrenzyExitVolume: 15826000

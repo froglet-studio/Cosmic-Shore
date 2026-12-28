@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Got It Open and Then We Had All Had to Wait Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Got It Open and Then We Had All Had to Wait
+  Description: There was a box and it was made of birch, it was about as big as a mouse in bed. And it had a picture on the lid of somebody falling off a horse. And it lived in a waistcoat, and it was dark and it ticked. And there was a pug, and he was a judge. And he would get it out. And he would tap it, he always tapped it twice. And he would open it with the one thumb. And the whole of the court would stop. And there was a man in the dock and he had stolen some sheep, and he had to wait as well. And the pug had got a pinch, and he had put it on the back of his paw, and he had put his nose down. And then nothing happened. It was awful. You could see it coming, it was coming up from his feet. And his eyes had gone. And his wig had gone up at the back. And everybody was leaning. And it had gone away. And they had all sat back. And then it came. And it had blown out every candle in Lincoln. And there were papers everywhere. And there was a small voice and it was the man with the sheep. And he had said, bless you. And the pug had looked at him, and his eyes were all wet, and he had said that was very civil. And he had said, how many sheep. And they had not been able to find the page. Fly in under the lid, through the cloud of it, round the core, and wait.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 35cd76e596dbfe36bc0bd6b1553edaac, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 916bf5e8adb17bb6decbfb56991ea8f7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 12300
+    FrenzyExit: 11700
+    RestlessEnterVolume: 30182200
+    RestlessExitVolume: 30179000
+    FrenzyEnterVolume: 30231600
+    FrenzyExitVolume: 30222000

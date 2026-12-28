@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Quite Safe and It Moved When Anybody Breathed Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Quite Safe and It Moved When Anybody Breathed
+  Description: You went up some steps and there was a notice, and it said one at a time, and it said do not run, and somebody had written underneath, no. And there was a bridge, and it was planks. And you could see between them. And it was all leaves down there, it was like looking into somebody's hair. And there was an armadillo and he had won it in a raffle. And he had got a rope on, and there was a hat. And he had put a foot on it, and the whole of the forest had moved. And he had said, ha ha. And he had rolled up. And there he was, he was a ball. And there was a slope. And he had gone to the next tree, and he had gone round it, and he had gone to the next. He could hear people saying things. He had heard somebody say, look at him go. And there were eight trees, and it was a circle, and he had gone round it twice. And he had stopped against a leg. And it was very quiet and he had come out, first one ear. And he was in the top of a wood and the sun was coming up. And there was a monkey asleep with her mouth open, and there was the mist, and there was a flower as big as a table that nobody knew about. And a man had given him a badge. It said I DID IT. And he had looked down, between the planks. And he had said, oh, is that what it was. Fly in at the steps, along the planks, from one tree to the next, round the core, and do not run.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3504037b09f27c7cd2caa9b5a5f230ad, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: af2b4b7fc665c6f67ba2bdd0c041c145, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 28229200
+    RestlessExitVolume: 28226000
+    FrenzyEnterVolume: 28277600
+    FrenzyExitVolume: 28268000
