@@ -1125,6 +1125,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Keep two animals that touch a hand apart**, or they become one animal with a crest.
 * **Name a thing what the judges call it, when that is as true.** Drawn as a crow and a walnut, both judges said a gull and a sea urchin, which gulls do as well; the spines were made longer and the text changed.
 * **An animal the colour of what it sits on vanishes.** The squirrel landed on the trunk is the weakest of the three; put a landed animal at the edge, against the sky.
+* **Solid beside hooped says 'full' beside 'empty'** in one colour: a snake in tiles, its old skin in open rings.
+* **Leave out the prop nobody asked for.** A stone at the snake's nose was read as an egg and as an eye; without it the lesson stands.
+* **The same thing four times, a little less of it each time**, is the plainest story there is: a leaf being eaten was named by both judges, sure 5, with almost nothing against it.
+* **Keep two scenes in one picture 20 units apart.** A jaw that reached up to the crocodile above it joined the two into a letter Z.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

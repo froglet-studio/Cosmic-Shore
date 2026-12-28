@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 LastYearsCoat, TooQuickToSink, BreastToBreast, NothingButTheRibs, HillFromBelow, OnlyALog (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LastYearsCoat**: does the hooped tube read as an empty skin, not as ribs?
+2. **TooQuickToSink**: do the splashes read as water?
+3. **BreastToBreast**: does the weed show between the two bills?
+4. **NothingButTheRibs**: do the bare ribs show against a dark sky?
+5. **HillFromBelow**: can you fly into the open tunnel?
+6. **OnlyALog**: do the eyes and nostrils show above the water?
+
 ## 🔴 ForgotOne, FarShore, NotHerChild, DownForDinner, LetsItFall, BetweenTwoTrees (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
