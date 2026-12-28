@@ -18371,6 +18371,21 @@ And ten more, from a cow in a flower crown to a puffin that landed on its face:
 
 They ask for a road down from an alp, a square by a harbour, a bus shelter on a wet road, a fishmonger, a pigeon loft, an orchestra pit, a back garden in the snow, a muddy field, an optician, and a clifftop.
 
+And ten more, from a guinea pig being brushed to a killer whale with a yacht's rudder:
+
+- **They Put a Biscuit Down to See Which End Moves**: a guinea pig that is all hair, parted right over the core, with a ribbon on each side.
+- **He Has Held That One Longer Than Anybody Has**: a sloth on the gymnastic rings, holding still, with the core on its lap.
+- **It Has Grown a Foot and It Is All in the One Place**: a giraffe being measured, with its head bent down over the core to see the number.
+- **It Is Looking at You While It Does It**: a cat sat on a shelf with one paw on the core, and broken glass underneath.
+- **It Was Meant to Be a Swing for About a Minute**: a baby rhino over a tractor tyre, with the core in the hole.
+- **It Is Five to Eight and It Would Like Its Sausage**: a gull at a kitchen window, with the core in the pan and a sausage on a fork.
+- **She Only Went Up for a Towel**: a python wound round the core in an airing cupboard, with the towels.
+- **It Would Like to Know Who Has Been at Them as Well**: a tortoise over the core in a strawberry bed, with juice all down its chin.
+- **It Says Does It Come with an Apple**: a horse in a paper hat at a drive-through, with the core for the thing you talk to.
+- **It Has Got the Bit That Steers and It Is Only Playing**: a killer whale curled round the core with its teeth in it, and a yacht above.
+
+They ask for a table in a village hall, a gymnasium, a giraffe house, a kitchen shelf, a paddock with one tree, a kitchen window by the sea, an airing cupboard, an allotment, a drive-through, and the sea from underneath.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

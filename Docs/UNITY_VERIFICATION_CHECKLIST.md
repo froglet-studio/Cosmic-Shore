@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 They Put a Biscuit Down to See Which End Moves, He Has Held That One Longer Than Anybody Has, It Has Grown a Foot and It Is All in the One Place, It Is Looking at You While It Does It, It Was Meant to Be a Swing for About a Minute, It Is Five to Eight and It Would Like Its Sausage, She Only Went Up for a Towel, It Would Like to Know Who Has Been at Them as Well, It Says Does It Come with an Apple, It Has Got the Bit That Steers and It Is Only Playing (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **They Put a Biscuit Down to See Which End Moves**: does it read as a very hairy animal, and do you see the brush?
+2. **He Has Held That One Longer Than Anybody Has**: does it read as a sloth, and do you see the rings?
+3. **It Has Grown a Foot and It Is All in the One Place**: does it read as a giraffe, and do you see the measuring stick?
+4. **It Is Looking at You While It Does It**: does it read as a cat, and do you see the paw on the core?
+5. **It Was Meant to Be a Swing for About a Minute**: does it read as a rhino, and do you see the tyre?
+6. **It Is Five to Eight and It Would Like Its Sausage**: does it read as a gull, and do you see the window?
+7. **She Only Went Up for a Towel**: does it read as a python, and do you see the shelves of slats?
+8. **It Would Like to Know Who Has Been at Them as Well**: does it read as a tortoise, and do you see the strawberries?
+9. **It Says Does It Come with an Apple**: does it read as a horse, and do you see the hatch?
+10. **It Has Got the Bit That Steers and It Is Only Playing**: does it read as a killer whale, and do you see the yacht?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 She Has Been Up There Since June and Nothing Happened, He Won Something, but I Could Not Tell You What, The Driver Did Look, but He Did Not Stop, It Went Round Everything and Then It Had the Salmon, It Says It Came the Pretty Way, It Does Its Own Neck Afterwards, He Did Not Say It Could and He Did Not Say It Could Not, It Goes All the Way Round and Then There He Is, It Can Read the Bottom Line and Who Printed It, It Is Only the Last Foot and a Half It Cannot Do (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
