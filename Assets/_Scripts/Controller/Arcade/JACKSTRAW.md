@@ -273,7 +273,8 @@ Legendary, 300 s matches (or to the target), one match a rung, strikes a seat a 
 | aiHuntRange 2000 | 1 | 0.39 | 0.40 | 0.60 | 0.40 | 0.45 | 0.641 | 0.28 | 1 of 4 | dropped: below shipped on this seed |
 | aiRunOutSeconds 3 | 1 | 0.81 | 0.60 | 1.03 | 0.50 | 0.74 | 0.986 | 0.41 | 2 of 4 |  |
 | aiRunOutSeconds 3 | 2 | 0.41 | 0.70 | 0.30 | 0.50 | 0.48 | 0.628 | 0.30 | 1 of 4 |  |
-| **aiRunOutSeconds 3, 2 seeds** | | | | | | 0.61 | **0.807** | | | swing 0.358 |
+| aiRunOutSeconds 3 | 3 | 0.20 | 0.50 | 0.65 | 0.55 | 0.48 | 0.578 | 0.34 | 1 of 4 |  |
+| **aiRunOutSeconds 3, 3 seeds** | | | | | | 0.56 | **0.731** | | | swing 0.408 |
 | aiRunOutArrive 120 | 1 | 1.04 | 0.81 | 0.75 | 0.60 | 0.80 | 1.100 | 0.41 | 2 of 4 |  |
 <!-- jackstraw-campaign:end -->
 
