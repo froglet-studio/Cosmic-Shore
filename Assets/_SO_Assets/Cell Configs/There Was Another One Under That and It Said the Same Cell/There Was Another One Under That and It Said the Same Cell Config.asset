@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Another One Under That and It Said the Same Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Another One Under That and It Said the Same
+  Description: There was a bush at the end of the garden, and there was a bit of it hanging off. And there was a girl. And you know what it is like. There is a bit hanging off, and you are only standing there. And she had got hold of it, and it had come away ever so nice, it had come away in a long strip. And there was another one underneath. And it was a bit redder. And there was a bit hanging off. And there was somebody at the door and it was her aunt, and she had come on the bus, and it was November and she did not trust it. And she had taken her coat off. And she had got a coat on. And they had said, come in, sit down, and she had been undoing the buttons. And there was the green one. And there was the one that had been in the family. And the girl was outside and she was on the sixth. It had been brown and it had been gold and it had been a sort of a pink, and she was going round and round it with her tongue out, and there was a great heap of it all round her feet. And they said that there were nine. And nobody had ever got down there to look. And the aunt was a very small woman. She was about as big as a bird by then. And she had got down to her cardigan, and she had stopped, and she had looked at them all, and she had said, no, I feel a draught. Fly in along the peel, round and round and down, to the core, and leave the last one on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5d6e6785bec004301a3d091f275d32b6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 81617701c05781c0b6566b0b751a3fdc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 71794200
+    RestlessExitVolume: 71791000
+    FrenzyEnterVolume: 71844600
+    FrenzyExitVolume: 71835000

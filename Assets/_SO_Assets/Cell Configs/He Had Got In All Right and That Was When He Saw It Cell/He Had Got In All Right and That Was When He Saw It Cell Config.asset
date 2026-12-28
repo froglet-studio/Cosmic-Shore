@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Got In All Right and That Was When He Saw It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Got In All Right and That Was When He Saw It
+  Description: There was a big house and there was a hedge round it, and there was a man with a sack. And there was a ladder. And he had looked over the top, and it was dark, and there was a smell of oranges. And he had thought, that is nice. And he had thought that people who grow oranges are not the sort of people who have a dog. And he had gone over. And there was snow. And you would not get an orange in the snow. And he had been half way down when he had thought that. And they were green ones, they were green zig zags, they were as long as your finger and there was not one place to put a foot. And there were these little oranges on it, and they were furry, like a tennis ball. And he had been there since two. And he had had one. There was nothing else to do. And it was all pips. It was forty pips and a bit of something that you would clean a tap with. And it was getting light. And there was an old man and he had come out in his slippers to get the milk. And he had looked up. And he had said, you are the third this year. And he had gone in. And he had come out again with a cup of tea, and a chair, and he had passed the tea in on the end of a rake. Fly in between the thorns, slowly, round the furry oranges, round the core, and do not have one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 975cebedcceee000d7d7bee479b01b4f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: be53fbb0d566c784500a670d1b0c4a83, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 24497200
+    RestlessExitVolume: 24494000
+    FrenzyEnterVolume: 24548600
+    FrenzyExitVolume: 24539000

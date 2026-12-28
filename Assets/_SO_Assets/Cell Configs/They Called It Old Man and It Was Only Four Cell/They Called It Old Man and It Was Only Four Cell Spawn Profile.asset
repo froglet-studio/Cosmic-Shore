@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Called It Old Man and It Was Only Four Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: df1505645662c3b77ff990f2cf0faee2, type: 2}
+  - {fileID: 11400000, guid: f838b183bb4f1370a9ab9213a795d293, type: 2}
+  - {fileID: 11400000, guid: 52d104e1403caa279c3f18e6763d2a0c, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 93547d74b15d64777baaa8ec5054d9eb, type: 2}
+  - {fileID: 11400000, guid: 6f8a38498ba4beb13626f4331dcfaf56, type: 2}
+  - {fileID: 11400000, guid: 33cbc268212226e5ce0bfb8a6b4a3ab2, type: 2}
+  - {fileID: 11400000, guid: 355728831d162d7117aa4bdf96c61bd4, type: 2}
+  - {fileID: 11400000, guid: 4467f700aaa8799db2cc64addb0ed710, type: 2}
+  - {fileID: 11400000, guid: 0c999bd686e78c9573a6a3190c2d58e1, type: 2}

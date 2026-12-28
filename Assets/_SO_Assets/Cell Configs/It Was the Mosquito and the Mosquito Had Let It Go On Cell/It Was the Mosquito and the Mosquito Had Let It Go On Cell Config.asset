@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the Mosquito and the Mosquito Had Let It Go On Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the Mosquito and the Mosquito Had Let It Go On
+  Description: There was a river and there was a tree by it, and it was yellow. It was yellow all over, the whole of the trunk, like somebody who has had bad fish. And people had put their tents up under it, because it was shady, and there was the water. And in the morning they were all shaking. And they had looked at the tree. And they had said, well, look at the colour of it. And they had put it on the map with a skull. And they had gone round it for sixty years. And the tree had been going to say something, it had thought that it would blow over. And there was somebody in the reeds and he had a briefcase, and he had been there the whole time. And he had said, terrible business. He had said that he had always thought that there was something about it. And there was a doctor and he was not very well, and he had a tent, and he had put it there because he did not believe in the tree. And he had sat up with a lamp. And there was a little sort of a whine. And he had looked at his arm. And he had looked at the briefcase. And it had gone very quiet in the reeds. And he had got up in his nightshirt, and he had gone over to the tree, and he had put his hand flat on it, and he had said sorry. Fly in through the reeds, up among the yellow boughs, round the core, and say sorry to the tree.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2bda1075afa5c7483c6221ecdbbe3adf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 231c0d5166135354db1c04ef57e3584a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 25848200
+    RestlessExitVolume: 25845000
+    FrenzyEnterVolume: 25897600
+    FrenzyExitVolume: 25888000

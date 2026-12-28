@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went Straight Up So That It Could Reach the Corners Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went Straight Up So That It Could Reach the Corners
+  Description: There was a very long country and it was right down at the bottom, and it was the last one before the ice. And it had only got the one palm. All the others had one after another, they had them on the postcards. And it had said, we will just have the one. And it had come, it had got off the boat, and it was cold. And it had looked round. And everybody else that it knew would let their arms hang down, in a nice way, with a hammock. And it had put them straight up. They went up like a feather duster. And there was a housekeeper, and it was the sky that she did. And it was filthy up there. It was all cobwebs, nobody had had the ladder out. And she had seen it stood in the wood. And she had got hold of it low down, where it is smooth and it has got the rings. And she had given it a bit of a shake. And there was a pigeon in it and it was about the size of a bus, and it had been eating the red ones, and it had said do you mind. And she had done all along the top. She had done behind the moon. And there was a great lot of stars came down on her apron. And she had put it back in the wood, the right way up, and it had been told that it was a good one. Fly in up the handle, past the pink frills, in among the feathers, round the core, and do the corners.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 57bf657e539c6e7957b0558f65a47db0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b115e930651b6e7a644f75abaf4a7c7d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 23931200
+    RestlessExitVolume: 23928000
+    FrenzyEnterVolume: 23980600
+    FrenzyExitVolume: 23971000

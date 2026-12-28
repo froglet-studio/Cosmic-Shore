@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, Her Hands Were Seventeen and the Rest of Her Was Ninety to It Was Still Laying a Place for Somebody Quite Large (2026-12-27, `claude/forest-cells-207`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{sheabutterwood,fevertreewood,paloverdewood,buttonbushwood,fringetreewood,ninebarkwood,hardyorangewood,monkeyflowerwood,nikauwood,butternutwood,podocarpwood,coffeetreewood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Her Hands Were Seventeen and the Rest of Her Was Ninety: in under the tree, down round the pot, round the core, and do not stop.
+- [ ] It Was the Mosquito and the Mosquito Had Let It Go On: in through the reeds, up among the yellow boughs, round the core, and say sorry to the tree.
+- [ ] It Had Given Up Leaves and It Had Never Felt Better: in under the yellow, up the green arms, round the core, and give something up.
+- [ ] He Was One Button Short and It Was Raining on the Ditch: in between the pins, over the gold knobs, round the core, and mind the ditch.
+- [ ] They Called It Old Man and It Was Only Four: in through the fringe, where you like, round the core, and say just a tidy up.
+- [ ] There Was Another One Under That and It Said the Same: in along the peel, round and round and down, to the core, and leave the last one on.
+- [ ] He Had Got In All Right and That Was When He Saw It: in between the thorns, slowly, round the furry oranges, round the core, and do not have one.
+- [ ] It Had a Face Like a Monkey and It Had Only the One Joke: in over the bottom lip, down the freckles, round the core, and ask what the parrot said.
+- [ ] It Went Straight Up So That It Could Reach the Corners: in up the handle, past the pink frills, in among the feathers, round the core, and do the corners.
+- [ ] It Was Trying to Say Something and It Had Its Mouth Full: in along the cut, down the two white rooms, round the core, and do not talk with your mouth full.
+- [ ] The Bottom Half Was Delicious and the Top Half Knew It: in along the twig, past the purple bottoms, round the big green head, and have your ticket ready.
+- [ ] It Was Still Laying a Place for Somebody Quite Large: in between the bags, over the beans, round the core, and wipe your feet, all four of them.
+
 ## 🔴 Twelve forests, It Had Four Hundred Tails and the Cat Wanted a Word to He Had Been to the Shop Twice to Ask If They Did a Handle (2026-12-27, `claude/forest-cells-206`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{chenillewood,elephantapplewood,carrionflowerwood,nuxvomicawood,elmseedwood,butchersbroomwood,norfolkpinewood,stinkingtoewood,greenbrierwood,hackberrywood,angelstrumpetwood,devilswalkwood}.py`.

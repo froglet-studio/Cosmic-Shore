@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Still Laying a Place for Somebody Quite Large Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Still Laying a Place for Somebody Quite Large
+  Description: There was a tree and it was making the lunch. It made a big lunch. It made it in a leather bag, it was as thick as a boot, and it had beans in, and you could hit it with a hammer. And there was a bird and he had been there a while. And he had said, who is that for. And the tree had said, he will be along. And the bird had looked down the road. And the tree had put out another bag. And it was a big wide road, and there was nobody on it, there was a tin can. And the bird had said, what is he like. And it had said that he was about so high, he was brown, he had a big coat, and he had these teeth. And he always came in the autumn. And he would have the whole lot, bag and all, and he would tell you about his day. And the bird knew. Everybody knew. It had been eleven thousand years. And they had had a sort of a meeting about who was going to say. And there was one squirrel who had been sent, and he had got as far as, now about your friend. And the tree had said, does he not eat enough. And the squirrel had said, no, I think he does. And it had got dark. And they had all hung there and they had knocked together a bit. And there was somebody on the road. Fly in between the bags, over the beans, round the core, and wipe your feet, all four of them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cef110b6175347d8638d44e947914d65, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 31c041b4abffed83024cf1097c1ba8cf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2079ff2396ae4a0a934c1c221dadb3a1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 13000
+    FrenzyExit: 12400
+    RestlessEnterVolume: 33982200
+    RestlessExitVolume: 33979000
+    FrenzyEnterVolume: 34032600
+    FrenzyExitVolume: 34023000

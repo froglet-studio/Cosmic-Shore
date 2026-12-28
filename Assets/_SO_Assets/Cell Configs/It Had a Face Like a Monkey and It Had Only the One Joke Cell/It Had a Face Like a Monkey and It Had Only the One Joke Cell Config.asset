@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had a Face Like a Monkey and It Had Only the One Joke Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had a Face Like a Monkey and It Had Only the One Joke
+  Description: There was a brook and there was a flower in it, right in the wet, and it had a face. It was yellow and it had freckles all down its chin, and it had its mouth open, and it looked as if it was just about to say something. And people had stopped. You would, you would think that it was going to be good. And there was a bee, and she had got a lot on, and she had stopped as well. And the flower had said, there was a bishop. And the bee had said, go on. And she had gone up to the edge so that she could hear. She had stood on the bottom lip. And the flower had said, there was a bishop, and he had this parrot. And she had gone in a bit. And there was a lot of water going by, you could not hear it very well, and she had put her head right in. And there is a sort of a tongue at the back, it is in two halves like a little book. And she had just touched it. And it had shut. And the flower had not said another word. And the bee was all over yellow, and she had stood there. And she had gone to the next one, it was only a yard off, and it had its mouth open. And it had said, there was a bishop. And there was a frog and it had been sat there since April and it did not know either. Fly in over the bottom lip, down the freckles, round the core, and ask what the parrot said.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3e74a5c710c5984592ddf4e096be3fb2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6a68aeccae0add8128609237a0e1cb4a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 14142200
+    RestlessExitVolume: 14139000
+    FrenzyEnterVolume: 14191600
+    FrenzyExitVolume: 14182000

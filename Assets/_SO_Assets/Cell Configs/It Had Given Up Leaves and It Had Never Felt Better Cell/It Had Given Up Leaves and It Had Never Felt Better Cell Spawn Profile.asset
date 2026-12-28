@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Had Given Up Leaves and It Had Never Felt Better Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: b9cf1024b62094349b2b0103d4752f5f, type: 2}
+  - {fileID: 11400000, guid: 68c98e17c80f4422bb6a6ddc7ecb0ef8, type: 2}
+  - {fileID: 11400000, guid: f9972c6416808030e7c054de6a80d8c2, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 7d66562c963dad484cd3c13d46b27a19, type: 2}
+  - {fileID: 11400000, guid: 5df60721aaec03f8498b3bf9d30d1ca1, type: 2}
+  - {fileID: 11400000, guid: 876c3e3a0d14f3532eaa31d7649c9092, type: 2}
+  - {fileID: 11400000, guid: f0faefb010892e5530602b27d4648755, type: 2}
+  - {fileID: 11400000, guid: 63c3f1eec6e7f8f02f1be7c71d934edf, type: 2}
+  - {fileID: 11400000, guid: 35f8133eaef9196c86c8e917939f5874, type: 2}

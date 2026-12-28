@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Given Up Leaves and It Had Never Felt Better Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Given Up Leaves and It Had Never Felt Better
+  Description: There was a desert and there was a tree, and it had used to have leaves. It had had them the same as everybody. And it had been forty five degrees, and it had looked at what they were getting through. And it had said, right. And it had let them all go, on the one afternoon. And everybody had said, you cannot do that. And it had done it itself. It had gone green. It had gone green all the way down, in the arms and the legs, it was like a man who has come home from work and started on the kitchen. And it had never felt better. And there was a baby cactus under it, and the cactus was going to be forty feet and it was going to kill it in the end, and it knew that. And it kept the sun off it. And there was a tortoise and it had been asleep under a rock since October. And it had come out and it had its hat on. And it had walked for four days. And there it was, it had gone up like a firework, there was not a stick of it that was not yellow. And they come down a few at a time. And they taste of honey. And the tortoise was there underneath with its mouth open, it was not even looking. And the cactus had said, what is that for. And the tree had said, it is only for me. Fly in under the yellow, up the green arms, round the core, and give something up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3328b5105ce3bb679f6492bf2547ead1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 19a38edef184aee34e6cb2b79e2018d5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 21649200
+    RestlessExitVolume: 21646000
+    FrenzyEnterVolume: 21698600
+    FrenzyExitVolume: 21689000
