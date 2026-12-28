@@ -240,6 +240,8 @@ Legendary, 300 s matches (or to the target), one match a rung, strikes a seat a 
 | aiRunOutDistance 300 | 3 | 0.85 | 0.85 | 0.40 | 0.50 | 0.65 | 0.852 | 0.36 | 2 of 4 |  |
 | **aiRunOutDistance 300, 3 seeds** | | | | | | 0.66 | **0.884** | | | swing 0.176 |
 | aiRunOutDistance 420 | 1 | 0.53 | 0.58 | 0.90 | 0.55 | 0.64 | 0.908 | 0.37 | 2 of 4 |  |
+| aiRunOutDistance 420 | 2 | 3.66 | 0.98 | 0.50 | 0.60 | 1.44 | 1.685 | 0.43 | 2 of 4 |  |
+| **aiRunOutDistance 420, 2 seeds** | | | | | | 1.04 | **1.296** | | | swing 0.777 |
 | aiMissRadius 0 | 1 | 0.23 | 0.55 | 0.35 | 0.35 | 0.37 | 0.484 | 0.23 | 1 of 4 | dropped: below shipped on this seed |
 | aiMissRadius 15 | 1 | 0.31 | 0.40 | 0.40 | 0.65 | 0.44 | 0.598 | 0.24 | 1 of 4 | dropped: below shipped on this seed |
 | aiMissRadius 30 | 1 | 0.35 | 0.15 | 0.40 | 0.35 | 0.31 | 0.387 | 0.21 | 1 of 4 | dropped: below shipped on this seed |
