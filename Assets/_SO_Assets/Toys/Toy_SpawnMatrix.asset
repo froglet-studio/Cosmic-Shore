@@ -32845,6 +32845,90 @@ MonoBehaviour:
     - shelf: OneNoseFourJobsFlora
       config: OneNoseFourJobs Flora Time
       id: 6922afccd49e851cf5d8aa0039bf390b
+  - Name: BathNight
+    configs:
+    - shelf: BathNightFlora
+      config: BathNight Flora Charge
+      id: b72b5d066a3f3e27d8e81f5fc8f2c1b6
+    - shelf: BathNightFlora
+      config: BathNight Flora Mass
+      id: 2027e0bb13a1c1c73e17b44589aeae62
+    - shelf: BathNightFlora
+      config: BathNight Flora Space
+      id: 0ba7eb3c0f48daeb9a996cc922ded370
+    - shelf: BathNightFlora
+      config: BathNight Flora Time
+      id: 7a7f59fdf343a2775c79c15dc898f828
+  - Name: FourWaysToDinner
+    configs:
+    - shelf: FourWaysToDinnerFlora
+      config: FourWaysToDinner Flora Charge
+      id: 491db551db35a47f1bac683f6758f7a3
+    - shelf: FourWaysToDinnerFlora
+      config: FourWaysToDinner Flora Mass
+      id: 269bb3a2197bff47d14e222f35b07125
+    - shelf: FourWaysToDinnerFlora
+      config: FourWaysToDinner Flora Space
+      id: 193f603485b0a9573a4cfa14ff934197
+    - shelf: FourWaysToDinnerFlora
+      config: FourWaysToDinner Flora Time
+      id: 126124e14254b4368680f3e6df61094f
+  - Name: FourWaysToCrackIt
+    configs:
+    - shelf: FourWaysToCrackItFlora
+      config: FourWaysToCrackIt Flora Charge
+      id: 719fe38f5f4c571abb4ee3d80f1300c7
+    - shelf: FourWaysToCrackItFlora
+      config: FourWaysToCrackIt Flora Mass
+      id: 665ba795c7176499e42f8427809c307e
+    - shelf: FourWaysToCrackItFlora
+      config: FourWaysToCrackIt Flora Space
+      id: 3f77a5e5557df47a4ed0872e4f2e3108
+    - shelf: FourWaysToCrackItFlora
+      config: FourWaysToCrackIt Flora Time
+      id: ee327a007be97c6c17d9d3e26bb6e0a9
+  - Name: WhatRabbitsSay
+    configs:
+    - shelf: WhatRabbitsSayFlora
+      config: WhatRabbitsSay Flora Charge
+      id: 0e9f2f994394345105b35eb510cd7906
+    - shelf: WhatRabbitsSayFlora
+      config: WhatRabbitsSay Flora Mass
+      id: 25667d66825316867c3fbbb84f768fd0
+    - shelf: WhatRabbitsSayFlora
+      config: WhatRabbitsSay Flora Space
+      id: f83a9772a27661ff6f64a707784f296e
+    - shelf: WhatRabbitsSayFlora
+      config: WhatRabbitsSay Flora Time
+      id: e7f97d0b7c63c33087e07bc8fa662342
+  - Name: HeardFromHere
+    configs:
+    - shelf: HeardFromHereFlora
+      config: HeardFromHere Flora Charge
+      id: 29dead529b6d041ca85daf8c23940489
+    - shelf: HeardFromHereFlora
+      config: HeardFromHere Flora Mass
+      id: 01c6a625c582115133ec811a014f5c82
+    - shelf: HeardFromHereFlora
+      config: HeardFromHere Flora Space
+      id: b9be410b5592d19431596dc41377c44c
+    - shelf: HeardFromHereFlora
+      config: HeardFromHere Flora Time
+      id: 9bbc9b040bc2143c237f39eb52a754a6
+  - Name: FourWinterPlans
+    configs:
+    - shelf: FourWinterPlansFlora
+      config: FourWinterPlans Flora Charge
+      id: 9ccfb73f4ae13a9bc856ffe26f8b2b05
+    - shelf: FourWinterPlansFlora
+      config: FourWinterPlans Flora Mass
+      id: 54b7205820ef2242b0601ed283b8acdb
+    - shelf: FourWinterPlansFlora
+      config: FourWinterPlans Flora Space
+      id: 9d5ee11494849fd2a5fa05df10cc2448
+    - shelf: FourWinterPlansFlora
+      config: FourWinterPlans Flora Time
+      id: 56b7cb21ea06ef18e5214ecd2a211ac7
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -37596,6 +37680,18 @@ MonoBehaviour:
     Description: "It has never once lost it. Each element is its own plant."
   - Species: OneNoseFourJobs
     Description: "It can also smell with it. Each element is its own plant."
+  - Species: BathNight
+    Description: "The pig came out the cleanest. Each element is its own plant."
+  - Species: FourWaysToDinner
+    Description: "Dinner has its own views. Each element is its own plant."
+  - Species: FourWaysToCrackIt
+    Description: "The nut has tried being harder. Each element is its own plant."
+  - Species: WhatRabbitsSay
+    Description: "Rabbits say very little, all of it with the ears. Each element is its own plant."
+  - Species: HeardFromHere
+    Description: "All four are saying the same thing: mine. Each element is its own plant."
+  - Species: FourWinterPlans
+    Description: "All four work. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

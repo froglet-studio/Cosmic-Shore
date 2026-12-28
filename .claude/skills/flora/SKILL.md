@@ -1385,6 +1385,9 @@ Each of these was wrong in the first picture and right after the change named.
 * A head low is a horse grazing, a head hung with a hind hoof tipped is only just a horse asleep.
 * Four panels on one idea carry their weakest member: a plain ball or a straight stick is read from its neighbours, so give the other three a clear act.
 * An elephant needs its whole body: heads alone read as beetles.
+* A bushy tail is one filled outline; a chain of wide bars reads as a ringed tail.
+* A drinker over its hunter: give the hunter its whole long head and a ridge, two eyes alone are not seen.
+* Splashes and feathers are the same strokes: keep the drops small and further out than the wing.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

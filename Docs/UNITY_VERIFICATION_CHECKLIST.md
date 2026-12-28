@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 HeardFromHere, FourWinterPlans, BathNight, FourWaysToCrackIt, FourWaysToDinner, WhatRabbitsSay (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HeardFromHere**: wolf, cockerel, lion, stag, each with its sound?
+2. **FourWinterPlans**: is the squirrel plain beside the hollow tree?
+3. **BathNight**: does the bird read as a bird in its splashes?
+4. **FourWaysToCrackIt**: what does each animal do with its nut?
+5. **FourWaysToDinner**: do you see the crocodile before the gazelle does?
+6. **WhatRabbitsSay**: which rabbit wants to be left alone?
+
 ## 🔴 NoLegsFourWays, NoSeedsNeeded, WatchTheEars, NobodyHasLookedYet, OneNoseFourJobs, ParasolBlanketRudder (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
