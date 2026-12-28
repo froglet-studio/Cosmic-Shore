@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Which of You Is Doing This Cell Config
+  m_EditorClassIdentifier:
+  CellName: Which of You Is Doing This
+  Description: The core is Alfonso. He is on strings. He has got a very good bow, and a wink, and he can take off his own hat. And he works the small one with the drum. And the small one with the drum works the soldier, and the soldier works the cook, and you can follow it down, all the way round, it is as neat as anything, and at the bottom there is a very little one with a string that goes up over a wheel. And it comes down on Alfonso. It all goes very nicely. Only somebody has scratched their nose. So then the next one did, and then the next. It takes about a minute to get round, and then it comes round again. They have been at it since eleven o'clock. They have all said that it was not them. And a man came down from the council to see who was in charge. He had a clip board. He started with Alfonso, and he went along the strings with one finger, round and round, for most of the afternoon. And he got back to Alfonso. He stood there. And he scratched his nose. And then he had a look at his arm, and he had a look up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12827fc1fc9c9975b50c4b5eb9c02096, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e7fe196fc26e7e2e96e6b5ce7f3aa1ed, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2e300b93ee1766135f633dd9506e3dff, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c25dfa70ab50b8f236e86e70367f303f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 25500
+    FrenzyExit: 24900
+    RestlessEnterVolume: 153256200
+    RestlessExitVolume: 153253000
+    FrenzyEnterVolume: 153312600
+    FrenzyExitVolume: 153303000

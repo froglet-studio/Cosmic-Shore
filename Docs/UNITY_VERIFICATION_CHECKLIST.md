@@ -65,6 +65,90 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Seventy-nine more caves, from It Was Ten Past Ten for Most of the Day to It Is on the Note About the Notes (2026-12-28)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what the core is, can you fly right round between the core and the walls, and are the plants and creatures alive?
+
+- [ ] **It Was Ten Past Ten for Most of the Day**: the round middle of a very large clock
+- [ ] **That Is What That Noise Is**: the front end of a waterfall, holding on with its eyes shut
+- [ ] **The Other One Came Down on Monday**: a very large big toe that has come through the end of a sock
+- [ ] **No View in Any Direction**: a round flat with a balcony at the bottom of a tower
+- [ ] **She Would Like a Sit Down**: the barrel of a very large musical box, with pins in it
+- [ ] **Somebody Has to Stay Up**: a very large old candle, asleep, with wax down him like a beard
+- [ ] **They Still Do the Noises**: a very large knot in a rope
+- [ ] **She Is Sitting on Three Hundred of Them**: a very large hen sitting down, with her wings out
+- [ ] **He Has Let the Small One Go**: a very large cloud that has come up through a hole
+- [ ] **He Is Only Stopping Until the Weekend**: the middle of a giraffe
+- [ ] **There Is Always One Over**: a spider in a jumper
+- [ ] **Do Not All Look at Once**: a very large fishing float
+- [ ] **It Is Only Four Hundred Yards**: a very large crab with seats on
+- [ ] **That Will Be for Us**: a very large lump in a snake
+- [ ] **Mind the Tongue**: a very large whale with her mouth open
+- [ ] **He Has Put That One on Its Own Hook**: a very large padlock
+- [ ] **Only for a Moment at Each End**: a town on the end of a pendulum
+- [ ] **She Has Never Dropped a Cup**: a very large teapot
+- [ ] **It Takes Them Until Thursday**: the head of a giantess
+- [ ] **This Is Only a Drill**: a very large bell
+- [ ] **Which of You Is Doing This**: the head of a very large puppet
+- [ ] **It Is Under One of Them**: a very large silver lid on a table
+- [ ] **Nobody Will Be the First to Get Down**: a round village hall on legs
+- [ ] **If You Let Go It Starts Again**: a very large bell
+- [ ] **It Is a Long Way Back Up**: a striped drum in the middle of a town
+- [ ] **It Has Been Dripping Since the Romans**: a very large barrel full of water
+- [ ] **She Said That She Would Be One Minute**: a very large round stone in the middle of the arches
+- [ ] **It Is Really Very Comfortable**: a very large striped ball that has come down in a net
+- [ ] **Somebody Is Holding the Bottom**: a very large light bulb on a cord
+- [ ] **Nobody Has Dared to Have Another Bun**: a large round stone with a street on top of it
+- [ ] **It Comes Round to Him at Ten to Five**: a large round stone that is in the way of the sun
+- [ ] **There Is One Arm Too Many**: a very large round chair with buttons, under a heap of people
+- [ ] **She Has Pulled It Over to Her Side**: a very large lump under a blanket of patches
+- [ ] **He Has Found the One That Is Loose**: a very large cork with a corkscrew in it
+- [ ] **Something Else Will Have to Go**: a very large balloon with stripes and a net over it
+- [ ] **It Has Got As Far As the Fourth Row**: a punch bowl on a tray with two hundred glasses on its lid
+- [ ] **There Is One of Him on the Other Side**: a round lump in a wall of ice with a swirl wiped on it
+- [ ] **He Only Went In for His Shoe**: a very large ball in stripes
+- [ ] **One of Us Is Not Saying Anything**: a snake asleep in a ball
+- [ ] **It Did Have an S in It**: a very large rock with WET painted on it
+- [ ] **It Does Not Say That**: a red dot with a hundred and sixty people on it
+- [ ] **There Were Only the Two of Them to Begin With**: a birthday cake with nine candles
+- [ ] **Mr Haas Is a Knee**: a very large lady in a dress with spots who sits in a hole
+- [ ] **It Stopped at Ten Past Two**: a rock that the wind has made round
+- [ ] **It Has Started Asking for Salt**: a dumpling in soup
+- [ ] **The Third One Down Squeaks**: a very large furry thing that pretends to be asleep
+- [ ] **He Has Only Ever Done It with a Saucer**: a very large jelly on a table
+- [ ] **It Went Down on the Left**: the pin of a pair of scales, with a pointer
+- [ ] **He Did Not Say Left**: a big drum
+- [ ] **She Has Done Forty Lengths and Not Moved Her Arms**: a striped beach ball that is stuck in a plughole
+- [ ] **They Can See Him From the Nose Up**: the drum of a stage lift, wound with rope, between two toothed wheels
+- [ ] **She Was on the First Floor in June**: a very large flower bulb
+- [ ] **That Is as Far as It Goes**: a wooden bucket on a rope
+- [ ] **It Does Not Like to Wake Him**: the tummy of a man who is asleep
+- [ ] **The Glass Is Very Clean**: a round glass case with a cushion in it and no diamond
+- [ ] **It Must Have Got In Somehow**: the corner of a cave, with scrapes on it
+- [ ] **Mind Your Head on the Way Back**: the end of a pendulum
+- [ ] **That Bit Was Not off This**: an old vase that has been stuck together out of pieces, not all of them its own
+- [ ] **He Does the Quarters with His Elbow**: a very large bell with no clapper
+- [ ] **You Pull That Bit Through That Bit**: a man who is wrapped up in a very large deck chair
+- [ ] **They Do Their Toast on His Nose**: the head of a boy who has got a cold
+- [ ] **The Pond Is Always the Last One Down**: a duck pond that is in the air
+- [ ] **He Has Not Missed a Note**: a note as large as a house
+- [ ] **It Is the Rest of It That Is Not Straight**: a weight on the end of a string
+- [ ] **It Was to Remind Her of Something**: the knuckle of a very large finger
+- [ ] **She Is on the One That You Need**: a cat as large as a house, asleep
+- [ ] **They Are Waiting for Her to Make Up Her Mind**: a hen as large as a house
+- [ ] **He Said Nobody Move**: a pot of jam as large as a house
+- [ ] **They Have Put a Chair Out for It**: a snowflake as large as a house
+- [ ] **It Came Out of There, So It Must Go Back In**: a bag as large as a house with a tent half in it
+- [ ] **She Says There Are Only the Plain Ones**: a very large man in the middle of a pile of people
+- [ ] **He Has Not Put His Arm Down Yet**: a bowling ball as large as a house
+- [ ] **It Was Only One Flag Short**: a knot as large as a house where all the strings meet
+- [ ] **That Is Why They Do It in a Ring**: the head of a very large tin soldier
+- [ ] **It Was the Only Key**: a lock as large as a house in the middle of a door
+- [ ] **She Said Just the One Go**: a very large old lady on a swing
+- [ ] **He Has Been Hopping All This Time**: the pom pom of a very large slipper
+- [ ] **There Are Sixty of Them in It**: a ball of wool as large as a house
+- [ ] **It Is on the Note About the Notes**: an egg as large as a house with a note on it
+
 ### 🔴 Eighty more caves, from She Has Lost Her Voice and They Are All Very Worried to They Were All Facing the Other Way (2026-12-28)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what the core is, can you fly right round between the core and the walls, and are the plants and creatures alive?

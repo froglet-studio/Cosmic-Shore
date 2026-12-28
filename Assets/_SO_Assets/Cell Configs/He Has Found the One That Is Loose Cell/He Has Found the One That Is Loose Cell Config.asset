@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Found the One That Is Loose Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Found the One That Is Loose
+  Description: The core is the big one. His great grandfather put it in. It has got a corkscrew in the top, and nobody knows who that was, and they hang the towels on it. The sea is on the other side of that wall. All of it is. There are a hundred and thirty holes and there is a cork in every one of them, and they have all got names, and he goes round at night with a lamp and a small hammer. He gives them a tap. They go tock. Doris weeps a bit in the spring, and Ron squeaks, and that is only because he is new. There has never been any trouble. And tonight there is one that is half way out. So he pushed it in. And he had got as far as the next one, and he looked round, and it was half way out. He has got his thumb on it. He is pushing, and it is pushing. And then there was a small tap, on the other side. And somebody said, I am ever so sorry, is this one of yours. Only I do the ones along here, and there is a dreadful lot of air getting in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2ec52d87b8cb902e399b7700c557b5d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3f3bf063279a21b7c2dc928d49ac99d6, type: 3}
+  Sky: {fileID: 2100000, guid: c3729d0a65e045d09c0c23f1d0e6820e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b1df557a5e93dc5ebc20fd90c4bceda0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a7fe8bbf01bee41cf58b998c3c6e77e9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13100
+    RestlessExit: 12900
+    FrenzyEnter: 24700
+    FrenzyExit: 24100
+    RestlessEnterVolume: 167548200
+    RestlessExitVolume: 167545000
+    FrenzyEnterVolume: 167608600
+    FrenzyExitVolume: 167599000

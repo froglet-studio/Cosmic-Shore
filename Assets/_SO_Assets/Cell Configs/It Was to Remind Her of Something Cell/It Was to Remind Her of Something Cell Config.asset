@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was to Remind Her of Something Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was to Remind Her of Something
+  Description: The core is the knuckle. She tied it on on Monday so that she would not forget. It is a lovely bow. It was not the milk. It was not Tuesday, because they have tried Tuesday. Everybody has come round to help, and they are each holding up one thing, and she looks at it and says no. It was not the kettle. It is not anybody's birthday. They have found out about quite a lot of other things that she had forgotten, and now her sister is not speaking to her. They are up to the letter M. There is a man over there who has been holding up a very small dog since eleven o'clock. It has got its lead in its mouth. They will get to him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95fcabf10e52c69b416ffcfabae683cf, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 53846a6ad7f741684fe7e74868606c05, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 65dc672ec5763b50da268dbf0150288b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 25400
+    FrenzyExit: 24800
+    RestlessEnterVolume: 309217200
+    RestlessExitVolume: 309214000
+    FrenzyEnterVolume: 309276600
+    FrenzyExitVolume: 309267000
