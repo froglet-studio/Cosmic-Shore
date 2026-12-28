@@ -220,6 +220,29 @@ Confirm, fresh seeds 101, 102, 103 (shipped is the control on the same seeds):
 | `dash120+lead1.8` | 101,102,103 | 17.20 | 6.77 | 9.80 | 14.19 | 11.79 | 13.40 | 0.00 / 4.73 / 3.93 / 4.47 | 21 | 12 of 12 | beats shipped by more than the swing |
 <!-- ai-step3-table:end -->
 
+**Result: confirmed.** `aiDashRange` 60 -> 120 and `aiInterceptLeadSeconds` 0.6 -> 1.8 (the other three numbers
+unchanged) beat the shipped numbers on fresh seeds 101, 102, 103 with shipped flown on the same seeds: composite
+17.20 against 6.77, a gap of 10.43 against a bar of 4.42 (the larger of the two shipped seed swings: 4.42 on the
+fresh seeds, 1.92 on the search seeds), and no rung lost (I1 9.80 against 5.20, I2 14.19 against 5.62, I3 11.79
+against 4.03, I4 13.40 against 4.17). 168 matches flown in all (144 search, 24 confirm); every one ended on the
+game's 12-point target, none on the clock.
+
+How to read it:
+
+- **It is a mirror.** Both teams fly the same numbers, so the score says the new numbers make the AI land more plate
+  dashes on each other, not that they win more. Whether they are a better opponent for a person was not measured.
+- **The score is close to a ceiling.** With the new numbers a match reaches 12 points in about 20 s (shipped: 52 s).
+  The three best candidates of the search (`aiInterceptLeadSeconds=1.8` alone 18.26, `dash120+lead1.2` 18.54,
+  `dash120+lead1.8` 20.11) sit inside one seed swing of each other, so the search cannot rank them; only the last was
+  flown on fresh seeds. Time to the target is the same reading as the score here, since every match ended on it.
+- **Petals at I1 are 0 for every candidate** (the Scarab starts I1 with no Charge, so its debuff takes none).
+- **What the sweeps said:** a longer intercept lead is the large effect (0.3: 8.13, 0.6: 7.38, 1.2: 12.47, 1.8: 18.26,
+  2.4: 17.46); a longer rival dash range helps up to 120 (30: dropped, 120: 11.06, 180: 10.06 and it loses I1);
+  the retarget clock, the wildlife dash range and the dash sample time did not beat shipped in either direction.
+- **Not checked:** nothing was flown in Unity or against a person; a 1.8 s lead aims far ahead of a rival who turns,
+  which a person does more than this AI. `Docs/UNITY_VERIFICATION_CHECKLIST.md` has the editor checks. Promotion of
+  the step stays Yash's (no `loop.json` change was made).
+
 ## Known limitations / follow-ups
 
 - **The per-player HUD card shows bends only** (see Scoring). If it reads wrong in play, the
