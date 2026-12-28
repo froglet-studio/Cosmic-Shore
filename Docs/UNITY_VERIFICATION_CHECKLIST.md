@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 NoStairsAfterThree, WindNotIncluded, AlwaysKnowsWhichWay, LookButDoNot, NeverGoesBack, GoodAsNewNearly (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NoStairsAfterThree**: are the zones of the sea floor told apart?
+2. **WindNotIncluded**: is the basilisk read by its crest?
+3. **AlwaysKnowsWhichWay**: do all three beans send the root down?
+4. **LookButDoNot**: does the toadstool still have its warts?
+5. **NeverGoesBack**: a river seen from above, from snow to sea?
+6. **GoodAsNewNearly**: a cut in the skin, or a wall?
+
 ## 🔴 OneOfThemIsDinner, NineThousandSuppers, BorrowsYourKitchen, NoTailsAtThisTable, ChasedByTheHunter, LeansOnPurpose (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: WindNotIncludedFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 63b5f1b45fbed6ec204e91a4d9c94183, type: 2}
+  - {fileID: 11400000, guid: 76d46767f0faa2b39ffcc0b3fd5bf741, type: 2}
+  - {fileID: 11400000, guid: f84ed730a5994950ef083675b1267ad1, type: 2}
+  - {fileID: 11400000, guid: fb51d001c4033458c40df9b453ad8871, type: 2}

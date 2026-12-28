@@ -34777,6 +34777,90 @@ MonoBehaviour:
     - shelf: ChasedByTheHunterFlora
       config: ChasedByTheHunter Flora Time
       id: 4ad7664ab91716e05765a8ebb2f1947a
+  - Name: LookButDoNot
+    configs:
+    - shelf: LookButDoNotFlora
+      config: LookButDoNot Flora Charge
+      id: 7c897b93990025005d254044d2aa686b
+    - shelf: LookButDoNotFlora
+      config: LookButDoNot Flora Mass
+      id: 4efa6da7e00ead3cf026bac05b406ddd
+    - shelf: LookButDoNotFlora
+      config: LookButDoNot Flora Space
+      id: 17acdbc7cdbad485c5aad1eceb621eb8
+    - shelf: LookButDoNotFlora
+      config: LookButDoNot Flora Time
+      id: c3d049376e1c919c834d3ea8a63a50ca
+  - Name: NeverGoesBack
+    configs:
+    - shelf: NeverGoesBackFlora
+      config: NeverGoesBack Flora Charge
+      id: 32afcc850f7ce58c0e3fb6dda7e9822d
+    - shelf: NeverGoesBackFlora
+      config: NeverGoesBack Flora Mass
+      id: 7ea7f02c2af5a75c87a0cb481f075074
+    - shelf: NeverGoesBackFlora
+      config: NeverGoesBack Flora Space
+      id: 1f29dad654c588f90b7ed98c33266d5d
+    - shelf: NeverGoesBackFlora
+      config: NeverGoesBack Flora Time
+      id: 8f9ec90e76799bf872064288eddbfd15
+  - Name: AlwaysKnowsWhichWay
+    configs:
+    - shelf: AlwaysKnowsWhichWayFlora
+      config: AlwaysKnowsWhichWay Flora Charge
+      id: 884357c3e75654596c5d01682ed59b7a
+    - shelf: AlwaysKnowsWhichWayFlora
+      config: AlwaysKnowsWhichWay Flora Mass
+      id: f35052027a520f2e6095db962d2dac84
+    - shelf: AlwaysKnowsWhichWayFlora
+      config: AlwaysKnowsWhichWay Flora Space
+      id: 4cd25507b2694b1a261b5e4b4c364099
+    - shelf: AlwaysKnowsWhichWayFlora
+      config: AlwaysKnowsWhichWay Flora Time
+      id: 91fa2e119989c166ae69762406b06ce9
+  - Name: WindNotIncluded
+    configs:
+    - shelf: WindNotIncludedFlora
+      config: WindNotIncluded Flora Charge
+      id: fb51d001c4033458c40df9b453ad8871
+    - shelf: WindNotIncludedFlora
+      config: WindNotIncluded Flora Mass
+      id: f84ed730a5994950ef083675b1267ad1
+    - shelf: WindNotIncludedFlora
+      config: WindNotIncluded Flora Space
+      id: 63b5f1b45fbed6ec204e91a4d9c94183
+    - shelf: WindNotIncludedFlora
+      config: WindNotIncluded Flora Time
+      id: 76d46767f0faa2b39ffcc0b3fd5bf741
+  - Name: NoStairsAfterThree
+    configs:
+    - shelf: NoStairsAfterThreeFlora
+      config: NoStairsAfterThree Flora Charge
+      id: 9ab51d71fa8f583d034b00df60853912
+    - shelf: NoStairsAfterThreeFlora
+      config: NoStairsAfterThree Flora Mass
+      id: 3c9473fe44e886a187008567a0f8b5ad
+    - shelf: NoStairsAfterThreeFlora
+      config: NoStairsAfterThree Flora Space
+      id: ee03a0d0ae35273c6404a3e6f55544a7
+    - shelf: NoStairsAfterThreeFlora
+      config: NoStairsAfterThree Flora Time
+      id: ea920944637f6876ed599fb26cf37216
+  - Name: GoodAsNewNearly
+    configs:
+    - shelf: GoodAsNewNearlyFlora
+      config: GoodAsNewNearly Flora Charge
+      id: dd12983c5374785c00bbb45dcc4fa870
+    - shelf: GoodAsNewNearlyFlora
+      config: GoodAsNewNearly Flora Mass
+      id: 06c6c2ce3994555171e4175b00a0a9d9
+    - shelf: GoodAsNewNearlyFlora
+      config: GoodAsNewNearly Flora Space
+      id: 45cb75ff1c4326a124631b6186ae56cb
+    - shelf: GoodAsNewNearlyFlora
+      config: GoodAsNewNearly Flora Time
+      id: 0d937ce66d41791f826490a86bbf2630
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -39804,6 +39888,18 @@ MonoBehaviour:
     Description: "One guest, no luggage, and half an hour later a hundred of him. Each element is its own plant."
   - Species: ChasedByTheHunter
     Description: "It comes up as Orion goes down. They have not spoken since. Each element is its own plant."
+  - Species: LookButDoNot
+    Description: "Dressed to be noticed, all of them, and that is the kind part. Each element is its own plant."
+  - Species: NeverGoesBack
+    Description: "It takes the long way, and is late for nothing. Each element is its own plant."
+  - Species: AlwaysKnowsWhichWay
+    Description: "Drop it how you like. It has never once come out in the cellar. Each element is its own plant."
+  - Species: WindNotIncluded
+    Description: "Not one of them has ever been seen to use it for sailing. Each element is its own plant."
+  - Species: NoStairsAfterThree
+    Description: "The lights go off on the way down, and the residents bring their own. Each element is its own plant."
+  - Species: GoodAsNewNearly
+    Description: "Do not pick at it. Everybody picks at it. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
