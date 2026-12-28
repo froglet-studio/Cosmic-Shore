@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Cat Had Known It Was Him Since the First Bar Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Cat Had Known It Was Him Since the First Bar
+  Description: It was a big old town and it had been knocked down. They had got it in four bits, there were soldiers for each of them. And there was a cafe. And there was a man in the corner and he had a box on the table with a great many strings on it. And he had played it for people's dinners. And somebody had come in from the films, he had his hat on. He said, what is that. And it went like this. You know it. It goes round and it goes round and it does not ever get to the bottom of the stairs. And there was a man who was dead. He had been run over, there had been a funeral with a priest. And there was a cat, she did not like anybody, and she had gone over the road. She had gone in a doorway where it was dark. And she had sat down on a pair of shoes. They were good shoes. And there was a window had gone on across the way, somebody was shouting. And there he was. And he had smiled, it was only the one side of it. And there was a lorry went by, and then he was not. And there was only the tune, it was going down a drain. And they had chased it. And the man in the cafe had put his hands flat on the strings to stop them. He said, will that be everything. Fly in along the strings, past the pegs, round the core, and look at the shoes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bdab6c76b96842bff516d181995a48b4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d51bab93c0b81be382b8ba133d0619ea, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 33725200
+    RestlessExitVolume: 33722000
+    FrenzyEnterVolume: 33773600
+    FrenzyExitVolume: 33764000

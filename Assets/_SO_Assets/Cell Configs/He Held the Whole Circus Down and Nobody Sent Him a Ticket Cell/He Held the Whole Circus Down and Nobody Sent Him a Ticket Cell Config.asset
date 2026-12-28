@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Held the Whole Circus Down and Nobody Sent Him a Ticket Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Held the Whole Circus Down and Nobody Sent Him a Ticket
+  Description: There was a man in a wood and he made pegs. He had a block and he had a hook, and he sat in his hut, it was all shavings up to his knees. And he had done nine hundred by Thursday. And they came with a cart for them. And he had asked what they were for, and the carter had said, it is so that it does not blow away. And there was a field, it was the other side of the hill. And there was a tent up in it, it was as big as a cathedral and it had stripes on. There was a band. There was an elephant with a hat. There was a lady stood on a horse, she was as good as naked. And there were two thousand people, they had all got their mouths open. And there was a wind that had got up in the night. And the tent had thought about it. It had filled itself up. It had pulled. And there were four hundred bits of wood in the mud all round it, there was nobody looked at them, they had been tripped over. And they had put their heels in. And not one of them had moved. And the man was sat in his hut in the wood with the lamp, and he heard it go over the top. He said, that will do. And he had picked up the next one. And there was a bit of music come on the wind, it was only a bit. And he had tapped his foot. Fly in under the flap, up by the king pole, round the core, and mind the ropes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a5ce075c493d95ef95ec66d54b379c25, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3529f65194224437e62d226d710695b3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 6600
+    FrenzyExit: 6000
+    RestlessEnterVolume: 32100200
+    RestlessExitVolume: 32097000
+    FrenzyEnterVolume: 32147600
+    FrenzyExitVolume: 32138000

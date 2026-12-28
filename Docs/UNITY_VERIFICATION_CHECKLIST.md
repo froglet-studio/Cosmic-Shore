@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, The Cat Had Known It Was Him Since the First Bar to You Can Put Your Hand Down Through Nine Autumns (2026-12-27, `claude/forest-cells-182`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{zitherwood,seedvaultwood,wishingtreewood,balalaikawood,pottingshedwood,tentpegwood,swiftboxwood,stumpgrinderwood,butterpatwood,seedbombwood,spokeshavewood,leafmouldwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] The Cat Had Known It Was Him Since the First Bar: in along the strings, past the pegs, round the core, and look at the shoes.
+- [ ] There Was One of Everything and He Was Only Peckish: in at the door, round the shelves, round the core, and shut it after you.
+- [ ] All of Them Were for Somebody Else, Except for the Sock: in under the boughs, past all the rags, round the core, and it is not nylon.
+- [ ] Two of the Strings Were the Same and So Was the Song: in along the neck, between the strings, round the core, and mind the lamp.
+- [ ] He Went to Look for Some String in Nineteen Seventy Four: in under the shelf, down the inside of the pots, round the core, and shut up a minute and listen.
+- [ ] He Held the Whole Circus Down and Nobody Sent Him a Ticket: in under the flap, up by the king pole, round the core, and mind the ropes.
+- [ ] It Had Not Sat Down for Three Years and It Had Come Home: in at the slot, round and round, round the core, and put your feet down.
+- [ ] Four Hundred Years Old and They Had It Out Before Lunch: in over the teeth, down through the rings, round the core, and it is a stone.
+- [ ] The Cow Had Seen the Picture and It Was Not a Bit Like Her: in between the bats, over the stamp, round the core, and stop that, you are melting.
+- [ ] She Lit Nothing and She Threw It and She Ran for the Bus: in over the fence, out with the bits, round the core, and walk, do not run.
+- [ ] It Had a Moustache and It Had Taken a Bit off Everything: in between the spokes, over the blade, round the core, and mind your ears.
+- [ ] You Can Put Your Hand Down Through Nine Autumns: in at the top, down through the years, round the core, and it is only the going down that is the worst.
+
 ## 🔴 Twelve forests, It Had Been Listening to the Ground With Its Hat Off to They Had Rowed Across Half of It Before Somebody Noticed (2026-12-27, `claude/forest-cells-181`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{martagonwood,vetiverwood,miraclefruitwood,skullcapwood,seabeanwood,forgetmenotwood,wormwoodwood,beebalmwood,fingerlimewood,elecampanewood,lambsearwood,camassiawood}.py`.

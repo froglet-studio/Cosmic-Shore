@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All of Them Were for Somebody Else, Except for the Sock Cell Config
+  m_EditorClassIdentifier:
+  CellName: All of Them Were for Somebody Else, Except for the Sock
+  Description: There was a well and there was a thorn tree over it. And it was not a big one, and it had been stood in the wind so long that it leaned. And there was a rag on it. It was off a shirt. It was for a man that was at sea. And there was one for a cow. And there was one, it was a bit of a wedding dress. And they had been coming there since before there was a road. You tie it on, and you do not say. And when it has gone to nothing, then that is when it comes. It takes about seven years, it is quicker with cotton. And there was a man from the council and he had a bag, he said that it was untidy. He had put his hand out to one. It had a name on it and it was a very small bit of blanket. And he had gone back to the van. And there was a girl had come up on her own. She was nine. And she had got nothing with her, she had sat down and she had cut the top off her sock. And she tied it. It was for a dog. She said it out loud. She said, I know that you are not meant to but I want it to be clear. And the tree had looked at that, it had got four thousand. And there was a wind that got up. It was from the west. They had all of them stood out straight. And that one had come undone. Fly in under the boughs, past all the rags, round the core, and it is not nylon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a63b253e86b1d3e58ed60d91115e51d8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d4b3666e05996b56adbea474b11509a5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 7300
+    FrenzyExit: 6700
+    RestlessEnterVolume: 23952200
+    RestlessExitVolume: 23949000
+    FrenzyEnterVolume: 23999600
+    FrenzyExitVolume: 23990000

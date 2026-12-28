@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Put Your Hand Down Through Nine Autumns Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Put Your Hand Down Through Nine Autumns
+  Description: There was a wood, and it was the end of October, and one came down. It was a good one, it was red. It had been at the top and it had seen the sea. And it had come down on the rest. And it said, what happens now. And there was one under it that was brown, that was last year. It said, you wait. And there was one under that and it had got holes in. It had worms coming to see it. It said that you get used to it. And there was one below that was all gone except for the bones, it was like lace. You could have read a paper through it. It did not say very much. It had begun to forget the names of things. And under that you could not tell which was which. There were some of them oak, and there was a beech. There was a year when there had been a wedding. It was warm. It was black, and it smelt like the inside of a hat. And they were all of them talking at once and it was only the one voice. And there was something in there that was white and it was as thin as a hair. And it had gone up. It had gone up past all of them, past the lace and past the brown. It had a cap on it, it was an acorn. It said, mind your backs. And the red one had moved over. Fly in at the top, down through the years, round the core, and it is only the going down that is the worst.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2243c716a1055fec1ede2546fd4212c7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5df09d6af2b536c76103c2f6407de292, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 6400
+    FrenzyExit: 5800
+    RestlessEnterVolume: 31976200
+    RestlessExitVolume: 31973000
+    FrenzyEnterVolume: 32023600
+    FrenzyExitVolume: 32014000

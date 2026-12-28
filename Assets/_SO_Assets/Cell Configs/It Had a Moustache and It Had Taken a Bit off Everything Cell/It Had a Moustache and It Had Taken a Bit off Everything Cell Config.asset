@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had a Moustache and It Had Taken a Bit off Everything Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had a Moustache and It Had Taken a Bit off Everything
+  Description: There was a shop with a big door, and it was all wheels in there. And there was a man, and he had a thing that he pulled. It had a handle on this side and it had a handle on that side, and it had a bit of blade in the middle no longer than your thumb. It looked like a moustache that had got away. And he had a stick, it was oak, it was four sided and it had got a very poor opinion of round. And he put it in the vice. And he pulled. And there was a curl came off, it was as thin as paper, it had gone over his shoulder. And he pulled it again. And he did not measure. He shut his eyes and he ran his hand down it, and he said, there. It was a bit like a leg. And that was one. And there are twelve in a wheel. And he had done the wheel for the baker, and he had done one for the doctor, he had done two for the hearse. And there was a day that he had looked up and it was all cars. And there was nobody at the door. And he had sat down with it on his knee. It was sharp. And there was an old chair leg. And he had thought, that could be a bit rounder. And he did a table. He had done the bannister, he did the cat, very nearly. There is not a corner in the house. And his wife said, I liked that piano. Fly in between the spokes, over the blade, round the core, and mind your ears.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1d39a88f4ce5b0ef6ed2f5795cea79a7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 97a011429568210dcc9f0758bbade453, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2200
+    RestlessExit: 2000
+    FrenzyEnter: 6600
+    FrenzyExit: 6000
+    RestlessEnterVolume: 28693200
+    RestlessExitVolume: 28690000
+    FrenzyEnterVolume: 28740600
+    FrenzyExitVolume: 28731000
