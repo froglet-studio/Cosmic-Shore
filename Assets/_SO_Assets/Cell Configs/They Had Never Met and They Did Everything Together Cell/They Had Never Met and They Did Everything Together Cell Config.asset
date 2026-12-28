@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Never Met and They Did Everything Together Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Never Met and They Did Everything Together
+  Description: There was the top half and there was the bottom half. And the top half had got the leaves, and it had got the birds, and it had got the evening. And the bottom half had got a pipe and some worms. And they had never met. They had been at it two hundred years. And the top half would send something down on a Friday, and it was always sugar. And the bottom half would send up a drink. And it would send a note, and the note would say, is it still blue. And the top half would say, it has gone a bit pink. And the bottom half would say, fancy. And there was one winter and the top half had gone very quiet, it had got nothing on, and there was a wind. And the bottom half had held on. It had got hold of a rock. It had not said anything about it. It had only said, after, I had you. And there was a mole and he had got the wrong stairs. And he had come up, and there was all of that. And he had said, there is one of you downstairs. And the top half had said, what is it like. And he had thought. And he had said, it is the same as you, but it does it in the dark. And it was a good while before anything came down. And then it was a Friday, and there was the sugar, and there was a leaf in it. Fly in at the top, down the inside of a bough, round the core, out along a root, and hold on to something.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b26a91d15f7de328398f5f156ce94323, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: af9a481befe00e0442d71b89394aadbc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 14000
+    FrenzyExit: 13400
+    RestlessEnterVolume: 36270200
+    RestlessExitVolume: 36267000
+    FrenzyEnterVolume: 36318600
+    FrenzyExitVolume: 36309000

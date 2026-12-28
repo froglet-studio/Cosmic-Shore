@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Was Out From Six to Nine and It Was Not Even a Flower Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: c31a720f4708fd83dfd5225ebd2f830e, type: 2}
+  - {fileID: 11400000, guid: 48e3950cce6895ed9ebd61ca86835ed7, type: 2}
+  - {fileID: 11400000, guid: 584174ec6705d4278dac48641eb9183b, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 6406e023615b854383aff5dda3ca7b2b, type: 2}
+  - {fileID: 11400000, guid: 3fcf1f1eb9f848f82f148db530f2c2ec, type: 2}
+  - {fileID: 11400000, guid: 5b6fe7127239dadaa23c52dd19a766a6, type: 2}
+  - {fileID: 11400000, guid: ba0981c323a96d14fc776bc5be7cdf4f, type: 2}
+  - {fileID: 11400000, guid: b64a59feb1fa23941f4b487cd79a9c9d, type: 2}
+  - {fileID: 11400000, guid: e6ec358946af996746db843ca0cc96bd, type: 2}

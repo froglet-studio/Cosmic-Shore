@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Given to Her for the Windowsill in 1987 Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Given to Her for the Windowsill in 1987
+  Description: It was in a yoghurt pot and it had two leaves. And somebody had said, you cannot kill them. And she had put it on the windowsill, and she had said to it, now, you stay there. And it had stayed there until the Tuesday. And it had put out one leaf, it was like a heart, somebody had flicked cream at it. And it had gone along the curtain rail. And it had gone round the clock, and it was very good about the clock, it had left a gap for the hands. And there had been a wedding and it was in the photographs. And it had gone up the stairs, it held on to the banister, and it had got to the landing and there was a view. And there were some babies and it had gone round them. And they had gone off to be a dentist. And there was a year when nobody had opened the curtains. And it had come all the way back down, and it had come in under the door, and it had put a leaf on her shoulder. And she had said, oh, it is you. And she had watered it. And it had been round the house four times by then, and it was still in the yoghurt pot. And a man had come about the boiler, and he had said, I cannot find the boiler. And she had said, it is behind the plant. And he had said, which one. And she had said, there is only the one. Fly in from the pot, along the stem, twice round the house, round the core, and leave a gap for the hands.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bba9ea516f9ff5b35176810dad0922da, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 752531ae0ec22bc2463b0cb071a876a2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 14400
+    FrenzyExit: 13800
+    RestlessEnterVolume: 20048200
+    RestlessExitVolume: 20045000
+    FrenzyEnterVolume: 20097600
+    FrenzyExitVolume: 20088000

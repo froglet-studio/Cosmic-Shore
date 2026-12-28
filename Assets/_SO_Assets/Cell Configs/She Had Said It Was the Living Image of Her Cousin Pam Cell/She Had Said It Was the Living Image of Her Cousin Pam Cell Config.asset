@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Said It Was the Living Image of Her Cousin Pam Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Said It Was the Living Image of Her Cousin Pam
+  Description: There was a tree in the Cameroon, and it was brown, it was like any of them. And they had cut it, and it was stripes. It was stripes all the way through. It had never said. And there was a man with a lathe and he had made a bowl of it, and he had put it in his window. And there was a zebra and she was up for the day, she was looking for some gloves. And she had stopped. And she had put her nose on the glass. And she had said, Pam. And he had come out, and he had said, it is a bowl, madam. And she had said, I have known her since she was that high. And he had said that it was for salad. And she had gone a very funny colour, she had gone black and then she had gone white. And she had come in and she had sat down next to it, and she had told it about the wedding, and who was there, and what they had got on. It was mostly stripes. And he had made some tea. And she had said that Pam had always been a good listener. And it was half past five and he had wanted to shut. And he had looked at the ticket, and it was forty pounds, and he had looked at her. And he had said, she has been no trouble. And they had got the ten past six. She had the window seat. They had put some satsumas in her, for the journey. Fly in over the rim, down a stripe, round the bottom, round the core, and up another one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c3e31899c276f48669def57897f0b72d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b631977135b8b5989e0483daee395271, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 46532200
+    RestlessExitVolume: 46529000
+    FrenzyEnterVolume: 46580600
+    FrenzyExitVolume: 46571000

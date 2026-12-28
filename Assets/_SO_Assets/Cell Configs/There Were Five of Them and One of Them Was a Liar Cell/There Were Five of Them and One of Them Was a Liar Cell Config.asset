@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Five of Them and One of Them Was a Liar Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Five of Them and One of Them Was a Liar
+  Description: There was a bunch of them, and they were like little potatoes, nobody had ever said a word about it. And you give it a pinch. And it opens up, and there are five bits, and you can very nearly see through them. And they taste like a grape that has been to a good school. And one of them does not. One of them is so bitter that you can hear it. And nobody can tell you which. They all look at you. And there was a family of bats, and they had it on a Sunday, after the dishes. And you had to have a scarf on. And there was a grandmother and she had never had it, not once in sixty years, and nobody had ever asked. And there was a small one and it was his first go. And he had put his hand out. And they had all gone quiet, you could hear the fruit. And he had eaten it. And his ears had gone flat. And he had looked at them, there were eleven of them, they were all leaning in. And he had thought about it. And he had said, mm, lovely. And they had all cheered. And his grandmother had walked him home the long way round. And she had said, it was that one, was it not. And he had said, yes. And she had said, I have had it every Sunday since the war. Fly in past the skin, down between two of them, round the core, and say that it was lovely.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9597729ba58430731c52de4464ffc925, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c855e0ea5c286d1295448f18a956e812, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 12400
+    FrenzyExit: 11800
+    RestlessEnterVolume: 34058200
+    RestlessExitVolume: 34055000
+    FrenzyEnterVolume: 34105600
+    FrenzyExitVolume: 34096000

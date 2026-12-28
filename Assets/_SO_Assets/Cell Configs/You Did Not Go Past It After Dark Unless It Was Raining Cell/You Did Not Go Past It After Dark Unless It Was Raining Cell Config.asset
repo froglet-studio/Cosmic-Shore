@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Did Not Go Past It After Dark Unless It Was Raining Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Did Not Go Past It After Dark Unless It Was Raining
+  Description: There was a tree and it was the oldest thing that there was. And there was an old man in it and he came out at night with a torch, and everybody knew. And nobody had ever cut it down. And if you had a chair that was made of it you would hear him in it, you would hear the chair get up. So they all went round by the river. And there was a goat and she had gone to see her sister, and it had come on to rain, and the river was up. And there was the tree. And she had stood there. And it was very dark and she had only got half a candle. And she had thought, well, I can be frightened and wet, or I can be frightened. And she had knocked. And it had gone quiet right up to the top. And it had opened, about that much. And there was a very old eye. And he had said, do you know who I am. And she had said, yes. She had said, I have got some yams. And there was a stove in there. And there were two hundred years of slippers. And he had said that he only went out with the torch because he could not find anybody, they had all gone round by the river. And she had looked at him. And she comes on a Thursday. She has never told anybody. Her sister had said, is it true there is a face. And she had said, there are two, on a Thursday. Fly in at the door, up the inside, round the core, out under the leaves, and take some yams.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1b5af4b9e8f8020a29d815ce91ce7a5f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f8f3bebbe87fc05d608dcf1a34c7d924, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 13500
+    FrenzyExit: 12900
+    RestlessEnterVolume: 44822200
+    RestlessExitVolume: 44819000
+    FrenzyEnterVolume: 44870600
+    FrenzyExitVolume: 44861000

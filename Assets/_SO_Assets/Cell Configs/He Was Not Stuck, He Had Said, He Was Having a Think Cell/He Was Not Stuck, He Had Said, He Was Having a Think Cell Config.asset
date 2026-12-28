@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Not Stuck, He Had Said, He Was Having a Think Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Not Stuck, He Had Said, He Was Having a Think
+  Description: Somebody had cut a lot of poles, and somebody had tied them up, and it was a dome, and there was a slide. And there was a notice and it said five at a time. And there was a squirrel and she had been over it twice before anybody had got their shoes off. And there was a hedgehog and he was very brave, he had done the bottom one. And there was a sloth. And he had said, I will just have a go. That was on the Monday. And it was very interesting up there. You could see the backs of things. And they had all gone in for their tea, and they had come out, and he had got one arm up. And a mother had said, is he stuck. And he had not been stuck. He had said that he was having a think. And it had rained and it had stopped. And there was a wren and she had looked at his elbow, and she had looked at the time of year, and she had built on it. And then he could not go, could he. And there were four of them and they had got the best view in the park. And they had flown off by the June, and they had each said thank you, and it had got a bit quiet up there. And he had thought about it. And he had let go with the one hand. And he had come down the slide. It had taken an afternoon. He had waved at everybody. And he had said, again. Fly in at the top of the slide, down it, under the bars, round the core, and five at a time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d43d42a1ec31ee654ac098b7d76fb8fa, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b0452ecef27b0535aa830af677d3f3f7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 597228c8f2dbeaa45d6b9cefe4f9ee03, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 43897200
+    RestlessExitVolume: 43894000
+    FrenzyEnterVolume: 43944600
+    FrenzyExitVolume: 43935000

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Had Got All the Way Along and Then She Had Seen Us Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 5d80c469218a312fbf856fdf1e7f3ebd, type: 2}
+  - {fileID: 11400000, guid: 13aac8d52e570b71bd0e2d86491f92dd, type: 2}
+  - {fileID: 11400000, guid: a74de264505fb1992f697621843ad388, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 32a16e683925d07736c4351e7f12abdd, type: 2}
+  - {fileID: 11400000, guid: f48f67f7e8479e6254d29bac84a94550, type: 2}
+  - {fileID: 11400000, guid: e82dd65d40755ce265893e9865aaa07c, type: 2}
+  - {fileID: 11400000, guid: 942a34c16e0692f087dcfdd35d9f7c74, type: 2}
+  - {fileID: 11400000, guid: 435f147bfbfa751ef33fd32878a1e2c3, type: 2}
+  - {fileID: 11400000, guid: 23f9b2324e89305a0327fb1d926b47d8, type: 2}

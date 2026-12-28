@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Got All the Way Along and Then She Had Seen Us Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Got All the Way Along and Then She Had Seen Us
+  Description: There was a beam and it was as wide as your hand. And there were some mats. And there was a robin with a whistle. And they had all had a go, and the goat had done it in four seconds, she had not even noticed that it was one. And there was an elephant and she was at the back. She had been at the back for some weeks. And she had said, is it all right if I just do the mats. And he had said, up you get. And it had gone very quiet. And she had put one foot on. And the beam had said something. And she had put the next one in front of it, and she had got her arms out, she had got her trunk out. And there was a trick to it, you had to pick a thing at the other end and look at it. And she had picked a small girl in the third row with a bun. And she had gone along. And she was so light. Everybody had said so, after. It was like watching a balloon that had thought about it. And she had got to the last foot, and the small girl had waved. And she had waved back. And there were nine mats, and she had used all of them. And nobody had breathed. And there were three of them at a table, and there was a nine, and there was a nine. And there was the third one, he had come from away, and he had never given anybody more than a six. And he had not got a big enough number, and so he had drawn a heart. Fly in along the beam, all the way round, over the mats, round the core, and do not look down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e9cb5e689d247ed5802dd6284e02f019, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 027f98ba425918caca13462a8b3b19b8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 13500
+    FrenzyExit: 12900
+    RestlessEnterVolume: 29279200
+    RestlessExitVolume: 29276000
+    FrenzyEnterVolume: 29328600
+    FrenzyExitVolume: 29319000

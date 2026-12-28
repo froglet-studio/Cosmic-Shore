@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Sea Had Come to Stay and the Trees Had Been Polite Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Sea Had Come to Stay and the Trees Had Been Polite
+  Description: There was a wood by the sea and they had always got on. The sea would come up to the edge of it and it would go back. And one winter it had come up and it had not gone back. It had said, do you mind, it is only for the night. And the trees had said, not at all. They were cedars, they had very good manners. And it had been there ever since. It was up to their knees. And you cannot drink it, that was the thing. And they had not liked to say. And one after another they had put down their leaves, and they had stood there, they were as white as a plate, with their arms up. And everybody had said, look at that, it is haunted. They had gone round by the road. And there was a pelican, and she had wanted somewhere quiet. And she had moved in on the top of one, and she had said, boo, for a joke, and nobody had laughed, and she had said, well, I am stopping anyway. And there was a heron. And there were some small crabs and they held on to the bottoms. And it was a very still sort of evening, and there was a light on it all, and there were two of every tree, there was one up and there was one down. And the sea had said, am I in the way. And there was the one, at the back, it had got a leaf. It had just the one. And it had said, no, no. It had said, you go on, I was only looking. Fly in over the water, between the white arms, round the core, and say boo.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0aa56ab0cdf0fabefa0ab1e1e361b18a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 08adabd3a7ab89d34f0e3741fe896e9e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 14800
+    FrenzyExit: 14200
+    RestlessEnterVolume: 16822200
+    RestlessExitVolume: 16819000
+    FrenzyEnterVolume: 16870600
+    FrenzyExitVolume: 16861000

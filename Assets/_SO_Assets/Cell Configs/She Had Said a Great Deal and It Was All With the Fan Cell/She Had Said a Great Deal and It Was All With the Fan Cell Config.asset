@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Said a Great Deal and It Was All With the Fan Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Said a Great Deal and It Was All With the Fan
+  Description: It was a hot evening and there was a ball, and nobody was allowed to say what they meant. And they had each got a fan. And there was a book. And if it was on your cheek it was yes, and if you had it shut it was no, and if it was open and it was going quite fast then you were hot. And there was a heron and she had got one out of satinwood, there were twenty-four sticks in it, and there was a ribbon and it went over and under. And there was an owl by the pillar. And he had been there since the soup. And she had put it on her left ear. And that was, we are being watched. And he had thought she had got an ear ache. And she had dropped it. And that was, I would like us to be friends. And he had picked it up, and he had said, I think you dropped this. And so she had opened it. She had opened it all the way, it had gone right round until the two ends met, and nobody had ever got that far, it was not in the book. And the music had stopped. And there was a page at the back and nobody had cut it. And he had looked it up, and it had taken him some time, he had not got his glasses. And he had gone red. And he had said, well, I had better get your coat. Fly in along a stick, over the ribbon and under it, right round, round the core, and look it up after.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 35eea8598ff5666019598d9b4c890716, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f7941f987decfb3196947681fe062317, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 20880200
+    RestlessExitVolume: 20877000
+    FrenzyEnterVolume: 20928600
+    FrenzyExitVolume: 20919000

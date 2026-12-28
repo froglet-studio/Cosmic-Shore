@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, The Sea Had Come to Stay and the Trees Had Been Polite to She Had Got All the Way Along and Then She Had Seen Us (2026-12-27, `claude/forest-cells-212`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{ghostforestwood,drownedforestwood,crownfirewood,frostflowerwood,langsatwood,climbingframewood,rootandbranchwood,zebrawoodwood,satinwoodwood,pothoswood,irokowood,balancebeamwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] The Sea Had Come to Stay and the Trees Had Been Polite: in over the water, between the white arms, round the core, and say boo.
+- [ ] The Tide Was Out and There Was a Wood There After All: in along the wet sand, between the stumps, round the core, and mind the time.
+- [ ] It Was in a Great Hurry and It Never Once Looked Down: in under the flames, from the one to the next, round the core, and take your clock.
+- [ ] It Was Out From Six to Nine and It Was Not Even a Flower: in along a ribbon, round the curl of it, round the core, and do not breathe on it.
+- [ ] There Were Five of Them and One of Them Was a Liar: in past the skin, down between two of them, round the core, and say that it was lovely.
+- [ ] He Was Not Stuck, He Had Said, He Was Having a Think: in at the top of the slide, down it, under the bars, round the core, and five at a time.
+- [ ] They Had Never Met and They Did Everything Together: in at the top, down the inside of a bough, round the core, out along a root, and hold on to something.
+- [ ] She Had Said It Was the Living Image of Her Cousin Pam: in over the rim, down a stripe, round the bottom, round the core, and up another one.
+- [ ] She Had Said a Great Deal and It Was All With the Fan: in along a stick, over the ribbon and under it, right round, round the core, and look it up after.
+- [ ] It Was Given to Her for the Windowsill in 1987: in from the pot, along the stem, twice round the house, round the core, and leave a gap for the hands.
+- [ ] You Did Not Go Past It After Dark Unless It Was Raining: in at the door, up the inside, round the core, out under the leaves, and take some yams.
+- [ ] She Had Got All the Way Along and Then She Had Seen Us: in along the beam, all the way round, over the mats, round the core, and do not look down.
+
 ## 🔴 Twelve forests, There Was Hardly Anything in It and It Was the Best One to He Had Sawn It Through and There It Was and He Sat Down (2026-12-27, `claude/forest-cells-211`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{roseapplewood,sapodillawood,bittersweetwood,dipterocarpwood,airpotatowood,cobnutwood,desirepathwood,lekwood,tamanduawood,woodwarblerwood,hophornbeamwood,greenheartwood}.py`.
