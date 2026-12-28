@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Has Rubbed Out the Hill, He Is Getting to It, We Said This in March, It Says Four Hours on the Tin, It Has Had Eleven, Not That One, the Other One** (2026-12-25), six cells:
+
+- **He Has Rubbed Out the Hill**: It did not work, so it is back to the drawing board. It is a big one. The river is still only a pencil line and there is a tree with a question mark by it. He has his sleeves rolled up. He is rubbing out the hill, and there were people on it.
+- **He Is Getting to It**: He will not come out and say it. He is beating about the bush. They all are, there is a queue, they have worn a path right round it with their sticks. The bush is about a mile high and it has had enough. It would like to know what it is.
+- **We Said This in March**: They keep saying it has got to come up from the grass roots. Well, this is them. It is dark, and there is a committee. They have a tea urn and a worm. They decided it in March and they sent it up, and nobody up there has opened the envelope.
+- **It Says Four Hours on the Tin**: He started at the door. It is a lovely red. He has done the whole floor and now he is in the corner, on one foot, with the brush, and it says four hours on the tin. The cat has been across it twice.
+- **It Has Had Eleven**: They always have one for the road. Nobody asked the road. It has had eleven. It was straight this morning. It has got its white lines all down one side now, and it has gone round the roundabout three times and told the bridge that it loves it.
+- **Not That One, the Other One**: That is a kettle of fish. That over there is a completely different kettle of fish. You can tell. These ones are going round to the left. Somebody has put the wrong lid on, and now nobody knows which is the one they were talking about.
+
 **It Is Heavier Than It Looks, There Is a Fair on Down There, He Has Found Some Interesting Clay, So Have You Come Far, You Must Be No Taller Than This, They Share a Fence** (2026-12-25), six cells:
 
 - **It Is Heavier Than It Looks**: Everybody turns over a new leaf on the first of January. It is one leaf, it is about the size of a county. They all get hold of the edge and somebody says three. Underneath it is exactly the same as the top, but it has got a slug on it.

@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Has Rubbed Out the Hill, He Is Getting to It, We Said This in March, It Says Four Hours on the Tin, It Has Had Eleven, Not That One, the Other One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Has Rubbed Out the Hill, He Is Getting to It, We Said This in March, It Says Four Hours on the Tin, It Has Had Eleven, Not That One, the Other One". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Has Rubbed Out the Hill**: Keep to the part that has been inked in, unless you like a gap.
+2. **He Is Getting to It**: Join the back, go round, and give it a tap.
+3. **We Said This in March**: Down among the roots to the table, and put your hand up.
+4. **It Says Four Hours on the Tin**: Go all the way round without touching the floor, it is still wet.
+5. **It Has Had Eleven**: Follow the road, it knows where it is going, it says.
+6. **Not That One, the Other One**: Round one kettle to the left, and round the other one to the right.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Heavier Than It Looks, There Is a Fair on Down There, He Has Found Some Interesting Clay, So Have You Come Far, You Must Be No Taller Than This, They Share a Fence (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Heavier Than It Looks, There Is a Fair on Down There, He Has Found Some Interesting Clay, So Have You Come Far, You Must Be No Taller Than This, They Share a Fence". Never run in Unity. Toy Box, Cell Selector.
