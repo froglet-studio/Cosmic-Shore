@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nothing Is Wrong with It and It Gets a Lift Every Day Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nothing Is Wrong with It and It Gets a Lift Every Day
+  Description: A goat sat up in a wheelbarrow with its front feet on the end, being pushed home up the lane, and the core's in the barrow with it. It had a bad foot in March. And he pushed it, there and back, for a week. And the foot's got better. And on the Monday he's opened the gate, and it's stood there. And it's looked at the barrow. And he's said, no. And it's held its foot up. It was the other foot. And that was four years since. He's seventy-nine. And it's got a cushion now. And it eats the hedge as they go along, on both sides, he's got a very good hedge. And people come out to look. And he had his chest, in the winter, and he had to stop half way. And it's got out. And it's got hold of the handle, in its teeth, and it's looked at him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 23a26cef98856f91ff404097ce470b31, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 31f72decff72db32c5d41ae98a61902a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 103505200
+    RestlessExitVolume: 103502000
+    FrenzyEnterVolume: 103553600
+    FrenzyExitVolume: 103544000
