@@ -44475,3 +44475,24 @@ comes within 30 u. The vessel pins an AI at full throttle (`RhinoVesselTransform
    speed? (The gore asks the striker to be strictly faster, `VesselCombatHitByGore.asset` `requireFasterThanVictim`.)
 4. Intensity 1 (Charge 0): a gore scores there. That is the rule as built since the rework (no speed floor); confirm
    it is what the game's owner wants, then the old text in BULLRUSH.md "The loop" can be rewritten.
+
+## 🔴 Rhino: an AI can set the throttle; Bullrush's hunters do (2026-12-28, `claude/ai-bullrush-hunter-1228`, NOT RUN IN EDITOR)
+
+`RhinoVesselTransformer.UpdateThrottle`: an AI seat that writes a throttle above 0 on `InputStatus.Throttle` flies it;
+one that writes none, and a person's hull on autopilot, fly full throttle as before. `JackstrawHunter` writes it only
+when `JackstrawSettingsSO.aiGovernsThrottle` is on (`BullrushSettings.asset` only). Checked headless only: the reference
+compile, and the Amoebius judge (Headlong I2 seed 1 the same before and after; Jackstraw Legendary I2 and I4, seeds
+1-3, inside the unchanged build's own repeat spread). Numbers: `BULLRUSH.md`.
+
+**In the editor.**
+1. The project compiles; `RhinoThrottleTests` and `JackstrawTests` pass (two new tests in each).
+2. Fly a Rhino yourself (pad, mouse wheel, phone bar): the throttle, top speed, climb and bleed feel as before.
+3. Hand your Rhino to the autopilot in a mode other than Bullrush: it still goes to full throttle.
+4. Headlong, Windrow, Landslide with AI Rhinos: they still fly flat out (nothing sets their throttle).
+5. Arcade > Bullrush, Rhino, intensity 2, against three Legendary AIs: the AIs slow to turn (about 280 u/s), open up
+   on a charge, stay near the heap, and gores land all match. Is the match a fair length, or over too soon? The
+   headless matches ended in 88 and 108 s in the prototype; a person has to judge that.
+6. Bullrush as a client in a party (host plus one): an AI Rhino's speed and trail look the same on both machines.
+7. AI Diagnose panel (F2) in Bullrush: take over an AI Rhino (You) and hand it back (AI); it flies on, and your own
+   hull's throttle is yours again.
+8. Jackstraw (Thresher) and Riposte (Swordfish) against AIs: unchanged.

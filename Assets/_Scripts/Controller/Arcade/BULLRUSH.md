@@ -10,19 +10,18 @@ Rhino's Charge game, the roster's "joust on Ramp Spool's top speed".
 
 ## The loop, in the Rhino's own terms
 
-The Rhino's Charge ability is the **Gore** (`RhinoGoreBySkimmerEffectSO`, `RHINO_PLOUGH.md` § the 2026-11-12 rework).
-Ramming a rival vessel is a scored Strike (`VesselCombatHitByGore`: `hitClass: 5`, `requireFasterThanVictim: 1`,
-once per 1.4 s per victim) that knocks the victim's petals loose, and it lands only:
+The Rhino's Charge ability is the **Gore** (`RhinoGoreBySkimmerEffectSO`; since the 2026-12-15 rework the horn gore
+of `RHINO_REWORK.md` section 4). Ramming a rival vessel is a scored Strike (`VesselCombatHitByGore`: `hitClass: 5`,
+`requireFasterThanVictim: 1`, once per 1.4 s per victim) that knocks the victim's petals loose, and it lands only:
 
-- while the Rhino is **faster than its victim** (so it is a ram the Rhino drives, from behind or head-on at speed,
-  never a rival backing into it), and
-- while the Rhino is **above the gore speed** (`RhinoGoreSpeed`): 150 u/s at Charge 0, three times the 50 u/s cruise,
-  down to 50 u/s at Charge 10.
+- while the Rhino is **faster than its victim** (strictly: two hulls at the same speed do not gore each other), and
+- **at the horn**: the rival is ahead of the hull and within 20 u (`hornReach`) of the horn tip.
 
-So a gore at low Charge needs the **Ramp Spool** (Time): the ramp only winds up on a straight line at full throttle,
-and turning bleeds it. Charge is how short the wind-up can be. That is the joust: find a rival, get a straight run at
-them, arrive faster than they are flying. Each gore is **one point**; the first **domain** to the target (5) wins
-(golf-timed, like Jackstraw).
+There is no gore speed any more (`RhinoGoreSpeed` is retired; until 2026-12-15 a gore needed 150 u/s at Charge 0 down
+to 50 u/s at Charge 10, wound up on the Ramp Spool), so a gore scores at Charge 0. The Rhino's speed is a set-and-hold
+throttle now, up to 1400 u/s, and Charge scales the Energize wave. The joust is what is left of the rule: get the horn
+onto a rival while flying faster than they are. Each gore is **one point**; the first **domain** to the target (5)
+wins (golf-timed, like Jackstraw).
 
 > The roster row said "the plough never touches a hull". That was written before #1927 landed the Gore; the Gore IS a
 > speed joust on rival hulls, so this game scores it directly. No platform joust effect was added to the Rhino.
@@ -48,10 +47,14 @@ obvious next step if play shows the heap does not ask the joust's question.
 
 ## The AI
 
-`JackstrawHunter`, steering only (the hull's own `RampBoostAIPolicySO` presses the ramp on straights), keyed on each
-seat's AI difficulty, never the intensity. The Rhino's numbers: a longer hunt range (it needs the run-up), less lead
-(it rams from behind rather than swinging ahead) and a longer overshoot (a gore is a ram through the rival). Silenced
-hunters refuel at the clearings' crystals. Nothing presses the plough steer (it has no AI policy yet).
+`JackstrawHunter`, keyed on each seat's AI difficulty, never the intensity. It steers, and in Bullrush it also sets
+the Rhino's throttle (`aiGovernsThrottle`, on in `BullrushSettings.asset` only; the Thresher's Jackstraw and the
+Swordfish's Riposte never write it): `aiTurnThrottle` (0.2, about 280 u/s) while it turns, runs out, refuels or has
+no rival, and `aiChargeThrottle` (1.0) once the nose is within `aiChargeAlignDegrees` (15) of its run point on a
+charge, so it arrives faster than a prey that is turning. The throttle is one setting for every AI level: difficulty
+edits what the hunter believes (the ladders), never its throttle. The Rhino's other numbers: a longer hunt range, less
+lead (it rams from behind rather than swinging ahead) and a longer overshoot (a gore is a ram through the rival).
+Silenced hunters refuel at the clearings' crystals. Nothing presses Rush.
 
 ## Why the AI stops goring (2026-12-28, diagnosis): the hull is pinned at 1400 u/s, and the hunter cannot slow it
 
