@@ -1203,6 +1203,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **A cutaway head inside its own outline** (skull, tongue, bill in a hole) is sure 4 to 5 at the first showing.
 * **Two animals meeting mirror each other**: draw one, multiply x by the side, and join them with a burst of short lines.
 * **The crystal eats what passes behind it.** Work out where it sits along a slope before putting a head there.
+* **Drops in a row are a field line.** Loose water is scattered, each drop with its own small tail pointing back, never strung along a curve.
+* **When both judges read the story but another animal, take their animal** if it is just as true: a frozen frog became a jumping mouse, which also sleeps half the year.
+* **A snail is a solid disc of upright strips with a coil laid on its near side.** An open coil in the air is a flower or a gear.
+* **Blades that all stream one way are a kelp in a current;** blades on both sides, crossing, are a muddle.
+* **Two birds on one trunk are told apart by bill and tail alone**: curved and long, straight and short.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
