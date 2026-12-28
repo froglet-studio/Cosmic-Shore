@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 NosesOnStalks, SevenBonesOrTwentyFive, BornSwimming, HouseWithASnorkel, ChewsItTwice, CarriesItsBallast (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NosesOnStalks**: moth, butterfly, cockchafer, cricket?
+2. **SevenBonesOrTwentyFive**: is the second one a swan?
+3. **BornSwimming**: unborn pups, or fish it has eaten?
+4. **HouseWithASnorkel**: a clam in the sand, or a face?
+5. **ChewsItTwice**: lobster with teeth in its stomach?
+6. **CarriesItsBallast**: stones or eggs in the stomach?
+
 ## 🔴 ThreeHeartsNineMinds, RunsOnSeaWater, KitchenWithTheWindowOpen, MostlyBreath, PushesWithItsHat, PackedForTheTrip (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

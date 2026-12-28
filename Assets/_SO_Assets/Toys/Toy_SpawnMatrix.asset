@@ -32509,6 +32509,90 @@ MonoBehaviour:
     - shelf: RunsOnSeaWaterFlora
       config: RunsOnSeaWater Flora Time
       id: 2b370f613e5debc5b896802b49fcec8c
+  - Name: HouseWithASnorkel
+    configs:
+    - shelf: HouseWithASnorkelFlora
+      config: HouseWithASnorkel Flora Charge
+      id: 76d2a6db3ca9105eb58b30ad1793f4fb
+    - shelf: HouseWithASnorkelFlora
+      config: HouseWithASnorkel Flora Mass
+      id: 00e36595c1cc244d60bf24b5c2cdb83c
+    - shelf: HouseWithASnorkelFlora
+      config: HouseWithASnorkel Flora Space
+      id: d130b47899999d53783f65bfcf788773
+    - shelf: HouseWithASnorkelFlora
+      config: HouseWithASnorkel Flora Time
+      id: d8278363e83546708cb18609f46f317a
+  - Name: CarriesItsBallast
+    configs:
+    - shelf: CarriesItsBallastFlora
+      config: CarriesItsBallast Flora Charge
+      id: f62a44fe3833b2ec6de4943b3230a46a
+    - shelf: CarriesItsBallastFlora
+      config: CarriesItsBallast Flora Mass
+      id: b8e70a8c3f22141f8accb216d4dd488a
+    - shelf: CarriesItsBallastFlora
+      config: CarriesItsBallast Flora Space
+      id: 6f28d4ed2098663dc3e5b1a406a0f943
+    - shelf: CarriesItsBallastFlora
+      config: CarriesItsBallast Flora Time
+      id: a3733d7001af13f1930b13b4207e56c7
+  - Name: NosesOnStalks
+    configs:
+    - shelf: NosesOnStalksFlora
+      config: NosesOnStalks Flora Charge
+      id: f00822658b6afba3cf64ff7a2d4a388e
+    - shelf: NosesOnStalksFlora
+      config: NosesOnStalks Flora Mass
+      id: 1f7837938ae1a2259b2e717442f2666d
+    - shelf: NosesOnStalksFlora
+      config: NosesOnStalks Flora Space
+      id: 3fd4204ce06c10276ce050214425b094
+    - shelf: NosesOnStalksFlora
+      config: NosesOnStalks Flora Time
+      id: 599b61de0bf40158217559bb1667ac75
+  - Name: ChewsItTwice
+    configs:
+    - shelf: ChewsItTwiceFlora
+      config: ChewsItTwice Flora Charge
+      id: d4cad8ee5ef7177815eea693d7536bff
+    - shelf: ChewsItTwiceFlora
+      config: ChewsItTwice Flora Mass
+      id: b30d11ea1989e83910e90f1e1e637495
+    - shelf: ChewsItTwiceFlora
+      config: ChewsItTwice Flora Space
+      id: bf348f943ecc62ad2a391a726685f3c6
+    - shelf: ChewsItTwiceFlora
+      config: ChewsItTwice Flora Time
+      id: 7616f7d66ab6b85e6fc22dab961183d8
+  - Name: SevenBonesOrTwentyFive
+    configs:
+    - shelf: SevenBonesOrTwentyFiveFlora
+      config: SevenBonesOrTwentyFive Flora Charge
+      id: de3418fccf40f59a929c353be8d31ee9
+    - shelf: SevenBonesOrTwentyFiveFlora
+      config: SevenBonesOrTwentyFive Flora Mass
+      id: 53bdddc4ba87f11af7ce46144eda7c5a
+    - shelf: SevenBonesOrTwentyFiveFlora
+      config: SevenBonesOrTwentyFive Flora Space
+      id: 2f5ba24f78d16a8971abba63936d454a
+    - shelf: SevenBonesOrTwentyFiveFlora
+      config: SevenBonesOrTwentyFive Flora Time
+      id: 96814fe9f38fa06fc8a1f10470d8ad28
+  - Name: BornSwimming
+    configs:
+    - shelf: BornSwimmingFlora
+      config: BornSwimming Flora Charge
+      id: a3a943a6753a605a42351d2e390abc4e
+    - shelf: BornSwimmingFlora
+      config: BornSwimming Flora Mass
+      id: e5abcf99869ae08600cd167e082b6143
+    - shelf: BornSwimmingFlora
+      config: BornSwimming Flora Space
+      id: e8c3b23cf7bafc4fa5475a8755cfc34d
+    - shelf: BornSwimmingFlora
+      config: BornSwimming Flora Time
+      id: 3ee3c377fd5a1178d854159beaf1a6e2
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -37212,6 +37296,18 @@ MonoBehaviour:
     Description: "One small plant, one large lunch. Each element is its own plant."
   - Species: RunsOnSeaWater
     Description: "No blood. It filled up with sea and set off. Each element is its own plant."
+  - Species: HouseWithASnorkel
+    Description: "Water comes down one pipe and goes up the other. Each element is its own plant."
+  - Species: CarriesItsBallast
+    Description: "The stones are not a mistake. Each element is its own plant."
+  - Species: NosesOnStalks
+    Description: "None of the four has a nose. Each element is its own plant."
+  - Species: ChewsItTwice
+    Description: "Its teeth are in its stomach. Each element is its own plant."
+  - Species: SevenBonesOrTwentyFive
+    Description: "The tallest one has the fewest bones in it. Each element is its own plant."
+  - Species: BornSwimming
+    Description: "Not every fish lays eggs. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
