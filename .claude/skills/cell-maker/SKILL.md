@@ -72,7 +72,7 @@ A cell has a core, wall, motes and sky of its own (`PARTS`, `Docs/CELL_PARTS.md`
 
 ## 2. Write the world: `cells/<key>.py`
 
-It states `KEY` (the file's name), `NAME`, `DESCRIPTION` (one or two sentences a player reads: what to do there; no
+It states `KEY` (the file's name), `NAME` (58 characters at most; letters, digits and `_-'.,&!()` only, because it becomes a path on Windows and a word the Toy Box looks up: no question mark, no colon), `DESCRIPTION` (one or two sentences a player reads: what to do there; no
 colon), `ORIGIN` (section 3), `SEED`, `build(w)`, `SHOTS`, `FLORA`, `FAUNA`, `HIVES`, and `COLONIES` if giants live there (section 4). Copy `medusae.py`. The builder is `world.World`:
 `rod` (a line of prisms), `ring`, `plate`, `add`, `sow`; `lineup.surface` lays panes over any f(u, v).
 
