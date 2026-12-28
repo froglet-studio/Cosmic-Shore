@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: AMileDownFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 95f11f67db46dae2ee0575e32b0c5605, type: 2}
+  - {fileID: 11400000, guid: bde7897b1401177a51e788c69a2c277a, type: 2}
+  - {fileID: 11400000, guid: bf5ae89d3c742e6eed98814ae7643b6e, type: 2}
+  - {fileID: 11400000, guid: f6890f5e39695ecf3a04949f01aa75f7, type: 2}

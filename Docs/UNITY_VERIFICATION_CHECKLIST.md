@@ -5562,6 +5562,18 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 AMileDown, LunchForAMonth, WinterAhead, UntilSpring, FiftyOfHer, TwoMakeOne, TheNightShift (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **AMileDown**: do the flukes under the surface read as one tail?
+2. **LunchForAMonth**: does the empty hump read as a hump, not a saddle cloth?
+3. **WinterAhead**: are the two salmon read as food?
+4. **UntilSpring**: is the lump seen as part of the snake, not a hill?
+5. **FiftyOfHer**: does the stone read as held in the jaws?
+6. **TwoMakeOne**: is the heart between the necks seen with the crystal in it?
+7. **TheNightShift**: does the bat read as a bat from behind?
+
 ## 🔴 HangsOnTheWind, TwoAtATime, TheReefStays, SeaOnTheSummit, ABillionEach, NewsByFoot (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

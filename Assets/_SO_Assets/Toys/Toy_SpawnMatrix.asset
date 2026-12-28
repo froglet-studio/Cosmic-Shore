@@ -29037,6 +29037,104 @@ MonoBehaviour:
     - shelf: TwoAtATimeFlora
       config: TwoAtATime Flora Time
       id: 723788ebb35235ca1bd6f6a653aab4bb
+  - Name: FiftyOfHer
+    configs:
+    - shelf: FiftyOfHerFlora
+      config: FiftyOfHer Flora Charge
+      id: f700155ceaf9bcc91b9433d67e00cec2
+    - shelf: FiftyOfHerFlora
+      config: FiftyOfHer Flora Mass
+      id: 88108a4e0a0fe631d23996b802e70c0b
+    - shelf: FiftyOfHerFlora
+      config: FiftyOfHer Flora Space
+      id: 408ab83d60cda896c0a1adaab213d7ed
+    - shelf: FiftyOfHerFlora
+      config: FiftyOfHer Flora Time
+      id: 45278f663ed952834d42961c7ac12d61
+  - Name: TheNightShift
+    configs:
+    - shelf: TheNightShiftFlora
+      config: TheNightShift Flora Charge
+      id: 3879246fde0dce3d8487efc8a1f13e53
+    - shelf: TheNightShiftFlora
+      config: TheNightShift Flora Mass
+      id: 44179a746a287cf211fdaf66059b80b9
+    - shelf: TheNightShiftFlora
+      config: TheNightShift Flora Space
+      id: 87df7f36afb67afac8822833a8513573
+    - shelf: TheNightShiftFlora
+      config: TheNightShift Flora Time
+      id: 691eecb773e0ccb8557597b947ca09be
+  - Name: AMileDown
+    configs:
+    - shelf: AMileDownFlora
+      config: AMileDown Flora Charge
+      id: bf5ae89d3c742e6eed98814ae7643b6e
+    - shelf: AMileDownFlora
+      config: AMileDown Flora Mass
+      id: f6890f5e39695ecf3a04949f01aa75f7
+    - shelf: AMileDownFlora
+      config: AMileDown Flora Space
+      id: bde7897b1401177a51e788c69a2c277a
+    - shelf: AMileDownFlora
+      config: AMileDown Flora Time
+      id: 95f11f67db46dae2ee0575e32b0c5605
+  - Name: LunchForAMonth
+    configs:
+    - shelf: LunchForAMonthFlora
+      config: LunchForAMonth Flora Charge
+      id: 50e68ccb60c0c4b58a10fe8571dbeaba
+    - shelf: LunchForAMonthFlora
+      config: LunchForAMonth Flora Mass
+      id: 685d8f021be0a8acf5a0967fd126ec24
+    - shelf: LunchForAMonthFlora
+      config: LunchForAMonth Flora Space
+      id: a34b7e4ee02f01e75645ef07af8a6a49
+    - shelf: LunchForAMonthFlora
+      config: LunchForAMonth Flora Time
+      id: 11544dbff5fa187d731dfa98bc8010d1
+  - Name: WinterAhead
+    configs:
+    - shelf: WinterAheadFlora
+      config: WinterAhead Flora Charge
+      id: 1d96130bb3806bc9e61fe144db61de3f
+    - shelf: WinterAheadFlora
+      config: WinterAhead Flora Mass
+      id: c0b518a8227a44d3c965a718f2fc3f35
+    - shelf: WinterAheadFlora
+      config: WinterAhead Flora Space
+      id: 9aa7c711636f46604a84cd9befcd709e
+    - shelf: WinterAheadFlora
+      config: WinterAhead Flora Time
+      id: 04960fa63abed54611eaf41b49aca47d
+  - Name: UntilSpring
+    configs:
+    - shelf: UntilSpringFlora
+      config: UntilSpring Flora Charge
+      id: 00ec4fe0cb1884fc17736a31cc005cdc
+    - shelf: UntilSpringFlora
+      config: UntilSpring Flora Mass
+      id: 7c0b928d2a1ce1951d398a47393d51b6
+    - shelf: UntilSpringFlora
+      config: UntilSpring Flora Space
+      id: 723c6f369f6ce6ea8c907c7a4f8c354c
+    - shelf: UntilSpringFlora
+      config: UntilSpring Flora Time
+      id: 31943f4bd2a0ece4e3c7214c04e57bcb
+  - Name: TwoMakeOne
+    configs:
+    - shelf: TwoMakeOneFlora
+      config: TwoMakeOne Flora Charge
+      id: eac8c615ac0558a33b988a3ef085f4de
+    - shelf: TwoMakeOneFlora
+      config: TwoMakeOne Flora Mass
+      id: 38fb43828f3d6c2f45dd01735b9e7cdb
+    - shelf: TwoMakeOneFlora
+      config: TwoMakeOne Flora Space
+      id: 104d26bc40dfec6e8e85e79af800a6dc
+    - shelf: TwoMakeOneFlora
+      config: TwoMakeOne Flora Time
+      id: 0506c199457814b7ee0e3b29b44f7729
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -33244,6 +33342,20 @@ MonoBehaviour:
     Description: "There are fish near the top of the highest mountain. Nobody carried them up. Each element is its own plant."
   - Species: TwoAtATime
     Description: "The floor is far too hot to stand on, so it does not. Each element is its own plant."
+  - Species: FiftyOfHer
+    Description: "She weighs a fiftieth of that. She has not been told. Each element is its own plant."
+  - Species: TheNightShift
+    Description: "The bees have gone home. Somebody still has to do it. Each element is its own plant."
+  - Species: AMileDown
+    Description: "Supper is a mile down, and it has arms. Each element is its own plant."
+  - Species: LunchForAMonth
+    Description: "It is not water. It is lunch. Each element is its own plant."
+  - Species: WinterAhead
+    Description: "Getting fat was the plan. Each element is its own plant."
+  - Species: UntilSpring
+    Description: "That will do until spring. Each element is its own plant."
+  - Species: TwoMakeOne
+    Description: "Neither of them can see what they have drawn. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

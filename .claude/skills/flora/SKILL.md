@@ -1250,6 +1250,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Something small proves a story as big as a mountain**: shells on a peak were specks, one fish above and its bones below was named at once. Break the rock away round the bones, or one colour hides them.
 * **A heartbeat line says fast or slow without a word**: put the animal above its own line, and give both lines the same length.
 * **Two riddles that tell the same joke are the same plant**: a valley cut by ice was drawn a second time and only the riddle gave it away. Read the riddles as well as the names.
+* **The same animal fed and hungry, one over the other, needs no words**: a camel's hump, a bear in autumn and in spring, a python before and after a deer. Keep the size, the place and the ground the same and change one thing only.
+* **What an animal ate has to be drawn large**: a ring of falling leaves before a bear was read as fish, berries and bees; two salmon ended that.
+* **A load needs its grip**: a stone over an ant's head floated until it touched thick jaws. A hollow stone round the crystal gives the crystal room.
+* **The dark between two things can be the drawing**: two swans' necks make a heart, sure 5 at once.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

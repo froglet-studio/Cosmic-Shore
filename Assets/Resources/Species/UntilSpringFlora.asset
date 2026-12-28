@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: UntilSpringFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 00ec4fe0cb1884fc17736a31cc005cdc, type: 2}
+  - {fileID: 11400000, guid: 31943f4bd2a0ece4e3c7214c04e57bcb, type: 2}
+  - {fileID: 11400000, guid: 723c6f369f6ce6ea8c907c7a4f8c354c, type: 2}
+  - {fileID: 11400000, guid: 7c0b928d2a1ce1951d398a47393d51b6, type: 2}
