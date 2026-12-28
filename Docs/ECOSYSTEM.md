@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Has It Stopped, You Were Told to Bend Your Knees, We Were a Dozen, Not All on the One Leaf, It Went Quite Well, Considering, Mind Your Fingers** (2026-12-25), six cells:
+
+- **Has It Stopped**: A whole country stood up on its edge like a coin, with towns on both faces and people who hold on to the furniture when it rolls.
+- **You Were Told to Bend Your Knees**: A flock of islands coming down on parachutes, each with its houses, its trees and somebody looking over the side for a place to land.
+- **We Were a Dozen**: A country shaped like an egg box: a round valley for everybody, a village in the bottom of each, and nobody touching.
+- **Not All on the One Leaf**: A town on seventeen water lilies as big as fields, a house to each leaf. One has everybody on it and has gone down on that side; one has a flower that opens at six.
+- **It Went Quite Well, Considering**: A land that has been folded into a paper dart and thrown, with its fields, its church and everybody in it still on the wings.
+- **Mind Your Fingers**: A range of hills going in at one side of a great mangle and coming out flat on the other, with her on the handle.
+
 **It Has Got a Loop at the Back, Do Not Take One from the Bottom, Ring the Bell, We're Going Under, What Is That One Standing On, You've Got It, No, I've Got It, It Is Only the One Peg** (2026-12-25), six cells:
 
 - **It Has Got a Loop at the Back**: A wet mountain hung up by its loop on a hook, swinging a bit and dripping, with a river scarf and an umbrella on the pegs beside it.

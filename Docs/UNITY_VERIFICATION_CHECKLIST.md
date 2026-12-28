@@ -8775,6 +8775,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Has It Stopped, You Were Told to Bend Your Knees, We Were a Dozen, Not All on the One Leaf, It Went Quite Well, Considering, Mind Your Fingers (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Has It Stopped, You Were Told to Bend Your Knees, We Were a Dozen, Not All on the One Leaf, It Went Quite Well, Considering, Mind Your Fingers". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Has It Stopped**: Down one face, round the edge, and up the other
+2. **You Were Told to Bend Your Knees**: Between the ropes, under an island, and up through the ring of them
+3. **We Were a Dozen**: Down into one cup and over the rim into the next
+4. **Not All on the One Leaf**: Under the leaves between the stalks, then up past the flower
+5. **It Went Quite Well, Considering**: Along the fold from the tail to the nose
+6. **Mind Your Fingers**: In with the hills, between the rollers, and out over the flat
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Got a Loop at the Back, Do Not Take One from the Bottom, Ring the Bell, We're Going Under, What Is That One Standing On, You've Got It, No, I've Got It, It Is Only the One Peg (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Got a Loop at the Back, Do Not Take One from the Bottom, Ring the Bell, We're Going Under, What Is That One Standing On, You've Got It, No, I've Got It, It Is Only the One Peg". Never run in Unity. Toy Box, Cell Selector.
