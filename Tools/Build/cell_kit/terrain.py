@@ -3,8 +3,9 @@
     GROUND = terrain.Ground("dunes", "cactus", "tent", SEED, UP, (A, B, C))
     GROUND.rise(d)              how high the ground is along d
     GROUND.paint(d, i, h)       (part, team, sow, sink) for a course-laid ground
-    GROUND.thing(w, d, t, k)    the k-th thing at d, facing t
-    GROUND.home(w, p, d, t, k)  the k-th home, its foot at p
+    GROUND.thing(w, d, t, k)    a thing at d, facing t. All of a cell's things wear one colour, and
+                                its homes another: the teams in turn read as confetti from afar
+    GROUND.home(w, p, d, t, k)  a home, its foot at p
     GROUND.scatter(w, clear_of) things over all the rest of the ground
 
 Written on 2026-12-28, when 414 cells turned out to stand on one and the same ground, with one kind of tree and one kind of house: only what
@@ -164,9 +165,9 @@ class Ground:
         return 0.7 - 1.5 * v, int(j + 1.1 * bow) % 3
 
     # ── things ──
-    def thing(self, w, d, t, k):
+    def thing(self, w, d, t, _k=0):
         t = W.unit(t - d * (t @ d))
-        self.grow(w, d * self.rise(d), d, t, np.cross(d, t), self.teams[k % 3], self.teams[(k + 1) % 3])
+        self.grow(w, d * self.rise(d), d, t, np.cross(d, t), self.teams[1], self.teams[2])
 
     def scatter(self, w, clear_of, n=90):
         """And what grows here, evenly over the rest of the ground, wherever it is out of a camera's way."""
@@ -306,9 +307,9 @@ class Ground:
         w.plate(c + u * 112, u, t, (22, 9, 22), a)
 
     # ── homes ──
-    def home(self, w, p, d, t, k):
+    def home(self, w, p, d, t, _k=0):
         t = W.unit(t - d * (t @ d))
-        self.build(w, p, d, t, np.cross(d, t), self.teams[(k + 1) % 3], self.teams[(k + 2) % 3])
+        self.build(w, p, d, t, np.cross(d, t), self.teams[2], self.teams[0])
 
     def walls(self, w, c, u, t, s, hue, wide, deep, tall, foot=0.0):
         w.part = "house"
