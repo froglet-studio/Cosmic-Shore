@@ -26405,6 +26405,48 @@ MonoBehaviour:
     - shelf: RunsOnWaterFlora
       config: RunsOnWater Flora Time
       id: 68bccf9f5411dc563ad5d568bf055d08
+  - Name: OutOfTheSea
+    configs:
+    - shelf: OutOfTheSeaFlora
+      config: OutOfTheSea Flora Charge
+      id: 1ee55128cc55650fba874e09f5d1c16d
+    - shelf: OutOfTheSeaFlora
+      config: OutOfTheSea Flora Mass
+      id: d0508e7c3439d3d0208b7f78195a08c5
+    - shelf: OutOfTheSeaFlora
+      config: OutOfTheSea Flora Space
+      id: b19252944e7fa5d7d1f78a19c0ac3a1d
+    - shelf: OutOfTheSeaFlora
+      config: OutOfTheSea Flora Time
+      id: c33cbfb1a9c76436a7254fa66a207bb6
+  - Name: ALongWayDown
+    configs:
+    - shelf: ALongWayDownFlora
+      config: ALongWayDown Flora Charge
+      id: 2aa4f5c65ab6710c452a438a84bfa459
+    - shelf: ALongWayDownFlora
+      config: ALongWayDown Flora Mass
+      id: 51ee2b4a3592ebb17fb97e00b01176c2
+    - shelf: ALongWayDownFlora
+      config: ALongWayDown Flora Space
+      id: 742bf3cbefc14dc3f0c1368040e9a122
+    - shelf: ALongWayDownFlora
+      config: ALongWayDown Flora Time
+      id: 575b021841308185b17f97f4f09c03c9
+  - Name: StoodSoStill
+    configs:
+    - shelf: StoodSoStillFlora
+      config: StoodSoStill Flora Charge
+      id: 1e77803390dc3a0d9bd7b3a8d238845d
+    - shelf: StoodSoStillFlora
+      config: StoodSoStill Flora Mass
+      id: a3de728f62e26f81f1c464197398d9b0
+    - shelf: StoodSoStillFlora
+      config: StoodSoStill Flora Space
+      id: b14d2cc800846675eec821b6c2886e22
+    - shelf: StoodSoStillFlora
+      config: StoodSoStill Flora Time
+      id: 440e927b62df081e1eec1d5d5ac3b80a
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -30236,6 +30278,12 @@ MonoBehaviour:
     Description: "The worst part of moving is the part in between. Each element is its own plant."
   - Species: RunsOnWater
     Description: "First it has to run at it as if it meant it. Each element is its own plant."
+  - Species: OutOfTheSea
+    Description: "It cannot fly, except for this. Each element is its own plant."
+  - Species: ALongWayDown
+    Description: "It has the longest neck there is, and the ground is still too far. Each element is its own plant."
+  - Species: StoodSoStill
+    Description: "Everybody thought it was a stick. That was the plan. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

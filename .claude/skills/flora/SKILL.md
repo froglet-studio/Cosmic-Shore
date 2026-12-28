@@ -1105,6 +1105,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **In a sequence every picture must hold alone.** The first and quietest one (a bird at rest, a shut shell) is always the one judges cannot read: give it the most care, not the least.
 * **A coil of snake is stacked bands of one thickness**; rings that shrink as they rise read as a beehive or a pot.
 * **Two rows of large pictures beat one row of small ones** once each has legs, claws or feelers.
+* **The same animal keeps the same measures in every picture.** A giraffe whose neck is shorter in the second picture is read as a younger giraffe.
+* **A flipper or a wing on the near side vanishes against the body**: stand it off to one side, where there is sky behind it.
+* **Water needs rings.** A flat strip is ground until something makes a ring in it.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
