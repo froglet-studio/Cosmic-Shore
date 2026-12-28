@@ -1365,6 +1365,8 @@ Each of these was wrong in the first picture and right after the change named.
 * Outline ears (thin loops, no filling) on a skeleton tell hare from kangaroo; a skeleton has none, but nobody minded.
 * A gibbon drawn as bones is a person: leave the apes out of the hall of bones.
 * A tall figure on one leg needs its crystal in the open in front of it; inside the small body it cuts the only connection.
+* An animal known for its hands or its armour (mole, ankylosaur) is best drawn as bones from above, both sides spread.
+* The crystal needs about 14 units of open space inside a skeleton: a break in the backbone is noticed but costs no recognition.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
