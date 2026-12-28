@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Somebody Else Who Wants to Get in There Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Somebody Else Who Wants to Get in There
+  Description: A giraffe in a shower, with its neck bent round under the ceiling, and the core's the soap. It's got the curtain on its horns. It's doing its neck. You start at the top, and you've got to come back for the bit underneath, and by the time you've got down to the shoulders the top's dry. And there's a man outside the door with a towel round him and a toothbrush. He's knocked twice. He's got a meeting. And it's singing. It isn't one that he knows. It's only got the one note but it does go on for a long time. And it's stopped, and the water's stopped. And the door's come open, and all of the steam's come out, and it's ducked down under the frame. And it's looked at him, and it's said there's a bit of soap left. It's as thin as a leaf, that soap.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c3fcb961eb2d6e5946e35578dca2f60d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fe5fb268932936cb8f9d1fee2077b0ad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 75760200
+    RestlessExitVolume: 75757000
+    FrenzyEnterVolume: 75808600
+    FrenzyExitVolume: 75799000
