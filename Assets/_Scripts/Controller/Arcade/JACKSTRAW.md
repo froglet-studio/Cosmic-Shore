@@ -284,6 +284,8 @@ Legendary, 300 s matches (or to the target), one match a rung, strikes a seat a 
 | walk: aiLeadSeconds 1.6 | 3 | 1.69 | 6.96 | 2.71 | 1.74 | 3.28 | 4.120 | 2.40 | 4 of 4 |  |
 | **walk: aiLeadSeconds 1.6, 3 seeds** | | | | | | 2.55 | **3.093** | | | swing 2.084 |
 | walk: aiLeadSeconds 2.0 | 1 | 1.03 | 2.69 | 4.63 | 1.56 | 2.48 | 2.995 | 1.65 | 4 of 4 |  |
+| walk: aiLeadSeconds 2.0 | 2 | 1.25 | 5.59 | 1.68 | 5.13 | 3.41 | 4.039 | 1.64 | 4 of 4 |  |
+| **walk: aiLeadSeconds 2.0, 2 seeds** | | | | | | 2.95 | **3.517** | | | swing 1.044 |
 | walk: aiLeadSeconds 1.2 + aiRunOutDistance 300 | 1 | 0.85 | 8.64 | 3.91 | 1.51 | 3.73 | 4.152 | 2.94 | 4 of 4 |  |
 | walk: aiLeadSeconds 1.2 + aiRunOutArrive 120 | 1 | 1.35 | 1.23 | 2.62 | 1.64 | 1.71 | 2.326 | 0.91 | 4 of 4 |  |
 <!-- jackstraw-campaign:end -->
