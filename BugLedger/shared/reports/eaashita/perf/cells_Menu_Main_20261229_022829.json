@@ -1,0 +1,129 @@
+{
+    "scene": "Menu_Main",
+    "timestamp": "2026-12-29 02:28:29",
+    "label": "",
+    "secondsSinceSceneLoad": 256.70770263671877,
+    "floraObjectsInScene": 25,
+    "faunaObjectsInScene": 32,
+    "cells": [
+        {
+            "id": 0,
+            "gameObject": "Cell",
+            "config": "Full Sail Cell Config",
+            "spawnProfile": "Full Sail Cell Spawn Profile",
+            "configChoice": "EnvironmentFree",
+            "isSatellite": false,
+            "satelliteEcologyEnabled": false,
+            "postInitialized": true,
+            "postInitDeferred": false,
+            "activeSpawner": "RandomLifeSpawner",
+            "phase": "Calm",
+            "liveVolume": 22622008.0,
+            "liveEnvironmentVolume": 22620774.0,
+            "livePrismCount": 19005,
+            "floraPlantingEnabled": true,
+            "faunaSpawningEnabled": true,
+            "diagnosticHold": false,
+            "restlessEnterVolume": 23971200.0,
+            "frenzyEnterVolume": 24020600.0,
+            "frenzyExitVolume": 20417510.0,
+            "frenzyEnterCount": 3002575,
+            "frenzyExitCount": 2552188,
+            "membraneRadius": 1200.0,
+            "expectedNucleusRadius": 391.9110107421875,
+            "nucleusIsControlZone": true,
+            "faunaReleaseTier": 2147483647,
+            "controllingDomain": "Ruby",
+            "floraPopulationScale": 1.0,
+            "floraPrismScale": 1.0,
+            "faunaPopulationScale": 1.0,
+            "floraLiveTotal": 25,
+            "faunaLiveTotal": 32,
+            "flora": [
+                {
+                    "config": "Full Sail Cattail Space Flora Config Data",
+                    "prefab": "CattailFlora",
+                    "live": 9,
+                    "initialBatch": 6,
+                    "seedFloor": 3,
+                    "cap": 9,
+                    "atCap": true,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Full Sail Marram Time Flora Config Data",
+                    "prefab": "MarramFlora",
+                    "live": 6,
+                    "initialBatch": 4,
+                    "seedFloor": 2,
+                    "cap": 6,
+                    "atCap": true,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Full Sail StarMoss Space Flora Config Data",
+                    "prefab": "StarMossFlora",
+                    "live": 6,
+                    "initialBatch": 4,
+                    "seedFloor": 2,
+                    "cap": 6,
+                    "atCap": true,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Full Sail Radiolarian Space Flora Config Data",
+                    "prefab": "RadiolarianFlora",
+                    "live": 4,
+                    "initialBatch": 4,
+                    "seedFloor": 2,
+                    "cap": 6,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                }
+            ],
+            "fauna": [
+                {
+                    "config": "Albatross Fauna Space",
+                    "prefab": "AlbatrossSpace",
+                    "live": 8,
+                    "initialBatch": 4,
+                    "cap": 8,
+                    "atCap": true,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Tern Fauna Time",
+                    "prefab": "Tern",
+                    "live": 8,
+                    "initialBatch": 4,
+                    "cap": 8,
+                    "atCap": true,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Flyingfish Fauna Charge",
+                    "prefab": "FlyingfishCharge",
+                    "live": 8,
+                    "initialBatch": 4,
+                    "cap": 8,
+                    "atCap": true,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Marlin Fauna Mass",
+                    "prefab": "MarlinMass",
+                    "live": 8,
+                    "initialBatch": 4,
+                    "cap": 8,
+                    "atCap": true,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                }
+            ]
+        }
+    ],
+    "notes": []
+}
