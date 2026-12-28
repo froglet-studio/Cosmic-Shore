@@ -18401,6 +18401,21 @@ And ten more, from a dog on a lilo to a flamingo on its new leg:
 
 They ask for a swimming pool, a cowshed, a cable over a valley, a car park by the pyramids, a village fete, a wood in the rain, a road through a village, a mountain path, a gorilla house, and a zoo with a van outside.
 
+And ten more, from a cow licking a bald man's head to parakeets in the snow:
+
+- **She Is Trying to Get It to Lie Down**: a cow with her tongue over the top of the core, and the core's a bald man's head.
+- **She Had One Called Captain**: a very small horse leaning over the core to somebody in a care home.
+- **He Said Yes Before She Said What It Was**: a tarantula stood over the core on somebody's open hand.
+- **It Is Not Sure Whose Idea This Was**: a bear coming down on a trampoline, with the core underneath.
+- **It Has Left Him the Umbrella**: a crab as big as a dustbin, seen from above, round the core, with a golf club in its claws.
+- **It Was Only Going to Be for the One Night**: a ram sat at one end of a sofa with the core on its lap.
+- **They Come Out Every Day at About This Time**: a great white shark going round a cage, with the core and two men in it.
+- **It Has Asked for His Number**: a policeman with his arm round a swan, and the core in between.
+- **It Has Been in There Since Ten to Four**: a kangaroo sat in a bath with the core on its front.
+- **They Were Only Meant to Be in the Film**: green parakeets on a bough that goes round the core, in the snow.
+
+They ask for a field gate, the lounge of a care home, a room with a nervous person in it, a back garden, a golf course on an island, a farmhouse front room, cold green sea, a ring road at night, a bathroom, and a park in the snow.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

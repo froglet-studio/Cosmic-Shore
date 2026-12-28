@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 She Is Trying to Get It to Lie Down, She Had One Called Captain, He Said Yes Before She Said What It Was, It Is Not Sure Whose Idea This Was, It Has Left Him the Umbrella, It Was Only Going to Be for the One Night, They Come Out Every Day at About This Time, It Has Asked for His Number, It Has Been in There Since Ten to Four, They Were Only Meant to Be in the Film (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **She Is Trying to Get It to Lie Down**: does it read as a cow, and do you see that the core is a bald head?
+2. **She Had One Called Captain**: does it read as a small horse, and do you see who it has come to see?
+3. **He Said Yes Before She Said What It Was**: does it read as a spider, and do you see the hand?
+4. **It Is Not Sure Whose Idea This Was**: does it read as a bear, and do you see the trampoline?
+5. **It Has Left Him the Umbrella**: does it read as a crab, and do you see the golf club?
+6. **It Was Only Going to Be for the One Night**: does it read as a ram, and do you see the sofa?
+7. **They Come Out Every Day at About This Time**: does it read as a shark, and do you see the men in the cage?
+8. **It Has Asked for His Number**: do you see the policeman and the swan apart?
+9. **It Has Been in There Since Ten to Four**: does it read as a kangaroo, and do you see the bath?
+10. **They Were Only Meant to Be in the Film**: do they read as parakeets, and do you see the snow?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 He Had Only Gone In for the Ice, She Has Asked If They Do It in a King, They Do Not Like to Start It Up Again, He Had Said Go On, Do Something, It Is Not the Costume, It Is the People Following, There Is Room Under Here If You Do Not Mind the Elbow, It Lives Over There and That Is All There Is to It, They Did Say Free Delivery, He Did It First and She Did It Back, It Still Only Uses the One (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
