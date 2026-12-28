@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Was a Bath, It Is in a Fit at the Moment, That Must Be What It Was For, There Is Nobody Else in the Bakery, It Is Mostly Uncle Derek, They Are Going Like Umbrellas** (2026-12-25), six cells:
+
+- **It Was a Bath**: Any port in a storm. There is a very bad storm, and there is a lady with the door open, and it is a bath. There are eleven boats in it. They have got a tug. She says does anybody want a towel. The biggest one is sat with the tap in its ear, and it says no no, this is lovely, this is ideal.
+- **It Is in a Fit at the Moment**: It goes in fits and starts. That is a start. It has gone eleven feet. And that is a fit, you want to stand back when it has one of those, it goes up at the back. They have all got their tea in their laps. It says on the board fits at ten past and starts at quarter to.
+- **That Must Be What It Was For**: He has put a bit by for a rainy day. It is in the shed. It is raining. So he has gone and got it, and they have all come out to see what it is, and it is a sunny one. It is folded up, it is a good one, it is from nineteen fifty nine. He has got one corner of it over the road already.
+- **There Is Nobody Else in the Bakery**: He has got a finger in every pie. There are two hundred, on racks, right up to the ceiling. He has had to lie down. He has got his toes in the custards. The baker has come in and put the light on, and he says before you say anything, these are very good.
+- **It Is Mostly Uncle Derek**: They are skating on thin ice. It has gone a bit see through. You can look down and see everything that they are not to mention, it is all under there, going past, it is mostly Uncle Derek. They have got ever such fixed smiles on. She says so how is work, and it has made a noise.
+- **They Are Going Like Umbrellas**: They are going like hot cakes. It is umbrellas. There is a queue right round the hill. And next door there is a man who sells hot cakes, and he has got forty left. He has got his chin on his hand. A lady stops, and he sits up, and she says do you know where they are doing the umbrellas.
+
 **Mind the Lights, They Put It by the Shed, It Is a Very Nice Foot, That One Is Not One of Mine, It Is a Drop, He Has Only Got a Small Rake** (2026-12-25), six cells:
 
 - **Mind the Lights**: It is a tall order. He did read it back. It is soup and then it is another soup and then it is a chicken on the chicken. It goes up through the chandelier. He has got it on one hand. He is going very slowly and he is smiling, and it is table nine, and somebody has asked if it comes with peas.

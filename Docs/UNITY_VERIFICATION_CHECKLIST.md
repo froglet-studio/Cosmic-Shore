@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Was a Bath, It Is in a Fit at the Moment, That Must Be What It Was For, There Is Nobody Else in the Bakery, It Is Mostly Uncle Derek, They Are Going Like Umbrellas (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was a Bath, It Is in a Fit at the Moment, That Must Be What It Was For, There Is Nobody Else in the Bakery, It Is Mostly Uncle Derek, They Are Going Like Umbrellas". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was a Bath**: In over the waves, round the taps, and down between the boats without splashing anybody
+2. **It Is in a Fit at the Moment**: Go along the roofs from the engine, over the top of the fit, and mind the sandwiches
+3. **That Must Be What It Was For**: Out of the rain, under the edge, and right along the creases to the sun
+4. **There Is Nobody Else in the Bakery**: Along the racks, over a finger, under a finger, and back past the hands
+5. **It Is Mostly Uncle Derek**: Under the ice past Uncle Derek, then up through the crack and between the skaters
+6. **They Are Going Like Umbrellas**: Down the queue, under the big umbrella, and once round the hot cakes to cheer him up
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Mind the Lights, They Put It by the Shed, It Is a Very Nice Foot, That One Is Not One of Mine, It Is a Drop, He Has Only Got a Small Rake (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Mind the Lights, They Put It by the Shed, It Is a Very Nice Foot, That One Is Not One of Mine, It Is a Drop, He Has Only Got a Small Rake". Never run in Unity. Toy Box, Cell Selector.
