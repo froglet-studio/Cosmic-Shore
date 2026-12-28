@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Thought about the Crane Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Thought about the Crane
+  Description: The core is the hook. It is a very tall building, it is the tallest round here, and they finished it on Friday. They built it all the way up and they put the roof on. And the man said, how do I get out. They built it round him. It will not go down in the lift and it will not go out at the door. There is a bit of it out of the window on level nine, and there are pigeons. So they have put a carpet down and a rope round it, and it is a feature. He has still got to come in at eight. He has got a fridge up there, and a fern. He lifts things for people. He did the post this morning, and he has moved Mr Trent to accounts, and he had not asked to go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f873cf13e83f2779f5e91ddc442c62c, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7b24bebbb2bb70b10d9d9379108d1c8a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1073496a87cffe14c979febdb504273f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 392804200
+    RestlessExitVolume: 392801000
+    FrenzyEnterVolume: 392858600
+    FrenzyExitVolume: 392849000
