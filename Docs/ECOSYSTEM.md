@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**You Can See Them Sticking Out, You'll Never Notice Once the Boats Are Back, It Said It Would Be All Right in the Shade, You Come to Me, Oh, I'm Fine, How Are You, It Will Not Drink It Now** (2026-12-25), six cells:
+
+- **You Can See Them Sticking Out**: It's got into the sea, and it's got its feet out at the other end. They're bed socks. There's a man in a rowing boat with a hot water bottle, and he's not sure which end to put it.
+- **You'll Never Notice Once the Boats Are Back**: They've hung it. It's lovely, it matches at the join. Then there's a bubble, out by the lighthouse, and he's after it with a brush, and it's gone round the headland.
+- **It Said It Would Be All Right in the Shade**: It's gone red all down one side. It would not put anything on. There's a lot of clouds now, with calamine, dabbing, and it says ooh every time.
+- **You Come to Me**: You take that end. No, that end. You come to me, and then you go back. It's got to be put away damp, and there's a bit of green caught on the hedge.
+- **Oh, I'm Fine, How Are You**: It's ever so nice. It says it's fine. It's got a paper hat on. And if you go round the back and down a bit, it goes on, and on, and it's all down there.
+- **It Will Not Drink It Now**: It's gone cold. It's got a skin on. It won't have it. There's a heron been told to lift it off with a spoon, all in one piece.
+
 **Just Jump in, It's Lovely Once You're In, Nobody Move, This One Is Only Going as Far as Leeds, They Are on Its Head, It Carries On, on the Back, Leave the Door, It Has Only Just Got In** (2026-12-25), six cells:
 
 - **Just Jump in, It's Lovely Once You're In**: It's got its toes over. It's been there four million years. There's a bit of it gone in already and that says it's lovely, and it isn't.

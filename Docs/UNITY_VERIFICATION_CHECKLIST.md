@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 You Can See Them Sticking Out, You'll Never Notice Once the Boats Are Back, It Said It Would Be All Right in the Shade, You Come to Me, Oh, I'm Fine, How Are You, It Will Not Drink It Now (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Can See Them Sticking Out, You'll Never Notice Once the Boats Are Back, It Said It Would Be All Right in the Shade, You Come to Me, Oh, I'm Fine, How Are You, It Will Not Drink It Now". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Can See Them Sticking Out**: Down the bed from the head to the toes, with the bottle
+2. **You'll Never Notice Once the Boats Are Back**: Round with the brush, under the loose strip, and mind the paste
+3. **It Said It Would Be All Right in the Shade**: Cloud to cloud with the calamine, and don't touch the sides
+4. **You Come to Me**: Under the fold, over his arm, and round by the pile
+5. **Oh, I'm Fine, How Are You**: Say hello, then in at the crack, and all the way round
+6. **It Will Not Drink It Now**: Up the spoon, and in underneath where it's still nice
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Just Jump in, It's Lovely Once You're In, Nobody Move, This One Is Only Going as Far as Leeds, They Are on Its Head, It Carries On, on the Back, Leave the Door, It Has Only Just Got In (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Just Jump in, It's Lovely Once You're In, Nobody Move, This One Is Only Going as Far as Leeds, They Are on Its Head, It Carries On, on the Back, Leave the Door, It Has Only Just Got In". Never run in Unity. Toy Box, Cell Selector.
