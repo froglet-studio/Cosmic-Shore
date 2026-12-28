@@ -167,7 +167,7 @@ SHOTS = {
     "picture": eye([60, -60, -830], [-474, 412, -814], 92),
     "above": eye([420, 1010, -160], [-40, 100, -60], 108),
 }
-PARTS = {"nucleus": "Overitwent", "membrane": "Therightwayup", "cytoplasm": ("Nightwatch", "disc"), "sky": "Itranatme"}
+PARTS = {"nucleus": "Sixtyfoursixtyfive", "membrane": "Therightwayup", "cytoplasm": ("Nightwatch", "disc"), "sky": "Itranatme"}
 FLORA = [
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Saguaro", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

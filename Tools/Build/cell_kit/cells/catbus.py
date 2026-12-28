@@ -17,7 +17,7 @@ SEED = 1749
 NAME = "It Has Got the Window Seat"
 DESCRIPTION = "There's a bus in the morning, it's the ten to eleven. And there's a cat gets on. It's a white one, with one green eye and one blue one, it's got a purple collar. It's on its own. It gets on at the houses, and it goes and sits down near the front, and it looks out. And it doesn't bother anybody. And the driver thought it was somebody's. He thought it was with the old gentleman. And it's got to the shops, it's one stop, and the doors have gone, and it's got off. And it's done that every day. Nobody's ever seen it come back. It must walk. Or it gets a different one. And everybody knows it. They budge up. And there was a new driver, and he's looked at it and he's looked at them, and he's said, has that paid. And a lady's said, it's got a pass."
 SUBJECT = "Macavity the commuter cat who rides the bus alone to the fish and chip shop in Wolverhampton"
-PARTS = {"nucleus": "Bud", "membrane": "Thereismoreofhim", "cytoplasm": ("Fishbone", "even"), "sky": "Notrealatall"}
+PARTS = {"nucleus": "Heathasgonein", "membrane": "Thereismoreofhim", "cytoplasm": ("Fishbone", "even"), "sky": "Notrealatall"}
 ORIGIN = {
     "maker": "a living cat with a purple collar",
     "today": "everybody who budges up",

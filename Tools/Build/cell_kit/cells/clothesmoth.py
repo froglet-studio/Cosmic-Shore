@@ -17,7 +17,7 @@ SEED = 1317
 NAME = "It Only Eats the Good Ones"
 DESCRIPTION = "There are nine jumpers in that drawer, and it has gone past eight of them to get to this one. It can tell. It doesn't want the ones that are half plastic. It wants the one from your aunt, that you were saving. The moth doesn't eat at all, she has no mouth to speak of, it's the children. They make themselves a sleeping bag out of the bit that they have just eaten, so they are always exactly the same colour as whatever they're wearing it out of. You can put a square of newspaper in there. It makes you feel better."
 SUBJECT = "The larva of a case-bearing clothes moth eating a hole in a knitted woollen jumper, Tinea pellionella."
-PARTS = {"nucleus": "Nolanding", "membrane": "Thelastcleanone", "cytoplasm": ("Nibbling", "even"), "sky": "Madamorderedthefish"}
+PARTS = {"nucleus": "Anddonotbreathein", "membrane": "Thelastcleanone", "cytoplasm": ("Nibbling", "even"), "sky": "Madamorderedthefish"}
 ORIGIN = {
     "maker": "living clothes moths and something nice",
     "today": "a creature that dresses in whatever it eats",

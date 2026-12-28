@@ -624,6 +624,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Thisisnottheallotment | a mole who has come up on the moon | moons, moles, holes, gardens |
 | Holdstillsir | a knight who has rusted, and the tin opener | armour, metal, rain, being stuck |
 | Shehasawarmheart | a robot on one knee, and the toaster he has asked | machines, robots, kitchens, sweethearts |
+| Youarefeelingsleepy | a hen sending a fox to sleep with a watch on a chain | hens, foxes, clocks, tricks |
+| Andpointthetoe | a bull at the barre, and three mice doing the same | bulls, dances, balance, theatres |
+| Heisgoodatthis | a wolf blowing up the bouncy castle, and the pigs who have booked it | wolves, pigs, wind, castles |
+| Thismaytakesometime | two snails with lances, on their way to one another | shells, spirals, slow things, contests |
+| Itsaiddonotopen | a bear with his head in the jar, and everybody pulling | bears, honey, bees, being stuck |
+| Sixtyfoursixtyfive | a sheep in bed, counting people over a fence | sheep, beds, night, numbers |
+| Saysonesize | a hippopotamus in a hammock, and the two trees | large animals, palms, ropes, summer |
+| Hereisyourtrouble | a crocodile up out of the sink, and the plumber | water, pipes, teeth, surprises |
+| Nobodyaskedforanother | a ram with the bagpipes, and those at the front | sheep, horns, hills, music |
+| Heathasgonein | a tortoise with the chimney going, and his windows in | tortoises, shells, houses, smoke |
+| Onthecountofthree | an elephant on a sledge, with penguins on behind | snow, slopes, speed, elephants |
+| Anddonotbreathein | a porcupine helping the dressmaker, who wants another pin | spines, thorns, needles, cloth |
 | Itislovelyout | a snowman in a deckchair with a tall drink | snow, ice, beaches, hot days |
 | Heisallours | a very big cuckoo in a small nest, and the two who feed it | nests, reeds, eggs, birds |
 | Whoiswalkingwho | one man being walked by eight dogs | dogs, parks, ropes, anything that pulls |
