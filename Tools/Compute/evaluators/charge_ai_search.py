@@ -231,7 +231,11 @@ def fly(a, label, genes, seed, rung, ladders, ints):
                "limit_s": a.limit, "outcome": race.get("outcome"), "target": race.get("points_total"),
                "secs": m["secs"] if m else None, "ppm": round(m["ppm"], 4) if m else None,
                "petals": round(m["petals"], 4) if m else None, "hits": m["hits"] if m else None,
-               "points": [s.get("points", 0) for s in race.get("seats", [])], "wall_s": res["wall_s"],
+               "points": [s.get("points", 0) for s in race.get("seats", [])],
+               # When the points land (the match's points summed over the seats, every 5 s): a rate means nothing if
+               # they all land in the opening run from the spawn, as Bullrush's did.
+               "points_every_5s": [sum(v) for v in zip(*[s.get("points_every_5s", []) for s in race.get("seats", [])])],
+               "wall_s": res["wall_s"],
                "engine_commit": res["engine_commit"], "notes": res["notes"][:4], "attempt": attempt + 1}
         if m:
             break

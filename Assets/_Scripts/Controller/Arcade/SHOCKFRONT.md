@@ -94,3 +94,22 @@ density. Nothing is forked. The seat's AI difficulty is the opponent's skill, ne
 - **The AI.** A hunter's nose is steered at its rival by this mode (unchanged), and the Stoat's own autopilot presses
   the latch when a rival has sat inside a 9 degree cone of its nose for 0.5 s (`StoatLatchConfigSO`, belief only).
   Whether it bites often enough is the first thing to watch.
+
+## AI (step 3), 2026-12-28
+
+Plan step `charge-arcade`. A hand search of the two AI numbers in `ShockfrontSettings.asset` (`aiRetargetSeconds`,
+`aiInterceptLeadSeconds`; `aiHumanFocus` is never searched), flown in the real game headless (Amoebius,
+`Tools/Compute/evaluators/charge_ai_search.py`, the commands `UNDERTOW.md` proved on 2026-12-27). Nothing here was
+flown in Unity.
+
+- **The match:** four Stoats, 2v2 (Jade against Ruby), every seat the mode's own AI at Legendary, 300 s or the game's
+  own 10-point team target, on I1 to I4, three seeds a candidate (1, 2, 3).
+- **The score:** points a seat a minute, pooled over a rung's seeds (points summed over minutes summed). Composite =
+  mean of I1-I4 + half the worst rung. Petals taken a seat a minute are logged beside it.
+- **What it measures:** both teams fly the same numbers, so the score is how much combat the AI produces, not who
+  wins.
+- **The bar:** the shipped numbers' composite on each single seed; the largest minus the smallest is the swing. A
+  candidate below shipped after its first seed is flown no further.
+
+<!-- ai-step3-table:start -->
+<!-- ai-step3-table:end -->
