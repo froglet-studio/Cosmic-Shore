@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Night Night, Sunshine, It Says It Is Nice to Sit in Something, No, Honestly, I'm Fine, Not That Way, the Other Way, It Is Casting On, It Said Cool Wash (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Night Night, Sunshine, It Says It Is Nice to Sit in Something, No, Honestly, I'm Fine, Not That Way, the Other Way, It Is Casting On, It Said Cool Wash". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Night Night, Sunshine**: In at the front, under the cloth, before they get that corner down
+2. **It Says It Is Nice to Sit in Something**: Round the pool, and mind its feet
+3. **No, Honestly, I'm Fine**: In between the ships, and wave, it likes a wave
+4. **Not That Way, the Other Way**: Down the light to Wales, it's lovely there
+5. **It Is Casting On**: Follow the wool, it goes to the needles
+6. **It Said Cool Wash**: In at the round door, it's cooled down
+7. Frame rate in each with the plants grown.
+
 ## 🔴 There Was Room In It Last Year, It Has Been On Four Times, We Will Have the Hill, Then, It Did Not Look Either Way, Is This Your Church, They Are Meant to Be in Bed by Seven (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "There Was Room In It Last Year, It Has Been On Four Times, We Will Have the Hill, Then, It Did Not Look Either Way, Is This Your Church, They Are Meant to Be in Bed by Seven". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Night Night, Sunshine, It Says It Is Nice to Sit in Something, No, Honestly, I'm Fine, Not That Way, the Other Way, It Is Casting On, It Said Cool Wash** (2026-12-25), six cells:
+
+- **Night Night, Sunshine**: At night somebody has to put the cloth over the sun or it will not stop talking. It is a big cloth and it takes four of them. It has said night night twice and it wants to know who is there.
+- **It Says It Is Nice to Sit in Something**: The sea has got the day off and it is sitting in a paddling pool in somebody's garden with its trousers rolled up. It has got a paper hat on. There is a boat that has come with it and does not know where to look.
+- **No, Honestly, I'm Fine**: Another ship has come to rescue the island. It has told them and told them. It wrote GO AWAY on the beach and from the air you can only read the first bit.
+- **Not That Way, the Other Way**: The sun has cricked its neck. It can only look over there. Wales has had it since Friday and they have all gone a funny colour.
+- **It Is Casting On**: A mountain is knitting its own snow this year. It has got two pine trees for needles and it has done as far as the shoulder. The clouds are holding the wool and one of them has got bored.
+- **It Said Cool Wash**: They put the cloud in on hot. It went in the size of a county and it has come out as a small one, all fluffed up, and it is stood there with its arms out. It will not cover the village any more.
+
 **There Was Room In It Last Year, It Has Been On Four Times, We Will Have the Hill, Then, It Did Not Look Either Way, Is This Your Church, They Are Meant to Be in Bed by Seven** (2026-12-25), six cells:
 
 - **There Was Room In It Last Year**: The night is trying to do itself up at the back and the zip has stuck half way. There is a bit of daylight showing. Two people on a ladder have got hold of it and somebody is fetching some soap.
