@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had One Called Captain Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had One Called Captain
+  Description: A pony in the day room of a care home, with its chin over the core, and a lady in a chair. It comes on a Thursday. It comes up in the lift. It's got little shoes on, for the carpet. And it goes round, and they say hello, and somebody always wants to know who's going to clear up after it. And there's a lady by the window who doesn't say anything. She hasn't since Christmas. And it's gone over to her and it's put its chin down. And she's put her hand up. And she's said, you want your feet doing. She's said, who's had the reins on this one. She's not stopped since.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 512d2ab019e3058851b2f4b02c9e0bae, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 72dc4988282a2a969e51556d24dfb935, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 47529200
+    RestlessExitVolume: 47526000
+    FrenzyEnterVolume: 47580600
+    FrenzyExitVolume: 47571000

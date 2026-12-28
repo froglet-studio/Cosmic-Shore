@@ -5293,6 +5293,148 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Had the Speeches and It Has Had the Middle One, They Are on the Pudding and It Is Nearly Through, It Does Keep the Draught Out, You Have to Say That, It Does the Whole Road and It Has Never Sent a Bill, It Has Been Told the Moon Is in There, It Takes Longer Than Walking but She Gets a Seat, They Came In to Land and They Are Still Coming In, One of Them Has Not Got a Tap on the End, He Has Got the Other One On and He Is Looking for It (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Had the Speeches and It Has Had the Middle One**: does it read as a bear, and do you see the cake it's holding?
+2. **They Are on the Pudding and It Is Nearly Through**: does it read as a beaver, and do you see the table over it?
+3. **It Does Keep the Draught Out, You Have to Say That**: does it read as a crocodile, and do you see the door behind it?
+4. **It Does the Whole Road and It Has Never Sent a Bill**: does it read as a giraffe, and do you see its tongue round the lamp?
+5. **It Has Been Told the Moon Is in There**: does it read as a hare, and do you see the telescope?
+6. **It Takes Longer Than Walking but She Gets a Seat**: does it read as a hen, and do you see the tortoise's head at the side?
+7. **They Came In to Land and They Are Still Coming In**: do they read as ducks, and do you see the reeds round the ice?
+8. **One of Them Has Not Got a Tap on the End**: do you see that one end of it is a snake?
+9. **He Has Got the Other One On and He Is Looking for It**: does it read as a mouse, and do you see the slipper?
+10. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has Had the Gas Bill and It Is on to Number Nine, It Has Lost the Top Octave but the Rest Is Hazelnuts, He Has Asked It Nicely and He Has Asked It With an Oar, There Are Four Hundred and They Are All of the Cat, They Had Lost One, but It Goes in Straight Lines, All His Shirts Are on the Floor and It Wants the Wood One, It Is Not Going Anywhere Nice, It Just Wants to See, It Was Hers to Start With and She Would Like It Back, She Is a Good Listener and She Has Not Said No, It Only Knows the Slow One but It Knows All of It (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Had the Gas Bill and It Is on to Number Nine**: does it read as a goat, and do you see the letter in its mouth?
+2. **It Has Lost the Top Octave but the Rest Is Hazelnuts**: does it read as a squirrel, and do you see that it is sat in a piano?
+3. **He Has Asked It Nicely and He Has Asked It With an Oar**: does it read as a seal, and do you see the boat round it?
+4. **There Are Four Hundred and They Are All of the Cat**: does it read as a cat, and do you see that the sheets of paper have the cat on them?
+5. **They Had Lost One, but It Goes in Straight Lines**: does it read as a rook, and do you see the chess board and the pieces?
+6. **All His Shirts Are on the Floor and It Wants the Wood One**: does it read as a crow, and do you see that the nest is coat hangers?
+7. **It Is Not Going Anywhere Nice, It Just Wants to See**: does it read as a llama, and do you see the barber and the chair?
+8. **It Was Hers to Start With and She Would Like It Back**: does it read as a sheep, and do you see the jumper coming undone?
+9. **She Is a Good Listener and She Has Not Said No**: does it read as a hedgehog, and do you see that the other one is a brush?
+10. **It Only Knows the Slow One but It Knows All of It**: does it read as a walrus, and do you see the accordion?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has Got In and It Is Waiting to Be Taken Somewhere, Matters Arising, and It Has Come In at the Window, He Has Had to Go On the Bus Since Monday, One of Them Dug It and the Other One Found It Empty, It Is in the Scorebook As Bees Stopped Play, Everybody Else Has Come to Stand Underneath, It Has Got Some In, in Case It Is a Hard Winter, It Was Meant to Look Like a Lump of Snow, The Number Fourteen Will Have to Wait for the Little One (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Got In and It Is Waiting to Be Taken Somewhere**: does it read as a bear, and do you see that it is sat in a canoe?
+2. **Matters Arising, and It Has Come In at the Window**: does it read as an owl, and do you see the people round the table?
+3. **He Has Had to Go On the Bus Since Monday**: does it read as a hen, and do you see the helmet and the motorbike?
+4. **One of Them Dug It and the Other One Found It Empty**: do they read as a puffin and a rabbit, and do you see the hole between them?
+5. **It Is in the Scorebook As Bees Stopped Play**: do they read as bees, and do you see the players lying down?
+6. **Everybody Else Has Come to Stand Underneath**: does it read as an elephant, and do you see the tree and the warthogs?
+7. **It Has Got Some In, in Case It Is a Hard Winter**: does it read as a mole, and do you see the worms?
+8. **It Was Meant to Look Like a Lump of Snow**: does it read as a polar bear, and do you see the camera round the core?
+9. **The Number Fourteen Will Have to Wait for the Little One**: do they read as otters, and do you see the crossing under them?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 She Had Only Stopped to Look at the View, It Can See Him Perfectly Well From There, He Has Been Told Not to Give It a Name, It Has Got Its Feet On the Wrong Way Round, That Is the Third Time and Nobody Has Touched Him, It Was Only Going to Be in the House for One Night, He Has Asked It to Sit in the Middle, It Comes In Through Her Door and It Eats Her Tea, It Has Left Its Things All the Way Up the Stairs, It Says This Is the Best Spot on the Whole River (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **She Had Only Stopped to Look at the View**: does it read as a horse, and do you see the hat with a bite out of it?
+2. **It Can See Him Perfectly Well From There**: does it read as a hawk, and do you see the church clock?
+3. **He Has Been Told Not to Give It a Name**: does it read as a flat fish with stripes, and do you see the diver?
+4. **It Has Got Its Feet On the Wrong Way Round**: does it read as a fossa coming down head first, and do you see the lemur?
+5. **That Is the Third Time and Nobody Has Touched Him**: does it read as a starling, and do you see the goal?
+6. **It Was Only Going to Be in the House for One Night**: does it read as a lamb, and do you see the jumper?
+7. **He Has Asked It to Sit in the Middle**: does it read as a sea lion, and do you see the boat tipping up?
+8. **It Comes In Through Her Door and It Eats Her Tea**: does it read as a hedgehog, and do you see the cat behind?
+9. **It Has Left Its Things All the Way Up the Stairs**: does it read as a python, and do you see the old skin and the stairs?
+10. **It Says This Is the Best Spot on the Whole River**: does it read as a kingfisher, and do you see the rod and the man?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Went In When It Was Only a Bud, Two Pounds and Eleven Ounces and It Is Cross, It Does It When It Is Nearly Dinner Time, It Has Asked If There Is Any More of It, It Is Going to Do It Again in a Minute, They Had Been Told to Keep a Hundred Yards Off, There Is Somebody in There and They Want to Come Out, She Would Not Look at Any of the Others, It Has Had to Be Told Twice Not to Blow, It Is a Matter of Getting the Right Stone (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Went In When It Was Only a Bud**: does it read as a frog, and do you see the rose?
+2. **Two Pounds and Eleven Ounces and It Is Cross**: does it read as a lion cub, and do you see the scales?
+3. **It Does It When It Is Nearly Dinner Time**: does it read as an otter on its back, and do you see the stones in the air?
+4. **It Has Asked If There Is Any More of It**: does it read as an elephant, and do you see the snow?
+5. **It Is Going to Do It Again in a Minute**: does it read as a panda, and do you see the rocking horse?
+6. **They Had Been Told to Keep a Hundred Yards Off**: does it read as a whale, and do you see the canoe on its back?
+7. **There Is Somebody in There and They Want to Come Out**: does it read as a cat, and do you see the paper coming out?
+8. **She Would Not Look at Any of the Others**: do they read as a crane and a man, and do you see that they are dancing?
+9. **It Has Had to Be Told Twice Not to Blow**: does it read as a walrus, and do you see the cake?
+10. **It Is a Matter of Getting the Right Stone**: does it read as a vulture, and do you see the stone?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Gets On at the Same Place Every Day, He Said He Would Do the Top on Thursday, They Have Done Very Well With What There Is, It Has Had Eleven Missed Calls, There Was Not a Window There Before, It Has Seen Him Do It a Hundred Times, It Only Goes Off When They All Breathe In, They Can Go Up but They Can Not Come Down, She Counted the Feet and There Were Too Many, It Has Got the Half Past Ten (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Gets On at the Same Place Every Day**: does it read as an octopus, and do you see the shark underneath?
+2. **He Said He Would Do the Top on Thursday**: does it read as an alpaca, and do you see that only its head has hair?
+3. **They Have Done Very Well With What There Is**: do they read as swans, and do you see what the nest is made of?
+4. **It Has Had Eleven Missed Calls**: does it read as a beluga, and do you see the phone?
+5. **There Was Not a Window There Before**: does it read as an elephant, and do you see the bread?
+6. **It Has Seen Him Do It a Hundred Times**: does it read as a dog, and do you see the tractor?
+7. **It Only Goes Off When They All Breathe In**: do they read as cats, and do you see the dish?
+8. **They Can Go Up but They Can Not Come Down**: does it read as a horse, and do you see the house?
+9. **She Counted the Feet and There Were Too Many**: does it read as a leopard, and do you see the bed?
+10. **It Has Got the Half Past Ten**: does it read as a warthog, and do you see the mongooses?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 She Is Trying to Get It to Lie Down, She Had One Called Captain, He Said Yes Before She Said What It Was, It Is Not Sure Whose Idea This Was, It Has Left Him the Umbrella, It Was Only Going to Be for the One Night, They Come Out Every Day at About This Time, It Has Asked for His Number, It Has Been in There Since Ten to Four, They Were Only Meant to Be in the Film (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **She Is Trying to Get It to Lie Down**: does it read as a cow, and do you see that the core is a bald head?
+2. **She Had One Called Captain**: does it read as a small horse, and do you see who it has come to see?
+3. **He Said Yes Before She Said What It Was**: does it read as a spider, and do you see the hand?
+4. **It Is Not Sure Whose Idea This Was**: does it read as a bear, and do you see the trampoline?
+5. **It Has Left Him the Umbrella**: does it read as a crab, and do you see the golf club?
+6. **It Was Only Going to Be for the One Night**: does it read as a ram, and do you see the sofa?
+7. **They Come Out Every Day at About This Time**: does it read as a shark, and do you see the men in the cage?
+8. **It Has Asked for His Number**: do you see the policeman and the swan apart?
+9. **It Has Been in There Since Ten to Four**: does it read as a kangaroo, and do you see the bath?
+10. **They Were Only Meant to Be in the Film**: do they read as parakeets, and do you see the snow?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 He Had Only Gone In for the Ice, She Has Asked If They Do It in a King, They Do Not Like to Start It Up Again, He Had Said Go On, Do Something, It Is Not the Costume, It Is the People Following, There Is Room Under Here If You Do Not Mind the Elbow, It Lives Over There and That Is All There Is to It, They Did Say Free Delivery, He Did It First and She Did It Back, It Still Only Uses the One (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **He Had Only Gone In for the Ice**: does it read as a dog on its back, and do you see the lilo?
+2. **She Has Asked If They Do It in a King**: does it read as a cow, and do you see the bed?
+3. **They Do Not Like to Start It Up Again**: does it read as a bear, and do you see the cable car?
+4. **He Had Said Go On, Do Something**: does it read as a camel, and do you see the spit?
+5. **It Is Not the Costume, It Is the People Following**: does it read as a sausage dog, and do you see the bun?
+6. **There Is Room Under Here If You Do Not Mind the Elbow**: does it read as an orangutan, and do you see the leaf?
+7. **It Lives Over There and That Is All There Is to It**: does it read as a chicken, and do you see the jacket?
+8. **They Did Say Free Delivery**: does it read as a yak, and do you see the bath?
+9. **He Did It First and She Did It Back**: does it read as a gorilla, and do you see the two hands?
+10. **It Still Only Uses the One**: does it read as a flamingo, and do you see that one leg is new?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 They Put a Biscuit Down to See Which End Moves, He Has Held That One Longer Than Anybody Has, It Has Grown a Foot and It Is All in the One Place, It Is Looking at You While It Does It, It Was Meant to Be a Swing for About a Minute, It Is Five to Eight and It Would Like Its Sausage, She Only Went Up for a Towel, It Would Like to Know Who Has Been at Them as Well, It Says Does It Come with an Apple, It Has Got the Bit That Steers and It Is Only Playing (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **They Put a Biscuit Down to See Which End Moves**: does it read as a very hairy animal, and do you see the brush?
+2. **He Has Held That One Longer Than Anybody Has**: does it read as a sloth, and do you see the rings?
+3. **It Has Grown a Foot and It Is All in the One Place**: does it read as a giraffe, and do you see the measuring stick?
+4. **It Is Looking at You While It Does It**: does it read as a cat, and do you see the paw on the core?
+5. **It Was Meant to Be a Swing for About a Minute**: does it read as a rhino, and do you see the tyre?
+6. **It Is Five to Eight and It Would Like Its Sausage**: does it read as a gull, and do you see the window?
+7. **She Only Went Up for a Towel**: does it read as a python, and do you see the shelves of slats?
+8. **It Would Like to Know Who Has Been at Them as Well**: does it read as a tortoise, and do you see the strawberries?
+9. **It Says Does It Come with an Apple**: does it read as a horse, and do you see the hatch?
+10. **It Has Got the Bit That Steers and It Is Only Playing**: does it read as a killer whale, and do you see the yacht?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 She Has Been Up There Since June and Nothing Happened, He Won Something, but I Could Not Tell You What, The Driver Did Look, but He Did Not Stop, It Went Round Everything and Then It Had the Salmon, It Says It Came the Pretty Way, It Does Its Own Neck Afterwards, He Did Not Say It Could and He Did Not Say It Could Not, It Goes All the Way Round and Then There He Is, It Can Read the Bottom Line and Who Printed It, It Is Only the Last Foot and a Half It Cannot Do (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
