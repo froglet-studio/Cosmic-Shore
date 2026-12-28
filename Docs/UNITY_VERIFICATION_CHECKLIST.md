@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Are All Lefts, It Only Has the Two Buttons, It Has Got Hold of the Hedge, It Has Borrowed Some Snow, Nine Million and Six Has Not Turned Up, It Is Everybody at Once (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Are All Lefts, It Only Has the Two Buttons, It Has Got Hold of the Hedge, It Has Borrowed Some Snow, Nine Million and Six Has Not Turned Up, It Is Everybody at Once". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Are All Lefts**: Down one street of socks and into the dance, between the two who match
+2. **It Only Has the Two Buttons**: Along the front of the machine, past both buttons, and do not touch the second one
+3. **It Has Got Hold of the Hedge**: From the last house along everything that is holding on, all the way round to the other side of it
+4. **It Has Borrowed Some Snow**: Under it, between its feet, then up past the two tired men to the flag
+5. **Nine Million and Six Has Not Turned Up**: Along the queue in front of the windows, and out over the ones that have been stamped
+6. **It Is Everybody at Once**: Round the moon first, then down to the bath, the cooker, the brother and the gym
+7. Frame rate in each with the plants grown.
+
 ## 🔴 They Go South, One of Them Has Got to Go Home, It Is Only a Breeze Now, They Have Sent for a River, There Is a Whole Shelf of Little Ones, He Said Come at Once (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Go South, One of Them Has Got to Go Home, It Is Only a Breeze Now, They Have Sent for a River, There Is a Whole Shelf of Little Ones, He Said Come at Once". Never run in Unity. Toy Box, Cell Selector.

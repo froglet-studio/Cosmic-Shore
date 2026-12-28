@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Are All Lefts, It Only Has the Two Buttons, It Has Got Hold of the Hedge, It Has Borrowed Some Snow, Nine Million and Six Has Not Turned Up, It Is Everybody at Once** (2026-12-25), six cells:
+
+- **They Are All Lefts**: This is where the odd socks go. They have got a town. It is very nice, there is no pressure. Nobody asks where the other one is. There are forty thousand. There is a choir. And once a year there is a dance, and you are not allowed to match, and there are always two who are sorry.
+- **It Only Has the Two Buttons**: It is a very small country, so they have only got the one machine. It has got two buttons. One is drizzle. Nobody will say what the other one is. The minister has got the key, and it is his birthday, and everybody has come outside in a cardigan to see. He says are we all ready, and it has made a pinging noise.
+- **It Has Got Hold of the Hedge**: There is a house right on the edge of the map. It is the last one. It has got hold of the hedge, and the hedge has got hold of the road, and so on. If it let go it would all go. It has had an itch since nineteen sixty two. And a man has come up the path and he says, would you like to come out for the day.
+- **It Has Borrowed Some Snow**: It is a hill. It has been standing on tiptoe since breakfast. It has borrowed some snow, and it has got a flag, and it has asked two men with beards if they would mind looking tired. A lady has come up with a pushchair. She says is there a cafe. And it has held its breath, and it has gone up another foot.
+- **Nine Million and Six Has Not Turned Up**: Every wave has got a number. They do it here. They come up to the window, and they get a stamp, and off they go. There is a big one, being told that he cannot go on Sunday, they have got a regatta. Nine million and six has not turned up. He was a bit nervous. They have found him in the toilets, he is only a ripple.
+- **It Is Everybody at Once**: It is a blue moon. So it is tonight. Everybody who only does a thing once in a blue moon has come out to do it. He has rung his brother. She is cleaning behind the cooker. There is a man in a bath. There are eleven people all going to the gym, and they do not know where the door is.
+
 **They Go South, One of Them Has Got to Go Home, It Is Only a Breeze Now, They Have Sent for a River, There Is a Whole Shelf of Little Ones, He Said Come at Once** (2026-12-25), six cells:
 
 - **They Go South**: They were not left on trains. They were going south. They go in October, all in a big black line, you can hear them flapping. They winter on a lake. There are a million on the lake with their feet up. And there is a golf one that thinks it is in charge, and it has got them going the wrong way.
