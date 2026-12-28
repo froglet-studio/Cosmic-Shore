@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Do Not Like to Be Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Do Not Like to Be Left
+  Description: The core is Major. He is the biggest one that they have got. He belongs to a colonel. It is the hot weather, it is the same every year, they shave it off, and they can not take it with them to the sea, and you can not just leave it in the basin. So they bring them here. There are a hundred and forty. They have got a cushion each, and it says the name on it. Miss Euphemia has them. She has got them all on leads, and they go round the field at nine and at four. You have to brush them, and it has to be downwards. They have a little wax. And the men stand at the gate with their hands over their mouths, and they say, he likes to be on the left, and they say that he is not really a biter. They ring up in the evenings, and she has to hold the telephone down to the cushion. They do not like to be left. The first night there is always a sort of a rustling. And there has been a surprise. The bishop's moustache came in on the Monday, a very quiet one, a grey, and she went round with the torch last night, and it had got two little ones with it. They are ever so small and they were fast asleep. She has rung him up. She has told him that they are eye brows.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e9e2499d7e6a82e0dcfa2e3bf7542902, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5cc3332fecb44ee1540e8a0b64e07ca8, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0d17e98271ca5eadde99d5fcfa353c4a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b0f6f91f9bf2e235f33bb323b554ffaf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 186728200
+    RestlessExitVolume: 186725000
+    FrenzyEnterVolume: 186781600
+    FrenzyExitVolume: 186772000
