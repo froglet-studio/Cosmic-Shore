@@ -115,7 +115,7 @@ Hunt's blasts none in four, while Jackstraw took a few and Undertow's one I2 mat
 gore at I1 with Charge 0, which `BULLRUSH.md` says should not happen. Which score each game is trained on is one of Garrett's open
 decisions (blocker 5).
 
-### After the hour: the searches Yash approved (state at 2026-12-28 04:25 UTC)
+### After the hour: the searches Yash approved (state at 2026-12-28 14:00 UTC)
 
 Four searches, one session each, 300 s matches (or to the target), three seeds a candidate, a winner confirmed
 against shipped on three fresh seeds. Numbers as each session reported them; none re-flown by the parent session.
@@ -123,8 +123,8 @@ against shipped on three fresh seeds. Numbers as each session reported them; non
 | Game | Shipped baseline (composite) and its seed swing | State |
 |---|---|---|
 | Undertow (Scarab) | 7.38 points a seat a minute, swing 1.92 | **Confirmed and written on `claude/ai-train-undertow-1227` (971c3f67db), through `author_undertow_assets.py`:** `aiDashRange` 60 to 120, `aiInterceptLeadSeconds` 0.6 to 1.8. Fresh seeds: shipped 6.77, new 17.20, gap 10.43 against a bar of 4.42, no rung lost, petals about 2.5 times shipped on I2-I4. 168 matches. Mirror matches: it shows more plate dashes land, not a better opponent for a person. Matches now end in about 21 s (52 s shipped), so the score is near its ceiling. Not merged, not signed off, not flown in Unity |
-| Jackstraw (Thresher) | 0.747 strikes a seat a minute, swing 0.210 | Sweeping. After 8 of 27 candidates on seed 1: `aiRunOutDistance` 300 and 420 kept, 80 and 120 dropped |
-| Pod Hunt (Orca) | 0.983 blasts a seat a minute, swing 0.40 | Sweeping. Petals are rare by the game's own rule: every hull starts with none, so a victim has one to lose only after collecting crystals (11 petals against 170 blasts) |
+| Jackstraw (Thresher) | 0.747 strikes a seat a minute, swing 0.210 | **Confirmed and written on `claude/ai-train-jackstraw-1227` (1aaf559279), through `author_jackstraw_assets.py` and the matching initializer in `JackstrawSettingsSO.cs`:** Legendary `aiLeadSeconds` 0.45 to 2; Easy, Medium and Hard unchanged. Fresh seeds: shipped 0.709, new 4.220, above shipped on every rung on every seed, petals about 6 times shipped, 11 of 12 matches reach the target. Of 27 one-gene values only the lead time cleared the bar. `unity_refcompile` OK. Open: 2.0 is the edge of what was flown; the ladder now jumps from Hard 0.3 to Legendary 2; no person has felt five times the strikes. Not merged, not signed off, not flown in Unity |
+| Pod Hunt (Orca) | 0.983 blasts a seat a minute, swing 0.40 | **A winner confirmed, NOT written:** `aiRefuelBelowMissiles` 1 to 2. Fresh seeds: shipped 0.790, new 2.711, every rung higher, 11 of 12 matches reach the target. But the number is shared by all four AI levels, and with 2 the level order breaks: Easy scores 1.35 against shipped Legendary's 0.85, and Medium, Hard and Legendary come out level. Waiting on Yash: a per-level ladder (a C# change to the Orca's shared settings, also used by Depth Charge and Ice Shelf), 2 at every level for Pod Hunt only, or leave it. Petals are rare by the game's own rule: every hull starts with none (11 petals against 170 blasts in the baseline) |
 | Bullrush (Rhino) | 0.03 gores a seat a minute, swing 0.04 | Sweeping run-out numbers first. Every gore (6 of 6) landed in the first 5 to 10 s of its match and none after: the 60 s baseline above was the opening clash only. `BullrushSettings.asset` has no run-out or charge-time numbers of its own. A 300 s match needed a 12 GB swap file as well as the heap settings |
 
 ## 7. Not done, not checked
