@@ -564,6 +564,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Onemorerow | a sheep in an armchair, knitting herself | wool, warmth, thread, winter |
 | Mindyourback | a leopard having her spots done by monkeys | paint, patterns, ladders, spots |
 | Itcanwait | a cockerel who has slept in, and the sun, which has not | mornings, beds, birds, clocks |
+| Everybodyacross | a zebra lying down for a crossing, and everybody going over | roads, stripes, queues, crossing over |
+| Itsabottletop | a badger with a metal detector, who has walked past a dinosaur | digging, fossils, treasure, holes |
+| Notanotherstep | a donkey who has sat down, and everybody who would like it to get up | loads, hills, being stubborn, ropes |
+| Itisawoodenone | a captain asleep, and a woodpecker at his leg | wood, beaks, pirates, sleep |
+| Itsaysdrycleanonly | a polar bear with his coat out on the line, waiting for it to dry | ice, bears, washing, the cold |
+| Allthetens | an armadillo on his way to the pins | games, rolling, balls, knocking things down |
+| Youmissedabit | an anteater being used to do the carpet | noses, dust, ants, housework |
+| Nowopen | a crab in a top hat, with a ribbon to cut | claws, shells, beaches, occasions |
+| Neutralexpression | a llama in a photograph booth, as much of it as goes in | faces, portraits, mirrors, long necks |
+| Anyminutenow | a sloth in the starting blocks, and a starter who has nodded off | races, waiting, sleep, slow things |
+| Movealongplease | a koala on the underground, round the pole | trains, holding on, crowds, trees |
+| Itsuitsyou | a skunk at the scent counter, trying them all | flowers, scent, shops, dressing up |
 | Itislovelyout | a snowman in a deckchair with a tall drink | snow, ice, beaches, hot days |
 | Heisallours | a very big cuckoo in a small nest, and the two who feed it | nests, reeds, eggs, birds |
 | Whoiswalkingwho | one man being walked by eight dogs | dogs, parks, ropes, anything that pulls |

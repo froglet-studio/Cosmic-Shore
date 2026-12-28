@@ -17,7 +17,7 @@ SEED = 1767
 NAME = "They Do Not Say Much but They Go Every Night"
 DESCRIPTION = "There's a pier in Melbourne with rocks at the end, and there's penguins live in it, little ones, there's a thousand. And there's an old one, she's white on the back, and her husband's died. And there's a young one, and his wife has. And they've both come out of a night on to the same rock. You can see all of the city from there, over the water, it's all lit up. And they've stood there. And he's put his flipper round her. And they've stopped like that for hours, they just stand and look, and now and again she'll have a bit of a scratch. And there's a man with a camera went down three nights and he's not been allowed a light. And it went all round the world, that picture. They've not seen it. They're looking at the other thing. They think it's put on for them."
 SUBJECT = "two widowed little penguins hugging and watching the city lights at St Kilda pier in Melbourne"
-PARTS = {"nucleus": "Linked", "membrane": "Abitoverdressed", "cytoplasm": ("Minnow", "even"), "sky": "Rookery"}
+PARTS = {"nucleus": "Itsaysdrycleanonly", "membrane": "Abitoverdressed", "cytoplasm": ("Minnow", "even"), "sky": "Rookery"}
 ORIGIN = {
     "maker": "two living penguins who go every night",
     "today": "a man with a camera and no light",

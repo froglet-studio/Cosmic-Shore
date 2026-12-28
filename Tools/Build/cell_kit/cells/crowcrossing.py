@@ -17,7 +17,7 @@ SEED = 1571
 NAME = "Wait for the Green Man"
 DESCRIPTION = "You can't open a walnut. Not if you're a crow. You can drop it, and it bounces. So one of them put one down in the road and stood back, and a van came. That's a very good way of opening a walnut. And there it was, all over the tarmac, and there was a bus coming. So it thought about that. And now they do it at the crossing. They sit on the wire and they wait till the lights go red, and they hop down with everybody else, and they put the nut in front of a wheel. And they go back to the kerb. It goes green, the cars go, there's a crunch. And they wait. They let the bus go. It goes red again, and the little man comes on, and they walk out, they don't hurry, and they have their dinner in front of eleven cars. There's a taxi driver in Sendai who always lines his wheel up. One of them nods."
 SUBJECT = "Carrion crows in Sendai, Japan, using cars at a pedestrian crossing to crack walnuts, waiting for the traffic lights."
-PARTS = {"nucleus": "Nohurrying", "membrane": "Motorworks", "cytoplasm": ("Eggshell", "even"), "sky": "Noneofyourbusiness"}
+PARTS = {"nucleus": "Everybodyacross", "membrane": "Motorworks", "cytoplasm": ("Eggshell", "even"), "sky": "Noneofyourbusiness"}
 ORIGIN = {
     "maker": "living crows, and other people's cars",
     "today": "somebody who's thought about it",

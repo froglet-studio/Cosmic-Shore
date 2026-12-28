@@ -17,7 +17,7 @@ SEED = 1745
 NAME = "They Only Showed Her Once"
 DESCRIPTION = "She's only little. She's a racehorse, or she was going to be, and the soldiers have bought her for two hundred and fifty dollars. And they've shown her the hill. They've walked her up it once, with the shells on. And then there's been the five days. And she's done it on her own. She's gone up with them on, and they've took them off, and she's come down, and they've put some more on. She's done it fifty one times in the one day. It's thirty five miles. There's things going off. She's been hit twice and she's not stopped. And they put their jackets on her, the lads did. They took their own ones off. And they made her a sergeant. And she got into the tent, after, and she had all the scrambled eggs, and nobody said a word."
 SUBJECT = "Sergeant Reckless, the mare who carried recoilless rifle shells up a hill alone for the Marines in the Korean War"
-PARTS = {"nucleus": "Armillary", "membrane": "Roots", "cytoplasm": ("Ash", "even"), "sky": "Theyallwenthome"}
+PARTS = {"nucleus": "Allthetens", "membrane": "Roots", "cytoplasm": ("Ash", "even"), "sky": "Theyallwenthome"}
 ORIGIN = {
     "maker": "a living mare called Reckless",
     "today": "the lads, with their jackets off",
