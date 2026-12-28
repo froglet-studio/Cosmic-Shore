@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Oh, It Is All Little People, It Is No Trouble, It Is on My Way, We Are Happy as We Are, It Is Ever So Quiet Usually, Have You Tried the Fuse, It Started Off as Bring a Jumper** (2026-12-25), six cells:
+
+- **Oh, It Is All Little People**: The sky has got glasses. It had no idea. It thought that it was all a sort of green, and it is leaning right down with its nose nearly in the high street, saying oh, there are doors. It has just seen a dog. It wants to know who all of these are and how long they have been here.
+- **It Is No Trouble, It Is on My Way**: A man has finished with a road and he is taking it back. He has rolled it up behind him as he came along and he has got it under his arm, with the white line on the outside and a lorry still in it. There is a queue of cars where it used to be. He said that he would only want it for the weekend.
+- **We Are Happy as We Are**: The cloud and the chimney have been going out for eleven years. It comes over every evening. Is there any news, says the church, every single time, and they both look at something else. The cloud has gone pink all down one side.
+- **It Is Ever So Quiet Usually**: They have let the spare room to a thundercloud. It pays on Fridays. It is ever so quiet usually, says the lady, and the wallpaper is coming off. It has got a small suitcase and a picture of its mother, and every time that it turns over in bed next door has to go and get the washing in.
+- **Have You Tried the Fuse**: There is a man up a ladder doing the stars and he has got one that will not go. He has tapped it. He has blown on it. He has got a spare from the box and the end is the wrong shape. Down in the garden there is a couple holding hands, saying is that one a planet.
+- **It Started Off as Bring a Jumper**: The first mountain whispered it to the second one. It has gone all along the row behind their hands, and it takes about a week each. It started off as bring a jumper. The last one has just stood up and told everybody that the king is a plumber, and a very small village at the bottom has got the flags out.
+
 **There Is Another Forty at Two, Mind, There Are Fields in It, Stop, Children, Where Has It Gone, Is That Too Hot for You, Do Not Turn Round** (2026-12-25), six cells:
 
 - **There Is Another Forty at Two**: These are the sheep that people count. They have been over it nine hundred times and they are having ten minutes. One has got its foot in a bucket. The fence is being mended, and a man in Leeds is lying there wide awake with his eyes shut, saying hello, hello, is anybody coming.

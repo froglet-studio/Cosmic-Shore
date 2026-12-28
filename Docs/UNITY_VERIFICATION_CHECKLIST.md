@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Oh, It Is All Little People, It Is No Trouble, It Is on My Way, We Are Happy as We Are, It Is Ever So Quiet Usually, Have You Tried the Fuse, It Started Off as Bring a Jumper (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Oh, It Is All Little People, It Is No Trouble, It Is on My Way, We Are Happy as We Are, It Is Ever So Quiet Usually, Have You Tried the Fuse, It Started Off as Bring a Jumper". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Oh, It Is All Little People**: Up the high street, it'll say hello
+2. **It Is No Trouble, It Is on My Way**: In one end of the roll and round till you get dizzy
+3. **We Are Happy as We Are**: Under their hands, and don't ask
+4. **It Is Ever So Quiet Usually**: In at the front, over the bed, and wipe your feet
+5. **Have You Tried the Fuse**: Up the ladder and round the one that's not on
+6. **It Started Off as Bring a Jumper**: Along the row, and pass it on
+7. Frame rate in each with the plants grown.
+
 ## 🔴 There Is Another Forty at Two, Mind, There Are Fields in It, Stop, Children, Where Has It Gone, Is That Too Hot for You, Do Not Turn Round (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "There Is Another Forty at Two, Mind, There Are Fields in It, Stop, Children, Where Has It Gone, Is That Too Hot for You, Do Not Turn Round". Never run in Unity. Toy Box, Cell Selector.

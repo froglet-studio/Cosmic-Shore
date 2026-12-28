@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Ever So Quiet Usually Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Ever So Quiet Usually
+  Description: They have let the spare room to a thundercloud. It pays on Fridays. It is ever so quiet usually, says the lady, and the wallpaper is coming off. It has got a small suitcase and a picture of its mother, and every time that it turns over in bed next door has to go and get the washing in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4348f823b02aa4aac0bcb7afc319c330, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 97d52eb4a3cdd75badc9b6b15d69d263, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 25b482262e2d9b6ea28b491b064a9df6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 67402200
+    RestlessExitVolume: 67399000
+    FrenzyEnterVolume: 67449600
+    FrenzyExitVolume: 67440000
