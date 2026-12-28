@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 WallOrNone, BellOrCup, WaistOrNone, SoftOrHard, BeakOrTongue, BananaOrHelmet (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WallOrNone**: can you fly in through the open face of a cell?
+2. **BellOrCup**: do the anemone's arms read as arms, or as a potted plant?
+3. **WaistOrNone**: does the right one read as a termite, or as an earwig?
+4. **SoftOrHard**: do the three sheets stand apart?
+5. **BeakOrTongue**: is the right one a moth, or a bee?
+6. **BananaOrHelmet**: are the gaps in the toucan's bill bands, or missing prisms?
+
 ## 🔴 HowlOrBark, ScaleOrSkin, CurveOrStraight, HumpOrLevel, FeatheredOrBare, DownOrUp (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

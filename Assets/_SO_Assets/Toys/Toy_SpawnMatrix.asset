@@ -25299,6 +25299,90 @@ MonoBehaviour:
     - shelf: DownOrUpFlora
       config: DownOrUp Flora Time
       id: e7df2c7d22e672add9cd54f37fd4b3e0
+  - Name: SoftOrHard
+    configs:
+    - shelf: SoftOrHardFlora
+      config: SoftOrHard Flora Charge
+      id: 932d29ade2fcc077f57c0e205f8e1b0e
+    - shelf: SoftOrHardFlora
+      config: SoftOrHard Flora Mass
+      id: 09925e74d0dc9f68adcae8958b8981ac
+    - shelf: SoftOrHardFlora
+      config: SoftOrHard Flora Space
+      id: d57ff75765adc31e7f9a4616ba73d3cf
+    - shelf: SoftOrHardFlora
+      config: SoftOrHard Flora Time
+      id: f1492617b1dc23950deb29c8d8854eb6
+  - Name: BeakOrTongue
+    configs:
+    - shelf: BeakOrTongueFlora
+      config: BeakOrTongue Flora Charge
+      id: 8c9bb23bb5aca59833d22ec90dee9fd7
+    - shelf: BeakOrTongueFlora
+      config: BeakOrTongue Flora Mass
+      id: ef66e649abfd04781be1cef28ba956f4
+    - shelf: BeakOrTongueFlora
+      config: BeakOrTongue Flora Space
+      id: 7b03ca422e8df88d35a3be329d7b8c08
+    - shelf: BeakOrTongueFlora
+      config: BeakOrTongue Flora Time
+      id: 438a7beee2903a069f211f5ba4c9a8aa
+  - Name: BananaOrHelmet
+    configs:
+    - shelf: BananaOrHelmetFlora
+      config: BananaOrHelmet Flora Charge
+      id: 63e550ff43f81eed96a7cd2a63dca09d
+    - shelf: BananaOrHelmetFlora
+      config: BananaOrHelmet Flora Mass
+      id: 1d3c26445306fb5825bb681fb7e9bed8
+    - shelf: BananaOrHelmetFlora
+      config: BananaOrHelmet Flora Space
+      id: 2013f1c5d051921fd8c5e979a0f8d0d4
+    - shelf: BananaOrHelmetFlora
+      config: BananaOrHelmet Flora Time
+      id: 179e03106c0654341921ccb22c3a1667
+  - Name: WallOrNone
+    configs:
+    - shelf: WallOrNoneFlora
+      config: WallOrNone Flora Charge
+      id: f065abecb88dab31b99ba42c6486beb4
+    - shelf: WallOrNoneFlora
+      config: WallOrNone Flora Mass
+      id: 15488f8600ebf8856b755c9a6e11b7af
+    - shelf: WallOrNoneFlora
+      config: WallOrNone Flora Space
+      id: f7a961bdb2de45b04b3abc81d8fe8ac7
+    - shelf: WallOrNoneFlora
+      config: WallOrNone Flora Time
+      id: aca1dbd96258176aad6bc493a7dea89a
+  - Name: BellOrCup
+    configs:
+    - shelf: BellOrCupFlora
+      config: BellOrCup Flora Charge
+      id: 3ca6b5fbcc65a5d629cf35e260da6170
+    - shelf: BellOrCupFlora
+      config: BellOrCup Flora Mass
+      id: db113ccba9c1dc790be692ed01f44967
+    - shelf: BellOrCupFlora
+      config: BellOrCup Flora Space
+      id: 2feaa1a5e812e9b2a845f664407490e0
+    - shelf: BellOrCupFlora
+      config: BellOrCup Flora Time
+      id: 86ab5f452d9a347a609d5aea389f74fa
+  - Name: WaistOrNone
+    configs:
+    - shelf: WaistOrNoneFlora
+      config: WaistOrNone Flora Charge
+      id: 96fb55c98f8472a4c843b3da5ac39578
+    - shelf: WaistOrNoneFlora
+      config: WaistOrNone Flora Mass
+      id: d2141a96c44b3f77432964116ba30248
+    - shelf: WaistOrNoneFlora
+      config: WaistOrNone Flora Space
+      id: fd5607f9c0626dce8eab98b8bc32e920
+    - shelf: WaistOrNoneFlora
+      config: WaistOrNone Flora Time
+      id: 5fa36257a7837ff046f9967dc21a3bd1
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -28972,6 +29056,18 @@ MonoBehaviour:
     Description: "One kills for its dinner and gets on the flag. Each element is its own plant."
   - Species: DownOrUp
     Description: "A thousand years to the finger's width, and they can already see each other. Each element is its own plant."
+  - Species: SoftOrHard
+    Description: "It is the same stuff. All that changed is how they hold hands. Each element is its own plant."
+  - Species: BeakOrTongue
+    Description: "Two strangers who had the same good idea. Each element is its own plant."
+  - Species: BananaOrHelmet
+    Description: "They live an ocean apart and each thinks the other is showing off. Each element is its own plant."
+  - Species: WallOrNone
+    Description: "One was given walls and learned to live on light. The other had to go out. Each element is its own plant."
+  - Species: BellOrCup
+    Description: "Turn either one over and you have the other. Each element is its own plant."
+  - Species: WaistOrNone
+    Description: "They have been at war for longer than there have been flowers. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

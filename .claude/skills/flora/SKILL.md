@@ -1064,6 +1064,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **Two bodies of one build need a bare sky behind them.** Stones and ripples under a lizard and a newt hid both; with nothing there, the toes and the tails told them apart.
 * **Spots on a face do not work.** Rings cut in a leopard's brow ran into the eyes. Say it with a whole body, or with another animal.
 * **A neck of feathers is a column, not a skirt.** Let it widen by no more than half, or the head sits on a ghost.
+* **Two strangers that came to look alike are as sure as two kin.** Hummingbird and hawkmoth at one stem, toucan and hornbill on one bough: put them face to face over the thing they share.
+* **Turn a lattice until its rings are open to the camera.** The same diamond cell was a tangle at +24 degrees and the schoolbook picture at -16; try three turns side by side.
+* **A closed outline must stay clear of the crystal.** The crystal's clearing cut a doorway in both cells' walls until they stood further apart.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

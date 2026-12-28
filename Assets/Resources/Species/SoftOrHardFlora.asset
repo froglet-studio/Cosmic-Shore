@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: SoftOrHardFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 09925e74d0dc9f68adcae8958b8981ac, type: 2}
+  - {fileID: 11400000, guid: 932d29ade2fcc077f57c0e205f8e1b0e, type: 2}
+  - {fileID: 11400000, guid: d57ff75765adc31e7f9a4616ba73d3cf, type: 2}
+  - {fileID: 11400000, guid: f1492617b1dc23950deb29c8d8854eb6, type: 2}
