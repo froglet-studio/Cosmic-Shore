@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There Is Another Forty at Two, Mind, There Are Fields in It, Stop, Children, Where Has It Gone, Is That Too Hot for You, Do Not Turn Round** (2026-12-25), six cells:
+
+- **There Is Another Forty at Two**: These are the sheep that people count. They have been over it nine hundred times and they are having ten minutes. One has got its foot in a bucket. The fence is being mended, and a man in Leeds is lying there wide awake with his eyes shut, saying hello, hello, is anybody coming.
+- **Mind, There Are Fields in It**: The sky has come down and is having its picnic on the ground, on a rug made of fields. It has got cloud sandwiches, with the crusts off. It is very nice down here, it says, you do not get the people. And then it sees that there is something crawling on the rug, and it is a bus.
+- **Stop, Children**: A beaver has got a round sign on a pole and it has stopped the river. It has got its arm out. The river has piled right up behind it and has got its toes on the line, and a duck is going across, and eleven more ducks. The beaver is not in any hurry at all.
+- **Where Has It Gone**: The sun has got a cloud and it is holding it up in front of its face. Where has it gone, it says. The island is quite new and it does not know. And then it is there, and the island laughs so much that all its coconuts come off, and it wants it again.
+- **Is That Too Hot for You**: A tornado has got a Saturday job at the hairdresser's. It does the drying. Is that all right for you, it says, and four ladies go past the window still in their chairs with the magazines. It has only been told once about the budgie. Everybody comes out with the very same hair, straight up.
+- **Do Not Turn Round**: There is a wedding on the beach and they are having the photograph. The wave behind them has put two fingers up behind the bride's head. It has crossed its eyes. Do not turn round, says the photographer, and they all turn round, and it is just the sea, it is looking the other way and whistling.
+
 **Is It Much Further, It Was Going for the Church, It Is All Hand Luggage, I Think That Is Me, It Still Rocks a Bit, I Am Not Stopping** (2026-12-25), six cells:
 
 - **Is It Much Further**: The moon gets sick going round. It has got its window down and its head between its knees and a bag, and the earth keeps saying look at something a long way off. They have only just gone past the end of the road, and it is every single month.

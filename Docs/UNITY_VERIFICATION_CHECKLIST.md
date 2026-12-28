@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 There Is Another Forty at Two, Mind, There Are Fields in It, Stop, Children, Where Has It Gone, Is That Too Hot for You, Do Not Turn Round (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is Another Forty at Two, Mind, There Are Fields in It, Stop, Children, Where Has It Gone, Is That Too Hot for You, Do Not Turn Round". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is Another Forty at Two**: Up his bubbles, through the gap in the fence, one
+2. **Mind, There Are Fields in It**: Over the rug, and mind you don't get swatted
+3. **Stop, Children**: Wait there. Wait. Thank you, off you go
+4. **Where Has It Gone**: Behind the cloud, and then out, boo
+5. **Is That Too Hot for You**: Round with the ladies, and up through the top
+6. **Do Not Turn Round**: Between the bride and the wave, and don't look at it
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Is It Much Further, It Was Going for the Church, It Is All Hand Luggage, I Think That Is Me, It Still Rocks a Bit, I Am Not Stopping (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Is It Much Further, It Was Going for the Church, It Is All Hand Luggage, I Think That Is Me, It Still Rocks a Bit, I Am Not Stopping". Never run in Unity. Toy Box, Cell Selector.
