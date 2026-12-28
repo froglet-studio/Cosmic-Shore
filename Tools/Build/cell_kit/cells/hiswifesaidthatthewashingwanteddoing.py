@@ -193,7 +193,7 @@ def build(w):
         [ball(c + f * R * 0.95 + s_ * R * 0.36 * e + u_ * R * 0.14, R * 0.15, W.BLUE, part, 14, 11) for e in (-1, 1)]
         [fill(w, c + f * R * (1.04 - 0.06 * abs(e)) + s_ * R * 0.17 * e - u_ * R * (0.4 - 0.07 * abs(e)), f, s_, (R * 0.12, 12, R * 0.17), W.BLUE, part, 446, 1130) for e in (-1, 0, 1)]
         if long: [tube(w, [c + s_ * e * R * 0.95 + u_ * R * 0.3, c + s_ * e * R * 1.15 - u_ * R * long * 0.5, c + s_ * e * R * (1.0 + 0.3 * long) - u_ * R * long], [R * 0.24, R * 0.28, R * 0.1], hair, part, 7, 40) for e in (-1, 1)]
-    # he put all the washing in the bath and he got in as well: a great bath all round, and the core is the soap bubble he runs on
+    # he put all the washing in the bath and he got in as well: a great bath all round, and there is a soap bubble in the middle of it
     def shirt(c, n, up, k, dom, t, part):
         n = W.unit(n); up = W.unit(up - n * (up @ n)); sd = np.cross(up, n)
         if not 505 < np.linalg.norm(c) < 1060: return
@@ -216,17 +216,17 @@ def build(w):
     for n in range(17): a = math.tau * n / 17; R = 545 + 165 * ((n * 0.7549) % 1); shirt(P(math.cos(a) * R, -184, math.sin(a) * R), W.unit(P(0.25 * math.cos(a), 1, 0.25 * math.sin(a))), P(-math.sin(a), 0, math.cos(a)), 1.0, SHIRT, 13, "he ran on the shirts and he ran for two hours")
     # the foam came over the side
     for n in range(26):
-        a = math.tau * n / 26 + 0.1; q = (n * 0.7549) % 1; c = P(math.cos(a) * 800, -96 + 40 * q, math.sin(a) * 800); ball(c, 34 + 26 * q, RUNNER if n % 3 else W.BLUE, "the foam came over the side", 25, 11)
-    for n in range(9): c = P(-760 - 6 * n, -150 - 74 * n, -470 + 10 * n); (ball(c, 56 - 3 * n, RUNNER if n % 2 else W.BLUE, "the foam came over the side", 25, 11) if 520 < np.linalg.norm(c) < 1080 else None)
+        a = math.tau * n / 26 + 0.1; q = (n * 0.7549) % 1; c = P(math.cos(a) * 800, -96 + 40 * q, math.sin(a) * 800); (ball(c, 34 + 26 * q, W.BLUE, "the foam came over the side", 25, 11) if np.linalg.norm(c - P(-600, -90, -400)) > 330 else None)
+    for n in range(9): c = P(-760 - 6 * n, -150 - 74 * n, -470 + 10 * n); (ball(c, 56 - 3 * n, W.BLUE, "the foam came over the side", 25, 11) if 520 < np.linalg.norm(c) < 1080 else None)
     # and there he is, and he had a face as if somebody had just stabbed him
-    f = W.unit(P(1, 0, -0.42)); b = P(-20, 540, -40); man(w, b, UP, f, RUNNER, 2.45, ((1.6, 0.2), (-0.7, -0.9)), 0.95, part="he got in as well and he ran"); h = b + UP * 478 + f * 17
-    hd(h, 82, W.unit(f + UP * 0.35), W.BLUE, RUNNER, "he had a face when he ran", False)
-    fill(w, b + UP * 316 + P(0, 0, -1) * 100, P(0, 0, -1), UP, (110, 13, 86), W.BLUE, "he had a number on", 446, 1130)
-    # what he runs on: one very big bubble, and the core is inside it
+    f = W.unit(P(1, 0, -0.42)); b = P(-600, -168, -400); man(w, b, UP, f, RUNNER, 2.7, ((1.6, 0.2), (-0.7, -0.9)), 0.95, part="he got in as well and he ran"); h = b + UP * 527 + f * 19
+    hd(h, 90, W.unit(f + UP * 0.35), W.BLUE, RUNNER, "he had a face when he ran", False)
+    fill(w, b + UP * 348 + P(0, 0, -1) * 110, P(0, 0, -1), UP, (120, 13, 94), W.BLUE, "he had a number on", 446, 1130)
+    # one very big bubble, and the core is inside it
     for n in range(12):
         a = math.tau * (n + 0.5) / 12; q = [P(math.cos(a) * 528 * math.cos(t), 528 * math.sin(t), math.sin(a) * 528 * math.cos(t)) for t in [math.radians(-2 + 9.8 * m) for m in range(10)]]
-        [fill(w, (A + B) / 2, W.unit(A + B), W.unit(B - A), (30, 12, np.linalg.norm(B - A) * 0.92), W.BLUE if (m + n) % 3 == 0 else RUNNER, "one very big bubble", 446, 1130) for m, (A, B) in enumerate(zip(q, q[1:]))]
-    for R, y in ((90, 522), (170, 502), (250, 468)): k = round(math.tau * R / 60); [fill(w, P(math.cos(q) * R, y, math.sin(q) * R), P(math.cos(q) * R, y, math.sin(q) * R), P(-math.sin(q), 0, math.cos(q)), (30, 12, 54), RUNNER, "one very big bubble", 446, 1130) for z_ in range(k) for q in [math.tau * z_ / k]]
+        [fill(w, (A + B) / 2, W.unit(A + B), W.unit(B - A), (30, 12, np.linalg.norm(B - A) * 0.92), W.BLUE, "one very big bubble", 446, 1130) for m, (A, B) in enumerate(zip(q, q[1:]))]
+    for R, y in ((90, 522), (170, 502), (250, 468)): k = round(math.tau * R / 60); [fill(w, P(math.cos(q) * R, y, math.sin(q) * R), P(math.cos(q) * R, y, math.sin(q) * R), P(-math.sin(q), 0, math.cos(q)), (30, 12, 54), W.BLUE, "one very big bubble", 446, 1130) for z_ in range(k) for q in [math.tau * z_ / k]]
     # the line, all the way round, with everything on it that is clean
     for n in range(60):
         a0, a1_ = math.tau * n / 60, math.tau * (n + 1) / 60; yy = lambda a: 470 - 46 * abs(math.sin(3 * a))
@@ -252,7 +252,7 @@ def eye(p, q, fov=92, up=UP):
 
 SHOTS = {
     "whole": eye([-20, 60, -1168], [0, -20, 0], 124),
-    "runs": eye([60, 420, -2300], [0, 130, 0], 62),
+    "runs": eye([-250, 260, -2000], [-120, 40, 0], 60),
     "ceiling": eye([-300, -700, -1750], [120, -560, 0], 62),
     "over": eye([900, 900, -1500], [0, 60, 0], 74),
 }
