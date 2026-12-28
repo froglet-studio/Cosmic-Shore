@@ -17,7 +17,7 @@ SEED = 1755
 NAME = "It Is Mostly to Make You Feel Bad About It"
 DESCRIPTION = "There's a park in France, with a big show in it, there's knights, there's a boat. And they've got six rooks on the staff. And it's not that it's dirty, they've got people. But you see a rook come down off the roof and walk up to a chip paper, and pick it up, and walk it to the box and post it. And it's looked at you. There's a little drawer and it gives it a bit of food for every one. Well, you'd not drop anything after that, would you. You'd put it in your pocket. And there's one of them, he's called Boubou, and they've had words with him. Because he worked out that nobody'd said how big. So he's been tearing them in half. He's got a crisp packet and he's had five peanuts off it. And they've had a meeting. And the thing is, he's not broken any rules."
 SUBJECT = "a rook trained to pick up litter at the Puy du Fou park and post it in a bin for food"
-PARTS = {"nucleus": "Nest", "membrane": "Ithasmymoney", "cytoplasm": ("Leaf", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Itcanwait", "membrane": "Ithasmymoney", "cytoplasm": ("Leaf", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living rook with a job",
     "today": "a drawer that gives it a peanut",

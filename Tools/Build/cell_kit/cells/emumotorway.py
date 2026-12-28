@@ -17,7 +17,7 @@ SEED = 1806
 NAME = "It Has Kept to Its Lane All the Way"
 DESCRIPTION = "There's an emu got out and it's on the motorway. It'd been in a field in Leicestershire with a llama and it's had enough of the llama. And it's come down the slip road, very nicely, and joined. And it does thirty mile an hour, an emu. So it's not really holding anybody up, there's a caravan slower than that. But nobody wants to go past. You don't, do you, you want to have a look. So there's nine mile of traffic, and there's a police car in front with its lights on, and it's following that. It thinks that's another one. And there's been a feller on the radio, he said there's slow traffic southbound due to an emu. And he had to say it every ten minutes, and he said it perfectly well up till about the fourth. And it came off at the services."
 SUBJECT = "an escaped emu running along a motorway in front of traffic"
-PARTS = {"nucleus": "Windcups", "membrane": "Fronds", "cytoplasm": ("Spark", "even"), "sky": "Hewentthatway"}
+PARTS = {"nucleus": "Parksanywhere", "membrane": "Fronds", "cytoplasm": ("Spark", "even"), "sky": "Hewentthatway"}
 ORIGIN = {
     "maker": "a living emu who has had enough of the llama",
     "today": "a feller who does the traffic on the radio",

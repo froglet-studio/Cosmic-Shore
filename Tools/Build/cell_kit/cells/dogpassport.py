@@ -17,7 +17,7 @@ SEED = 1824
 NAME = "They Would Not Take the Other Half"
 DESCRIPTION = "They were going to Tenerife at six in the morning. The cases were in the hall, and he'd put the passports on the top so nobody'd forget them. And he's come down and there's a corner of one on the rug. And there's his wife's face, on its own, by the piano. And the dog's sat there with her mouth shut. And he said, open. And she's looked at the wall. And he got a bit more out. And they went anyway, they'd got it in a sandwich bag. And there's a young lad on the desk at the airport and he's tipped it out, and he's moved it round with a pen. He's very nearly had it. And he said, where's the rest? And they said, she'll be done with it by Thursday. And they'd to go to Rhyl. And the dog came with them. And she had a lovely time. She thought that was what they'd wanted."
 SUBJECT = "a dog that chewed up a passport before a holiday, with an open suitcase"
-PARTS = {"nucleus": "Segments", "membrane": "Foam", "cytoplasm": ("Eggshell", "even"), "sky": "Fifteenlove"}
+PARTS = {"nucleus": "Onlyaminute", "membrane": "Foam", "cytoplasm": ("Eggshell", "even"), "sky": "Fifteenlove"}
 ORIGIN = {
     "maker": "a living dog who is looking at the wall",
     "today": "a man who put them where nobody would forget",

@@ -17,7 +17,7 @@ SEED = 1765
 NAME = "They Were Out of Plain"
 DESCRIPTION = "There's an island off France, and they make salt on it, it's all little ponds. And there's donkeys used to carry it. And it's a terrible place for flies, it's a marsh, they'd be bitten to bits round the legs. And somebody's wife had a mattress, it had had its day, it was striped. And she's looked at the mattress and she's looked at the donkey. And she's got her scissors. She's done him a pair for the front and a pair for the back, with braces. And he's stood there while she did the buttons. And he's gone out in them the next morning. And the others have all looked round. Well, by the August they'd all got them. There was one had a check. And they don't carry the salt now, they do the children, but they've kept the trousers. They'd not come out without them."
 SUBJECT = "the Poitou donkeys in striped trousers on the Ile de Re salt marshes"
-PARTS = {"nucleus": "Bismuth", "membrane": "Onelegtogo", "cytoplasm": ("Fly", "even"), "sky": "Parasols"}
+PARTS = {"nucleus": "Onemorerow", "membrane": "Onelegtogo", "cytoplasm": ("Fly", "even"), "sky": "Parasols"}
 ORIGIN = {
     "maker": "a living donkey, dressed",
     "today": "somebody's wife with the good scissors",

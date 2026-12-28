@@ -17,7 +17,7 @@ SEED = 1742
 NAME = "She Has Been Given Offside Twice"
 DESCRIPTION = "It's a football match, it's the Sunday league. And there's a goose sat on the pitch. She's right in the middle, on the spot. She's got eggs. She's had them there since Wednesday, it was quiet on Wednesday. And you can't move them. It's the law. So the referee's had a look at her, and she's had a look at him. And he's said, right, we'll go round. And they've gone round. And it's been quite a good game. They've had to play it down the sides. And the ball's rolled up to her and stopped, and nobody's wanted to go and get it. There's eleven grown men stood there with their hands on their hips. And she's got up, she's had a think, and she's rolled it in with the others. So they've had to borrow one off the next pitch."
 SUBJECT = "A goose nesting on the centre spot of a football pitch, protected eggs, a Sunday league match played round her"
-PARTS = {"nucleus": "Nest", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Itisntmine"}
+PARTS = {"nucleus": "Hemeanttodothat", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Itisntmine"}
 ORIGIN = {
     "maker": "a living goose who isn't moving",
     "today": "eleven on each side",

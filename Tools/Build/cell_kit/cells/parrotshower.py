@@ -17,7 +17,7 @@ SEED = 1811
 NAME = "It Is Only Good on the First Verse"
 DESCRIPTION = "There's a woman in Hull and her parrot has a shower with her. It's got a rail. She's put it in up the top, on suckers. And it waits for the water to get warm, and then it gets its wings out, and it starts. And it sings. It's Whitney Houston. She'd used to sing it herself, in there, and it's learnt it off her, so it does it how she does it. It goes wrong where she goes wrong. And there's a bit where she'd dropped the soap once, and it does that. It does the noise of the soap, and then it says a word. And it's in the exact same place every time. The man next door can hear it all through the wall. He thinks it's her. And he's never said anything. But he passed her on the stairs, the one time, and he said, you're coming on."
 SUBJECT = "a pet parrot singing in the shower on a rail with its wings out"
-PARTS = {"nucleus": "Suds", "membrane": "Neverputmuchin", "cytoplasm": ("Bubbles", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Mindthetusks", "membrane": "Neverputmuchin", "cytoplasm": ("Bubbles", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living parrot who learnt it off her",
     "today": "somebody who dropped the soap once",

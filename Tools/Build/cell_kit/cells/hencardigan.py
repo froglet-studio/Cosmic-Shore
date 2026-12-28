@@ -17,7 +17,7 @@ SEED = 1812
 NAME = "She Is a Medium"
 DESCRIPTION = "There's a hen come out of one of them big sheds. She'd never been outside. And she'd hardly a feather on her, she was like something you'd put in the oven. And there's a lady up the road, she's had four of them off a van. And it was November. So she's knitted them all a cardigan. She'd got a pattern for a tea cosy and she's put two holes in it. And they've gone out in the yard in a line, in their cardigans, and they've stopped. Because there was a sky. They'd none of them seen one. And they've looked at it for about ten minutes with one eye and then with the other. And then one of them's found a worm. And come the spring she'd got all her feathers in, and it didn't fit her. And she wouldn't have it off. The lady had to do her a bigger one."
 SUBJECT = "a rescued battery hen with no feathers wearing a knitted cardigan"
-PARTS = {"nucleus": "Husk", "membrane": "Roots", "cytoplasm": ("Feather", "even"), "sky": "Itisntmine"}
+PARTS = {"nucleus": "Lowerthanthat", "membrane": "Roots", "cytoplasm": ("Feather", "even"), "sky": "Itisntmine"}
 ORIGIN = {
     "maker": "a living hen who had never seen a sky",
     "today": "a lady up the road with a pattern for a tea cosy",

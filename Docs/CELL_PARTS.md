@@ -552,6 +552,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Justtheone | a gull with somebody's chips, and the somebody | birds, meals, benches, thieves |
 | Inthirtyminutes | a hen on a scooter with a delivery, some of it on the road | hens, wheels, speed, errands |
 | Roomforonemore | a very large dog in a lift, and everybody else | lifts, buses, crowds, large friends |
+| Mindthetusks | a walrus in the barber's chair, in lather up to the eyes | soap, whiskers, mirrors, cold water |
+| Dontletgo | a pig on water skis behind a boat a good deal smaller than he is | water, speed, splashes, waves |
+| Parksanywhere | a gorilla in a very small car | roads, traffic, wheels, apes |
+| Lowerthanthat | a bullfrog playing the double bass on a lily leaf | music, ponds, frogs, evenings |
+| Andopenwide | a flytrap with five mouths, being fed with a very long spoon | plants, pots, flies, gardens |
+| Androundthechest | a python at the tailor's, and everybody on the tape | coils, cloth, climbers, long things |
+| Onlyaminute | a tortoise with a parking ticket and a clamp on one foot | slow things, shells, streets, waiting |
+| Notthroughthedoor | a cow being got in at the window upstairs | houses, heights, ropes, lifting |
+| Hemeanttodothat | a moose in goal, with the ball on his antlers | games, pitches, nets, antlers |
+| Onemorerow | a sheep in an armchair, knitting herself | wool, warmth, thread, winter |
+| Mindyourback | a leopard having her spots done by monkeys | paint, patterns, ladders, spots |
+| Itcanwait | a cockerel who has slept in, and the sun, which has not | mornings, beds, birds, clocks |
 | Itislovelyout | a snowman in a deckchair with a tall drink | snow, ice, beaches, hot days |
 | Heisallours | a very big cuckoo in a small nest, and the two who feed it | nests, reeds, eggs, birds |
 | Whoiswalkingwho | one man being walked by eight dogs | dogs, parks, ropes, anything that pulls |

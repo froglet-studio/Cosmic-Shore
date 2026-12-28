@@ -17,7 +17,7 @@ SEED = 1725
 NAME = "There Was an Egg Every Day Except the Tuesday"
 DESCRIPTION = "He's French, he's called Guirec, he's going round the world in a boat, on his own. And he'd thought about a cat. And somebody's said, get a hen, you'll get an egg off a hen. And they said she won't lay, she'll be frightened, it's the sea. And she laid one the first day. She's walked up and down the boat like she's come to read the meter. A wave's gone over her and she's shook it off. And they went up to Greenland, and they got froze in. It was a hundred and thirty days. There's no sun, there's no radio, he's got a bag of rice. And he had a hundred and six eggs. He told her everything. There's nobody else to tell. And she'd put her head on one side. And they've been all the way round now. She got her own passport. Under occupation it said hen."
 SUBJECT = "Monique the hen sailing round the world on a yacht with a young French sailor, frozen in ice off Greenland"
-PARTS = {"nucleus": "Pollen", "membrane": "Cilia", "cytoplasm": ("Feather", "even"), "sky": "Itisntmine"}
+PARTS = {"nucleus": "Itcanwait", "membrane": "Cilia", "cytoplasm": ("Feather", "even"), "sky": "Itisntmine"}
 ORIGIN = {
     "maker": "a living hen, a ginger one, called Monique",
     "today": "a young man on his own in a boat",

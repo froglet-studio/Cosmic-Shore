@@ -17,7 +17,7 @@ SEED = 1719
 NAME = "The White One Is Going Down Elm Street"
 DESCRIPTION = "It's Arizona, and there's two llamas, they've come to visit some old people. It's to cheer them up. And one of them's thought, no. And it's gone. And the other one's gone with it. They're off down the road, a black one and a white one, and there's a policeman. And then there's five, and there's men on golf carts, and there's a man with a rope. He's a bit pleased, he's never got to use it. And there's a helicopter. It's on the television. It's on in offices. There's a woman in Norway's stopped her meeting. They've gone round a roundabout, they've gone in and out of the traffic, they've split up, they've got back together. It was an hour. And nobody in the whole world did anything else. And they got the black one on the grass, and they got the white one off the back of a truck. And the old people had watched all of it. They were very cheered up."
 SUBJECT = "Two escaped llamas, a black one and a white one, running through a town chased by men with lassos"
-PARTS = {"nucleus": "Knot", "membrane": "Roots", "cytoplasm": ("Star", "streams"), "sky": "Afteryounow"}
+PARTS = {"nucleus": "Androundthechest", "membrane": "Roots", "cytoplasm": ("Star", "streams"), "sky": "Afteryounow"}
 ORIGIN = {
     "maker": "two living llamas, who came to cheer somebody up",
     "today": "a man with a rope who has never got to use it",

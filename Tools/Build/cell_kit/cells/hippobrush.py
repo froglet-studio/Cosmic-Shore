@@ -17,7 +17,7 @@ SEED = 1808
 NAME = "He Uses a Whole Tube"
 DESCRIPTION = "There's a keeper at a zoo in Japan and he does the hippo's teeth. Every morning, half past ten. He comes out with a bucket and a yard brush, and he says, open. And it opens. And it's like a garage. It's got these two at the front the length of your arm. And he gets right in there, he does the back ones, he does the tongue. And it's got its eyes shut. It loves it. And there's people watching with their children, and they're saying look, he's doing his teeth, look, he's not making a fuss. And he's finished, and he says, close. And it doesn't. It's stopped there. It wants the brush again. So he gives it another go round. And he told me it's got a better set than he has. He said he only ever does his own the once. And there was a cabbage in there, the one time, that he'd given it on the Tuesday."
 SUBJECT = "a hippo having its teeth brushed by a zoo keeper"
-PARTS = {"nucleus": "Suds", "membrane": "Thiswonthurt", "cytoplasm": ("Bubbles", "even"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Mindthetusks", "membrane": "Thiswonthurt", "cytoplasm": ("Bubbles", "even"), "sky": "Upwelling"}
 ORIGIN = {
     "maker": "a living hippo who shuts its eyes for it",
     "today": "a keeper with a yard brush",

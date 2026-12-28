@@ -17,7 +17,7 @@ SEED = 1750
 NAME = "She Says It Is Finished When It Is Finished"
 DESCRIPTION = "There's a pig in South Africa, and she was going to be sausages, and a lady's got her out of it and taken her home. And she's put all sorts in the shed with her for something to do. There's a ball, there's a bucket. And there's a paintbrush got left in there, and she's eaten the ball. And she's kept the brush. So they've put a bit of paper up. And she's gone at it, up and down, a bit of a flick at the end. Then she's stood back from it. She's got her head on one side. And she's gone back and put one more bit on. And they sell them. There's people have got one in the hall. She signs it with her nose, they put a bit of beetroot on it. And somebody's asked her what it means. Well, she's a pig. She's looked at him, and she's got some on his shoes."
 SUBJECT = "a painting pig, Pigcasso, a rescued sow in South Africa who paints with a brush in her mouth"
-PARTS = {"nucleus": "Splash", "membrane": "Secondcoat", "cytoplasm": ("Petal", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Mindyourback", "membrane": "Secondcoat", "cytoplasm": ("Petal", "even"), "sky": "Window"}
 ORIGIN = {
     "maker": "a living pig who paints",
     "today": "a lady who holds the paper",

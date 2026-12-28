@@ -17,7 +17,7 @@ SEED = 1791
 NAME = "It Is Not Even for Itself"
 DESCRIPTION = "There's a cat in Bristol and it brings things in. It's not mice. It's gloves. She's come down of a morning and there's a glove on the mat, it's a gardening one. And the next day there's a sock. And then it's a paintbrush, it's still wet. It'd had a pair of pants, it went back for the other half of the bikini. She's put a sign up. She's put a line up at the front of the house with all of it pegged out, and it says is this yours, and people come and have a look on a Sunday, like a jumble sale. And there's a big feller's come for his glove. And the cat's sat on the wall and watched him go. It's watched which house. She's got four hundred and odd. It's never once got her anything in her size."
 SUBJECT = "a cat that steals gloves, socks and underwear from the neighbours and brings them home"
-PARTS = {"nucleus": "Nest", "membrane": "Geese", "cytoplasm": ("Leaf", "even"), "sky": "Notrealatall"}
+PARTS = {"nucleus": "Itcanwait", "membrane": "Geese", "cytoplasm": ("Leaf", "even"), "sky": "Notrealatall"}
 ORIGIN = {
     "maker": "a living cat that goes out at two in the morning",
     "today": "somebody whose cat it is, with a sign",

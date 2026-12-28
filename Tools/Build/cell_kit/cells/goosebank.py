@@ -17,7 +17,7 @@ SEED = 1764
 NAME = "He Has Caught Nine and He Has Got a Meeting at Ten"
 DESCRIPTION = "There's a duck and she's had her eggs on the ledge of a bank, in Spokane, it's over the front door, it's fifteen foot up. And there's a man works upstairs, he's in loans. He's watched her a month through the window. And it's the day, they're all hatched, and she's flown down to the pavement and she's shouting at them to jump. And they've looked over. And one's gone. And he's seen it hit the ground. So he's gone down the stairs three at a time with his jacket on. And he's stood under it with his hands out. And they've jumped, one at a time, and he's caught them, he's caught every one. He's put them down next to her. And then he's walked them down the main street to the river, and he's held his hand up for the traffic. And she's come back the next year. She's brought her sister."
 SUBJECT = "a mallard nesting on a bank ledge in Spokane, and a banker catching the ducklings as they jump"
-PARTS = {"nucleus": "Nest", "membrane": "Roots", "cytoplasm": ("Duckling", "even"), "sky": "Itisntmine"}
+PARTS = {"nucleus": "Onlyaminute", "membrane": "Roots", "cytoplasm": ("Duckling", "even"), "sky": "Itisntmine"}
 ORIGIN = {
     "maker": "a living duck with ten ducklings",
     "today": "a man from the loans department",

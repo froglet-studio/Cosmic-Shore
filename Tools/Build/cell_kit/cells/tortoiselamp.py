@@ -17,7 +17,7 @@ SEED = 1662
 NAME = "He Has Been Under There Since February"
 DESCRIPTION = "He was their granddad's. He's in the will. He was somebody else's before that, he's got a hole drilled in the edge of him where there used to be a string. And he had a box with straw in, in the airing cupboard, and they'd write his name on it, and he's come out of that in February and he's not been right, so he's got a lamp. He's got a thing with sand in on top of the freezer. And he's just had a leg out. And then a bit later on you look and there's the other one. He's got his neck out. It goes on for ages. He's got his eyes shut, he's put his chin on a brick. There's a lettuce and he's had one bite out of it, a perfect bite, like a biscuit. He's a hundred and four. He saw two wars from under the same bush. He got out in 1976, they had the police out. He'd got as far as next door. They've done his birthday, they put a candle on a tomato. And she turns it off at night, and she says goodnight, and he goes, click."
 SUBJECT = "pet tortoise basking under a heat lamp, tortoise hibernation in a straw box"
-PARTS = {"nucleus": "Pumice", "membrane": "Itwasallverynice", "cytoplasm": ("Leaf", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Onlyaminute", "membrane": "Itwasallverynice", "cytoplasm": ("Leaf", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living tortoise, and a sixty watt bulb",
     "today": "whoever has to put him in the will",

@@ -17,7 +17,7 @@ SEED = 1713
 NAME = "He Has Only Done the One Side"
 DESCRIPTION = "There's a sign. It's in Canada, in the mountains, and it lights up, and it says do not let moose lick your car. And you think, well, who'd let it. But it's the salt. They put it on the road, and it gets on your car, and they can't get it anywhere else in the winter, it's like crisps. And he'd only stopped to look at the map. And there's a tongue come down the window. It's as long as your arm. It's gone all the way up and all the way across, and there's this eye. And he's sat there. He daren't put the wipers on. And it's done the bonnet and it's done the lamps, it's very thorough, it's done behind the mirrors. And there's another one waiting. And he's got home, and his wife's come out, and she's said, oh, you've had it cleaned. And he's said, I've had half of it cleaned."
 SUBJECT = "A bull moose licking road salt off a car in winter, tongue out over the bonnet, antlers wide"
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Aboutthirtythousand"}
+PARTS = {"nucleus": "Hemeanttodothat", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Aboutthirtythousand"}
 ORIGIN = {
     "maker": "a living moose that is short of salt",
     "today": "a man who only stopped to look at the map",

@@ -17,7 +17,7 @@ SEED = 1740
 NAME = "It Has Only Got a Single"
 DESCRIPTION = "There's a loch, and there's an island in it, and there's grass on the island. And there's a man with a boat, and he's got sheep. And they can swim, but they don't like to be told. So he takes them over, he takes them two at a time, and it's come to the last one. So it's got the boat to itself. And it's got in and it's gone straight to the back and sat down, like it's a wedding. And he's rowing. He's facing it. It's all the way across, it's forty minutes, and it's just looked at him. It's not looked at the hills. It's looked at him like there's something on his face. And he's started telling it things. He's told it about his knee. And they've got there and it's got out and it's not looked round. And he's thought, well, I feel better for that."
 SUBJECT = "A single sheep being ferried across a Scottish loch in a rowing boat by a crofter to island grazing"
-PARTS = {"nucleus": "Suds", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "Hundredandfour"}
+PARTS = {"nucleus": "Dontletgo", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "Hundredandfour"}
 ORIGIN = {
     "maker": "a living sheep who has got the boat to itself",
     "today": "a man telling it about his knee",

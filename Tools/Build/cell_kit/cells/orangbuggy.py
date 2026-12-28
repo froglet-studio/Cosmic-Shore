@@ -17,7 +17,7 @@ SEED = 1774
 NAME = "He Has Been Right Round Twice and He Has Not Hit Anything"
 DESCRIPTION = "There's a lady in Dubai and she's got an orangutan, she brought him up, he's lost his mum. And she's got a buggy, to get about the garden, it's a big garden. And he's always sat next to her. And he's watched. He's watched her feet. And she's got off to see to the giraffe, and she's looked round, and he's moved across. And he's put his hands on it at ten to two. And he's gone. He's gone off down the path, he's got his elbow out. He's gone round the pond. He's gone all round the tigers and they've stood up. And he's looked over his shoulder and reversed it. He did it better than her brother. He goes out every morning now, she can't get it off him. He gives you a look, if you're walking. He slows down, though. He's very good like that."
 SUBJECT = "an orangutan driving a golf buggy"
-PARTS = {"nucleus": "Windings", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Notrealatall"}
+PARTS = {"nucleus": "Parksanywhere", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Notrealatall"}
 ORIGIN = {
     "maker": "a living orangutan who watched her feet",
     "today": "a lady with a buggy and a big garden",

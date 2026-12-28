@@ -17,7 +17,7 @@ SEED = 1839
 NAME = "Kindly Remain Seated, They Are Nearly Across"
 DESCRIPTION = "There's a big airport in New York and it's next to the water. And every June there's terrapins come up out of it. They want to lay their eggs, and it's got to be sand, and it's got to be dry. And the nice bit's on the other side of the runway. So they go over it. There's a hundred and fifty of them. And there's an aeroplane from Lisbon, it's come all that way, and it's stopped. And the pilot's got on the thing and said, ladies and gentlemen. And he's had to stop, and start again. And they've all looked out of the window. And there's a man come out with a truck, and he's picked them up one at a time and he's said sorry to each one, and he's put them down on the far side. And there's one gone back. She'd left something. And they were forty minutes late, and nobody rang up about it."
 SUBJECT = "diamondback terrapins crossing an airport runway to lay eggs, delaying an aeroplane"
-PARTS = {"nucleus": "Peel", "membrane": "Onelegtogo", "cytoplasm": ("Leaf", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Onlyaminute", "membrane": "Onelegtogo", "cytoplasm": ("Leaf", "even"), "sky": "Beacon"}
 ORIGIN = {
     "maker": "five living terrapins with somewhere to be",
     "today": "a pilot who had to start again",

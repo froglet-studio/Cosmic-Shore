@@ -17,7 +17,7 @@ SEED = 1801
 NAME = "He Was Up Every Two Hours With It"
 DESCRIPTION = "There was a little polar bear born at a zoo in Berlin and his mum didn't want him. She'd put him on a rock. He was no bigger than a guinea pig. And there was a keeper, he was a big feller with a beard, and he got him out with a net. And he's put a bed up next to the crate, and he's stopped there. He didn't go home for months. He's had to feed him every two hours, right through the night, with a bottle, and rub him with oil. And he played him the guitar. It was Elvis, mostly. And he got big, and there were people coming from Japan. There was a queue. And every day at two o'clock the pair of them came out and had a wrestle. Four million people went to see that. And he'd be looking over his shoulder the whole time, the bear, to see if he was still there."
 SUBJECT = "Knut, a polar bear cub at Berlin zoo raised by its keeper with a bottle and a guitar"
-PARTS = {"nucleus": "Suds", "membrane": "Onemorespoonful", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Mindthetusks", "membrane": "Onemorespoonful", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
 ORIGIN = {
     "maker": "a living polar bear cub nobody else was going to feed",
     "today": "a keeper who put a bed up next to the crate",

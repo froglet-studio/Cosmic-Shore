@@ -17,7 +17,7 @@ SEED = 1685
 NAME = "Seventy-Two Floors and It Took the Stairs"
 DESCRIPTION = "They're building it. It's going to be the tallest one, it's all glass and it goes up to a point, and they've got as far as seventy-two. And there's a man on the crane, and he's had his flask, and he's looked over, and there's a fox. It's sat on the edge. It's looking at Croydon. And he gets on the radio, and he says, there's a fox up here, and they say, you want to come down, Barry. But it's true. It's come in at the bottom one night and it's gone up the middle stairs, and nobody stopped it, and there was no reason to stop so it didn't. It's been up there a fortnight. It's had everybody's crusts. There's no dogs and you can see for forty miles. So they've got a cage and they've got it down, and a lady had a look at it, and she said it was a bit tubby. They let it go on the pavement at midnight. And it had a look at the shard. And it had a look at the street. And it went off towards the bridge."
 SUBJECT = "Romeo the red fox found living on the 72nd floor of the Shard in London in 2011 while the skyscraper was being built, eating builders' scraps."
-PARTS = {"nucleus": "Stairwell", "membrane": "Veins", "cytoplasm": ("Splinter", "even"), "sky": "Nothingbutcoppers"}
+PARTS = {"nucleus": "Notthroughthedoor", "membrane": "Veins", "cytoplasm": ("Splinter", "even"), "sky": "Nothingbutcoppers"}
 ORIGIN = {
     "maker": "a living red fox, and builders who don't finish their sandwiches",
     "today": "a man on a crane",

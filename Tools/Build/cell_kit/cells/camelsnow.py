@@ -17,7 +17,7 @@ SEED = 1724
 NAME = "It Was Going to Be a Circus"
 DESCRIPTION = "It's Pennsylvania, and it's snowing, and it's a proper one, it's up to the doors. And there's a lorry stuck. It's a circus one. It's got nine animals in it that ought to be somewhere hot. And they can't leave them in there. So somebody's got to walk them. And there's a lady in her car, she's in the queue, she's got the heater on. And there's a camel gone past the window. It's just gone past. It's got its eyelashes full. It's got a man holding on to it, he's only got his jumper. And she's not said anything. She's turned the radio down. And there's another one behind it. It's a donkey, she thinks, or it's a small horse. And she's got home at midnight, and he's said, was it bad. And she's said, there was a camel. And he's said, have a sit down."
 SUBJECT = "A circus camel standing in a snowstorm on a highway in Pennsylvania after its lorry got stuck"
-PARTS = {"nucleus": "Druse", "membrane": "Onlyforaminute", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Onemorerow", "membrane": "Onlyforaminute", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
 ORIGIN = {
     "maker": "a living camel who was told Florida",
     "today": "a lady with the heater on",

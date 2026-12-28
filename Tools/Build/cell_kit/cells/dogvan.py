@@ -17,7 +17,7 @@ SEED = 1702
 NAME = "He Has Not Hit Anything He Did Not Mean To"
 DESCRIPTION = "It's a dead end street in Florida, and somebody's got out of their car for a minute. They've left it running, because of the dog, because it's hot. And the dog's leaned on something. And it's gone into reverse. And it's got the wheel right over, so it's going round. It's not going fast. It's going about as fast as you'd walk. And it's going round, and round, and he's sat up at the wheel, he's a black one, he's got his arm out. And they've come out of their houses. And they've rung the police, and the police have come, and they've stood there. What do you do. You can't wave him down. And it's had a letterbox, and it's had a bin, and the bin's gone round with it for a bit. It was an hour. And then he's got it up against a kerb and it's stopped. And he's got out. He's jumped out, wagging. And the policeman said, he's a better driver than some I've stopped this week."
 SUBJECT = "A black labrador dog at the wheel of a van reversing round and round in circles in a cul-de-sac, neighbours watching"
-PARTS = {"nucleus": "Windings", "membrane": "Roots", "cytoplasm": ("Paw", "even"), "sky": "Hewentthatway"}
+PARTS = {"nucleus": "Parksanywhere", "membrane": "Roots", "cytoplasm": ("Paw", "even"), "sky": "Hewentthatway"}
 ORIGIN = {
     "maker": "a living dog, and a car with the engine left on",
     "today": "the policeman",
