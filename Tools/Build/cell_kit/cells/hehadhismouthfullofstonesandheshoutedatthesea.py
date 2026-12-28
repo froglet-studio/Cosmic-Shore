@@ -231,7 +231,7 @@ SHOTS = {
     "beach": eye([900, -150, -1700], [260, -560, -450], 50),
     "stones": eye([-350, -350, -1800], [0, -330, -350], 46),
 }
-PARTS = {"nucleus": "Molecule", "membrane": "Buoys", "cytoplasm": ("Drop", "even"), "sky": "Moai"}
+PARTS = {"nucleus": "Thatwasout", "membrane": "Buoys", "cytoplasm": ("Drop", "even"), "sky": "Moai"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

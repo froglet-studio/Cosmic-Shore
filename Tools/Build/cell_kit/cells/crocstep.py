@@ -17,7 +17,7 @@ SEED = 2104
 NAME = "It Does Keep the Draught Out, You Have to Say That"
 DESCRIPTION = "A crocodile lying across the front doorstep, right along the bottom, with the core for the hall light. It came up with the flood. The flood's gone, it went on Thursday. And it's a warm step, it faces south. It fits. You couldn't have got one that fitted better, there's not a gap at either end. And she's opened the door for the milk. And there's the milk, and there's that, and it's in between. And it's not moved. She's not sure it's a real one, her sister sends things. And she's put a toe out. And it's opened one eye. And she's shut the door. And she's said to him, you know that draught. And he's said, what draught."
 SUBJECT = "A crocodile lying across a front doorstep"
-PARTS = {"nucleus": "Meander", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Smoke"}
+PARTS = {"nucleus": "Thatwasout", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Smoke"}
 ORIGIN = {
     "maker": "a living crocodile who came up with the flood",
     "today": "somebody who's come down for the milk",

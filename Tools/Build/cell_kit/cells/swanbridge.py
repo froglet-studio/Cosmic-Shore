@@ -17,7 +17,7 @@ SEED = 2124
 NAME = "You Can Come Across When It Has Finished Being on It"
 DESCRIPTION = "A swan stood on the top of a little hump-backed bridge, with its wings up, and the core's the hole that the water goes through. It got out to have a look. It's nice up there, you can see both ways. And there's a lady come up the one side with a pushchair, and there's a man come up the other with a bicycle. And they've all three stopped. And it's put its wings up. And it hasn't hissed, it's just let it be known. And there's a van now. There's eleven, on the one side, and there's a wedding on the other. And they've started passing things over. They've passed a baby, and somebody's sandwich, and the ring. And the vicar's done it from where he was. And it stood in the middle, and it's on all of the photographs."
 SUBJECT = "a swan sitting on a hump-backed bridge holding up the traffic of a village"
-PARTS = {"nucleus": "Splash", "membrane": "Fronds", "cytoplasm": ("Petal", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Swanboat", "membrane": "Fronds", "cytoplasm": ("Petal", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living swan who can see both ways",
     "today": "a vicar who did it from where he was",

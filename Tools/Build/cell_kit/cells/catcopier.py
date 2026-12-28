@@ -17,7 +17,7 @@ SEED = 2097
 NAME = "There Are Four Hundred and They Are All of the Cat"
 DESCRIPTION = "A cat asleep on the glass of the photocopier, right round the core, which is the light going under. It's the warmest thing in the building. It came in with the caretaker. And it's put a foot on the button. It's a big green one, you couldn't miss it. And it's gone off, and it's on for four hundred, because that's what somebody'd left it on. It's coming out both sides and stapled. And every one of them's the cat. It's the underneath of a cat, it's got its ear bent. And it's half past eight, and they've started coming in. And Janet's picked one up and she's looked at it. And she's put it on the wall."
 SUBJECT = "A cat asleep on the glass of a photocopier with copies of the cat coming out"
-PARTS = {"nucleus": "Iris", "membrane": "Foam", "cytoplasm": ("Leaf", "even"), "sky": "Notthesofathistime"}
+PARTS = {"nucleus": "Justoutforair", "membrane": "Foam", "cytoplasm": ("Leaf", "even"), "sky": "Notthesofathistime"}
 ORIGIN = {
     "maker": "a living cat, both sides and stapled",
     "today": "a photocopier left on four hundred",

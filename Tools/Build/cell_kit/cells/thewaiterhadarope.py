@@ -231,7 +231,7 @@ SHOTS = {
     "table": eye([-250, -50, -1500], [-600, -190, -360], 50),
     "waiter": eye([150, -450, -1650], [-250, -560, -630], 50),
 }
-PARTS = {"nucleus": "Lightship", "membrane": "Onelongone", "cytoplasm": ("Leaf", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Alreadyprovided", "membrane": "Onelongone", "cytoplasm": ("Leaf", "even"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -17,7 +17,7 @@ SEED = 2041
 NAME = "It Still Only Uses the One"
 DESCRIPTION = "A flamingo standing over the core on its new leg. It had a bad one. It'd had a disagreement with a fence. And there's a man in the town who does legs, he does them for people. And they've rung him, and he's said how tall, and there's been a bit of a pause. And he's made it out of what they make racing bicycles out of. And he's come in the van to fit it himself, in his good jacket. And it's stood up. It's stood on it. And they're all in tears. And it's lifted the other one up and tucked it in."
 SUBJECT = "A zoo flamingo fitted with a prosthetic leg."
-PARTS = {"nucleus": "Turbine", "membrane": "Ohhesover", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Keepquitestill", "membrane": "Ohhesover", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living flamingo with a new leg",
     "today": "a man who does legs",

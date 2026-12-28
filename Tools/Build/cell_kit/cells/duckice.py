@@ -17,7 +17,7 @@ SEED = 2108
 NAME = "They Came In to Land and They Are Still Coming In"
 DESCRIPTION = "Looking down on a pond that's frozen over, and there's five ducks on it, and the core's the bread. Nobody'd told them. They've come in like they always do, with their feet out. And they've put their feet down, and there's no water, and they've kept going. The first one went right across and into the reeds. The second one's gone round twice and he's on his back. And there's one sat down, facing the way she came, going quite fast. She's got an expression on. And there's one stood dead still in the middle of it all with his legs going outwards. And a little girl's thrown some bread. And they can all see it. And nobody can stop."
 SUBJECT = "Ducks landing and sliding on a frozen pond"
-PARTS = {"nucleus": "Druse", "membrane": "Maybetheshallowend", "cytoplasm": ("Feather", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Keepquitestill", "membrane": "Maybetheshallowend", "cytoplasm": ("Feather", "even"), "sky": "Frost"}
 ORIGIN = {
     "maker": "five living ducks who weren't told",
     "today": "a little girl with the end of a loaf",

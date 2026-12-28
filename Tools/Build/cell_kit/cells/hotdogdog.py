@@ -17,7 +17,7 @@ SEED = 2036
 NAME = "It Is Not the Costume, It Is the People Following"
 DESCRIPTION = "A sausage dog in a bun, right over the core, with mustard on. It came second. A cat that was a bishop got first. And it had been all right with it. It had been all right with the bun. She'd made it out of a cushion, it was warm. But there's a Labrador behind and it's been behind since the start, and it's not taking its eyes off. And there's two more behind the Labrador. And there's a little lad with a real one, and he's looked at his, and he's looked at it. And it's just walking a bit quicker now. It's not running. You don't want to run."
 SUBJECT = "A dachshund in a hot dog bun costume at a village fete."
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Petal", "even"), "sky": "Theysaiditwasfair"}
+PARTS = {"nucleus": "Comebye", "membrane": "Veins", "cytoplasm": ("Petal", "even"), "sky": "Theysaiditwasfair"}
 ORIGIN = {
     "maker": "a living dachshund in a cushion",
     "today": "whoever has been following",

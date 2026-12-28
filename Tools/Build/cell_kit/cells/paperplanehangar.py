@@ -766,7 +766,7 @@ SHOTS = {
     "sums": look(-S * 620 - UP * 400 + F * 200, -S * 420 - F * 420 - UP * 660, 108, UP),
     "pencil": look(F * 460 - UP * 480 + S * 330, -F * 100 + S * 600 - UP * 600, 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Script", "cytoplasm": ("Pockets", "streams"), "sky": "Pencil"}
+PARTS = {"nucleus": "Peel", "membrane": "Script", "cytoplasm": ("Pockets", "streams"), "sky": "Skylights"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

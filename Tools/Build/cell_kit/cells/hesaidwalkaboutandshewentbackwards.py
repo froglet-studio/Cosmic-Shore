@@ -232,7 +232,7 @@ SHOTS = {
     "garden": eye([-100, -350, -1850], [0, -640, -580], 44),
     "box": eye([-600, 1000, -1350], [60, 700, -60], 46),
 }
-PARTS = {"nucleus": "Heartbeat", "membrane": "Signals", "cytoplasm": ("Leaf", "even"), "sky": "Tipis"}
+PARTS = {"nucleus": "Justoutforair", "membrane": "Signals", "cytoplasm": ("Leaf", "even"), "sky": "Tipis"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

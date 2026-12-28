@@ -17,7 +17,7 @@ SEED = 2032
 NAME = "He Had Only Gone In for the Ice"
 DESCRIPTION = "Looking down on a dog asleep on its back on a lilo in a swimming pool, and the core's its tummy. He'd saved for that lilo. It's got a place for a drink. And he'd blown it up himself, he'd had to have a sit down after. And he'd gone in for some ice. And he's come back out with the ice, and it's halfway across the pool with its legs in the air. And he's called it. And one of its ears has gone up. And then it's gone down again. He's stood on the side with a glass. He's got nowhere to put it."
 SUBJECT = "A dog asleep on its back on an inflatable lilo in a swimming pool."
-PARTS = {"nucleus": "Suds", "membrane": "Maybetheshallowend", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Comebye", "membrane": "Maybetheshallowend", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living dog, asleep",
     "today": "a man with a glass of ice",

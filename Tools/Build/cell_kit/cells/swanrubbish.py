@@ -17,7 +17,7 @@ SEED = 2055
 NAME = "They Have Done Very Well With What There Is"
 DESCRIPTION = "Two swans making a nest out of what there is, and the core's the egg. It's a canal behind a retail park. There isn't a reed for two miles. And there's a crisp packet, and there's a bit of blue rope, and there's half a sign, and there's a traffic cone that somebody's thrown in, and he brings it. He brings it and she looks at it and she puts it where it goes. And he's gone for another. And they've been let down before. It was washed out last year, and the year before that it was boys. And it's got a cone at each corner. And she's sat down on it. And he's stood there with a straw."
 SUBJECT = "Two mute swans building a nest from litter, rubbish and a traffic cone on a canal"
-PARTS = {"nucleus": "Peel", "membrane": "Fronds", "cytoplasm": ("Petal", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Stillorsparkling", "membrane": "Fronds", "cytoplasm": ("Petal", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "two living swans who are not fussy",
     "today": "everybody who dropped something",

@@ -17,7 +17,7 @@ SEED = 2112
 NAME = "He Only Came Down for the Milk"
 DESCRIPTION = "A penguin stood in the fridge with the door wide open, and the core's its front. It's ten past two in the morning, and he's come down for the milk. And it's stood there, on the bottom shelf, with the light on behind it. It's moved the salad. It's got one flipper on the butter. It isn't cold in there, it's just right, it's the first proper night it's had since it came. And it's looked at him. And he's looked at it. He's got his dressing gown on. And he's reached round, and it's leaned over a bit to let him, and he's got the milk. And he's said, thank you. And he's shut the door. And he's stood there in the dark. And he's opened it again, to see about the light."
 SUBJECT = "A penguin standing inside an open refrigerator at night"
-PARTS = {"nucleus": "Suds", "membrane": "Foam", "cytoplasm": ("Snowflake", "even"), "sky": "Pantry"}
+PARTS = {"nucleus": "Suds", "membrane": "Foam", "cytoplasm": ("Snowflake", "even"), "sky": "Justcameinformilk"}
 ORIGIN = {
     "maker": "a living penguin who's found somewhere nice",
     "today": "a man in a dressing gown who came down for the milk",

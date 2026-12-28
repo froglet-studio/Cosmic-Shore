@@ -660,6 +660,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Thelightisnotgood | an elephant threading a needle | needles, threads, trunks, patience |
 | Morepretendtea | a gorilla at a dolls' tea party | apes, dolls, cups, being small |
 | Bestofthree | a fox and a hen arm-wrestling over a barrel | foxes, hens, contests, barrels |
+| Comebye | a sheep with a whistle, and three dogs in the pen | sheep, hills, fences, being told |
+| Thatwasout | a giraffe who is the umpire's chair, and two mice at tennis | long necks, nets, games, summer |
+| Paidinfull | a narwhal in accounts, with the paid bills on the spike | horns, paper, ice, offices |
+| Itwillnotpop | a hippopotamus going up on a bubble of gum | bubbles, heavy things, floating, pink things |
+| Alreadyprovided | a walrus who has brought his own chopsticks | tusks, noodles, bowls, dinners out |
+| Stillorsparkling | a camel with a tap in each hump | camels, deserts, water, thirst |
+| Keepquitestill | an elephant painting a mouse as large as life | trunks, paint, portraits, large and small |
+| Ithasbeensometime | a dodo at the lost property, who has come about an umbrella | lost things, birds, counters, long ago |
+| Hedoestricks | a monkey with a barrel organ, and a man on a string | monkeys, music, strings, streets |
+| Justoutforair | a goldfish in a walking suit, out with the cat | fish, bowls, cats, walks |
+| Holdmysandwich | an ant with the bar over his head, and a strong man sitting down | ants, weights, picnics, strength |
+| Holdstillmadam | a hedgehog standing in for the pin cushion | spines, thorns, needles, dressmaking |
 | Itislovelyout | a snowman in a deckchair with a tall drink | snow, ice, beaches, hot days |
 | Heisallours | a very big cuckoo in a small nest, and the two who feed it | nests, reeds, eggs, birds |
 | Whoiswalkingwho | one man being walked by eight dogs | dogs, parks, ropes, anything that pulls |

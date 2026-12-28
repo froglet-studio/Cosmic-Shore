@@ -251,7 +251,7 @@ SHOTS = {
     "hanky": eye([700, -300, -1500], [250, -450, -300], 46),
     "film": eye([-1500, 900, -900], [0, 0, 0], 56),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Chandeliers", "cytoplasm": ("Grain", "even"), "sky": "Noneofyourbusiness"}
+PARTS = {"nucleus": "Holdmysandwich", "membrane": "Chandeliers", "cytoplasm": ("Grain", "even"), "sky": "Noneofyourbusiness"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

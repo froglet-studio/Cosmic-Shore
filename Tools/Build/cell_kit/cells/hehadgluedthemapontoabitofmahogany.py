@@ -236,7 +236,7 @@ SHOTS = {
     "pocket": eye([550, -400, -1600], [600, -580, -420], 42),
     "map": eye([-500, 500, -1650], [0, 80, 0], 66),
 }
-PARTS = {"nucleus": "Heartbeat", "membrane": "Compasses", "cytoplasm": ("Pip", "even"), "sky": "Overgrown"}
+PARTS = {"nucleus": "Itwillnotpop", "membrane": "Compasses", "cytoplasm": ("Pip", "even"), "sky": "Overgrown"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

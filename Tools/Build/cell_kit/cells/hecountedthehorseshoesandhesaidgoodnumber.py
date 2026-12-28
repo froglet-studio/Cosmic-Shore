@@ -237,7 +237,7 @@ SHOTS = {
     "wig": eye([-150, -250, -1950], [0, -560, -640], 46),
     "knives": eye([250, -250, -1950], [500, -520, -600], 38),
 }
-PARTS = {"nucleus": "Gears", "membrane": "Chandeliers", "cytoplasm": ("Star", "even"), "sky": "Itisforthewinter"}
+PARTS = {"nucleus": "Keepquitestill", "membrane": "Chandeliers", "cytoplasm": ("Star", "even"), "sky": "Itisforthewinter"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

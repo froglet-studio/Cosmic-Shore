@@ -237,7 +237,7 @@ SHOTS = {
     "hornblower": eye([-450, -300, -1950], [-300, -540, -620], 44),
     "mouth": eye([750, 250, -1650], [300, 450, -200], 56),
 }
-PARTS = {"nucleus": "Clocks", "membrane": "Kites", "cytoplasm": ("Star", "even"), "sky": "Skyrockets"}
+PARTS = {"nucleus": "Ithasbeensometime", "membrane": "Kites", "cytoplasm": ("Star", "even"), "sky": "Skyrockets"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -17,7 +17,7 @@ SEED = 2068
 NAME = "There Is Somebody in There and They Want to Come Out"
 DESCRIPTION = "A cat sitting on a printer, over the core. It's warm. That's why it's on there, it's nothing to do with the printer. And then there's a noise. There's something in there. It's gone rrr, and it's gone tick tick tick. And there's a bit of white come out. And it's put a foot on it, very quick. And it's gone back in. No, it hasn't, there's more. There's a lot more, and it's got it by the corner now and it's pulling. It's somebody's holiday insurance. And it's jammed. And she's shouted from downstairs has it come out. And it's got both feet in the paper tray. It's in up to the shoulder. It'll have them out of there."
 SUBJECT = "A house cat on a computer printer attacking the paper as it comes out."
-PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Splinter", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Thatwasout", "membrane": "Foam", "cytoplasm": ("Splinter", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living cat, on a warm printer",
     "today": "forty-one pages of somebody's insurance",

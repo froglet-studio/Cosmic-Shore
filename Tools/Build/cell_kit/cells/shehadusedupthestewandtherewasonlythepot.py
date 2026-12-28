@@ -241,7 +241,7 @@ SHOTS = {
     "ladder": eye([700, -400, -1600], [180, -480, -690], 52),
     "town": eye([-300, 520, -1200], [40, 60, 300], 74),
 }
-PARTS = {"nucleus": "Cauldron", "membrane": "Missedabit", "cytoplasm": ("Spore", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Alreadyprovided", "membrane": "Missedabit", "cytoplasm": ("Spore", "even"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

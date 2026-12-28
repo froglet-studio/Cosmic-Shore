@@ -17,7 +17,7 @@ SEED = 2079
 NAME = "It Comes In Through Her Door and It Eats Her Tea"
 DESCRIPTION = "A hedgehog with its front feet in the cat's bowl, which is the core, and the cat sat behind it. It comes in at ten. It comes in through her door, it's got her name on. It doesn't look at anybody. It makes a noise like a small man eating soup. And she's watching. She's had a go at it, in June, she put her foot on it. She won't be doing that again. And they've bought it its own bowl, they've put it outside, and it's walked past that. It's salmon in this one. And it's finished, and it's gone round the edge with its tongue. And it's gone out again, and the door's gone flap. And she's looked in the bowl."
 SUBJECT = "A hedgehog eating a cat's food from its bowl while the cat watches."
-PARTS = {"nucleus": "Moths", "membrane": "Veins", "cytoplasm": ("Grain", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Alreadyprovided", "membrane": "Veins", "cytoplasm": ("Grain", "even"), "sky": "Window"}
 ORIGIN = {
     "maker": "a living hedgehog, at ten every night",
     "today": "a cat who has learned something",
