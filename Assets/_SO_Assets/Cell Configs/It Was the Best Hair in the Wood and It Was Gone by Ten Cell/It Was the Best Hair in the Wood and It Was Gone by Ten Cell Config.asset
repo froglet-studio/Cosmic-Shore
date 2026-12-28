@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the Best Hair in the Wood and It Was Gone by Ten Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the Best Hair in the Wood and It Was Gone by Ten
+  Description: There was a branch on the floor and it was dead. It had been dead for about six years and nobody had given it a thought. And it was a night in January, and it was wet and it was just about nothing degrees, it was not one thing or the other. And there was something in the branch and it did hair. That was all that it did. And it had waited since last year. And it had started at the one end. And there was an old lady and she had come through the wood in the morning in her rollers with a scarf on, she was going to be late. And she had stopped. And it was white. It was as fine as anything, it was all brushed over to the one side in a wave, and there was not a hair out of place. It was down to the floor. And it was on a stick. And she had put her hand up to her scarf. And she had been going to the same place for forty years, and it was a bus, and it had never come out like that. And she had got down with her ear on it. And she had said, who does it. And there was a very small voice, and it had said that it was full up until next January. And there was a bit of sun coming in down the end of the path. And she had taken the scarf off, and she had said, can you do me before it gets here. Fly in down the long white hair, over the wave, round the core, and do not breathe on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e0875bcbd618111f56c2e8da249d7686, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b60aa2269e29649a68beeb8677ca8bab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 15100
+    FrenzyExit: 14500
+    RestlessEnterVolume: 12582200
+    RestlessExitVolume: 12579000
+    FrenzyEnterVolume: 12632600
+    FrenzyExitVolume: 12623000

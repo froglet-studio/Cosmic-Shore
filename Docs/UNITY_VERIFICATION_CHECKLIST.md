@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Were Only Painted On but You Did Not Like to Check to He Was Only Minding It for Somebody and It Was Still Warm (2026-12-27, `claude/forest-cells-208`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{spicebushwood,leatherboatwood,pagodatreewood,camelthornwood,huonpinewood,reindeermosswood,witchsbutterwood,coralfungiwood,chickenofthewood,hairicewood,beefsteakwood,hooffunguswood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Were Only Painted On but You Did Not Like to Check: in along the green back, between the two eyes, round the core, and do not blink.
+- [ ] Four Hundred Thousand Got On and He Had Only the Two Oars: in up the black river, over the white petals, round the core, and wipe your feet.
+- [ ] The Builder Had Been Late So the Tree Had Made a Start: in up the steps, from roof to roof, round the core, and say it was the cart.
+- [ ] The Whole Tree Was Ears and the Giraffe Had Said It Anyway: in past the thorns, round the big fold and the little fold, in to the core, and whisper.
+- [ ] There Was Only the One Tree and He Had Counted Forty: in under one arm, over the next, right round the core, and mind the elbow.
+- [ ] It Had Been Eating Its Own Hats All This Time: in between the points, down where it forks and it forks again, round the core, and look at your dinner.
+- [ ] She Had Put It Down on the Gate and Gone In for the Toast: in along the folds, over and under, round the core, and bring your own toast.
+- [ ] He Had Gone Down Eleven Fathoms and There Was a Bus Stop: in along the rope, down among the pink fingers, round the core, and give it the two pulls.
+- [ ] She Had Brought a Cake and They Had Not Said a Word: in along the bottom shelf, up from row to row, round the core, and have a bit of cake.
+- [ ] It Was the Best Hair in the Wood and It Was Gone by Ten: in down the long white hair, over the wave, round the core, and do not breathe on it.
+- [ ] The Oak Had Ordered It Rare and It Had Been There a Year: in over the rim, along the red, up the white lines, round the core, and leave something for the oak.
+- [ ] He Was Only Minding It for Somebody and It Was Still Warm: in under the hoof, past the grey rings, down to the ember, round the core, and keep it going.
+
 ## 🔴 Twelve forests, Her Hands Were Seventeen and the Rest of Her Was Ninety to It Was Still Laying a Place for Somebody Quite Large (2026-12-27, `claude/forest-cells-207`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{sheabutterwood,fevertreewood,paloverdewood,buttonbushwood,fringetreewood,ninebarkwood,hardyorangewood,monkeyflowerwood,nikauwood,butternutwood,podocarpwood,coffeetreewood}.py`.

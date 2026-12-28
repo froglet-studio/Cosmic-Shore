@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Was Only Minding It for Somebody and It Was Still Warm Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 32aebf9d48a0ea2b54cb0aec10a242c6, type: 2}
+  - {fileID: 11400000, guid: 38188fe9fea1a36d000abc6bb6095437, type: 2}
+  - {fileID: 11400000, guid: 22869fad33004ff09430028877f5d1bb, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: a2cd7841004b3203dd87e3b3c3092a03, type: 2}
+  - {fileID: 11400000, guid: e9f98966df8cb1d4188db0c3104667de, type: 2}
+  - {fileID: 11400000, guid: e5c33539af4ca14200e4804668d1ed6f, type: 2}
+  - {fileID: 11400000, guid: bf2f837a3df22428d46f1f659f83065c, type: 2}
+  - {fileID: 11400000, guid: a4c619068c323fa4d11423660b40b8fc, type: 2}
+  - {fileID: 11400000, guid: 7748e506de41b9f62c6b20848bc24323, type: 2}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Only Minding It for Somebody and It Was Still Warm Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Only Minding It for Somebody and It Was Still Warm
+  Description: There was a tree and it looked as if a horse had walked up it. There were hooves on it, one above the other, they were grey and they had the rings, and there was no horse. And there was a man in a grass coat. And it was cold. It was the sort of cold where you do not stop walking. And he had got one of them off with his axe, and he had made a hole in it, and he had put a bit of the fire in. It was only a little bit. It was about as big as a bean. And he had shut it up with a leaf and he had put it in his bag. And it does not go out. It does not do anything, it sits in there and it thinks about it. And he had gone up over the top of the mountain with it. And there was another man, and he had had an argument with that one. And he had lain down. And there was a lot of snow. And it was five thousand years, and there were two people in shorts, and they had said, what is that. And they had taken him to a very clean room, and they had gone all through his bag. They had written it down. And there was a lady with gloves on and tweezers, it was late, it was only her there. And she had undone the leaf. And she had said, oh. And she had bent down. And she had blown on it. Fly in under the hoof, past the grey rings, down to the ember, round the core, and keep it going.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50d3557d35f986eca41ac7d2f44df55f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: df1185ec01be28ade59abac0b2c612b0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 18267200
+    RestlessExitVolume: 18264000
+    FrenzyEnterVolume: 18316600
+    FrenzyExitVolume: 18307000

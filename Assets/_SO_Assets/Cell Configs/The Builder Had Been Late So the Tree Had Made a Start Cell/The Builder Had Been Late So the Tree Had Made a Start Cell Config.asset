@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Builder Had Been Late So the Tree Had Made a Start Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Builder Had Been Late So the Tree Had Made a Start
+  Description: There was a monk and there was a hill, and there was going to be a temple on it. It was going to have the five floors. And there was a builder, and he had said that he would be there on the Monday. And the monk had swept the place where it was going to go. And it was a very nice place, there was just a tree in the middle of it. And on the Monday nobody had come. And he had swept it again. And he had sat down under the tree and he had told it all about it. He had said, there is going to be a roof, and then there is another roof on that. And the corners go up. And there will be something hanging off the corners that makes a noise. And the tree had listened. It had not got a lot on. And it was a Monday every week, and there was always some reason, there was a cart, there was his mother. And it had been a hundred and forty years, and there had been a few monks. And there was a man had come up the hill with a plank. And he had stopped at the top. There were five of them. They went up into the cloud, and every corner was turned up as neat as a napkin, and there were beads on it and they were all just clicking. And there was somebody in there humming, on the third. And he had said, I have come about the temple. And the monk had handed him the broom. Fly in up the steps, from roof to roof, round the core, and say it was the cart.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 12fbea85f33294a1e70a4d8c572cdb9e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 893e3f1158abdb750b45477067c114e6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 63292200
+    RestlessExitVolume: 63289000
+    FrenzyEnterVolume: 63340600
+    FrenzyExitVolume: 63331000

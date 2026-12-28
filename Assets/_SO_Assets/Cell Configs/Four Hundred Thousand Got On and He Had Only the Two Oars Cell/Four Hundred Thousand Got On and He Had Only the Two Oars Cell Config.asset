@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Four Hundred Thousand Got On and He Had Only the Two Oars Cell Config
+  m_EditorClassIdentifier:
+  CellName: Four Hundred Thousand Got On and He Had Only the Two Oars
+  Description: There was a river and it was black, it was the colour of tea that you have forgotten. And there was no road. There was only the river, and there was a tree up at the top of it, and it was in flower for the six weeks, and it was the best there was. And there was a man and he had bees. He had four hundred thousand, and he had a raft. And they were all in their boxes. And he had said, everybody stay where you are and nobody is to go out until we get there. And it was four hours. And there was a hum. And then there was a bit of a different hum. And somebody had seen a white one, up ahead, round the bend. And they had gone. They had all gone, all at once, it was like when somebody lets go of a rug. And the raft had come up out of the water about a foot. And he was standing there on it with the two oars. And he had tied up. And he had had his sandwich. And you could hear it all through the wood, it was like a big lorry that is somewhere being happy. And in the evening they had come back, one at a time, and every one of them had wiped her feet. And he had counted them on. And it was such honey. And it had gone very low in the water going home, and there was one that had got her own little oar. Fly in up the black river, over the white petals, round the core, and wipe your feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a70ccb040f0d039dd4f95e74f6a1d9fa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e6a4aa4c1a5d24630ce20f9b76c71747, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 17004200
+    RestlessExitVolume: 17001000
+    FrenzyEnterVolume: 17054600
+    FrenzyExitVolume: 17045000

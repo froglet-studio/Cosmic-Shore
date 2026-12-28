@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Oak Had Ordered It Rare and It Had Been There a Year Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Oak Had Ordered It Rare and It Had Been There a Year
+  Description: There was an oak and it had been sat at the same table for four hundred years, and nobody had come. And then one day there was a tongue. It had come out of the side, quite low down, it was pink and it was wet. And it had got bigger. And it was a steak. It was as thick as that, it was red, and it had the lines in it where the fat goes, and if you pressed it there was a bit of juice. And there was a waiter, and he had been walking home across the field with his bag. And he had stopped. He had stopped the way that you do. And he had put the cloth over his arm. And he had said, good evening, and is everything all right with your meal. And the oak had looked down. And it had not liked to say. It had not ordered it. It did not know who had. And it was eating the oak, was the thing, it was eating it from the inside, ever so slowly, and it had turned all the wood in there a most lovely brown. They make sideboards. And the oak had said, it is a bit much. And the waiter had said, would you like it wrapped. And there was a cow and it had come over to the fence. And they had all looked at the cow. And it had looked at the plate. And there was the longest silence that there has ever been in that field. Fly in over the rim, along the red, up the white lines, round the core, and leave something for the oak.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e1075a56fd195ca765391ad74955201e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4e6c27f947ea58fc20841ee414d7e5e4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 13200
+    FrenzyExit: 12600
+    RestlessEnterVolume: 28373200
+    RestlessExitVolume: 28370000
+    FrenzyEnterVolume: 28422600
+    FrenzyExitVolume: 28413000

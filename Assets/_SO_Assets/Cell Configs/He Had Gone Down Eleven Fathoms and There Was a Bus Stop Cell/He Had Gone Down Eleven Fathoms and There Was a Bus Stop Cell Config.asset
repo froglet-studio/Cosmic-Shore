@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Gone Down Eleven Fathoms and There Was a Bus Stop Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Gone Down Eleven Fathoms and There Was a Bus Stop
+  Description: There was a diver and he had the brass hat on and the lead boots, and he was looking for the reef. And it was very quiet. And he had been walking for an hour. And he had thought that it was an easy one, there was no current to speak of. It was green all round and the light came down in bars. And there were these tall things going up, with a sort of a bark on. And he had noted it. He had a slate. And there it was. It was pink and it was yellow and it was white at the tips, it was going up in fingers, it was the best that he had ever seen. And he had got down on his knees. And there was a squirrel. And he had looked at it through the glass. And he had written, brown, furry, quick, and he had drawn the tail. And there was a lady with a dog, and she had said good morning. And he had not heard. He had bubbles going. And the dog had looked at the boots. And he had turned the map round the other way up. And it was very quiet in the hat. And she had said, are you all right in there. And he had thought about the boat, and there were six men on the boat with a rope, and he had felt it. And it went off through the trees, a very long way, and it was still attached. And he had given it the two pulls. Fly in along the rope, down among the pink fingers, round the core, and give it the two pulls.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f64383545a83f2cb2ec2895c9f2eb93a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9fae499e6a89f5fe229ec0b6ed0a5fa2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 54305d8e0b5e205afd75eab8316c07ed, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 19973200
+    RestlessExitVolume: 19970000
+    FrenzyEnterVolume: 20021600
+    FrenzyExitVolume: 20012000

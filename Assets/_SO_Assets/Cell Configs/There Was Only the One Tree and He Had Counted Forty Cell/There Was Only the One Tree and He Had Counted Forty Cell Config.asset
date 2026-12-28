@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Only the One Tree and He Had Counted Forty Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Only the One Tree and He Had Counted Forty
+  Description: There was a mountain and there was a wood on it, and there was a man had been sent to count it. He had a tape and he had a tin of paint. And he had done one, and he had put a dab on it, and he had done two. And it was raining. It had been raining there since before there were people. And they were all bent down, they went into the moss and there was another one came up. And they were all boys. That was the thing. There was not one girl in the whole wood. And he had got up to forty. And he had sat down on a bit of it and he had got his sandwiches out. And there was a voice, and it was ever so slow, and it had said, that is my elbow. And he had moved along. And it had said, that is my elbow too. And he had looked behind him, and he had looked all the way down the hill to the lake, and there was his paint on it, one, two, three. And he had said, how many of you are there. And you could hear it thinking. It puts on about as much as a fingernail in a year. And it had put its arm down for a minute, it had been when the ice was going out, and it had got a bit comfortable. And it had said, is it still Wednesday. And he had said that it was. And he had written it down, and it was a one, and he had walked home in the wet. Fly in under one arm, over the next, right round the core, and mind the elbow.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2fb6f05d229618a320c6c7acd6aaf3c4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 81e563aba8a2505e99c8185bd94fcd0b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 18217200
+    RestlessExitVolume: 18214000
+    FrenzyEnterVolume: 18265600
+    FrenzyExitVolume: 18256000
