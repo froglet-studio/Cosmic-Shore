@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 SixWaysAtOnce, ThirdTouch, OutOfTheCase, OneDrop, RunsOutOfFloor, SqueezeAndGlide (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SixWaysAtOnce**: do the arms of the last crystal stay apart, or run together from far off?
+2. **ThirdTouch**: can you fly between the lobes of the open trap?
+3. **OutOfTheCase**: is the wide butterfly too near the one with small wings?
+4. **OneDrop**: does the crown read from the side, and can you fly through it?
+5. **RunsOutOfFloor**: can you fly under the curling lip?
+6. **SqueezeAndGlide**: one jellyfish four times, or four of them?
+
 ## 🔴 LandsOnItsFeet, FourFeetOff, MeasuresTheTwig, ByMorning (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

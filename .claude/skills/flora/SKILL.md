@@ -1088,6 +1088,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **Day over night, with the arrows turned round, says why.** Two small pictures that differ in one thing explain more than one large one.
 * **A famous sequence is named at once.** The falling cat, the galloping horse and the inchworm's loop were each named by both judges with the words of the lesson itself.
 * **A horse small in the picture is a dog.** Give it a long straight face, a hanging mane and a tail of several strands.
+* **Fill the cut side of water in columns, each cut to the height the water has there.** A square grid under a curve makes a city skyline.
+* **The crystal eats what stands within 8 units of the origin.** A whole limb can go missing on one side only: move the figure, not the limb. If all three root prisms sit that close, nothing is joined and every prism is 'out of the body's reach': raise `clear` in `lit`.
+* **A six-sided plate wants rings of six-sided tiles**, not a square grid.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

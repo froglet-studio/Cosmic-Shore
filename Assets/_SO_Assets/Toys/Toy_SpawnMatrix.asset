@@ -26013,6 +26013,90 @@ MonoBehaviour:
     - shelf: ByMorningFlora
       config: ByMorning Flora Time
       id: 0cde93736e95a870c7f6abf4c9f6bbb6
+  - Name: SixWaysAtOnce
+    configs:
+    - shelf: SixWaysAtOnceFlora
+      config: SixWaysAtOnce Flora Charge
+      id: 54f6e80c2e987940bc98ba5cff38860d
+    - shelf: SixWaysAtOnceFlora
+      config: SixWaysAtOnce Flora Mass
+      id: fa70b9e8cd6a77046736bebf1897687f
+    - shelf: SixWaysAtOnceFlora
+      config: SixWaysAtOnce Flora Space
+      id: b3b92e118efc16266effe9c1dca7bcff
+    - shelf: SixWaysAtOnceFlora
+      config: SixWaysAtOnce Flora Time
+      id: 1b9ec1bf6118e33d7dbb750f0ad20c12
+  - Name: ThirdTouch
+    configs:
+    - shelf: ThirdTouchFlora
+      config: ThirdTouch Flora Charge
+      id: 9da3c42554d3ea9556d092c19283394a
+    - shelf: ThirdTouchFlora
+      config: ThirdTouch Flora Mass
+      id: d5554be7a6c85ce98da82fd784bfd63f
+    - shelf: ThirdTouchFlora
+      config: ThirdTouch Flora Space
+      id: 5ea9e649fbfce04c064e282fead82167
+    - shelf: ThirdTouchFlora
+      config: ThirdTouch Flora Time
+      id: 3b2b4dc53dbd8307c0eef6f4d0c9b6e2
+  - Name: OutOfTheCase
+    configs:
+    - shelf: OutOfTheCaseFlora
+      config: OutOfTheCase Flora Charge
+      id: 81a19458f0eb0e08f94d61ffc4abe048
+    - shelf: OutOfTheCaseFlora
+      config: OutOfTheCase Flora Mass
+      id: 6310b4cc4ef9a00d43af0a4c6bf3a9a1
+    - shelf: OutOfTheCaseFlora
+      config: OutOfTheCase Flora Space
+      id: ddd8899b3bd947bd8a2e880a8bc677e4
+    - shelf: OutOfTheCaseFlora
+      config: OutOfTheCase Flora Time
+      id: 20eb7bc0f98c2e8c10b5409f8f153693
+  - Name: OneDrop
+    configs:
+    - shelf: OneDropFlora
+      config: OneDrop Flora Charge
+      id: 4ac91278eb56982beb65b44b3e5f3cfd
+    - shelf: OneDropFlora
+      config: OneDrop Flora Mass
+      id: 8d7f7ded16ca0e33f03d1b5b0805cb73
+    - shelf: OneDropFlora
+      config: OneDrop Flora Space
+      id: f881be4d6a2ede42475ba21b450b9bb8
+    - shelf: OneDropFlora
+      config: OneDrop Flora Time
+      id: a9a056866c7cca81156177fb94be1fa0
+  - Name: RunsOutOfFloor
+    configs:
+    - shelf: RunsOutOfFloorFlora
+      config: RunsOutOfFloor Flora Charge
+      id: dec223982eac44158742b45c98564a78
+    - shelf: RunsOutOfFloorFlora
+      config: RunsOutOfFloor Flora Mass
+      id: d3bfffc8e25c8c1d219bd2e2aeea1a20
+    - shelf: RunsOutOfFloorFlora
+      config: RunsOutOfFloor Flora Space
+      id: 9d0602bdca9b5d76ae510bb067793dce
+    - shelf: RunsOutOfFloorFlora
+      config: RunsOutOfFloor Flora Time
+      id: 8ff563cb680843f6d4e1857c74b28855
+  - Name: SqueezeAndGlide
+    configs:
+    - shelf: SqueezeAndGlideFlora
+      config: SqueezeAndGlide Flora Charge
+      id: 1c77a73f312b11167225a31118e4a990
+    - shelf: SqueezeAndGlideFlora
+      config: SqueezeAndGlide Flora Mass
+      id: b5175d01333a8f91d200dca7d19ee5eb
+    - shelf: SqueezeAndGlideFlora
+      config: SqueezeAndGlide Flora Space
+      id: 28d0f10dca28b31c95d7c1f78d1445f8
+    - shelf: SqueezeAndGlideFlora
+      config: SqueezeAndGlide Flora Time
+      id: c0e00900d0a91f9f89cceea24a590435
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -29788,6 +29872,18 @@ MonoBehaviour:
     Description: "It is measuring something and will not say for whom. Each element is its own plant."
   - Species: ByMorning
     Description: "It was folded in the dark by someone in a great hurry. Each element is its own plant."
+  - Species: SixWaysAtOnce
+    Description: "No arm knows what the other five are doing, and they agree. Each element is its own plant."
+  - Species: ThirdTouch
+    Description: "It counts to two and then stops being patient. Each element is its own plant."
+  - Species: OutOfTheCase
+    Description: "It went in as one thing and has been told nothing about it. Each element is its own plant."
+  - Species: OneDrop
+    Description: "It goes in, and the water argues, and the water forgets. Each element is its own plant."
+  - Species: RunsOutOfFloor
+    Description: "It has come a thousand miles and trips on the last step. Each element is its own plant."
+  - Species: SqueezeAndGlide
+    Description: "Most of getting there is the part where it does nothing. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
