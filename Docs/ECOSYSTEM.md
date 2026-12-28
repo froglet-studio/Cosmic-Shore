@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Only Wanted a Table by the Window, It Was Something About Marmalade, She Has Got a Leaf Now, They Are Only at the Ears, It Is on the Hook by the Door, They Went Up on the Friday** (2026-12-25), six cells:
+
+- **He Only Wanted a Table by the Window**: He has pulled a few strings. There are about four hundred of them, they come down out of the dark, and he did not like to ask. The first one put the lights on in Norway. The second one was a goose. And he has just given the red one a little tug, and somewhere a long way up, somebody said what.
+- **It Was Something About Marmalade**: He has lost his train of thought. It has got eleven carriages. It went past the end of the garden with all its lights on, and there was something about marmalade, and his mother, and a very good idea in the last one. He is standing on the platform. He says it will come back to me, and they have looked it up, and it is Thursdays.
+- **She Has Got a Leaf Now**: She is the apple of his eye. She is in there now, she has got a little chair. It is ever so nice, you can see right out. When he laughs you have to hold on. She has asked if he would mind not reading in bed, because of the light, and he says anything for you.
+- **They Are Only at the Ears**: They have gone the whole hog. It is a long way. It is nine miles from the tail to the snout, and there is nowhere to sit. Most people only do the leg. They have got a flask, and proper boots on. She says shall we just go back, and he says we have done the bacon now.
+- **It Is on the Hook by the Door**: Take the weight off your feet, she said. So he has. He has hung it up. It is on the hook by the door, and the hook is not happy. And he has gone up. He is on the ceiling with his cup of tea, and he says that is better, and there are nine others up there already.
+- **They Went Up on the Friday**: The prices have gone through the roof. You can see where. There are eleven holes. There was a nine, and two fours, and they went straight up through the tins. She has got a bucket under it. The man from upstairs has come down, and he says is this your seven.
+
 **It Was a Bath, It Is in a Fit at the Moment, That Must Be What It Was For, There Is Nobody Else in the Bakery, It Is Mostly Uncle Derek, They Are Going Like Umbrellas** (2026-12-25), six cells:
 
 - **It Was a Bath**: Any port in a storm. There is a very bad storm, and there is a lady with the door open, and it is a bath. There are eleven boats in it. They have got a tug. She says does anybody want a towel. The biggest one is sat with the tap in its ear, and it says no no, this is lovely, this is ideal.

@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Only Wanted a Table by the Window, It Was Something About Marmalade, She Has Got a Leaf Now, They Are Only at the Ears, It Is on the Hook by the Door, They Went Up on the Friday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Only Wanted a Table by the Window, It Was Something About Marmalade, She Has Got a Leaf Now, They Are Only at the Ears, It Is on the Hook by the Door, They Went Up on the Friday". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Only Wanted a Table by the Window**: In among the strings, round the goose, and straight up the red one to see who said what
+2. **It Was Something About Marmalade**: Alongside the trucks, over the marmalade, and up to the last one before it goes
+3. **She Has Got a Leaf Now**: In between his lashes, once round the apple, and out along the inside of the lid
+4. **They Are Only at the Ears**: Up over the tail, along the back past the walkers, and off the end of the snout
+5. **It Is on the Hook by the Door**: Round the hat stand without knocking it, then up and along the ceiling with the others
+6. **They Went Up on the Friday**: Up through one hole, round the seven, and down through the next one
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Was a Bath, It Is in a Fit at the Moment, That Must Be What It Was For, There Is Nobody Else in the Bakery, It Is Mostly Uncle Derek, They Are Going Like Umbrellas (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Was a Bath, It Is in a Fit at the Moment, That Must Be What It Was For, There Is Nobody Else in the Bakery, It Is Mostly Uncle Derek, They Are Going Like Umbrellas". Never run in Unity. Toy Box, Cell Selector.
