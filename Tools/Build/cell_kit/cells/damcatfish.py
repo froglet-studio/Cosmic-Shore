@@ -17,7 +17,7 @@ SEED = 1335
 NAME = "As Big As a Car, He Said"
 DESCRIPTION = "There's a dam, and it doesn't matter which one, and at the bottom of it there is a catfish. The divers went down to look at a gate, and they came straight back up, and they won't go down there again. As big as a car, he said. It opened its mouth. It's the same dam everywhere. It's always the divers, and it is always somebody's cousin who knows one of them, and it is always a car, although it used to be a calf. Nobody has got a photograph. The fish has heard about it too. It has been under there for sixty years, and it has never seen a diver."
 SUBJECT = "The folk tale of the giant catfish at the bottom of the dam that frightened the divers."
-PARTS = {"nucleus": "Beaverlodge", "membrane": "Bigtank", "cytoplasm": ("Angling", "even"), "sky": "Culvert"}
+PARTS = {"nucleus": "Shewonitatthefair", "membrane": "Bigtank", "cytoplasm": ("Angling", "even"), "sky": "Culvert"}
 ORIGIN = {
     "maker": "a living catfish of any size at all",
     "today": "a creature that gets bigger every time that somebody tells you about it",

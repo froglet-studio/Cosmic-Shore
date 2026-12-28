@@ -156,7 +156,7 @@ SHOTS = {
     "upside down": beside(2, 330, -330),
     "flask": eye(frame(TOP)[0] + np.array([330, 260, -480]), frame(TOP)[0] + UP * 230, 96),
 }
-PARTS = {"nucleus": "Halfwayin", "membrane": "Heneedstogo", "cytoplasm": ("Filings", "layers"), "sky": "Circuitboard"}
+PARTS = {"nucleus": "Everythingisfreshtoday", "membrane": "Heneedstogo", "cytoplasm": ("Filings", "layers"), "sky": "Circuitboard"}
 FLORA = [
     {"species": "Mistletoe", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Hibiscus", "element": "Time", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},
