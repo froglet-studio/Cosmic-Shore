@@ -17,7 +17,7 @@ SEED = 1730
 NAME = "It Has Not Said Which Way It Is Voting"
 DESCRIPTION = "It's the big room, where they do the laws. And it's gone eleven at night. There's a man on his feet, he's been on his feet since nine, it's about drains. And there's one asleep, and there's one doing a crossword under the desk. And there's something gone past the lamp. And it's come round again. It's a bat. And they've all gone like that, with their papers on their heads. And the man in the big chair's said, order. Well, it doesn't know. It's gone all along the one side having a look at them, and then it's gone all along the other side, very fair. And the man with the drains has kept going. He's waited eleven weeks to do this. And it's gone out through the door that says yes, and they've had to count it all again."
 SUBJECT = "A bat flying round the debating chamber of parliament during a late sitting, members on both benches ducking"
-PARTS = {"nucleus": "Swings", "membrane": "Roots", "cytoplasm": ("Splinter", "even"), "sky": "Hewentthatway"}
+PARTS = {"nucleus": "Swings", "membrane": "Goodevening", "cytoplasm": ("Splinter", "even"), "sky": "Hewentthatway"}
 ORIGIN = {
     "maker": "a living bat, who only came in for a moth",
     "today": "everybody on both sides",

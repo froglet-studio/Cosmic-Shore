@@ -17,7 +17,7 @@ SEED = 1914
 NAME = "It Can See That You Have Got a Pear"
 DESCRIPTION = "There's a woman in Queensland and she's having her breakfast. And it's gone dark. And she's looked up and there's a cassowary at the patio doors. It's as tall as she is, and it's got a thing on its head like the front of a boat, and it's looking at the fruit bowl. And you're not to run. They tell you that at school. You're to be a tree. And she's sat there being a tree with a spoon. And it's knocked, with its head, ever so gently. And it's got feet on it like a set of garden tools. And her husband's come in and he's said, who's had the last pear. And she's not said anything. She's just moved her eyes."
 SUBJECT = "southern cassowary looking in at a patio door for fruit"
-PARTS = {"nucleus": "Ribcage", "membrane": "Fronds", "cytoplasm": ("Petal", "even"), "sky": "Saysitagain"}
+PARTS = {"nucleus": "Ribcage", "membrane": "Goodevening", "cytoplasm": ("Petal", "even"), "sky": "Saysitagain"}
 ORIGIN = {
     "maker": "a living cassowary who has seen the fruit bowl",
     "today": "a woman who is being a tree",

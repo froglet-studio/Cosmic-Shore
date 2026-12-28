@@ -17,7 +17,7 @@ SEED = 2000
 NAME = "It Says It Has Been Washed"
 DESCRIPTION = "A tree frog in a bag of salad with its arms round the core, looking out at the top. She'd done the dressing. She'd got the big bowl out and everything. And she's opened the bag, and there's rocket, and there's the red one nobody likes, and there's a frog. And it's come from Spain. It's been in a lorry, and it's been in a warehouse, and it's been on a shelf next to the hummus. And it's very cold, so it's only moved one eye. And she's rung the shop. And the lad's said, does it say on the bag. And she's looked. It says may contain nuts. So it's in the airing cupboard. And they had chips."
 SUBJECT = "A live tree frog found in a bag of supermarket salad."
-PARTS = {"nucleus": "Itsaysitonthemenu", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Itsaysitonthemenu", "membrane": "Nearlyhadit", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living frog who came from Spain",
     "today": "a lady who has done the dressing",

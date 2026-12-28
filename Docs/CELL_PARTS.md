@@ -1164,6 +1164,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Lethimoutabit | a kite flying its boy | still | wind, kites, balloons, clouds, gliding |
 | Doublewindsor | a gorilla whose tie is a python | still | snakes, apes, mirrors, getting dressed |
 | Upperiscope | a mole with a periscope, and the gardener over the wrong hole | still | moles, roots, gardens, worms, under things |
+| Shelaiditherself | a hen on an egg as tall as a house | still | eggs, birds, nests, unlikely claims |
+| Nearlyhadit | a frog with his tongue out as far as the ceiling, after a mark | still | frogs, flies, tongues, near misses |
+| Threeturnsandstop | a clockwork rabbit, and the mice who are winding him | still | clocks, mice, machines, toys |
+| Whereistherestofme | a sea serpent with a map, and some of him further along | still | serpents, seas, being lost, very long things |
+| Itwasonlydamp | a yeti after the drier | still | snow, baths, fur, warm air |
+| Hehasgotoff | a horse who has got off the roundabout, pole and all | still | horses, fairs, going round, setting off |
+| Itgoesonlikethat | a rabbit out of a hat, with a hat, with a rabbit in it | still | hats, tricks, things on things |
+| Blowintothisend | a tuba, a mouse, and all that has come out of the other end | still | pipes, bands, wind, noise |
+| Goodevening | a shark who has called about the room, with flowers | still | sharks, teeth, doors, visitors |
+| Itpicksupeverything | a carpet sweeper that has had the cat, the bicycle and an aunt | still | dust, bags, brushes, tidy people |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

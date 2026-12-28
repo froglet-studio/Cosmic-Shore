@@ -17,7 +17,7 @@ SEED = 1921
 NAME = "It Cannot Get to Sleep for Its Own Head"
 DESCRIPTION = "There's a road in Finland and there's no lights on it, and there's reindeer on it. And they don't move, they just look at you. So there's a man with a pot of paint, and it's that paint they have for bicycles. And he's done the antlers. He's done forty of them, and he's got it on his trousers. And it got dark. And somebody's come round the corner in a van and there's a Christmas tree in the road, and it's walked off. And he's rung the police. And they've said, how many branches. And the reindeer's laid down for the night and it's shut its eyes. And it's opened them again. It's like trying to go to sleep in a chip shop."
 SUBJECT = "reindeer in Finland with its antlers sprayed with reflective paint so that drivers can see it at night"
-PARTS = {"nucleus": "Eyesopenplease", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Notinservice"}
+PARTS = {"nucleus": "Eyesopenplease", "membrane": "Hehasgotoff", "cytoplasm": ("Snowflake", "even"), "sky": "Notinservice"}
 ORIGIN = {
     "maker": "a living reindeer who was only standing in the road",
     "today": "a man with a pot of paint",
