@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -340,6 +341,7 @@ def build(w):
     dragon(w)
     water(w)
     core(w)
+    air.fill(w, "boat", "river", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="gulls")
     land.first(w, "man", "head", "fin", "dragon", "sail", "hull", "tree", "rock", "water", "core")
     room.open_starts(w)
 

@@ -162,7 +162,7 @@ SHOTS = {
     "chair": eye([-120, -620, -1040], [-60, -760, -500], 96),
     "side": eye([-1060, 300, -420], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Swordinstone", "membrane": "Tendrils", "cytoplasm": ("Spark", "even"), "sky": "Curtainup"}
+PARTS = {"nucleus": "Swordinstone", "membrane": "Tendrils", "cytoplasm": ("Spark", "even"), "sky": "Nearlycalm"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

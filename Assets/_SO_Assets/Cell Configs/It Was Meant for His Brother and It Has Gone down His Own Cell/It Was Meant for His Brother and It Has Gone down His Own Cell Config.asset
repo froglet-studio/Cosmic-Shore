@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Meant for His Brother and It Has Gone down His Own Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Meant for His Brother and It Has Gone down His Own
+  Description: It was a perfectly good plan. He had got a spoon and he had got a matchbox. And he had been at it since dinner time, scraping, with his tongue out. And his brother was coming at four. And he had thought of everything, he had got a place to stand and he had got a face ready. And there was a bit of a breeze. It was not much. It was the sort of a breeze that you would say thank you for. And it went in at his collar. And he stood there. And he did not do anything, for about as long as it takes to read this. And one shoulder went up. And then his brother came round the corner, he was early, he had got a present with him, he had saved up. And he said, what are you doing. And he said, nothing. And the other shoulder went up. And his brother looked at the matchbox. And he looked at the spoon. And he put down the present. And he said, turn round. And he scratched it. He did it for an hour, just there, up a bit, over. And neither of them ever said a word about it. It was a whistle, the present. Fly in at the open side, in between the seeds and the skin, all round the core, and do not think about your back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d409bb8efde3dade3d2a6f45bd501489, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 20cdcd0ae30655278c28cbb77102fb24, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 18649200
+    RestlessExitVolume: 18646000
+    FrenzyEnterVolume: 18696600
+    FrenzyExitVolume: 18687000

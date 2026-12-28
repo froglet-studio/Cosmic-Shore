@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Dead for Nine Years and Nobody Has Told It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Dead for Nine Years and Nobody Has Told It
+  Description: It was picked on the marsh, on a Sunday, by a man in his best shoes. And he gave it to her. And it went in a jug on the piano. And that was nine years ago, and it is just the same. It is as blue as it was. And there was a fly, and he was a doctor, or he had been in one. And he sat on it, and he listened. And he listened again, on the other side. And he took his hat off. And he thought, well, somebody will have to say. And he went to the clock, and the clock would not. It said that it was not its place. And so there was a meeting, in the fruit bowl. And they all came along the piano together. And it said, oh good, is it a party. And nobody could. And the lady came in with her duster, and she did it all over, very softly, in between, and she hummed. And it said to her, I have never felt better. And the fly put his hat on again. He said that he would like a second opinion. And he has had thirty. Fly round it, out to the tips and in again, and do not say a word.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2165305f0a6d4e46f6dd769fa135aac0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 89035b95939a49f1c2226c009fbeafee, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7400
+    FrenzyExit: 6800
+    RestlessEnterVolume: 18578200
+    RestlessExitVolume: 18575000
+    FrenzyEnterVolume: 18625600
+    FrenzyExitVolume: 18616000

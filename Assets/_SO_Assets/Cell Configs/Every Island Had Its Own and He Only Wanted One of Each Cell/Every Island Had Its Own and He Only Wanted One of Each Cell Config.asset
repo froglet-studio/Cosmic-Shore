@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Every Island Had Its Own and He Only Wanted One of Each Cell Config
+  m_EditorClassIdentifier:
+  CellName: Every Island Had Its Own and He Only Wanted One of Each
+  Description: He had fifty seven of them. He had them in a cabinet, in rows, and there was one hole. And he had been told of a place. And he had gone up to his waist for two days, and there was a small wood standing on its own in the water. And there it was. It was half way up a tree. It was pink at the bottom, and it had a line on it as green as a bus, it went round and round and up. And there was not another one. He looked at all of the trees. It was the only one, it was the last there was. And it had got its horns out. And he had the cotton wool ready. And he sat down to have a look at it first. And it went along a bit of the bark. It left it clean behind it. It was in no hurry, it did not know that it was the only one. It thought that the others were round the back. And it began to get dark. And he thought about the hole, it was a small round hole in green velvet with a label under it. He had written the label. And he had a pencil. And he took the label out of his hat, and he put it on the tree, with a pin, low down. And it said what it was, and it said where. And he had crossed out, one specimen. And he had put, at home. Fly in at the door, up round the stairs, past the green line, round the core, and do not knock.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3213cb67325897ff42168a229ba02e6d, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 16b4fea115b2199ea830b0dad0a26631, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ab30550c8716ae48aac0a9ee140ca74b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 35382200
+    RestlessExitVolume: 35379000
+    FrenzyEnterVolume: 35430600
+    FrenzyExitVolume: 35421000

@@ -97,7 +97,7 @@ SHOTS = {
     "between": {"pos": (W.unit(D0 + O0 * 0.42) * 780).tolist(), "target": (W.unit(D0 - O0 * 0.3) * 720).tolist(), "fov": 90},
     "top": {"pos": (D0 * 1120 + O0 * 250).tolist(), "target": (D0 * 780).tolist(), "fov": 80},
 }
-PARTS = {"nucleus": "Treehouse", "membrane": "Pines", "cytoplasm": ("Treeline", "pillars"), "sky": "Snowfirs"}
+PARTS = {"nucleus": "Treehouse", "membrane": "Straightenthestar", "cytoplasm": ("Treeline", "pillars"), "sky": "Snowfirs"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 20, "cap": 28, "sites": W.BED, "scale": 1.0},
     {"species": "Fiddlehead", "element": "Space", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.0},

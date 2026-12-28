@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was Taken Home before the End Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was Taken Home before the End
+  Description: The core is half of a peach. It is out of a tin. It is right at the bottom, under the cream and the ice cream, and the jelly, and the other ice cream, and nobody has ever got to it. They all start off so well. And it gets to about the sponge, and they go quiet, and they undo a button. There is a wasp who works in there and she has got a hat with a strap, she is called Miss Tring, and when the long spoon comes down she calls out the floors. Raspberries. Vanilla. Mind the wafer. And on this one the spoon kept on coming. It went by the jelly. It went by the strawberry one, and Miss Tring had never had to say that before and she had to look it up. It was an old lady. She had her good coat on. She was eighty four. She had had one of these at that table when she was seven, and somebody had come for her, and it was home time. And there was some left. She has wondered about it ever since. She has been to Egypt. She has had five children and a shop, and it would come to her, on a bus. And there was the peach. He had not got anything ready. He was only a peach. And she looked at it. She said, oh, there you are. And she got the other spoon out of her bag. It was the same one. She had gone off with it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6da1eaa76d7ee98c2709cf8b6d2185e4, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 67140aef99f63b8d6d54bdf87f308b63, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 101eb8e8cb521a30f169dfe610bfb8fa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 112233200
+    RestlessExitVolume: 112230000
+    FrenzyEnterVolume: 112295600
+    FrenzyExitVolume: 112286000

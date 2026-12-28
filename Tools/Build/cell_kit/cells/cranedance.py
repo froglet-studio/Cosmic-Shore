@@ -17,7 +17,7 @@ SEED = 1387
 NAME = "They Did This at Their Wedding"
 DESCRIPTION = "It's nineteen below and they're standing in a river, because that's warmer. One of them bows. It hasn't meant to start anything. The other one bows, and then it goes up in the air, straight up, with its legs hanging down, and comes back, and picks up a bit of stick and throws it over its shoulder. Now they're both off. They leap about, and they put their heads right back and shout, him once and her twice, and it comes out as smoke. They learned it when they were three, everybody was doing it, they tried it with a few different people. They've got nothing to prove. It isn't even spring. There are about forty others in the field, and one of the young ones has put its foot out, to see if it goes like that."
 SUBJECT = "A pair of red-crowned cranes dancing in the snow."
-PARTS = {"nucleus": "Accordion", "membrane": "Cranes", "cytoplasm": ("Snowday", "even"), "sky": "Snowfirs"}
+PARTS = {"nucleus": "Castanets", "membrane": "Crewoftwelve", "cytoplasm": ("Snowday", "even"), "sky": "Couldifitried"}
 ORIGIN = {
     "maker": "living cranes, and a field with snow on it",
     "today": "two creatures that dance when they needn't",

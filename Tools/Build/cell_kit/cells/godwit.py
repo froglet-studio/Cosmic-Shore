@@ -17,7 +17,7 @@ SEED = 1312
 NAME = "Eleven Days Without Sitting Down"
 DESCRIPTION = "It ate until it was twice the size, and then it put away everything that it wouldn't be needing. The stomach, most of the liver. It won't be eating. Then it waited for a wind and went, and it hasn't stopped flapping since. It is on the ninth night now, over the middle of the Pacific, asleep in one half of its head. It can't float. It is five months old. Nobody showed it the way, the grown-ups went last month, and it's going to be right to within about a field."
 SUBJECT = "A bar-tailed godwit migrating non-stop over the Pacific from Alaska to Tasmania in eleven days, seen from below with wings spread."
-PARTS = {"nucleus": "Shipinabottle", "membrane": "Geese", "cytoplasm": ("Tadpole", "streams"), "sky": "Starchart"}
+PARTS = {"nucleus": "Shipinabottle", "membrane": "Geese", "cytoplasm": ("Tadpole", "streams"), "sky": "Notafish"}
 ORIGIN = {
     "maker": "living godwits that set off when the wind is behind them",
     "today": "a creature that spends all it has on one long flight",

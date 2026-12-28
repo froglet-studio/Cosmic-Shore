@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Parked Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Parked
+  Description: The core is the town hall, and somebody has parked on it. It came in through the roof in the middle of the second hymn. There was a bang, and there was a rattle, and it got hold of the town hall, and it stopped. And it was very quiet, and a bit of plaster came down. They had a meeting about it. They had to have it on the grass. And they put up a notice, on the chain, and it said, this is a private cave. And nobody came. Well, it is a very good chain. And Mrs Hobday only put out the one sheet. It was the draught, you see, it comes down through the hole. She had it back in by dinner time, and it was dry. So that is how that began. There are lines on it now from every house, it is a picture on a Monday, and they have got lamps up for the winter, and the Scouts do the brass. And then there was a night when it went tight. Everybody came out in what they had on. And the town hall went up, about a foot, with the clerk in it. And there was a voice, a long way up, and it said, it is stuck. And down the chain came a lad with a knife in his teeth, and he got as far as the socks. He had been at sea for two years. He stopped there and he looked at it all. Nobody had shouted at him. Somebody had put a plate out. And he went back up, and he must have said something. They have never tried it again. There is a basket that comes down on a Friday, and it is fish. They send up the ironing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed65fe447e5787153c44bc8b8399350d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7eadc23ecc2638bb116a4334dbd0b09d, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d93e158cf8774e4e8068dc0431c1bdd5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9f5baff5dedf023980aceadc03301a78, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 150302200
+    RestlessExitVolume: 150299000
+    FrenzyEnterVolume: 150357600
+    FrenzyExitVolume: 150348000

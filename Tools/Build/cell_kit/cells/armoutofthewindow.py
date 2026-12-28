@@ -295,7 +295,7 @@ SHOTS = {
     "lizard": eye([-900, 300, -900], [-520, 240, -300], 88),
     "above": eye([-420, 1040, -480], [0, 60, 0], 104),
 }
-PARTS = {"nucleus": "Clocks", "membrane": "Suits", "cytoplasm": ("Key", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Clocks", "membrane": "Suits", "cytoplasm": ("Key", "even"), "sky": "Sittinginfront"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -190,7 +190,7 @@ SHOTS = {
     "coral": eye([-240, -420, -960], [-560, -480, -330], 96),
     "days": eye([700, 460, -640], [-60, -60, 160], 108),
 }
-PARTS = {"nucleus": "Storm", "membrane": "Orbits", "cytoplasm": ("Rain", "layers"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Storm", "membrane": "Orbits", "cytoplasm": ("Rain", "layers"), "sky": "Aboutthemenu"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

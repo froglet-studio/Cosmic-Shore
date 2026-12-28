@@ -17,7 +17,7 @@ SEED = 1622
 NAME = "Do You Think It Is Going to Do Anything"
 DESCRIPTION = "He's on in two. He's never been on in two. He's got a little putter, he's had a lesson, and there's a hole about nine feet away and there's a hush come down. And he's looked up. There's two of them. They're as big as he is, they've got shoulders, they've got their arms folded. They've come over from the trees. They're not doing anything, they're looking at the ball. One of them's looked at him and then it's looked at the ball. It's worse than people. There's about three hundred live here, they were here before it was golf, they do the grass. So he says, excuse me. They've got lovely ears, and one of them turned one round. Well, he putted it. It went right between them. They watched it go, their heads went round both together, and it went in. And neither of them said a word to anybody, and he's got to go back in there and tell them that he had witnesses."
 SUBJECT = "Two living kangaroos standing on a golf course green looking at the ball."
-PARTS = {"nucleus": "Pumice", "membrane": "Fronds", "cytoplasm": ("Grain", "even"), "sky": "Jugglers"}
+PARTS = {"nucleus": "Herturn", "membrane": "Cupfinal", "cytoplasm": ("Fore", "even"), "sky": "Jugglers"}
 ORIGIN = {
     "maker": "living kangaroos, and somebody's best shot",
     "today": "a man with a putter",

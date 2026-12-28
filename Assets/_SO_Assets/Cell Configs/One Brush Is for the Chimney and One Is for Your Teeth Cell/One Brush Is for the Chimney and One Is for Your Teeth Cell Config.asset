@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Brush Is for the Chimney and One Is for Your Teeth Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Brush Is for the Chimney and One Is for Your Teeth
+  Description: There is a field of them down by the river. And the sweep found it. He said, look at that, that is a year of brushes. And he pulled one up, and he tried it, and it was perfect. It went up, it went round the bend, and it came out at the top, and everyone went out on the lawn and they said, there it is. And he put it back. He is a tidy man. He put it back where he had got it. And along came matron, with nineteen boys. And she had left all of their things on the train. And she said, well, isn't that lucky. And she gave them out one each. And they did up and down. And they did round and round. And they did the backs. And she said, let me see. And she said, smile. And there was a very long quiet. And a heron got up and left. And the sweep was coming back over the stile for another one, and he looked at them. He was black all over but for his teeth. And they were black in nothing but. And he took his hat off. Fly between the brushes, all along the rows, and keep your mouth shut.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d9c22892493b551c03657de3f5505f83, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f055f844dbf8b92070f6d491190c7568, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 19139200
+    RestlessExitVolume: 19136000
+    FrenzyEnterVolume: 19187600
+    FrenzyExitVolume: 19178000

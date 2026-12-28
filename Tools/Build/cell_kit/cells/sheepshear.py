@@ -17,7 +17,7 @@ SEED = 1521
 NAME = "There Was Somebody Thin in There"
 DESCRIPTION = "You sit it up on its bottom like somebody in a barber's. And it gives up. It's got four feet and none of them's on the floor, so there's nothing to be done, and it leans back on the man's knees and looks at the ceiling. He goes down the front, and round, and it all comes away in one go like a coat with the lining showing. It's cream inside. It's very clean in there. It takes him two minutes and he doesn't look up. And then he lets go, and something gets up that nobody's seen since last June. It's got a neck. It's half the size and it's pink, and it goes out of the door sideways, it jumps over nothing at all. And its lamb's outside, and its lamb looks at it, and shouts, and goes straight past it to look for its mother."
 SUBJECT = "A sheep being shorn, its fleece coming off in one piece."
-PARTS = {"nucleus": "Knittingball", "membrane": "Veins", "cytoplasm": ("Sheepcount", "even"), "sky": "Shafts"}
+PARTS = {"nucleus": "Knittingball", "membrane": "Onetopofanother", "cytoplasm": ("Sheepcount", "even"), "sky": "Shafts"}
 ORIGIN = {
     "maker": "living sheep, and a pair of clippers",
     "today": "somebody thin who's been in there since last June",

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -390,6 +391,7 @@ def build(w):
     houses(w)
     city(w)
     core(w)
+    air.fill(w, "chair", "rope", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="house")
     land.first(w, "hat", "man", "door", "window", "lamp", "cart", "chair", "side", "wall", "roof", "house", "road", "streets", "core", "core")
     room.open_starts(w)
 
@@ -422,7 +424,7 @@ SHOTS = {
     "back": look(G(-60, 210, -330), G(20, 140, -140), 104, UP),
     "far": look(-F * 640 - S * 560 + UP * 960, UP * 560, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Barb", "even"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Barb", "even"), "sky": "Nothingelseon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Did Not Make a Noise but He Had to Tell Somebody Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Did Not Make a Noise but He Had to Tell Somebody
+  Description: He had been a tree since it got light. It was how he did it, he stood by one until you could not have said which. And he had got an ant going up him, and he had let it. And there was a pig. It was a very good pig, it had got its back to him. And he brought the pipe up, it was so slow that there was a butterfly sat on it the whole way. And he filled himself up. And he looked down it, at the small round bit of day at the end. And he thought of his wife's mother. And he blew. And it does not make a noise, you know, it is only like somebody saying the letter P. And off it went, with the butterfly after it. And it went by the pig. It went by the pig's ear, and through a leaf, and through another leaf, and it went between two people who were having an argument. And it stuck in a door. And there was somebody opened the door. And it was his wife's mother. And she looked at it. She pulled it out, and she looked along it, and there was nothing there for half a mile but trees. And she looked at them. And she picked one. And she said, I can see you. And the ant came down. Fly in down the pipe, out at the end, round the bung, and off along the splinter.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6d9c1fde336ca6bc608fc0670b77b272, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1549986afa6d6f191495807be52c7c06, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eaecd58d0abd0db8e4ff64735e25c6bd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 20638200
+    RestlessExitVolume: 20635000
+    FrenzyEnterVolume: 20686600
+    FrenzyExitVolume: 20677000

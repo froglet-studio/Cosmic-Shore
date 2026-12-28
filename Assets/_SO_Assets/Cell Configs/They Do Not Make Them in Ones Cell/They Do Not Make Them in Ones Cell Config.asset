@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Do Not Make Them in Ones Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Do Not Make Them in Ones
+  Description: The core is what he sees. It is the letter E, at the top of the card, and it is very blurred. He only needs the one. He is a cyclops, he is called Aegon, he has been bumping into sheep. And they do not make them in ones. Miss Polyxena has got a hundred and fifty pairs up on the wall, with the round ones and the square ones, and the ones with wings for going out in. She has tried him with a pair. It looks at both sides of him and it misses the middle. So she has got the saw. She has cut a nice pair in half for him, straight through the nose, and it sits very well, he has got it on with a piece of ribbon. He can see the sea. He had thought that it was a wall. And he has turned round, and he has seen Miss Polyxena, and he has gone the colour of a beetroot. And that is all very nice. But she has got a drawer. It is full. She has been here for thirty years, and this is where they all come, there is nobody else who will do them, and every time that she cuts one there is one left over. She does not like to throw it out. It is a perfectly good half. And Aegon has had a look in it. He has got nine brothers. He said, how would it be if he brought them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8b593c8318fc9b2df0d73abbcc14b4c8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8e1d6026a65968a2a0ff2d325361d54a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95fcabf10e52c69b416ffcfabae683cf, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 959e11bd32141c041e3437a2f6ea5254, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9c7a0bc55d5f125b7f3ff32756278fcd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13700
+    RestlessExit: 13500
+    FrenzyEnter: 25600
+    FrenzyExit: 25000
+    RestlessEnterVolume: 160808200
+    RestlessExitVolume: 160805000
+    FrenzyEnterVolume: 160861600
+    FrenzyExitVolume: 160852000

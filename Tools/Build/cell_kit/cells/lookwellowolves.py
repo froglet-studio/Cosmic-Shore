@@ -280,7 +280,7 @@ SHOTS = {
     "tiger": eye([-420, -260, -1220], [-680, -480, -380], 84),
     "bear": eye([240, 160, -1200], [720, 40, -60], 88),
 }
-PARTS = {"nucleus": "Moon", "membrane": "Herds", "cytoplasm": ("Paw", "even"), "sky": "Longgrass"}
+PARTS = {"nucleus": "Falseteeth", "membrane": "Herds", "cytoplasm": ("Paw", "even"), "sky": "Highplace"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

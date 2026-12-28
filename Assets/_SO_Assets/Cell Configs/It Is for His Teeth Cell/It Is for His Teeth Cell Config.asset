@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is for His Teeth Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is for His Teeth
+  Description: The core is a pint. Cuthbert has had the round for forty years. He does the farm, and the school, and the vicar has a small cream, and then he does the cave. He does four hundred pints. He has looked in there and he has seen all of those teeth, up and down, and not a mark on them, and he thought, well, somebody has got to look after that. So he puts one by every tooth. He has been told. His wife has told him, it is a cave, Cuthbert, it is drips. There was a man came from a university. And Cuthbert said, well, you would know, and he put the bottles down. He takes the empties away. It has never struck him that that was a funny thing about it. And in the February he had a cold and he stopped in bed. It was a Wednesday. It got to six o'clock, and it got to ten past. And all over the village the plates came off the shelves, and the ducks got up. It was a cough. It was a very big one, and very polite. And it said, it came up out of the ground, good morning, I am so sorry to trouble you, is he all right. She sent the boy up with it on the horse. He is seventy now and he goes up on a stick, and there is a card on the first tooth at Christmas, and he has gone over to strawberry on a Sunday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 142395c2e6a958a64483cd62638e7a8c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ba6d1fe771e6ba5cd09e222bff36be7c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 67e4227652965f412d3765468ca1a6a1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13400
+    RestlessExit: 13200
+    FrenzyEnter: 26400
+    FrenzyExit: 25800
+    RestlessEnterVolume: 199478200
+    RestlessExitVolume: 199475000
+    FrenzyEnterVolume: 199530600
+    FrenzyExitVolume: 199521000

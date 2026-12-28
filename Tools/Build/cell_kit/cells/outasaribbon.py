@@ -249,7 +249,7 @@ SHOTS = {
     "ribbon": look(by(0.742, 75), by(0.80, 0), 104, Y),
     "man": look(by(0.965, 250), by(1.0, -70), 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bigdipper", "cytoplasm": ("Ash", "streams"), "sky": "Millchimneys"}
+PARTS = {"nucleus": "Peel", "membrane": "Bigdipper", "cytoplasm": ("Redrag", "streams"), "sky": "Millchimneys"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

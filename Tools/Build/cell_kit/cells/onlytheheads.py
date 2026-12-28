@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -330,6 +331,7 @@ def build(w):
     volcano(w)
     shore(w)
     core(w)
+    air.fill(w, "shell", "river", (W.TEAMS[0], W.TEAMS[2], W.TEAMS[1]), SHOTS, SEED, second="crab")
     land.first(w, "face", "hand", "head", "towel", "toes", "dial", "rim", "post", "stick", "brolly", "shovel", "lady", "mound", "lava", "smoke", "cone", "wave", "pine", "sand", "sea", "hill", "core")
     room.open_starts(w)
 
@@ -362,7 +364,7 @@ SHOTS = {
     "crater": look(spot(math.pi, V - 0.42) * 1010, spot(math.pi, V) * 830, 104, spot(math.pi, V - 0.2)),
     "far": look(F * -640 + S * 900 + UP * 200, F * -160 + UP * 120, 104, UP),
 }
-PARTS = {"nucleus": "Parasols", "membrane": "Brollies", "cytoplasm": ("Downpour", "clumps"), "sky": "Volcanoes"}
+PARTS = {"nucleus": "Parasols", "membrane": "Brollies", "cytoplasm": ("Downpour", "clumps"), "sky": "Perfectlysafe"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

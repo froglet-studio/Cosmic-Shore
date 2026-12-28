@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Hundred of Them and It Was Only Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Hundred of Them and It Was Only Feet
+  Description: You could not hear yourself in there. You talked with your face. And it was cold until the looms got going, and so you did your feet. And it began as only that. It was heel and toe, it was what the loom said, it said it all day long. And she was nine. And she had got her sister's clogs, she had got paper in the ends. And there was one Friday that the belt broke. And it all stopped. And it was so quiet that they could hear the river. There were a hundred of them stood there and nobody knew what to do with it. And there was a small noise. And it was her, she had not noticed. It was only her feet, they were still going. And they all looked. And she went red. And there was one of the big ones at the end, and she put her shuttle down. And she did it back. And it went along the row, and it went down the next one. And the floor began to give, it was going up and down like a lung. And there was the master came in at the door, with his watch. And they saw him look at them, and they saw him look down. And his feet were doing it. He had started on the bobbins when he was seven. Fly in on the heel, round by the toe, round the core, and mind the irons.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3d158a54380059d4a5023370ef5f1812, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f85a791b97a626e5137872b1088672de, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 33703200
+    RestlessExitVolume: 33700000
+    FrenzyEnterVolume: 33749600
+    FrenzyExitVolume: 33740000

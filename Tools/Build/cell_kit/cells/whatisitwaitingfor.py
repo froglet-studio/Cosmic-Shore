@@ -148,7 +148,7 @@ SHOTS = {
     "ferns": eye([760, 260, -760], [0, 180, 0], 102),
     "still": eye([330, -960, -560], [0, -330, 0], 106),
 }
-PARTS = {"nucleus": "Hydrant", "membrane": "Icefishing", "cytoplasm": ("Castaway", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Narwhals", "membrane": "Icefishing", "cytoplasm": ("Castaway", "even"), "sky": "Backwards"}
 FLORA = [
     {"species": "Mistletoe", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Banksia", "element": "Mass", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

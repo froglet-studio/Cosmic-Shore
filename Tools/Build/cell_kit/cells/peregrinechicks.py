@@ -17,7 +17,7 @@ SEED = 1455
 NAME = "Saint Peter Has Got Pigeon on Him"
 DESCRIPTION = "They're on the cathedral, two hundred feet up, between a saint and a gutter. Somebody put them a tray up there with some gravel in it. They're four balls of white wool with enormous feet, and they've got the expression already. Their mother's the fastest thing there is, and she comes in with a pigeon, and pulls it up very small, and hands it round, she's surprisingly gentle about it, a bit each, and whoever's at the front moves to the back when it's full. There's a camera. There are eleven thousand people watching, in offices mostly, and there was a terrible afternoon when it rained. In five weeks they'll be stood on the edge, flapping, and she'll fly past with their dinner, quite slowly, and not stop."
 SUBJECT = "Peregrine falcon chicks on a cathedral ledge."
-PARTS = {"nucleus": "Birdhouses", "membrane": "Castlecut", "cytoplasm": ("Hatchery", "even"), "sky": "Lookout"}
+PARTS = {"nucleus": "Yeti", "membrane": "Castlecut", "cytoplasm": ("Hatchery", "even"), "sky": "Lookout"}
 ORIGIN = {
     "maker": "living peregrines, and a cathedral for them to be on",
     "today": "the fastest thing in the world, before",

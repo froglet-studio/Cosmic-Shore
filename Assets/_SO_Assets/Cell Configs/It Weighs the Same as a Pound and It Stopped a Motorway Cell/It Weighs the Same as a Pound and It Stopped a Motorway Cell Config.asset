@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Weighs the Same as a Pound and It Stopped a Motorway Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Weighs the Same as a Pound and It Stopped a Motorway
+  Description: There's going to be a road. It's took them eleven years and there's a man come with a hat on and he's cut a ribbon. And there's forty lorries. And there's a fellow with a net, he's down by a puddle, and he's gone, hang on. And it's a newt. It's about that long. It's got a frill on. And they've all had to turn their engines off. And the man with the hat's come over and he's had a look at it, and he's said, can't you move it. And the fellow's said, no. You can't touch it. You've got to have a licence to touch it. So there's forty lorries. And they've put a little fence round and they've dug it another pond, a nice one, with steps. And they've waited till March. And it's gone over the road to the first one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7ff0640a6150a916549e92729cc2ad96, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c6b67b4ba52a201a5e811ff0023816be, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a214b490dd7b1f8eeab34068d3bfc576, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 62711200
+    RestlessExitVolume: 62708000
+    FrenzyEnterVolume: 62761600
+    FrenzyExitVolume: 62752000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Honey Is the Best There Is and Do Not Lick the Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Honey Is the Best There Is and Do Not Lick the Tree
+  Description: It is a very sweet honey. There are people who will drive all night for it. And there was a bear, and he had got his arm in the jar up to there. And he looked at the tree. And he had a think about it. He thought, well, if that is only what comes out of the flowers. And he had a big leaf, a good one, and he put the whole of it in. And his face went. It went right in, it went all in to the middle, like a purse. And his ears came round to the front. And one of his legs lifted up. And there was a noise, and it was only him breathing in. And a bee had stopped to watch. And she got another one. And they do not laugh, bees, they have not got the time. And after about four minutes he got one of his eyes open. And he looked at the tree out of it. And he said that it was very nice. And he had some honey quickly. And you would think that that would be that. And he has been back every single day, he brings a friend. He says, here, you want to try the leaf. Fly in under the boughs, through the bells, up round the trunk, and keep your tongue in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c1ec55a839856fef6da2b330408d3f67, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 83547c592737e0cca608ce05127bad84, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 29620200
+    RestlessExitVolume: 29617000
+    FrenzyEnterVolume: 29669600
+    FrenzyExitVolume: 29660000

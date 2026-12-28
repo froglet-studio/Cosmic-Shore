@@ -324,3 +324,43 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **Things that point in, squeeze or wind round the core** (crystals aimed at a cake, roots that hold a house, tubes that meet) are fresher than things that stand about it.
 - **When a mark on the core has a piece missing, a start place has taken it.** `room.open_starts` clears the prisms nearest to where the vessels start, and a thick mark that stands out from the core is the nearest. Lay marks thin and close, about 18 thick at 498 from the middle, and they stay whole.
 - **Read the last line of `cell.py write`.** A cell whose teams differ too much, or whose name is taken, is left out, and nothing else says so.
+
+## Fifty more caves (2026-12-27, batches 655 to 680)
+
+- **The inside of a small everyday thing is the richest vein so far** (a tooth paste tube, a lipstick, a lamp post, a policeman's helmet). Everybody knows it from outside and nobody has stood in it. Give it one resident who has got the wrong idea of it.
+- **End the story with a kindness or a twist that somebody outside does without knowing.** The best of these turn in the last two sentences.
+- **Plus x is LEFT on the screen, for marks on the core and for boards that face the viewer too.** A clock said eight for four, and MISC came out backwards. Draw the letters from +x to -x and look.
+- **Two tall things in front beat anything behind the core.** The core hides nearly all that stands behind it. Put the resident at one side from behind and the thing that explains the joke at the other.
+- **Draw pictures on the core as a grid of squares** (0.104 apart, 51 wide, 16 thick, 496 from the middle). Slanted plates that overlap lose pieces.
+- **Walls worth using again:** a lattice net with sky through it (a veil), a slanting stair that winds up a round wall (a lipstick), a sheet of paper with slots that comes over the roof (a pianola), curling cables on flat iron sides (a lamp post), two half shells with a gap (a spectacle case), rows of leaning rods under a flat roof (a broom), rings of rooms with deep walls (an ice tray).
+- **Keep (560, 0, 480) clear.** That is where the camera and the player come in, and one mint or one tower there fills the view.
+- **Search the place by every plain name it has**, not only the joke: froth as well as cuckoo spit, wind sock as well as sock. Four of these were drawn twice before the search found the first one, two of them in the same week.
+
+## Fifty more caves (2026-12-27, batches 681 to 706)
+
+- **On the core, the third size of a mark runs along the direction it is given.** For a ring give the angle plus a quarter turn, for a line give the line's own direction. With the wrong one a ring comes out as loose dashes, like spokes. At the rim, close together, the dashes pass for a beaded edge; in the middle of the core they do not.
+- **Round hollows with bright rims make the best cave wall so far** (the toffee). Pack circles of three sizes on the sphere, draw each one as rings that get deeper, and only then tile what is left between them. Colouring the squares of an even wall by the nearest hollow gives a muddle.
+- **Other walls worth using again:** a tube that runs away from you along the way in (a gun, a clarinet, a trouser leg); thin wavy layers one over the other, with a thick one now and then (pastry); one wall that winds round more than twice (a swiss roll); hoops and tapes in front of folds of cloth (a skirt); tiers of small pictures (a post card rack); a net in diamonds; two shells, one on each side.
+- **A round roof is easier along the way the cloth runs.** Count the rows up the curve, not by height, and there are no steps and no gaps at the top.
+- **Petals and letters:** petals want to be nearly as wide as the gap between them, in rows of two colours. A word can be nineteen squares wide, no more.
+- **Read the whole story of every cell in the same place, not only its name.** A stapler, a salon hair dryer, a globe, a snooker pocket, a wind sock and a duck were all given up because one was there. The search score of the worst of them was 0.21.
+
+## Fifty more caves (2026-12-28, batches 707 to 731)
+
+- **A real cave with one human joke in it is the best subject so far.** Take somebody who has a job or a habit (a man who feeds the cat, a troll with a new kitchen, a queue that is too polite), and put it in a cave. Rock closes in all round the core, also near the way in; the resident stands at the front left with their back to you; one thing that explains the joke stands at the front right, and one small thing between them.
+- **Fill the walls with one kind of thing that belongs to the joke, repeated more than a hundred times:** portraits in gold frames, pigeon holes of letters, pies with steam, bunks, deposit boxes, the ends of rolls, scallops that a cow has licked. That is what makes the cave intricate; a plain rock wall with a few extras looks empty.
+- **A picture on the core is drawn in filled squares, about seventeen across, over the middle half of the ball.** Wider and it runs off the sides, scattered strokes cannot be read, and anything above y 0.45 is cut off from the way in.
+- **A word on a board is four or five letters, on a board of another team's colour.** DUCK and BEIGE can be read. Three lines of small letters cannot. The viewer sees +x on the left, so letters run from +x to -x.
+- **If the three teams come out uneven, recolour a few tiles of the floor and roof, never the subject.** `cell.py write` refuses an uneven cell and writes nothing.
+- **Read a finished cell against the others once more before it is written.** Painted animals that get down at night were given up at that point, because a cave had them already; the search of the idea alone had let it through.
+
+## Fifty-one more caves (2026-12-28, batches 732 to 757)
+
+- **Leave 134 to 160 units between the things on the ledges.** Closer than that, or smaller than about 100 units, a hundred and fifty things read as litter. At that spacing you can tell a wolf from a bridge from a parcel all the way to the back of the cave.
+- **Walls need not be shelves.** Shields on hooks, notices with one short word, tracks of feet that walk right round, music on a wavy stave, flames in rows, honeycomb that grows in patches: each of these gives the cave a pattern of its own. Honeycomb with bare rock left between the patches, and shields in five patterns, were the best of the batch.
+- **A wall word is curved letter by letter.** Give each letter its own direction from the middle. One flat plane wider than about 300 units cuts through the rock behind it and leaves holes.
+- **A shape made of flat pieces needs a real taper.** Flames drawn as six even pieces read as bacon; at 66, 90, 82, 58, 35 and 15 wide they read as fire.
+- **The things on the wall take the three team colours, never the rock's blue.** A blue wolf on blue rock is not there. The same goes for the resident: if the wall is blue, the person at the front is not.
+- **A mark on the core needs the other team, not a darker shade.** Gold on violet, violet on gold and gold on cyan read from the way in. Blue on cyan does not.
+- **A belt or a waistcoat drawn as a ring over a body ring is crushed and refused.** Recolour a ring of the body, or put flat plates on the front.
+- **When the search gives a cave with the same place or the same animal, read its whole story.** The score says little: a double can score 0.21 and a harmless neighbour 0.36. Compare the joke and the last line.

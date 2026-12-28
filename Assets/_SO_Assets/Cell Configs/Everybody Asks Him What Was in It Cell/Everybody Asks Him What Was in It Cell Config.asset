@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Asks Him What Was in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Asks Him What Was in It
+  Description: The core is the tomato. It is all that there is to go on. He is a hermit crab, and he had a shell like everybody has, and he sold it. He got a tin. It has got ridges, and a round window at the end, and you can stand up. He takes it to a different bay every week. He has got curtains. And everybody who comes to tea will look round and say, it is very nice, and what was in it? He does not know. The label had come off before he got it. It could have been peaches. He would have liked it to be peaches. A gull said that it was dog food. He did not sleep. He has gone along the whole of the tide line with a bit of paper, and he has asked. And then last week there was a very old lady limpet on a rock at the point, and she said, I know that tin. She said, that came off a boat, there was a boy who had it for his birthday, on deck, in a gale. It was the last one. They all had a spoon. They sang. And he said, what was it? And she thought about it. She said that it was going to be spaghetti, but it was so dark, and they were laughing so much. And he went home and he put the kettle on. He has done a new label. It has got a very small picture of a boat on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cc7030d5a3c347bc2bf185706d52435a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9946d22160351c5b818f597e8d6fc296, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 42de85bf104c0e49c9dce259724c4885, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a21bdd7f79044376022b11ecbcb786c7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 134360200
+    RestlessExitVolume: 134357000
+    FrenzyEnterVolume: 134413600
+    FrenzyExitVolume: 134404000

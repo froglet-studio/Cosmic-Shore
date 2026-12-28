@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went Through the Plumbago and He Says That It Is a Coat Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went Through the Plumbago and He Says That It Is a Coat
+  Description: There was a wall that you could walk along. And there was a blackbird. And he went off the end of it. It was all blue down there and it was quite soft. And he came out at the bottom, and he walked across the lawn. And there was somebody at the window. And he thought that he would just have a wash. And his tongue came away with one on it. And he looked round. There were about two hundred. They had got glue on them, they do it so as to get about. He had got one on each ear. And there was the tabby, from the corner, on the shed. She did not say anything. She had only stopped chewing. And you have got about one second. And he sat down. And he put his tail round, slowly, so that you could see all of it. And he looked at a cloud. And she came down off the shed. And she walked round him, and she said, is it new. And he said, this. And by the Friday they had all got one. There was a queue at the bush. And the plumbago has come up in eleven gardens. Fly round the tail from the tip to the cat, in and out of the flowers, and do not say a word.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e6a85f3208f7816810deaf77a2b599b9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4fc589c091c583ffded1fac67c9baab9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 19276200
+    RestlessExitVolume: 19273000
+    FrenzyEnterVolume: 19323600
+    FrenzyExitVolume: 19314000

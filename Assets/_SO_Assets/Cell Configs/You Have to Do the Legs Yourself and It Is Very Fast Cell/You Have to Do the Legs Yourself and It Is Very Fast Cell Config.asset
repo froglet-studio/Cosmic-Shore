@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Do the Legs Yourself and It Is Very Fast Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Do the Legs Yourself and It Is Very Fast
+  Description: It was called Thunder. It was a mop. It had been a mop until his grandad had done the head, and he had done it in one evening, and it had got one ear bigger than the other. And there was a girl over the road had a real one. She had a real one with teeth. And she said, that is only a stick. And he had thought about it, and it was true. And he looked at it. And it had got such a face. And he had got on. And he did the noise with his tongue. And he went down the hill, and he had got a stitch. And he could hear it, there was a real one coming up behind, you could feel it in the road. And he leaned forward. And he said its name in the big ear. And I do not know what happened. He never could say. He had only got short legs, there was nothing to him. But there was a woman hanging out her sheets, and she said that a thing had gone by, she said it had gone by with its mane out flat, and that there had been a boy on it with his eyes shut. And there were four feet, she said, she was quite sure about it, there had been sparks. And the girl was sitting at the bottom on her real one. And she said, can I have a go? Fly in under the bridle, round the eye, out along the mane, and do the noise.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 30c6bef5c7b5d528b282eca13870314a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 637b59eaa17ebe246caa05238f57d081, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 7700
+    FrenzyExit: 7100
+    RestlessEnterVolume: 17905200
+    RestlessExitVolume: 17902000
+    FrenzyEnterVolume: 17952600
+    FrenzyExitVolume: 17943000

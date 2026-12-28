@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were All in the Lift Together and Nobody Said a Word Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were All in the Lift Together and Nobody Said a Word
+  Description: It was very close in there. They had been put in head down, or feet down, there is no way of telling. And it was green, and it was sour, and you could not move your elbows. And there was a head of dill had got squashed up against the glass, and she was looking out at the kitchen. She was the only one who could see. And they asked her. They said, what is it now? And she said, it is still Wednesday. And there was one at the back who had started to hum. And every so often the light went on. And there was a face, it was enormous, it went by like the moon. And one day there was a hand. And the whole lot of them went up in the air. And there was a grunting. And it went round, and it did not go round. And there was a towel. And there was another hand, and it was a bigger one, and there was a knock on the lid with a spoon. And they all held on to each other. And they had not known that they liked each other. And it went off, it went off like a cork. And there was all that air. And somebody said, oh, smell that. And the one at the back was still humming. And you could hear that it was a hymn. Fly in over the rim, down between the cucumbers, round the core, and up and out before the lid.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 542dbcec8bc3d1bfe38108d92aca583f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 45de0599366aa49295e3f945c5ac813a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 7900
+    FrenzyExit: 7300
+    RestlessEnterVolume: 17315200
+    RestlessExitVolume: 17312000
+    FrenzyEnterVolume: 17361600
+    FrenzyExitVolume: 17352000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Enchanter Said It Twice and Now There Are Two of Those Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Enchanter Said It Twice and Now There Are Two of Those
+  Description: It was only a small spell. It was for a biscuit. And he had it on the table, on a plate, there was one left. And he took up his wand. And he said it, and he had got a bit of a cough, and so he said it again. And there were two biscuits. And he was very pleased. And there were two plates. And he went to sit down, and there was somebody in it. It was a very old man in a hat. And they both said, I beg your pardon. And they both said, no, no, after you. And they went out into the wood to think. And there was a flower there, it is about as big as a full stop, and it has got two of everything. And they said, oh, that is what it does. And they undid it. And they had both got a wand, you see. And they both undid the other one. And there was a flash. And there was a frog in a hat, and he looked at the enchanter. And they do not talk about which. They get on very well. They have half a biscuit each. Fly in between the two petals, out along a stamen, and only say it once.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 020920547a02a6869471558454308ab6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 95db842d9f4875309b6e556f5119b091, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2300
+    RestlessExit: 2100
+    FrenzyEnter: 6700
+    FrenzyExit: 6100
+    RestlessEnterVolume: 18117200
+    RestlessExitVolume: 18114000
+    FrenzyEnterVolume: 18163600
+    FrenzyExitVolume: 18154000

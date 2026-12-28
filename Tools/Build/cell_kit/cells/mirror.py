@@ -222,7 +222,7 @@ SHOTS = {
     "under": seen(4, 420, 260, -90, 0, 0, -60, 88),
     "through": seen(5, 60, 90, 300, 0, 0, -200, 92),
 }
-PARTS = {"nucleus": "Splash", "membrane": "Flamingos", "cytoplasm": ("Salt", "layers"), "sky": "Waders"}
+PARTS = {"nucleus": "Donotdisturb", "membrane": "Flamingos", "cytoplasm": ("Salt", "layers"), "sky": "Waders"}
 FLORA = [
     {"species": "Coral", "element": "Time", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.6},
     {"species": "Spire", "element": "Charge", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.45},

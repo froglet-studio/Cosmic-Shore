@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Takes Longer Than Walking but She Gets a Seat Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Takes Longer Than Walking but She Gets a Seat
+  Description: A hen sat on the back of a tortoise, going to the other end of the yard. The core's under his lid. He goes at ten past nine. He goes from the gate to the lettuces, it's about forty foot, and he gets there for his dinner. And she could walk it. She could walk it in no time, she's got the legs. But she's got on. She got on the once because it was wet, and she's had a look round from up there, and she's seen right over the wall. And now she's at the gate for ten past. And there's two more waiting. And he's not said anything. He's stopped for a dandelion, and she's looked at him. She's looked at him like it's not on the timetable.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 124cafb70c3c89919a0d391252dece52, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3e86815f405557f3001401722f106d91, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 900e0a91ea5afe1d90175ff10751393a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 16900
+    FrenzyExit: 16300
+    RestlessEnterVolume: 54909200
+    RestlessExitVolume: 54906000
+    FrenzyEnterVolume: 54956600
+    FrenzyExitVolume: 54947000

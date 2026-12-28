@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Makes a Hundred and Twenty-Seven Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Makes a Hundred and Twenty-Seven
+  Description: The core is his wheel. Thrum thought of it last night, at about four in the morning. He sat straight up. He did not even stop for breakfast, he rolled it all the way here with his heart going like a drum, eleven miles, in case somebody else should think of it. And he came in, and he put it down on the counter with a fur over it. He looked over both of his shoulders. And he took the fur off. And the lady at the counter said, oh yes, very nice, and she wrote it down, and she got up on a stool and she put it on the shelf. It was then that he saw the shelves. There are a hundred and twenty-six. They go all the way up. Everybody has thought of the wheel. They all come in looking just like that, she says, with the fur, and it is generally a Thursday. The trouble is that they will not stop where you put them. They have had them out of the door and in the river. It had been getting on everybody's nerves. And then on Monday a very small girl came in, with a sort of a slice of stone, and she said that it was a wedge. And they all came out of the back to look at that. They have put one under every wheel. It is the only new thing that they have had in years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ab21a891e8cf4198a7ba239ddfd68f0a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6e00f7260d324a0d076bc92598880af7, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 066b8094189c3caade614e11c5c271e4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7ac046d018b17a3dc1dba533d98cd629, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 181958200
+    RestlessExitVolume: 181955000
+    FrenzyEnterVolume: 182013600
+    FrenzyExitVolume: 182004000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been at the Fork Since the Morning with a Case Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been at the Fork Since the Morning with a Case
+  Description: He looked down the one as far as he could. And then to be fair he had a look down the other. And there was not a lot in it. And he sat on the case. And a man came along with a barrow, and he took the left, he did not even slow down. And he thought, how did he do that. And a lady came and she took the right. And he had not got anything against her. And it got to be dinner time. And he had an egg. And he thought that if he took the one then he could always come back another day for the other one, and he knew very well that he would not. And there was a leaf came down, and he thought, I will go where that goes, and it went in his collar. And the man with the barrow came along again. And he was coming out of the other one. And so was the lady. And they said, are you all right there. And they had met round the back. It was the one road, it went round. And he looked at it. And it had made no difference at all. And he got up, and he picked up the case, and he went and stood in front of a door. Fly up the left hand road and round the back and home by the other.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 02e2e25f5c2a348321af2ae7050abdf6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 61f5048e2e30e75b4321c9fe83d0fff8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 20320200
+    RestlessExitVolume: 20317000
+    FrenzyEnterVolume: 20368600
+    FrenzyExitVolume: 20359000

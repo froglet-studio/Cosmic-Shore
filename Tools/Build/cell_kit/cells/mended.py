@@ -223,7 +223,7 @@ SHOTS = {
     "inside": eye(look(HIT + 3.0, 640, 250), look(HIT + 0.9, 640, -60), 104),
     "below": eye(look(HIT + 0.9, 760, -800), look(HIT + 0.9, 60, -260), 100),
 }
-PARTS = {"nucleus": "Potterswheel", "membrane": "Crazing", "cytoplasm": ("Playroom", "layers"), "sky": "Edge"}
+PARTS = {"nucleus": "Finishedwithpeas", "membrane": "Nineintheair", "cytoplasm": ("Playroom", "layers"), "sky": "Armsfolded"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

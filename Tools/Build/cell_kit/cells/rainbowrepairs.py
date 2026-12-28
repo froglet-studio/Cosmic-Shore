@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -456,6 +457,7 @@ def build(w):
     lane(w)
     rest(w)
     core(w)
+    air.fill(w, "ladder", "steps", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="bucket")
     land.first(w, "sheep", "man", "pot", "ladder", "chair", "hoop_", "red", "orange", "yellow", "green", "blue", "indigo", "violet", "loose", "window", "door", "house", "roof", "stook", "tree", "field", "core", "core")
     room.open_starts(w)
 

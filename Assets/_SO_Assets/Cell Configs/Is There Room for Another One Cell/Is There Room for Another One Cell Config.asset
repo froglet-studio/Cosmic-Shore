@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is There Room for Another One Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is There Room for Another One
+  Description: The core is the gong. Everybody has come down but Toby. He is on the shelf in the dinner lift, with his knees up, next to the sprouts. He does not like it when they all say how big he has got. It is very dark, and there are two ropes, and it goes up through the middle of the house, and there is a small door on every floor. And they open. Nobody looks. On the first floor it was cook, and she put in a pie, and she told it that her feet hurt. And it was his grandfather, on the second. He put in his teeth, to go down to be cleaned. He said that he could not hear a word that anybody said, he only laughs when they do. And there was the aunt with the pearls, the loud one. She put her head in. She stood there for a bit in the dark, and then she blew her nose, and she said, right. And Toby had thought that it was only him. He had a bit of the pie. And then it was the nursery, it was right at the top, and there were two shoes, and they had got buckles on. She was somebody's cousin. She had got a ribbon on that somebody else had tied. She looked at him, and she looked at the sprouts. She said, is there room for another one?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b5195c3d4cb9072e109cfd3e66955f09, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 908991df264f998b267ca15ceba73c8a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5f6c27ca06c755296ba46c6ec7615307, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 104210200
+    RestlessExitVolume: 104207000
+    FrenzyEnterVolume: 104262600
+    FrenzyExitVolume: 104253000

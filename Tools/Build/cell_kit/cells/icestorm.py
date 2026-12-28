@@ -173,7 +173,7 @@ SHOTS = {
     "above": {"pos": P(330, 880, 520).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(140, -330, 1030).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Walrus", "membrane": "Baretrees", "cytoplasm": ("Thunderstorm", "pillars"), "sky": "Fjord"}
+PARTS = {"nucleus": "Walrus", "membrane": "Baretrees", "cytoplasm": ("Thunderstorm", "pillars"), "sky": "Sincethursday"}
 FLORA = [
     {"species": "CottonGrass", "element": "Mass", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "Haircap", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

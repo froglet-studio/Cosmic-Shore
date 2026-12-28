@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -159,6 +160,7 @@ def build(w):
     for k, (q, n, start) in enumerate(((0.0, 6, 0.0), (1.62, 5, 1.1), (3.2, 6, 2.3), (4.75, 5, 3.6))):
         beast(w, q, k, n, start)
     core(w)
+    air.fill(w, "feather", "trail", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="shell")
     land.first(w, "people", "pipes", "foot", "leg", "back", "mast", "sail", "core")
     room.open_starts(w)
 

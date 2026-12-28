@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Not to Point at the Pond Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Not to Point at the Pond
+  Description: The core is Wilf. He is a will-o'-the-wisp, and he has had to have a vest. It was a letter. For nine hundred years, if you were out on the marsh in the dark, you would see a little light, and you would think, oh good. And you would go after it, and then you would be in it up to the middle. That is all that there ever was to it. And now they have got to lead people out. Mr Allardyce has come from the council. He has got them arrows, and he has put a man called Keith in a bucket of mud, he is only a sack, and he says, now then, which way is the road. And a hundred and twenty of them point at the pond. It is habit. They are ever so sorry. And last night Wilf had a real one. She was a lady with a bicycle. He went along in front, with his light up, over the planks and round by the willow, and he did not know what to do with his face. He kept thinking, now. And he did not. And they came to the road. He had never been that far. And she got on, and she rang the bell, and she said, thank you very much. And nobody had ever said that. They had said a lot of things. So he has been going over it, all the way home, thank you, thank you very much, and what she did with her hand. And he was not looking where he was going. He went in the pond.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e19fd092d41bcc05ad871fffc95c495f, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 001e5e476a4f71e8f49d621e9af695cb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3fcbd992959f0625add5dee233d29d5a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 186936200
+    RestlessExitVolume: 186933000
+    FrenzyEnterVolume: 186997600
+    FrenzyExitVolume: 186988000

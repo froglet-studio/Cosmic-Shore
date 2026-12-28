@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -358,6 +359,7 @@ def build(w):
     gulls_and_boats(w)
     ground_and_sea(w)
     core(w)
+    air.fill(w, "lamp", "road", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="gulls")
     land.first(w, "people", "lamp", "glass", "window", "door", "tower", "balcony", "jack", "beam", "track", "sleeper", "ram", "pond", "duck", "chair", "bicycle", "house", "roof", "trunk", "leaf", "sail", "boat", "gull", "boulder", "cliff", "path", "sea", "grass", "core")
     room.open_starts(w)
 
@@ -390,7 +392,7 @@ SHOTS = {
     "cliff": look(way(0.55)[0] * 640 + Z * 160, way(1.25)[0] * 600, 106, way(0.9)[0]),
     "far": look(W.unit(-X * 0.5 + Y * 0.55 - Z * 0.65) * 1050, Y * 200, 106, Y),
 }
-PARTS = {"nucleus": "Lamp", "membrane": "Buoys", "cytoplasm": ("Feather", "clumps"), "sky": "Lanternroom"}
+PARTS = {"nucleus": "Lamp", "membrane": "Buoys", "cytoplasm": ("Feather", "clumps"), "sky": "Comeforsomebody"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Put It Down on the Grass and It Took in the Field Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Put It Down on the Grass and It Took in the Field
+  Description: She had washed it, and she had spread it on the grass to dry. And it was a very wet field, and it did not dry, it took. And in the morning there were eleven. They had all got the small buttons. And she put one on, and it was the wrong one, it was a flower, and she went about in it all day and nobody said. And there was a cuckoo in the pocket. And she had not put it there. And it said that it had only laid the one thing in there, and that it was just going. And there was an egg with the pegs. And she took it out and she looked at it, and it was warm. And she knew exactly what it was, they have all been told. And she looked over at the bird, and it was looking at Africa. And she sighed. And she put the egg back in, and she did up the button. And it is as big as she is now. It has had the shed. It calls her mother, and it has got her other one on. And in April it stands at the back door and it cannot think why, and it looks at the sky, and she says, well go on, then, and wrap up. Fly in at the front, up past the smocking and out down a sleeve, and do look in the pocket.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f237583ac761bd8ded371f345d3e6bcd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 693c5ace64ed97af2d28e9eca4ddde3d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 6600
+    FrenzyExit: 6000
+    RestlessEnterVolume: 28085200
+    RestlessExitVolume: 28082000
+    FrenzyEnterVolume: 28132600
+    FrenzyExitVolume: 28123000

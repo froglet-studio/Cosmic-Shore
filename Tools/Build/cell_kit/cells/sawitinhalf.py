@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -204,6 +205,7 @@ def build(w):
     for k in range(6):
         raft(w, k)
     core(w)
+    air.fill(w, "leaf", "river", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="boat")
     land.first(w, "people", "saw", "boat", "hut", "tower", "stick", "reeds", "rot", "core")
     room.open_starts(w)
 
@@ -236,7 +238,7 @@ SHOTS = {
     "street": look(ground(4)[0] + ground(4)[1] * 78 - ground(4)[2] * 250, ground(4)[0] + ground(4)[1] * 60, 104, ground(4)[1]),
     "boats": look(ground(1)[0] + ground(1)[1] * 110 + ground(1)[3] * 380, ground(1)[0], 100, ground(1)[1]),
 }
-PARTS = {"nucleus": "Anchors", "membrane": "Dragonflies", "cytoplasm": ("Chimneys", "layers"), "sky": "Moai"}
+PARTS = {"nucleus": "Anchors", "membrane": "Oneleg", "cytoplasm": ("Chimneys", "layers"), "sky": "Wasburied"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

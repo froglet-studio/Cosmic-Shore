@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Thank You, They Say, and He Says Not at All Cell Config
+  m_EditorClassIdentifier:
+  CellName: Thank You, They Say, and He Says Not at All
+  Description: The core is Mr Horace. He was only going through. That was in the spring of nineteen fifty one. And there was a lady behind him with a pram, so he held the door. And you know how it is, there was a man behind the lady. And then he saw that there was somebody coming at the other one, with a tray, and he had an arm free. He has got eight arms and there are eight doors, and that is how it happened. He has never liked to let go. They come through all day. They say, thank you, and some of them do not say it, and he says, not at all. They have built the stairs round him. He is very good at it, he can do a bicycle. And nobody has ever held one for him. He does not mind, he says, only he has often wondered what is on the other side. And on Friday there was a small girl, in a red coat. She did not go through. She went round to the edge of the door, and she put both her hands on it, and her back, and she got it. And she said, go on, then. Well, he had to let go of the others. You never heard such a noise, it was bang, and it was bang, seven times, and there were nine hundred people who walked into a door. And he went through. It was a cupboard. There was a mop. He was in there for twenty minutes. He says that it is the nicest room that he has ever been in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12827fc1fc9c9975b50c4b5eb9c02096, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f128078cf2c5560931fc338b2bd91b93, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 63931d2bc4c48464e77e7f4e5d31198b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 69d98aab383e68f19e29e2b43a8770d1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 143600200
+    RestlessExitVolume: 143597000
+    FrenzyEnterVolume: 143659600
+    FrenzyExitVolume: 143650000

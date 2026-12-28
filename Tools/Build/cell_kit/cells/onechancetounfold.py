@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -196,6 +197,7 @@ def build(w):
     tower(w)
     shade(w)
     core(w)
+    air.fill(w, "star", "trail", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="moon")
     land.first(w, "small", "pin", "mirror", "back", "arm", "pole", "sheet", "core")
     room.open_starts(w)
 

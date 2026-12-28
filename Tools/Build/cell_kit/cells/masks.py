@@ -334,7 +334,7 @@ SHOTS = {
     "fool": by(5, 100, 30, 450),
     "cat": by(4, -110, 20, 400),
 }
-PARTS = {"nucleus": "Masks", "membrane": "Chandeliers", "cytoplasm": ("Petal", "streams"), "sky": "Moai"}
+PARTS = {"nucleus": "Masks", "membrane": "Whosthere", "cytoplasm": ("Petal", "streams"), "sky": "Storyontopofstory"}
 FLORA = [
     {"species": "Rose", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Calla", "element": "Space", "count": 4, "cap": 7, "sites": W.WATER, "scale": 0.5},

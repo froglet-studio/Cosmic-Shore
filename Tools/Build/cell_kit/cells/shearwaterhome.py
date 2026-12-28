@@ -17,7 +17,7 @@ SEED = 1557
 NAME = "That Went Better Than Last Night"
 DESCRIPTION = "It's been to Argentina. It's done six thousand miles, it's slept on the sea, it's come back to the same island and the same field and the same hole, in the pitch dark with no moon, because of the gulls. There's nothing out there that flies better than that. And it can't land. It's not got the legs for it. It comes in over the wall at forty miles an hour and folds up, and there's a thump. And there's another one. They're coming down all over the hill like somebody throwing boots. It sits there a minute. It's got grass on. And there's a noise from under the ground like a cockerel being strangled, and that's his wife, she's been in there on the egg for six days, and she knows his thump. He goes up to the door on his elbows. It's the wrong door. He says sorry to a rabbit."
 SUBJECT = "Manx shearwater crash landing at its burrow at night, Puffinus puffinus, Skomer, migration to Argentina"
-PARTS = {"nucleus": "Winchman", "membrane": "Airport", "cytoplasm": ("Feather", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Hangingten", "membrane": "Airport", "cytoplasm": ("Feather", "even"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "living shearwaters, and a hill with holes in",
     "today": "somebody back from Argentina",

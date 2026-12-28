@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Somebody Knocking on the Roof Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Somebody Knocking on the Roof
+  Description: The core is a bead. It rolled in on the Monday. There is a flea who has got the place, he is called Mr. Pockett, it is all silver and it is very quiet of a night, and he has put the bead in the middle, and it does as a lamp. And all day long there is somebody knocking on the roof. It is a needle. He has written to them about it. They have been at it since the spring, it is a dress. It is a Miss Ames, and she has done two hundred of them, there is not a bride in the town who has not stood on that stool. She does the little beads by hand, and there are nine hundred on this one, down the back and all round the hem. And it was ten past two, and the wedding was in the morning, and it did not knock. He sat up. He had got so used to it. And he heard her, on the floor, on her hands and knees, with the lamp. She had got eight hundred and ninety nine. She was saying, it does not matter. She said it four or five times. Well. He had a look at it. He had only just got the place nice. And he put his back to it, and he gave it a shove, and out it went, over the edge, and it ran along the board right up to her knee. She did not go to bed. She did that last one, and she put it on. It was her size. It is a post man, and she is sixty one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 70c2418c7bc44b6c98fa831ee4cdebf9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e32c717004d11b5ac4476a470bd05e27, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 24800
+    FrenzyExit: 24200
+    RestlessEnterVolume: 101209200
+    RestlessExitVolume: 101206000
+    FrenzyEnterVolume: 101267600
+    FrenzyExitVolume: 101258000

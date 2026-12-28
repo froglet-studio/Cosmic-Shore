@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Very Good for the Neck and It Talks All Night Long Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Very Good for the Neck and It Talks All Night Long
+  Description: It was a hush, that was what it was. You put your head down and it went hush. And if you turned over then it went hush the other way. And she had not slept since the Monday. And she had counted sheep and one of them had asked her a question. And she had tried milk. And her aunt had sent it, in brown paper, and it weighed as much as a dog. And she put her head on it. And it said hush. And she lay there. And she said, what do you mean, hush. And it said, hush. And she told it. She told it about the letter, and about her knee, and what she had said to the man in the bank. And it took her until ten past three. And it did not once say what it thought. It went round the back of her neck and it held it. And she said, and that is all, I think. And she waited, and she had run out. She had got right down to the bottom and there was only the pillow. And there was a hole in it, a small one, and it had been going since two o'clock. It was listening so hard that it had come undone. And it did not like to say. Fly in through the middle, out with the husks, and round to all of the four corners, hush, and hush.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: da479d99ff47d1da96613332ae1996f5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4ced3356ea057b300c1de49095a085ba, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 7800
+    FrenzyExit: 7200
+    RestlessEnterVolume: 17492200
+    RestlessExitVolume: 17489000
+    FrenzyEnterVolume: 17539600
+    FrenzyExitVolume: 17530000
