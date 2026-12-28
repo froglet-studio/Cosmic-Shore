@@ -17,7 +17,7 @@ SEED = 1721
 NAME = "She Has Asked It to Take Its Belt Off"
 DESCRIPTION = "They're going on their holidays, or it's work, I don't know. There's two penguins, and they've come through the airport, and they've got to go through the thing like everybody else. And there's a queue. There's a man with his shoes in his hand. And the first one's gone through, it's just walked, it's gone tip tap tip tap, and nothing. It's got its dinner jacket on. And the other one's gone through and it's gone ping. And they've all looked at it. And she's said, could you put your arms out for me, sir. And it has. It's stood there with its arms out, looking straight ahead. It's what they're like anyway. And she's gone all round it with the wand. And it was the little band on its flipper, it's got its name on. And she's said, have a nice flight. Well. You could've heard a pin drop."
 SUBJECT = "Two penguins going through airport security, a walk-through metal detector scanner, flippers out for the wand"
-PARTS = {"nucleus": "Orrery", "membrane": "Abitoverdressed", "cytoplasm": ("Snowflake", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Onthecountofthree", "membrane": "Abitoverdressed", "cytoplasm": ("Snowflake", "even"), "sky": "Beacon"}
 ORIGIN = {
     "maker": "two living penguins with somewhere to go",
     "today": "a lady with a wand",

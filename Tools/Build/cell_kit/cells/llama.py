@@ -16,7 +16,7 @@ KEY = "llama"
 SEED = 1212
 NAME = "It Is Not Carrying That"
 DESCRIPTION = "You may put a certain amount on a llama and it will walk over a mountain with it all day. You may not put any more on it than that. It does not make a fuss. It sits down in the road with its feet folded under it and its ears back, and it looks at you until you have thought about what you did. Come in under the chin, go up over the nose if you dare, round the core between the ropes, along the blanket to the tail, and back along the road past the things it has already taken off."
-PARTS = {"nucleus": "Ark", "membrane": "Signforhim", "cytoplasm": ("Highpasture", "even"), "sky": "Notafish"}
+PARTS = {"nucleus": "Itwentineasilyenough", "membrane": "Signforhim", "cytoplasm": ("Highpasture", "even"), "sky": "Notafish"}
 ORIGIN = {
     "maker": "a living llama on a mountain road",
     "today": "a creature carries what it is given",

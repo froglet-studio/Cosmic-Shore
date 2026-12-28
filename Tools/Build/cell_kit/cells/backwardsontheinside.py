@@ -189,7 +189,7 @@ SHOTS = {
     "inside": eye([420, 260, 1000], [-60, -60, -200], 108),
     "low": eye([420, -560, -960], [-60, 40, -200], 108),
 }
-PARTS = {"nucleus": "Halfway", "membrane": "Musicfestival", "cytoplasm": ("Fishbone", "even"), "sky": "Harbour"}
+PARTS = {"nucleus": "Halfway", "membrane": "Lastonehome", "cytoplasm": ("Fishbone", "even"), "sky": "Harbour"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "WaterHyacinth", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.6},

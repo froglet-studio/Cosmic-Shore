@@ -17,7 +17,7 @@ SEED = 2005
 NAME = "He Has Had to Leave the Door Up Since May"
 DESCRIPTION = "A swallow come in at a garage with something in its beak, over the core, and five of them with their mouths open. It's on the light fitting. It's come from Africa, and it's come six thousand miles, and it's come in under the door while he was looking for the strimmer. And that's it. He can't shut the door. He can't put the light on. He's sold the idea to his wife as fresh air. And the car's outside with a sheet on it. And he goes in of an evening, and he stands there. And he's told them all what he's got on tomorrow."
 SUBJECT = "Barn swallows nesting on the light in a garage, so the door has to be left open all summer."
-PARTS = {"nucleus": "Nest", "membrane": "Cilia", "cytoplasm": ("Grain", "even"), "sky": "Betteruphere"}
+PARTS = {"nucleus": "Nest", "membrane": "Cilia", "cytoplasm": ("Grain", "comets"), "sky": "Betteruphere"}
 ORIGIN = {
     "maker": "living swallows on the garage light",
     "today": "a man who cannot shut his garage",

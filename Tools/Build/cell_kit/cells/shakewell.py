@@ -152,7 +152,7 @@ SHOTS = {
     "nozzle": eye(T * 760 + AX * 830, AX * 760, 100),
     "straw": eye(T * 420 - S * 160 + AX * 700, at(2.55, 480, -200), 104),
 }
-PARTS = {"nucleus": "Easel", "membrane": "School", "cytoplasm": ("Kitchen", "streams"), "sky": "Jugglers"}
+PARTS = {"nucleus": "Thismaytakesometime", "membrane": "School", "cytoplasm": ("Kitchen", "streams"), "sky": "Jugglers"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Calla", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

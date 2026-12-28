@@ -17,7 +17,7 @@ SEED = 1570
 NAME = "It Is Holding Its Breath"
 DESCRIPTION = "Everybody says it. And somebody thought, well, has anybody ever tried. So they put up some shelves in a field and they put plates on them, and jugs, and they let the bull in, and they all stood back with their fingers in their ears. And it went in between them. It went down the first row and round the end, and it lifted its feet up. It pulled its tummy in. It had a look at a gravy boat. They got four bulls, and they had them trotting, and there wasn't a cup went over. They're very careful. They've got eyes on the sides, they know just how wide they are, it's people who don't. It's got a teacup on its horn, that's not its fault, that was hanging up. It's got one more shelf to get past. It's come over very hot. There's a little bell on the door, and somebody's just about to come in."
 SUBJECT = "A bull in a china shop, the proverb, a bull walking carefully between shelves of plates without breaking anything, teacup on horn."
-PARTS = {"nucleus": "Bullfighter", "membrane": "Departmentstore", "cytoplasm": ("Sherd", "even"), "sky": "Veryloud"}
+PARTS = {"nucleus": "Heisgoodatthis", "membrane": "Departmentstore", "cytoplasm": ("Sherd", "even"), "sky": "Shecomesdowneventually"}
 ORIGIN = {
     "maker": "a living bull, and a lot of plates",
     "today": "somebody who's heard what people say",

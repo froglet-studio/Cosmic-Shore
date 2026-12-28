@@ -497,7 +497,7 @@ SHOTS = {
     "post": look(P(80, -330, 210), P(200, -170, 50), 106, UP),
     "bag": look(at_(-0.72, -60, 330)[0], at_(-1.15, 20, 160)[0], 106, at_(-0.9)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Swarm", "layers"), "sky": "Vigil"}
+PARTS = {"nucleus": "Peel", "membrane": "Mindthewetink", "cytoplasm": ("Swarm", "layers"), "sky": "Vigil"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
