@@ -717,6 +717,16 @@ SKIES.update({
     "Doyouneedahand": {**OUT, "_StandKind": 301.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Notthefishone": {**OUT, "_StandKind": 302.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Loweryet": {**OUT, "_StandKind": 303.0, "_StandCount": 6, "_StandTall": 0.7, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Ithoughtitwasfifty": {**OUT, "_StandKind": 304.0, "_StandCount": 6, "_StandTall": 0.7, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Notbythehair": {**OUT, "_StandKind": 305.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Hewastoldawallaby": {**OUT, "_StandKind": 306.0, "_StandCount": 6, "_StandTall": 0.8, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Itisforthewinter": {**OUT, "_StandKind": 307.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Onlyresting": {**OUT, "_StandKind": 308.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Itwasthisbig": {**OUT, "_StandKind": 309.0, "_StandCount": 6, "_StandTall": 0.8, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Justtheonemore": {**OUT, "_StandKind": 310.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Shehasbeenreadysincesix": {**OUT, "_StandKind": 311.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Twittwoisfour": {**OUT, "_StandKind": 312.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Notontheboilnow": {**OUT, "_StandKind": 313.0, "_StandCount": 6, "_StandTall": 0.8, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
 })
 
 

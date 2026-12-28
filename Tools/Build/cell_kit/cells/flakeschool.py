@@ -492,7 +492,7 @@ SHOTS = {
     "rain": look(P(150, -200, 200), P(20, -390, 60), 106, UP),
     "ladder": look(P(-300, 90, 90), P(-150, 0, 460), 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lace", "cytoplasm": ("Pinewood", "layers"), "sky": "Hedoeswave"}
+PARTS = {"nucleus": "Peel", "membrane": "Lace", "cytoplasm": ("Pinewood", "layers"), "sky": "Twittwoisfour"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

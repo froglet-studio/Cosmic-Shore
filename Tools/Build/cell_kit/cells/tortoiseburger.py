@@ -17,7 +17,7 @@ SEED = 1828
 NAME = "Nothing in There but a Burger"
 DESCRIPTION = "There was a man at an airport in China and he's got a carrier bag from the burger place. And it's gone through the X-ray. And there's a lady on the screen, and she's stopped it. And she said, what's in the bag? And he said, it's just a burger. And she's looked at the screen, and it's got legs. And she said, it looks a bit unusual. And he said, no, it's a burger, there's nothing in it to see. And she's opened it. And there's a bun, and there's a bit of lettuce. And there's a tortoise, sat in it. He'd had it years. He didn't want to leave it with anybody. And it's put its head out and it's had a look at her. And it's ate the lettuce. And they said you can't take it on, and he's rung his mate to come and fetch it. And the mate said, what will it look like? And he said, well."
 SUBJECT = "a pet tortoise disguised as a hamburger at airport security"
-PARTS = {"nucleus": "Onlyahat", "membrane": "Foam", "cytoplasm": ("Grain", "even"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Onlyahat", "membrane": "Foam", "cytoplasm": ("Grain", "even"), "sky": "Ithoughtitwasfifty"}
 ORIGIN = {
     "maker": "a living tortoise who ate the lettuce",
     "today": "a lady who thought it looked a bit unusual",

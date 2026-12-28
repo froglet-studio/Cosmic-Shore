@@ -17,7 +17,7 @@ SEED = 1937
 NAME = "It Is a White One, Underneath, It Says"
 DESCRIPTION = "There's a man and it's Sunday night and he's got his feet up. And there's a noise in the chimney. And he's thought, that's the wind. And it's gone, scrabble, scrabble, whump. And there's a great big cloud of soot come out across the carpet. And when it's gone there's an owl on the mantelpiece. It's sat next to the clock. It's stood up very straight, it's hoping he'll think it's an ornament. And he's looked at it. And it's looked at him. And it's blinked, and there's two white bits. And his wife's shouted through, what was that. And he's said, nothing, love. And there's foot marks all along the shelf, right past their wedding photo. It's had a look at the wedding photo."
 SUBJECT = "sooty owl that fell down a chimney sitting on a mantelpiece above a fireplace"
-PARTS = {"nucleus": "Croziers", "membrane": "Fiveminutesmore", "cytoplasm": ("Ash", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Croziers", "membrane": "Fiveminutesmore", "cytoplasm": ("Ash", "even"), "sky": "Twittwoisfour"}
 ORIGIN = {
     "maker": "a living owl who came the quick way",
     "today": "a man with his feet up",

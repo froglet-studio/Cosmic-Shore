@@ -17,7 +17,7 @@ SEED = 1698
 NAME = "There Is Nothing There, but It Smells Lovely"
 DESCRIPTION = "There's a pipe, and it goes for forty miles, and it's full of gas. And it's got a hole in it. And you can't see gas. You can't smell it, either, so what they do is they put a stink in it. They put in a thing that smells of cabbage. And it smells of dead things as well, a bit. And there's a man in a truck, and he's got to find the hole. He's got a machine. He's got a map. He's been at it nine days. And he's got out for his sandwich, and he's looked up, and there's six vultures going round. And he's thought, oh, something's died. And they've come down, and they've gone up. They've come down again. They can't find it. They can smell it, it's the best thing they've ever smelled. It's enormous. And there's no body. And he's looked at them, and he's looked at where they're looking. And he's got his spanner. They wouldn't leave. They were there while Thursday, going round, with their napkins on."
 SUBJECT = "Turkey vultures, Cathartes aura, circling over a gas pipeline leak because of the ethyl mercaptan odorant, which smells of carrion, helping engineers find the hole."
-PARTS = {"nucleus": "Andopenwide", "membrane": "Geese", "cytoplasm": ("Ash", "streams"), "sky": "Theyallwenthome"}
+PARTS = {"nucleus": "Andopenwide", "membrane": "Geese", "cytoplasm": ("Ash", "streams"), "sky": "Onlyresting"}
 ORIGIN = {
     "maker": "six living turkey vultures, and a pipe with a hole in it",
     "today": "a man with a map and a sandwich",

@@ -17,7 +17,7 @@ SEED = 1682
 NAME = "She Has Been Told Not to Touch Anything"
 DESCRIPTION = "She's a loggerhead. She's meant to be in Mexico. And there's a current goes up past there, and she'd got on it, and it's very nice, it's warm, and it goes to Wales. And then it isn't warm. So there's somebody walking a dog on a beach in January, and there's a turtle, she's stopped. They go all slow, they just switch off. And you mustn't put them on the radiator. You do a degree a day. So she's had six months in a paddling pool at an aquarium, she's had squid, they've done her a birthday. And now she's right. And there's some people who've got little planes, they do it at the weekend, they do turtles. She's in a box with a towel on her. There's cream on her shell. And it's nine hours. She's been a month going one way and it's nine hours. And they put her down on the sand and she has a look, and it's the right one, it smells right. And off she goes. She didn't look round. They never do."
 SUBJECT = "A cold-stunned loggerhead sea turtle, Caretta caretta, flown home to warm water by volunteer pilots in a small light aircraft after months at an aquarium."
-PARTS = {"nucleus": "Homedelivery", "membrane": "Geese", "cytoplasm": ("Drop", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Homedelivery", "membrane": "Geese", "cytoplasm": ("Drop", "even"), "sky": "Ithoughtitwasfifty"}
 ORIGIN = {
     "maker": "a living loggerhead turtle, and somebody with a small aeroplane",
     "today": "somebody walking a dog",

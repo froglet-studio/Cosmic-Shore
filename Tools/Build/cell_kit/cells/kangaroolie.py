@@ -17,7 +17,7 @@ SEED = 1496
 NAME = "It Is Much Too Hot to Get Up"
 DESCRIPTION = "They jump. Everybody knows that, it's on the coins and the aeroplanes, thirty feet at a go. You've come nine thousand miles to have a look at it. And there's one under a tree, and it's lying on its side with its head propped on its hand and one leg up, like somebody's uncle at the beach. It's got muscles. It's scratching its stomach. It looks at you, and then it looks a bit to one side of you. It's been licking its arms, it's dug a hole down to where it's cool and got its hip in it, and it's going to be there till about six. There's nineteen of them, there's one under every tree there is, and they're all doing that. There's a fly on its nose. It'll move when the shade does. It's about a foot an hour. It doesn't get up for that either."
 SUBJECT = "A red kangaroo lying down on its side in the shade."
-PARTS = {"nucleus": "Anyminutenow", "membrane": "Plains", "cytoplasm": ("Drought", "even"), "sky": "Saguaro"}
+PARTS = {"nucleus": "Anyminutenow", "membrane": "Plains", "cytoplasm": ("Drought", "even"), "sky": "Hewastoldawallaby"}
 ORIGIN = {
     "maker": "living kangaroos, and one tree's worth of shade",
     "today": "somebody very strong with nothing on till six",

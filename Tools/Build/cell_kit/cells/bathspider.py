@@ -17,7 +17,7 @@ SEED = 1789
 NAME = "It Was Only After a Drink of Water"
 DESCRIPTION = "There's somebody gone in to have a bath and there's one in it. And it's a big one, you can see its knees. And it's gone up the side and it's got halfway and it's slid down again. It's been doing that since about two in the morning. Everybody thinks they come up the plug. They don't, there's a bend. It was on the ceiling and it was thirsty and it came down for a drink. And you can't get out, it's like glass, for them. So she's stood on the toilet in a towel and she's said, right. And it's said nothing. And she's got the other towel, and she's hung it over the side, at arm's length, and she's gone and shut the door. And she's given it ten minutes. And it's gone, it's used it like a ladder. And now she doesn't know where it is."
 SUBJECT = "a house spider stuck in a bath with a towel as a ladder"
-PARTS = {"nucleus": "Segments", "membrane": "Neverputmuchin", "cytoplasm": ("Bubbles", "even"), "sky": "Gauze"}
+PARTS = {"nucleus": "Segments", "membrane": "Neverputmuchin", "cytoplasm": ("Bubbles", "even"), "sky": "Itwasthisbig"}
 ORIGIN = {
     "maker": "a living spider who'd come down for a drink",
     "today": "somebody stood on the toilet in a towel",

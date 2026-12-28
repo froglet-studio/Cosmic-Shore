@@ -17,7 +17,7 @@ SEED = 1859
 NAME = "There Was Nothing Wrong With Its Wings"
 DESCRIPTION = "There was a feller out walking in Suffolk and there's an owl in a ditch. It's a little owl. That's what they're called. And it's wet through and it's not flying. So he's took it to the owl people, and they've had a look at it, and they can't find anything the matter with it. They've done its wings and they've done its legs. So they've put it on the scales. And she's looked at it, and she's took it off, and she's put it on again. It's a third too big. It's not poorly. It's just that it's been a mild winter and that field's full of voles, and it's been having them. It's been having them one after the other. And it's got so it can't get off the ground. So they've put it on a diet. It had two weeks. It was not happy about it. And they've took it back to the same field and it's gone off lovely. And there's a vole sat there watching it go."
 SUBJECT = "little owl found in a ditch too fat to fly, an obese owl put on a diet after eating too many voles"
-PARTS = {"nucleus": "Eyesopenplease", "membrane": "Shewentupherself", "cytoplasm": ("Snowflake", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Eyesopenplease", "membrane": "Shewentupherself", "cytoplasm": ("Snowflake", "even"), "sky": "Twittwoisfour"}
 ORIGIN = {
     "maker": "a living little owl who has been having them one after the other",
     "today": "a lady who put it on the scales twice",

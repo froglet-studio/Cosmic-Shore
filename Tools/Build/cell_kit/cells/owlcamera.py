@@ -17,7 +17,7 @@ SEED = 1694
 NAME = "It Would Like to Pay by Post"
 DESCRIPTION = "There's a man and it's his job. He watches the motorway, all night, there's forty screens. And it's four in the morning, and there's a lorry, and there's a lorry. And then number twelve's gone funny. And he's looked, and it's a face. It's a great big white face like a plate, and it's got two black eyes, and it's upside down. Well, he's had his flask over. And it goes away. And then it comes back from the other side. It's an owl. It's landed on the camera for a sit down, and it's thought, there's something in here. And it's had its beak on the glass. It's tapping. And the camera's an automatic one, so it's took its picture. It's took its picture eleven times. It's got its wings out in one of them. And they've sent it a letter, for a joke, at the office. It says you were observed at the junction with the A14, at nought miles an hour, without a seat belt. It's still up on the wall."
 SUBJECT = "A barn owl, Tyto alba, perched on a motorway traffic camera looking upside down into the lens and photographed by it."
-PARTS = {"nucleus": "Andtheyreoff", "membrane": "Signforhim", "cytoplasm": ("Feather", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Andtheyreoff", "membrane": "Signforhim", "cytoplasm": ("Feather", "even"), "sky": "Twittwoisfour"}
 ORIGIN = {
     "maker": "a living barn owl, and a motorway with cameras on it",
     "today": "a man with forty screens",
