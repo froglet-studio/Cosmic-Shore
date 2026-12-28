@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is All Gap, I Could Not Eat Another Ship, Breathe Out Normally, No, No, Carry On, Carry On, I Only Turned Round for a Minute, Are You Using This One** (2026-12-25), six cells:
+
+- **It Is All Gap**: It says mind the gap. It's got it painted all the way along the edge. The canyon's been minding it for eleven million years, and nobody's ever said what happens if it doesn't.
+- **I Could Not Eat Another Ship**: It's had the pier, it's had two helpings of the beach and it's had the cheese. It's sat back. It's undone one harbour. They're asking if it's got room for a small island, and it's thinking about it.
+- **Breathe Out Normally**: There's a man with a tape round the middle of it. It's holding it all in. He's asked if it always stands like that and it's said yes. He's writing it down, and all the little hills that it's been hiding have started to come out over the top of the tape.
+- **No, No, Carry On, Carry On**: It's only popped in. It's sat against the front door and it's got its elbows on the window sill. It doesn't want anything. It says carry on, carry on, and they've had to climb out of the bathroom to go to work.
+- **I Only Turned Round for a Minute**: They asked it to hold a coat. It's a nice black hole, it wants to help. It hasn't got the coat now. It hasn't got the hat stand either, and it's looking at everybody with its hands behind its back.
+- **Are You Using This One**: The waterspout's got eleven chairs going round in it. A man's come over from the next table and he's asked if anybody's using that one. It doesn't know which one he means. It's trying to slow down to have a look.
+
 **It Has Been Holding It Since the Slow Bit, It Was That One Back There, That Will Leave a Ring, No, Honestly, I Am Fine, It Was Only One Sock, I Thought That You Were a Sarah** (2026-12-25), six cells:
 
 - **It Has Been Holding It Since the Slow Bit**: There's a concert on and the thunder's got a tickle in its throat. It's gone purple. It's waiting for a loud bit and it's all flutes. The whole row has turned round, and an old lady is passing it a mint the size of a house.
