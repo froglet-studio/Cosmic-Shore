@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: FourMushroomsFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 5371e860f9bf81bdf7b9bd614a635998, type: 2}
+  - {fileID: 11400000, guid: 5a05c02526c83f828cddf0e43da6f46f, type: 2}
+  - {fileID: 11400000, guid: 7bf3d85ce0cb9f80b0c747c32a89dc94, type: 2}
+  - {fileID: 11400000, guid: aeadc8107a23da9a69edaa27ffe25945, type: 2}

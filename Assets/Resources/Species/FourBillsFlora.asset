@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: FourBillsFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 60cda381c1add00881997509307f822d, type: 2}
+  - {fileID: 11400000, guid: 6eae6ce627cd85a18120e85a75117d4d, type: 2}
+  - {fileID: 11400000, guid: a96f2ef09eac770b1eaa6206c8adcede, type: 2}
+  - {fileID: 11400000, guid: cf02f4b24a327b111b4c4bf7f28c9416, type: 2}

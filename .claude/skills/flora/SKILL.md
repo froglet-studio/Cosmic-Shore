@@ -1041,6 +1041,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **A running cat needs spots, a muzzle and ears.** With a smooth body and a ball for a head it was a man crawling.
 * **The moon wants a thin rim all round.** The dark part is then a dark moon and not a missing one, and the new moon is seen at all.
 * **What crawls on bright ground is lost.** Three small turtles vanished on their beach. On open sky, with their tracks behind them, they were turtles.
+* **A size chart needs one scale and one ruler.** Animals side by side are a museum; over a line with strokes they are a comparison, and every judge says so.
+* **A bill, a horn or a crest is a hose, not a cut shape.** Tiles in rows make its curve a staircase; the same line as a tapering tube was named at once.
+* **A night side is thin lines, not an empty half.** Hoops left standing off a globe read as the rings of a ringed planet; keep them on its surface and draw every row.
+* **In Amoebius, look at the prism count before blaming the drawing.** Three of six charts had lost up to half their prisms to creatures standing beside them; the three left alone stood exactly as drawn.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
