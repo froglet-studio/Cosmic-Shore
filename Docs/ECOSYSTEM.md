@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Not Been an Hour, Leave It to Soak, Mine, Mine, Mine, It Is Behind the Coats, It Says Ten, It Says It Is Very Blue There** (2026-12-25), six cells:
+
+- **It Has Not Been an Hour**: The sun and the rain have to share the sky and they have got a sand timer. It has not been an hour, says the rain. The sand is stuck. The sun has got its fingers through the gate. There is a man on the grass with his chairs under his arm, and he has been out and in again eleven times.
+- **Leave It to Soak**: The sea is doing the washing up. It has got a very big plate and it goes round it and round it, and it has got bubbles up to its elbows. There is a stack of islands on the rack to dry. Leave it to soak, says the moon, who has got the tea towel and is not drying anything.
+- **Mine, Mine, Mine**: Two harbours have been put in the same bath and they have both got hold of the boat. Mine, says one. There is water all up the walls. The boat has got eleven men on it and a cook, and the cook would like to know which way up it is going to be, because it is soup.
+- **It Is Behind the Coats**: The wind has started school and it has its name sewn in and its hair combed. Every time somebody opens the register it turns the pages over. It has been put by the window, which was a mistake.
+- **It Says Ten**: The moon has got eleven things in the queue for ten and everybody behind it has counted. It says the tides are a multipack.
+- **It Says It Is Very Blue There**: The desert has got a pen friend and it is the sea. It writes on the back of a dune and it puts a bit of sand in every one. Today there is a photograph and it is all wet.
+
 **Oh, It Is All Little People, It Is No Trouble, It Is on My Way, We Are Happy as We Are, It Is Ever So Quiet Usually, Have You Tried the Fuse, It Started Off as Bring a Jumper** (2026-12-25), six cells:
 
 - **Oh, It Is All Little People**: The sky has got glasses. It had no idea. It thought that it was all a sort of green, and it is leaning right down with its nose nearly in the high street, saying oh, there are doors. It has just seen a dog. It wants to know who all of these are and how long they have been here.

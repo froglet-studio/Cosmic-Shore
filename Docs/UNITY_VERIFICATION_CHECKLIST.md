@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Not Been an Hour, Leave It to Soak, Mine, Mine, Mine, It Is Behind the Coats, It Says Ten, It Says It Is Very Blue There (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Not Been an Hour, Leave It to Soak, Mine, Mine, Mine, It Is Behind the Coats, It Says Ten, It Says It Is Very Blue There". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Not Been an Hour**: Down through the middle, if the sand'll let you
+2. **Leave It to Soak**: Between the plate and the suds, and don't touch the burnt bit
+3. **Mine, Mine, Mine**: Over the edge and in, there's no room
+4. **It Is Behind the Coats**: Round with the pages, everybody does in the end
+5. **It Says Ten**: Along the belt, count as you go
+6. **It Says It Is Very Blue There**: Under all the letters, from the wet end to the dry
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Oh, It Is All Little People, It Is No Trouble, It Is on My Way, We Are Happy as We Are, It Is Ever So Quiet Usually, Have You Tried the Fuse, It Started Off as Bring a Jumper (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Oh, It Is All Little People, It Is No Trouble, It Is on My Way, We Are Happy as We Are, It Is Ever So Quiet Usually, Have You Tried the Fuse, It Started Off as Bring a Jumper". Never run in Unity. Toy Box, Cell Selector.
