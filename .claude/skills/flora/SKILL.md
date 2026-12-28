@@ -1254,6 +1254,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **What an animal ate has to be drawn large**: a ring of falling leaves before a bear was read as fish, berries and bees; two salmon ended that.
 * **A load needs its grip**: a stone over an ant's head floated until it touched thick jaws. A hollow stone round the crystal gives the crystal room.
 * **The dark between two things can be the drawing**: two swans' necks make a heart, sure 5 at once.
+* **A frog is a frog from behind**: side on it was a sloth; from above, a broad head with an eye bulging at each side and round toe tips named it at once. Hang it on a slender stem, not a wide trunk, so that the limbs stand against the sky.
+* **Cut a round thing open right through**, front and back: the egg and the grubs in a clay jar vanished before its back wall and were sure 5 against the sky.
+* **A fin or a sail is laid in courses along the body, each shorter than the last.** A row of upright sticks is a comb.
+* **A young one doing the same as its mother says learned, not found**: a dolphin with a sponge was a fish biting an urchin until the calf wore one too.
+* **Check that the species name is free as well as the module name**: one landed over an older plant of the same name (the landing script now looks).
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: OneRoomEachFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 19774c3c80f353176d39d4e5442cad0a, type: 2}
+  - {fileID: 11400000, guid: b5fbca8a0cf2c1c801d283e5240a57b8, type: 2}
+  - {fileID: 11400000, guid: eec48b3247f98396c6c2a6f08466a455, type: 2}
+  - {fileID: 11400000, guid: fc430dee975f5be9505c1ff8bb8e9195, type: 2}

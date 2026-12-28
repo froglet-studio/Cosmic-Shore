@@ -29135,6 +29135,90 @@ MonoBehaviour:
     - shelf: TwoMakeOneFlora
       config: TwoMakeOne Flora Time
       id: 0506c199457814b7ee0e3b29b44f7729
+  - Name: UpTheStairs
+    configs:
+    - shelf: UpTheStairsFlora
+      config: UpTheStairs Flora Charge
+      id: 3305dc0b69532ac2c82b54ca1dbcf137
+    - shelf: UpTheStairsFlora
+      config: UpTheStairs Flora Mass
+      id: b4207952de8caf6a5896f8e58c8eca97
+    - shelf: UpTheStairsFlora
+      config: UpTheStairs Flora Space
+      id: dbcefc2e99fdf7ac2a6af8064e838cef
+    - shelf: UpTheStairsFlora
+      config: UpTheStairs Flora Time
+      id: e9bbb5d99fca02ce3c1e830c928f167d
+  - Name: DrinksTheFog
+    configs:
+    - shelf: DrinksTheFogFlora
+      config: DrinksTheFog Flora Charge
+      id: db5a3c96f2956159210a2f6e75b7ff32
+    - shelf: DrinksTheFogFlora
+      config: DrinksTheFog Flora Mass
+      id: c2c3a32d91f08042c990ca8cc19f68b1
+    - shelf: DrinksTheFogFlora
+      config: DrinksTheFog Flora Space
+      id: b22cf401566f4aa4cf3f0eb692a77ed9
+    - shelf: DrinksTheFogFlora
+      config: DrinksTheFog Flora Time
+      id: cde6dd32c386418c184c8ef554a6740a
+  - Name: OneRoomEach
+    configs:
+    - shelf: OneRoomEachFlora
+      config: OneRoomEach Flora Charge
+      id: b5fbca8a0cf2c1c801d283e5240a57b8
+    - shelf: OneRoomEachFlora
+      config: OneRoomEach Flora Mass
+      id: eec48b3247f98396c6c2a6f08466a455
+    - shelf: OneRoomEachFlora
+      config: OneRoomEach Flora Space
+      id: fc430dee975f5be9505c1ff8bb8e9195
+    - shelf: OneRoomEachFlora
+      config: OneRoomEach Flora Time
+      id: 19774c3c80f353176d39d4e5442cad0a
+  - Name: SecondHelping
+    configs:
+    - shelf: SecondHelpingFlora
+      config: SecondHelping Flora Charge
+      id: b3b409c5a575d2056d2240da41824a87
+    - shelf: SecondHelpingFlora
+      config: SecondHelping Flora Mass
+      id: 793a45a83b7a6cb1ddcdabcdb61cc58e
+    - shelf: SecondHelpingFlora
+      config: SecondHelping Flora Space
+      id: ff18acdfdc6c489bf21824db074eab17
+    - shelf: SecondHelpingFlora
+      config: SecondHelping Flora Time
+      id: cbf1c86dd705963691ffd487b43c1073
+  - Name: Foretold
+    configs:
+    - shelf: ForetoldFlora
+      config: Foretold Flora Charge
+      id: cfb7c22709ea6b61b73e7461ed063f60
+    - shelf: ForetoldFlora
+      config: Foretold Flora Mass
+      id: 181469385709959b4fbce7b8814b6f88
+    - shelf: ForetoldFlora
+      config: Foretold Flora Space
+      id: d2a949840b164ef72cb801318c7ec5d2
+    - shelf: ForetoldFlora
+      config: Foretold Flora Time
+      id: fe950c4e9337fffd563825de5109d7f7
+  - Name: MindYourNose
+    configs:
+    - shelf: MindYourNoseFlora
+      config: MindYourNose Flora Charge
+      id: 359ac8d611c4203b1ad5afa06623e5a7
+    - shelf: MindYourNoseFlora
+      config: MindYourNose Flora Mass
+      id: 803a99339b7f079f4da6c6042111ffc4
+    - shelf: MindYourNoseFlora
+      config: MindYourNose Flora Space
+      id: e73d9b78d9a98d14eae1e61d87c8ff55
+    - shelf: MindYourNoseFlora
+      config: MindYourNose Flora Time
+      id: 56bc4dd7524ac41648ddeb2c416a4bae
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -33356,6 +33440,18 @@ MonoBehaviour:
     Description: "That will do until spring. Each element is its own plant."
   - Species: TwoMakeOne
     Description: "Neither of them can see what they have drawn. Each element is its own plant."
+  - Species: UpTheStairs
+    Description: "One room each, all with a pool, and no lift. Each element is its own plant."
+  - Species: DrinksTheFog
+    Description: "It never rains here, so it stands on its head. Each element is its own plant."
+  - Species: OneRoomEach
+    Description: "One egg to a jar, supper already in, and she never sees who eats it. Each element is its own plant."
+  - Species: SecondHelping
+    Description: "Grass goes in at one end of this. Ask the small one what comes out. Each element is its own plant."
+  - Species: Foretold
+    Description: "Somebody saw the flower and said there must be a tongue that long. It took forty years to turn up. Each element is its own plant."
+  - Species: MindYourNose
+    Description: "Her mother showed her which one to wear. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

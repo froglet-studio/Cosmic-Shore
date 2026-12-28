@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 UpTheStairs, DrinksTheFog, Foretold, OneRoomEach, MindYourNose, SecondHelping (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **UpTheStairs**: is the tadpole on the back seen in one colour?
+2. **DrinksTheFog**: do the streaks read as fog coming in, not spray going out?
+3. **Foretold**: is the long spur read as part of the flower?
+4. **OneRoomEach**: can the egg on its thread be seen against the sky?
+5. **MindYourNose**: do the clumps read as sponges on the beaks?
+6. **SecondHelping**: does the crystal over the back leave the cow whole?
+
 ## 🔴 AMileDown, LunchForAMonth, WinterAhead, UntilSpring, FiftyOfHer, TwoMakeOne, TheNightShift (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
