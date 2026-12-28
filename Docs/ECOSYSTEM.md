@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There Is Room for a Little One, It Goes Two, and Then It's Four, It's Nearly Ready to Go Off, It's Wet, Don't Touch, You Can See Its Vest, It's You** (2026-12-25), six cells:
+
+- **There Is Room for a Little One**: There's five hills on one bench. There's another one come. They've all got to budge up, and the one on the end has a river in its lap.
+- **It Goes Two, and Then It's Four**: It's a street with no three o'clock in it. There's just a hole. You've got to jump. There's a man lowering a sandwich down on a string.
+- **It's Nearly Ready to Go Off**: There's a cloud sat on a nest. There's four of them under there and they're humming. One has got a crack in it. Everybody's gone in.
+- **It's Wet, Don't Touch**: It's a pole. It's stripy. There's a man painting it and he has got a rope on, and the whole world's going round underneath him.
+- **You Can See Its Vest**: The sky does up down the front. There's one gone, and it's gaping, and you can see its vest. There's a woman going up with a needle.
+- **It's You**: It's the dawn. The birds have done their bit. They've done it twice. It's meant to come up now, and it's stood behind the hill, and somebody's whispering.
+
 **Hospital Corners, It Only Dropped a Stone, It Won't All Go In, Not All at Once, You'll Frighten the Hens, It Was There When We Went to Bed, It's Only a Couple of Hundred Miles** (2026-12-25), six cells:
 
 - **Hospital Corners**: The sea bed, and it wants changing. They've got the sea folded back over the end. There's a whale waiting on the landing in its dressing gown.

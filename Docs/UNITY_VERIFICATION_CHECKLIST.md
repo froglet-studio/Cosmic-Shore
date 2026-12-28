@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 There Is Room for a Little One, It Goes Two, and Then It's Four, It's Nearly Ready to Go Off, It's Wet, Don't Touch, You Can See Its Vest, It's You (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is Room for a Little One, It Goes Two, and Then It's Four, It's Nearly Ready to Go Off, It's Wet, Don't Touch, You Can See Its Vest, It's You". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is Room for a Little One**: Along the bench past all five faces, and round Kevin
+2. **It Goes Two, and Then It's Four**: Down the street from two o'clock, over the gap, or down into it
+3. **It's Nearly Ready to Go Off**: In under the cloud and between the four eggs
+4. **It's Wet, Don't Touch**: Up and round the pole, and mind the wet paint
+5. **You Can See Its Vest**: Up the front of the sky, and in at the gap past the vest
+6. **It's You**: Over the rows of birds, over the hill and round behind the sun
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Hospital Corners, It Only Dropped a Stone, It Won't All Go In, Not All at Once, You'll Frighten the Hens, It Was There When We Went to Bed, It's Only a Couple of Hundred Miles (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Hospital Corners, It Only Dropped a Stone, It Won't All Go In, Not All at Once, You'll Frighten the Hens, It Was There When We Went to Bed, It's Only a Couple of Hundred Miles". Never run in Unity. Toy Box, Cell Selector.
