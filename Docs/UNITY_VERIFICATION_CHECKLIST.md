@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Is Ten Past Four and the Wren Has Come in Early to It Was Only the One Night and It Had Told the Bats (2026-12-27, `claude/forest-cells-190`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{dawnchoruswood,cameratrapwood,mistnetwood,graftingwood,turkeytailwood,elfcupwood,jacobsladderwood,waterbuttwood,coconutshywood,darningwood,highchairwood,baobabflowerwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Is Ten Past Four and the Wren Has Come in Early: in along the boughs, past the open beaks, round the core, and you may as well get up.
+- [ ] It Was Nine Hundred Pictures of a Fern and One Elbow: in at the lens, past the flash, round the core, and hold still.
+- [ ] It Has Been Rung and Weighed and Told It Is a Bit Heavy: in between the poles, along the pockets, round the core, and mind the gap.
+- [ ] He Had Put a Pear on It and Then He Could Not Stop: in up the trunk, out along the arms, round the core, and there is one of everything.
+- [ ] The Turkey Had Been in Touch and It Would Like It Back: in along the stripes, up over the frills, round the core, and turn round slowly.
+- [ ] He Had Said He Would Be Five Minutes in There: in over the rim, down the red, round the core, and pass him his towel.
+- [ ] The Angels Went up and Down and One of Them Had a Knee: in at the foot, up the rungs, round the core, and take the lift.
+- [ ] It Had All the Rain in It and It Knew Where Each Bit Was: in at the rim, down past the hoops, round the core, and mind the wrigglers.
+- [ ] Three Balls for a Pound and That One Is Not Glued: in under the stripes, along the cups, round the core, and keep your eyes shut.
+- [ ] It Was More Darn Than Sock by the End of the War: in by the toe, over and under, round the core, and bite the thread.
+- [ ] Here Comes the Aeroplane and It Is Carrot Again: in between the legs, up over the tray, round the core, and open wide.
+- [ ] It Was Only the One Night and It Had Told the Bats: in from under, up through the powder puff, round the core, and wipe your chin.
+
 ## 🔴 Twelve forests, She Had Said a Hundred Years and It Had Been Ninety-Nine to It Tastes of Everything and the Man Has to Write It Down (2026-12-27, `claude/forest-cells-189`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{thorncastlewood,confessionwood,gazebowood,squashcourtwood,marionettewood,gingerbreadwood,rapunzelwood,rickshawwood,babeswood,stirrupwood,bobbinlacewood,cupuacuwood}.py`.

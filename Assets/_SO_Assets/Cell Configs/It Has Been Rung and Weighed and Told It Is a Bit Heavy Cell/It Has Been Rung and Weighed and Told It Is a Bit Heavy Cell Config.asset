@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Rung and Weighed and Told It Is a Bit Heavy Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Rung and Weighed and Told It Is a Bit Heavy
+  Description: There was a robin and he went along the hedge at seven every morning. And there was the hedge, and there was a gap, and he had gone in the gap. And it was not a gap. And he had stopped. He was in the air and he was not going along in it. And he had thought about that. He was in a sort of a pocket. And there was a hand came and it was very good at it. And he was in a bag, and it was dark, and somebody had said nine. And he was out, and he was upside down in a lady with a cup of tea. And she had blown on his chest to see what was under it. And nobody had ever done that. And she had said, you are a bit heavy. And she put a ring on his leg. And it had a number on it. And she had opened her hand. And he had sat there, he could have gone. He was looking at the ring. And he had gone back to the hedge and he had it stuck out in front of him. And there was the other robin, the one that he did not speak to. And he had walked up and down a bit. And in the morning at seven there was a gap. And there were four of them in it before he got there. They were in a line. And she had said, you again. Fly in between the poles, along the pockets, round the core, and mind the gap.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d2103d320e489853b537e6655774d3c7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4d6565e199d7b42f45888509fbfc0964, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 29241200
+    RestlessExitVolume: 29238000
+    FrenzyEnterVolume: 29288600
+    FrenzyExitVolume: 29279000

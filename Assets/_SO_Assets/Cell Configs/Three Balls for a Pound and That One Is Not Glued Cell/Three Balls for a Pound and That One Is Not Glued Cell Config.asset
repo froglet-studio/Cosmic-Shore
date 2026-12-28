@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Three Balls for a Pound and That One Is Not Glued Cell Config
+  m_EditorClassIdentifier:
+  CellName: Three Balls for a Pound and That One Is Not Glued
+  Description: There was a fair, and there was a tent on it with stripes, and there was a row of coconuts in little cups. And there was a man with a stick and a hat. And he had said, every one a winner. And there was a coconut in the middle and it had been there since nineteen sixty one. It was glued. And it knew it was, and it was not happy. It had seen the others go. There was a bang and there was a cheer, and off they went under somebody's arm. They went on a bus. And there was a vicar who had hit it, and he hit it again, and he had said a thing. And there had been a girl who had thrown for the county, and it had rocked. It had very nearly. And they had put some more glue on. And there was a small boy and he had one ball left, and he could not throw. He had his eyes shut. And it went up, and it went backwards, and it came down on the man in the hat. And he had sat down. And he had put out his hand behind him to save himself. And there was a crack. It was sixty years of glue. And the coconut was on the grass. And it had rolled. It had gone out under the flap and there was the sky. And it was going down the hill. And the man had said, well, somebody stop it. And there was nobody did. Fly in under the stripes, along the cups, round the core, and keep your eyes shut.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ced6c61d3f18575986d4b698b2b896d0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 950423101d6e8b0750648a14c5f49633, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 54098200
+    RestlessExitVolume: 54095000
+    FrenzyEnterVolume: 54145600
+    FrenzyExitVolume: 54136000

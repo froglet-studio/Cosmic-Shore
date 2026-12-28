@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Here Comes the Aeroplane and It Is Carrot Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: Here Comes the Aeroplane and It Is Carrot Again
+  Description: There was a chair and it had legs up to here, and there was a tray on it, and there was a strap. And it had been in the family. It had been bitten by a judge. And there was a new one in it now. And there was a father, and he had a spoon. And he had said, here comes the aeroplane. And he did the noise. And the baby had looked at that. It could see that it was a spoon. And it had shut the doors. And he went round again. And he said, it is a train. And it was the same spoon. And there was carrot on the wall, and there was carrot on the lamp and on the dog. And the chair had seen this forty times. It had seen it with porridge. And it knew that there was no use in it, you had to look the other way. And the father had sat down. He had been up since three. And he had the spoon in his hand and he was looking at it. And he had put it in his own mouth. And he had thought about it. And he said, that is quite nice. And there had been a silence. And a hand had come out over the tray. It was a very small one. And it had taken hold of the spoon. And it had said, mine. It was the first thing that it ever said. And it was all down the legs. Fly in between the legs, up over the tray, round the core, and open wide.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 81153de0a3bfbc5d0a6c8a085369ff7a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c6696e02c72711426a08c74b305a1257, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7600
+    FrenzyExit: 7000
+    RestlessEnterVolume: 33871200
+    RestlessExitVolume: 33868000
+    FrenzyEnterVolume: 33918600
+    FrenzyExitVolume: 33909000

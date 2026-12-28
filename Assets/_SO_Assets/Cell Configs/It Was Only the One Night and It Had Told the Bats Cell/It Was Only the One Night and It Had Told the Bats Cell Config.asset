@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only the One Night and It Had Told the Bats Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only the One Night and It Had Told the Bats
+  Description: There was a tree and it was as fat as a church, and it was a thousand years old and it did not go out much. And there was a flower on it. It hung on a string upside down. And it had been a bud since the Tuesday, it was like a green egg. And it had put it about. It had told the bats. And there was a sort of a creak, it was ten past six, and it had begun. You could see it going. It had thrown its coat off, it went right back over its head. And there it was in its white frock with a great big powder puff. And it had looked round. There was nobody there. And it had got sour milk in, and it had got a bit of cabbage. And it was seven, and it was eight. And a moth had put her head in, and she had said, am I early. And it had thought about shutting. And there was a noise like an umbrella. And there were two hundred of them. And they had brought their mothers. And they had their faces right in it, and they were yellow up to the ears, and somebody was on the string. And it was the best night that there ever was. And it was five in the morning. And it was brown, and it had come down on the grass with a flop. And there was a cow there. And it had said, you should have been here. Fly in from under, up through the powder puff, round the core, and wipe your chin.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5d8cfa151d0bd49f91b866f87d5edfe6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bb4c030e602be383bde40ff70f787f95, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 52816200
+    RestlessExitVolume: 52813000
+    FrenzyEnterVolume: 52863600
+    FrenzyExitVolume: 52854000

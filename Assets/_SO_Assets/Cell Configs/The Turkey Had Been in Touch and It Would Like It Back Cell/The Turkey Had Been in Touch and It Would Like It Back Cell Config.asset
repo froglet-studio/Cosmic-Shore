@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Turkey Had Been in Touch and It Would Like It Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Turkey Had Been in Touch and It Would Like It Back
+  Description: There was a log and it had been dead for nine years and it had not known what to do with itself. And there was a thing had come up on the side of it. It was only a little frill. And it had done a stripe. It was brown. And it had looked at it. And it had done a grey one next to it, and it did a blue. And the log had said, that is nice. And there was nobody had said that to it, and it had gone right up the side after that. It did a cream one. It was doing them round the back where you could not see. And it had them in rows, they were one on top of the other like a lot of ladies at the opera. And there was a man had come by, he had a book. He said, that is just like the tail of a turkey. And he had written that down. And there was a turkey in a field and somebody had told her. And she had walked it. It was four miles. And she had come round the corner with her bag. And she had got it all worked out, what she would say. And she looked up. And she had stood there. And it had seen her. And it had done one more stripe, it could not help it. And she had turned round. She had put hers up. And they had looked at one another for a good while. She said, well, all right. Fly in along the stripes, up over the frills, round the core, and turn round slowly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2b527656983aac4066d3ea3b8b65941a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4e9144d86cb4786a2e20cd4dc9b76ad5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2400
+    RestlessExit: 2200
+    FrenzyEnter: 6200
+    FrenzyExit: 5600
+    RestlessEnterVolume: 20799200
+    RestlessExitVolume: 20796000
+    FrenzyEnterVolume: 20845600
+    FrenzyExitVolume: 20836000
