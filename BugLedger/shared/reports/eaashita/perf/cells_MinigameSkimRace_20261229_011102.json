@@ -1,0 +1,119 @@
+{
+    "scene": "MinigameSkimRace",
+    "timestamp": "2026-12-29 01:11:02",
+    "label": "",
+    "secondsSinceSceneLoad": 107.63816833496094,
+    "floraObjectsInScene": 19,
+    "faunaObjectsInScene": 56,
+    "cells": [
+        {
+            "id": 0,
+            "gameObject": "RacingCell",
+            "config": "Skim Race I2 Cell Config",
+            "spawnProfile": "Skim Race I2 Spawn Profile",
+            "configChoice": "IntensityWise",
+            "isSatellite": false,
+            "satelliteEcologyEnabled": false,
+            "postInitialized": true,
+            "postInitDeferred": false,
+            "activeSpawner": "IntensityWiseLifeSpawner",
+            "phase": "Restless",
+            "liveVolume": 588276.5625,
+            "liveEnvironmentVolume": 571587.5625,
+            "livePrismCount": 5593,
+            "floraPlantingEnabled": true,
+            "faunaSpawningEnabled": true,
+            "diagnosticHold": false,
+            "restlessEnterVolume": 570417.1875,
+            "frenzyEnterVolume": 682417.1875,
+            "frenzyExitVolume": 580054.625,
+            "frenzyEnterCount": 85303,
+            "frenzyExitCount": 72507,
+            "membraneRadius": 1200.0,
+            "expectedNucleusRadius": 391.9114685058594,
+            "nucleusIsControlZone": true,
+            "faunaReleaseTier": 2147483647,
+            "controllingDomain": "Gold",
+            "floraPopulationScale": 1.0,
+            "floraPrismScale": 1.0,
+            "faunaPopulationScale": 1.0,
+            "floraLiveTotal": 19,
+            "faunaLiveTotal": 56,
+            "flora": [
+                {
+                    "config": "Skim Race Tendril Flora I2",
+                    "prefab": "TendrilFlora",
+                    "live": 3,
+                    "initialBatch": 3,
+                    "seedFloor": 3,
+                    "cap": 3,
+                    "atCap": true,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Skim Race Anemone Flora I2",
+                    "prefab": "AnemoneFlora",
+                    "live": 4,
+                    "initialBatch": 4,
+                    "seedFloor": 4,
+                    "cap": 4,
+                    "atCap": true,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Skim Race Radiolarian Flora I2",
+                    "prefab": "RadiolarianFlora",
+                    "live": 2,
+                    "initialBatch": 2,
+                    "seedFloor": 2,
+                    "cap": 2,
+                    "atCap": true,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Skim Race Fiddlehead Flora I2",
+                    "prefab": "FiddleheadFlora",
+                    "live": 4,
+                    "initialBatch": 5,
+                    "seedFloor": 5,
+                    "cap": 5,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Skim Race Clover Flora I2",
+                    "prefab": "CloverFlora",
+                    "live": 6,
+                    "initialBatch": 6,
+                    "seedFloor": 6,
+                    "cap": 6,
+                    "atCap": true,
+                    "spawnProbability": 1.0
+                }
+            ],
+            "fauna": [
+                {
+                    "config": "Skim Race Tadpole Fauna Config Data",
+                    "prefab": "TadPoleFauna",
+                    "live": 40,
+                    "initialBatch": 12,
+                    "cap": 40,
+                    "atCap": true,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Skim Race Brittlestar Fauna Config Data",
+                    "prefab": "MassBrittlestarFauna",
+                    "live": 16,
+                    "initialBatch": 4,
+                    "cap": 16,
+                    "atCap": true,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                }
+            ]
+        }
+    ],
+    "notes": []
+}
