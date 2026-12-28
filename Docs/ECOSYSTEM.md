@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Mind the Lights, They Put It by the Shed, It Is a Very Nice Foot, That One Is Not One of Mine, It Is a Drop, He Has Only Got a Small Rake** (2026-12-25), six cells:
+
+- **Mind the Lights**: It is a tall order. He did read it back. It is soup and then it is another soup and then it is a chicken on the chicken. It goes up through the chandelier. He has got it on one hand. He is going very slowly and he is smiling, and it is table nine, and somebody has asked if it comes with peas.
+- **They Put It by the Shed**: They have buried the hatchet. They shook hands. They put it down by the shed, about so deep, and she watered round it. It has come up. It is a lovely thing. It is forty feet, it has got little ones all over it, and they are nearly ripe. They are both stood there with a basket and they have started on about the hedge.
+- **It Is a Very Nice Foot**: He has got a foot in the door. They were just having their tea. It is a size four hundred. It is as far as the piano. She has gone round it with the hoover. She says will you be long, and there is a voice, a very long way up, and it says have you ever thought about windows.
+- **That One Is Not One of Mine**: He has got all his ducks in a row. It has taken him since the spring. It goes right round the lake and over the bridge. They are beautiful. He has gone along it with a ruler. And there is one, near the end, and it is facing the other way, and he has gone very quiet, and it is eating a chip.
+- **It Is a Drop**: He has got out of bed on the wrong side. He always goes the other side. There is a mat, that side. This side there is a cliff, and a sort of a sea, and a man in a boat who looks up and says oh, not again. He has got one slipper on. His toes are feeling about for the other one.
+- **He Has Only Got a Small Rake**: It does grow on trees. He was told it did not. It is a big one, it is in the back garden, and it is October, and it is coming down like anything. He has got it in piles. It has blocked the gutter. The man next door is leaning on the fence and he says you want to burn that.
+
 **It Has Asked if They Are Nearly There, It Has Gone Up to the Knee, You Could Hear a Pin Drop, You Can Have Them Back, They Have All Come to Say Thank You, Do Not Shake His Hand** (2026-12-25), six cells:
 
 - **It Has Asked if They Are Nearly There**: He is bringing home the bacon. It is a very long rasher, it goes back over two hills. He has got one end over his shoulder. There is a dog on every corner and they have all taken their hats off. He says I am nearly home, love, and she says where is the other end, and he says Denmark.

@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Mind the Lights, They Put It by the Shed, It Is a Very Nice Foot, That One Is Not One of Mine, It Is a Drop, He Has Only Got a Small Rake (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mind the Lights, They Put It by the Shed, It Is a Very Nice Foot, That One Is Not One of Mine, It Is a Drop, He Has Only Got a Small Rake". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Mind the Lights**: Up past the second chicken, through the chandelier, and over to table nine to say it is coming
+2. **They Put It by the Shed**: In between the branches, once round the big one at the top, and down to the basket
+3. **It Is a Very Nice Foot**: In at the door beside the ankle, over the laces, and round the back of the piano
+4. **That One Is Not One of Mine**: Go down the row low over their heads, count them, and stop at the one that is looking at you
+5. **It Is a Drop**: Up the cliff from the boat, past his toes, and over the bed to the side with the mat
+6. **He Has Only Got a Small Rake**: Up through the branches, out at the top, and come down with the leaves
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Asked if They Are Nearly There, It Has Gone Up to the Knee, You Could Hear a Pin Drop, You Can Have Them Back, They Have All Come to Say Thank You, Do Not Shake His Hand (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Asked if They Are Nearly There, It Has Gone Up to the Knee, You Could Hear a Pin Drop, You Can Have Them Back, They Have All Come to Say Thank You, Do Not Shake His Hand". Never run in Unity. Toy Box, Cell Selector.
