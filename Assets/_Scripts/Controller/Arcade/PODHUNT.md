@@ -105,6 +105,7 @@ every candidate, by the search itself):
 | `aiRefuelBelowMissiles` 1, `aiShelfLoopPoints` 4 (dropped after its first seed) | 1 | 300 s | **0.55** (0.55) | 0.6 / 0.25 / 0.5 / 0.35 | 0.05 / 0.05 / 0.05 / 0.0 | none |
 | `aiRefuelBelowMissiles` 1, `aiShelfLoopPoints` 9 | 1, 2, 3 | 300 s | **1.012** (0.925, 0.812, 1.025) | 0.733 / 0.75 / 0.667 / 0.633 | 0.15 / 0.0 / 0.083 / 0.067 | none |
 | `aiRefuelBelowMissiles` 1, `aiScanRange` 600 | 1, 2, 3 | 300 s | **0.887** (0.953, 0.762, 0.822) | 0.946 / 0.833 / 0.72 / 0.35 | 0.033 / 0.067 / 0.033 / 0.0 | I1 184; I3 283 |
+| `aiRefuelBelowMissiles` 1, `aiStandoff` 240 | 1, 2, 3 | 300 s | **0.696** (0.412, 0.762, 0.862) | 0.567 / 0.5 / 0.383 / 0.567 | 0.017 / 0.0 / 0.017 / 0.067 | none |
 <!-- podhunt-search-table:end -->
 
 **What the 300 s baseline shows (shipped, Legendary, seeds 1, 2, 3).** Composite by seed 0.79, 1.19 and 0.93: the
