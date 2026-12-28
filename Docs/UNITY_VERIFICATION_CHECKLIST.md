@@ -83,6 +83,9 @@ lists this player; if not it throws `NotInLobby` and the refresh rejoins at once
       arrives. In the log: `Presence lobby is gone - rejoining at once` once, then no `PublishPartyState error`,
       no `[INVITE-SEND] ERROR`.
 - [ ] Ordinary play, no freeze: no `Refresh error` naming `NotInLobby` (it would mean a false rejoin).
+- [ ] `PartyStayAwake` (same day; not compiled in Unity, not played; `PartyStayAwakeTests` not run): with a guest in the party,
+      in an admin terminal `powercfg /requests` lists Unity (or the game exe) under SYSTEM and DISPLAY. Alone in the menu, and
+      after Play stops, it lists neither.
 
 ### 🔴 Five vessels on PC: the hand flight the per-vessel sections leave out (`Ys-work`, 2026-12-27, Yash) — NOT FLOWN
 
