@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: FillsItselfInFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 2a0dbed5fde117f238b9cda64a634b8d, type: 2}
+  - {fileID: 11400000, guid: ab87632229c8749f02a125f8fb6de467, type: 2}
+  - {fileID: 11400000, guid: b2c4010b580eef5dde3f51381b2bf87c, type: 2}
+  - {fileID: 11400000, guid: f0466e863ec89f11e4d57dd1f8e4b599, type: 2}

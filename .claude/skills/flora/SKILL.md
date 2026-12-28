@@ -1189,6 +1189,12 @@ Each of these was wrong in the first picture and right after the change named.
 * **Give the crystal a cave.** In a solid mountain it was buried; a hole of 14 units round it lets it be seen and reads as a cave.
 * **An arrow in open air has nothing to hold on to** (38 units to a part nearer the crystal). Tell the wind some other way.
 * **An agreed diagram with odd parts** (the ear: a snail, three hoops, a stirrup) needs no polish to be sure 5.
+* **A crowd of animals reads side on, few and large.** Two dozen penguins from in front were robots; nine in profile, all facing one way, were sure 5.
+* **A bird made of upright strips is solid; one filled by an outline is a cage.** Leave a strip open where something inside must show.
+* **The same frame three times over** (one bowl: water, mud, trees) says "this is one place at three times" without a word.
+* **Snow has six arms** drawn as six short pieces round an empty middle; three crossed bars are one lump.
+* **Two things hanging side by side under a body are its legs.** Tadpoles under a frog made a walking person; frog at one end, eggs at the other, and it was sure 5.
+* **A shell or a fish in strips across its length** is solid, and its pattern is the strips cut short or left out.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

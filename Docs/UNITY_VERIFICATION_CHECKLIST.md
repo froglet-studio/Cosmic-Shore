@@ -5562,6 +5562,20 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 TakesTurnsOutside, ShutsTheDoor, PaidInBerries, YourTurnInTheMiddle, FillsItselfIn, NoTeethNeeded, ClapsAndLeaves, OneDartADay, DropsInWhenReady (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TakesTurnsOutside**: do the stars outside read as snow, not flowers?
+2. **ShutsTheDoor**: does the wall across the stalk in the middle picture show?
+3. **PaidInBerries**: do the seeds in the flying bird show?
+4. **YourTurnInTheMiddle**: do the short streaks read as driven snow?
+5. **FillsItselfIn**: do the three bowls read as the same pond?
+6. **NoTeethNeeded**: does the hen's outline hold, with her insides clear in it?
+7. **ClapsAndLeaves**: does the upper shape read as two shells, not a beak?
+8. **OneDartADay**: does the net on the shell show?
+9. **DropsInWhenReady**: do the falling tadpoles read as tadpoles, not legs?
+
 ## 🔴 OutAtTheBottom, OneAndAThousand, DrinksForAYear, AllOnOneSide, ThreeSmallBones, TiesWithItsBeak (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
