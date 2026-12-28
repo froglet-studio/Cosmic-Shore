@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 OpenArms, TakesAPlug, NoBoatNeeded, BorrowedBeak, ThreeForOne, FrontDoorBackDoor (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OpenArms**: is the tick at the grass tip seen as a tick, not a flower, with the deer beyond it?
+2. **TakesAPlug**: do the two bites read as bites, not eyes?
+3. **NoBoatNeeded**: do the queen's feet reach the workers from every side?
+4. **BorrowedBeak**: does the spine read as held in the beak?
+5. **ThreeForOne**: is the old piece seen in each new worm?
+6. **FrontDoorBackDoor**: is the badger known without its stripes, and the tunnel seen as a tunnel?
+
 ## 🔴 NotItsIdea, PleaseLookHere, LeadsItToWater, FullOfGuests, SmellsLovely, LedByTheFeeler (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

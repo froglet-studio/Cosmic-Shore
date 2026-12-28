@@ -29723,6 +29723,90 @@ MonoBehaviour:
     - shelf: PleaseLookHereFlora
       config: PleaseLookHere Flora Time
       id: 406fbe6b69aee6330a6ded0282c70add
+  - Name: NoBoatNeeded
+    configs:
+    - shelf: NoBoatNeededFlora
+      config: NoBoatNeeded Flora Charge
+      id: 4e69423a2a18d49b40d86c622d683d9c
+    - shelf: NoBoatNeededFlora
+      config: NoBoatNeeded Flora Mass
+      id: 2561e4ab6f6cfb201a2e9b70d040045d
+    - shelf: NoBoatNeededFlora
+      config: NoBoatNeeded Flora Space
+      id: 25e834b1aca83660093f9702a9747377
+    - shelf: NoBoatNeededFlora
+      config: NoBoatNeeded Flora Time
+      id: e92396265763a0fd5bed8dd20017230e
+  - Name: ThreeForOne
+    configs:
+    - shelf: ThreeForOneFlora
+      config: ThreeForOne Flora Charge
+      id: 79391d2ef136a0c1ae0c44350373ba21
+    - shelf: ThreeForOneFlora
+      config: ThreeForOne Flora Mass
+      id: 338ed4addc25f682e4e16df4d27d47f6
+    - shelf: ThreeForOneFlora
+      config: ThreeForOne Flora Space
+      id: 7b8f3f029c8244f483f75e51a63188a3
+    - shelf: ThreeForOneFlora
+      config: ThreeForOne Flora Time
+      id: b289bcd907d4b130b0198992e0b7236a
+  - Name: OpenArms
+    configs:
+    - shelf: OpenArmsFlora
+      config: OpenArms Flora Charge
+      id: 0e13deaf20b0a644860696445422ae86
+    - shelf: OpenArmsFlora
+      config: OpenArms Flora Mass
+      id: f6f9fc4010210fcc69606a62a0036cc4
+    - shelf: OpenArmsFlora
+      config: OpenArms Flora Space
+      id: d4a7714cae13ff3b454046d2c46d9c63
+    - shelf: OpenArmsFlora
+      config: OpenArms Flora Time
+      id: 395c68a6fa855d6cbdc8115b1df86d2b
+  - Name: TakesAPlug
+    configs:
+    - shelf: TakesAPlugFlora
+      config: TakesAPlug Flora Charge
+      id: 76f6ab79e9165aa88df1fc6078d754fd
+    - shelf: TakesAPlugFlora
+      config: TakesAPlug Flora Mass
+      id: d94e3a623ef3c6cae1a5ad78faaec9b9
+    - shelf: TakesAPlugFlora
+      config: TakesAPlug Flora Space
+      id: 2e13f73632f202d529399b7e65c48c15
+    - shelf: TakesAPlugFlora
+      config: TakesAPlug Flora Time
+      id: 600c04d27bc2f7e29d32e02168671385
+  - Name: BorrowedBeak
+    configs:
+    - shelf: BorrowedBeakFlora
+      config: BorrowedBeak Flora Charge
+      id: 0afc1cb0d184236195d45b6b59cc6966
+    - shelf: BorrowedBeakFlora
+      config: BorrowedBeak Flora Mass
+      id: e2bcf4a86e1d44bcebe3b4dbaf1c4f1a
+    - shelf: BorrowedBeakFlora
+      config: BorrowedBeak Flora Space
+      id: e4ea43de6b80294a73f9a46977766e50
+    - shelf: BorrowedBeakFlora
+      config: BorrowedBeak Flora Time
+      id: 8f2e453aec46ef50432120671c0bb2d8
+  - Name: FrontDoorBackDoor
+    configs:
+    - shelf: FrontDoorBackDoorFlora
+      config: FrontDoorBackDoor Flora Charge
+      id: a3733771ab552668715356929e2c4367
+    - shelf: FrontDoorBackDoorFlora
+      config: FrontDoorBackDoor Flora Mass
+      id: e87c70c5b112061d5d17363afc5ef110
+    - shelf: FrontDoorBackDoorFlora
+      config: FrontDoorBackDoor Flora Space
+      id: 3606b251435e562c234d0ca5bf85a7f5
+    - shelf: FrontDoorBackDoorFlora
+      config: FrontDoorBackDoor Flora Time
+      id: 813385e4790e4fcda7a16ee513adc757
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -34028,6 +34112,18 @@ MonoBehaviour:
     Description: "It climbed up here, bit down and stayed. Nobody asked the ant. Each element is its own plant."
   - Species: PleaseLookHere
     Description: "The snail would rather sit in the shade. Something else is doing the waving. Each element is its own plant."
+  - Species: NoBoatNeeded
+    Description: "The flood came. Everybody held on to somebody and became the boat. Each element is its own plant."
+  - Species: ThreeForOne
+    Description: "Cut it to be rid of it. Now there are three, and all of them remember you. Each element is its own plant."
+  - Species: OpenArms
+    Description: "It cannot run, jump or fly. It can hold on, and it is very patient. Each element is its own plant."
+  - Species: TakesAPlug
+    Description: "One neat round mouthful, and gone. The tuna is annoyed, mostly. Each element is its own plant."
+  - Species: BorrowedBeak
+    Description: "Its beak was too short, so it went and got a longer one. Each element is its own plant."
+  - Species: FrontDoorBackDoor
+    Description: "One of us digs. One of us waits. We have never once discussed it. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

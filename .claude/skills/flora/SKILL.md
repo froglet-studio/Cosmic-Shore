@@ -1284,6 +1284,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **PARASITES THAT STEER THEIR HOSTS are named with the whole story** (six of six): show the host doing the odd thing (biting a leaf, waving at a bird, walking to the cat) and the cause beside it or coming out of it.
 * **The cause can stand in a round window**: a ring with the parasite drawn large inside, over the small scene it explains. It costs forty prisms.
 * **What hangs upside down swaps its sides**: cocoons on the back of a hanging caterpillar read as feet first. Make the real feet plainly different, and leave a gap between the two.
+* **A cut-up thing needs three rows: whole, in pieces, whole again.** With only pieces above and new worms below, the dashes that marked the cuts were taken for legs and the cut worm for a lizard; with the whole worm on top both judges named the experiment at once.
+* **A tool in line with a beak is a tongue.** Slant it and let its near end stick out past the grip.
+* **Cut a tunnel by drawing its edges** (an outer ground and an island of roof as two outlines), not by punching round holes: the holes leave an outline running across the doors.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
