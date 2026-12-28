@@ -91,6 +91,7 @@ every candidate, by the search itself):
 | `aiRetargetSeconds` 1.6 | 1, 2, 3 | 300 s | **1.079** (1.035, 1.367, 0.725) | 0.717 / 0.606 / 0.85 / 0.93 | 0.0 / 0.067 / 0.0 / 0.195 | I2 294; I4 268 |
 | `aiLeadSeconds` 0.2 | 1, 2, 3 | 300 s | **0.895** (0.938, 0.698, 0.825) | 0.73 / 0.633 / 0.533 / 0.617 | 0.017 / 0.05 / 0.05 / 0.05 | I1 271 |
 | `aiLeadSeconds` 1.2 (dropped after its first seed) | 1 | 300 s | **0.75** (0.75) | 0.55 / 0.6 / 0.65 / 0.4 | 0.0 / 0.0 / 0.0 / 0.15 | none |
+| `aiRefuelBelowMissiles` 2 | 1, 2, 3 | 300 s | **2.868** (2.486, 2.196, 3.027) | 2.786 / 2.004 / 1.913 / 1.589 | 0.0 / 0.036 / 0.031 / 0.063 | I1 299, 146, 49; I2 60, 206, 278; I3 164, 195, 223; I4 267, 168 |
 <!-- podhunt-search-table:end -->
 
 **What the 300 s baseline shows (shipped, Legendary, seeds 1, 2, 3).** Composite by seed 0.79, 1.19 and 0.93: the
