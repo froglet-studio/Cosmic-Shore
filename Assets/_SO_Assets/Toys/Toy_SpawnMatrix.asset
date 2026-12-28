@@ -25803,6 +25803,90 @@ MonoBehaviour:
     - shelf: SkyFloorsFlora
       config: SkyFloors Flora Time
       id: c0d43397738da9081947183dad5066cb
+  - Name: UnderTheIce
+    configs:
+    - shelf: UnderTheIceFlora
+      config: UnderTheIce Flora Charge
+      id: 0f68da0799febb38fc25acbadd5eac94
+    - shelf: UnderTheIceFlora
+      config: UnderTheIce Flora Mass
+      id: a950b76f73c4cde0591cf855b066e6e0
+    - shelf: UnderTheIceFlora
+      config: UnderTheIce Flora Space
+      id: 5018af24e6830c02e24a36fa9cb1b52f
+    - shelf: UnderTheIceFlora
+      config: UnderTheIce Flora Time
+      id: 9c284c3f57d71c127fc7946c371ead07
+  - Name: EyeGoesOver
+    configs:
+    - shelf: EyeGoesOverFlora
+      config: EyeGoesOver Flora Charge
+      id: c89d9b5d8442c980962c0c518e13ef11
+    - shelf: EyeGoesOverFlora
+      config: EyeGoesOver Flora Mass
+      id: d376f1b0da70d76556096da5d5eb9234
+    - shelf: EyeGoesOverFlora
+      config: EyeGoesOver Flora Space
+      id: ca5587360e335ee79f2dd8a596fb9e35
+    - shelf: EyeGoesOverFlora
+      config: EyeGoesOver Flora Time
+      id: bb10a03e76c4397433d26e6259b90d03
+  - Name: WebByDegrees
+    configs:
+    - shelf: WebByDegreesFlora
+      config: WebByDegrees Flora Charge
+      id: 8083b99b58a8c82451115c66e56ee9a6
+    - shelf: WebByDegreesFlora
+      config: WebByDegrees Flora Mass
+      id: fd1654b7eec22e4688378686e7370cad
+    - shelf: WebByDegreesFlora
+      config: WebByDegrees Flora Space
+      id: 4caf9bd7b173261c70bfd1df39775bcf
+    - shelf: WebByDegreesFlora
+      config: WebByDegrees Flora Time
+      id: f1fcddbfd6b3b08b6347155a03d828d2
+  - Name: AntlerYear
+    configs:
+    - shelf: AntlerYearFlora
+      config: AntlerYear Flora Charge
+      id: e9bb6ff6a8c396420d6f1bfef981f60f
+    - shelf: AntlerYearFlora
+      config: AntlerYear Flora Mass
+      id: 3f2d6360629826bf045b7d7d6395f3cd
+    - shelf: AntlerYearFlora
+      config: AntlerYear Flora Space
+      id: edfcc9e65b358786a739079e25de0ee0
+    - shelf: AntlerYearFlora
+      config: AntlerYear Flora Time
+      id: 46744df9809563b95a9bd661bcb28c1a
+  - Name: MountainFloors
+    configs:
+    - shelf: MountainFloorsFlora
+      config: MountainFloors Flora Charge
+      id: a4bf147ca7ad2b5ed25bfa0951ba8289
+    - shelf: MountainFloorsFlora
+      config: MountainFloors Flora Mass
+      id: cb8ae3c317e271e83b9f44f4168103c7
+    - shelf: MountainFloorsFlora
+      config: MountainFloors Flora Space
+      id: 876bd1da8be281a6c2a596be820605e3
+    - shelf: MountainFloorsFlora
+      config: MountainFloors Flora Time
+      id: 00e870962c622006608f9e8fe82738c8
+  - Name: AskingTheDark
+    configs:
+    - shelf: AskingTheDarkFlora
+      config: AskingTheDark Flora Charge
+      id: 7488664d67d810ae7ef90fea236eb70f
+    - shelf: AskingTheDarkFlora
+      config: AskingTheDark Flora Mass
+      id: 74e693910ef7b547e9e3598b14cb1303
+    - shelf: AskingTheDarkFlora
+      config: AskingTheDark Flora Space
+      id: d1407fab1c2b1ab0ea7abbc0d8dfbadf
+    - shelf: AskingTheDarkFlora
+      config: AskingTheDark Flora Time
+      id: 36f3591aa625f3c2892c6389f7d6f24c
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -29548,6 +29632,18 @@ MonoBehaviour:
     Description: "Nothing here has ever needed the sun. Each element is its own plant."
   - Species: SkyFloors
     Description: "Every floor of it is thinner than the last, and the top one has no roof. Each element is its own plant."
+  - Species: UnderTheIce
+    Description: "The lid is what keeps it warm. Each element is its own plant."
+  - Species: EyeGoesOver
+    Description: "It was born like everyone else, and one eye had other plans. Each element is its own plant."
+  - Species: WebByDegrees
+    Description: "It has never seen one finished, and gets it right in the dark. Each element is its own plant."
+  - Species: AntlerYear
+    Description: "It makes the whole thing again every year, a little larger. Each element is its own plant."
+  - Species: MountainFloors
+    Description: "To climb it is to walk a thousand miles north in a morning. Each element is its own plant."
+  - Species: AskingTheDark
+    Description: "It says one thing over and over, and the sea tells it everything. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

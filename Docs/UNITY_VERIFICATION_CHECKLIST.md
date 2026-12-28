@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 UnderTheIce, EyeGoesOver, WebByDegrees, AntlerYear, MountainFloors, AskingTheDark (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **UnderTheIce**: can you fly in the open water under the lid?
+2. **EyeGoesOver**: does the lowest fish lie on the sand from most sides?
+3. **WebByDegrees**: are the threads thick enough to see from 200 units?
+4. **AntlerYear**: are the four heads a stag's, and do the two antlers on the ground read as fallen?
+5. **MountainFloors**: do the five floors make one mountain?
+6. **AskingTheDark**: do the bows of sound go out from the dolphin's brow?
+
 ## 🔴 GroundOpens, SeaChimney, SkyFloors, GeeseSouth, FoodFromLight, DeepShrug (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
