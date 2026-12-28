@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Has Been a King All Along and He Goes Sideways Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Has Been a King All Along and He Goes Sideways
+  Description: A gold crown looking straight down into it, with points all round and a pearl on every one, and a crab in the middle with its claws up, and the core for its shell. The king had it in a cart. The tide came in. That was in 1216. And he's had it off, he was only going to wipe his head. And there was a crab went by, and it's got in. And they've all gone sideways, for him, that was how that started. They've had forty kings since. There was one who only did a Tuesday. And there's been a man with a beeper, and he's dug down, and it's gone beep, and he's lifted it up, and it's got its claws out, both of them, like that. And he's gone down on one knee. He didn't mean to. It was the mud. And it's thought about it. It's touched him on one shoulder, and it's touched him on the other one. It did nip. He's put it back. He's not told anybody. He's had some cards done.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c35e0fd8e118c3f5b4343282ca07e2c3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 42a7d1e5a1c3d2a1d337e412e4c71b0e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 63450200
+    RestlessExitVolume: 63447000
+    FrenzyEnterVolume: 63498600
+    FrenzyExitVolume: 63489000
