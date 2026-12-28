@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If You Cry When You Do It You Get Extra Cell Config
+  m_EditorClassIdentifier:
+  CellName: If You Cry When You Do It You Get Extra
+  Description: It is a telephone and it is up in the air, and somebody has thrown it as hard as he could, and he looks so happy. And it is in Finland, it is a championship. And there was a lake, and there were a lot of telephones at the bottom of it, because people were cross, or they dropped them. And somebody said, let us do it on purpose, and then pick them up after. And you can do it like a stone, over your shoulder, and it is who goes the furthest. And there is another one where you can do it however you like, you can spin, and you can sing, and it is for how good it looks. And there was a man who kissed it first. And there was a lady who did a dance and she told it that it was over. And there is one for children. And you do not have your own one, there is a big box and you choose, and people look for a long time, they look for one that is like theirs. And a man threw one so far that nobody could find it. And so they rang it. And a long way off, in the grass, somebody picked it up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2e047ce79241b2b570fc74af9f3c20df, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ec2658c5b74e3a90da8caea24e75bc8f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 31510200
+    RestlessExitVolume: 31507000
+    FrenzyEnterVolume: 31556600
+    FrenzyExitVolume: 31547000
