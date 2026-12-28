@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the First of April and Nobody Looked at the Date Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the First of April and Nobody Looked at the Date
+  Description: It was in the newspaper, on a whole page, and it had a picture. And it said, we have got a new burger and it is for left handed people. And it is the same meat, and the same tomato, and the same lettuce, and it is all the same. But we have turned it round. We have turned it half way round. And now all the drips come out on the right. And people read it. And they said, at last. And they got in the car. And thousands of them came, and they stood in the queue and they held their left hand up. And the lady at the till said, one left. And there were other people, and they were cross, and they said, can I have a right one, please, I do not want a left one by mistake. And nobody at the back knew what to do so they shouted, one right, and it was the same tray. And there was a man, and he turned his round. And he sat and looked at it. And he turned it round again. And the next day it was in the paper, and it said, sorry, it was a joke, look at the date. And there was still a queue. And there is a man who says it was better.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cb96c11dd0ee698bd4604f5ee9065679, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9d0d2a7b0c8624e0a2dd61facac25692, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 67016200
+    RestlessExitVolume: 67013000
+    FrenzyEnterVolume: 67062600
+    FrenzyExitVolume: 67053000
