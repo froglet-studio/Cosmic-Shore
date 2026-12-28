@@ -17,7 +17,7 @@ SEED = 2078
 NAME = "He Has Asked It to Sit in the Middle"
 DESCRIPTION = "A sea lion on the back of a small boat, over the core, and the front of the boat's coming up. He'd only gone out for some peace. He'd got a flask. And there's been a thump. And it's got on. It's sat down like it's got a ticket. It's about the weight of a car. And the front end's come up, with him on it, and he's holding on to the pointy bit, and he's looking down at it. And it's looking up at him. And there's water coming in at the low end, and it doesn't mind, it lives in it. He's asked it to sit in the middle. And it's shut its eyes. And there's another one having a look."
 SUBJECT = "A sea lion climbing aboard a small fishing boat and sinking its stern."
-PARTS = {"nucleus": "Segments", "membrane": "Fronds", "cytoplasm": ("Bubbles", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Segments", "membrane": "Shehasntnoticed", "cytoplasm": ("Bubbles", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "a living sea lion who's paid, as far as it knows",
     "today": "a man with a flask, going up",

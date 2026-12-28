@@ -17,7 +17,7 @@ SEED = 2065
 NAME = "It Has Asked If There Is Any More of It"
 DESCRIPTION = "A young elephant sat down in the snow with its front legs round the core, which is its first snowball. It'd been told about it. It'd come out of the door and stopped, and put one foot on it. And taken the foot off. And it's looked at the hole. It's three. It's never been cold on the bottom before. And it's put its trunk in and it's blown, and it's gone everywhere, and it's run. It ran right round the yard with its ears out. And its aunties are stood in the doorway, all four of them. They've seen snow. And it's made that. It isn't giving it to anybody."
 SUBJECT = "A baby elephant playing in snow for the first time."
-PARTS = {"nucleus": "Shields", "membrane": "Fronds", "cytoplasm": ("Snowflake", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Shields", "membrane": "Fronds", "cytoplasm": ("Snowflake", "even"), "sky": "Hassomebodyseenit"}
 ORIGIN = {
     "maker": "a living elephant, three years old",
     "today": "four aunties who've seen snow",

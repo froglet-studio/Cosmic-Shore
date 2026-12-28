@@ -241,7 +241,7 @@ SHOTS = {
     "cameras": eye([350, -900, -1700], [0, -480, -300], 66),
     "wheel": eye([-900, 750, -1400], [0, -80, 0], 76),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Pendulums", "cytoplasm": ("Grain", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Pendulums", "cytoplasm": ("Grain", "even"), "sky": "Lowpass"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

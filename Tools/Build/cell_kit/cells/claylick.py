@@ -17,7 +17,7 @@ SEED = 1424
 NAME = "It Tastes of Coins"
 DESCRIPTION = "It's half past six and they've all come to eat the cliff. They've been going past it for an hour pretending that they weren't going to. Then one of them went, and now there's everybody, red ones and blue ones and a lot of small green ones shouting, all holding on sideways and scraping off a bit of the same wall. Not that bit. This bit. There's a perfectly good cliff next door that nobody's ever touched. It might be for the salt, or because they've been eating green fruit with poison in it and this is what you have after. If a hawk goes over they'll all let go at once, and it'll look as if the wall's exploded, and there'll be nobody, and after ten minutes there'll be one. It's got clay on its beak. It'll do this tomorrow."
 SUBJECT = "Macaws and parrots eating clay at a clay lick (colpa) in the Amazon."
-PARTS = {"nucleus": "Ropebridge", "membrane": "Butterflies", "cytoplasm": ("Orchard", "even"), "sky": "Comeforsomebody"}
+PARTS = {"nucleus": "Ropebridge", "membrane": "Butterflies", "cytoplasm": ("Orchard", "even"), "sky": "Nearlygotone"}
 ORIGIN = {
     "maker": "living macaws, and a wall that tastes of something",
     "today": "a breakfast that a whole forest has agreed on",

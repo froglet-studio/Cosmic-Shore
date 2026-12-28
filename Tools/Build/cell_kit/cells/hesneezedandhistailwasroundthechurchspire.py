@@ -239,7 +239,7 @@ SHOTS = {
     "devil": eye([-700, 1000, -1550], [-280, 740, -280], 42),
     "bride": eye([-100, -350, -1950], [40, -600, -720], 44),
 }
-PARTS = {"nucleus": "Bells", "membrane": "Gaslights", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Bells", "membrane": "Gaslights", "cytoplasm": ("Star", "even"), "sky": "Tuskers"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

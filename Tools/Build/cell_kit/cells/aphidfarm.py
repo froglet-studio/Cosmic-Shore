@@ -16,7 +16,7 @@ KEY = "aphidfarm"
 SEED = 1296
 NAME = "She Has Two Hundred Head"
 DESCRIPTION = "They have been farmers for a good deal longer than we have. She takes them out to the best leaf in the morning. She strokes one on the back, like you'd knock at a door, and it gives her a drop of something sweet, and she says thank you and goes on to the next. If a ladybird comes there's trouble. In the winter she takes their eggs indoors and keeps them with her own, and in spring she carries them out again, one at a time, and puts them back on the roses. The gardener has got views about this."
-PARTS = {"nucleus": "Youmissedabit", "membrane": "Flowerbed", "cytoplasm": ("Valentine", "even"), "sky": "Fairyring"}
+PARTS = {"nucleus": "Youmissedabit", "membrane": "Thirdonedown", "cytoplasm": ("Valentine", "even"), "sky": "Andthenthemouse"}
 ORIGIN = {
     "maker": "living ants and living greenfly on a rose",
     "today": "a creature that keeps other creatures",

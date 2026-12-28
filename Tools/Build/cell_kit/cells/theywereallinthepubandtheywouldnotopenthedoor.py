@@ -251,7 +251,7 @@ SHOTS = {
     "coach": eye([-450, -350, -1750], [-280, -620, -470], 44),
     "lioness": eye([500, 700, -1650], [150, 350, -100], 64),
 }
-PARTS = {"nucleus": "Campfires", "membrane": "Gaslights", "cytoplasm": ("Spore", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Campfires", "membrane": "Gaslights", "cytoplasm": ("Spore", "even"), "sky": "Neitherletgo"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -457,7 +457,7 @@ SHOTS = {
     "queue": look(at_(0.75, -200, 380)[0], at_(1.6, 0, 210)[0], 106, at_(1.2)[1]),
     "horn": look(at_(1.05, 150, 390)[0], at_(1.55, 0, 330)[0], 106, at_(1.3)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Birdsong", "streams"), "sky": "Pleats"}
+PARTS = {"nucleus": "Peel", "membrane": "Idontknowhowitstaysup", "cytoplasm": ("Birdsong", "streams"), "sky": "Pleats"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

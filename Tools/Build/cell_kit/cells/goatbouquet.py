@@ -17,7 +17,7 @@ SEED = 1946
 NAME = "It Has Had All the White Ones and It Is on the Greenery"
 DESCRIPTION = "There's a wedding and it's at a farm, because it's pretty. And they've come out for the photographs, and he's said, stand by the gate. And there's a goat. It's got its feet up on the gate. And he's said, that's nice, keep that. And she's holding her flowers like that, and she's looking at the camera. And it's had a rose. And it's had another one. And she's smiling. And he's taken forty pictures and there's less in it in every one. And her mother's coughed. And it's had all the white ones, and it's on the greenery, and it's got a bit of ribbon hanging out. So she's still got to throw it. So she's turned round and she's thrown it, it was some sticks. And the goat's caught it. So it's next."
 SUBJECT = "goat eating a bride's bouquet of roses in the wedding photographs"
-PARTS = {"nucleus": "Justtheone", "membrane": "Agoodlikeness", "cytoplasm": ("Petal", "even"), "sky": "Betteruphere"}
+PARTS = {"nucleus": "Justtheone", "membrane": "Agoodlikeness", "cytoplasm": ("Petal", "lotus"), "sky": "Betteruphere"}
 ORIGIN = {
     "maker": "a living goat who likes a rose",
     "today": "a bride who has not noticed",

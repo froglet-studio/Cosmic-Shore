@@ -17,7 +17,7 @@ SEED = 1870
 NAME = "You Are Not Allowed to Say Anything"
 DESCRIPTION = "There were only fifteen of them left, once, whooping cranes. In all the world. So they've got people bringing up the chicks. But it can't know you're a person, or it'll want to be one. So you've to put a sheet on. It goes right over your head. You've a bit of net to see out of. And you've got a glove on, and the glove's a crane, it's got a beak on it and the beak works. And you go in and you don't say a word. You've to do it all with your hand. And it looks up at you. And you give it a grape. And there's a lad's been doing it all summer. And he's got a cold. And he's gone in, and he's bent over, and it's coming. And he's stood there. And he's sneezed. And it's looked at him. It's looked at the crane, and it's looked up at the sheet. And it's gone, tishoo. And it did it all the way to Florida."
 SUBJECT = "keeper in a white costume with a hand puppet raising a whooping crane chick so that it does not learn people"
-PARTS = {"nucleus": "Bud", "membrane": "Straightfromthesheep", "cytoplasm": ("Feather", "even"), "sky": "Alongwaydown"}
+PARTS = {"nucleus": "Twostepsback", "membrane": "Straightfromthesheep", "cytoplasm": ("Feather", "even"), "sky": "Alongwaydown"}
 ORIGIN = {
     "maker": "a living crane chick who thinks that's its mum",
     "today": "a lad with a sheet on and a cold",

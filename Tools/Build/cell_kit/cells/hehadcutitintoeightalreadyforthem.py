@@ -240,7 +240,7 @@ SHOTS = {
     "smoke": eye([500, 300, -1900], [600, 300, 250], 54),
     "baker": eye([-50, -350, -1700], [-60, -560, -640], 46),
 }
-PARTS = {"nucleus": "Campfires", "membrane": "Pendulums", "cytoplasm": ("Ash", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Campfires", "membrane": "Pendulums", "cytoplasm": ("Ash", "even"), "sky": "Bothsides"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

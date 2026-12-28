@@ -237,7 +237,7 @@ SHOTS = {
     "phone": eye([-300, -350, -1750], [-320, -680, -480], 44),
     "pins": eye([-500, 500, -1650], [0, 40, 100], 66),
 }
-PARTS = {"nucleus": "Clocks", "membrane": "Signals", "cytoplasm": ("Button", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Clocks", "membrane": "Signals", "cytoplasm": ("Button", "even"), "sky": "Itsaideverytenminutes"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -4,6 +4,7 @@ The CELL PARTS: nuclei, membranes and cytoplasm any cell can wear, drawn in Pyth
 
     python3 Tools/Build/cell_kit/cell_parts.py list                    # every part, one line each, and how many cells wear it
     python3 Tools/Build/cell_kit/cell_parts.py covered [key,key]       # how much of the nucleus, then of the wall and sky, each cell's own prisms hide
+    python3 Tools/Build/cell_kit/cell_parts.py suggest key[,key]       # the cores, walls and skies that suit a cell by its own words, least worn first
     python3 Tools/Build/cell_kit/cell_parts.py twins                   # cells that wear the same nucleus, wall and sky as another
     python3 Tools/Build/cell_kit/cell_parts.py look [Name,Name] [dir]  # pictures: a nucleus or membrane from outside and in
     python3 Tools/Build/cell_kit/cell_parts.py write                   # author the game's files
@@ -38,9 +39,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, borders as BD, ribbons as RB, murals as ML, storeys as SO, cutaways as CA, crosssections as XS, insides as IN, outsides as OT, whereabouts as WA, premises as PZ, excursions as EU, destinations as DE, daysout as DY, farafield as FA, bigpictures as BP, talltales as TA, tallorders as TO, farfetched as FF, oversized as OV, extralarge as XL, outsize as OS, fulllength as FL, headroom as HR, fullstretch as FS, overhead as OD, skyhigh as SY, tallstorey as TY, standingroom as SR, highandlow as HL, headandshoulders as HS, leanings as LG, upanddown as UD, takenasread as TR, outings as OU  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, borders as BD, ribbons as RB, murals as ML, storeys as SO, cutaways as CA, crosssections as XS, insides as IN, outsides as OT, whereabouts as WA, premises as PZ, excursions as EU, destinations as DE, daysout as DY, farafield as FA, bigpictures as BP, talltales as TA, tallorders as TO, farfetched as FF, oversized as OV, extralarge as XL, outsize as OS, fulllength as FL, headroom as HR, fullstretch as FS, overhead as OD, skyhigh as SY, tallstorey as TY, standingroom as SR, highandlow as HL, headandshoulders as HS, leanings as LG, upanddown as UD, takenasread as TR, roomforonemore as RO, nobodysawathing as NS, missedabit as MQ, outings as OU  # noqa: E402
 
-MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES, **BD.BORDERS, **RB.RIBBONS, **ML.MURALS, **SO.STOREYS, **CA.CUTAWAYS, **XS.CROSSSECTIONS, **IN.INSIDES, **OT.OUTSIDES, **WA.WHEREABOUTS, **PZ.PREMISES, **EU.EXCURSIONS, **DE.DESTINATIONS, **DY.DAYSOUT, **FA.FARAFIELD, **BP.BIGPICTURES, **TA.TALLTALES, **TO.TALLORDERS, **FF.FARFETCHED, **OV.OVERSIZED, **XL.EXTRALARGE, **OS.OUTSIZE, **FL.FULLLENGTH, **HR.HEADROOM, **FS.FULLSTRETCH, **OD.OVERHEAD, **SY.SKYHIGH, **TY.TALLSTOREY, **SR.STANDINGROOM, **HL.HIGHANDLOW, **HS.HEADANDSHOULDERS, **LG.LEANINGS, **UD.UPANDDOWN, **TR.TAKENASREAD})
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES, **BD.BORDERS, **RB.RIBBONS, **ML.MURALS, **SO.STOREYS, **CA.CUTAWAYS, **XS.CROSSSECTIONS, **IN.INSIDES, **OT.OUTSIDES, **WA.WHEREABOUTS, **PZ.PREMISES, **EU.EXCURSIONS, **DE.DESTINATIONS, **DY.DAYSOUT, **FA.FARAFIELD, **BP.BIGPICTURES, **TA.TALLTALES, **TO.TALLORDERS, **FF.FARFETCHED, **OV.OVERSIZED, **XL.EXTRALARGE, **OS.OUTSIZE, **FL.FULLLENGTH, **HR.HEADROOM, **FS.FULLSTRETCH, **OD.OVERHEAD, **SY.SKYHIGH, **TY.TALLSTOREY, **SR.STANDINGROOM, **HL.HIGHANDLOW, **HS.HEADANDSHOULDERS, **LG.LEANINGS, **UD.UPANDDOWN, **TR.TAKENASREAD, **RO.ROOMFORONEMORE, **NS.NOBODYSAWATHING, **MQ.MISSEDABIT})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -527,6 +528,42 @@ ABOUT = {
     "Mindthestep": "a tortoise at his own front door in a dressing gown",
     "Leaveitwithme": "a rhinoceros holding everybody's hats and coats",
     "Itfoldsout": "two people on a camel watching the television",
+    "Thereisonepieceover": "a platypus on the bench, and the two who have the drawing",
+    "Shewonitatthefair": "a whale in a goldfish bowl, and the small girl who won it",
+    "Straightdownhesaid": "a zebra half way through being painted",
+    "Blessyou": "a dragon with a cold, and the knights who are standing well back",
+    "Itwassoupwhenhesetoff": "a sloth with the soup, and the two who ordered it",
+    "Itwentineasilyenough": "a snail moving house, and the men with the piano",
+    "Everythingisfreshtoday": "a raccoon in a tall hat, serving from the dustbin",
+    "Allofyouacross": "a crocodile seeing the ducklings over the road",
+    "Twostepsback": "a hippopotamus dancing, and the heron he has dipped",
+    "Thisisnottheallotment": "a mole who has come up on the moon",
+    "Holdstillsir": "a knight who has rusted, and the tin opener",
+    "Shehasawarmheart": "a robot on one knee, and the toaster he has asked",
+    "Youarefeelingsleepy": "a hen sending a fox to sleep with a watch on a chain",
+    "Andpointthetoe": "a bull at the barre, and three mice doing the same",
+    "Heisgoodatthis": "a wolf blowing up the bouncy castle, and the pigs who have booked it",
+    "Thismaytakesometime": "two snails with lances, on their way to one another",
+    "Itsaiddonotopen": "a bear with his head in the jar, and everybody pulling",
+    "Sixtyfoursixtyfive": "a sheep in bed, counting people over a fence",
+    "Saysonesize": "a hippopotamus in a hammock, and the two trees",
+    "Hereisyourtrouble": "a crocodile up out of the sink, and the plumber",
+    "Nobodyaskedforanother": "a ram with the bagpipes, and those at the front",
+    "Heathasgonein": "a tortoise with the chimney going, and his windows in",
+    "Onthecountofthree": "an elephant on a sledge, with penguins on behind",
+    "Anddonotbreathein": "a porcupine helping the dressmaker, who wants another pin",
+    "Andhold": "an ant with a barbell, and three mice with the marks",
+    "Itonlygoesuptohere": "a giraffe in a shower that was made for somebody else",
+    "Hislipsmoved": "a frog with a ventriloquist on his knee",
+    "Threeyearsrunning": "a tortoise who has won it again, and the hare, who is third",
+    "Hesqueaks": "a duck in the bath with a rubber man",
+    "Helikesit": "a dog whose turn it is to throw the stick",
+    "Hesstillinit": "a bear who has been found in somebody's bed",
+    "Onehumportwo": "a camel laid for tea",
+    "Hecandoverbs": "a seal with a professor on his nose",
+    "Itisdeceptivelyspacious": "a hermit crab being shown round a teapot",
+    "Lefthandsideup": "an elephant hanging a picture, and a mouse who says left a bit",
+    "Dotheycomeinones": "a flamingo who only wants the one shoe",
     "Itislovelyout": "a snowman in a deckchair with a tall drink",
     "Heisallours": "a very big cuckoo in a small nest, and the two who feed it",
     "Whoiswalkingwho": "one man being walked by eight dogs",
@@ -1679,6 +1716,36 @@ ABOUT = {
     "Blowintothisend": "a tuba, a mouse, and all that has come out of the other end",
     "Goodevening": "a shark who has called about the room, with flowers",
     "Itpicksupeverything": "a carpet sweeper that has had the cat, the bicycle and an aunt",
+    "Oneofeach": "a polar bear with a cornet, who did not like to choose",
+    "Mindthecandles": "a walrus on the chandelier, and the dance underneath",
+    "Therightwayup": "a bat with the paper, which he has got the right way up",
+    "Isthatyours": "a hippopotamus whose bath has come through the ceiling",
+    "Hehasnotsaid": "a heron stood in the hall, and everybody's coats",
+    "Thirdonedown": "a chest of drawers, with somebody in every one",
+    "Topfloorfront": "a stag whose antlers have been let as rooms",
+    "Justthelastbit": "a beaver with one bite to go, and those who live upstairs",
+    "Couldyouturnitdown": "a thermometer, and the penguins who have been up to see about it",
+    "Doorstomanual": "an albatross who is taking passengers",
+    "Shutthedoorplease": "a refrigerator with a family of penguins in it",
+    "Mindthewetink": "a fountain pen, and the blot that is getting up",
+    "Eitherendofit": "a cat fishing for a fish who is fishing for a cat",
+    "Isthisoneanybodys": "a pig in a cocktail glass, with everything else in it",
+    "Lastonehome": "a lamp-post, and the moths dancing round it",
+    "Onestickplease": "a sheep on a stick, being sold as candyfloss",
+    "Whosearethose": "somebody's drawers up the flagpole, and the parade",
+    "Nobodysawathing": "a cat burglar on the drainpipe, and eleven windows",
+    "Idontknowhowitstaysup": "a lady whose hair has bees",
+    "Nobodysneeze": "a bear on one wheel on a wire, and all that is on his head",
+    "Startagainfromthebottom": "a giraffe who has done his shirt up one button out",
+    "Ithasalwaysleaned": "a leaning tower, and the tortoise it is leaning on",
+    "Fromthebottomplease": "a tube of toothpaste, and two elephants with a difference of opinion",
+    "Goeswithanything": "a very long dog who has gone round the hat stand",
+    "Isitmeantobethiscold": "an elephant in the shower, and a mouse at the taps",
+    "Tryingnotto": "a dragon under a pepper mill, trying not to",
+    "Shehasntnoticed": "a heron who is being the standard lamp",
+    "Itlikesthetune": "a fireman playing to his hose, and the hose coming up out of its basket",
+    "Toughone": "a soldier with a nut that will not, and the squirrels on the lever",
+    "Missedabit": "a whale stood on his tail, having his windows done",
     "Observatory": "an observatory with its dome open and its wall off",
     "Museum": "a museum after closing, when the mummy goes for a walk",
     "Reefwall": "the wall of a reef, with somebody in every hole",
@@ -2234,6 +2301,36 @@ ABOUT = {
     "Shehasbeenreadysincesix": "a peacock at the glass, and the hen, who has been ready since six",
     "Twittwoisfour": "an owl with a blackboard, and three mice getting it all down",
     "Notontheboilnow": "a lobster in charge of the pan, and the cook, up on the table",
+    "Itisagoodslide": "a hippopotamus at the top of the slide, and those who were going to be next",
+    "Madamorderedthefish": "a penguin with a tray, and a seal who has ordered",
+    "Justbehindtheears": "an elephant with the hose on, and somebody who brought an umbrella",
+    "Itranatme": "a ghost up on a chair, and the mouse",
+    "Andhowdidthatmakeyoufeel": "a horse on the couch, and an owl who is writing it down",
+    "Donotlookround": "two swans who have only just met, and a man in a boat looking the other way",
+    "Shecomesdowneventually": "a cow on the trampoline, and somebody who has come to do the milking",
+    "Andthenthemouse": "an enormous turnip, and all of those who are pulling",
+    "Hehashadthecake": "a tiger who came for tea, and the small girl who is pouring",
+    "Atouchoffthetop": "somebody in the chair, and a monkey with the scissors",
+    "Allintogether": "two mice with a rope, which is a snake, and a hen who is skipping",
+    "Hehastakenhisshoesoff": "an elephant on tiptoe, and a mouse who is asleep",
+    "Justacheckup": "a vampire at the dentist's",
+    "Rightoverleft": "two giraffes who have got into a knot, and a sailor who is thinking",
+    "Howmuchisthebigone": "a hedgehog who would like a balloon, and the man who sells them, who has seen him",
+    "Ithastolookright": "a bull at the ironing, with the cloth for tonight",
+    "Fillherup": "a snail at the pump, filling up",
+    "Nearlygotone": "a machine with a claw, and a bear who has nearly got one",
+    "Fortymorepages": "somebody reading in the street, by the light of a fish",
+    "Hehasseenyou": "a wolf up on a hill, howling at a street lamp, and the moon, which has seen",
+    "Lastcollection": "a crocodile who is standing in for the letterbox, and somebody with a letter",
+    "Itsaideverytenminutes": "a whale at the bus stop, and an old lady who was there before him",
+    "Itisnotaboutsize": "a tug of war between an elephant and a mouse, and the mouse has got it",
+    "Itwilltakethetuba": "a crocodile who is being the bridge, and the band going over",
+    "Seehowyoulikeit": "a butterfly with a net, and a man with nowhere to go",
+    "Allinone": "penguins stood up like skittles, and an armadillo who is on his way",
+    "Hecameoverfaint": "a hippopotamus who came over faint, and the two mice with the stretcher",
+    "Hassomebodyseenit": "an elephant who has sat down on it, and somebody who is asking if anyone has seen his hat",
+    "Ifyouwouldntmind": "a gorilla who is holding the wool, and a grandmother who is getting through it",
+    "Weleftonmonday": "somebody taking a snail out for a walk, and not being hurried",
     "Woodland": "old trees with mist between them",
     "Redwoods": "a few trunks as wide as houses",
     "Saplings": "hundreds of thin stems, a low moon behind",
@@ -2693,7 +2790,7 @@ QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Br
          "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
-         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, *BD.BORDERS, *RB.RIBBONS, *ML.MURALS, *SO.STOREYS, *CA.CUTAWAYS, *XS.CROSSSECTIONS, *IN.INSIDES, *OT.OUTSIDES, *WA.WHEREABOUTS, *PZ.PREMISES, *EU.EXCURSIONS, *DE.DESTINATIONS, *DY.DAYSOUT, *FA.FARAFIELD, *BP.BIGPICTURES, *TA.TALLTALES, *TO.TALLORDERS, *FF.FARFETCHED, *OV.OVERSIZED, *XL.EXTRALARGE, *OS.OUTSIZE, *FL.FULLLENGTH, *HR.HEADROOM, *FS.FULLSTRETCH, *OD.OVERHEAD, *SY.SKYHIGH, *TY.TALLSTOREY, *SR.STANDINGROOM, *HL.HIGHANDLOW, *HS.HEADANDSHOULDERS, *LG.LEANINGS, *UD.UPANDDOWN, *TR.TAKENASREAD, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, *BD.BORDERS, *RB.RIBBONS, *ML.MURALS, *SO.STOREYS, *CA.CUTAWAYS, *XS.CROSSSECTIONS, *IN.INSIDES, *OT.OUTSIDES, *WA.WHEREABOUTS, *PZ.PREMISES, *EU.EXCURSIONS, *DE.DESTINATIONS, *DY.DAYSOUT, *FA.FARAFIELD, *BP.BIGPICTURES, *TA.TALLTALES, *TO.TALLORDERS, *FF.FARFETCHED, *OV.OVERSIZED, *XL.EXTRALARGE, *OS.OUTSIZE, *FL.FULLLENGTH, *HR.HEADROOM, *FS.FULLSTRETCH, *OD.OVERHEAD, *SY.SKYHIGH, *TY.TALLSTOREY, *SR.STANDINGROOM, *HL.HIGHANDLOW, *HS.HEADANDSHOULDERS, *LG.LEANINGS, *UD.UPANDDOWN, *TR.TAKENASREAD, *RO.ROOMFORONEMORE, *NS.NOBODYSAWATHING, *MQ.MISSEDABIT, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
 PICTURES = (QUIET & set(MB.MEMBRANES)) - {"Veins", "Knitting", "Crazing", "Stitches", "Woodgrain", "Netting"}    # walls drawn a step lighter; these six cover too much for it
 CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
 
@@ -2775,6 +2872,22 @@ def main(argv):
         for look_, keys in twins:
             print(f"  {' / '.join(look_):<40}{' '.join(keys)}")
         print(f"{sum(len(keys) - 1 for _, keys in twins)} cells wear what another cell wears")
+        return 0
+    if argv[:1] == ["suggest"] and argv[1:]:
+        import cell
+        import dressing
+        import world
+        tables = {"nucleus": NU.NUCLEI, "membrane": MB.MEMBRANES, "sky": SK.SKIES}
+        kinds = {slot: dressing.tables(os.path.join(REPO, "Docs", "CELL_PARTS.md"), {n: ABOUT.get((slot, n)) or ABOUT[n] for n in table})
+                 for slot, table in tables.items()}
+        worn, tells = wearers(), dressing.telling(os.path.join(HERE, "cells"))
+        for m in cell.cells(argv[1].split(",")):
+            path, hidden = os.path.join(cell.REPO, f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell/{m.KEY}.bytes"), None
+            if os.path.exists(path):
+                with open(path, "rb") as fh:
+                    layout = world.decode(fh.read())
+                hidden = covered(layout), sky_hidden(layout)
+            print("\n".join(dressing.suggest(m, hidden, kinds, worn, tells)))
         return 0
     if argv[:1] == ["list"]:
         worn = wearers()

@@ -17,7 +17,7 @@ SEED = 2099
 NAME = "All His Shirts Are on the Floor and It Wants the Wood One"
 DESCRIPTION = "A crow on the edge of a nest that's made of coat hangers, and the core's the egg. There's not a tree with a decent twig on it for a mile and a half. It's all flats. But there's a balcony on the fourth floor, with a rail on it, and that's where he dries his shirts. And she's worked it out. You lift it, and the shirt drops off, and you go. And it bends a bit, and it stays where you've bent it. It's better than twigs. And there's seventy-one. And he's stood there in his vest. He's got a wedding. And she's come back for the last one. It's a good one, it's wood, it's off a suit."
 SUBJECT = "A crow's nest built out of wire coat hangers"
-PARTS = {"nucleus": "Scaffold", "membrane": "Cilia", "cytoplasm": ("Feather", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Scaffold", "membrane": "Startagainfromthebottom", "cytoplasm": ("Feather", "even"), "sky": "Coal"}
 ORIGIN = {
     "maker": "a living crow who builds in wire",
     "today": "a man in his vest, and seventy-one hangers",

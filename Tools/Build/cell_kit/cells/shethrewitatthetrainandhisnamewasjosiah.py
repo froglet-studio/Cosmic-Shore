@@ -230,7 +230,7 @@ SHOTS = {
     "badger": eye([850, 50, -1750], [500, -320, -560], 46),
     "crowd": eye([-750, 0, -1750], [-250, -640, -500], 52),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Telegraph", "cytoplasm": ("Feather", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Druse", "membrane": "Telegraph", "cytoplasm": ("Feather", "even"), "sky": "Hehashadthecake"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

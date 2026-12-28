@@ -236,7 +236,7 @@ SHOTS = {
     "doctor": eye([-60, -300, -1950], [-30, -570, -720], 42),
     "drawers": eye([900, 350, -1500], [-500, 0, 300], 62),
 }
-PARTS = {"nucleus": "Dice", "membrane": "Cartwheels", "cytoplasm": ("Button", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Dice", "membrane": "Cartwheels", "cytoplasm": ("Button", "even"), "sky": "Knewhewouldcome"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

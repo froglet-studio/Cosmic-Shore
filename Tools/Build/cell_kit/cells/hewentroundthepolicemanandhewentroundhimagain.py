@@ -227,7 +227,7 @@ SHOTS = {
     "policeman": eye([-350, -250, -1800], [0, -540, -500], 44),
     "nose": eye([-1700, 350, -950], [0, 0, 0], 60),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Signals", "cytoplasm": ("Star", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Druse", "membrane": "Goeswithanything", "cytoplasm": ("Star", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -252,7 +252,7 @@ SHOTS = {
     "lake": eye([-150, -250, -1650], [0, -640, -560], 54),
     "drawings": eye([-60, 260, -1700], [-600, 260, -500], 50),
 }
-PARTS = {"nucleus": "Paddlesteamer", "membrane": "Kites", "cytoplasm": ("Leaf", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Paddlesteamer", "membrane": "Kites", "cytoplasm": ("Leaf", "even"), "sky": "Warmerbynow"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
