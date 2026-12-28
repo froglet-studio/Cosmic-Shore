@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Let It Go a Bit Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Let It Go a Bit
+  Description: The core is Mr Bellamy. He had meant to have it trimmed. It was before the holidays, and then it was after, and it was forty one years. It goes out past the chapel on this side and it goes round by the station on that side, and it is held up on poles, and the council has done the poles. People have been very good about it. There is washing on the left one, and there is a swing. The number three stops at it. His wife does the ends, with a comb, she sets off on the Monday, and she gets to the curly bit on Friday and stays with her sister. And he is as good as gold. Only there is a bowl of tomato soup just there, and he has been looking at it since he was thirty.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e6e8a35b7670ddc53861e7eca39f6db3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a9725f8ffbaead0322fe83c5df83afc9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 32a988e04da9d008023dca5ef7368516, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 273313200
+    RestlessExitVolume: 273310000
+    FrenzyEnterVolume: 273365600
+    FrenzyExitVolume: 273356000

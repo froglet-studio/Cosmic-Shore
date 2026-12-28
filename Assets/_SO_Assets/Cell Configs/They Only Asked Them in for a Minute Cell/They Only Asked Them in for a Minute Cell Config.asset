@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Only Asked Them in for a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Only Asked Them in for a Minute
+  Description: The core is the wreath on the front door. There were six of them on the step and there was snow, and she said, oh, come in for a minute, and she went to look for her purse. And there was another lot behind them. There are four hundred and six. They are all up both of the stairs and along the landing, and there are nine in the bath, and the big one with the lantern is on the lamp. The top ones came in after the bottom ones, so they are half a verse behind, and by the time that it has been round it is a different carol. It is lovely. Nobody can get to the door. She has found her purse, it has got two pounds in it, and she has gone round with the mince pies and she has not come back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 253b0acc61a3ae6bc2887db454e36a7f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1619c2979949430ad1e0a90263c05294, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 362659200
+    RestlessExitVolume: 362656000
+    FrenzyEnterVolume: 362716600
+    FrenzyExitVolume: 362707000
