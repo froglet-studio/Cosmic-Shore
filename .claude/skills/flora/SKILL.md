@@ -1111,6 +1111,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **A head drawn as a flat outline with thickness** (`shape`) beats a head made of a ball with parts stuck on: ears, brow and muzzle all join.
 * **An ear or a tuft is wide where it starts.** Two equal sticks on a round head are an insect's feelers.
 * **A bear is as wide as half its height**, even standing. Slim, with a long muzzle, it is a meerkat.
+* **`np.cross(NEAR, d)` points DOWN when d points right.** For the upper side of something drawn side on, write `np.cross(d, NEAR)`; a giraffe had its horns under its chin and still passed the judges.
+* **A shell is a few big shields, each with a smaller raised one on it.** Many small even tiles on a dome are an igloo.
+* **Search the index before drawing, not beside it**: an inchworm and a jellyfish were drawn a second time in the same minute the search ran.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

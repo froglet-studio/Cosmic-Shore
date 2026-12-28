@@ -26489,6 +26489,48 @@ MonoBehaviour:
     - shelf: AllTheWayRoundFlora
       config: AllTheWayRound Flora Time
       id: a5a572d78f2453203a9282e59a16e4c0
+  - Name: HandOverHand
+    configs:
+    - shelf: HandOverHandFlora
+      config: HandOverHand Flora Charge
+      id: e3155ed0bcce68fc524786af933ddaaa
+    - shelf: HandOverHandFlora
+      config: HandOverHand Flora Mass
+      id: 534ef02877b753692a14d561ce98c1cc
+    - shelf: HandOverHandFlora
+      config: HandOverHand Flora Space
+      id: c971526fbdc45e85fe6e55993cbc4d83
+    - shelf: HandOverHandFlora
+      config: HandOverHand Flora Time
+      id: fee84cda95991f95cd0cf46a0eaf909f
+  - Name: NobodyHome
+    configs:
+    - shelf: NobodyHomeFlora
+      config: NobodyHome Flora Charge
+      id: 4d8c9a3ddca494e1112ed9d6a99577c7
+    - shelf: NobodyHomeFlora
+      config: NobodyHome Flora Mass
+      id: 7ea39b68a86d8041e93bfc1eede148cf
+    - shelf: NobodyHomeFlora
+      config: NobodyHome Flora Space
+      id: 9940a57e5c392f1e0c8b1c25186ec660
+    - shelf: NobodyHomeFlora
+      config: NobodyHome Flora Time
+      id: 3bba7fd5c8d279598f4c12f4a9353c7f
+  - Name: TwoFoldedLevers
+    configs:
+    - shelf: TwoFoldedLeversFlora
+      config: TwoFoldedLevers Flora Charge
+      id: 6cfa68657bd0e5aa6944f70e965983af
+    - shelf: TwoFoldedLeversFlora
+      config: TwoFoldedLevers Flora Mass
+      id: 8fef22612fb6b20be755a29c0434075f
+    - shelf: TwoFoldedLeversFlora
+      config: TwoFoldedLevers Flora Space
+      id: d8fef542b06e278da744ad505dcfff8b
+    - shelf: TwoFoldedLeversFlora
+      config: TwoFoldedLevers Flora Time
+      id: 568a1c78cf19be3567e3b599a870bff4
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -30332,6 +30374,12 @@ MonoBehaviour:
     Description: "Every mouthful is carried upstairs. Each element is its own plant."
   - Species: AllTheWayRound
     Description: "You may walk behind it if you like. It will not make any difference. Each element is its own plant."
+  - Species: HandOverHand
+    Description: "It keeps one hand on the world at a time. Each element is its own plant."
+  - Species: NobodyHome
+    Description: "It is in, but it is not in to you. Each element is its own plant."
+  - Species: TwoFoldedLevers
+    Description: "It is all knees until it is all sky. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
