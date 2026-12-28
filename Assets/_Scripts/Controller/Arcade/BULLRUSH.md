@@ -53,11 +53,21 @@ seat's AI difficulty, never the intensity. The Rhino's numbers: a longer hunt ra
 (it rams from behind rather than swinging ahead) and a longer overshoot (a gore is a ram through the rival). Silenced
 hunters refuel at the clearings' crystals. Nothing presses the plough steer (it has no AI policy yet).
 
-## AI (step 3), 2026-12-27: the judge works, the baseline is measured, nothing is trained yet
+## AI (step 3), 2026-12-28: a day of search found no AI setting that beats shipped; nothing was written
 
 Elemental loop step 3 for the Rhino's Charge (AI plan step `charge-arcade`), in Yash's session, on a 4-core 16 GB
-cloud machine with a clock of about 35 minutes. Mode settings only: no vessel file is read or changed. **No AI number
-was changed**: there was time for the shipped baseline, one seed a rung, and for no candidate.
+cloud machine: a 35-minute baseline on 2026-12-27, then a search of about 17 hours (236 matches of 300 s). Mode
+settings only: no vessel file is read or changed. **No AI number was changed**: the best candidate did not confirm on
+fresh seeds, so `BullrushSettings.asset` and its generator are as they were.
+
+**The finding that matters more than the search.** Of the 214 gores scored in 236 matches, 204 landed in the first
+30 s of the match (the straight run from the spawn) and 10 in the 270 s after. Four Legendary hunters gore about once
+in a 300 s match between them once the opening is over, whatever the AI settings; no match reached the gore target
+(5), and a petal was taken in 9 matches of 236. The AI's knobs move the opening clash, not the game. What a
+gore needs (a straight wind-up at full throttle to above the gore speed, and more speed than the victim) is not
+something any of the searched settings gives a hunter in open play; that is a question for how the hunter flies
+(`JackstrawHunter`, shared with the Thresher's game) or for the game's gore rule, and it is the next thing to look
+at before another search.
 
 **The judge.** Amoebius headless, the race judge's strike-duel path with NO C# change: a spec with
 `"mode": "Jackstraw"` and `"card": "Assets/_SO_Assets/Games/ArcadeGameBullrush.asset"` launches `MinigameBullrush`,
@@ -70,9 +80,9 @@ the `ai*` fields of `BullrushSettings.asset` overridden in memory. The six ladde
 `aiOvershoot` is a scalar; `aiHumanFocus` is left alone. The result JSON still names the game "Jackstraw" (the mode
 string), with Bullrush's scene, card and settings.
 
-**What a match costs here.** One headless player holds about 10 GB, so one match at a time. Boot to the menu is about
-146 s of wall time; a 60 s match is about 28 s more; one match a process is about 183 s. Two things had to be found
-first, and both are now in the judge:
+**What a match costs here.** One headless player holds about 10 GB at the menu and more as a match runs, so one
+match at a time. Boot to the menu is about 146 s of wall time; a 300 s match is about 280 s of wall time all told.
+Three things had to be found first:
 
 - With .NET's default heap limit the player threw `OutOfMemoryException` while loading `Menu_Main`, waited out the
   300 s menu deadline (668 s of wall time) and scored nothing (`scene-not-ready`). The judge now sets
@@ -80,6 +90,10 @@ first, and both are now in the judge:
   set them; with those the menu is reached at 0.5 s sim.
 - Two seeds in one process (to share the boot) ran out of memory on the second match, both times it was tried. The
   judge flies one seed a process unless `BULLRUSH_JUDGE_SEEDS_PER_PROCESS` says otherwise.
+
+- A 300 s match ran out of memory on 16 GB (the player was killed at 12.8 GB). It needs swap (a 12 GB swap file was
+  added in the session's container) and `DOTNET_GCHeapHardLimit=580000000` in the caller's environment. A machine
+  with 32 GB should need neither.
 
 **The shipped ladder, Legendary, 60 s matches, seed 1, one match a rung** (none reached the gore target in 60 s):
 
@@ -90,18 +104,24 @@ first, and both are now in the judge:
 | I3 | 1, 0, 0, 0 | 0.25 | 0 |
 | I4 | 1, 0, 1, 0 | 0.50 | 0 |
 
-Composite (mean over I1-I4 plus half the worst rung): 0.375 + 0.125 = **0.50**. One match a rung at one gore a match is a floor measurement, not a
-score to compare candidates on: a single gore moves a rung by 0.25. A search needs matches long enough to hold several
-gores (180 s or more) and at least two seeds a cell before any difference means anything.
+Those 60 s rates (0.25 to 0.50 a seat a minute) were the opening clash only and do not hold over a match: at 300 s
+the same ladder scores 0.03 (table below). Read no rate from a match shorter than the game.
 
-**What the baseline already says.** Legendary hunters land about one gore a minute between FOUR hulls, and no petal
-was taken in any match. Either the gores land at too little Charge to take a petal or the 60 s window is too short for
-the first one; that is the first thing a longer baseline should settle, because petals are the plan's Charge score.
+**Run-out and charge time.** `BullrushSettings.asset` and its generator carry no `aiRunOutDistance`,
+`aiRunOutSeconds` or `aiChargeSeconds`, so Bullrush flies the class defaults written for the Thresher (run-out 200 u
+at Legendary, 6 s, 6 s). The search overrode them in memory: longer run-outs (500, 900) did no better than shipped,
+no run-out and a 12 s charge were inside the swing.
 
-**The search (started 2026-12-27 on Yash's go-ahead; this table is rewritten after every candidate).**
-`Tools/Compute/evaluators/bullrush_campaign.py` runs it and can be restarted at any point: shipped on seeds 1-3 (its
-seed-to-seed swing is the bar), the one-gene sweeps with a drop after seed 1, a walk only if something clears the bar,
-then a confirm on seeds 101-103 with shipped as the control. Nothing below is a result until the confirm says so.
+**Gores at Charge 0.** A gore scored at I1 (Charge starts at 0) in 45 of the 59 I1 matches, though section
+"The loop" says a gore at Charge 0 should not score. Not looked into here; it is in the editor checklist.
+
+**The search (2026-12-27 to 28, on Yash's go-ahead relayed by his planning session).**
+`Tools/Compute/evaluators/bullrush_campaign.py` ran it and can be restarted at any point: shipped on seeds 1-3 (its
+seed-to-seed swing is the bar), 14 one-gene sweeps (a candidate not above shipped's mean after seed 1 was dropped),
+a six-step walk from the best, then a confirm on seeds 101-103 with shipped as the control. **Verdict: not
+confirmed.** The best of the search, `aiRetargetSeconds` 0.25, scored 0.09 against shipped's 0.03 on seeds 1-3 and
+0.07 against 0.04 on the fresh seeds: +0.02, inside the 0.04 swing, and below shipped on I2 and I4. Every row is one
+or two gores a match apart, so the order of the rows below is noise.
 
 <!-- bullrush-search:begin -->
 **Search, Legendary, 300 s matches or to the gore target** (gores a seat a minute, petals taken a seat a minute in brackets; mean of the seeds flown on all four rungs):
@@ -142,24 +162,20 @@ Shipped's seed-to-seed swing on the composite: **0.04** (3 seeds). A candidate f
 236 matches scored; 0 reached the gore target.
 <!-- bullrush-search:end -->
 
-**To continue on a bigger machine** (32 GB or more lets `REGATTA_JUDGE_WORKERS` rise by one a 10 GB):
+**To fly it again** (32 GB or more lets `REGATTA_JUDGE_WORKERS` rise by one a 10 GB):
 
     export DOTNET_ROOT=$HOME/.dotnet10 PATH=$HOME/.dotnet10:$PATH REGATTA_JUDGE_BIN=/tmp/judge-bin REGATTA_JUDGE_WORKERS=1
-    python3 Tools/Compute/evaluators/bullrush_judge.py --levels Legendary --seeds 1,2 --limit 180 --out base.json
-    python3 Tools/Compute/evaluators/bullrush_search.py --candidates sweeps.json --log s.jsonl --seeds 1,2 --limit 180
-    python3 Tools/Compute/evaluators/bullrush_search.py --walk 12 --log s.jsonl --seeds 1,2 --limit 180
-    python3 Tools/Compute/evaluators/bullrush_search.py --report s.jsonl
+    export DOTNET_GCHeapHardLimit=580000000
+    python3 Tools/Compute/evaluators/bullrush_campaign.py --state DIR/state.jsonl --phase all --doc
 
-`sweeps.json` is a list of gene objects (start with `{}` = shipped). The one-gene sweeps to fly first, from reading
-`JackstrawHunter`: `aiMissRadius` 0 (Legendary aims 6 u wide of the hull), `aiOvershoot` 60 / 250 (how far through the
-rival the ram is aimed), `aiLeadSeconds` 0 / 0.8, `aiRetargetSeconds` 0.25 / 1.0, `aiHuntRange` 1000 / 2500. A winner
-is written through `Tools/Build/author_bullrush_assets.py` (the `LADDERS` table, index 3) and its `--check`, on fresh
-seeds against shipped, and only when it beats the seed-to-seed swing.
+The sweeps are the `SWEEPS` list in the campaign file. A winner would be written through
+`Tools/Build/author_bullrush_assets.py` (the `LADDERS` table, index 3) and its `--check`; none was.
 
-**Not done.** No candidate was flown, so no search, no confirm and no winner: the AI is the shipped one. Easy, Medium
-and Hard were not flown, so the order of the levels is not known. Only seed 1, 60 s, 2v2 mirrors; no human lobby, no
-3-domain lobby. Not flown in the Unity editor (`Docs/UNITY_VERIFICATION_CHECKLIST.md`). Rhino Charge step 3 stays
-where it was on the loop board.
+**Not done.** No winner, so the AI is the shipped one. Easy, Medium and Hard were not flown, so the order of the
+levels is not known. 2v2 Rhino mirrors only; no human lobby, no 3-domain lobby. `bullrush_search.py`'s own command
+line was never flown end to end (the campaign calls its functions). Why open play gives a hunter no gore was not
+investigated: no flight was watched, only scores read. Not flown in the Unity editor
+(`Docs/UNITY_VERIFICATION_CHECKLIST.md`). Rhino Charge step 3 stays where it was on the loop board.
 
 ## Platform rows it added
 

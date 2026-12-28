@@ -44444,16 +44444,19 @@ output on a second run. The asset generator matches disk. No Unity compile, no E
 7. With AI opponents: do they finish a lap, and how much slower than before?
 8. Host plus one client: do both see the same shapes in the same places and colours?
 
-## 🔴 Bullrush: the AI judge and the shipped baseline (2026-12-27, `claude/ai-train-bullrush-1227`, NOT RUN IN EDITOR)
+## 🔴 Bullrush: the AI judge and the shipped baseline (2026-12-28, `claude/ai-train-bullrush-1227`, NOT RUN IN EDITOR)
 
-No game value changed: this branch adds `Tools/Compute/evaluators/bullrush_judge.py` and `bullrush_search.py` and a
-measured baseline in `Assets/_Scripts/Controller/Arcade/BULLRUSH.md` ("AI (step 3)"). Measured in Amoebius headless
-only (four Rhino AIs 2v2, Legendary, 60 s, seed 1): about one gore a minute between four hulls, no petal taken.
+No game value changed: this branch adds `Tools/Compute/evaluators/bullrush_judge.py`, `bullrush_search.py` and
+`bullrush_campaign.py` and a measured baseline and search in `Assets/_Scripts/Controller/Arcade/BULLRUSH.md`
+("AI (step 3)"). Measured in Amoebius headless only (four Rhino AIs 2v2, Legendary, 300 s, 236 matches): 204 of 214
+gores landed in the first 30 s; after the opening about one gore a match between four hulls; a petal in 9 matches of 236.
+
 
 **In the editor.**
-1. Arcade > Bullrush, Rhino, intensity 2, three Legendary AIs (2v2), watch two minutes. Do the AIs gore each other
-   about once a minute between them, as the headless judge measured, or clearly more or less?
-2. Same match: does any gore take a petal? The judge counted none in 60 s on any rung.
-3. Intensity 1 (Charge starts at 0): does a gore score there? The judge counted one, and BULLRUSH.md says a gore at
-   Charge 0 should not score.
+1. Arcade > Bullrush, Rhino, intensity 2, three Legendary AIs (2v2), watch three minutes. Do the AIs gore each other
+   in the opening and then almost never again, as the headless judge measured? What are they doing instead (circling,
+   never reaching gore speed, missing)?
+2. Same match: does any gore take a petal? The judge counted one in 9 matches of 236.
+3. Intensity 1 (Charge starts at 0): does a gore score there? The judge counted one in 45 of 59 matches, and BULLRUSH.md
+   says a gore at Charge 0 should not score.
 
