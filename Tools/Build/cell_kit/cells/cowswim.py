@@ -17,7 +17,7 @@ SEED = 1707
 NAME = "She Just Kept Going Till There Was a Bit of Grass"
 DESCRIPTION = "There was a hurricane, and there's an island with cows on it, and the sea came right over. It came up like a wall and it went along the island and it took the lot. And they were all gone, the cows, they'd looked, and they'd written them down. And it's a month after, and there's a man counting birds. And there's a cow. She's on a different island. She's on the wrong side of four miles of sea. She's having some grass. She's got a look on her. And you think of it. She'd have been out there in the dark, with the waves, and you can't tell a cow to swim. She'll have just gone, well, I'll keep my nose up. And her legs'll have gone, left, right, left, right. And there were two others got there. They weren't together, they each did it on their own. And they'd a boat sent for them. And they had to be coaxed. It was perfectly good grass, was that. And one of them had a calf in the spring."
 SUBJECT = "A cow swept out to sea by a hurricane swimming miles to a barrier island, seen from under the water with its legs paddling"
-PARTS = {"nucleus": "Dontletgo", "membrane": "Onetoomanyinthelegs", "cytoplasm": ("Bubbles", "streams"), "sky": "Verycarefulnow"}
+PARTS = {"nucleus": "Dontletgo", "membrane": "Onetoomanyinthelegs", "cytoplasm": ("Bubbles", "streams"), "sky": "Shecomesdowneventually"}
 ORIGIN = {
     "maker": "a living cow, and a hurricane",
     "today": "a man counting birds",

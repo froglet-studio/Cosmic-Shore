@@ -17,7 +17,7 @@ SEED = 1803
 NAME = "He Always Has the Same Ones"
 DESCRIPTION = "There was a seagull in Aberdeen and he used to go in the shop. He'd stand outside the newsagent's, and he'd wait while the feller was serving somebody. And he'd walk in. He didn't fly, he walked in, like you would. And he'd get a bag of crisps off the bottom shelf, it was always the cheese ones. And he'd walk out. And if you got in his road he'd have a bit of a run. And he'd open them on the pavement, and all his mates came down. They'd got a name for him, they called him Sam. And people thought it was that good they started paying for them. They'd go in and say, I'll get Sam's. So he'd not really been stealing for ages. He'd an account. And the feller moved the cheese ones up a shelf once, just to see. And he stood there. He just looked at him."
 SUBJECT = "Sam, a herring gull in Aberdeen that walks into a shop and steals a bag of crisps"
-PARTS = {"nucleus": "Shutthatdoor", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Everythingisfreshtoday", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Pinpricks"}
 ORIGIN = {
     "maker": "a living seagull who walks in like you would",
     "today": "a feller behind a counter",

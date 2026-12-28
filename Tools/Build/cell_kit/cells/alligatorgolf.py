@@ -17,7 +17,7 @@ SEED = 1842
 NAME = "They Have Let Him Play Through"
 DESCRIPTION = "There's a golf course in Florida and there's an alligator on it. He's fifteen foot. He comes out of the water at the third and he walks over to the water at the fourth, and it takes him a while. And there's people stood there with their trolleys. And he's looked at them. And they've said, after you. And he's been doing it for years, they've got him on the towels. And there's a rule, there's a proper rule for it, if your ball goes next to him you can have another one. You don't have to go and get it. And there's a man there and he'd got a really good lie, he was that far off the hole, and the alligator's come and had a lie down. And he's rung his wife. And he waited till it was dark. And it got up in the end, and it went off in the pond, and it had gone in. He'd nudged it. He's got it down as a two."
 SUBJECT = "alligator lying on a golf course in Florida, curled round the hole on the green while golfers wait"
-PARTS = {"nucleus": "Thatsafoul", "membrane": "Onetoomanyinthelegs", "cytoplasm": ("Leaf", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Thatsafoul", "membrane": "Onetoomanyinthelegs", "cytoplasm": ("Leaf", "even"), "sky": "Itisagoodslide"}
 ORIGIN = {
     "maker": "a living alligator who'd like to see them putt",
     "today": "a man who has rung his wife",
