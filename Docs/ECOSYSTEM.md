@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**And That Is the Collar, Going Round Again, It Has Lost a Contact Lens, You Have to Breathe In, They Said They Would Be Back by Six, It Comes Up a Bit Big** (2026-12-25), six cells:
+
+- **And That Is the Collar**: We do not get many of you round this neck of the woods. It is a very long neck. It goes up and up, there are trees all the way round it, and an owl. That is the collar. You can hear it swallow. There is a cottage about half way, and a lady says do not go any further, that is the chin, it has not been shaved since Sunday.
+- **Going Round Again**: They said is there room to swing a cat. So they have built one. It is a very big room, it is round. The cat is on a swing. It is a lovely swing, it has got a cushion. She goes right out over the town and back again. She has got a hat on. And there is a queue, and they are all cats, and one of them has brought sandwiches.
+- **It Has Lost a Contact Lens**: You are in the eye of the storm. It is ever so quiet. It goes right round you, all the way up, there are roofs in it. And it is looking at you. It is a very big eye. It has got something in it. It is a cow. It says would you mind, and it has knelt down, and you have got to be very quick with the corner of a hanky.
+- **You Have to Breathe In**: They run a tight ship. It is ever so tight. You go in sideways. There are ninety of them, and they all have to breathe in when he says. The cook is in the bath with the potatoes. If anybody sneezes the front comes off. And the captain has had a second helping, and nobody has said anything, but there has been a creak.
+- **They Said They Would Be Back by Six**: The stairs have gone out. They have been in that house for ninety years, up and down, up and down. So they have gone to the seaside. They have got their feet in. There is a lady upstairs, and she is ringing a bell. He has put a mattress. And there are some children on the beach, and they have started going up them, and they are being ever so good about it.
+- **It Comes Up a Bit Big**: He has got a cloud, and it is the wrong size. It said medium. It is a county. He only wanted it for over the garden. He has tried it with a belt. There are cows under it. So he is taking it back to the shop, on a string, down the high street, and it has got caught on the clock, and she says have you got the receipt.
+
 **They Are All Lefts, It Only Has the Two Buttons, It Has Got Hold of the Hedge, It Has Borrowed Some Snow, Nine Million and Six Has Not Turned Up, It Is Everybody at Once** (2026-12-25), six cells:
 
 - **They Are All Lefts**: This is where the odd socks go. They have got a town. It is very nice, there is no pressure. Nobody asks where the other one is. There are forty thousand. There is a choir. And once a year there is a dance, and you are not allowed to match, and there are always two who are sorry.

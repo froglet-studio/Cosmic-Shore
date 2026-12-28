@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 And That Is the Collar, Going Round Again, It Has Lost a Contact Lens, You Have to Breathe In, They Said They Would Be Back by Six, It Comes Up a Bit Big (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "And That Is the Collar, Going Round Again, It Has Lost a Contact Lens, You Have to Breathe In, They Said They Would Be Back by Six, It Comes Up a Bit Big". Never run in Unity. Toy Box, Cell Selector.
+
+1. **And That Is the Collar**: Up the path, round and round, past the cottage to the chin
+2. **Going Round Again**: Under the cat as she comes over, and out by one of the windows
+3. **It Has Lost a Contact Lens**: Up the middle to the eye, then round with everything the wind has got
+4. **You Have to Breathe In**: In at one end, breathe in, and past the captain if you can
+5. **They Said They Would Be Back by Six**: Up the stairs where they are now, then round to the house where they are not
+6. **It Comes Up a Bit Big**: Under the whole of the cloud with the cows, and along the string to the shop
+7. Frame rate in each with the plants grown.
+
 ## 🔴 They Are All Lefts, It Only Has the Two Buttons, It Has Got Hold of the Hedge, It Has Borrowed Some Snow, Nine Million and Six Has Not Turned Up, It Is Everybody at Once (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Are All Lefts, It Only Has the Two Buttons, It Has Got Hold of the Hedge, It Has Borrowed Some Snow, Nine Million and Six Has Not Turned Up, It Is Everybody at Once". Never run in Unity. Toy Box, Cell Selector.
