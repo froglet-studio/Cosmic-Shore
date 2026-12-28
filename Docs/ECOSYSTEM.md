@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**That Is Where That Went, There Were Not That Many on the Label, He Has Only Got the One Hat, Only Till Half Past, It Was the Last of It, Not That One Either** (2026-12-25), six cells:
+
+- **That Is Where That Went**: They have gone over it with a fine tooth comb. There it goes, it is as wide as a street, it is up on that hill now. The grass has got a parting in it. It has turned up nine odd gloves and a cello and a man called Roy, who says he was only looking for his keys.
+- **There Were Not That Many on the Label**: He only wanted to see. It was a can and it had a ring on it, and he pulled it, and there they all are. They go right up into the sky and round the back and there is no end on any of them. It says on the side, serves two. He is trying to get them back in with a fork.
+- **He Has Only Got the One Hat**: They will do it at the drop of a hat. They have told everybody. There are four hundred of them, all bent down with one foot in front. He is up there on the tower with it, and he is holding it out, and he has just remembered that it is a bit windy. It has gone up.
+- **Only Till Half Past**: You have to keep your nose to the grindstone. That is it, it is as big as a gasworks and it is going round. There are thirty people leaning on it with their noses. There are sparks. One of them has come away for a minute and he has got a lovely sharp one, you could open letters.
+- **It Was the Last of It**: It is no use crying over it. It has gone right over the table and down the leg and it is halfway round the world. There are cats coming from Belgium. They are stood all along the edge in their wellingtons, with their lips going, and somebody says, it is only milk, and that sets him off.
+- **Not That One Either**: You are to let sleeping dogs lie. There are ninety, and they have laid down right across, and one of them goes the whole way round a hill. There is a postman in the middle on one leg. He has been there since ten. He says it is all right, they are only dreaming about him.
+
 **They Both Said Tuesday, That Wants a Shelf, It Was About a Spoon, It Has Not Seen That One, Nobody Is Saying Anything, That Is Just Tuesday Afternoon** (2026-12-25), six cells:
 
 - **They Both Said Tuesday**: Those two are on the same wavelength. It is that one, it is a long orange one, and they are sat on it with their feet dangling. There are hundreds going past, all wiggling, and people on every one of them, waving. Those two have both just said Tuesday at the same time, and they have both said oh.
