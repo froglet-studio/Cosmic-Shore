@@ -1025,6 +1025,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **Compare by the one part that differs.** Four feet, four beaks, four arms, each cut off from its animal, are named by what they do.
 * **An arrow pointing down needs a tall head.** The camera looks down on it and squashes it: a flat head was a sword, then a candlestick. Seven units to a step, a short stout shaft.
 * **Search by the story too.** The water cycle was drawn again because its riddle name (RoundAgain) was not looked for. Grep /cycle|round/ and what the thing does.
+* **Four of a kind that differ in one thing need no arrows.** Four wings, four horns, two snouts: both judges said what the chart was for, not only what was on it.
+* **In a crowded scene take one animal out.** The sea from top to bottom was a food web with five beasts and a squid. Without the squid, and the whale level, every animal was named.
+* **Two rows of waves out of step are a double helix.** Keep the rows in step.
+* **A picture cut in a slab needs a straight edge.** A bumpy edge was a postage stamp, then a jigsaw piece.
+* **Wings drawn on a grid want tiles under six units.** At seven they were steps.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

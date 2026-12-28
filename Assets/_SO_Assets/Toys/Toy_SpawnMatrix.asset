@@ -24165,6 +24165,132 @@ MonoBehaviour:
     - shelf: ThreeHorsesFlora
       config: ThreeHorses Flora Time
       id: 026457dabe9e3314e5f3d46f14e80d97
+  - Name: AppleAges
+    configs:
+    - shelf: AppleAgesFlora
+      config: AppleAges Flora Charge
+      id: f88edb748c3dc889e94082a5c2964b33
+    - shelf: AppleAgesFlora
+      config: AppleAges Flora Mass
+      id: ecff41bf6c5d4166036ac11edc3165f5
+    - shelf: AppleAgesFlora
+      config: AppleAges Flora Space
+      id: c259f4f4757d03127fd4a8b4daac04e7
+    - shelf: AppleAgesFlora
+      config: AppleAges Flora Time
+      id: ff4cb4072ac7a6ba4095eccdf7ef1a71
+  - Name: FourSeasons
+    configs:
+    - shelf: FourSeasonsFlora
+      config: FourSeasons Flora Charge
+      id: cf317011cbe25ff6ee5172b1eb7ccdc8
+    - shelf: FourSeasonsFlora
+      config: FourSeasons Flora Mass
+      id: da10b028335d31e944a4e7e640bb6a79
+    - shelf: FourSeasonsFlora
+      config: FourSeasons Flora Space
+      id: 11805326a95c888f1c2854d4751d7a46
+    - shelf: FourSeasonsFlora
+      config: FourSeasons Flora Time
+      id: 48b3fbe6c155ad276716b71cd75b662c
+  - Name: WayDown
+    configs:
+    - shelf: WayDownFlora
+      config: WayDown Flora Charge
+      id: aba9ba1221f671f5f37467f59047bb75
+    - shelf: WayDownFlora
+      config: WayDown Flora Mass
+      id: af566a34c3ee8ab197b5d446ec7dc72c
+    - shelf: WayDownFlora
+      config: WayDown Flora Space
+      id: 6e254179050ccd722c06bb6031522f65
+    - shelf: WayDownFlora
+      config: WayDown Flora Time
+      id: 9c8bc34b841dfc0354d8ea487df410d4
+  - Name: TwoGrins
+    configs:
+    - shelf: TwoGrinsFlora
+      config: TwoGrins Flora Charge
+      id: 8a48d6909d252246f714a1d3962f8165
+    - shelf: TwoGrinsFlora
+      config: TwoGrins Flora Mass
+      id: d87948ca4b2e6f17940432e9f39ab692
+    - shelf: TwoGrinsFlora
+      config: TwoGrins Flora Space
+      id: 568481c055bc4a337c3614ddd99f2cfd
+    - shelf: TwoGrinsFlora
+      config: TwoGrins Flora Time
+      id: a3d2bf40a5fbd6ad6d420946ec0202f3
+  - Name: DayAndNight
+    configs:
+    - shelf: DayAndNightFlora
+      config: DayAndNight Flora Charge
+      id: f3a874846c4dc439e3e08beea7b89e6c
+    - shelf: DayAndNightFlora
+      config: DayAndNight Flora Mass
+      id: 44a5b0782b98a2bffb1c033d72a4fbcb
+    - shelf: DayAndNightFlora
+      config: DayAndNight Flora Space
+      id: 49b37d1dd2efaf2642792fb11fe6019d
+    - shelf: DayAndNightFlora
+      config: DayAndNight Flora Time
+      id: d3a27fceeb07001d717f6cd4a88bedb1
+  - Name: WhoWentBy
+    configs:
+    - shelf: WhoWentByFlora
+      config: WhoWentBy Flora Charge
+      id: 69ca5789fe4d5d88bf0a8718d8ba596b
+    - shelf: WhoWentByFlora
+      config: WhoWentBy Flora Mass
+      id: 77a15e67bc3b5c05569746922b311852
+    - shelf: WhoWentByFlora
+      config: WhoWentBy Flora Space
+      id: 91f9953e18c78090e6bc07be5a2062f3
+    - shelf: WhoWentByFlora
+      config: WhoWentBy Flora Time
+      id: 7c128726ac5b6bf47a7980089f12eb28
+  - Name: FourWings
+    configs:
+    - shelf: FourWingsFlora
+      config: FourWings Flora Charge
+      id: 5f4a4eb49255931655ef1563ff95ae34
+    - shelf: FourWingsFlora
+      config: FourWings Flora Mass
+      id: 196a28c353d100bc49cbf241110b3fb6
+    - shelf: FourWingsFlora
+      config: FourWings Flora Space
+      id: 7619d5e49438996a4639cbaf892d7605
+    - shelf: FourWingsFlora
+      config: FourWings Flora Time
+      id: bcd25643f58f52e7664b6d944942e971
+  - Name: LongerNose
+    configs:
+    - shelf: LongerNoseFlora
+      config: LongerNose Flora Charge
+      id: 3f6eebdc80648cb76ad60cac8d9139d9
+    - shelf: LongerNoseFlora
+      config: LongerNose Flora Mass
+      id: 39a0e1625d5f171a54b6b670f50e486f
+    - shelf: LongerNoseFlora
+      config: LongerNose Flora Space
+      id: d385f5959c9d56929f76a21927fa8a78
+    - shelf: LongerNoseFlora
+      config: LongerNose Flora Time
+      id: 6e07e023abd78036c229cfe0f33dae4c
+  - Name: FourCrowns
+    configs:
+    - shelf: FourCrownsFlora
+      config: FourCrowns Flora Charge
+      id: 86c6082662c840a2fc03637071f88e84
+    - shelf: FourCrownsFlora
+      config: FourCrowns Flora Mass
+      id: 45aa076aa02f6b44069fc9174d4aaee4
+    - shelf: FourCrownsFlora
+      config: FourCrowns Flora Space
+      id: 31ce9747cc695a37215e8b73119a5f81
+    - shelf: FourCrownsFlora
+      config: FourCrowns Flora Time
+      id: 95cc2562a789be400df73d27b760a5ed
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -27676,6 +27802,24 @@ MonoBehaviour:
     Description: "Not one of them has legs, and all of them have left home. Each element is its own plant."
   - Species: ThreeHorses
     Description: "It gave up its fingers one by one for the sake of the road. Each element is its own plant."
+  - Species: AppleAges
+    Description: "There is an orchard in the part you throw away. Each element is its own plant."
+  - Species: FourSeasons
+    Description: "It has never gone anywhere, and it has never been the same. Each element is its own plant."
+  - Species: WayDown
+    Description: "Halfway down, somebody turns off the sun. Each element is its own plant."
+  - Species: TwoGrins
+    Description: "One you see later, one you see in a while. Each element is its own plant."
+  - Species: DayAndNight
+    Description: "They share a garden and have never met. Each element is its own plant."
+  - Species: WhoWentBy
+    Description: "The page is read in the morning and rubbed out by noon. Each element is its own plant."
+  - Species: FourWings
+    Description: "Four times something looked up and thought: why not. Each element is its own plant."
+  - Species: LongerNose
+    Description: "It was asked what it wanted, and it said: that, over there. Each element is its own plant."
+  - Species: FourCrowns
+    Description: "None of them was ever asked to take it off indoors. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

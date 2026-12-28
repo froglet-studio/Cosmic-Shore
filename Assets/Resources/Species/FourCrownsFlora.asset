@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: FourCrownsFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 31ce9747cc695a37215e8b73119a5f81, type: 2}
+  - {fileID: 11400000, guid: 45aa076aa02f6b44069fc9174d4aaee4, type: 2}
+  - {fileID: 11400000, guid: 86c6082662c840a2fc03637071f88e84, type: 2}
+  - {fileID: 11400000, guid: 95cc2562a789be400df73d27b760a5ed, type: 2}
