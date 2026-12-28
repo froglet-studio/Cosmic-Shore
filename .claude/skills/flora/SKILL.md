@@ -1049,6 +1049,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Little four-pointed stars in the empty middle say 'space'.** Without them a sun, a giant and a ring were a virus, a cell and a nucleus to one judge in two.
 * **A frame is the best caption.** Six insects alone are six insects; in a deep wooden case they are a collection, named at once.
 * **A solid with flat faces: tile the face, and lay one bright bar along every edge.** Cubes, points, an octahedron and a twelve-faced ball all held in all four elements.
+* **A tiled shape with a bar along every side of its outline has a clean edge**, and holds a kangaroo, a camel or a shark's tooth at sixty units long; without the bars the same outline is a staircase.
+* **Stand small plants on a strip of ground.** Moss shoots with loose rootlets were pine cones, bagworms and jellyfish to a judge; on a low cushion of earth both named the moss at once.
+* **One thing touching the next makes one thing of two.** A fang's drop that hung just over an elephant's tooth was a horn dripping on a brush; clear sky between them gave both back.
+* **Two empty rooms are welcome.** A comb with every cell full is a pattern; with two left open it is a home, and a way through.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

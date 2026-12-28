@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: FourVolcanoesFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 35904e3565c937e55120db46c70a0334, type: 2}
+  - {fileID: 11400000, guid: 35e97fc799f404c1894f3354c45ab7dd, type: 2}
+  - {fileID: 11400000, guid: c0253b8de2757141df643a53b34ff345, type: 2}
+  - {fileID: 11400000, guid: d7139a6f882417064baebeee36f0867a, type: 2}

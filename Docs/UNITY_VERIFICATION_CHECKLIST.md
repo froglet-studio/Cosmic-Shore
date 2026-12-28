@@ -5562,6 +5562,20 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 FourGrains, FourTeeth, FourWebs, KangarooAges, PenguinAges, MossAges, FourGalaxies, FourVolcanoes, BeeAges (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FourGrains**: do the rice's grains read as grains, or as little rings?
+2. **FourTeeth**: is the last one, lower right, an elephant's grinder, or a brush?
+3. **FourWebs**: does the funnel, upper right, look deep as you fly past it? Is Mass still a web?
+4. **KangarooAges**: is there a joey in the pouch of the one on the right?
+5. **PenguinAges**: does the diver on the left read as swimming down?
+6. **MossAges**: the smallest leaves in Mass.
+7. **FourGalaxies**: does the one edge on hold together, or is it two hats?
+8. **FourVolcanoes**: are the stones between them a nuisance? They carry the limbs from one hill to the next.
+9. **BeeAges**: is it good to fly through the two empty rooms?
+
 ## 🔴 FourWhales, InsectCase, FourGerms, StarAges, HorseToes, AllInFives, FourCrystals, FourHands, FourOddFish (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
