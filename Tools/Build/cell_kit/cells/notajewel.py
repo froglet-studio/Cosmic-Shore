@@ -272,7 +272,8 @@ def sweet(w):
     for k in range(M):
         th = math.pi * (k + 0.5) / M; sr = math.sin(th); n = 10 * max(1, round(2 * math.pi * R * sr / 540))
         for i in range(n):
-            a = 2 * math.pi * (i + 0.5) / n - 1.5 * th; o = x * math.cos(a) + y * math.sin(a); d = o * sr + ax * math.cos(th); red = (10 * i // n) % 2; w.plate(d * (R + (4 if red else 0)), d, np.cross(ax, o), (math.pi * R / M * 0.94, 26, 2 * math.pi * R * sr / n * 0.93), RUBY if red else GOLD)
+            a = 2 * math.pi * (i + 0.5) / n - 1.5 * th; o = x * math.cos(a) + y * math.sin(a); d = o * sr + ax * math.cos(th); red = (10 * i // n) % 2; w.plate(d * (R + 9 + (4 if red else 0)), d, np.cross(ax, o), (math.pi * R / M * 0.94, 20, 2 * math.pi * R * sr / n * 0.93), RUBY if red else GOLD)
+    w.part = "inside of the sweet"; shell(w, lambda d: W.BLUE, 27, 468.0, 56)
 
 
 def jewel(w, c, d, r, t, k):
@@ -312,7 +313,7 @@ def build(w):
         d = at((-0.40, 0.42)[k % 2], math.tau * (k + 0.25) / 28)
         if d @ Z < 0.72:
             w.sow(d * 960, -d, (W.WATER, W.LEDGE)[k % 2])
-    Q.first(w, "stripe of the sweet", "feather duster", "hat of Tam", "head of Tam", "arm of Tam", "coat of Tam", "boot of Tam", "head of Nell", "bunches of Nell", "frock of Nell", "bottle of polish", "pile of cloths", "trolley", "rope round the famous one", "post of the rope", "face of a jewel", "side of a jewel", "rock with jewels in", "floor of the jewel cave")
+    Q.first(w, "stripe of the sweet", "inside of the sweet", "feather duster", "hat of Tam", "head of Tam", "arm of Tam", "coat of Tam", "boot of Tam", "head of Nell", "bunches of Nell", "frock of Nell", "bottle of polish", "pile of cloths", "trolley", "rope round the famous one", "post of the rope", "face of a jewel", "side of a jewel", "rock with jewels in", "floor of the jewel cave")
     room.open_starts(w)
 
 
