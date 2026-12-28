@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Rats on His Belt and He Bred the Pretty Ones Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Rats on His Belt and He Bred the Pretty Ones
+  Description: It is a man in a red waistcoat and he is all over rats. Jack Black, in London. It was in about 1850, and he caught rats for the Queen, or he said that he did, and he had it written on his cart. And he had made himself a uniform, because nobody else was going to. He had white trousers, and a green coat, and a big leather belt right across him, and there were two rats on it and a crown, and he had made them himself out of his wife's saucepans. She did not know until she went to do the potatoes. And he used to stand in the street with a cage, and he put his hand in, and they ran up his arm and sat on his shoulder and washed. He had been bitten a great many times and he nearly died of it, twice, and he said that it was the best thing to have some stout. And if he caught one that was a funny colour, a white one or a spotty one, he did not kill it. He took it home. And he sold them to young ladies, to keep in a squirrel cage. All the pet rats come from him, or a good many of them do.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8df860c272bfeda544253b3aa0aad119, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6529fbb5a5366c60e445487792272d5a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 16140200
+    RestlessExitVolume: 16137000
+    FrenzyEnterVolume: 16186600
+    FrenzyExitVolume: 16177000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Wanted to Show Them That It Was Not Fair Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Wanted to Show Them That It Was Not Fair
+  Description: There was a lady, and she was a typist, and she did not think that it was fair. She thought that a few people had got all the land, and everybody else had to pay them for standing on it. And she wanted people to see. So she made a game. And you went round a board. And there were railways, and there was a poor house, and there was a gaol, and there was a corner with a park. And when you went past the start it said, labour upon mother earth produces wages. And if you landed on somebody then you had to give them your money. And in the end one person had got the lot, and everybody else was sitting there with nothing, and they were cross. And she said, there. You see? And there was another way to do it, and in that one everybody shared, and everybody won. And they played it once. And then they all said, can we do the other one. And they loved it. They loved it when somebody had not got any money. And they drew their own ones, on oil cloth, and they put in the names of their own streets, and it went all over, for thirty years. And a man had a go on one, and he had not got a job, and he coloured it in, and he said that he had thought of it. And it was in all the shops. And he was a millionaire, and that was the only thing that he ever thought of. And they gave her five hundred dollars. And she held up her board in the newspaper. And every Christmas somebody goes under the stairs and cries. And she was quite right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 725a34685878487cfb0b7e72efe3e49d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 61ea2eb05a10699907d255cd79a7599b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 20133200
+    RestlessExitVolume: 20130000
+    FrenzyEnterVolume: 20180600
+    FrenzyExitVolume: 20171000
