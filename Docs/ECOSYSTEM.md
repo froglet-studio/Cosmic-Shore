@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Do Not Wake It, It Has Had a Long Day, It Knows What You Said, It Is Everybody Looking at the View, And the Washing, It Will Not Do It While You Are Watching, It Only Wants to Sniff the Others** (2026-12-25), six cells:
+
+- **Do Not Wake It, It Has Had a Long Day**: It goes up, and it goes down. There's a caravan trying to get across on tiptoe. They've all got their bells in socks.
+- **It Knows What You Said**: It's gone right out. It's sat with its back to everybody, past the pier. They've sent the mayor out with a bunch of flowers, and all the boats are lying on their sides.
+- **It Is Everybody Looking at the View**: It sags. It's everybody leaning on it, looking at the view. There's ships sliding down to the middle, and there's a man with a prop.
+- **And the Washing**: It's got to put it all back. It's got a list. There's eleven hats and a tent, and it doesn't know whose the ladder is, and there's a woman stood there with her arms folded.
+- **It Will Not Do It While You Are Watching**: You've to turn round. It's behind the shed. It's done a lovely one, just then, you missed it. There's a whole field of people with their backs to it.
+- **It Only Wants to Sniff the Others**: It's on a long lead. There's a man at the other end on a stool. It goes round and round the peg, and it's got a palm tree and a tail, sort of.
+
 **It Holds On to the Side, Please Use the Other Horizon, Put It Back On, You Will Catch Your Death, It Does Not Know It Is Doing It, Does This One Make Me Look Like a Dog, Who Left That There** (2026-12-25), six cells:
 
 - **It Holds On to the Side**: It's a waterfall. It's frightened of heights. It goes down backwards, a step at a time, with its eyes shut, and there's canoes stuck behind it all the way to the lake.

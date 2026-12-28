@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Do Not Wake It, It Has Had a Long Day, It Knows What You Said, It Is Everybody Looking at the View, And the Washing, It Will Not Do It While You Are Watching, It Only Wants to Sniff the Others (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Wake It, It Has Had a Long Day, It Knows What You Said, It Is Everybody Looking at the View, And the Washing, It Will Not Do It While You Are Watching, It Only Wants to Sniff the Others". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Wake It, It Has Had a Long Day**: Over the chest with the caravan, and round the snore, quietly
+2. **It Knows What You Said**: Along the pier, past the mayor, and round to see its face
+3. **It Is Everybody Looking at the View**: Down the slope with the ships, and up the other side
+4. **And the Washing**: Along every arm of the wind, and don't drop the ladder
+5. **It Will Not Do It While You Are Watching**: Behind the shed, between the forks, while they're not looking
+6. **It Only Wants to Sniff the Others**: Follow the rope round from the peg, and in under the palm
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Holds On to the Side, Please Use the Other Horizon, Put It Back On, You Will Catch Your Death, It Does Not Know It Is Doing It, Does This One Make Me Look Like a Dog, Who Left That There (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Holds On to the Side, Please Use the Other Horizon, Put It Back On, You Will Catch Your Death, It Does Not Know It Is Doing It, Does This One Make Me Look Like a Dog, Who Left That There". Never run in Unity. Toy Box, Cell Selector.
