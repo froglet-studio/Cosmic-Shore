@@ -5562,6 +5562,20 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 HouseOrNone, CrabOrLobster, EarsAndTail, ManeOrStripes, HornOrMouth, FarEnds, TwoToes, FingersOrPoints, QuillsOrNeedles (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HouseOrNone**: does the lower one read as a slug, or as a caterpillar?
+2. **CrabOrLobster**: do the crab's and the lobster's legs tangle where they meet?
+3. **EarsAndTail**: does the upper one read as a horse, or as a mule?
+4. **ManeOrStripes**: are the gaps in the right face stripes, or missing prisms?
+5. **HornOrMouth**: the hippopotamus's face, and does the broken ground in front of it read as water?
+6. **FarEnds**: are there fish hanging from the puffin's bill?
+7. **TwoToes**: do the two heads stand clear of each other?
+8. **FingersOrPoints**: fly under it: hawk and falcon, or two of the same?
+9. **QuillsOrNeedles**: the hedgehog's face; it is the weakest part.
+
 ## 🔴 HumpOrTwo, BeeOrWasp, TwoElephants, FishOrNot, ShellOrShell, HareOrRabbit, DragonOrDamsel, EightOrTen, HundredOrThousand, OneLeafOrTwo, EarsOrNone, TailOrNone (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
