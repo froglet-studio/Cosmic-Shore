@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was No Wind That Day and It Leaned All the Same Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was No Wind That Day and It Leaned All the Same
+  Description: You see it from the bus. It is all on its own on the top, and it goes off sideways, like it is running for something. And there is not a leaf on the one side. And it had been the wind, it had been at it for ninety years, it came in off the sea and it never knocked. And the tree had said to it once, do you mind. And it had said, what. And it could not hear, it is wind. And so the tree had leaned. And there was a sheep that stood behind it. That was her place. And she was dry there. And there were other sheep who had said things about her wool. And there was a day and it was in the May, and the wind did not come. It had got something on. And it was so quiet. And you could hear a bee. And the tree had stood there, all of it over to one side, and it had looked very silly. And somebody on the bus had laughed. And the sheep had said, you could get up, he is not here. And the tree had had a think. And it had had a bit of a go, there was a creak. And it had said, no. It had said, if I got up then where would you stand. And she had gone on eating. But she had moved up a bit, she had put her side against it. Fly in with the wind, along the top, out at the ends, round the core, and lean.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e14a0931a4ded76b4926811d92e7d636, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 79331c3c352ba3a677fa39e7fdc6f4f8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bbe1db30c2cc7f056319b991b7855246, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 32916200
+    RestlessExitVolume: 32913000
+    FrenzyEnterVolume: 32964600
+    FrenzyExitVolume: 32955000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came Out of the Box in One Second in 1987 Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came Out of the Box in One Second in 1987
+  Description: You get it at Christmas. It is a cube, and it is twenty seven little cubes, and they are on elastic. And your uncle says, now do not pull that. And there was an otter and he had pulled that. And it had gone, clack, clack, clack, clack, and it was all down the settee. And he had said, I will just put it back. And that was the Boxing Day. And there was tea and he had it on his lap. And there was a wedding and he had it in his pocket. And he had got it to twenty five, he was always getting it to twenty five. And there were two left over and they stuck out like feet. And he had got old, he had got white round the mouth. And there was a granddaughter and she was two. And she had come up and she had got jam on. And she had got hold of the end of it. And he had said, now do not pull that. And she had looked at him. And it had gone, clack, clack, clack. And it was a cube. And nobody had breathed. And it had sat there on the settee and it was perfect, there was jam on it. And he had looked at it, and he had thought about 1987. And he had said, do you know, I do not know what I am going to do now. And she had pulled it. Fly in along the row, turn at the corner, turn at the next one, round the core, and leave two out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a1067bb884b5b2296f180d1a3520f17c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 832d17338355524f0db2e72632a400d2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 36049200
+    RestlessExitVolume: 36046000
+    FrenzyEnterVolume: 36097600
+    FrenzyExitVolume: 36088000

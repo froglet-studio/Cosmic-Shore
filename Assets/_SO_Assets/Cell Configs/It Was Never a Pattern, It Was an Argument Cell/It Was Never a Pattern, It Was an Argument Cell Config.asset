@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Never a Pattern, It Was an Argument Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Never a Pattern, It Was an Argument
+  Description: People pay for it. They have it on a table, they say, ooh, look at the lines. And it is black lines and they go all over like a map of somewhere with a lot of little kings. And that is just what it is. There is one of them lives here, and he is a sort of a mould. And there is another one there. And they had both got in when the tree came down. And they had met. And one had said, that is mine up to there. And he had drawn a line. And the other one had said, up to where. And that is all it is, there are nine of them in that log and they had none of them ever been in for a cup of tea. And they had sent for a badger. And he had got a tape and a hat. And he had walked it, he had walked all the lines, it took him till the spring. And he had come back and they were all there with their arms folded. And he had said, well, it is all rotten. He had said, the lot. He had said, it will not see out the year. And there had been a silence. And one of them had said, what, his as well. And somebody had laughed. And there is a bit in the middle now that is not anybody at all. They have got a bench on it. Fly in over a line, across a kingdom, over the next, round the core, and sit on the bench.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d348a2574bfd3b7cc0908346a6607b41, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0f74178f55bc36f6193a9389176dfbfc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 20258200
+    RestlessExitVolume: 20255000
+    FrenzyEnterVolume: 20308600
+    FrenzyExitVolume: 20299000

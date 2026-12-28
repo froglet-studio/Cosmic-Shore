@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Had All Agreed That Nobody Was to Ring It to He Had Only Come Up to Say That There Was One Missing (2026-12-27, `claude/forest-cells-215`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{bellflowerwood,treetopperwood,taguawood,kazoowood,lanternflywood,jewelbeetlewood,windswepttreewood,swanboatwood,spaltedwood,fairylightswood,snakecubewood,clinkerboatwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Had All Agreed That Nobody Was to Ring It: in under the edge, up inside of it, round the core, and lean.
+- [ ] It Has Been in a Box Since the Sixth and It Has Been Fine: in along a point, across the middle, round the core, and out along the next, and go up crooked.
+- [ ] An Elephant Had Written to Say Thank You and Sent a Bun: in through a button hole, round the rim, across to the next one, round the core, and do yourself up.
+- [ ] He Had Been Asked to Leave by Eleven Orchestras: in at the flat end, along the tube, past the skin, round the core, and hum.
+- [ ] It Said Lantern on the Tin and He Had Come Without a Torch: in along the nose, over the wing, past a spot, round the core, and mind your eyes.
+- [ ] He Had Told Everybody That He Was Going Straight: in under a wing case, over the back, round the core, and go out slow, by the window.
+- [ ] There Was No Wind That Day and It Leaned All the Same: in with the wind, along the top, out at the ends, round the core, and lean.
+- [ ] She Had Never Heard One of Her Own Kind Squeak Like That: in at the tail, over the seats, up the neck, round the core, and squeak.
+- [ ] It Was Never a Pattern, It Was an Argument: in over a line, across a kingdom, over the next, round the core, and sit on the bench.
+- [ ] If One of Them Goes Then They All Go, That Is the Rule: in along the wire, under the knot, past a red one, round the core, and give it a quarter turn.
+- [ ] It Came Out of the Box in One Second in 1987: in along the row, turn at the corner, turn at the next one, round the core, and leave two out.
+- [ ] He Had Only Come Up to Say That There Was One Missing: in under the keel, along a plank, up past the bows, round the core, and give it a tap.
+
 ## 🔴 Twelve forests, They Had Shared a Room All Summer and Never Turned Round to He Could Do an Eagle and He Could Do Your Mother (2026-12-27, `claude/forest-cells-214`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{beechmastwood,buroakwood,pinenutwood,templeblockwood,porchswingwood,hoarfrostwood,engravingwood,dogsledwood,treeoflifewood,komorebiwood,cockoftherockwood,drongowood}.py`.

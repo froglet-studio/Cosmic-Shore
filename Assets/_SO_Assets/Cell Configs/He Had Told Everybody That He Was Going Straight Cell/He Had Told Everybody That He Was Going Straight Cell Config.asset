@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Told Everybody That He Was Going Straight Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Told Everybody That He Was Going Straight
+  Description: He had got a shop now. There was a bell on the door, there was a little cushion. He had been a very bad magpie, he had done eleven years and there was a cathedral that still would not have him in. And that was all over. And there was a beetle and it had come in, and it had wanted a new strap on its watch. And it had walked up the counter in the sun. And it was green, and then it had turned round and it was gold, and there was a copper stripe up the side of it, and it went purple when it breathed. And he had held on to the drawer. And his wing had gone out. It had just gone out by itself, it had done that before. And he had looked at it, he had said, no. And he had got his glass, and he had put it in his eye, and he had said, may I. And there were four thousand little dents in it and every one of them had got the whole of the sky in. And he had cried a bit, down the glass. And he had done the strap. And the beetle had said, what do I owe you. And he had said, go out by the window, would you, go slow. And it had. It had opened its back up. And he had not seen that there was a red bit. Fly in under a wing case, over the back, round the core, and go out slow, by the window.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bac50af325e812fa1a92cecd6636db88, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: adbc116468ed06965de5a1c53cb4d3ac, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 24105200
+    RestlessExitVolume: 24102000
+    FrenzyEnterVolume: 24151600
+    FrenzyExitVolume: 24142000

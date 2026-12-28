@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Only Come Up to Say That There Was One Missing Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Only Come Up to Say That There Was One Missing
+  Description: You put one on, and the next one laps over it, and you go tap, tap, all the way along. And there are eleven hundred of them in a boat like that, they are copper. And there was an old man and he had built it in his shed. And he had taken the end off the shed. And he had rowed out, and it was very still. And he had counted them all in. And there was a tap. It was underneath. And he had stopped rowing. And there was another one, it was a bit further along. And there was a face come up and it was a seal. And it had got a hammer. And it had said, four hundred and six. And the old man had said, what about it. And it had said, it is not there. And the old man had gone very white, and he had looked and there was a bit of wet on the board. And the seal had said, hang on. And it had gone down. And there was a tap, tap. And it was dry. And he had said, where did you learn that. And it had said that its mother was from round here, she had been married to a man for seven years, she had left him in the finish. And she had been able to do a lovely lap joint. And he had rowed home. And he had left the end off the shed. Fly in under the keel, along a plank, up past the bows, round the core, and give it a tap.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a1f171b476e6aea6d79348fa9cb4534f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 500957b574b0cfe05f6264c702525720, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 37971200
+    RestlessExitVolume: 37968000
+    FrenzyEnterVolume: 38019600
+    FrenzyExitVolume: 38010000

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Had Never Heard One of Her Own Kind Squeak Like That Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 6f1ff41ac376ac19b19e03896052dc91, type: 2}
+  - {fileID: 11400000, guid: 4f43e7279745d907611615bc96817b47, type: 2}
+  - {fileID: 11400000, guid: 6469daaaa1ebc3c575504618c8775c50, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 5167fbbaa04b0ad79efde677288e5b0f, type: 2}
+  - {fileID: 11400000, guid: 94b98dc9cc87fd883b1807a810d1aa5c, type: 2}
+  - {fileID: 11400000, guid: ff802be94e3844cd60aa6173bfae60a8, type: 2}
+  - {fileID: 11400000, guid: 3a18d612da82c40261ae309c69bc50dc, type: 2}
+  - {fileID: 11400000, guid: 2b3940bbf102ef83f6668eccf5009bf0, type: 2}
+  - {fileID: 11400000, guid: fa65d7a2518859b1f5d4c687a1ca7012, type: 2}

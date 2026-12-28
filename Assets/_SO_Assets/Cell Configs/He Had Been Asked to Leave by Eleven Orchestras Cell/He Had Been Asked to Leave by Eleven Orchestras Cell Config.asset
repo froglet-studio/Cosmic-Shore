@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Been Asked to Leave by Eleven Orchestras Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Been Asked to Leave by Eleven Orchestras
+  Description: He could not play anything else. He had tried. He had tried the cello and it had gone through the floor. And you only have to hum. That is what they do not like, there was a man on the violin and he had been doing it since he was three, eleven hours a day, and he had got a neck like a tree. And there was this goose, and he had come in with a stick with a hole in it. And he had sat down. And he had nodded at the conductor. And it was a very quiet bit, it was the bit where she dies. And it had gone, vvvvv. And they had stopped. And he had been asked. He was always very polite, he had always wiped the seat. And that was eleven. And there was a night and there was snow, and the bus had not come, and there was nobody there but him and the caretaker and her lad. And her lad did not speak. He was nine, he had never. And the goose had thought, well, I am here now. And he had stood up, and he had done the bit where she dies. And it was awful. And there was a noise from row F. And it was a small one. And it went, vvvvv. And the caretaker had put her mop down. And they had done the whole of it, the two of them, all four acts. And he has not been asked to leave there. Fly in at the flat end, along the tube, past the skin, round the core, and hum.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a77bf0b13818aeb3079657d9eb2b0bc8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7fed3f3017ec3ff8ab5938e17a1c93a6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 55844200
+    RestlessExitVolume: 55841000
+    FrenzyEnterVolume: 55894600
+    FrenzyExitVolume: 55885000

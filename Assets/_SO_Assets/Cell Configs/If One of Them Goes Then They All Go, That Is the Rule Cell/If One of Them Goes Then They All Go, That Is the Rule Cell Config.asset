@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If One of Them Goes Then They All Go, That Is the Rule Cell Config
+  m_EditorClassIdentifier:
+  CellName: If One of Them Goes Then They All Go, That Is the Rule
+  Description: There were forty of them on a wire. And if one went then they all went, they had shaken hands on it. That was in 1961. And there was one and it was a red one, it was the thirty first. And it had not been well. It had not said. And they had been got out, and they were in a knot, they are always in a knot, nobody does it, it just comes. And there was a hedgehog who had got the job. And he had got it off his nose. And he had plugged it in and it was dark. And he had said, right, own up. And there was not one of them spoke. There was a green one and she knew, she was next door. And she had said, it was me. And the blue one had said, no, it was me. And it went all the way down. And there were thirty nine of them had said it. And there was a very small voice. And it had said, it is only a bit loose. And the hedgehog had gone along to it, and it was a job because he picked up the rest as he went. And he had turned it. He had only turned it a quarter. And he was lit up from end to end, there was a yellow one on his bottom. And he had stood there. And his little girl had come down, and she had said, oh, Dad. And they have left him like it. Fly in along the wire, under the knot, past a red one, round the core, and give it a quarter turn.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b194a0518ba7bdd24d84b62598467b5b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6516107eb3d782b16a7057874649a9f6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 12500
+    FrenzyExit: 11900
+    RestlessEnterVolume: 22037200
+    RestlessExitVolume: 22034000
+    FrenzyEnterVolume: 22084600
+    FrenzyExitVolume: 22075000
