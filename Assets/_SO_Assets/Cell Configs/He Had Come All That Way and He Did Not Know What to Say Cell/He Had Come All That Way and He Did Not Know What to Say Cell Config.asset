@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Come All That Way and He Did Not Know What to Say Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Come All That Way and He Did Not Know What to Say
+  Description: It is a man and he has got a clean hat on, he has just changed. And there is another man, and he has got a grey beard and some red sleeves. And nobody had heard from him for years, they thought that he was dead. And a newspaper had said go and find him. And it took eight months, and there were nearly two hundred people carrying things, and there was a bath, and there was some champagne. And he had thought about it all the way, what he was going to say. And he wanted to run up and give him a hug. And there were a lot of people looking. So he took his hat off and he said, Doctor Livingstone, I presume. And he had only got the one other person that it could have been. And he said yes. And then they opened the champagne.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 054e97cbf5d677d31bd395f93b3ae639, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 28e8b2b63a0a56ba93ccc78d2da69a6f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 55801e5d50dfd875d9a0267f42216dbf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 23975200
+    RestlessExitVolume: 23972000
+    FrenzyEnterVolume: 24022600
+    FrenzyExitVolume: 24013000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Meant to Go in a Straight Line Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Meant to Go in a Straight Line
+  Description: They wanted something that would run up a beach and knock a hole in a wall. And there were some men, and they had an office, and nobody was to know about it. And they made two wheels, and they were as high as a house, and there was a drum in the middle, and that was where it was going to be. And they put rockets all round the edges. And they took it to the seaside, in the middle of the night, so that it would be a secret. And in the morning there were all the people on the beach, with buckets. And they lit it. And it went down the ramp, and it was lovely. And then some of the rockets came off. And it went round in a big circle and it fell over in the sea. So they put on some more rockets. And they had a string on it, so that they could steer. And the generals came, and there was a man with a camera. And it came out of the water and it went up the sand, and it was going a hundred miles an hour, and all the rockets were going past people's ears. And it leaned a bit. And then it looked at the generals. And they ran. And there was a dog called Ammonia, and it ran after it, and it was the only one that did. And it went past, and it fell over on its side, and it all went off. And somebody said, well, I do not think that we will.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4faebd08cd7df99b4e40a175f3c3d5b7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9e8196e85e85f78ee3f9d6bfecca5163, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ed22259b7b25f90cd5132dadff0b48a2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 29979200
+    RestlessExitVolume: 29976000
+    FrenzyEnterVolume: 30025600
+    FrenzyExitVolume: 30016000

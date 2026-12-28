@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Neighbours Heard Scraping Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Neighbours Heard Scraping
+  Description: The core is the glitter ball. She said it once, over the washing up. She said, I should like to have gone dancing. And he did not say anything, he was drying a jug. He went down the garden with a bucket and a big spoon. That was in 1961. He told her that it was a pond. Next door heard scraping, they thought that it was badgers. It has got nine pillars, and he left those, and he polished them. It has got a balcony. He did the floor in bits of slate from forty different skips, and he did the ball out of her old mirror and he said that it had broken. It took him twenty three years. And one Friday he said, get your coat, it is only down the garden. And he had a clean shirt on. He put a record on, and it goes round and round in there and comes back softer. He cannot dance. He had not thought of that. She has got her shoes off, and she is showing him, and it does not matter a bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f68936472a4237788f32fd03da4c35e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c483856e4415c5d991e2a636ab45e823, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1368e6d8e8a21e72717ee254b344153a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4a7906a48962a1a282963853252c3a47, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 201634200
+    RestlessExitVolume: 201631000
+    FrenzyEnterVolume: 201696600
+    FrenzyExitVolume: 201687000

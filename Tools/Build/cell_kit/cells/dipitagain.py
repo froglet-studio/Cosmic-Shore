@@ -206,7 +206,7 @@ SHOTS = {
     "along": eye([-860, 120, -620], [300, 260, 200], 100),
     "hive": eye([360, -260, 1060], [-40, -380, 600], 96),
 }
-PARTS = {"nucleus": "Lamp", "membrane": "Bakehouse", "cytoplasm": ("Bee", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Handsfull", "membrane": "Bakehouse", "cytoplasm": ("Bee", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

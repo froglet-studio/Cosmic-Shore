@@ -71,3 +71,20 @@ rich with it in one day. What worked:
 - **A road or a river in a team's colour wants nothing under it.** Leave the ground out along its line, or the overlap takes half of its plates and it reads as crumbs.
 - **Cut the world in two colours along the line that is flown.** Purple country to the left, teal to the right and an orange road between them reads from outside and from the cockpit,
   where the same three teams scattered evenly are confetti.
+- **Flat water hides whatever is in it.** Level with the core it is a line in the first view (`heonlywantedtogiveitacuddle`, the moon in a river).
+  Let the half nearest the camera slope down by 0.4 and stop the rings at 900: it still reads as level, and you see the surface, the moon in it and the hands that reach for it.
+- **Put the pilot inside the subject, and the core at its heart.** An onion, a telescope, a pie, a quilt, a loaf: the subject is a wall at 850 to 1,050 u that goes
+  right round, and the street stands on the core. Bare views fell to 5 to 14 in 100 with nothing scattered in the air (a subject on top of the core left 28 to 62).
+  Twenty-four were made in a day (`onionskies`, `raincathedral`, `piedish`, `daybasket`). Leave one real way out (the slits of a pie, the crack of an egg): it gives the eye a direction.
+- **Such a wall wears team colours, in large fields.** An egg and a flour sack in pale blue were grey rooms; the same walls in broad bands or ticking stripes read at once.
+  Keep one field of it for the story (the hot end of the pipes, the clean half of the moon).
+- **`air.py` fills what is still bare**: `air.fill(w, "thing", "way", hues, SHOTS, SEED)`, last in `build`, after the core. Choose the thing from the story, never the same pair for two cells.
+- **Never fill the ground of every cell from one helper with fixed places.** Two hundred cells had the same hundred houses and trees, so the first picture of
+  each was the same picture, with a roof across the view. Give each cell two kinds of thing from its own story (a teapot and a bucket in the porridge, ladders
+  behind the curtain), turn the pattern by the cell's own key, and skip any place nearer than 165 u to a camera in SHOTS, or 300 u in front of it.
+  `insideatickle`, `pillowvalley` and `linounrolled` are the models.
+- **One plain great object against a dark sky is as strong as an inside.** `thinendofthewedge` (one spiral of courses), `eathishat` (a hat on a plate) and
+  `roundthebend` (one road) read at once from every side. Leave the rest of the room dark.
+- **Never start a cell from the last one without changing its ground and its cast.** On 2026-12-28, 414 waiting cells stood on one ground, with one kind of tree, one kind of house and the same seven plants and animals, and 1,442 merged cells held those seven too. Each had its own subject and passed every check. Give a new cell a `terrain.Ground` (eighteen grounds, eighteen things, ten homes) that fits its story, run `casting.py --write <key>` for its plants and creatures, and look at the first picture of the last thirty cells side by side before making more.
+- **One colour to each KIND of small thing, all over the cell.** Trees that took the three teams in turn, beside houses that did the same, were confetti from afar in the game's own pictures. `terrain.Ground` gives all of a cell's things one team and all of its homes another.
+- **Change the shape of the world, and not only what stands on it.** The strongest first pictures come from a second great surface: a country hung upside down over the first with its houses pointing down (`countryupstairs`), a round table over the core with the land laid flat on it and a stair up each leg (`landontable`), a wall of pleats drawn back from a gap (`mountainscurtain`). Ask of every new cell, what is it that is not a hill with somebody on it?

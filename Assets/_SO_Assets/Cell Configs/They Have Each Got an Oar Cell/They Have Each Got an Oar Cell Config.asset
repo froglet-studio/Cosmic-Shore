@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Each Got an Oar Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Each Got an Oar
+  Description: The core is the middle of the lake. It did not use to stick up. They took a boat out on the Monday, number eleven, for the half hour. He sat down facing that way, and she sat down facing this way, and they each took an oar, and neither of them said anything. They are both very good at it. That is the trouble. It went round, and then it went round a bit quicker, and by tea time the ducks had stopped swimming, they did not need to. It has got the other boats now. It has got the end of the pier, and the ice cream hut, and the man with the hook who shouts, come in number eleven. It has wound the water up so tight that it has gone into a ball. She says that he is not pulling. He says that it was her that wanted to come. They have paid up to half past three.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d7beaa256d1b6f01bda6779e25c5d901, type: 3}
+  Sky: {fileID: 2100000, guid: 9f961114f734a94b134f5561c2270b58, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 531ed964a4ecbc521aab691abb8b30c2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9a11730ba2c7ee4d083c43bc378b2596, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 22700
+    FrenzyExit: 22100
+    RestlessEnterVolume: 310197200
+    RestlessExitVolume: 310194000
+    FrenzyEnterVolume: 310257600
+    FrenzyExitVolume: 310248000

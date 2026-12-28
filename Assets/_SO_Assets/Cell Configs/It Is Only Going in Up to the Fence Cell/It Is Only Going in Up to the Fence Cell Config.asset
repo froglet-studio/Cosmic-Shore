@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only Going in Up to the Fence Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only Going in Up to the Fence
+  Description: It has tested it with one foot. It's put the lake on, and it's gone all steamy. The sheep are going to have to go round the back, and it's got a duck.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 971451273be4123a1e423334575c9af4, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6cfe55ad8b56fd0774818a3504fe7178, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e7fa6b1742263ee8b474fd3469c7d58e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 48017200
+    RestlessExitVolume: 48014000
+    FrenzyEnterVolume: 48070600
+    FrenzyExitVolume: 48061000

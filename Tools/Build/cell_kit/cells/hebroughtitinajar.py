@@ -238,7 +238,7 @@ SHOTS = {
     "ships": eye([-1090, 380, -480], [-200, 100, -100], 92),
     "ear": eye([700, 480, -900], [60, 60, -100], 86),
 }
-PARTS = {"nucleus": "Nautilus", "membrane": "Buoys", "cytoplasm": ("Bubbles", "even"), "sky": "Galleries"}
+PARTS = {"nucleus": "Piggybank", "membrane": "Buoys", "cytoplasm": ("Bubbles", "even"), "sky": "Galleries"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

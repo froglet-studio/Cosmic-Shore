@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are All Very Nice about It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are All Very Nice about It
+  Description: The core is Raymond. He has not got a hole in him. There are eleven of them in here, and they lie in a row in the dark, and they have all got one, and you can see right along through all of them to the little bit of light at the end. And you get to him. They are very nice about it. They say, you would never know. They say to each other, somebody is cooking down there, there is a lady in a green hat, and one of them will always say, shall I tell you what it looks like, Raymond? He says that he can hear it very well. And every Sunday there is a thumb. It is when he gets to the bit about the Corinthians. It goes very quiet and you hear the foil, and then you move up one. And last Sunday it was the boy who had the thumb. And he got Raymond. He was going to put him in, and he stopped. He turned him over. He gave his grandad a nudge, and his grandad got his other glasses out. And his grandad said, sixty years I have been eating these. He did not whisper it. He is on the window sill now, he has got a conker on one side of him and a bit of blue glass. There is a road, and there is a dog who goes past, and there is the sea. He tells them all about it at night. It is only that they are not there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c7ce786a24404022262f7d2b15cac1e, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 742405d4fdb2a30b35d05b8e97c07825, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f4b304a0a7131f759b698b95d5f88c02, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 190618200
+    RestlessExitVolume: 190615000
+    FrenzyEnterVolume: 190672600
+    FrenzyExitVolume: 190663000

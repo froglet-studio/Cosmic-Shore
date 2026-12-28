@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Thought That People Would Like It on the Wall Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Thought That People Would Like It on the Wall
+  Description: There were two men in a garage in New Jersey. And they had thought of some wallpaper. And it was going to be modern, and you could wipe it, and it was plastic. And they got two shower curtains, and they stuck them together, with a hot roller. And it had gone wrong. It had got air in it, in little lumps, in rows. And they looked at it. And one of them said, it is sort of three dimensions. And they put it up in the hall. And nobody liked it. People leaned on it. And you could hear them, all along the wall, on the way to the lavatory. So then they said that it was for greenhouses, to keep the tomatoes warm. And nobody wanted it for that. And it was three years, and they had got a machine as big as a bus, and it only made this, and there was a mile of it, out in the yard. And there was a company, and they were sending out a computer, and it was as big as four fridges, and it was all glass inside, and they had been packing it in newspaper. And somebody said, what about those two with the wallpaper. And it came, and they undid it, and there was not a crack in it. And they were rich. And that was not the thing, though. The thing was that there was a boy, and he had got the piece that was left over. And he was only holding it. And he pressed one. And he looked up. And he did another one. And his mother said, do not do them all at once. And he had already twisted it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8eb50ecacd3aa2fd18c6b3060e121498, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 197c1944b49534823e94763719ce9f21, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 50349200
+    RestlessExitVolume: 50346000
+    FrenzyEnterVolume: 50396600
+    FrenzyExitVolume: 50387000

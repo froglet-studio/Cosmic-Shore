@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did It All About One Candle and It Was Christmas Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did It All About One Candle and It Was Christmas
+  Description: It is a candle and there are a lot of children looking at it. And he had been very poor, he had had a loaf of bread and it had to do him for a week. And he had mended books, and he read them while he did it. And then he was the cleverest one there was, and he did a talk for the children every Christmas. And one year he did it all about a candle. And he said that there was not a better door to go in by. And why does it go up, and where does the wax go, and he lit the smoke, and it jumped back on. And he put a jar over it, and there was water, and it had come out of the fire. And at the end he said that he hoped that they would all be like a candle, and shine for the ones next to you. And they still do them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a5199ba62867780930d64701793b17d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 71f36f7e572989f0c4e78fa3292e4eda, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 84984200
+    RestlessExitVolume: 84981000
+    FrenzyEnterVolume: 85030600
+    FrenzyExitVolume: 85021000

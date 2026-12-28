@@ -16,7 +16,7 @@ KEY = "cassowary"
 SEED = 661
 NAME = "Mind Your Father"
 DESCRIPTION = "A cassowary is standing over the core as if it had just hatched, and his four striped chicks are all going different ways. Fly in under his feathers, up the bare neck to the helmet, and back down to the claw that nobody argues with. Count the chicks. He is."
-PARTS = {"nucleus": "Eggtooth", "membrane": "Canopy", "cytoplasm": ("Hatchery", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Everybodyacross", "membrane": "Oldshoe", "cytoplasm": ("Hatchery", "even"), "sky": "Twentytofive"}
 ORIGIN = {
     "maker": "a living cassowary, left in charge",
     "today": "a creature's young look after themselves",

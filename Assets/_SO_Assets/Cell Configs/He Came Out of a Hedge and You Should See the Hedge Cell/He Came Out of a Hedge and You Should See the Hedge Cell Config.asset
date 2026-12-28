@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Came Out of a Hedge and You Should See the Hedge Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Came Out of a Hedge and You Should See the Hedge
+  Description: He used to be very smart. He had a red front with a crease in it. He was on the cards, he was on every card, he stood on a spade. And there was a hedge. It was not a big hedge. And somebody had said something, and he had said something back, and he went into it at one end on a Tuesday. And there was a lot of noise. There was a hat came out. And on the Thursday he came out of the other end, and he was in ribbons. He was in four strips on every side. And he sat down in the wet field. And there was a flower. It was pink, and it was in ribbons. It was in four strips on every side. And he looked at it. And it looked at him. And he said, hedge. And it said, hedge. And they have not needed to say anything else, they get on very well. And the hedge was taken away in a van. Fly through between the strips, there are twenty, and not one of them is straight.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4f2fd317f292ed5439348f356f39ad2a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 847e225acfdefb5902feda3961f1c38d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 14876200
+    RestlessExitVolume: 14873000
+    FrenzyEnterVolume: 14923600
+    FrenzyExitVolume: 14914000

@@ -450,7 +450,7 @@ SHOTS = {
     "dusty": look(around(672, 0.62, 3.3), around(520, 0.2, 2.5), 104, UP),
     "far": look(F * 860 + S * 700 + UP * 260, UP * 40, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Drop", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Peel", "membrane": "Witchhouse", "cytoplasm": ("Drop", "streams"), "sky": "Moonwalkers"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

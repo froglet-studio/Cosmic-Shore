@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was No Stamp on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was No Stamp on It
+  Description: There's a postman in Devon, and he's come to this house, and he's lifted the flap. And something's lifted it back. He's put his hand in, as you do, with a gas bill. And it was cool, he said, and it was going somewhere. And he's looked through. And there was a snake in there, it was four foot, it was all in the letterbox like it was a sleeping bag. It'd got out of next door's. It'd been missing since the August. And it'd found the one place in the street that was the right size. And he's knocked. And she's come to the door, and she's said, is it a parcel? And he said, not as such. He's still got the round. He opens them with a stick now. He puts it in, and he waits, and he says, morning. Just to be on the safe side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18cc1c4a367ec22f20de7b658d77233d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f9a022cefd4184b2ac7ecfb6bdae34e6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 1513c825549d8bc753e308ed288c16fd, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 66a45f241f1f48af39e466f6f3ed6b20, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7cf3ee6662a50ef4bbdb5bfff4b48fb1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 69166200
+    RestlessExitVolume: 69163000
+    FrenzyEnterVolume: 69214600
+    FrenzyExitVolume: 69205000

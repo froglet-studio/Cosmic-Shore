@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Breathe on That One Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Breathe on That One
+  Description: A man had thirteen children, and he had run out of people to be the godfather. So he went and he stood on the road. And somebody came along who was very thin, and he said, I will do it, I treat everybody the same. And when the boy was big he gave him a present, and it was a job. He said, you can be a doctor. If you can see me stood at their head, you can give them this, and they will be better. And if I am at the feet then they are mine, and do not try anything. And it went well and he got rich. And then it was a princess, and he was stood at the feet. And the doctor thought, he is my godfather, he will only be a bit cross. And he turned the bed round. And there was a hand on his arm and it was ever so cold. And he took him down under the ground, and there were thousands of them, and they were all lit, and some of them were tall and some were nearly gone. And every time that one went out another one came on. And he said, are they people. And he said, yes. And he said, show me mine, I bet it is a big one. And it was a little bit of wax in a puddle. And he said, put me a new one on, go on, please. And his godfather got a big new one down, and he reached over. And he was a bit clumsy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0d11f788e6b53222e178895f2d329164, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7cb950d3d842a86a876b7f89355e6f85, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cccdd3d0ec765a5055f07b2d0cf39717, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 196cf373447946b7ea6e9771d02589d9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 519398a293e2c707d67ee4cdd7a6a98b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 112425200
+    RestlessExitVolume: 112422000
+    FrenzyEnterVolume: 112471600
+    FrenzyExitVolume: 112462000

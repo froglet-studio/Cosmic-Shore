@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Oh, Look, a Castle Cell Config
+  m_EditorClassIdentifier:
+  CellName: Oh, Look, a Castle
+  Description: The core is Clive. He was won at a fair. He was two inches long and he was in a bag, and he was five goes for a pound. And there was not room for a bowl, not with the twins. So Dominic took him up to the cave, on the bus, on his knee, and he let him go in the lake. He was eight. He said, I will come back. And you know what they say about a gold fish. They say that it will only get as big as what you put it in. Well, it is two miles. And Dominic has got a boy of his own now, and he told him about it in the car, and he said, he will not be there. They do not live that long. And they stood on the edge with a torch. It was all black. And it went gold. It went gold from one side to the other, and it came up, and it looked at him, and it was as big as a church. He said, hello, Clive. He did not know what to say. He had brought him a castle. It is a small one, it is plastic, it is what you have in a bowl. He had felt a bit silly about it. He put it in anyway, over by the wall. And Clive went off to have a look at it. He went all round it. He was ever so pleased. And he went down to the far end, that is two miles, and he turned round and he came back. And he stopped. You could see his face. He had never seen such a thing in his life. It was a castle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 22e95c35693eef9e187380e98309f806, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d38fd06e26ad402ac15d851252826b51, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 130280200
+    RestlessExitVolume: 130277000
+    FrenzyEnterVolume: 130334600
+    FrenzyExitVolume: 130325000

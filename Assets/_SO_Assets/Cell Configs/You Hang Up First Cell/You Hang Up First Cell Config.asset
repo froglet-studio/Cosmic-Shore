@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Hang Up First Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Hang Up First
+  Description: One is in Peru. They found the number on a bridge. It is all about the weather and what fell in. The cord goes over nine hills and a cow has got it round one leg. She has kept him on so long that there is a flood. They have both got a delta on the way, and he would like it to be a surprise. A town at one end has had no water since dinner. Go on then. No, you. The receiver is lying off on the bank with a small sea coming out of it. Fly along the cord over the hills, round where the cow is, in at one ear of it, and out down the wet end.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bdb05c34137a8b8eb1f2dad75a3db7ab, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 20f6c480d657590ecd9089ca3745c62d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5b0370c962a5fdb98aa0da27e09fe4fa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12700
+    RestlessExit: 12500
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 69653200
+    RestlessExitVolume: 69650000
+    FrenzyEnterVolume: 69700600
+    FrenzyExitVolume: 69691000

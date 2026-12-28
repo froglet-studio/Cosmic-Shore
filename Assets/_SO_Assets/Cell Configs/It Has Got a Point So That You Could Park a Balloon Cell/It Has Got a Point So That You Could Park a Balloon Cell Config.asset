@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got a Point So That You Could Park a Balloon Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got a Point So That You Could Park a Balloon
+  Description: It is the top of a very high building and it has got a point, and that is for tying up a balloon. And they were having a race to be the highest, and somebody said, let us put a hat on it. And he said that the big balloons could come from Germany and tie their noses to it. And the people would come down a plank, and it would be a hundred and three floors up. And there would be a desk with somebody who looked in their bags. And in seven minutes they would be in the street. And it was so windy that nobody could do it. And one little one tied itself on for three minutes with a rope and the man had to cut it. And another one had to let its water out and it went on some people. And they never did it again. And it is still there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ebf0f2d461281e219502b3c9d05befdf, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6953d96335c0f6145bf514b4876d1080, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8492d1bfd24dec81972f3037ea320943, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 68119200
+    RestlessExitVolume: 68116000
+    FrenzyEnterVolume: 68165600
+    FrenzyExitVolume: 68156000

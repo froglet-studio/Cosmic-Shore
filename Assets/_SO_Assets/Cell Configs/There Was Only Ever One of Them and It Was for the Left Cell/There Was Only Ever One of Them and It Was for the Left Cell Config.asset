@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Only Ever One of Them and It Was for the Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Only Ever One of Them and It Was for the Left
+  Description: He had made nine thousand pairs. And they were all for people who had to stand in the wet. And he knew them by their feet. He did not always know the face, but he would see a shoe go by the window and he would say, there goes Mrs de Wit, she has had it seen to. And there was a man came in on one leg. He had got a crutch and a very clean coat. And he said, I should like a pair, please. And it was quiet in the shop. And the shoemaker looked at the leg, and he looked at the place where there was not one. And he said, what colour? And he measured him. He measured the one, and he wrote it down. And then he got down on the floor again, and he put the tape along the boards, next to it, very carefully, where there was nothing. And he said, that one is a bit bigger, they often are. And the man was looking at the ceiling. And he came on the Friday. And there was a pair, they were yellow. And he took them both. And he has got the one by the back door with a geranium in. And it has never worn down at all. And when it rains, he says, he can feel it getting wet. Fly in at the heel, down round the core to the toe, and out over the point.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8d646516b430c305b3f27494f2ac43e3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7267814795495d2992e207d332a9cc9a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2500
+    RestlessExit: 2300
+    FrenzyEnter: 6800
+    FrenzyExit: 6200
+    RestlessEnterVolume: 17968200
+    RestlessExitVolume: 17965000
+    FrenzyEnterVolume: 18015600
+    FrenzyExitVolume: 18006000

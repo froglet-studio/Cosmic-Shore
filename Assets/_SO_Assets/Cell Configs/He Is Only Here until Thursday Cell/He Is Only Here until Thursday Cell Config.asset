@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Only Here until Thursday Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Only Here until Thursday
+  Description: The core is his shadow. It is very good, it has got horns. The monster has gone to the seaside. He had not had a week off for six hundred years, and his back was bad. So he got his cousin to come and mind the place. That is Norbert. He is about as big as a loaf. And he was left a list. It says, roar at six. It says, bones out on Wednesday, and do not let anybody have the gold. And nobody comes at that time of year. And it was the Tuesday, and there was a lady at the door in a tin suit, a Dame Winifred, with a sword that was as long as a bus. She said, come out, foul beast. And Norbert came out. He had forgotten what he was meant to say. He held up the list. She got her glasses out, and she read it right through, and she looked at him, and she looked at the time. She said, well, it is ten to. So they waited. And at six he roared. She did not laugh. She said that it wanted to come from lower down. And she had a think, and she moved the lamp, and she stood him on a box. And it went right up the wall, it was forty feet high and it had got teeth like doors, and Norbert looked at it and he screamed. She wrote him a note for his cousin. It says that she barely got away with her life. She came back on Thursday to see how he was getting on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 142395c2e6a958a64483cd62638e7a8c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebf15daf0b9f7717694aae6813599b25, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e892617025105c1d4c04e8f0a54a7f5b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8164294adc100f241f8406ac7a4d74c7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 148965200
+    RestlessExitVolume: 148962000
+    FrenzyEnterVolume: 149020600
+    FrenzyExitVolume: 149011000

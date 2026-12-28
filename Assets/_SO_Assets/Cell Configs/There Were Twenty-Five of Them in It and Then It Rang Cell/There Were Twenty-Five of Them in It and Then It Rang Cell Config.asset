@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Twenty-Five of Them in It and Then It Rang Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Twenty-Five of Them in It and Then It Rang
+  Description: It is a telephone box and it is full. And it was a competition, it was all over the world, and it was how many people can you get in a telephone box. And there were some students in South Africa and they got twenty five. And they had all been for a swim first, so that they were slippy. And you had to lie on your side, like sardines, and the little ones went in on the top. And in England you had to be able to make a phone call, and that is much harder. And in one place they put it on its side, and that is cheating. And then it rang. And nobody could answer it. And everybody did it for about a month, and then nobody did it ever again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 04ff74dd98c95c8493faafac6a27274f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a18c5a995a247fe67d0be599f47fbd90, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 13400
+    FrenzyExit: 12800
+    RestlessEnterVolume: 61297200
+    RestlessExitVolume: 61294000
+    FrenzyEnterVolume: 61343600
+    FrenzyExitVolume: 61334000

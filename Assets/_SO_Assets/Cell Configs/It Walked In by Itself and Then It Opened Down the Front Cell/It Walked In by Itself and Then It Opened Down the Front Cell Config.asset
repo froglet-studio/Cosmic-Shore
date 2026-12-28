@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Walked In by Itself and Then It Opened Down the Front Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Walked In by Itself and Then It Opened Down the Front
+  Description: There was a king and he was coming to visit, and they wanted to do something nice. And there was a man who could do anything, but he did not finish things. And he finished this one. And they were all having their dinner. And the doors opened, and it was a lion. And it was a big one, and it was walking. And nobody was holding it. And it did one foot, and then it did another foot, and the ladies got up on the chairs. And it had got a tail and it was going. And it came all the way down the middle, and it stopped, and it was right in front of him. And it sat down. And somebody gave him a little stick, and they said, go on, you have to tap it. And he tapped it, three times. And it opened, all down the front, and it was blue inside. And it was full of lilies. And they came out all over the floor, and they were his flower, they were the ones on his flag. And he laughed. And inside there were wheels, and there was a spring, and there was a cord on a drum. And nobody knows where it went. And there is one drawing and it is only of a bit of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: bea500c35026375648e14ff0b6adc3d8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7d832866b293e109e19c89d893fe3375, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 33ea443dc0fa23b058510d39c3cdda3e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 26692200
+    RestlessExitVolume: 26689000
+    FrenzyEnterVolume: 26738600
+    FrenzyExitVolume: 26729000

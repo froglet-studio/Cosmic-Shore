@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Only Got Two Hands and He Had to Think Quickly Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Only Got Two Hands and He Had to Think Quickly
+  Description: He was meant to be learning to be a vicar. And he did not go to it much. And he had found out about beetles. And everybody was doing it that year. And he had a cousin, and he had a man who scraped the moss off trees for him, and he had a man who looked in the bottom of the boats that the reeds came in. And his friend did a drawing of him, and he was riding on one, with a net, and he had a top hat on, and it said, go it, Charlie. And one day he was pulling the bark off an old tree. And there were two under it, and they were both good ones. And he got one in this hand and he got one in that hand. And then there was another one. And it was a new sort. And it was running. And he could not let go of the first one, because it was rare, and he could not let go of the second one, because it was rarer. So he put it in his mouth. And it thought about it. And it had a thing that it does. And it went off, and it was hot, and it was like mustard. And he spat it out, and he jumped, and he dropped the other one, and he had lost the lot of them. And he had a black tongue for three days. And he told everybody. And when he was very old, and he had thought of the most important thing that anybody had thought of, somebody asked him what he had liked best. And he said, there was a beetle. And he said, I can still see the exact post.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5911a1deaf80f2a46b8ddc658a925ea5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd937528b686c54b41b0e8882c8d015a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 29f41fd95501d55fe6a769bae17c99c1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 09db780e65ed3ff8de0a0e805c94eb9f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 40430200
+    RestlessExitVolume: 40427000
+    FrenzyEnterVolume: 40477600
+    FrenzyExitVolume: 40468000

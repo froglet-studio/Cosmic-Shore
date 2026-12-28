@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Does Keep the Draught Out, You Have to Say That Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Does Keep the Draught Out, You Have to Say That
+  Description: A crocodile lying across the front doorstep, right along the bottom, with the core for the hall light. It came up with the flood. The flood's gone, it went on Thursday. And it's a warm step, it faces south. It fits. You couldn't have got one that fitted better, there's not a gap at either end. And she's opened the door for the milk. And there's the milk, and there's that, and it's in between. And it's not moved. She's not sure it's a real one, her sister sends things. And she's put a toe out. And it's opened one eye. And she's shut the door. And she's said to him, you know that draught. And he's said, what draught.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c976bcdfefdd6591d6146d323758a23b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3d59cee634bd54552943fe8b60f78fcd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 15100
+    FrenzyExit: 14500
+    RestlessEnterVolume: 84620200
+    RestlessExitVolume: 84617000
+    FrenzyEnterVolume: 84669600
+    FrenzyExitVolume: 84660000

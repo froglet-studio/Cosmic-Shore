@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got Them On in Bed Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got Them On in Bed
+  Description: The core is the ball. It is new as well. They came in a box, with paper that sounds like the sea, and he smelled them, and then he put them on, just to see. He has been up and down the stairs. He has been down the kitchen, clack, clack, clack, clack, and he turned on the spot in front of the cooker, and the crowd went mad. Take them off, she said, and he has taken them off, and he has gone up. He has got them on in bed. She knows. You can see the shape of them at the end, two bumps with studs. All round the dark there are the people who have come to see him, they go right up to the roof, and they hold up their scarves and they do not make a sound because he has got school things to do. It is raining. It is going to be off. He does not know that yet. He has never been so good as he is tonight.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: e180f60223abb752c8f2b7c2f859fdc4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 65531776a10c72b71b1b8d0e23420257, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4e2ba25c2151627b8658c9c58ebb4d3a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 22700
+    FrenzyExit: 22100
+    RestlessEnterVolume: 93410200
+    RestlessExitVolume: 93407000
+    FrenzyEnterVolume: 93465600
+    FrenzyExitVolume: 93456000

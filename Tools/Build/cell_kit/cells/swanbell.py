@@ -17,7 +17,7 @@ SEED = 1605
 NAME = "It Has Got Them Trained"
 DESCRIPTION = "There's a palace with a bishop in it, and there's a moat, and there's a window with a bell. And there was a lady lived there a hundred and fifty years ago, she was the bishop's daughter, and she'd got time on her hands. So she hung a rope out. And when they pulled it she threw them some bread. It took her a summer. Well, she's long gone. There's been eleven bishops. And the swans have shown the other swans. It'll come round the corner about ten past twelve, it's got five little ones behind it, they're all grey, they're all watching. It gets hold of the rope and it gives it a really good pull. It looks up at the window. It gives it another one. And you can hear somebody running, there's a lady coming down the stairs with a bucket and she's still got her glasses on her head. It's got a face on it like you've kept it waiting. It doesn't think it does a trick. It thinks that she does."
 SUBJECT = "Swans at the Bishop's Palace in Wells ringing a bell by pulling a rope for food, moat, cygnets."
-PARTS = {"nucleus": "Knot", "membrane": "Roots", "cytoplasm": ("Rain", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Halfanhourround", "membrane": "Weddingday", "cytoplasm": ("Overthebar", "even"), "sky": "Toedancers"}
 ORIGIN = {
     "maker": "living swans, and a bishop's daughter with a rope",
     "today": "a lady with a bucket",

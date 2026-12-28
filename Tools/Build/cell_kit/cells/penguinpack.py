@@ -17,7 +17,7 @@ SEED = 1670
 NAME = "She Is Allowed One Fish on the Way Home"
 DESCRIPTION = "She got caught in a net, and a fisherman's brought her home, and he's got a wife, and they've put her in the spare room with the air conditioning on. And she got better. So they took her down to the sea and she had a look at it and she walked back. So that's that then. And she goes to the shop. It's at the end of the road, it's a fish shop. She's got a little rucksack, it's in the shape of a penguin. And she's off, she doesn't look round, she's got that walk like somebody carrying two suitcases. The cars stop. There's a lady comes out with a hose and gives her a spray, because it's Japan and it's July. And she goes in and she stands there. And he gives her one, that's for now, down it goes, and he puts the other ones in the bag and he does the zip. And she sets off home. And there's a dog, he's come out to have a word with her, and she just looked at him. She was called Lala."
 SUBJECT = "Lala, the pet king penguin who walked to the fishmonger in Japan with a rucksack on its back"
-PARTS = {"nucleus": "Segments", "membrane": "Veins", "cytoplasm": ("Minnow", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Segments", "membrane": "Abitoverdressed", "cytoplasm": ("Minnow", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living king penguin, and a fish shop",
     "today": "the man who does the zip",

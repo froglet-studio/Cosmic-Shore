@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is in the Scorebook As Bees Stopped Play Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is in the Scorebook As Bees Stopped Play
+  Description: A swarm of bees going over a cricket match, round the core, which is the ball, and everybody lying on their fronts. It was forty-one for two. And there was a noise, like a lorry a long way off. And the wicket keeper's looked up and got down. He didn't say why. And then they've all got down, one after the other, like that's the game. And the umpire. And it's come across at about head height, the whole lot, there's a queen in the middle and she's not even looking. It went over the bowler. It went over the sight screen. And it was ever so quiet. And somebody's said is that lunch.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e53b9d6749c753db0487d3eac01980c8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2433b0ff7fdc497de6d190eda2a4d1eb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 36147200
+    RestlessExitVolume: 36144000
+    FrenzyEnterVolume: 36195600
+    FrenzyExitVolume: 36186000

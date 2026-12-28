@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was in There the Whole Time and It Was Put on the Side Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was in There the Whole Time and It Was Put on the Side
+  Description: They had said how good it was. They had said it all the way through, with their eyes shut. And somebody had said, what is it that is in there. And somebody else said, it is not the cumin. And they had some more. And it was lying there. It had been in there since eleven o'clock in the morning, it had gone in when the oil was at its hottest, and it had given it everything. And there was a spoon came round. And it was picked out. And it was put on the edge. And it was put next to a cardamom and a bit of cinnamon stick, and they moved up. And the cardamom said, first time. And it said yes. And the cinnamon said, you do get used to it. And they looked at the bowls, and there was not a scrape left in any of them. And there was a man with his belt undone, singing. And there was a little girl who had not finished. She had been looking at it for some time. And she reached over, and she picked it up by the stalk, and nobody was watching. And she ate it. And she chewed for a long time. And she put her hand up. And she said, it is him. Fly round the rim from bowl to bowl, and in along the branch, and leave a clean plate.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 86538ef44204641ad7a97c2f8126eecb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7a93397acd81f60e944b58af3ecd45b6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 13973200
+    RestlessExitVolume: 13970000
+    FrenzyEnterVolume: 14021600
+    FrenzyExitVolume: 14012000

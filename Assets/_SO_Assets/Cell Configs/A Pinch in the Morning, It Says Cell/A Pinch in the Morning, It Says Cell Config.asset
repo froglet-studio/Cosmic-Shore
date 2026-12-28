@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Pinch in the Morning, It Says Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Pinch in the Morning, It Says
+  Description: The core is Montague. He is a goldfish. It is only for the weekend. The lady from the mill has gone to see her sister, and there was nobody else in, and Grimbold had said yes before he had thought about it. He is an ogre. He has eaten a horse. And she had gone, and he shut the door, very quietly, and he had a look at what he was holding. There is a note. It says, a pinch in the morning. He has looked at his hands. He has done him one flake, with the fire tongs, and it took until eleven. He has not been to bed. He has put a sock on the club. He has drawn him, he does one every ten minutes, and they are all up round the walls, so that he will know if there is any change. There is one with his mouth open, and there is one with it shut. And in between he did not know what to do, so he told him about his day. And then he told him about his mother. He has never told anybody. And Montague went round, and he came back, and he looked at him as if he had never heard a word of it, so he told him again. And on the Monday she came for him, and she said, was he any trouble. And Grimbold said, no. He stood on the step. And she had got as far as the gate, and she came back. She said that her sister was not at all well. She said that it would very likely be every weekend.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 42bbd212958efb65347413dc921aa089, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3f3bf063279a21b7c2dc928d49ac99d6, type: 3}
+  Sky: {fileID: 2100000, guid: c3729d0a65e045d09c0c23f1d0e6820e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0975dce7e203d374b3e0b417cf58925d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4fadc12032d8d67a0300b5bca855e4e7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 193124200
+    RestlessExitVolume: 193121000
+    FrenzyEnterVolume: 193186600
+    FrenzyExitVolume: 193177000

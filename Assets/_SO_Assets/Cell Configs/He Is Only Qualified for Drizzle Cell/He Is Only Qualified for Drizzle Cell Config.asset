@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Only Qualified for Drizzle Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Only Qualified for Drizzle
+  Description: The core is the one that he sold. It was a small one, it was grey, and it had a nice face. Mister Dunstable makes the rain. He is not the one who does the thunder, that is his cousin, he is only qualified for drizzle. He gets it off the top of the hill in the morning before anybody is up, with a net, and he keeps it in jars. There are a hundred and forty jars. There is a mizzle, and a bit of a spit, and the sort that you do not notice until you have been out in it. And Farmer Hobday came in on Friday. He had not had a drop since June. He said that he would like a shower, for one field, and he had a jar with him. And he undid the lid too soon. It got out on the way home, it was only a baby, and he was the first thing that it saw. It has been over him ever since. It has been in church. It rained on his dinner. He has tried going in and shutting the door, and it stood outside and it went dark. So he has brought it back. And Mister Dunstable has got the lid off, and he has tapped the side of the jar. And it has looked at the jar. And it has looked at the hat. And Farmer Hobday has said that it is only that they have just got it used to the dog.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ac14e2bc279685911c0282ca5bf84309, type: 3}
+  Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 69209adab3a848ef9fa5027c564f6b65, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b1b1617dd5fb80f9c5cae2be4336bc5d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 199475200
+    RestlessExitVolume: 199472000
+    FrenzyEnterVolume: 199530600
+    FrenzyExitVolume: 199521000

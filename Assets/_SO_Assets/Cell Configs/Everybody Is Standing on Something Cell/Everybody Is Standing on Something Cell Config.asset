@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Is Standing on Something Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Is Standing on Something
+  Description: The core is a glass with nothing the matter with it. You put it over the top, and you slide a post card in under, and you take it to the door. That is all it is. Anybody can do it. And there are a hundred and forty trolls in this mountain, and the smallest of them can throw a cow, and every one of them is standing on a stool. It came out from behind the clock. Grizel saw it. She did not scream, she said, it was more of a remark. It was heard in Norway. So they rang for a knight. He came directly, he left his dinner. He has done ogres. He has done a thing in a lake. And he came in with his sword out and he said, where is the beast, and they all pointed. And he had a look at it. And he asked very quietly if there was another stool. So that is where they have got to. It is ten to five. There is the glass, and there is a very nice post card of a donkey, and it is in the middle of the floor, and nobody is going to go first. The spider has got up on a cotton reel. It is only a little one. It was looking for the way out. It came round the clock and there was a mountain with feet, all along one side, and it has not dared look down since.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95fcabf10e52c69b416ffcfabae683cf, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 34fc01bd2304f41576ff2096e0518b19, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1a806efc793303dad073cb8cc0d19266, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12400
+    RestlessExit: 12200
+    FrenzyEnter: 25500
+    FrenzyExit: 24900
+    RestlessEnterVolume: 189025200
+    RestlessExitVolume: 189022000
+    FrenzyEnterVolume: 189077600
+    FrenzyExitVolume: 189068000

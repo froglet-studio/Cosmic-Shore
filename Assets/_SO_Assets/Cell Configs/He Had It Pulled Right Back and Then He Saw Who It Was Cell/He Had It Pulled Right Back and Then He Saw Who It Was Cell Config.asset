@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had It Pulled Right Back and Then He Saw Who It Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had It Pulled Right Back and Then He Saw Who It Was
+  Description: It was going to be a tin. He had put the tin on the wall. And he had got the stone, he had been keeping it, it was so round that it had to have been made. And he had pulled it back to his ear. You could hear it creak. And there was something in the way of the tin. And it was a robin. It had only sat down for a minute. And it had got its head on one side. And it had come all the way over from Norway, it did not know about boys. And he could not let go of it now. He could not go back either, his arm had begun to shake. And it sang. It was not much, it was the one that they do in the winter. It had got a good deal in it for something with legs like that. And his arm was on fire. And there was somebody calling him in for his tea. And he turned it, it was all that he could do, he got it round a bit, and he got it round a bit more. And there was the sky. And he let it go. And it went up, it went over the wash house and it went over the church. And he never heard it come down. And he looked, and the robin was looking as well. And that night there was a new one up there, it was low down over the gasworks. It was a bit orange. It was so round. Fly in between the forks, along the rubber, round the core, and let go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c2f18d3ce65b53bf026bd84ce4cb7c50, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cffad161e3bbefa8fc977b668f33ec24, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 26392200
+    RestlessExitVolume: 26389000
+    FrenzyEnterVolume: 26439600
+    FrenzyExitVolume: 26430000

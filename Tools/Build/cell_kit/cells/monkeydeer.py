@@ -17,7 +17,7 @@ SEED = 1753
 NAME = "They Are Not Going Anywhere, It Is Just Nice Up There"
 DESCRIPTION = "There's an island, in Japan, and it rains, they say it rains thirty-five days a month. And there's monkeys and there's deer, and they get on. The monkeys are up the tree and they drop a lot, they're very messy, and the deer stand underneath with their mouths open. So that's nice. And there's a monkey one morning looks at a deer. And he's thought, that's going my way. So he's got on. He's got a leg each side and he's got hold of its fur, and he's combing it a bit, to be civil. And the deer's had a look round. And it's carried on eating. And off they've gone down the road, the pair of them, in the wet. There's a bus had to wait. And he's looked at them all on the bus, sat in rows, going the same way. And he's got the better seat."
 SUBJECT = "a Yakushima macaque riding on the back of a sika deer"
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Veil"}
+PARTS = {"nucleus": "Whoturnsthemoff", "membrane": "Nobodysaidanything", "cytoplasm": ("Leaf", "even"), "sky": "Veil"}
 ORIGIN = {
     "maker": "a living monkey on a living deer",
     "today": "a bus that had to wait",

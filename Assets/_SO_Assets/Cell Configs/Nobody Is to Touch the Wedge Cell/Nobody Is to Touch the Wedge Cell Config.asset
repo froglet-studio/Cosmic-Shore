@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Is to Touch the Wedge Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Is to Touch the Wedge
+  Description: The core is the big one. It weighs as much as a town. It has been hanging there since before there were people, and it has never been any trouble. And in 1911 there was a man called Albert, and he came in with his tea, and he thought that it did not look very safe. So he got a bit of wood out of his pocket, and he put it under the edge, and he gave it a tap. It was off a doorstop. And then he died, of something else, at a very good age. And nobody has ever dared to take it out. It might not be doing anything. But it might be doing all of it. There is a man whose job it is to look at it. There was a man before him. They have built a small fence, and there is a lamp, and it gets a coat of varnish in the spring. The Queen came, and she was asked not to sneeze. And last night a mouse went off with it. He has propped his door open. Nobody has told anybody. They are all just standing there, breathing in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 739a1f2ffca5bda6d9b316c3d3677a76, type: 3}
+  Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ed39d99a30995bf6349781b15541a4e2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a6931a3d842d6bbcae34fb8355c86cab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 90960200
+    RestlessExitVolume: 90957000
+    FrenzyEnterVolume: 91022600
+    FrenzyExitVolume: 91013000

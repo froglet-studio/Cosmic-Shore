@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Room Under Here If You Do Not Mind the Elbow Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Room Under Here If You Do Not Mind the Elbow
+  Description: An orangutan sat behind the core in the rain, holding a leaf over the pair of them. It comes on at four. You could set your watch. And she'll look up at five to, and she'll go along and have a look at the leaves, and she'll not have that one, and she'll not have that one. She'll have that one. And there's people come eleven hours in an aeroplane and three on a boat to see her, and they're stood there in a bag with a hole in for their heads. And she's looked at them. And she's shuffled up a bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1b00365fb62c64ecd9e484aa380ddbb8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fe9939289653fad0cdf4ee377403c00f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 23400
+    FrenzyExit: 22800
+    RestlessEnterVolume: 40660200
+    RestlessExitVolume: 40657000
+    FrenzyEnterVolume: 40711600
+    FrenzyExitVolume: 40702000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Can Read the Menu from There Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Can Read the Menu from There
+  Description: A lobster in the tank by the door of a restaurant, with its claws up either side of the core and a rubber band on each. It's been in there since June. It's the only one left. It can see the board, and it's seen the price go up, and it was quite pleased. And people come in, and they look, and they say hello to it, and then they have the soup. There's a boy that comes on a Friday with his grandad. He puts his hand on the glass, and it puts a claw on the other side. And he's been saving. And he's come in on his birthday in a tie, and he's got an envelope, and he's asked for the lobster, please, and the waiter's said how would you like it. And he's said, in a bucket. It's off the end of the pier now. It's kept the bands.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: c3729d0a65e045d09c0c23f1d0e6820e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 54a737af8344ba8a5f4c77946c5c8cdf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8e74f9b4a77a5b843f5ea90d550bb4da, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 55310200
+    RestlessExitVolume: 55307000
+    FrenzyEnterVolume: 55359600
+    FrenzyExitVolume: 55350000

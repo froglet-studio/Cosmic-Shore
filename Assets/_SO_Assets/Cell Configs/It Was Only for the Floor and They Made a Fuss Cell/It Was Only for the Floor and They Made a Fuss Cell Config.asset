@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only for the Floor and They Made a Fuss Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only for the Floor and They Made a Fuss
+  Description: It is a cart, and it has got rushes on it, all in a big point, and it is as high as a house, and there is a man sitting on the very top with a kettle. And it is for the church. And the church did not have a floor, it only had mud, and so every summer they cut all the rushes and they put them down, and it smelled nice. And every village wanted theirs to be the best. And so it got higher. And they put flowers on the front, and all the silver spoons, and somebody's teapots, on a big sheet. And there are sixty men and they have all got clogs on and white shirts, and they pull it on ropes, up the hill. And there are some more at the back, they are for going down. And then they put a proper floor in the church, with stones. And nobody needed any rushes at all. And they said, well, we are not going to stop now. And there is a pub at every corner.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7ce162c6b3f807e0346a3dafc1dff6a6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 00e13b97f820e0596af833a864a9f018, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 41546200
+    RestlessExitVolume: 41543000
+    FrenzyEnterVolume: 41592600
+    FrenzyExitVolume: 41583000

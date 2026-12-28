@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Dot Is Always the Last to Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Dot Is Always the Last to Go
+  Description: The core is the dot. When you turn one of these off the picture does not just stop. It goes in, and in, until it is only a white dot in the middle of the dark, and it stays there. It has a look to see if everybody has gone up. There is a moth in there, she is called Miss Pascoe, she does the valves with a cloth. And there was a girl called Jean who used to wait for it. She would say good night to all of them, to the news man and the horse, and last of all to the dot. Her gran said that her eyes would go square. And then there was a new one coming. It is as flat as a tray. It has not got a dot. And a man came with a van, he was called Mr. Hext, he had a coat with pens in, and he had it out in the hall, and Jean stood there on the stairs in her night things. She was too old to ask. She was nearly eleven. She said, there is a dot in it. And he put his end down. He said, I know there is. He has got nineteen of them, in a shed, out by the allotments. He could not see them go on the tip. And he sits on a box in there with his tea, of a night, and he turns them off. He does it one at a time. And he waits for every one of them. He said, what does yours like you to say?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1e5fd82292a9a171e7b2a4aae539f27c, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c873adcad7c72c50d7bbf39dbaee660e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3e17358e5107f507402e8035d7e283dd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 137866200
+    RestlessExitVolume: 137863000
+    FrenzyEnterVolume: 137917600
+    FrenzyExitVolume: 137908000

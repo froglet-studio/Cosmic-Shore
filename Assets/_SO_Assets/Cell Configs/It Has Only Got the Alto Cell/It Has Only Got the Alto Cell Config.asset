@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Only Got the Alto Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Only Got the Alto
+  Description: The core is the note. It whistles, that cave. When there is a wind it goes all night. And it is nearly a tune, that is what gets them down. It goes up, and it stops up there, and it goes on stopping up there, and then it comes down in the wrong place. They have had cotton wool. They have had a petition. And in the end they clubbed together and they got a man in, Mr Crabtree, who does the pianos. He was in there from the Monday. He put his hat in one, and he put his dinner in one, and he had a go round some of them with a file. He went about hitting his fork on things. And on the Thursday he came out and sat down on a stone and he did not say anything for a while. Then he said, there is not a thing the matter with it. He said, it is not the tune, that, it is the alto. Well, they did not know what to say to that. So he got the donkey and he went over the top, it is two days, there is another valley. And there is a cave there, full of holes, and a lot of people with cotton wool in. They had been sick to death of theirs. It is just the one hill in between. So everybody in both of the valleys has had a day off, with spades. It is through now. The first time that there was a wind, they all came out and sat on the wall.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dec90ee56301cd4eb0a56d0f0ca84efa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1f2707c61db016b3313d261e891c98be, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11900
+    RestlessExit: 11700
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 185667200
+    RestlessExitVolume: 185664000
+    FrenzyEnterVolume: 185722600
+    FrenzyExitVolume: 185713000

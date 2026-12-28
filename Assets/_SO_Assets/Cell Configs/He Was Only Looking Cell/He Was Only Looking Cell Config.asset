@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Only Looking Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Only Looking
+  Description: The core is the jug. He picked it up. That was the mistake. It was raining, and he only came in to get out of it, and the bell on the door went, and they all looked up. There are fourteen of them. There has not been a customer since the spring. Now they have come out from behind the counters, and they are standing all round him with their hands together, and nobody has said anything, and they are smiling. He has said that he is only looking. They said of course, sir, and they came a bit nearer. He has turned the jug over to see the bottom, because that is what people do. It says four hundred pounds. He has made a small noise, as if that was very reasonable. He has got nine pounds and a bus ticket. He would put it back, but somebody has already moved the other things up. A lady is wrapping the lid.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d380962abed5baf262560dc08f0686b4, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6d1a40174ced91f11d3460eb5b486195, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0b6da659444e10fd7bd9f5dd3d1efd29, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12900
+    RestlessExit: 12700
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 134671200
+    RestlessExitVolume: 134668000
+    FrenzyEnterVolume: 134733600
+    FrenzyExitVolume: 134724000

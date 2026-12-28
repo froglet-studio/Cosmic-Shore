@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Thirty Thousand of Them and No Two of Them the Same Cell Config
+  m_EditorClassIdentifier:
+  CellName: Thirty Thousand of Them and No Two of Them the Same
+  Description: He had done them with an axe. He sat on the grass with his back to the lake, and he did one, and he did one. And you cut the end like the end of a finger, and there is a small step on either side. And there was a boy took them up in a bag. And it was three summers. And at the top it was so steep that you lay on it with your cheek against it, you could hear the wind in there going round looking for a way out. And he did not have a drawing. There was a man came from the city. And he said, how do you know when it is right, and he had gone on with what he was at. And there was a goose went over. And he had thought about it all the afternoon. And it was the last one, it was the one at the very top. And he put it on. And there was the sun on it, and it went off like a bell. And there were people came out of their houses, all across the water. And he looked at it, he had got his head on one side. And he came down. He was a long time coming down. And he got his axe, and he walked to the end of the boards. And he threw it as far as he could. And he went by the man from the city. And he said, like that. Fly in where a bit is left off, up inside to the point, round the core, and out over the water.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 83df631b9173bf85e25a1b39a4087c47, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e7ecbb5b3e8371158d658f581b4a5254, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 44248200
+    RestlessExitVolume: 44245000
+    FrenzyEnterVolume: 44296600
+    FrenzyExitVolume: 44287000

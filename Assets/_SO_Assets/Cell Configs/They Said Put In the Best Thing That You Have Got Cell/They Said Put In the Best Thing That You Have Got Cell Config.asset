@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Said Put In the Best Thing That You Have Got Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Said Put In the Best Thing That You Have Got
+  Description: There was a hole. And it had come in the night, and it was right in the middle of the town, where everybody did their shopping. And nobody could see the bottom. So everybody went and got a bucket of dirt, and they tipped it in, and it did not make any difference. And they did that for days. And they asked the men who know about that sort of thing. And they said, it wants the best thing that you have got. And if you put that in, then it will shut, and you will be here for ever. So they put some money in. And they put in some cakes, and somebody put a ring in. And they all stood there and they thought about it. And there was a young man, and he was a soldier. And he said, what have we got that is better than a soldier. And nobody said anything. And he went home. And he put on all of his best things, and he brushed his horse, and he put its best things on. And he looked up, and then he looked down. And then he went at it as fast as he could. And everybody threw flowers. And it shut. And you can go and see it, it is still there. It is only about as big as a paddling pool, and there is a little fence round it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 94105d937d422672968fe9651cf0c49c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 1a5ba32b5e4a216cbf03f1314ceac015, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e2e3997ee7d3b97bb3f03f70093b3f5a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9acf754570aa5677909571301d301483, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 52109200
+    RestlessExitVolume: 52106000
+    FrenzyEnterVolume: 52155600
+    FrenzyExitVolume: 52146000

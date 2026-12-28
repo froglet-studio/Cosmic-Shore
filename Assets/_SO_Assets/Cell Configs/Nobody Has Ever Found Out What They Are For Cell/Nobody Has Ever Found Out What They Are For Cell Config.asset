@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Ever Found Out What They Are For Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Ever Found Out What They Are For
+  Description: You cannot eat them. Somebody will always say that you can, and you can not. They are as long as your arm and about as thick as a pencil, and there is nothing in them but a kind of a wing. And every boy who ever lived down this road has lit the end of one, behind the garage, and gone a bad colour, and had to lie down. And they do not come off. All of the leaves have gone, and it has snowed, and they are still up there. They rattle. It is like somebody going through a drawer. And the tree has been asked. She has been asked a great many times, there was a man from the university. And she says, they came with it. And there is a caterpillar on her, he is green and black and he is only for one thing, and it is fish. And he does not know. We have all agreed not to say. And nobody has said. And the wind gets up. Fly in through the beans, and they all go, and it is like somebody looking for the scissors, and round behind the light, and out, and they are still going.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: eca153219fa1f5ca7035a11259ddbd7b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a114c1daccd3254e8320ec7f95bc1237, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8152f0de4041a06b3d088f4af29b06ae, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 15886200
+    RestlessExitVolume: 15883000
+    FrenzyEnterVolume: 15933600
+    FrenzyExitVolume: 15924000

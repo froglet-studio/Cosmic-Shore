@@ -17,7 +17,7 @@ SEED = 1480
 NAME = "She Does Each One in Turn"
 DESCRIPTION = "She's come over to have a look at you. They all have, there's fourteen of them, they've stopped just there in a half circle, and they're blowing. Nobody wants to be in front. She's in front. She's got eyelashes. She's got a number in both ears. And then out comes this tongue, it's as long as your arm, it's grey, it's like a sock with somebody's hand in it, and it goes up one side of her nose, right in, and round, and then up the other. She isn't thinking about it. She's still looking at you. It's because of the smell of you, she wants to get it clear. It's always wet, that nose, and no two are the same, it's got a print on it like a finger. If you put your hand out they'll all jump. Then they'll all come back."
 SUBJECT = "A cow licking its own nose with its tongue up its nostril."
-PARTS = {"nucleus": "Saucers", "membrane": "Sunflowers", "cytoplasm": ("Meadow", "even"), "sky": "Hamlet"}
+PARTS = {"nucleus": "Itisgreener", "membrane": "Sunflowers", "cytoplasm": ("Meadow", "even"), "sky": "Pulledrightback"}
 ORIGIN = {
     "maker": "living cows, and a gate to look over",
     "today": "somebody very large who's shy",

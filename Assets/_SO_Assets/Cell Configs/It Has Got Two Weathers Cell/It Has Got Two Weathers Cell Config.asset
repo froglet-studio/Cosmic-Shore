@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got Two Weathers Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got Two Weathers
+  Description: The core is the knob on the wall. It has got a red dot on it, and a blue dot, and an arrow that points at the soap. There are no words. He is standing at the far end of the bath with one arm out as long as it will go. He turns it by about as much as a hair. It coughs. Two floors down somebody else shouts. It has got two weathers, and one of them is Iceland, and the other one is the inside of a kettle, and in between there is a place as wide as a thought where it is lovely. A Mr Hibbert found it in 1988. He was in there for three hours and he would not come out, and there is a small brass plate. Now it is coming out of the wall, and out of the ceiling, and out of a sort of telephone. He has got soap in both eyes. He had only put his hand in to see.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ab193523589c2d6542add27c960b6c98, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 70914ffb9142ef22e2bc309021a21a4f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 86720200
+    RestlessExitVolume: 86717000
+    FrenzyEnterVolume: 86779600
+    FrenzyExitVolume: 86770000

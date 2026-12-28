@@ -16,7 +16,7 @@ KEY = "bagworm"
 SEED = 1223
 NAME = "It Did the Corners Last"
 DESCRIPTION = "It bites off a twig, measures it against the others, and ties it on across the ends, and then it goes round and does the next one, and as it grows it cuts the house open and lets in a bit more. It will not leave. When it wants to go somewhere it puts its head and its first six feet out of the top and drags the house along after it. Come in through the gap in the wall where it has not put the next twig yet, round the core, up the inside of the corners as they turn, past six small feet, and out over its head to the leaf it is having."
-PARTS = {"nucleus": "Hermitcrab", "membrane": "Hauntedhouse", "cytoplasm": ("Samara", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Wheresthelastone", "membrane": "Itpicksupeverything", "cytoplasm": ("Samara", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living bagworm on a hedge",
     "today": "a creature is given its house or finds one",

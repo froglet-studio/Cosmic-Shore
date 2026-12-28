@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -275,6 +276,7 @@ def build(w):
     libraries(w)
     outside(w)
     core(w)
+    air.fill(w, "chair", "road", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="book")
     land.first(w, "book", "person", "lion", "volume", "shelf", "dome", "wall", "roof", "house", "square", "yard", "core")
     room.open_starts(w)
 

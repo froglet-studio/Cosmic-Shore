@@ -239,7 +239,7 @@ SHOTS = {
     "river": eye([860, -260, -960], [100, -480, -100], 92),
     "bow": eye([-1060, -360, -420], [-200, -300, 0], 90),
 }
-PARTS = {"nucleus": "Lamp", "membrane": "Beads", "cytoplasm": ("Spark", "even"), "sky": "Undercroft"}
+PARTS = {"nucleus": "Andbreathe", "membrane": "Beads", "cytoplasm": ("Quietafternoon", "even"), "sky": "Nearlythrough"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

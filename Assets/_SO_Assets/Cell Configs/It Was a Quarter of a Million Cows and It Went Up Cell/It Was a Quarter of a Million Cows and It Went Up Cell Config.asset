@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Quarter of a Million Cows and It Went Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Quarter of a Million Cows and It Went Up
+  Description: He was a count, and he had got a big moustache, and he wanted to go up in the sky in something as long as a street. And it wanted a lot of gas, and the gas wanted to get out. And they tried rubber, and it made sparks. And they tried silk, and it leaked. And then somebody thought about sausages. Because there is a skin, and it is out of the middle of a cow, and it is so thin that you can read the paper through it. And nothing gets through. And if you wet two of them and you put them on top of each other then they are one. So they had a room, and it was all ladies, and they had wet hands, and they stuck them on in rows, and there were seven layers. And you got one bit out of each cow. And it was a quarter of a million cows for one of them. And so you were not allowed to have a sausage. And they went round to all the butchers, and it was the law. And there were men looking in people's bins. And it went up, and it was silver, and it was enormous, and it was very quiet. And everybody looked at it. And somebody said, that is our dinner, that is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a71410860a5743ed33e58fa6ae703613, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 699c0a50054e82f58daa16c1dd31419b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 754b017b4ba63e7e5768a6391e352a9c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d03f16f446bbdfbc1554f39d2a66e071, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 22315200
+    RestlessExitVolume: 22312000
+    FrenzyEnterVolume: 22362600
+    FrenzyExitVolume: 22353000

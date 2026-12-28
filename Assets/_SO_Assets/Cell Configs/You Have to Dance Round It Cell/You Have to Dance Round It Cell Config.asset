@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Dance Round It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Dance Round It
+  Description: The core is the loudspeaker. It was a very good place for one, because of the neighbours. There are not any. They put in a bar, and they put in some lights, and a floor, and a man with two records. And there is a stone in the middle of the floor. It is eleven feet high, and it has been coming up since before there were any Romans, and you are not allowed to touch it, it is on a list. So everybody has to dance round it. That is why people from Settle all go the same way on a dance floor, anywhere, to the left, you can tell them in Majorca. There is one drip. It comes down off the roof, on to the very top of the stone. Plip. Somebody timed it once, for a bet. It is a hundred and eighteen to the minute, and it never stops for the slow ones. And the man with the records had a think about that, and he got it a microphone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59cd606cff93e2e7fa89cf65357010b6, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fc6f551c19f5c78467a857ce9c58efcb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9d1b37b11efabd7bdbb624fbda3a85d7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14800
+    RestlessExit: 14600
+    FrenzyEnter: 26300
+    FrenzyExit: 25700
+    RestlessEnterVolume: 106332200
+    RestlessExitVolume: 106329000
+    FrenzyEnterVolume: 106390600
+    FrenzyExitVolume: 106381000

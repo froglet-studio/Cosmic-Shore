@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Last Place They Would Look Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Last Place They Would Look
+  Description: The core is a squeak. He was in the gate. He was there for nineteen years, he had a nice hinge, and then a Mr. Albery came down the path with a can. You cannot stop in a hinge with that coming in. He tried the shed door and he tried the pram. He has been in a wheel barrow. It was always the same, it was there by the Saturday, drip, drip. And then he had a good idea. Nobody has ever looked for a squeak in here. There is a drop of oil in there with him, he is called Lionel, he has a little cap, and he knows that he ought to say something. And there is a Mrs. Albery. She goes up at ten, and he comes in off the late shift. And it was Tuesday, and she lay there, and she heard it strike one. She heard two. She had got her coat on over her night dress and she was going for the police. And he was in the kitchen. He had been in since twenty to twelve, he was having some toast. She said, I never heard the gate. She did not say it crossly. And he went out there in his socks, with a torch. He tried to wipe it off. He stood there, and he had a think, and he went and got the can. He only gave it the one drop. She was half way up the stairs. It went, eek. She called down, she said, is that you?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e78a2b9ed3731e87124aa3146f93876e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: afe110323668e6a4612ff4b6f9209460, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 121682200
+    RestlessExitVolume: 121679000
+    FrenzyEnterVolume: 121736600
+    FrenzyExitVolume: 121727000

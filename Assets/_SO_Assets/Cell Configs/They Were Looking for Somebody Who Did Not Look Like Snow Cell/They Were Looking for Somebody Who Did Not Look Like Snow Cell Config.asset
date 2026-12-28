@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Looking for Somebody Who Did Not Look Like Snow Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Looking for Somebody Who Did Not Look Like Snow
+  Description: There were two people who wanted to be in charge, and they were cousins. And she had nearly been. And they had had the crown out ready, and then the people in London had rung all the bells and run at the house, and she had left her dinner. And now she was in a castle, and he was all round it. And it had been three months. And there was not anything left to eat, and there was a hole in the roof. And it was nearly Christmas. And it snowed. And it snowed all day, and it was up to the window. And the river had gone hard. And she looked at it. And she said, have we got any sheets. And she put a white one on, and there were three knights, and they had a white one each. And they let them down the wall on a rope. And it was very quiet. And there were all his men, and they had fires, and they were stamping, and one of them blew a trumpet for something else. And four bits of the snow went past. And one of the soldiers looked up. And he said, did you see that. And the other one said, what. And they went across the river, on the top of it, and it creaked. And their feet did not even get wet. And they walked six miles, and she fell over a good many times. And then there was a horse. And in the morning somebody opened the gate and he went in, and he was very pleased. And he looked in all the rooms. And there was a bed, and it had not got any sheets.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fcff26d19e6f7690f454210cabce6645, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e8e635ba62fb505dd8457199ca7555e6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 24973200
+    RestlessExitVolume: 24970000
+    FrenzyEnterVolume: 25019600
+    FrenzyExitVolume: 25010000

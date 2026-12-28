@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Three of Them and They All Said It Was Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Three of Them and They All Said It Was Them
+  Description: It is a chair and it is quite small. The three popes. It was in 1409. There had been one in Rome and there had been one in France, for about thirty years, and they had both got the hat. And each one said that the other one was not. And half of the countries had one and half of them had the other. And everybody was very tired of it. So they had a big meeting in Pisa, and they said right, neither of you, and they chose a new one. And he said thank you very much. And the other two said no. So then there were three. And they all wrote letters to each other, and they said, you are out, and so are you. And so they had another meeting, at a lake, in Constance, and it went on for four years. There were so many people that they slept in barrels. And one of them came, and he saw how it was going, and he dressed up as a groom and he ran off with a crossbow. And they caught him. And one of them said all right then. And the last one went and lived in a castle on a rock in the sea, in Spain, and he said that he was the Pope, every day, to three people, until he was ninety four. And they got a new one, and he had to ride to church on a white horse, and it rained.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 416b1717264ef6d1d7bbb752faedf954, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ce1a78a152aeaef6a09f222e12811080, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c429e140c390ff403805e3e666c17186, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 33282200
+    RestlessExitVolume: 33279000
+    FrenzyEnterVolume: 33329600
+    FrenzyExitVolume: 33320000

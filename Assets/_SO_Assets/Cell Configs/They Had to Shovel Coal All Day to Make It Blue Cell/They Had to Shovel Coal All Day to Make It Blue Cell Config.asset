@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had to Shovel Coal All Day to Make It Blue Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had to Shovel Coal All Day to Make It Blue
+  Description: There was a king and he did not like talking to anybody. And he liked operas, and there was one that had a cave in it, and it was under a hill, and there was a lake. And he said, I want that one. And they said, sir, we have not got a hill. And he said, make one. And so they did, and it was in the garden, and it was made of iron and canvas and cement, and it had all the stone things hanging down. And there was a rock and you could knock on it and it opened. And inside there was a lake, and there was a waterfall, and there was a machine that made waves. And there was a boat, and it was all gold, and it was a shell. And he got in it. And there were some swans, and he fed them. And it had to be the right blue, and it never was. And there were twenty four dynamos, and it was the first electricity in the whole country. And they changed the glass, and it went red, and it went green, and it went blue. And there were men outside with seven stoves to keep it warm. And he went round. And he did it at night. And there was nobody else there, and that was how he liked it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0d11f788e6b53222e178895f2d329164, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5ba2dee3a6aaf2f17f66d6308de14b78, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: add5ee5cf55b55bda5e484d380023b12, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 40752200
+    RestlessExitVolume: 40749000
+    FrenzyEnterVolume: 40798600
+    FrenzyExitVolume: 40789000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Does Not Use His Thumbs Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Does Not Use His Thumbs
+  Description: The core is the tune. It is only a short one, it is about a lamb, and he has been at it since the autumn. Miss Frobisher comes down on a Thursday in the bell. She had thought that he would be a natural. He has got eight arms, and he has got no neighbours. But a piano has got eighty-eight keys, and he had gone right through it by the second elbow, and there was a great deal of him left over that had got nothing to do. So they found him another one. There are eight of them now, he has got them all the way round, and he will not say where they came from. He used to pull ships down, you know, people were ever so upset, and it turns out that he was looking for a piano. He always put the ship back. And he does practise. You can hear it in Portugal. The whales have moved. And Miss Frobisher turns over the page, and she counts, and she has never once raised her voice. She has only got the one thing to say to him, and she has said it every week. She says that he is not using his thumbs. And he has had a good look. He has looked all the way along every one of them. He has not liked to ask her which it is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 142395c2e6a958a64483cd62638e7a8c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69ea21160d2a5965a324dfdd9a85592e, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7c65c70a85818b6ed8e70cfb2679de29, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8114b6307c6b738b445c57d96dd56bfc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 190891200
+    RestlessExitVolume: 190888000
+    FrenzyEnterVolume: 190951600
+    FrenzyExitVolume: 190942000

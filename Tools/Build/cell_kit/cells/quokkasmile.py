@@ -17,7 +17,7 @@ SEED = 1408
 NAME = "It Is Not Actually Pleased to See You"
 DESCRIPTION = "Look at that. It's so pleased. It's come right up and it's got its hands on your thing and it's smiling. It isn't, though. That's just the way its mouth goes round the corners. It could be furious. It could've been up all night. The first sailors who saw one wrote down that the island was full of rats as big as cats, and named the island after that, and went away again, so nobody's any good at this. It's never met a fox. There aren't any here, and that's the whole reason for it. It thinks that everybody who comes is somebody who's come. There's a small one in the front pocket who's got the same face on, and it's only been out twice, and it's already got the hang of not being frightened of you."
 SUBJECT = "A quokka, a small wallaby of Rottnest Island, smiling, with a joey in her pouch."
-PARTS = {"nucleus": "Bellowscamera", "membrane": "Sunflowers", "cytoplasm": ("Sweethearts", "even"), "sky": "Seaside"}
+PARTS = {"nucleus": "Neutralexpression", "membrane": "Sunflowers", "cytoplasm": ("Sweethearts", "even"), "sky": "Seaside"}
 ORIGIN = {
     "maker": "living quokkas, and an island with nobody nasty on it",
     "today": "an animal that never learned to be frightened",

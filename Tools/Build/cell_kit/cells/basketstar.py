@@ -13,7 +13,7 @@ KEY = "basketstar"
 SEED = 325
 NAME = "Basket Star"
 DESCRIPTION = "Five arms, each forking until its tips are curls of lace, have closed into a basket round the core. Dive in between two arms, circle inside the net, and find a gap in the curls."
-PARTS = {"nucleus": "Octopus", "membrane": "Galleon", "cytoplasm": ("Copepod", "even"), "sky": "Tentacles"}
+PARTS = {"nucleus": "Handsfull", "membrane": "Galleon", "cytoplasm": ("Copepod", "even"), "sky": "Tentacles"}
 ORIGIN = {
     "maker": "one living basket star, arms up in the current at night, feeding",
     "today": "a plant forks as it grows (the limb rules of ECOSYSTEM 26); no creature has arms that branch",

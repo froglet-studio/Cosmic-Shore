@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Nearer Than Either of Theirs Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Nearer Than Either of Theirs
+  Description: There's a bowling green and it's ninety years old. You're not allowed on it in shoes. And there's a man called Dennis does the grass, and he does it with a special machine, and he goes over it after with a cane to knock the dew off. And it's the final. And there's three of them bent down looking at it with a bit of string, to see whose is nearest. And it's moved. The grass has moved. And it's gone up, very slow, like a loaf. And there's two hands come out. And there's a mole. And it's got hold of one of the bowls and it's had a feel of it, it can't see, it's turned it round. And it's not a worm. So it's put it down. And it's gone. And one of them's got the string on it. And it's nearest. And they've had to look in the book. And Dennis has gone to sit in the hut.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6a8fca6b09a163204a72d9094596ea3d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 15ab359b04a925462deaf33e51eaf629, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 20817d64a73cc036e5c9d8521a97e1ab, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 12852c38afd5761c406b52d3736cdc13, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 60546200
+    RestlessExitVolume: 60543000
+    FrenzyEnterVolume: 60594600
+    FrenzyExitVolume: 60585000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Long Way Back Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Long Way Back Up
+  Description: The core is the middle of town. You can get there from anywhere. It takes about nine seconds. They had thought about stairs, and somebody said, well, that is just one after another. So you go out for a loaf, and there you are at the baker's, and it is lovely. And then you have a look up. So most people have bought a house lower down. And after a bit they go out for some butter. It has got very full at the bottom. There are eleven sofas. And up at the top, at number one, there is Mrs Tibbs, who has never been out, because she could see how it would end. She has been waiting for a loaf since the spring. And there is one postman. He has got a letter for her. He took his shoes off and he has gone up on his hands and knees, and it has taken him from Easter, and people pulled their feet in to let him by. And he is there. He has got one hand on the step. And she has opened the door, and she said good morning. And he is a very polite man, and he took off his hat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13cfb85cb2b77346275296b9ab865b00, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c49a6314372335e30c2ec304e93cdc03, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c006766ed3406ded9b9b843fbac10219, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bb51ce26b4941fc8a7c06cad65d6c63c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 25000
+    FrenzyExit: 24400
+    RestlessEnterVolume: 293799200
+    RestlessExitVolume: 293796000
+    FrenzyEnterVolume: 293854600
+    FrenzyExitVolume: 293845000

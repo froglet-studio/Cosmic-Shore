@@ -17,7 +17,7 @@ SEED = 1654
 NAME = "She Says There Were Eight"
 DESCRIPTION = "She'd got them over the road. She'd done it very well, she'd waited for the bus. And she stepped up on the kerb and they all came after her, and there's a drain. So it's her, and then it's plip, plip, plip, plip. She's gone back. She's walking round and round it and she's shouting. And a lady's put her shopping down and stopped the traffic, and somebody's rung the fire brigade, and they came, they came with the light on. There's six big men lying on their fronts in the road in their helmets. He's got his arm down it up to here. And they won't come. They've gone up the pipe. So he's got his phone out, he's found a duck, he's got it to go quack. And they come round the corner, look, all in a line. One. He puts it in his helmet. Two. She's got her foot on his neck. And he's sat back, he's soaked, he says, seven, that's the lot. And she's stood there looking down the hole."
 SUBJECT = "Living mallard ducklings down a street drain being rescued by firemen."
-PARTS = {"nucleus": "Splash", "membrane": "Foam", "cytoplasm": ("Duckling", "even"), "sky": "Well"}
+PARTS = {"nucleus": "Kickfromthehip", "membrane": "Sewers", "cytoplasm": ("Duckling", "even"), "sky": "Well"}
 ORIGIN = {
     "maker": "living mallard ducklings, and a kerb",
     "today": "six men lying on their fronts",

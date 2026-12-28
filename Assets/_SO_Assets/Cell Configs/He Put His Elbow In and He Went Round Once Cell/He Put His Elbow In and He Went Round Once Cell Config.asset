@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Put His Elbow In and He Went Round Once Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Put His Elbow In and He Went Round Once
+  Description: The Pope wanted some pictures doing, and he did not know who was good. And so he sent a man round, and the man had to get a drawing from everybody. And the others all did him a nice one, and there were angels, and there was a lot of gold. And he got to this one, and he was busy, and he was up a ladder, and there was a sheep by the door. And the man said, can I have something to show him. And he said, yes. And he got a bit of paper, and he got a brush, and it was red. And he put his elbow against his side, like that, to make it into a compass, and he went round. And it was a circle. And he said, there you are. And the man said, is that it. And he said, it is plenty, put it in with the others and see if he notices. And the man thought that he was being made fun of. And he showed it to the Pope, and he told him how he did it, and that he had not moved his arm. And they got a real compass out, and they tried it. And it was. And he got the job, and there was a saying about it, and it is still rude.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7d7abb4517cc48fd151c101dee9a49a5, type: 3}
+  Sky: {fileID: 2100000, guid: 58187383adc28a0089b20e2cbd304838, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c7e562695a3e9ef7020cfb2ed149e37f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ae73c2b37977d2631bc3a83b3f065207, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 15172200
+    RestlessExitVolume: 15169000
+    FrenzyEnterVolume: 15218600
+    FrenzyExitVolume: 15209000

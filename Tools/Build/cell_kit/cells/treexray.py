@@ -232,7 +232,7 @@ SHOTS = {
     "above": {"pos": P(200, 880, 600).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(480, -420, 900).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Orrery", "membrane": "Circuit", "cytoplasm": ("Key", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Catinfront", "membrane": "Crewoftwelve", "cytoplasm": ("Key", "even"), "sky": "Pencil"}
 FLORA = [
     {"species": "Conifer", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.5},
     {"species": "Ivy", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

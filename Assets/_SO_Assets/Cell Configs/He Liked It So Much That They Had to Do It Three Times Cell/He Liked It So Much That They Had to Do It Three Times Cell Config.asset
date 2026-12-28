@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Liked It So Much That They Had to Do It Three Times Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Liked It So Much That They Had to Do It Three Times
+  Description: There was a king, and he was from Germany, and he did not say much, and people were not sure about him. And his son had better parties. So somebody said, you want to go on the river. And they got a barge, and it was gold, and he sat on it. And it was a warm night, in July, and the tide was coming in, so nobody had to row. And there was another barge next to it, and there were fifty men on it, and they all had an instrument, and they had not got anywhere to put their elbows. And there was a man with a big wig, and he had written it. And it had horns in it. And everybody who had a boat came out in it, and there were so many that you could not see the river, you could have walked over. And it went across the water, and it was lovely. And it was an hour. And they got to the end and they put their things down. And the king said, again. And they did it again. And they got to Chelsea, and he got out, and he had his supper, and they sat in the boat. And one of them had a pie. And at three o'clock in the morning he came down the steps, and he got in. And he said, again, please. And the trumpets had gone all wobbly, and it was getting light, and a man on the big fiddle was asleep, and he was still playing. And it was half past four when they got home. And everybody had seen him. And they thought that he was not so bad. And he hummed it on the stairs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 667eccab126e21de9fb18e5bb2238c1c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 49975b10a84bb847e7bf0c7486b9ef77, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 25714200
+    RestlessExitVolume: 25711000
+    FrenzyEnterVolume: 25760600
+    FrenzyExitVolume: 25751000

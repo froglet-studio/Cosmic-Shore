@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: This Way Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: This Way Up
+  Description: You can see that somebody was in a hurry. All of the sand is on the top, held up by nothing, and it hangs down in points where the hills ought to be, and the sun has been put in the well. The camels are used to it. They walk along underneath and look at their feet. There is a man with a rug who has written to complain. He says that it does not say anywhere which way up it goes. It does, but it is under the sand. Fly along below the hills that hang down, over the tops of the palms.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 77f1ac529691b6801164a63576e74b8a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c498bcc1d54a51aa775c9725a064d5b2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dabc3d2a9fd87f2ea0e62fcb91d49642, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 66759200
+    RestlessExitVolume: 66756000
+    FrenzyEnterVolume: 66805600
+    FrenzyExitVolume: 66796000

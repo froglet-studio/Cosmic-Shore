@@ -17,7 +17,7 @@ SEED = 1664
 NAME = "It Is So Her Elbows Keep Warm"
 DESCRIPTION = "You think, what a daft way to do a dog. She's got a ball on each foot and she's got a ball on her tail and she's got one on her head with a bow in it, and there's bits in between with nothing on at all. And she's for ducks. She's a gun dog. They'd have her in the water in November, up to here, and all that hair, it fills up, she'd go down like a sofa. So they've cut it off so she can swim. But she'll catch her death, she'll seize up. So they've left it on the joints. That's her ankles, and that's her hips, and that's a big one on the chest for her heart and that. And the bow's so you can see which one's yours when she's out in the middle. So it all makes sense. And then a queen's seen it. Well. And now it's a lady called Maureen, she's got the scissors, she's got a spirit level. She's been doing that leg since dinner time. And the dog's looking out of the window at a duck."
 SUBJECT = "standard poodle continental clip, pompons that keep a water dog's joints warm, dog grooming parlour"
-PARTS = {"nucleus": "Suds", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Goodboy", "membrane": "Alittleoffthetop", "cytoplasm": ("Bubbles", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "a living poodle, and a lady called Maureen",
     "today": "a queen of France",

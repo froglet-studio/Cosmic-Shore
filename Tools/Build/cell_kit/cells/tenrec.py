@@ -17,7 +17,7 @@ SEED = 1368
 NAME = "There Were Thirty-Two at Breakfast"
 DESCRIPTION = "She has got twenty-nine nipples and thirty-two children, so it's a question of getting up early. They go out in a line. She's at the front, and she can't see very well, and they are all yellow and black stripes, like a long wasp, and they've got a few spines on their backs that they rub together to say where they are. It makes a noise like somebody undoing a very small zip. That means here. Here. Here. Here. She listens to it go all the way down to the end. Then she stops, and they all bump into each other, and she listens to it again. There's one short. No, there isn't, it was eating something. They can go. It's going to be like this until about April."
 SUBJECT = "A tailless tenrec from Madagascar with a litter of thirty-two streaked babies following in a line."
-PARTS = {"nucleus": "Frogchorus", "membrane": "Frogs", "cytoplasm": ("Croaking", "even"), "sky": "Raindrop"}
+PARTS = {"nucleus": "Hummingtop", "membrane": "Frogs", "cytoplasm": ("Croaking", "even"), "sky": "Raindrop"}
 ORIGIN = {
     "maker": "living tenrecs, and dead leaves to look under",
     "today": "a mother with more children than she has places to put them",

@@ -17,7 +17,7 @@ SEED = 1512
 NAME = "It Is a Snake, and That Is That"
 DESCRIPTION = "You put your hand in the hole to see if there's any eggs. And something in there goes ssssss, and up comes a neck, and it's twisting. It's grey and brown with a dark stripe down it, and it goes one way, and then it goes all the way round the other way like somebody wringing out a cloth, and it's got its tongue out, it's a very long tongue. You take your hand out. You take your hand out so fast you hit it on the tree. It's a bird. It's a small woodpecker that can't peck wood. It's no bigger than a sparrow and it's got nothing, it hasn't got a claw worth talking about, and it's just thought, what's the worst thing that could be in a hole? And it's done that. Witches used to tie it on a wheel. That's where the word jinx comes from, it's this bird's name."
 SUBJECT = "A wryneck twisting its neck and hissing like a snake from its nest hole."
-PARTS = {"nucleus": "Birdbath", "membrane": "Roots", "cytoplasm": ("Migration", "even"), "sky": "Giraffes"}
+PARTS = {"nucleus": "Signhere", "membrane": "Swamphouse", "cytoplasm": ("Migration", "even"), "sky": "Giraffes"}
 ORIGIN = {
     "maker": "living wrynecks, and a hole to live in",
     "today": "somebody small, doing an impression",

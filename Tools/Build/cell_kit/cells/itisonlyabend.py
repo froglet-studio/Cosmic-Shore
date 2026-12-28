@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -447,6 +448,7 @@ def build(w):
     carriage(w)
     outside(w)
     core(w)
+    air.fill(w, "teapot", "train", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="cup")
     land.first(w, "soup", "plate", "tray", "chefhat", "pot", "pan", "lampshade", "guest", "hat", "arm", "man", "seat", "cloth", "range", "door", "under", "floor", "side", "ceiling", "bridge", "tree", "window", "house", "wall", "roof", "river", "land", "core", "core")
     room.open_starts(w)
 
@@ -479,7 +481,7 @@ SHOTS = {
     "outside": look(at_(0.80, -420, 190)[0], at_(-0.05, 0, 60)[0], 104, UP),
     "far": look(S * 940 - F * 420 + UP * 900, UP * 600, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Rails", "cytoplasm": ("Kitchen", "streams"), "sky": "Window"}
+PARTS = {"nucleus": "Peel", "membrane": "Rails", "cytoplasm": ("Kitchen", "streams"), "sky": "Nearlycalm"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Gone Home in the Bishop's Hat Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Gone Home in the Bishop's Hat
+  Description: The core is number sixty one, and that is not his hat. They had no pegs. There was a hundred and forty coming, and it is all rock, you can not get a nail in it. And Araminta does the door, she looked at the band, there were some hedgehogs who had come about the washing up. She said, would you mind very much. So that is what they do. You come in, and you give her your hat, and she sticks it on one, and you get a ticket, and he goes and stands in a row. It works ever so well. They have a sandwich. You are to keep still, that is all, and not breathe out all at once. And then about eleven one of them got the hiccups. He is called Peverell. Every time that he goes off, they all go off, it is catching, and all the hats go up in the air, and they come down again, and not on the same ones. Nobody has said anything. The mayor has gone home in a bonnet. And there was one who had finished his sandwich, and nobody had told him that it was all evening, so he put his scarf on and he went. He got the last bus. He said good night to the driver, and the driver took his cap off, and he said, good night, your grace. He has got it by the bed. He has blessed the milk.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c483856e4415c5d991e2a636ab45e823, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f6387f95d138aa58cf94bfd4566a81b5, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 48f796c2129037bf051a263c057ebdf8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cf7394526ee2bddf7be0309a71840f96, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 178605200
+    RestlessExitVolume: 178602000
+    FrenzyEnterVolume: 178660600
+    FrenzyExitVolume: 178651000

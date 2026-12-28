@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -441,6 +442,7 @@ def build(w):
     heaps(w)
     orchard(w)
     core(w)
+    air.fill(w, "barrel", "road", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="wheel")
     land.first(w, "collar", "hat", "arm", "man", "wasp", "juice", "hanging", "lever", "horse", "axle", "stone", "trough", "vat", "cheese", "bed", "apple", "trunk", "leaves", "window", "house", "wall", "roof", "yard", "land", "core", "core")
     room.open_starts(w)
 
@@ -473,7 +475,7 @@ SHOTS = {
     "horse": look(G(-30, 120, -210), G(240, 80, 60), 104, UP),
     "far": look(-F * 760 + S * 460 + UP * 960, UP * 640, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Blossom", "cytoplasm": ("Orchard", "streams"), "sky": "Window"}
+PARTS = {"nucleus": "Peel", "membrane": "Trojanhorse", "cytoplasm": ("Orchard", "streams"), "sky": "Window"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

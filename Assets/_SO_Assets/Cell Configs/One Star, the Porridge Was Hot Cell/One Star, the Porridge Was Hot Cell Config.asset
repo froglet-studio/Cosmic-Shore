@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Star, the Porridge Was Hot Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Star, the Porridge Was Hot
+  Description: The core is the star. They only got the one. They had thought that it would be nice to have somebody in, for a bit of company, and the last one had come without being asked and she had seemed to like it. So they let it by the week. Prudence does the beds and he does the breakfast, and they go and stop at his sister's. And everybody who comes has to say how it was, on a card, out of five. The first one said that the porridge was hot. So he did it earlier. The next one said that the porridge was cold. There is one card that says that the chair in the kitchen was much too big, and there is one that says that it was much too small, and those are from a husband and a wife. There are a hundred and eighty cards now. They have put all of them up, they thought that you had got to. He has read out the one about the smell. He does not say anything after that one, he just goes and has a look at the wood. And Prudence has found out something, she has been through them with a pencil. There is a card in it every spring, and it has no name on, and it is in very yellow crayon. It has always got all five stars coloured in, and it has got one more drawn on the end. It says, just right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ca859a7358425bd49138fb256088e8db, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dbd8da476e4ae6d8cfc21ff8267fcf88, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2a419a340a08026d76ae58081ff108e2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12500
+    RestlessExit: 12300
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 152855200
+    RestlessExitVolume: 152852000
+    FrenzyEnterVolume: 152909600
+    FrenzyExitVolume: 152900000

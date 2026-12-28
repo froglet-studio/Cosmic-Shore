@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only Until Hers Are Ready Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only Until Hers Are Ready
+  Description: The core is hers. They are gold, with a green spot, they were her grandmother's. There was only a bit of a rattle. She thought that it might be the damp. And Mr Paddock put them up on the hook, and he is a toad, he has never flown in his life, and he sucked the air in through his teeth. He said, who did these for you. And he said that he could get the part, but it would have to come from Belgium. He has got a hundred and forty pairs in, as it is. It is the time of year. And Columbine said, but I have got to be at a christening. So he went round the back, and he was gone for a bit, and he came out with these. It is so that you can still get about. They come with it, there is nothing to pay. They are off a bat. They are black, they are a good plain leather, and there is a scratch on one that he has made her sign for. And she said some things that you do not hear from a fairy, and she put them on. They do not flutter. They go. She has been round the church twice, and one of those was upside down. And that was a month ago. He has rung up three times to say that hers are done, and there is only ever somebody singing, a long way off, and the wind.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8798ed6df6f3b5113e0736f29f3b5f54, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f03a6a91ae6db07aa34a88234ef39762, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f5d79b2cc377fcc790d0bfa232741588, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8845740a911240d0d966338d022ba1ba, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 25700
+    FrenzyExit: 25100
+    RestlessEnterVolume: 158021200
+    RestlessExitVolume: 158018000
+    FrenzyEnterVolume: 158081600
+    FrenzyExitVolume: 158072000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Not Ask Where Down Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Not Ask Where Down Was
+  Description: A man brought a horse for the king, and it was made of black wood, and it did not eat. And he said, it flies. And the king said, what do you want for it. And he said, your daughter. And she had a look round the curtain at him and he was a hundred, and he had got teeth like a rake. And her brother said, I will have a go of it first. And he got on, and he kicked it. And the man said, there is a peg, you just turn that. And he turned it. And it went straight up. And they all watched, and he got smaller, and the king said, that is very good, now make him come down. And the man said, he did not ask me about down. And they put him in prison. And up there it was cold, and he could not hear anybody. And the sun was getting bigger. And he thought, whoever made this has made a way to stop it. And he felt all over it, behind the ears and under the mane, and on the left side there was another peg, and it was as small as a chicken's eye. And he turned that. And it went down so soft, like a leaf. And he landed on a roof, and it was a palace, and it was not his. And there was a princess, and she was asleep, and she said, how did you get up here. And he said, do you want to see something.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5b5bf23fa9e4d356fa8250d930b21069, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 62b3039a643b1c8a2046a1f8063775c8, type: 3}
+  Sky: {fileID: 2100000, guid: 96df0cf645a53a9c1a1e20d8c8494d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 90549d00333aedf194f3c7fdb20ff2fe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 77fa467d3dd0403efd402b243b63fd91, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 29885200
+    RestlessExitVolume: 29882000
+    FrenzyEnterVolume: 29932600
+    FrenzyExitVolume: 29923000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Warm and It Is Dry and It Has Lights On Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Warm and It Is Dry and It Has Lights On
+  Description: Looking down a road tunnel with a rhinoceros asleep in it, right across both lanes, and the core's the light at the end. It was raining. It's found a very long cave with the heating on, and it's got little lights down the both sides. It's had a look along it, and it's lain down on the join. And the first one's stopped, and it was a bus. And they've put their hazards on. And somebody's gone to peep, and somebody else has gone, don't. So it's very quiet, there's four hundred cars in there. There's people talking that have lived next door for years. There's a lady gone down the row with a cake. And it's snoring, and it goes along the tiles, and you can feel it in your feet. The road was shut for six hours. They've put it on a blue sign. It says rest area.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 8e19c1f481a8efd61ba44cb017c748a7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b92334acbc7dbda2923ef0d918b8faa1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: affddda0cbdbffaa7a7f68801287ae27, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 16500
+    FrenzyExit: 15900
+    RestlessEnterVolume: 57782200
+    RestlessExitVolume: 57779000
+    FrenzyEnterVolume: 57830600
+    FrenzyExitVolume: 57821000

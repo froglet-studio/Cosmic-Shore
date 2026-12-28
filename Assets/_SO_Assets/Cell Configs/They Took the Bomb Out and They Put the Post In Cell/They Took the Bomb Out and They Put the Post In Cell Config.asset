@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Took the Bomb Out and They Put the Post In Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Took the Bomb Out and They Put the Post In
+  Description: It is a rocket and it is red and blue, and it is coming down in a field, and it is full of letters. And it was a proper one, it was the kind that you have in a war. And they took the bang bit out of the end, and they put in two metal boxes, and there were three thousand letters in them. And they were all the same letter. And a submarine fired it, and it went over the sea, and it only took twenty two minutes, and it landed on its tummy. And the postmaster was there, and he had got his hat on, and he opened it with a screwdriver. And he said, before there is a man on the moon you will get your letters by rocket. And there were stamps on them for four cents. And nobody ever did it again. And there was a man on the moon ten years after. And my birthday card took nine days, and it was only from my aunty in Leeds.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6f3ed46efbbe9cd36f0719e0e0d45cbd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 03ea9e6614f0d89ed77a662ca27b71bc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 60873200
+    RestlessExitVolume: 60870000
+    FrenzyEnterVolume: 60919600
+    FrenzyExitVolume: 60910000

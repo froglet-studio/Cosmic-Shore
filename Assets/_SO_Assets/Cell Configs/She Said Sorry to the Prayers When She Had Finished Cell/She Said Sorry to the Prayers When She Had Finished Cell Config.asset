@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said Sorry to the Prayers When She Had Finished Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said Sorry to the Prayers When She Had Finished
+  Description: There was a lady, and she had to write about a prince, and she had not got any paper, and she was at the back of the palace behind a curtain. And it was the moon that did it. And she was at a temple, and it was by a lake, and there was the moon in the sky and there was the moon in the water. And it all came at once. And the only paper that there was had got prayers on the other side, and she turned it over. And she wrote it all down as quick as she could, and she said sorry to the prayers after. And it was about a prince, and he was very handsome, and he was never happy for long. And it went on for fifty four chapters. And there were four hundred people in it, and she did not call any of them by their names, because it would have been rude, and she called them by what they had on. And everybody at the palace read it. And they passed it round behind the screens, and they had it read to them while they had their hair brushed, and it was six feet long. And a girl got the whole lot in a box, and she got in behind her curtain, and she said, I would not change places with the empress. And it was the first one. There had not been any novels until then. And it stops in the middle, and nobody knows if she had finished.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e4d7316d219e9f89fe0ecfd690fd1d4d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b93150c5c3d1dd477c0c9936f8b3ed06, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3930f84254ef1f4e99a84cac176d611a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 25204200
+    RestlessExitVolume: 25201000
+    FrenzyEnterVolume: 25250600
+    FrenzyExitVolume: 25241000

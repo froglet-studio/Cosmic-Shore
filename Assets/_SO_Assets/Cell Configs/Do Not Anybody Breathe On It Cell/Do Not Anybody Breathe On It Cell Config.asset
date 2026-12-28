@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Anybody Breathe On It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Anybody Breathe On It
+  Description: The desert has found a drop of water. It is the only one it has ever had. All of the dunes have come from miles away and are standing round it on tiptoe. The oldest has got a hand cupped round it. Do not anybody breathe on it, it says. A camel has gone very quiet at the back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b62fa2544b6551c90d9d9a544c12229c, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 76bc784f241d13357d17107ef0fe51c8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: da7a08ebaf56b62e49792e2d0e967c98, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14100
+    RestlessExit: 13900
+    FrenzyEnter: 23600
+    FrenzyExit: 23000
+    RestlessEnterVolume: 85692200
+    RestlessExitVolume: 85689000
+    FrenzyEnterVolume: 85739600
+    FrenzyExitVolume: 85730000

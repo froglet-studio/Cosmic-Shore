@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Dip in the Ground and They Dug for Ever Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Dip in the Ground and They Dug for Ever
+  Description: It is a hole and there is something down it. And there was a boy, and he found a dip in the ground under a tree, and there was a bit of rope up in the tree. And it was an island, and there had been pirates, so he got his friends. And they dug down ten feet and there was a floor, and it was logs. And they pulled it up and there was not anything under it. And ten feet after that there was another one. And another one. And there was a stone with writing on and nobody could read it. And then it was dinner time, and when they came back it had filled up with the sea. And they have been digging for two hundred years. And a president had a go. And they have found a button. And it might only be a hole.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a181bbf624c5f32392993718763d9f89, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a45c3cb09f633e04142f50bf2640cbdc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 70158200
+    RestlessExitVolume: 70155000
+    FrenzyEnterVolume: 70205600
+    FrenzyExitVolume: 70196000

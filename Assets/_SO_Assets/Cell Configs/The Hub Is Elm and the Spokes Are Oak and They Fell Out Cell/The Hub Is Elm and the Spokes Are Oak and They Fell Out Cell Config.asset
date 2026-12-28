@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Hub Is Elm and the Spokes Are Oak and They Fell Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Hub Is Elm and the Spokes Are Oak and They Fell Out
+  Description: They had been in the same yard for seven years, seasoning, and they had never said good morning. The oak thought that the elm was soft. And the elm said that at least it had some give in it. And the ash thought that they were both of them old. And there was a man came out, with a pencil. And he cut a hole in the elm, and there were twelve of them. And he hit the oak in with a mallet. And there it was, up to its neck in it. And he put the ash on the ends. And there they all stood, not looking at one another. And it was as loose as a bag of sticks. And he went in. And he came out with a hoop, and it was so hot that it was singing, and there were four of them running with it. And they dropped it over. And there was fire, all round, there was the ash with its hair alight. And he shouted. And there was the bucket. And there was such a noise. It was steam, and it was every one of those joints going home. And you could not have got a hair in. And it was quiet. And there was a bit of a tick. And the oak said, are you there, and the elm said that it was. And they did sixty years. There was hay, and there was a wedding, and there was a piano. And they never once let go. Fly in between the spokes, round the hub, round the core, and out along the road.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 84f21899f3ca6dcf4aeec276b0f4fe27, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 428731e82173bef04029138adce7ecd9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 59774200
+    RestlessExitVolume: 59771000
+    FrenzyEnterVolume: 59821600
+    FrenzyExitVolume: 59812000

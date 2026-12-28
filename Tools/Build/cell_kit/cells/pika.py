@@ -16,7 +16,7 @@ KEY = "pika"
 SEED = 1115
 NAME = "It Has Put Some By"
 DESCRIPTION = "It lives among the rocks at the top of a mountain, and it does not sleep through the winter, so all summer long it makes hay. It goes out and comes back with its mouth full of flowers, thirteen thousand times. It lays them out in the sun first. It puts the poisonous ones at the bottom, because those keep, and by the time it gets down to them they are all right. The core is what the hay is round. Fly in at the front of the stack and out by the way the pika goes."
-PARTS = {"nucleus": "Mountaintop", "membrane": "Thistles", "cytoplasm": ("Threshing", "streams"), "sky": "Cowherd"}
+PARTS = {"nucleus": "Mountaintop", "membrane": "Onetopofanother", "cytoplasm": ("Threshing", "streams"), "sky": "Cowherd"}
 ORIGIN = {
     "maker": "a living pika at the end of the summer",
     "today": "a creature eats a thing where it finds it",

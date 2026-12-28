@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Who Put That There Cell Config
+  m_EditorClassIdentifier:
+  CellName: Who Put That There
+  Description: The core is his shin. He has lived here for nineteen years, and so has the table, and he knows just where it is. It is not there. It is here. The low tables come out at night. They wait until the light is off, and they lift up their skirts, and they all go two inches to the left. They have got a corner each. It is the only thing they have got, and they keep it nice. He is not allowed to shout, because everybody is asleep, so he is doing it with his face. He goes round and round on the one leg, with his mouth open and no noise coming out. That one there has had him twice this week. It has got his name on it. In the morning it will be back on the four little dents in the carpet, with a bowl of nuts on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cfed16c0c4f943f68de708df45b0159a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 35afdb9e850ced48f7cebfa4a3e1f483, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 64772200
+    RestlessExitVolume: 64769000
+    FrenzyEnterVolume: 64824600
+    FrenzyExitVolume: 64815000

@@ -17,7 +17,7 @@ SEED = 1351
 NAME = "They Wrote Off for Another One"
 DESCRIPTION = "It is a zebra at the front and somebody lost interest. There were so many of them that nobody counted. They used to stand with the ostriches, because the ostriches could see and they could hear. The last one was a mare in a zoo, in Amsterdam, and she died one August, and they were sorry, and they wrote a letter asking if somebody could please send them another. It was some time before the answer came. There weren't any. There hadn't been any for years. She'd been the only one in the whole world, all that time, eating her hay, and there had been a queue for the elephant."
 SUBJECT = "A quagga, the extinct half-striped zebra; the last one died in Amsterdam zoo in 1883."
-PARTS = {"nucleus": "Elephants", "membrane": "Hourglasses", "cytoplasm": ("Waiting", "even"), "sky": "Trilithons"}
+PARTS = {"nucleus": "Liontamer", "membrane": "Hourglasses", "cytoplasm": ("Waiting", "even"), "sky": "Trilithons"}
 ORIGIN = {
     "maker": "quaggas, from before anybody was counting",
     "today": "a creature whose pattern gives out half way",

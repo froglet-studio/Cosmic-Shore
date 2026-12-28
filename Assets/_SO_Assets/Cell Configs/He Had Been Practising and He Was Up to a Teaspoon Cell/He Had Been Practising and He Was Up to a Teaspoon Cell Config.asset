@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Been Practising and He Was Up to a Teaspoon Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Been Practising and He Was Up to a Teaspoon
+  Description: Somebody had poisoned his dad, and it was at dinner. And he was only eleven, and he was the king now, and he thought, I do not like the look of that soup. So he ran away, and he lived in the woods for seven years, and he had a horse. And he had an idea. He thought, if I have got to have it then I will have it when I say so. And he had a tiny bit, and he had a bad tummy. And the next day he had a tiny bit more. And he did all of them. He did the mushroom ones, and he did the snake ones, and he did the one that is off a frog. And there were some ducks, and they ate nothing but poisonous plants all day and they were very well, so he had some duck. And he had got a garden, and you were not to touch anything. And he had got a man who only did the labels. And he had fifty four things in one bottle, and he had it before his breakfast, with some honey. And when he had people round he would have his, and then he would have theirs. And they stopped asking him to swap. And he could speak twenty two languages, and he could say, no thank you, I have already had some, in all of them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 42bbd212958efb65347413dc921aa089, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: bfb3bf58d5eada542ac25fde83f70c34, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: 47248dca0b00edf2000b788e75633f9e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d6a5f8cda77dd1dc4fbc260255310028, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b72505db27d2cf9adcbb984ea04fd8d4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 46332200
+    RestlessExitVolume: 46329000
+    FrenzyEnterVolume: 46378600
+    FrenzyExitVolume: 46369000

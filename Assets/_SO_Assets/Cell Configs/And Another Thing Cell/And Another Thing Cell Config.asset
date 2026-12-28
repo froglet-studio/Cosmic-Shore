@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: And Another Thing Cell Config
+  m_EditorClassIdentifier:
+  CellName: And Another Thing
+  Description: The core is the perfect answer. It is short, and it is quite polite, and there is nothing at all that anybody could say back. It was for a man called Clive. They start on it as soon as the door has shut. It comes in as only er, and they knock the er off, and it goes on the wheel. You would not believe how much comes off. By the time that it gets to the finishing bench it could take your eyebrows away. Then it goes on a cushion, and a boy runs down the stairs with it as fast as he can. There are four hundred stairs. When he gets to the bottom he can always see the bus going. So they bring them all back up and they put them on the shelf. They are beautiful. There is one there that would have finished the whole business with the piano in 1954. Now and then somebody dusts it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 344c7056f301935a45b4d209d717be6b, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 976684e45f71a75ac057572788045b03, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d063237e561608a41183052428622c46, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 23600
+    FrenzyExit: 23000
+    RestlessEnterVolume: 121530200
+    RestlessExitVolume: 121527000
+    FrenzyEnterVolume: 121583600
+    FrenzyExitVolume: 121574000

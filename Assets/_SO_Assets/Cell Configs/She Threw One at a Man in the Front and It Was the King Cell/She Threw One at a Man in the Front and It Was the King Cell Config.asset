@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Threw One at a Man in the Front and It Was the King Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Threw One at a Man in the Front and It Was the King
+  Description: She sold oranges. And you had to shout, because everybody was talking, and there was a play on as well. And she stood with her back to it, and she had got a basket, and they were sixpence, and that was a lot. And if somebody was rude to her then she was ruder. And everybody used to come for that and not for the play. And so they said, you had better come up here then. And she could not read. And she had them read it to her, and she got it in one go. And there was one where she was a lady, and she had to stab herself, and it was very sad, and people had got their hankies out. And some men came to carry her off. And she sat up, and she said, put me down, I have got to do the end bit. And the king was in the front, and he laughed so much that he had to hold on to his dog. He had got a lot of dogs. And after that she had a house, and there was a wall, and he would come down his garden and she would be on the top of it, and they had a chat. And she had a bed that was all silver. And when he was dying he said, do not let poor Nelly starve. And they did not.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ff1508d09cb59acefe68dde962bbb27a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 15c60c8c544d4d3fcee2eb505bec554d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f5a618203755a47eec843e82211c8393, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 11de3404543a5652ee879ebaa4a4cf47, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 41139200
+    RestlessExitVolume: 41136000
+    FrenzyEnterVolume: 41185600
+    FrenzyExitVolume: 41176000

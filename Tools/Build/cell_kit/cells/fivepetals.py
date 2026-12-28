@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -154,6 +155,7 @@ def build(w):
     venus(w)
     road(w)
     core(w)
+    air.fill(w, "flower", "trail", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="pot")
     land.first(w, "people", "clay", "stick", "roof", "venus", "line", "edge", "dot", "core")
     beds(w, G0 - 4)
     room.open_starts(w)

@@ -17,7 +17,7 @@ SEED = 1543
 NAME = "Nobody Said Left"
 DESCRIPTION = "They were on the mud. There were four hundred of them, all with their heads down, going like sewing machines, and then they're not on the mud. They're a thing. It goes along low over the water, and it's brown, and it leans, and it goes white, the whole of it, like somebody turning over a tablecloth, and then it's brown again and it's round behind you. Nobody's in charge. They've filmed it, and they've slowed it right down, and there isn't one that goes first, or there is, and it's a different one every time, and it doesn't know. Each of them's only watching about seven of the others. They've never bumped. And then they come down, and every one of them puts its head down where it left off, and one of them says, what was that? And the one next to it says, what was what?"
 SUBJECT = "A flock of dunlin waders turning together over the mud of an estuary."
-PARTS = {"nucleus": "Moire", "membrane": "Mangrove", "cytoplasm": ("Feather", "streams"), "sky": "Waders"}
+PARTS = {"nucleus": "Hippopotamus", "membrane": "Mangrove", "cytoplasm": ("Feather", "streams"), "sky": "Waders"}
 ORIGIN = {
     "maker": "living dunlin, and a falcon somewhere about",
     "today": "nobody in particular",

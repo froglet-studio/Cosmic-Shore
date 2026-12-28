@@ -162,7 +162,7 @@ SHOTS = {
     "cards": eye([-820, 420, -700], [-300, 100, -200], 100),
     "towers": eye([200, 100, 1100], [0, -100, 300], 108),
 }
-PARTS = {"nucleus": "MusicBox", "membrane": "Keys", "cytoplasm": ("Note", "even"), "sky": "Patchwork"}
+PARTS = {"nucleus": "Signhere", "membrane": "Keys", "cytoplasm": ("Hemming", "even"), "sky": "Patchwork"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

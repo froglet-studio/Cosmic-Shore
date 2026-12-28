@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Sold Everybody a House and He Had Made the Country Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Sold Everybody a House and He Had Made the Country Up
+  Description: It is a map and there is a town on it and there is not a town. And he was a soldier and he came home and he said that he was the prince of somewhere. And it was called Poyais. And it had got a bank, and an opera house, and the rivers had bits of gold in. And he had a book about it, and money with his face on, and there was a guitar song. And people gave him everything they had got, for a field. And there was a man who was going to be the shoemaker to the princess. And they went on a ship, two ships. And there was a beach and there were some trees, and that was all that there was. And they had brought a chest of the money. And he went to France and he did it again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a2b06309b192e6c15302e3db82d2e42c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 01e1be55b7511aa76b8f9b46e131b34a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 47541200
+    RestlessExitVolume: 47538000
+    FrenzyEnterVolume: 47588600
+    FrenzyExitVolume: 47579000

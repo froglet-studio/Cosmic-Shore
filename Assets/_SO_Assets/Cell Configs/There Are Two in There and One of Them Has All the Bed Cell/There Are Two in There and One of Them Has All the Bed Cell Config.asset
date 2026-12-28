@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are Two in There and One of Them Has All the Bed Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are Two in There and One of Them Has All the Bed
+  Description: There were two of them in there and there had always been two. And there was one who slept in the middle. And the other one said, move over. And he did not. And he said, move over, and he gave him a push, and it was like pushing the sea. And so he slept along the edge with his nose on the wall. And it was a nice room, it was round, and there was a green light came in, and somebody had put a great deal of air in it. And he thought about it all night. He thought, it is not fair, he is twice my size. And he thought, he has got all of the blanket. And it came on to rain, it was a very big storm, the whole place went round and round. And the lightning came. And he did not say anything. He was only a very small chickpea. And the big one, who was asleep, moved over. And he put his back against him. And it was as warm as a loaf. And in the morning he was in the middle again. And the little one had his nose on the wall. And he has not mentioned it. Fly in at the front, round behind the big one, and take your shoes off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 21d263dfa83ef23eab4d58c13e03751f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6ef17da0d3a8264cc26bbf50a2b77922, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7800
+    FrenzyExit: 7200
+    RestlessEnterVolume: 19839200
+    RestlessExitVolume: 19836000
+    FrenzyEnterVolume: 19886600
+    FrenzyExitVolume: 19877000

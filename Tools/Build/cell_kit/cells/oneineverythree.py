@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -151,6 +152,7 @@ def build(w):
     hat(w)
     crochet(w)
     core(w)
+    air.fill(w, "shell", "river", (W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]), SHOTS, SEED, second="button")
     land.first(w, "people", "hook", "bobble", "hem", "stitch", "hat", "core")
     beds(w, G0 - 4)
     room.open_starts(w)

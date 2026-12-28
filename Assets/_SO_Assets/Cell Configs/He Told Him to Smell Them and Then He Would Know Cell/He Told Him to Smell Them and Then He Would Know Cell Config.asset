@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Told Him to Smell Them and Then He Would Know Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Told Him to Smell Them and Then He Would Know
+  Description: There was a painter, and he was very good, and he was always in trouble. And he had a big black hat, and he had a sword, and he was not allowed to have it. And he used to do saints, and they had dirty feet, and people got cross. And he went out for his dinner with two friends. And it was called the Moor. And he had artichokes. And there were eight of them, and there were four that were done in butter and there were four that were done in oil. And they all looked the same. So he said to the waiter, which ones are which. And the waiter picked one up, and he put it to his nose, and he said, smell it, and you will know. And he may have meant it nicely. And the painter got up, and he did not say a word, and he threw the plate. And it hit him just here, under the moustache. And there were eight artichokes, and they went everywhere. And there was one in the lamp. And there was one that went down a lady's back, and it was one of the ones in butter. So now they knew. And he got hold of his friend's sword. And the waiter went out of the door and he went to the police, just as he was, with a leaf on. And they wrote it down. And that is how we know. It is all in the book. And it does not say that he was a genius. It says about the butter. And there was a boy in the corner, and he was watching the light. It was coming in from one side and all the rest of it was black.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fda9facefaf2bfc2a8d742ffe5189b8a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6508a9cbab902b614c931007632d6fcd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 47464200
+    RestlessExitVolume: 47461000
+    FrenzyEnterVolume: 47510600
+    FrenzyExitVolume: 47501000

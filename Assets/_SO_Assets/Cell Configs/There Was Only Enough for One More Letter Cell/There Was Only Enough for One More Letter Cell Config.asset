@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Only Enough for One More Letter Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Only Enough for One More Letter
+  Description: The core is the last bit. There is always a last bit. You are all in there together and it is warm and it is ever so sweet, and somebody gets hold of the top and twists. And it is Mr. Dodd at the bottom, he is an ant, he has got the list. He sends you out in the right order. He had done the Happy. He had done the Birthday, and that is a brute of a word, there is the H and the D and the Y. And then he looked at the list and it was Maureen. He looked round. There was some of it up the sides. They got M and they got A and they got U and they got R, and it was a thin sort of R. And there was only enough for one more. There was a bit of a silence. You could do an E, but then where are you? The icing did not say anything. It had only ever wanted to be a rose. And Mr. Dodd could see out of the end. It was Norman who was doing it, he had got his tongue out. He had stopped and he had gone red. He has been giving her the crusty ones since March. So Mr. Dodd got behind it, and he shoved. And it was not an E. It was two lines, and they crossed over in the middle. She has kept that bit in the tin. Nobody else has ever called her Maur.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1df3269d9c6e642cb24fda402ea117ca, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6bc5dd180fbc61fd804a73ec3c971720, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9168b3beae9e24ebdaee7f4e2cadea62, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 104955200
+    RestlessExitVolume: 104952000
+    FrenzyEnterVolume: 105017600
+    FrenzyExitVolume: 105008000

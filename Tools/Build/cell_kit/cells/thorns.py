@@ -133,7 +133,7 @@ SHOTS = {
     "spines": {"pos": (D0 * 800 + O0 * 210).tolist(), "target": (D0 * 790 - O0 * 40).tolist(), "fov": 90},
     "roof": {"pos": (D0 * 1130 + O0 * 260).tolist(), "target": (D0 * 780).tolist(), "fov": 86},
 }
-PARTS = {"nucleus": "Cactus", "membrane": "Plains", "cytoplasm": ("Treetops", "streams"), "sky": "Giraffes"}
+PARTS = {"nucleus": "Pincushion", "membrane": "Plains", "cytoplasm": ("Treetops", "streams"), "sky": "Giraffes"}
 FLORA = [
     {"species": "Protea", "element": "Mass", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.9},
     {"species": "Groundsel", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},

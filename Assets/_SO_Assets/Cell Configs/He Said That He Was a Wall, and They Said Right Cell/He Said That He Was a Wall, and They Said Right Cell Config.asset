@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That He Was a Wall, and They Said Right Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That He Was a Wall, and They Said Right
+  Description: It was for a wedding, and it was the duke's wedding, and they had never done a play before. One of them did weaving and one of them did bellows and one of them mended saucepans. And it was about two people who live next door and they are in love, and there is a wall, and there is a hole in it, and they whisper through the hole. And they said, we can not bring in a wall. And they thought about that for a good long while. And the weaver said, somebody has got to be it. So the one who did saucepans had some plaster put on him, and he came on, and he said, I am a wall. And he held two of his fingers up, and he said, and this is the hole. And the one who was the lady had got a bit of a beard coming. And they did a kiss through it, and she said that it was mostly wall. And then there was a lion, and he said, I am not really a lion, please do not be frightened, I do carpentry. And there was the moon, and he had got a lantern, and he had brought his dog. And then everybody was dead by mistake. And the weaver was dead for about five minutes, and he kept on sitting up to tell them. And the duke's friends said some very funny things all the way through, quite loud. And the wall could hear them. But he had not been told that he could go off yet. So he just kept his arm up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a598a4212a504a2194ff54c7ceb733d4, type: 3}
+  Sky: {fileID: 2100000, guid: bea500c35026375648e14ff0b6adc3d8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 20c8d2a995d0ea4326813fb77d2fae3b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e952f99cc1a0068dad4d6ca261f67730, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 47023200
+    RestlessExitVolume: 47020000
+    FrenzyEnterVolume: 47069600
+    FrenzyExitVolume: 47060000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Only Come in to Warm Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Only Come in to Warm Up
+  Description: The core is the stove. It only takes the one kettle. Captain Ferris dug the hole himself, and he got in, and he got the stove going, and he had just taken off one boot when somebody else came in. It was somebody very large. They shook themselves, politely, in the doorway. They went round to the far side, and they lay down, and they shut their eyes. The Captain shut his. That was at nine. He has got one eye open now, only a bit. He can see a very big white back. He can see that it is not breathing like a person who is asleep, it is much too regular. He knows, because he is doing it as well. They have both been doing it for five hours. He thinks that if he gets the biscuits out then that will be rude, and if he does not offer, that will be rude, and that there are six. It is ever so warm in here with two. The wind has dropped, he noticed that at about one. He has not said. And over on the far side there is one small black eye, and it has seen the window go blue, and it knows that it is morning. And it has shut again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 0482fc16c8ca675aa4f665ce30cbbc8d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 756f6e749eee1e82e0ab566acab60ab8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 92626f7f4ca38bdba067ec9dde1ac00e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 265555200
+    RestlessExitVolume: 265552000
+    FrenzyEnterVolume: 265607600
+    FrenzyExitVolume: 265598000

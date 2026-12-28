@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -348,6 +349,7 @@ def build(w):
     folk(w)
     island(w)
     core(w)
+    air.fill(w, "flower", "road", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="lantern")
     land.first(w, "hat", "head", "arm", "man", "duck", "fruit", "tray", "fan", "step", "gate", "shrine", "tier", "parasol", "rice", "thatch", "hutch", "palm", "rock", "sand", "sea", "field", "core")
     room.open_starts(w)
 

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Teething Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Teething
+  Description: The core is the tooth. It is his first, and he has not slept since Sunday, and nor has anybody else as far as the coast. He has gone all pink. He has got his fist in. They gave him a nice bit of slate from the cold end of the cave, and he went through that, and he has had the step, and there used to be a hill out at the front there. He has got a hundred and thirty dummies. They are granite, his father does them of an evening, and he throws every one of them out of the pram, and there is a village down there that has had to move the school. And they sent for the lady. She comes up on her bicycle. Mrs. Tregenza has been doing babies for thirty one years and she does not hold with fuss. She stood on the coal box. She said, open wide, my handsome, and she had a look round with a lantern, and she put her arm in up to the shoulder. She said, there he is. She said, that is a beauty, that is. She rubbed it with her thumb. And it all went quiet. You could hear snow. All the lights went out one after another right the way down the valley. She is not allowed to take her thumb away. She has been up there since Tuesday. They have brought her a chair, and a pie, and somebody is doing her other babies.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f88fbadf79f87505b374b2642930136, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ca4a724b417859242b8f9eb769841e5b, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3a82cf2ccffc171755e5d7550c24587e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cac7108bb9d52c62f2f46c0be8d902ef, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 179416200
+    RestlessExitVolume: 179413000
+    FrenzyEnterVolume: 179470600
+    FrenzyExitVolume: 179461000

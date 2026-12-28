@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only for a Laugh and He Would Not Let Them Have It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only for a Laugh and He Would Not Let Them Have It
+  Description: It is a zoo and it is on two pianos. Camille Saint-Saens. It was in February in 1886, and he was on his holidays in a little town in Austria, and he was meant to be doing a big serious one, with an organ in it. And he did this one instead, because it was more fun. There is a lion, and there are some hens. There is an elephant and he is dancing, and it is a fairy's dance but it is on the double bass. There are tortoises, and they do the can can, but they do it extremely slowly. There are some kangaroos, and they stop, and they look at you. There is a fish tank. There are the skeletons, in the museum. And there are some people practising the piano, and he put them in with the animals. And he played it to his friends at a party, and they laughed until they cried. And then he put it in a drawer. And he said that nobody is to play it, not until I am dead. He thought that people would think he was not serious. And he let them have one, and it was the swan. And it was thirty five years. And then they got it out. And it is the only one of his that everybody knows. It did take the other ones a bit by surprise.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce994cda4555ce67a0fba40b58421a05, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4adec9b8a0dc421bafcc2fa7983f7e45, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 718a3a4de8d792c0a6aa0556ca763e96, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 19220200
+    RestlessExitVolume: 19217000
+    FrenzyEnterVolume: 19266600
+    FrenzyExitVolume: 19257000

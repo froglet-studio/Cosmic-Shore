@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Joined Them All Up and It Was the Tooth They Remembered Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Joined Them All Up and It Was the Tooth They Remembered
+  Description: He had got one bad one, and it was at the front. And it was dead, and it had gone dark, and it was sort of blue. And he was the king, so nobody liked to say. And you would be talking to him, and it was all about ships, and you would be looking at it. And he did a lot of things. There were some people over here, and there were some people over there, and there was water in the middle, and they did not speak to each other. And he went and he got them all talking. And he built a bridge, and it was half a mile long, and it was all oak, and you could get two carts on it. And he built some forts, and they were perfectly round, and nobody knows how he did the measuring. And he put up a great big stone for his mum and dad, and he had a lion put on it, and a snake. And he had it written on there what he had done. And it did not say anything about the tooth. And he had a son who was called Forkbeard. And then it was a thousand years. And some people had got a thing that joined up all the telephones with no wires, and they wanted a name for it. And one of them had just been reading a book.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9142c2a05d74d773ade06e6b10a2d272, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2b777c05f597ae73cb7fee0b057b14b4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7aad5065b6dda4f73ef3816afb5074a5, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9539c947405e123a8b8a4b2b9e7cf0fc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7129d91dc9c199f1630514228a681103, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 50112200
+    RestlessExitVolume: 50109000
+    FrenzyEnterVolume: 50158600
+    FrenzyExitVolume: 50149000

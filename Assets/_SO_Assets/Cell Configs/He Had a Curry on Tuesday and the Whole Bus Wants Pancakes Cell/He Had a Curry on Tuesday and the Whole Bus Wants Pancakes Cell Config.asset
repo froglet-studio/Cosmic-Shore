@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had a Curry on Tuesday and the Whole Bus Wants Pancakes Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had a Curry on Tuesday and the Whole Bus Wants Pancakes
+  Description: It was only a bit. It was in a very good curry, he had had it twice. And he had got on the bus on the Wednesday, and there was a woman in front of him, and she put her book down. And she did not know why. And she was in a kitchen, she was six. There was snow, and there was a stove, and there was somebody singing with their back to her. And she had not thought of it for fifty years. And the man behind the paper had got his eyes shut. And there was a boy said, who has got pancakes, and nobody had. And they all looked in their bags. And he sat there. He could not smell it himself, you can not, he thought that they were a friendly lot. And they went by their stops. There was one after another, and nobody rang the bell. And the driver had got his window down, and he had got it up again. And it was getting dark. And they had begun to talk to one another, there was a woman was showing somebody how you turned them. And the driver stopped. It was the end of the line, there was a field. And there was a small place there with a light on. And they all got off. And there was a man in the door in an apron. And he said, how many, and he had only come in to sweep up. Fly in along a pod, down the inside of the curve, round the core, and out where it has split.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f6fa67a1db5c789b77496e0b953af731, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 93093514ed374f9edb498748c605aebe, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 29298200
+    RestlessExitVolume: 29295000
+    FrenzyEnterVolume: 29345600
+    FrenzyExitVolume: 29336000

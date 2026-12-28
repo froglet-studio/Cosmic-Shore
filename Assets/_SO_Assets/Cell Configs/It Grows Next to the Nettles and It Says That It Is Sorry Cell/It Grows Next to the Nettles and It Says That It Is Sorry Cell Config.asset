@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Grows Next to the Nettles and It Says That It Is Sorry Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Grows Next to the Nettles and It Says That It Is Sorry
+  Description: They have been neighbours for as long as anybody can remember. And the one of them is very pleasant, and it has got big soft hands. And the other one is as he is. And there was a boy who came down there after a ball. And there was a yell. And the dock put down what it was doing. And it said, oh dear, come here, let me see it. And it said, he does not mean it. And it spat on it, and it rubbed, and it wrapped him up. And it said, he has had a lot of trouble. And the boy had got his lip out. And he said that he was not crying, it was the wind. And the dock said that it was a dreadful wind. And over the top of him it was giving the nettle such a look. And the nettle was looking at the wall. And the boy went off, all in green to the elbow, and he had forgotten the ball. And it was quiet for a bit. And the dock said, well. And the nettle said, he trod on me. And the dock said, I know he did. And it got out another leaf. It did not say anything, it only put it round him. Fly in where the leaf is open, along the red rib and round, and hold still, it will not hurt.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 779359f2f9582f0f0fdc7c68a4305a7c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3bded2947cb8e6543da8745f01cd94dd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 6600
+    FrenzyExit: 6000
+    RestlessEnterVolume: 26497200
+    RestlessExitVolume: 26494000
+    FrenzyEnterVolume: 26543600
+    FrenzyExitVolume: 26534000

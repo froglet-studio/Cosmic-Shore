@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had All the Money in New York and Had Cold Porridge Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had All the Money in New York and Had Cold Porridge
+  Description: It is a lady in a black dress and she is sat on the floor of a bank. And she was the richest lady in the whole world. And she had a hundred million dollars. And she only had one dress, and she wore it until it went green. And she told them just to wash the bit at the bottom, where it was dirty, because then it was not so much soap. And she had her office on the floor in the bank, all round her in trunks, because then she did not have to pay any rent. And she had a pie, it was fifteen cents. And she put her oats on the radiator, and they went warm, a bit. And once she looked for a stamp all night, it was a two cent one. And when New York had run out of money, she lent it some.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 67419949939f1d8a8d57f979bbffd6c6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c789569738d71e92843776dee4f9691b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 47328200
+    RestlessExitVolume: 47325000
+    FrenzyEnterVolume: 47374600
+    FrenzyExitVolume: 47365000

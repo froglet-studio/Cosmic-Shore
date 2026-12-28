@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went Up It in 1911 Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went Up It in 1911
+  Description: The core is the basket. It was a very good trick. He played his whistle, and the rope came up out of the basket by itself and it stood there, and the boy went up it, and when the boy got to the top there was not any boy. Everybody clapped. That was in 1911. He had only ever done the one half before, and he had never been sure about the other. So his mother went up to fetch him. She sent down for a coat. Then it was an aunt, and somebody to see to the drains, and a man with a piano who had only heard about it. They say that it is very nice up there. You get the sun until ten. They are doing teas. The boy is eighty-one, and he would come down, he says, only there are so many people on their way up, and it is rude to push. The man still has to play the whistle. If he stops, they all come down at once. He would give anything for a sandwich.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d2bab572140e872309135f55ff2061e0, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 526f103a3cc518d51064a877b8ce366d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1977b36c2abca11d15a57f1e71fc7e4e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 331221200
+    RestlessExitVolume: 331218000
+    FrenzyEnterVolume: 331283600
+    FrenzyExitVolume: 331274000

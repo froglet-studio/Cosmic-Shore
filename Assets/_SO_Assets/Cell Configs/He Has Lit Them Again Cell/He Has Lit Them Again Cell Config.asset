@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Lit Them Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Lit Them Again
+  Description: The core is his badge. He is six hundred. It is a very good age, they said, they ought to do it properly, one for every year. It took a week to put them all out, they had to do the walls. And his Aunt Hildegard got the last one lit, and everybody sang it, and somebody said, go on then, make a wish. And he shut his eyes. He took a great big breath, he went right back on his heels, and he blew. And he lit them. He had blown them out, you see, and then he had lit them again. It is just what comes out. He said, hang on. He had another go. He tried it out of the side of his mouth. He tried it with a hanky. He is ever so good about it, but he can not have his wish until they are out, that is the rule, and he can not have any cake either, and nor can anybody else. There is one mouse who has done nineteen with a wet thumb. She started at the bottom. By the time that she is at the end of a row he has had another go. And it has been a day and a half. They are getting very short. And Hildegard has said to him, quietly, what is it that you are wishing for, and he told her, and she gave him a pat. She has gone to see if somebody could just open the window for him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 87a941112f5991a1c5d08c0b9e8e3c59, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8b73204e49f89c17abfd3d2ba7c443ad, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9cf584478867625e1c502acdeb907019, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13600
+    RestlessExit: 13400
+    FrenzyEnter: 27600
+    FrenzyExit: 27000
+    RestlessEnterVolume: 183511200
+    RestlessExitVolume: 183508000
+    FrenzyEnterVolume: 183567600
+    FrenzyExitVolume: 183558000

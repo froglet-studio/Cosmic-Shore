@@ -17,7 +17,7 @@ SEED = 1486
 NAME = "It Asked Very Nicely"
 DESCRIPTION = "It hasn't rained since the winter. The creek's a row of stones. There's a tap on a post by the water tank, and it drips, and one evening there's somebody at it, all the way round the tank, twice, with its mouth held up. It's nine feet long. It isn't doing anything. It's having a drop, and then it's waiting for the next one, with its eyes open because it hasn't got any other way of having them. So what do you do. You've come out to fill the kettle. She went round the back of the tank with a rake and turned it on a bit from there, with the end of the rake. And it had a good long drink, you could see it going down, all the way down, it took ages to get there. Then it undid itself. It comes on Thursdays."
 SUBJECT = "A carpet python drinking from a dripping garden tap."
-PARTS = {"nucleus": "Fountains", "membrane": "Tendrils", "cytoplasm": ("Bailing", "even"), "sky": "Patchwork"}
+PARTS = {"nucleus": "Samovar", "membrane": "Sewers", "cytoplasm": ("Bailing", "even"), "sky": "Slowlyatfirst"}
 ORIGIN = {
     "maker": "living pythons, and a tap that drips",
     "today": "somebody long who's thirsty",

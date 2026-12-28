@@ -16,7 +16,7 @@ KEY = "numbat"
 SEED = 1258
 NAME = "Twenty Thousand, and Then Bed"
 DESCRIPTION = "It wants twenty thousand termites a day and it takes them one or two at a time. It isn't strong enough to break down the front door, so it waits until the sun has warmed the ground and everybody inside has come up near the top, and then it scratches a hole and puts in a tongue half as long as it is. It keeps the same hours they do. It has a pouch with no pocket, teeth it has never used, and a tail like something for cleaning bottles."
-PARTS = {"nucleus": "Marchers", "membrane": "Antcity", "cytoplasm": ("Drop", "even"), "sky": "Woodland"}
+PARTS = {"nucleus": "Anyminutenow", "membrane": "Antcity", "cytoplasm": ("Antsforsupper", "even"), "sky": "Woodland"}
 ORIGIN = {
     "maker": "a living numbat in a wandoo wood",
     "today": "a creature that eats very small things",

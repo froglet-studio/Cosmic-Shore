@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Would Not Look at Any of the Others Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Would Not Look at Any of the Others
+  Description: A crane and a man dancing, one each side of the core. She was brought up by hand. She never cared for cranes. They'd put a very nice one in with her and she'd walked off. And there weren't fifty of them left in the world. So he's gone and lived in a shed. He's walked with her, and he's dug worms with her, and he's got up at five, and he's danced. You bow. And you jump, and you put your arms out, and you throw a bit of grass up. And he's fifty and he's got a bad knee. And she's gone up on her toes. And there was an egg. There was one egg, and it was all right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f330ad70540527a0b9bd137fb5a21289, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 94577560d5d3c1307b6a2a0b8ff869d8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 15700
+    FrenzyExit: 15100
+    RestlessEnterVolume: 37666200
+    RestlessExitVolume: 37663000
+    FrenzyEnterVolume: 37715600
+    FrenzyExitVolume: 37706000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Drove the Coach and She Shot the Hats Off People Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Drove the Coach and She Shot the Hats Off People
+  Description: It is a coach and she is driving it, she has got trousers on. And she was called Calamity Jane, and that was because if you were rude to her there would be one. And she could swear for ten minutes and not say the same one twice. And she said that she had been a scout for the army, and she had swum over a river with a letter. And she said that the coach was being chased, and the driver had been hit, and she climbed up and took it in, with six people inside. And some of it was true. And there was smallpox in the town, and everybody else had run away, and she went round all of the huts and she looked after them. And that was true. And she had one frock and it was for having her picture taken.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 054e97cbf5d677d31bd395f93b3ae639, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ae7d1137f24aa5a854718f20fc260257, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fcca07b22154cd5249973e4d50b9b1ee, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 31108200
+    RestlessExitVolume: 31105000
+    FrenzyEnterVolume: 31155600
+    FrenzyExitVolume: 31146000

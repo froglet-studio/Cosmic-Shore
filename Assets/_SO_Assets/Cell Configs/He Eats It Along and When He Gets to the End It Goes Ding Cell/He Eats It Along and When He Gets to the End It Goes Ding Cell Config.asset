@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Eats It Along and When He Gets to the End It Goes Ding Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Eats It Along and When He Gets to the End It Goes Ding
+  Description: There are two sorts of people. There are the ones who go round and round, and there are the ones who go along. And you must never let them sit together. And he goes along. He starts at the left. He does it very fast, he goes tck tck tck tck tck, and he gets to the end, and he goes ding, and he goes back to the start of the next one. And his wife has asked him not to do the ding. And he has done four hundred rows of it since he was a boy. And there was a night when there was an owl on the roof. And it was listening. And it heard, tck tck tck tck. And it heard a ding. And it had worked in an office, that owl, it was a long time ago. And it thought, there is somebody in there who is getting on with something. And it did not like to disturb him. And it went next door. And he has got it all over his face. He looks as if he has just had very good news. Fly along the row, right to the end, and say it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ddbe3fd53500748783e02f606ba87425, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 244a3dcadc9172145114008297217b0a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7900
+    FrenzyExit: 7300
+    RestlessEnterVolume: 58668200
+    RestlessExitVolume: 58665000
+    FrenzyEnterVolume: 58715600
+    FrenzyExitVolume: 58706000

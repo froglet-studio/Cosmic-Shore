@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Have You Got It, Yes, Have You Got It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Have You Got It, Yes, Have You Got It
+  Description: They have done it in shifts since the beginning. It is not heavy so much as wide. The day men come up in a lorry with their sandwiches and get under it one at a time. An old one will not let go because he does not think the new one is ready. It dips a bit in the west and that is why the evenings are like that. They wear a folded cloth on their heads. Somebody has got an itch. There is a very small man who has always had a corner and nobody has told him it would stay up. Fly along under it between the men, round the lorry, and over the top where nobody has ever dusted.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e3e0d3f3bd4b0c6865186574f8c2d4a, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 20f1e57d05d273818261729033f8ba56, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9f4e0616c4b26ca9714540e4eb839fa0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 20800
+    FrenzyExit: 20200
+    RestlessEnterVolume: 119946200
+    RestlessExitVolume: 119943000
+    FrenzyEnterVolume: 119993600
+    FrenzyExitVolume: 119984000

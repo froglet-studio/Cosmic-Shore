@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Wrote Down How to Make All Fifty of Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Wrote Down How to Make All Fifty of Them
+  Description: There was a king and he did not like it when people poured the water on his hands, and it was because they had to stand there. And so he said to his engineer, can you make me something. And he had already made him a clock that was an elephant. And he had made a boat with a band on it, and it played. And so he made him a peacock. And you pull a plug on its tail, and the water comes out of its beak. And it goes in the basin. And there is something in the basin that floats, and it goes up. And it is on a string. And a door opens, and there is a little man and he has got the soap. And you wash your hands. And more water comes, and there is another thing that floats, and that one goes up. And there is another door. And another little man comes out, and he has got the towel. And everybody clapped. And the king said, you had better write all of this down, because if you die then nobody will know. And he did. And it was fifty things, and he did all the pictures, and he said how to do every bit. And he said, I have made every one of them, and they go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 96df0cf645a53a9c1a1e20d8c8494d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e02112a541a7c0f83700a193a76ca4a2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2dd267be3b51fbd76415be999742cf4f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 22022200
+    RestlessExitVolume: 22019000
+    FrenzyEnterVolume: 22069600
+    FrenzyExitVolume: 22060000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Pulled It All Up the Hill So They Went on the Top Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Pulled It All Up the Hill So They Went on the Top
+  Description: It is a cow and she is on the roof of a church. The oxen of Laon. It was in about 1190, and they were building a cathedral on the top of a hill, and it was a very steep hill, and all the stones had to come up it on carts. And the oxen pulled them, up and down, up and down, every day for years. And one day there was a cart, and one of the oxen lay down in the road and it could not go on. And the man did not know what to do. And then there was another one, a white one, and nobody knew whose it was, and it walked up and stood in the harness, and it pulled the cart all the way up to the top. And when they turned round to give it some water it was not there. And when they had finished the towers they thought about who had done it. They had put kings on, and saints. So they carved sixteen oxen, and they put them right up at the top, in between the pillars, where you put the angels. And they are looking out. You can see them from the bottom of the hill, that is the bit that they did not like.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bee2883151e72c30036b22a7c1eed012, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 045775d18b1dc587282f32cba981cbb8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 27209200
+    RestlessExitVolume: 27206000
+    FrenzyEnterVolume: 27255600
+    FrenzyExitVolume: 27246000

@@ -190,7 +190,7 @@ SHOTS = {
     "above": {"pos": P(-300, 900, 560).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-420, -760, 640).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Flock", "membrane": "Monkeys", "cytoplasm": ("Supper", "even"), "sky": "Treehouses"}
+PARTS = {"nucleus": "Dirigible", "membrane": "Shelaiditherself", "cytoplasm": ("Supper", "even"), "sky": "Readyornotthen"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Mistletoe", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

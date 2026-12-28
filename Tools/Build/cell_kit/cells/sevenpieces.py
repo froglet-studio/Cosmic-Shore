@@ -157,7 +157,7 @@ SHOTS = {
     "runner": eye([260, 60, 1165], [-60, 40, 400], 104),
     "tile": eye([420, 260, -980], [-40, -560, -100], 100),
 }
-PARTS = {"nucleus": "Tophat", "membrane": "Puzzle", "cytoplasm": ("Paw", "even"), "sky": "Catwatch"}
+PARTS = {"nucleus": "Itsabottletop", "membrane": "Ranuptheclock", "cytoplasm": ("Paw", "even"), "sky": "Catwatch"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Ocotillo", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

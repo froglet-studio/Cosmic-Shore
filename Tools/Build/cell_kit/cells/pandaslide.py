@@ -17,7 +17,7 @@ SEED = 1752
 NAME = "Nobody Has Told Them It Is Not What Pandas Do"
 DESCRIPTION = "It's snowed in the night, and there's a bank, it's not a big one. And there's a panda at the top of it. And they're very rare, there's books about it, they're looked after day and night. And it's put its head down between its feet and it's just tipped over. It's gone all the way to the bottom like a jumper in a dryer. And it's sat there with snow on its head. Then it's got up and it's gone back up. And there's another one now. And they've not worked out why. A man's written that it might be to get clean, or it might be to do with the scent. He's watched it four hours. They're not eating, they're not looking for anybody. There's one gone down on its back with its feet in the air and it's hit the other one. And he's put the pencil down. And he's written, it is a hill."
 SUBJECT = "giant pandas rolling and somersaulting down a snowy slope for fun"
-PARTS = {"nucleus": "Suds", "membrane": "Cilia", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Onlyaminute", "membrane": "Onlyforaminute", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
 ORIGIN = {
     "maker": "living pandas going down a bank",
     "today": "a man with a pencil",

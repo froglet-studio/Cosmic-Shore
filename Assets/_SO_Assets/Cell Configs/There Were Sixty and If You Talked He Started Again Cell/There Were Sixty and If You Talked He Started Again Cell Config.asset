@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Sixty and If You Talked He Started Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Sixty and If You Talked He Started Again
+  Description: It was the first thing that he did. And he had got a glass jar, and it was full of beans. And he put them on the table, and he did them one at a time, and it was sixty. It was not fifty nine. And if there was somebody there then he did sixty for them as well, and you had to be quiet. And then he put it in the grinder, and he had it. And then he went for a walk, and he hummed, and it was not a tune, it was more of a howl, and he waved his arms about, and there were some oxen, and they ran off. And he had a pencil and it was a carpenter's one. And he came back, and he was hot, and he stood in the middle of the room, and he had got a big jug. And he poured it on his head. And he did it again. And he was still going up and down doing the howl. And it went on the floor, and it went in the floor, and the man downstairs looked up. And so he had to move. And he moved nearly seventy times. And he had got four pianos, and they had not got any legs, and he lay down on the floor with one so that he could feel it. Because he could not hear any of it by then. And there was some soup under the bed. And somebody came to see him, and he said, whatever is that, and he played it to him. And he cried, and he forgot about the soup. And then he had another sixty.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5eff29739eb9a5bc70e9e02e9807e6b3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a96a38f4ca036b0c8c0a8990135954c2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 61101200
+    RestlessExitVolume: 61098000
+    FrenzyEnterVolume: 61147600
+    FrenzyExitVolume: 61138000

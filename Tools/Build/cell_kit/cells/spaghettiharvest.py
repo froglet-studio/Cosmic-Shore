@@ -155,7 +155,7 @@ SHOTS = {
     "drying": eye([330, -400, -1060], [0, -680, -700], 88),
     "through": eye([160, -260, 1100], [-60, -60, 400], 104),
 }
-PARTS = {"nucleus": "Tuft", "membrane": "Wheat", "cytoplasm": ("Spoon", "even"), "sky": "Foothills"}
+PARTS = {"nucleus": "Handsfull", "membrane": "Iusuallycutitup", "cytoplasm": ("Spoon", "even"), "sky": "Foothills"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Lotus", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.55},

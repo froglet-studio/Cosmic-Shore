@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -288,6 +289,7 @@ def build(w):
     wood(w)
     moss(w)
     core(w)
+    air.fill(w, "moth", "trail", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, 26, 6, second="tree")
     land.first(w, "man", "spot", "body", "wing", "butterfly", "trunk", "asleep", "bough", "sunny", "moss", "core")
     room.open_starts(w)
 
@@ -320,7 +322,7 @@ SHOTS = {
     "asleep": look(-WARM * 1040, -WARM * 300, 104, UP),
     "far": look(S * 900 - F * 420 + UP * 420, UP * 240, 104, UP),
 }
-PARTS = {"nucleus": "Flutter", "membrane": "Butterflies", "cytoplasm": ("Leaf", "clumps"), "sky": "Redwoods"}
+PARTS = {"nucleus": "Flutter", "membrane": "Elevenofthem", "cytoplasm": ("Onthestoop", "clumps"), "sky": "Nothingtoday"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

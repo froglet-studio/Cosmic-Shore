@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Could You Two Stand a Little Bit Further Apart Cell Config
+  m_EditorClassIdentifier:
+  CellName: Could You Two Stand a Little Bit Further Apart
+  Description: It is only fair. That is what he said. Every summer they come, and they look at him, and they say, that one will do, and they tie it on. And they get in, and out they go the other side. And then they get in. And he has stood there and held up, he has added it up, four hundred and eleven people and a dog, asleep. And he said, I would like a go. And they are very nice people. And so she has got one end and he has got the other end. And he got in, and he went out the other side. And then he got in. And oh. Oh, so that is it. It is the not standing up. Nobody had said. And there is a hat on his face. And there is a bird, and it is not anybody in particular, it is just a bird, a long way off. And they are looking at each other over the top of him. And her arms have started to go. And he says, do you think that he is asleep. And she says, I think he is just resting his leaves. And it is going to be a lovely evening. Fly under the net and up the side and over him, right round the light, very quietly, and do not wake him, and could you two stand a little bit further apart.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: da2e2527426c41714d6f98bf21f70095, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 40f17a29d3b21be8fee39af2f4ca65c3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: df2e269a969cd7b1d35056338ef03e29, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 7100
+    FrenzyExit: 6500
+    RestlessEnterVolume: 6838200
+    RestlessExitVolume: 6835000
+    FrenzyEnterVolume: 6886600
+    FrenzyExitVolume: 6877000

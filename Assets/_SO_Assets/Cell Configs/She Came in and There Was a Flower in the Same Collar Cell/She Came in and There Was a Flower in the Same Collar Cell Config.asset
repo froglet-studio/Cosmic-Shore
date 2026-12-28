@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Came in and There Was a Flower in the Same Collar Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Came in and There Was a Flower in the Same Collar
+  Description: It had taken nine people since six in the morning. There was a woman who only did starch. And she could not put her arms down, and she could not see her feet, somebody had to go in front and tell her about the stairs. And the doors were opened. And there were a lot of trumpets. And everybody bent over. And there was a flower in a jug by the window. And it had got it on. It was the same collar. It was the same points and the same little green lines. And nobody breathed. And there was a man at the back, and he very quietly put his own one in his pocket. And she went over. It took a good while. And she looked at it, and she could not get very near, they were both sticking out. And she said, how long does yours take. And it did not take any time at all, it just came up like that. And she thought about that. And she said, how do you eat soup. And it does not. And she stood there by it for the whole of the afternoon, and people went by and they bowed twice to be safe. And she had it put on the good table. Fly in between two of the points and round by the pins, and bow on the way out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e9eb72e01edecc776672c2fd82bd6eac, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3f87dd0453b5767c6de5c68d4269df45, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 18839200
+    RestlessExitVolume: 18836000
+    FrenzyEnterVolume: 18886600
+    FrenzyExitVolume: 18877000

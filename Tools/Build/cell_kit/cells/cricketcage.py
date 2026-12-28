@@ -17,7 +17,7 @@ SEED = 1661
 NAME = "He Only Sings If He Is Warm"
 DESCRIPTION = "There's a lady in a palace, she's got four hundred rooms and she's not allowed out of it. And there's a cricket. It's in a gold cage about like that. She has it under her pillow. And it starts up when the lamps go out, it does it with its elbows, or it looks like its elbows, it's his wings, he's got a file on the one and a scraper on the other. And there's another lady through the wall and she's got one. So there's two. And then there's all of them down the corridor, there's three thousand ladies in there and they can't sleep, and they're lying there listening to who's got the best one. He sings faster if it's hot. You can count him and add forty and that's the temperature. So they'd keep him in their coat all winter, down the front, he'd go off in the middle of something. He gets a bit of apple. He gets a chestnut, chewed. And he'd go in the spring. And they had a very small box for him."
 SUBJECT = "pet singing cricket in a gold cage under a pillow in the Forbidden City, cricket stridulation, Dolbear's law"
-PARTS = {"nucleus": "Swings", "membrane": "Veins", "cytoplasm": ("Spark", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Cucumberslices", "membrane": "Veins", "cytoplasm": ("Spark", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a living cricket, and somebody who can't sleep",
     "today": "the lady through the wall",

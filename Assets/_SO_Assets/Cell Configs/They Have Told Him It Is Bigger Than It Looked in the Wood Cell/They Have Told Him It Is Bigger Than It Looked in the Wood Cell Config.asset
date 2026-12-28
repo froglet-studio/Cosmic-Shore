@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Told Him It Is Bigger Than It Looked in the Wood Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Told Him It Is Bigger Than It Looked in the Wood
+  Description: A horse bringing a tree home on a sledge in the snow, and the core's the light in the window. They'd gone up for a small one. And there was one just behind that, and one behind that. And he's said that'll never go in. And she's said it will. It took the pair of them all afternoon. And the horse has stood there, with snow on its eyelashes, and it's looked at the tree, and it's looked at the sledge. And it's pulled. It's got the bells on. And it's come all the way down with its breath going up and the tree going along behind like somebody's skirt. And it's got to the house. And it doesn't go in. It doesn't go in the door, it doesn't go in the window. And they've had to have it in the yard. The horse ate the bottom half by New Year.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 033b00fa33c202254c71baf326e997d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5f9b458f6a7179dcd8e71a971f9cbc1f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5655f427a06da0160e108f07d8377927, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 53940200
+    RestlessExitVolume: 53937000
+    FrenzyEnterVolume: 53989600
+    FrenzyExitVolume: 53980000

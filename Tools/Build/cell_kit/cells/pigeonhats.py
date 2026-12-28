@@ -17,7 +17,7 @@ SEED = 1609
 NAME = "It Came Up and Asked Him for a Light"
 DESCRIPTION = "There's a man eating a sandwich behind a hotel, and there's a pigeon. That's not anything. It's got a hat on. It's red, it's got a little brim, it's about as big as an egg cup. And he looks at the sandwich. And there's another one comes round the bin, and that's got a grey one. And they're just walking about, they're doing what pigeons do, they're looking for crumbs, only it looks like they're looking for somebody. He says to his friend, there's a pigeon there with a hat on. She says where. It was on the news. There's people went out with a net and a bag of seed, because they're stuck on, and they shouldn't be. They got one called Cluck and one called Billy. They had the hats off very gently and they had a sit down for a week, and they were let go. And that's the right thing. But there's still one about. He's been seen on the sign outside the wedding chapel, at about four in the morning, looking down the road."
 SUBJECT = "Pigeons wearing tiny cowboy hats in Las Vegas in 2019, neon sign, light bulbs."
-PARTS = {"nucleus": "Suds", "membrane": "Cilia", "cytoplasm": ("Spark", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Torchlady", "membrane": "Postroom", "cytoplasm": ("Eightseconds", "even"), "sky": "Hewasageneral"}
 ORIGIN = {
     "maker": "living pigeons, and somebody who should not have",
     "today": "two people with a net and a bag of seed",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Had to Be Heavier When You Went or He Was Upset Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Had to Be Heavier When You Went or He Was Upset
+  Description: It is a pair of scales and there is a lady on the one side, in her best frock, and it is Christmas. And he was a king and he liked his dinner. And he thought, how do I know if they have had a nice time. And so when you came to his house for Christmas you had to sit on the scales, they were in the hall, by the front door, they were for jockeys. And a man wrote it down. And then there was dinner, and there was tea, and there was a dinner after tea, and there was a chicken by the bed. And it was three days. And when you went home you had to get on again. And if you were not a bit fatter then he was sad. And so they all ate everything. And his friend was ever so thin and she put stones in her pocket, I would have. And they still have the scales. And some people say that they still do it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 833b4676bf17db707123ce34d7644791, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6ac8d5ade374b632282a9751afec80b0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 55803200
+    RestlessExitVolume: 55800000
+    FrenzyEnterVolume: 55849600
+    FrenzyExitVolume: 55840000

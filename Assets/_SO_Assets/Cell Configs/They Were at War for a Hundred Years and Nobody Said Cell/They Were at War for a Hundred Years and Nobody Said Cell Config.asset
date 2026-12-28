@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were at War for a Hundred Years and Nobody Said Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were at War for a Hundred Years and Nobody Said
+  Description: It is a town with a wall round it, and it was at war, it thinks, with the whole of Russia. And it used to be in Scotland and then it was in England, and then it was in Scotland, it was thirteen times. And so when they wrote things down they always said, England, and Scotland, and Berwick upon Tweed. And there was a war, and they wrote down who was having it, and they put Berwick. And then it was finished, and they wrote down who had finished it. And they forgot Berwick. And so it was just them. And it was a hundred and ten years. And then a man came from Russia, and he shook hands with the mayor, and it was all right. And the mayor said, you can tell the Russians that they can sleep in their beds now. And it is not even true, a man looked it up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b5ae838d8fd1d5a82abcd7e7bc53a483, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6fcecb88637f5710abb474980a85abcf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 71347200
+    RestlessExitVolume: 71344000
+    FrenzyEnterVolume: 71393600
+    FrenzyExitVolume: 71384000

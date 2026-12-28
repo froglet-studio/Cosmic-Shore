@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Can See Everybody From up There and Must Not Tell Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Can See Everybody From up There and Must Not Tell
+  Description: It is four pounds and you get a flag. If you are lost you put up the flag. And they went in, all six of them, and they were laughing. And it is taller than you, that is the thing with it, it goes up over your head and it rustles. And there is a left and there is a left. And there was a crow walking along the path in front, with his hands behind his back, and he said good afternoon. And they had been past that one before. They knew him. And there is a tower. And there is a boy up there, it is his summer job, he has got a hat. And he can see the lot. He can see the family, and he can see the gap, and it is just there, it is the other side of the leaves from them, it is about a foot. And he is not allowed to say. And his face is going. And he is leaning. And his mother told him, she said, you have to let people. And there is a flag up, over at the back, and that one is Mister Harris, and he has got a chair in there now. He says there is no hurry. And the smallest one stopped. And she looked up, and she saw which way the boy was leaning. Fly in at the gap and round, and in at the gap and round the other way, over the top if nobody is looking, and into the middle, and do not say how.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e06996abcf63a3073257ed8393c368fa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 15e69807d759d140a10b7900bbdfe46e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cf4c359ba7b0b4b51b29f4d1798ae3d6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 12722200
+    RestlessExitVolume: 12719000
+    FrenzyEnterVolume: 12769600
+    FrenzyExitVolume: 12760000

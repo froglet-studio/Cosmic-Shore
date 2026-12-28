@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Asked for a Hare and They Were Sent a Pie Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Asked for a Hare and They Were Sent a Pie
+  Description: It is a barrel, it is only little, and there are two hundred men and they all want it. And there are two villages and there is a stream at each end. And if you get it over your stream you have won. And there are no rules, well there are three, you must not strangle anybody. And there was a lady once and she met a bull, and a hare ran past, and the bull went after the hare. And so she was saved. And so she gave the village a hare pie every year for ever, and some beer. And they have to cut up the pie at the gate of the church and they throw it at everybody. And they walk up the hill. And then they drop the barrel three times. And two of the barrels have got beer in, and the one in the middle has not, it is only wood, it is painted red and white, it is called the Dummy. And they go through a hedge. And at the end they sit the best one up on top of the big stone cross, and they give him the barrel, and he has the first drink.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 717ed1b8debe289f1d243806927b2527, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 86d99692ce0a58d76b17552221818657, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 12400
+    FrenzyExit: 11800
+    RestlessEnterVolume: 64261200
+    RestlessExitVolume: 64258000
+    FrenzyEnterVolume: 64307600
+    FrenzyExitVolume: 64298000

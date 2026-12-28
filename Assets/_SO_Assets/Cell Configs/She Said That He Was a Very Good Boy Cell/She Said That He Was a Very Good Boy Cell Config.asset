@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said That He Was a Very Good Boy Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said That He Was a Very Good Boy
+  Description: The core is Clarence, and it is a very good likeness. He does people's sums. He had only gone in to get out of the wind, and it was ten past four, and he had forgotten that it comes up early at this time of the year. And it came up. And he was standing there, with his ears, and a lady in tweed came round the side of the tent and she put a lead on him. There was a queue. He had not liked to say anything, he could not, it only comes out as woof. She felt all down his back. She looked at his teeth, and she said, oh, now, those are lovely. She made him go round a cone. He had always done it in a wood, before, on his own, and a bit ashamed. And he put his head up, and he went round it like a king. And she said, who is a good boy. And he thought about it. He is forty-six, and nobody had ever said. They have given him a cup, and a year's worth of biscuits, and there was a man with a camera, and he said, hold it there. And a cloud went over. And it has come out very well. There is the lady, and there is the cup, and there is Clarence in between them with a rosette on, holding a big towel. He has got it up by the bed. She has written to him. It says, it is on the twenty-fourth next year. She says, I have looked it up. It is a full one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 28dfb0458dad4af92c05784ab642af8c, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d96a974b809a9d9cffb46ac2546de211, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 27a4df7318ce35c3bed55e1d28dc40be, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 201856200
+    RestlessExitVolume: 201853000
+    FrenzyEnterVolume: 201910600
+    FrenzyExitVolume: 201901000
