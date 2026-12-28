@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Hold the Door, I Did Not Know That It Was Today, Could You Leave One On, I Only Had the One Sandcastle, I Am Only Soft If You Get to Know Me, Is It This One** (2026-12-25), six cells:
+
+- **Hold the Door**: It's got its tail over one arm. It only comes the once in seventy six years. The guard has seen it. He's got the whistle in his mouth and he's pretending that he hasn't.
+- **I Did Not Know That It Was Today**: It's brought a towel. It's stood well back. There's a wet cake, and an uncle under a table, and it says shall I go, or shall I just finish.
+- **Could You Leave One On**: It is all right in the day. It's only in the middle bit. They've left it a train with the light on, and it's asked if the train could just say something.
+- **I Only Had the One Sandcastle**: The sea has got the bill. It says call it half each. The beach says well, no, because who had the pier?
+- **I Am Only Soft If You Get to Know Me**: It has had its hair done. It's come down very slowly. There's a man at the desk with a list, and he's holding out a car roof.
+- **Is It This One**: It's got eleven of them. It's holding one up. She's stood on one leg, in a sock, and she says no, mine was a left.
+
 **Anything I Should Know About, I Hope That We Are Not Too Loud, It Is Trying Not To, You Have Got Loads of Room That End, It Is Only Going in Up to the Fence, You Are Number Four in the Queue** (2026-12-25), six cells:
 
 - **Anything I Should Know About**: It is ten to six. One's got its coat on and the other's got its coat off. There's a list. There's an owl it couldn't get to go in.

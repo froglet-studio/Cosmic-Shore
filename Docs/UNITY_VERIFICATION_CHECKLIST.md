@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Hold the Door, I Did Not Know That It Was Today, Could You Leave One On, I Only Had the One Sandcastle, I Am Only Soft If You Get to Know Me, Is It This One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Hold the Door, I Did Not Know That It Was Today, Could You Leave One On, I Only Had the One Sandcastle, I Am Only Soft If You Get to Know Me, Is It This One". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hold the Door**: Down its tail, past its elbow, and along by the doors
+2. **I Did Not Know That It Was Today**: In through the rain, over the rug, and mind the cake
+3. **Could You Leave One On**: In at one end and out at the other, and say something in the middle
+4. **I Only Had the One Sandcastle**: Along under the bill, all the way round, and up by the pier
+5. **I Am Only Soft If You Get to Know Me**: Through the flakes, over the desk, and past its hair
+6. **Is It This One**: In and out of all eleven arms, and round her other foot
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Anything I Should Know About, I Hope That We Are Not Too Loud, It Is Trying Not To, You Have Got Loads of Room That End, It Is Only Going in Up to the Fence, You Are Number Four in the Queue (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Anything I Should Know About, I Hope That We Are Not Too Loud, It Is Trying Not To, You Have Got Loads of Room That End, It Is Only Going in Up to the Fence, You Are Number Four in the Queue". Never run in Unity. Toy Box, Cell Selector.
