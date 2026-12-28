@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Not There, Turning Colder Later in the North, It Has Got Its Shoes in Its Hand, It Is in the Wrong Lane, That Is Not What the Mountain Looks Like, Nobody Wants to Go First** (2026-12-25), six cells:
+
+- **Not There**: It's the third pylon that does it. It can't help it. They all go up in the air and come down again, and the man says would they please hold the rail.
+- **Turning Colder Later in the North**: It's all real, that. He's got snow up to his knees at that end. He's got one arm in the sunny bit, and there's a bit coming in off the left that he hasn't seen.
+- **It Has Got Its Shoes in Its Hand**: He's fast asleep in a deckchair. It's coming in ever so careful. It's gone round one side and round the other side, and it's got his sandwiches.
+- **It Is in the Wrong Lane**: They go round. They all go round, every night. And there's one been trying to come off since the year dot, and nobody will let it over.
+- **That Is Not What the Mountain Looks Like**: It does the mountain, upside down. It's added a bit. It's given it a big nose, and the mountain's leaning over to have a look, and it changes it back.
+- **Nobody Wants to Go First**: It's perfect. There's not a mark on it. They've all come out with their boots on and they're stood right round the edge, and there's a dog coming.
+
 **You Can See Them Sticking Out, You'll Never Notice Once the Boats Are Back, It Said It Would Be All Right in the Shade, You Come to Me, Oh, I'm Fine, How Are You, It Will Not Drink It Now** (2026-12-25), six cells:
 
 - **You Can See Them Sticking Out**: It's got into the sea, and it's got its feet out at the other end. They're bed socks. There's a man in a rowing boat with a hot water bottle, and he's not sure which end to put it.

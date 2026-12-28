@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Not There, Turning Colder Later in the North, It Has Got Its Shoes in Its Hand, It Is in the Wrong Lane, That Is Not What the Mountain Looks Like, Nobody Wants to Go First (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Not There, Turning Colder Later in the North, It Has Got Its Shoes in Its Hand, It Is in the Wrong Lane, That Is Not What the Mountain Looks Like, Nobody Wants to Go First". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Not There**: Up with the cable car, and hang on after the second pylon
+2. **Turning Colder Later in the North**: Through the snow, the rain and the sunny bit, and round behind the cameras
+3. **It Has Got Its Shoes in Its Hand**: Under the curl, all the way round him, and not a word
+4. **It Is in the Wrong Lane**: Round with them, between the lanes, and off under the exit sign
+5. **That Is Not What the Mountain Looks Like**: Along the top of the water, down through a hole in it, and back along the underneath
+6. **Nobody Wants to Go First**: Over the snow without touching it, and out past the dog
+7. Frame rate in each with the plants grown.
+
 ## 🔴 You Can See Them Sticking Out, You'll Never Notice Once the Boats Are Back, It Said It Would Be All Right in the Shade, You Come to Me, Oh, I'm Fine, How Are You, It Will Not Drink It Now (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "You Can See Them Sticking Out, You'll Never Notice Once the Boats Are Back, It Said It Would Be All Right in the Shade, You Come to Me, Oh, I'm Fine, How Are You, It Will Not Drink It Now". Never run in Unity. Toy Box, Cell Selector.
