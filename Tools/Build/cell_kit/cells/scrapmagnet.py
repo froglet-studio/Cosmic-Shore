@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -367,6 +368,7 @@ def build(w):
     stacks(w)
     yard(w)
     core(w)
+    air.fill(w, "car", "road", (W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]), SHOTS, SEED, second="bucket")
     land.first(w, "people", "caught", "dog", "magnet", "claw", "rope", "cube", "ram", "belt", "press", "jib", "strut", "crane", "cab", "weight", "gate", "roof", "house", "stack", "yard", "core")
     room.open_starts(w)
 

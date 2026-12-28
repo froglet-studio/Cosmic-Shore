@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -454,6 +455,7 @@ def build(w):
     rink(w)
     rest(w)
     core(w)
+    air.fill(w, "wheel", "fence", (W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]), SHOTS, SEED, second="cloud")
     land.first(w, "eye", "mouth", "hand", "mark", "blade", "fence", "boot", "folk", "hill", "limb", "mountain", "under", "window", "door", "house", "roof", "tree", "ice", "land", "core", "core")
     room.open_starts(w)
 

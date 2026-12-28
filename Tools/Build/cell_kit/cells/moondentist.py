@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -472,6 +473,7 @@ def build(w):
     surgery(w)
     rest(w)
     core(w)
+    air.fill(w, "chair", "trail", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="star")
     land.first(w, "star", "mag", "lamp", "tool", "rope", "folk", "eye", "bad", "tooth", "lip", "tongue", "bib", "tray", "arm", "stand", "chair", "moon", "bench", "floor", "land", "core", "core")
     room.open_starts(w)
 

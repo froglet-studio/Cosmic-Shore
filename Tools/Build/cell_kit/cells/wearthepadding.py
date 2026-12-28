@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -444,6 +445,7 @@ def build(w):
     crowd(w)
     square(w)
     core(w)
+    air.fill(w, "crown", "trail", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="button")
     land.first(w, "flying", "hat", "arm", "man", "mane", "horse", "load", "wheel", "cart", "fallen", "net", "shutter", "wall", "roof", "cobble", "land", "core", "core")
     room.open_starts(w)
 

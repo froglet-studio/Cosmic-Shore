@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -194,6 +195,7 @@ def build(w):
     queue(w)
     canal(w)
     core(w)
+    air.fill(w, "parcel", "river", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="boat")
     land.first(w, "people", "digger", "ship", "sheep", "camel", "box", "moon", "heap", "water", "bank", "sand", "core")
     room.open_starts(w)
 

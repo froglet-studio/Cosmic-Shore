@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -484,6 +485,7 @@ def build(w):
     kitchen(w)
     rest(w)
     core(w)
+    air.fill(w, "chair", "steps", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="spoon")
     land.first(w, "eye", "mouth", "honey", "spoon", "egg", "toast", "boot", "jug", "scarf", "hand", "ray", "sun", "porridge", "bowl", "leg", "table", "cock", "cook", "pot", "frame", "shelf", "stove", "wall", "window", "door", "house", "roof", "tree", "floor", "night", "core", "core")
     room.open_starts(w)
 

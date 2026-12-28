@@ -73,3 +73,15 @@ rich with it in one day. What worked:
   where the same three teams scattered evenly are confetti.
 - **Flat water hides whatever is in it.** Level with the core it is a line in the first view (`heonlywantedtogiveitacuddle`, the moon in a river).
   Let the half nearest the camera slope down by 0.4 and stop the rings at 900: it still reads as level, and you see the surface, the moon in it and the hands that reach for it.
+- **Put the pilot inside the subject, and the core at its heart.** An onion, a telescope, a pie, a quilt, a loaf: the subject is a wall at 850 to 1,050 u that goes
+  right round, and the street stands on the core. Bare views fell to 5 to 14 in 100 with nothing scattered in the air (a subject on top of the core left 28 to 62).
+  Twenty-four were made in a day (`onionskies`, `raincathedral`, `piedish`, `daybasket`). Leave one real way out (the slits of a pie, the crack of an egg): it gives the eye a direction.
+- **Such a wall wears team colours, in large fields.** An egg and a flour sack in pale blue were grey rooms; the same walls in broad bands or ticking stripes read at once.
+  Keep one field of it for the story (the hot end of the pipes, the clean half of the moon).
+- **`air.py` fills what is still bare**: `air.fill(w, "thing", "way", hues, SHOTS, SEED)`, last in `build`, after the core. Choose the thing from the story, never the same pair for two cells.
+- **Never fill the ground of every cell from one helper with fixed places.** Two hundred cells had the same hundred houses and trees, so the first picture of
+  each was the same picture, with a roof across the view. Give each cell two kinds of thing from its own story (a teapot and a bucket in the porridge, ladders
+  behind the curtain), turn the pattern by the cell's own key, and skip any place nearer than 165 u to a camera in SHOTS, or 300 u in front of it.
+  `insideatickle`, `pillowvalley` and `linounrolled` are the models.
+- **One plain great object against a dark sky is as strong as an inside.** `thinendofthewedge` (one spiral of courses), `eathishat` (a hat on a plate) and
+  `roundthebend` (one road) read at once from every side. Leave the rest of the room dark.

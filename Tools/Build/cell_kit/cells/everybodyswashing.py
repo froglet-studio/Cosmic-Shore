@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -185,6 +186,7 @@ def build(w):
     bottles(w)
     rows(w)
     core(w)
+    air.fill(w, "cup", "washing", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="pot")
     land.first(w, "people", "plates", "line", "bottle", "fire", "house", "smoke", "core")
     room.open_starts(w)
 

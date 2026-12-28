@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -333,6 +334,7 @@ def build(w):
     pigeons(w)
     town(w)
     core(w)
+    air.fill(w, "house", "trail", (W.TEAMS[0], W.TEAMS[2], W.TEAMS[1]), SHOTS, SEED, second="hat")
     land.first(w, "button", "person", "flash", "aerial", "washing", "balcony", "wall", "slab", "rubble", "pigeon", "fence", "dust", "roof", "house", "road", "waste", "street", "core")
     room.open_starts(w)
 
