@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Are Runners and the Runner in the Lead Is Being Sick to There Is a Bag of Them on the Step and Nobody Rang (2026-12-27, `claude/forest-cells-163`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{runnerbeanwood,bambooshootwood,flyagaricwood,buddleiawood,jasminewood,primrosewood,sedgewood,salsifywood,sitkawood,vetchwood,waterchestnutwood,feijoawood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Are Runners and the Runner in the Lead Is Being Sick: up round one of the poles, always the same way, and down through the middle.
+- [ ] He Hung His Hat on It to Have His Lunch and Up It Went: in at the front and up the inside to the point, and mind that you come down before it does not.
+- [ ] The Reindeer Had One and That Is How Flying Got Started: up under the gills and round, and over the top by the spots, and do not eat anything.
+- [ ] There Is a Moth on the Door and He Is Not Letting You in: in past him, along one of the cones to the end, and it is your round.
+- [ ] She Made It on the Bus and It Is for Whoever Gets Off: round the loops, from the top one to the bottom one, and hold on to the string.
+- [ ] It Is a Lovely Easy Slope and There Is Tea at the Bottom: down between the primroses, round and round, and see how far the first seat is.
+- [ ] Sedges Have Edges and It Would Like You to Mind Them: in at one of the sides, and up round the three corners, and mind your fingers.
+- [ ] They Told It That There Is a Root That Tastes the Same: in between the frills, round the pearl and back out before it stops talking.
+- [ ] There Is Not Another One for a Hundred and Seventy Miles: round under the tiers from the one side to the other, and go out along the long branch.
+- [ ] Somebody Said the Name of It and the Dog Went and Got It: up one of the ladders and round the curl at the top of it, and down the next.
+- [ ] They Are Still Crunchy and Nobody Has Ever Worked Out Why: over the top with the slices, and down into the wok, and round, and up again.
+- [ ] There Is a Bag of Them on the Step and Nobody Rang: in between the red pins, round the middle, and out again over one of the petals.
+
 ## 🔴 Twelve forests, He Has Tried Open Barley and He Has Tried Open Porridge to He Has Had Half and He Says It Was the One in the Mirror (2026-12-27, `claude/forest-cells-162`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{sesamewood,ginsengwood,madderwood,soapwortwood,dockwood,groundelderwood,luckyheatherwood,chicorywood,cuckooflowerwood,cherimoyawood,spurgewood,milletwood}.py`.
