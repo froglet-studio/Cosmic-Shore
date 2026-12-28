@@ -17,7 +17,7 @@ SEED = 2024
 NAME = "It Has Grown a Foot and It Is All in the One Place"
 DESCRIPTION = "A giraffe having its height done, with its head bent down over the core to see what it says. They do everybody in August. They do the penguins on the kitchen scales. And they've got a ladder for this one, and there's a stick with numbers on. And it's got to stand up straight against the stick. And it won't, it wants to see. So it comes down to have a look at the number, and then it isn't that number. And he's at the top of the ladder with a pencil. And he's put, sixteen foot, brackets, when it's listening."
 SUBJECT = "A giraffe being measured by a zookeeper up a ladder."
-PARTS = {"nucleus": "Stairwell", "membrane": "Startagainfromthebottom", "cytoplasm": ("Spore", "even"), "sky": "Giraffes"}
+PARTS = {"nucleus": "Halfasizeup", "membrane": "Startagainfromthebottom", "cytoplasm": ("Spore", "even"), "sky": "Giraffes"}
 ORIGIN = {
     "maker": "a living giraffe who wants to know",
     "today": "a keeper up a ladder with a pencil",

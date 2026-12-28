@@ -244,7 +244,7 @@ SHOTS = {
     "dishes": eye([-500, 150, -1700], [-150, -430, -700], 46),
     "lobster": eye([500, 950, -1300], [0, 200, 480], 58),
 }
-PARTS = {"nucleus": "Waterwheel", "membrane": "Birdcages", "cytoplasm": ("Drop", "streams"), "sky": "Waders"}
+PARTS = {"nucleus": "Holditverygently", "membrane": "Birdcages", "cytoplasm": ("Drop", "streams"), "sky": "Waders"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

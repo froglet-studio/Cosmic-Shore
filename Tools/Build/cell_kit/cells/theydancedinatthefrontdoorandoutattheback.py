@@ -239,7 +239,7 @@ SHOTS = {
     "dancers": eye([-250, -250, -1950], [0, -600, -650], 48),
     "drum": eye([-900, -250, -1700], [-560, -580, -640], 42),
 }
-PARTS = {"nucleus": "MusicBox", "membrane": "Fromthebottomplease", "cytoplasm": ("Note", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Halfasizeup", "membrane": "Fromthebottomplease", "cytoplasm": ("Note", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

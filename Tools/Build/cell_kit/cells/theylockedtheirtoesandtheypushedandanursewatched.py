@@ -240,7 +240,7 @@ SHOTS = {
     "lock": eye([250, 780, -1500], [0, 640, -150], 48),
     "bottoms": eye([-150, -350, -1950], [0, -620, -680], 42),
 }
-PARTS = {"nucleus": "Dice", "membrane": "Buoys", "cytoplasm": ("Ash", "streams"), "sky": "Theysaiditwasfair"}
+PARTS = {"nucleus": "Halfasizeup", "membrane": "Buoys", "cytoplasm": ("Ash", "streams"), "sky": "Theysaiditwasfair"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

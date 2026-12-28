@@ -648,6 +648,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Itisdeceptivelyspacious | a hermit crab being shown round a teapot | shells, houses, moving, tight fits |
 | Lefthandsideup | an elephant hanging a picture, and a mouse who says left a bit | walls, pictures, elephants, mice |
 | Dotheycomeinones | a flamingo who only wants the one shoe | legs, feet, long birds, shoes |
+| Halfasizeup | a crocodile trying on shoes, and the girl with the shoe horn | feet, shoes, scales, shops |
+| Splashanddash | a snail in for new tyres, and the mice who do it | snails, wheels, races, hurry |
+| Fourtowatch | a mole up out of the road with a drill, and the four it takes to watch him | moles, digging, roads, holes |
+| Justrestinghiseyes | a bearskin rug who is only lying down, and the tea on top of him | bears, rugs, naps, tea |
+| Bendattheknees | a hippopotamus in a wheelbarrow, and the hen whose turn it is | wheels, gardens, heavy things, hens |
+| Canyouseetheboard | a giraffe in the front row at school | long necks, schools, books, mice |
+| Holditverygently | a crab who has been given a balloon | crabs, balloons, claws, presents |
+| Furtherdown | a plumber who has gone into a pelican, as far as his belt | beaks, pipes, leaks, fish |
+| Hehasalabelon | a crocodile being taken on holiday by the handle | crocodiles, luggage, stations, journeys |
+| Thelightisnotgood | an elephant threading a needle | needles, threads, trunks, patience |
+| Morepretendtea | a gorilla at a dolls' tea party | apes, dolls, cups, being small |
+| Bestofthree | a fox and a hen arm-wrestling over a barrel | foxes, hens, contests, barrels |
 | Itislovelyout | a snowman in a deckchair with a tall drink | snow, ice, beaches, hot days |
 | Heisallours | a very big cuckoo in a small nest, and the two who feed it | nests, reeds, eggs, birds |
 | Whoiswalkingwho | one man being walked by eight dogs | dogs, parks, ropes, anything that pulls |

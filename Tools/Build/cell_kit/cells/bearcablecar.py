@@ -17,7 +17,7 @@ SEED = 2034
 NAME = "They Do Not Like to Start It Up Again"
 DESCRIPTION = "A bear asleep in a cable car, over the core, and it's stuck half way. It had only got in for a sandwich. Somebody had left the door. And it's sat down with the sandwich, and the door's shut, and a lad at the bottom's pressed the green one. So they've pressed the red one. And there's a meeting. If it goes up there's a restaurant, and if it comes down there's a school party. And it's eaten the sandwich and it's had a look at the view, and it's gone to sleep on the leaflets. And it's swinging a bit. It's lovely in there. They do not like to start it up again."
 SUBJECT = "A bear asleep inside a stuck cable car."
-PARTS = {"nucleus": "Shattered", "membrane": "Geese", "cytoplasm": ("Snowflake", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Justrestinghiseyes", "membrane": "Geese", "cytoplasm": ("Snowflake", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "a living bear, half way up",
     "today": "a lad with his finger on the red one",

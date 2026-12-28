@@ -17,7 +17,7 @@ SEED = 2105
 NAME = "It Does the Whole Road and It Has Never Sent a Bill"
 DESCRIPTION = "A giraffe with its tongue right round a street lamp, and the core's the lamp. The town's come out this far. There's a road, and there's lamps on it, and nobody'd told her. And it's got salt on, or it's got moths on, it's got something. And she's come along at about eleven, and she's done the one by the garage, and she's done the one by the school. She does it properly, she does behind. It takes her four minutes a lamp. And a man's rung the council. He's said it's never been so bright in his bedroom. And they've said have you got a name, sir. And he's said no, but it's about eighteen foot, and it's got lovely eyes."
 SUBJECT = "A giraffe licking a street lamp at night"
-PARTS = {"nucleus": "Suds", "membrane": "Shehasntnoticed", "cytoplasm": ("Moth", "even"), "sky": "Streetlamps"}
+PARTS = {"nucleus": "Fourtowatch", "membrane": "Shehasntnoticed", "cytoplasm": ("Moth", "even"), "sky": "Streetlamps"}
 ORIGIN = {
     "maker": "a living giraffe on her rounds",
     "today": "a man who's rung the council",

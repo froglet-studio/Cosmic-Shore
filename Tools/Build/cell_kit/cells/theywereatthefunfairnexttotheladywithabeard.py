@@ -238,7 +238,7 @@ SHOTS = {
     "nurse": eye([650, -150, -1800], [330, -520, -640], 46),
     "babies": eye([-650, 0, -1700], [-380, -620, -400], 54),
 }
-PARTS = {"nucleus": "Heartbeat", "membrane": "Isitmeantobethiscold", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Justrestinghiseyes", "membrane": "Isitmeantobethiscold", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

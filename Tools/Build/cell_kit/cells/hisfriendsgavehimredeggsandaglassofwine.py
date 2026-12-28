@@ -236,7 +236,7 @@ SHOTS = {
     "wine": eye([-100, -200, -1500], [-600, -430, -400], 52),
     "mule": eye([200, -250, -1500], [640, -460, -430], 54),
 }
-PARTS = {"nucleus": "Waterwheel", "membrane": "Climbers", "cytoplasm": ("Leaf", "even"), "sky": "Thepoolisclosed"}
+PARTS = {"nucleus": "Furtherdown", "membrane": "Climbers", "cytoplasm": ("Leaf", "even"), "sky": "Thepoolisclosed"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -17,7 +17,7 @@ SEED = 2049
 NAME = "It Has Asked for His Number"
 DESCRIPTION = "A swan being walked home by a policeman, under his arm, and the core's as far as he could get it round. It'd been on the ring road. It'd had a van up the verge. He'd said, come on now. And it's stood up as tall as him and opened everything it's got. And he's been to a football match and he's been to a riot, and he's never. And he's got it, he's got his arm round the middle, like a set of pipes. And it's a mile and a half to the canal. And it's got its head right up level with his. And it's not said anything yet. It's looking at his number."
 SUBJECT = "A mute swan carried under a policeman's arm off a road, police rescue"
-PARTS = {"nucleus": "Turbine", "membrane": "Cilia", "cytoplasm": ("Feather", "even"), "sky": "Streetlamps"}
+PARTS = {"nucleus": "Bestofthree", "membrane": "Cilia", "cytoplasm": ("Feather", "even"), "sky": "Streetlamps"}
 ORIGIN = {
     "maker": "a living swan who had right of way",
     "today": "a policeman with an arm round it",
