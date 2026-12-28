@@ -248,7 +248,7 @@ SHOTS = {
     "fred": eye([-350, -400, -1850], [-160, -600, -760], 42),
     "engine": eye([950, -200, -1750], [440, -560, -560], 46),
 }
-PARTS = {"nucleus": "Campfires", "membrane": "Buoys", "cytoplasm": ("Ash", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Campfires", "membrane": "Buoys", "cytoplasm": ("Ash", "streams"), "sky": "Ithoughtitwasfifty"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

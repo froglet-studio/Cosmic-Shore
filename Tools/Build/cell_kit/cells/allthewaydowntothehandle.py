@@ -172,7 +172,7 @@ SHOTS = {
     "tummy": eye([430, -560, -960], [0, -620, -380], 92),
     "side": eye([-900, 560, -720], [0, 80, -60], 104),
 }
-PARTS = {"nucleus": "Knifewheel", "membrane": "Watchers", "cytoplasm": ("Spark", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Hislipsmoved", "membrane": "Watchers", "cytoplasm": ("Spark", "even"), "sky": "Vigil"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

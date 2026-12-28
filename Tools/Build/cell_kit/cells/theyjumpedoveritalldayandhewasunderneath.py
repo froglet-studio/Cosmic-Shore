@@ -236,7 +236,7 @@ SHOTS = {
     "tunnel": eye([300, -550, -1900], [250, -760, -430], 42),
     "jump": eye([-900, 900, -1500], [0, 200, 0], 62),
 }
-PARTS = {"nucleus": "Lightship", "membrane": "Climbers", "cytoplasm": ("Grain", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Lightship", "membrane": "Climbers", "cytoplasm": ("Grain", "even"), "sky": "Hasallday"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

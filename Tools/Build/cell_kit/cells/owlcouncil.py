@@ -17,7 +17,7 @@ SEED = 2083
 NAME = "Matters Arising, and It Has Come In at the Window"
 DESCRIPTION = "A barn owl on the table at the parish council, with its wings up, over the core. They'd got as far as item four. Item four's the bins. And somebody'd opened a window because of Mr Pike. And it's come in. It didn't make a sound, it came in like a sheet of paper. And it's gone round the once, over everybody, and it's landed on the minutes. And there's eight of them sat there. And it's looked at each of them, right round, it didn't move its feet. And nobody's said anything. It's the quietest it's been since the war memorial. And the clerk's still writing. She's put, in attendance."
 SUBJECT = "A barn owl flying into a village hall and landing on the table during a parish council meeting."
-PARTS = {"nucleus": "Swings", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Morepretendtea", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Leadlight"}
 ORIGIN = {
     "maker": "a living barn owl with nothing to declare",
     "today": "eight people and a clerk",

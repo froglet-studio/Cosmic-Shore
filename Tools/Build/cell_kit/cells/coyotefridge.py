@@ -17,7 +17,7 @@ SEED = 1989
 NAME = "It Went In With the Lemonade"
 DESCRIPTION = "A coyote curled up in a shop fridge, round the core, with the drinks. It's a sandwich shop, in Chicago. It's thirty-four degrees out. And somebody's left the door propped open, and it's walked in and it's gone past the bread, it's gone past everything, and it's got up on the bottom shelf. And it's laid down. And it's done a big breath out. And there's people having their dinner. And there's a lad on the till, and he's rung his manager, and he's said there's a coyote in the fridge, and his manager's said, how many do we usually have. And a lady's reached over it for a water. And she's paid for it and everything."
 SUBJECT = "A coyote that walked into a sandwich shop in Chicago in 2007 and lay down in the open drinks cooler."
-PARTS = {"nucleus": "Suds", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Suds", "membrane": "Isthisoneanybodys", "cytoplasm": ("Bubbles", "even"), "sky": "Hehasseenyou"}
 ORIGIN = {
     "maker": "a living coyote who was too hot",
     "today": "a lad on the till",

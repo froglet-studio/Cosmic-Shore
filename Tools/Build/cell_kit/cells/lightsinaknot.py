@@ -439,7 +439,7 @@ SHOTS = {
     "street": look(along(0, 3.4) * 1.08, along(0, 3.75) * 1.03, 106, W.unit(along(0, 3.5))),
     "box": look(at_(-0.95, 130, 330)[0], at_(-0.2, 0, 70)[0], 106, at_(-0.5)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "CityLights", "cytoplasm": ("Pockets", "clumps"), "sky": "Lattice"}
+PARTS = {"nucleus": "Peel", "membrane": "CityLights", "cytoplasm": ("Pockets", "clumps"), "sky": "Rightoverleft"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

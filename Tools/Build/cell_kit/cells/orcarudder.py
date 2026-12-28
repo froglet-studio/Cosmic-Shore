@@ -17,7 +17,7 @@ SEED = 2031
 NAME = "It Has Got the Bit That Steers and It Is Only Playing"
 DESCRIPTION = "A killer whale with its teeth in the back of a yacht, and the core's the rudder. He'd been in the navy. He'd got a new kettle. He was having a very nice day off Portugal. And then the wheel's gone round, on its own. And it's gone round the other way. And he's leant over, and there's one of them on it. And it's not cross. It gives it a shake, and it looks at him. And it's fetched its mother, and its mother's shown it how you do it properly. And he's rung up, and he's said, they've got the rudder. And they've said, yes love. Tuesdays."
 SUBJECT = "A killer whale biting the rudder of a yacht off Portugal."
-PARTS = {"nucleus": "Turbine", "membrane": "Geese", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Turbine", "membrane": "Itlikesthetune", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living killer whale, and it is a teenager",
     "today": "a man who had a kettle on",

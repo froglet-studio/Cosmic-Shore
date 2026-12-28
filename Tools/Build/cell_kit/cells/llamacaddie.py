@@ -17,7 +17,7 @@ SEED = 1795
 NAME = "I Would Not Use That One, Said Nobody"
 DESCRIPTION = "There's a golf course up in the mountains in Carolina and it's all hills, you can't get a buggy round. So they've got llamas. You hire one. It carries two bags and it knows the course. And it's better than a person, because it doesn't say anything. And there's a man on the third and he's got his hand on the driver. And the llama's looked at the driver. It's looked at the wind. And it's hummed. They do that, they go mmm. And he's thought about it, and he's put it back. And he's got the seven out, and it's gone on the green. And on the next one he didn't ask. He thought he knew best. That's in the lake. And the llama's stood by the lake with its bags on and it's not said a word. You'd get that from a person."
 SUBJECT = "a llama working as a golf caddie"
-PARTS = {"nucleus": "Homedelivery", "membrane": "Fronds", "cytoplasm": ("Samara", "even"), "sky": "Pleats"}
+PARTS = {"nucleus": "Onehumportwo", "membrane": "Fronds", "cytoplasm": ("Samara", "even"), "sky": "Pleats"}
 ORIGIN = {
     "maker": "a living llama who knows the course",
     "today": "a man with his hand on the driver",

@@ -17,7 +17,7 @@ SEED = 1820
 NAME = "He Was All Spots When He Went Out"
 DESCRIPTION = "The council had been round and painted the bench. It was green. And there was a sign on it, but it'd blown off, it was in the flower bed. And there's a lady come along with her dalmatian and she's stopped to talk to somebody. And he's had enough, he's leaned on it. He's leaned on it the whole length of him, and he's had a good rub. And she's got him home and her husband's looked up from his paper. And he said, what have you done with ours? Because it's a spotty dog as far as the middle, and then it's a zebra. And they've had him in the bath. It was gloss. He'd to grow out of it. He had it about eleven weeks and he got quite a lot of attention, and he was a bit flat when it went. And if you go and look at the bench, there's a patch in the middle, and it's covered in hair, and it's got spots."
 SUBJECT = "a dalmatian that leaned on a freshly painted bench and got stripes"
-PARTS = {"nucleus": "Mindyourback", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "Theyallwenthome"}
+PARTS = {"nucleus": "Mindyourback", "membrane": "Mindthewetink", "cytoplasm": ("Drop", "even"), "sky": "Theyallwenthome"}
 ORIGIN = {
     "maker": "a living dalmatian who only leaned on it",
     "today": "the council, with a tin of green gloss",

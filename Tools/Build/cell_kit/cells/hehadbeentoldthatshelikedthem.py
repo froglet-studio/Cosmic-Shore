@@ -224,7 +224,7 @@ SHOTS = {
     "hedge": eye([-60, -480, -1700], [0, -620, 0], 60),
     "side": eye([1180, 60, -760], [0, 0, 0], 92),
 }
-PARTS = {"nucleus": "Masks", "membrane": "Theatre", "cytoplasm": ("Rose", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Masks", "membrane": "Theatre", "cytoplasm": ("Rose", "even"), "sky": "Donotletgo"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

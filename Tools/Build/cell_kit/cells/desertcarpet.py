@@ -550,7 +550,7 @@ SHOTS = {
     "van": look(P(330, -640, 130), P(100, -480, -150), 106, UP),
     "queue": look(W.unit(F * -0.45 + S * 0.9 + UP * 0.2) * 700, W.unit(F * -0.95 + S * 0.35) * 540, 108, W.unit(F * -0.7 + S * 0.7 + UP * 0.1)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Stitches", "cytoplasm": ("Workbench", "even"), "sky": "Onlyresting"}
+PARTS = {"nucleus": "Peel", "membrane": "Couldyouturnitdown", "cytoplasm": ("Workbench", "even"), "sky": "Onlyresting"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

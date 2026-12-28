@@ -17,7 +17,7 @@ SEED = 1901
 NAME = "It Has Had the One That Does the Windows"
 DESCRIPTION = "There's a man in Switzerland and he can't get his window down. It was all right last night. And he's opened the bonnet. And there's a pine marten. It's right round the engine and it's got its tail over its nose. It's been out all night and it's come home and somebody had left a warm car. And he's looked, and there's a cable, and it's got an end on it. And there's the other end, that's in its mouth. It doesn't eat them. It just wants to know that nobody else has been. And they do, there's another one comes on Thursdays. So he's shut the bonnet, quietly, and he's gone on the bus."
 SUBJECT = "pine marten or stone marten asleep in a car engine that has chewed through the cables"
-PARTS = {"nucleus": "Turbine", "membrane": "Isitstillthere", "cytoplasm": ("Spark", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Shehasawarmheart", "membrane": "Isitstillthere", "cytoplasm": ("Spark", "even"), "sky": "Coal"}
 ORIGIN = {
     "maker": "a living marten who only wants to know who has been",
     "today": "a man who has gone on the bus",

@@ -355,7 +355,7 @@ SHOTS = {
     "asleep": look(top(10) * 760 + turned(top(10), Z) * 420, top(10) * 640, 102, top(10)),
     "far": look(-X * 960 - Y * 330 - Z * 200, Y * 0, 108, Z),
 }
-PARTS = {"nucleus": "Lamp", "membrane": "Highbridge", "cytoplasm": ("Ash", "streams"), "sky": "Sierra"}
+PARTS = {"nucleus": "Lamp", "membrane": "Shutthedoorplease", "cytoplasm": ("Ash", "streams"), "sky": "Madamorderedthefish"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

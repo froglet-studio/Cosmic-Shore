@@ -17,7 +17,7 @@ SEED = 2063
 NAME = "Two Pounds and Eleven Ounces and It Is Cross"
 DESCRIPTION = "A lion cub on the kitchen scales, and the core's in the bowl with it. It's to see if it's putting on. It's got to be done every morning, before its bottle, and it's got to keep still. They're her own scales. She does flour in that. And it's two pounds eleven, and it's two pounds four if it lifts a foot up. And it's got its mouth open. It's roaring, it thinks that's what that is. It's like somebody opening a gate. And she's writing it down. And it'll be thirty stone, and it'll remember her, they do, and it won't go in the bowl."
 SUBJECT = "A lion or tiger cub being weighed on the scales at a zoo."
-PARTS = {"nucleus": "Splash", "membrane": "Roots", "cytoplasm": ("Spark", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Splash", "membrane": "Roots", "cytoplasm": ("Spark", "even"), "sky": "Heonlynodded"}
 ORIGIN = {
     "maker": "a living lion, three weeks old",
     "today": "a keeper with a pencil",

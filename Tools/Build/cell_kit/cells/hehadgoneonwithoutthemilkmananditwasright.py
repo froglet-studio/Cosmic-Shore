@@ -239,7 +239,7 @@ SHOTS = {
     "gate": eye([-1050, -500, -1650], [-100, -600, -400], 60),
     "street": eye([200, 700, -1500], [0, -250, 100], 76),
 }
-PARTS = {"nucleus": "Belfry", "membrane": "Gaslights", "cytoplasm": ("Drop", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Belfry", "membrane": "Gaslights", "cytoplasm": ("Drop", "even"), "sky": "Sincethursday"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

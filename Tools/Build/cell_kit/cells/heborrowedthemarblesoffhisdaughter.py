@@ -246,7 +246,7 @@ SHOTS = {
     "bath": eye([100, -150, -1750], [0, -600, -450], 46),
     "catapult": eye([-1000, -150, -1450], [-350, -560, -480], 44),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Kites", "cytoplasm": ("Drop", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Bendattheknees", "membrane": "Fromthebottomplease", "cytoplasm": ("Drop", "even"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

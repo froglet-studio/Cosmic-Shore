@@ -17,7 +17,7 @@ SEED = 2082
 NAME = "It Has Got In and It Is Waiting to Be Taken Somewhere"
 DESCRIPTION = "A black bear sat up in somebody's canoe, tied to the end of a jetty, and the core's in its lap. It got in at the back. It rocked, and it put its arms out, and it's stopped rocking. And it's sat down facing the front like you're supposed to. And there's a life jacket on the seat and it's moved that. And it's sat. It's looking up the lake. It's a nice morning, there's a bit of mist. And there's a man at the top of the steps with a paddle, and he's got his sandwiches, and he's stood very still. And it's looked round at him. It's not cross. It's looked at him, and it's looked at the paddle."
 SUBJECT = "An American black bear sitting in a canoe tied to a jetty on a lake."
-PARTS = {"nucleus": "Suds", "membrane": "Geese", "cytoplasm": ("Ring", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Justrestinghiseyes", "membrane": "Geese", "cytoplasm": ("Ring", "even"), "sky": "Therearepeoplewaiting"}
 ORIGIN = {
     "maker": "a living black bear, ready when he is",
     "today": "a man with a paddle and a packed lunch",

@@ -17,7 +17,7 @@ SEED = 1797
 NAME = "He Knew When to Stop, Which Is the Hard Part"
 DESCRIPTION = "There was a chimpanzee at London Zoo and he painted. Somebody'd given him a pencil and he'd done a line. And he looked at it, and he did another one. And he did these fans, they'd come down to him like that. And if you put a dot on one side of the paper, he'd put something on the other side. To level it up. And if you took it off him before he'd finished, he'd go mad. And if he had finished, you could give him it back all day and he'd not touch it. He just wouldn't. He did four hundred. And there was an exhibition, and people came in hats. Picasso had one on his wall. And somebody asked him about it, what did he think of the monkey one, and he bit them. That's what it says. It wasn't the chimp that bit them, it was Picasso."
 SUBJECT = "Congo the chimpanzee that painted abstract pictures"
-PARTS = {"nucleus": "Mindyourback", "membrane": "Secondcoat", "cytoplasm": ("Petal", "even"), "sky": "Smoke"}
+PARTS = {"nucleus": "Mindyourback", "membrane": "Mindthewetink", "cytoplasm": ("Petal", "even"), "sky": "Atouchoffthetop"}
 ORIGIN = {
     "maker": "a living chimpanzee who knew when to stop",
     "today": "somebody who had given him a pencil",

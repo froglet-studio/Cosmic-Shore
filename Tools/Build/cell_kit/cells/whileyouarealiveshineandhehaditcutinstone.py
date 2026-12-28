@@ -235,7 +235,7 @@ SHOTS = {
     "song": eye([-1500, 300, -1100], [-200, 100, -100], 48),
     "singers": eye([500, -350, -1800], [0, -640, -500], 46),
 }
-PARTS = {"nucleus": "MusicBox", "membrane": "Compasses", "cytoplasm": ("Note", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "MusicBox", "membrane": "Itlikesthetune", "cytoplasm": ("Note", "streams"), "sky": "Phonographs"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

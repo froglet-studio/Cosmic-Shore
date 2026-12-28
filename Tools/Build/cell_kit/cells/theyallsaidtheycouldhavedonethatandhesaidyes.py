@@ -243,7 +243,7 @@ SHOTS = {
     "dome": eye([300, -200, -1700], [0, 420, 0], 66),
     "ox": eye([-1100, 100, 1100], [-420, -300, 330], 62),
 }
-PARTS = {"nucleus": "Belfry", "membrane": "Pendulums", "cytoplasm": ("Leaf", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Belfry", "membrane": "Pendulums", "cytoplasm": ("Leaf", "even"), "sky": "Fiveontheway"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

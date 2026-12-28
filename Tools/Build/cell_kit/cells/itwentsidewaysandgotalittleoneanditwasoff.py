@@ -246,7 +246,7 @@ SHOTS = {
     "lords": eye([-100, -350, -1700], [0, -540, -640], 50),
     "book": eye([100, 350, -1500], [0, 660, -230], 50),
 }
-PARTS = {"nucleus": "Fruitbowl", "membrane": "Gaslights", "cytoplasm": ("Drop", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Fruitbowl", "membrane": "Gaslights", "cytoplasm": ("Drop", "streams"), "sky": "Notinservice"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

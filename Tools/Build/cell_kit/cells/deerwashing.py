@@ -17,7 +17,7 @@ SEED = 1963
 NAME = "It Went Under the Line and the Line Came With It"
 DESCRIPTION = "There's a lady and she's pegged it all out, it's a good drying day. And there's a stag, and it's after her roses, so it's gone under the line. And it's come up a bit soon. And it's got the line. And it's got two shirts, and his pants, and all the socks, and a pillow case. And it's gone back to the others. And they've all looked at it. And nobody's said anything, but it's noticed they've got out of its way. So it's thought, well. And it's walked right across the front of the hill with a sleeve blowing out each side. And there's a bigger one, he's been the boss for six years. And he's had a look at the pants, and he's gone home. And she's rung up about it. She said she only wants the one shirt."
 SUBJECT = "A red deer stag that went under a washing line and walks about with the laundry tangled on its antlers."
-PARTS = {"nucleus": "Whoturnsthemoff", "membrane": "Foam", "cytoplasm": ("Leaf", "even"), "sky": "Everyothersunday"}
+PARTS = {"nucleus": "Whoturnsthemoff", "membrane": "Topfloorfront", "cytoplasm": ("Leaf", "even"), "sky": "Everyothersunday"}
 ORIGIN = {
     "maker": "a living stag with the washing on",
     "today": "a lady with a peg in her mouth",
