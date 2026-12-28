@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Somebody Ought to Say, Very Funny, It Is Only In for the Night, It Was the Bottom One, It Got There First, That Is the Third One This Week (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Somebody Ought to Say, Very Funny, It Is Only In for the Night, It Was the Bottom One, It Got There First, That Is the Third One This Week". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Somebody Ought to Say**: Out through the gap, and be back by Tuesday
+2. **Very Funny**: Along the tail and round the back of its ears
+3. **It Is Only In for the Night**: Round the rim, but mind the taps
+4. **It Was the Bottom One**: Under its boot, quick, it's coming down
+5. **It Got There First**: Between them, over the armrest, and don't touch it
+6. **That Is the Third One This Week**: Over the fence and through the ring
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Gone for a Table, It Is More from the Elbow, It Has Trodden on Everybody, It Has Taken Its Shoes Off, There Is Plenty of Room, It Did Not Use to Snore (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Gone for a Table, It Is More from the Elbow, It Has Trodden on Everybody, It Has Taken Its Shoes Off, There Is Plenty of Room, It Did Not Use to Snore". Never run in Unity. Toy Box, Cell Selector.

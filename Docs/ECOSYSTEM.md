@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Somebody Ought to Say, Very Funny, It Is Only In for the Night, It Was the Bottom One, It Got There First, That Is the Third One This Week** (2026-12-25), six cells:
+
+- **Somebody Ought to Say**: The sky has come out this morning with its zip undone and you can see right through to Tuesday. Everybody has looked at their shoes. Somebody ought to say. There is a vicar.
+- **Very Funny**: A mountain fell asleep on the beach and its children have buried it up to its neck. They have given it a tail. It has woken up and it says very funny, and the tide is coming in.
+- **It Is Only In for the Night**: The sun is in the bathroom sink with a drop of water. It is where you put things that you have found on the beach. It is going back in the morning. Nobody can do their teeth.
+- **It Was the Bottom One**: Somebody said that there was a step, and it was too late. The mountain has missed it. It has got one foot down and its arms are out, and it has said a word, and there is some snow that is pretending it was going that way anyway.
+- **It Got There First**: The sea and the sky have got seats next to each other and there is only the one armrest. That is what the horizon is. The sky has got its elbow on it. The sea is not looking. It is moving over a bit at a time.
+- **That Is the Third One This Week**: The moon has got its face over the fence. Its ball has come down in somebody's garden and it is a planet. There is a man with a hose. He says that is the third one this week.
+
 **It Has Gone for a Table, It Is More from the Elbow, It Has Trodden on Everybody, It Has Taken Its Shoes Off, There Is Plenty of Room, It Did Not Use to Snore** (2026-12-25), six cells:
 
 - **It Has Gone for a Table**: Somebody told the cloud that it could be anything. It could be a dragon. It has had a long think about it and it has gone for a table. It is a very good table. Everybody has come out to look and nobody likes to say.
