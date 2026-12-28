@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Playing the Back of the Cave Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Playing the Back of the Cave
+  Description: The core is the star. It is card and it has got glitter on. They always do it in the hall, but there was the boiler, and there was a farmer who said that they could have the cave. It has got sheep in it already. And everybody has got a part. There are three kings and there is an inn keeper, and there are eleven angels, because of the mothers. And there was one left over, and that was Alfie. He is five. He is not a one for talking. So Miss Rudge said, you can be the back of the cave. He was ever so pleased. He went home and he told them. They made him a rock out of a box, with his face in it, and he practised every night. He stood at the end of the bath with his arms out. And it was the night, and they were all in, and it was going very nicely, only the donkey had come in two. And there was a real bat. It had had enough of the singing. It came down off the roof and it went twice round the angels, and it had a look for somewhere quiet. And it hung itself up on Alfie. It was on his left arm. And he did not move. It was forty minutes. A sheep had his sleeve. He did not scratch his nose. And they all stood up at the end and they clapped, and the kings bowed, and he did not. He had not been told that it had finished. His mum had to go up and whisper. She said, that was the best cave that I ever saw.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 524b1035ae979ec5ba0da23dffe2d37b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fbb94814db82e6e77bbc4ea2847b81fc, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b0d5d28e60031d22499bd1264a400fd6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 78c07a1f03cb25bd01c21d0497816956, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 24000
+    FrenzyExit: 23400
+    RestlessEnterVolume: 120013200
+    RestlessExitVolume: 120010000
+    FrenzyEnterVolume: 120065600
+    FrenzyExitVolume: 120056000

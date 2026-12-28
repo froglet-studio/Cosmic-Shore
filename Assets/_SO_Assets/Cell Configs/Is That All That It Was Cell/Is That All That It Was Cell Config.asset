@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is That All That It Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is That All That It Was
+  Description: The core is a stone. It was here when they came. They had walked a long way with the goats, and there was a storm, and there was this cave. It was dry, and it was very well made. It had got holes down the front in two rows, for the light, and a sort of a hill at the back that goes up into the dark. So they stopped. They have got forty houses in it now, and a chapel, and a slide. It is only that it smells, when it is hot. And there is a mayor, he is called Mr. Pettibone, and on the Sunday he was sat on the step, and it went dark. And there was an eye in it. It was at the top. It was as big as a pond. And somebody said, ever so softly so as not to blow them over, I am so sorry to trouble you, is there a stone in there? He is a giant. It is his boot. He had only taken it off for a minute. It was nine years ago, he had got something in it, and it was killing him, and he looked round and there were people. He did not like to say. He has been hopping. Well, they went and got the ropes. It took the lot of them, and the goats, and they rolled it out through the lace holes, and he put it on the end of his finger. He looked at it for a long time. He said, is that all that it was. He had told everybody that it was a boulder. And he left them the other one, next to it. He said that it was no good on its own. It is the school.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c8f520ccd0fd640b7a722b154238d102, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6176a04053965d7ddd04221708e8f6bb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7696a41eedce53508e5f45d35b427b47, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 164788200
+    RestlessExitVolume: 164785000
+    FrenzyEnterVolume: 164850600
+    FrenzyExitVolume: 164841000
