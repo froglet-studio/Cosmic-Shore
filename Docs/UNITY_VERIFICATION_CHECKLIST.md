@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Have Heard About Her Hip, He Only Told One Person, They Will Definitely Look at It in the Spring, They Would Like a Bit More Room, It Is Still Runny in the Middle, It Is Very High up There (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Have Heard About Her Hip, He Only Told One Person, They Will Definitely Look at It in the Spring, They Would Like a Bit More Room, It Is Still Runny in the Middle, It Is Very High up There". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Have Heard About Her Hip**: Close along the wall, all the way round, and say nothing.
+2. **He Only Told One Person**: Out of the tin, down the steps, and right round with them.
+3. **They Will Definitely Look at It in the Spring**: Along behind the committee, and over the can.
+4. **They Would Like a Bit More Room**: Shelf by shelf to the back, round Norris, and mind the slide.
+5. **It Is Still Runny in the Middle**: Round the crust, in over the middle, and past the Department.
+6. **It Is Very High up There**: Up the tie, over the collar, and round the flag.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 He Is Doing Very Well Considering, Nobody Is to Write on It, It Only Wants a Friend, Mind the Vests, He Will Have the Large, There Is Nowhere to Turn Round (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Is Doing Very Well Considering, Nobody Is to Write on It, It Only Wants a Friend, Mind the Vests, He Will Have the Large, There Is Nowhere to Turn Round". Never run in Unity. Toy Box, Cell Selector.
