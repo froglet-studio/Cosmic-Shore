@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Whole Country and It Has Only Got Two Legs Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Whole Country and It Has Only Got Two Legs
+  Description: It is a fort and it is in the sea on two legs, and it is a country, they say. And it was for the war, it had guns on. And then everybody went home. And there was a man, and he was a major, and he wanted to have a radio station. And he went out in a boat, and he climbed up, and there was somebody already there and he threw them off. And he said, this is mine now. And it was his wife's birthday, and he said, you can be a princess. And they had a flag, and stamps, and a song, and some money with her on it. And some men came in a helicopter and took it, and he got it back, he came down a rope. And he kept one of them, and a real country had to send a real ambassador to ask for him. And they have got a football team. And you can buy a lord.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e595284ea118842762093d1ba9eae77e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8e9eb9790f03c487006fa34af0b48487, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 54497200
+    RestlessExitVolume: 54494000
+    FrenzyEnterVolume: 54543600
+    FrenzyExitVolume: 54534000

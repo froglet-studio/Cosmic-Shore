@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had to Go Round the World in a Helmet and Get Married Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had to Go Round the World in a Helmet and Get Married
+  Description: It is a man in an iron helmet and he is pushing a pram. And there were two very rich men, and they had a bet, and one said that nobody could go round the world and never be seen. And so he said, I will. And he had to have a knight's helmet on, and he had to push a pram, and he had to pay for it all by selling postcards of himself. And he had only got a pound, and he was allowed one pair of pants. And he had to find a wife, on the way, and she was not allowed to see him. And two hundred ladies wrote to him. And he sold a postcard to the king. And a lady hid under his bed to have a look. And he had only got six more countries to do, he said, and there was a war. And some people think that he only went to Kent.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bc9b4492d5599423c2f98f8e39546180, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eba60b7f4ae52e09e443706f7a1ef0ad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 47207200
+    RestlessExitVolume: 47204000
+    FrenzyEnterVolume: 47253600
+    FrenzyExitVolume: 47244000

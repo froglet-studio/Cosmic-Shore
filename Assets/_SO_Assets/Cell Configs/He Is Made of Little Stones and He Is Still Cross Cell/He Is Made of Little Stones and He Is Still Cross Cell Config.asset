@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Made of Little Stones and He Is Still Cross Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Made of Little Stones and He Is Still Cross
+  Description: It is a front door and there is a dog in the floor. And he is all little stones, black ones and white ones, and he has got a red collar, and he is on a chain, and all of his teeth are showing. And it says, beware of the dog. And it was a poet's house, they think. And you opened the door and you jumped. And they had a real one as well, probably, he was in the kitchen. And then the mountain went off. And it was all ash, and it was as deep as a house. And everybody forgot that there was a town. And then a man was digging, and there was the dog. And he was still cross. And people came for years and they stood on him, and they had to put a glass on the top. And there is another one down the road and he is asleep. And he was not any good at it at all.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8b0e4eb0a7e598d408568926a8c80912, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0fde0e23ccf920af2b6f71ec72cbb696, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 36889200
+    RestlessExitVolume: 36886000
+    FrenzyEnterVolume: 36936600
+    FrenzyExitVolume: 36927000

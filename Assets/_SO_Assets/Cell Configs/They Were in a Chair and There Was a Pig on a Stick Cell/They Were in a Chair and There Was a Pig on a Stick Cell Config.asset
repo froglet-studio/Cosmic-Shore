@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were in a Chair and There Was a Pig on a Stick Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were in a Chair and There Was a Pig on a Stick
+  Description: It is a chair and it is up in the air, and there are two people in it, and they have not had a row. And you had to be married, and you had to not have been cross with each other for a year and a day. And not wished that you were not. And if you could say so, in front of everybody, then you got half a pig. And there is a judge and he has got a big wig, and there are six girls and six boys and they have to decide. And there is a man and he is on the side of the pig. And he says, what about the wallpaper. And everybody laughs, and they go red. And if you win, the men lift you up in the chair, and it is seven hundred years old and it is ever so small, and they carry you all through the town. And you have to kneel down on two pointy stones. And there is the pig, it is on a pole, it goes in front. And if you do not win you get some ham.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66a340bb0d838f5e7532ebfdc906e2e2, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0ee9786a5c69ed98ff05d2f50da3c53c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d62beae62f04471d6865a03eceee1510, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 49514200
+    RestlessExitVolume: 49511000
+    FrenzyEnterVolume: 49560600
+    FrenzyExitVolume: 49551000

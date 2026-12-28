@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was One Where She Was Not Touching Anything Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was One Where She Was Not Touching Anything
+  Description: There was a man with a great deal of money and a great many horses, and he said, when it gallops there is a moment when it has not got any feet on the ground. And other people said, no there isn't. And you cannot see it. You can look as hard as you like and it is only legs. And all of the painters had always done it with the legs out at both ends, like a rocking horse. So he paid a man who took photographs. And the man had a white beard down to here, and he put up a white wall, and he put twelve cameras in a row, and he put twelve strings across the track. And they got a mare, and she was called Sallie, and she came down there as fast as she could go, and she broke every string, and it went tick tick tick tick tick. And they ran and they looked. And it was number three. And there she was, and she was not touching anything. And it was not when her legs were out. It was when they were all folded up underneath her like a table. And there was no road under her, and there was only a bit of shadow. And all of the painters had to go home and think. And he put all of the pictures on a wheel and he turned the handle, and she ran. And that was the first film.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ebfe09387949a12bbf19ee578445c24d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7850422c9a120e116e2142800acf0c5b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 29698200
+    RestlessExitVolume: 29695000
+    FrenzyEnterVolume: 29745600
+    FrenzyExitVolume: 29736000

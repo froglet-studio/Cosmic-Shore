@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Swallowed a Pin and He Had Been Under a Cow Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Swallowed a Pin and He Had Been Under a Cow
+  Description: He was only little and he fell down the stairs, three floors, and he landed on his head. And they thought he was dead, and he was not. And then he drank something that was not milk. And then he swallowed a pin. And then he got blown up a bit, with some gunpowder. And he fell on a hot pan. And he fell in the river, and he went down by the mill, and somebody pulled him out by his jumper. And a slate came off the roof and it found him. And the people in the street called him the little ghost. And his mother said, he will not live. And he grew up. And he had a beard. And he thought that there ought to be something that was half a trumpet and half a clarinet, and it could be as loud as one and as soft as the other one. And he got some brass, and he bent it. And he had it behind a curtain, because he had not told anybody, and a man kicked it. And they did not like him in Paris. And they took him to court, and they stole his tools, and they set his workshop on fire. And he had a big battle of the bands in a field, and he had fewer men, and he won. And he never heard any of the good bits. And at about two in the morning there is somebody on a fire escape, and it is him that it is coming out of, really.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 017b29560637ae49fb5237cad82128e9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0663e45fc976caae3fd061e7653f3dd7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 32c2af1acde5548584539435f0dce9d0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 27786200
+    RestlessExitVolume: 27783000
+    FrenzyEnterVolume: 27832600
+    FrenzyExitVolume: 27823000

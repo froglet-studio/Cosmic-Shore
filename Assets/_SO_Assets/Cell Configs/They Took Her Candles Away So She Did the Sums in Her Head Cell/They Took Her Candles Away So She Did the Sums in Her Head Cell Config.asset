@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Took Her Candles Away So She Did the Sums in Her Head Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Took Her Candles Away So She Did the Sums in Her Head
+  Description: It is some sums and she is doing them in bed. And she was called Mary. And her dad said that girls who did sums went funny, and he told them to take her candles away. And she learned it all by heart, there were six whole books of it, and she went through them in the dark, one after the other. And then she grew up, and she wrote a big book about how the planets go round, and it was so hard that they used it at the university, and she was not let in there. And she said that there was something pulling on Uranus, and somebody had a look, and it was another planet. And somebody had to think of a word for what she was, because you could not say man of science. So they said scientist. And it was for her.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ebf0f2d461281e219502b3c9d05befdf, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a6bd2a86b597b809bd06665fb01ae3eb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 545f5afd81f112c2c454698229a8335b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 89cc83b30c7e9948a1fbb45e7b03f41d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 25586200
+    RestlessExitVolume: 25583000
+    FrenzyEnterVolume: 25632600
+    FrenzyExitVolume: 25623000

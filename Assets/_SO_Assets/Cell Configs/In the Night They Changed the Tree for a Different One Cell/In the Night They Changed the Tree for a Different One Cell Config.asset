@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: In the Night They Changed the Tree for a Different One Cell Config
+  m_EditorClassIdentifier:
+  CellName: In the Night They Changed the Tree for a Different One
+  Description: It is a tree and it is made of iron and there is a man up it. And there was a war, and it was all mud, and there was one tree left, and it had not got any leaves. And you could see for miles from up there, but not if anybody saw you. So a painter went out in the night, and he drew it. And they went back, and they made one just like it out of steel, with real bark on, and a ladder inside, and a little seat. And then they waited for a really noisy night. And they dug up the real one, and they stuck in the pretend one. And in the morning, it was a tree. And nobody said anything. And it was quite a squash, you had to be thin.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5295d76f232b866ece8cb258a1e0c772, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a1a46b44ba6c0d9d04199dfe0e0caedf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 27837200
+    RestlessExitVolume: 27834000
+    FrenzyEnterVolume: 27883600
+    FrenzyExitVolume: 27874000

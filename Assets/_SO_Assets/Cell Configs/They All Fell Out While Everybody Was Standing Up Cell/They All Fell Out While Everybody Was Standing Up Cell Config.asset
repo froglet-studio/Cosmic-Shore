@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They All Fell Out While Everybody Was Standing Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: They All Fell Out While Everybody Was Standing Up
+  Description: There was a man and he made glue. And he was trying to make the strongest one there had ever been. And he got it wrong. And it was the weakest one there had ever been. And it would hold on, and then if you asked it to let go then it would let go. And he thought that it was wonderful, and he went round telling people, and he did it for five years. And they said, what is it for. And he said, I do not know. And there was another man, and he sang in a choir. And he had some bits of paper in his book, to show him which song it was, and it was quite a thick book. And they stood up. And he opened it. And they all came out, and they went down like a lot of little birds, and they went under the lady in front. And he was on the wrong song, and it was a loud one. And it was a very long sermon. And he was sitting there, and he thought, I know what that is for. And they had not got any white paper next door, they only had yellow. And that is the only reason. And now there is one on the fridge, and there is one on the telephone, and there is one on the back of a man's coat and he does not know. And it says milk.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 416b1717264ef6d1d7bbb752faedf954, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0410993cab257003efe2b1e999923c1d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8e8f17d80216c99dfe5bc1c8ff7732bf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 34267200
+    RestlessExitVolume: 34264000
+    FrenzyEnterVolume: 34314600
+    FrenzyExitVolume: 34305000

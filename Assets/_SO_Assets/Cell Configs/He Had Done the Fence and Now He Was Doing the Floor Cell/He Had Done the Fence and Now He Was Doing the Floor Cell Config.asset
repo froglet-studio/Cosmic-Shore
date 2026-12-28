@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Done the Fence and Now He Was Doing the Floor Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Done the Fence and Now He Was Doing the Floor
+  Description: Somebody had showed him a cup. And it was white, and it was shiny, and it was so nice that he could not think about anything else. And he did not know how you did it. And so he had a go, and it did not work, and he had another go. And that was sixteen years. And he had got a wife and he had got a lot of children, and they were thin. And he built an oven, and he did it with his own hands and he carried the bricks on his back. And he had it lit for six days and six nights, and it would not melt. And then there was not any wood left. And he could see it, and it was just going to go. And so he pulled up the fence. And it was nearly. And so he went in the house, and he got the table. And his wife was sat at it. And he got the chairs. And he got the floor. And she ran out in the street, and she said that he had gone mad and he was burning the house. And it melted. And it was white. And then he did plates, and there were snakes on them, and there were frogs and crabs and a fish, and they were all as big as life, and you could not have your dinner on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a3799579f7536f8537a69e25fb145206, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 73dc22f7f478feba6f95cabf8353f483, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8c115c5c76fc3b933587382349df1c53, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 64354200
+    RestlessExitVolume: 64351000
+    FrenzyEnterVolume: 64401600
+    FrenzyExitVolume: 64392000

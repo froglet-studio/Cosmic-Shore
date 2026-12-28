@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Thought of the Next Bit and He Had Not Got a Pen Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Thought of the Next Bit and He Had Not Got a Pen
+  Description: There was a man, and he lived in a farm at the end of the world, and he was the cleverest man in it. And he had a bath. And it was round, and it was made of stones that fitted, and the hot water came out of the ground a little way up the hill, and it came down a ditch. And there was a cold one as well, and he had a flat stone to put across to stop it, so that it was just right. And there was a tunnel from his cellar, so that he did not have to go out with nothing on. And it was dark for most of the winter. And he sat in it, up to his beard, and it snowed on his head. And he had a lot of friends, and they got in as well. And he told them about it, about the old ones. He told them about the one who only had one eye, and the one with the hammer who had to dress up as a bride, and the wolf, and the squirrel who runs up and down the tree saying rude things. And nobody was supposed to talk about them any more. And he thought, if I do not write this down then it will be gone. And it had got everything in it, and it had how to make a poem. And somebody said, you were going to say about the squirrel. And he said, was I? And all the lights went green, up above, and they went across. And nobody looked, because they always do that. And his toes had gone like prunes. And the king of Norway was cross with him. But that was a long way off. And he said, pass me the jug.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 46afe763e03d8a823dce61debec2451b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d4e6cf2115fe8104ae9b591daccf4c75, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 40136200
+    RestlessExitVolume: 40133000
+    FrenzyEnterVolume: 40183600
+    FrenzyExitVolume: 40174000

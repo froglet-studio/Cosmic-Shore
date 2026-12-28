@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Put Ink in Her Hair and Nobody Looked at Her at All Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Put Ink in Her Hair and Nobody Looked at Her at All
+  Description: There was a place that was at the very top of a mountain, and it was a secret, and nobody from outside was allowed. And she wanted to go. And she was fifty five. And she had been a singer in an opera, and she had lived in a cave for two winters. And she put soot on her face, and she put ink in her hair, and she made it longer with some yak. And she said she was his mother. And he was a monk really, and he had to be her son. And they walked at night and they slept in the day. And they had a pot and they had a spoon each. And it was four months. And there was so much snow that they boiled a bit of boot. And she could make herself warm by thinking about it, a man had shown her. And they went over a river on a rope, and it stopped in the middle. And they got there. And nobody looked at her at all. And she was there two months. And she went round the big palace, and they made her take her hat off, and all the ink had gone. And she had a wash in the river every day, and somebody noticed that. And when she was a hundred she went and got a new passport, just in case.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 065db831bb085009b54778a2411c64cb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6ea8bf08ea28e996aaf61efe25f02d8e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 53938200
+    RestlessExitVolume: 53935000
+    FrenzyEnterVolume: 53985600
+    FrenzyExitVolume: 53976000

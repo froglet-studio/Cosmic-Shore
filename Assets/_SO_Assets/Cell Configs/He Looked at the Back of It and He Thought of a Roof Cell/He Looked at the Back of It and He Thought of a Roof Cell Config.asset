@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Looked at the Back of It and He Thought of a Roof Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Looked at the Back of It and He Thought of a Roof
+  Description: There was a plant that nobody could get to flower, and it came from the Amazon. And he was a gardener, and he had built it a pond of its own, and it was hot, and he had put a little wheel in to make a current, so that it would think that it was a river. And it liked that. And the leaves came up, and they were folded, and they opened, and they were as big as a cart wheel, and then they were as big as a room. And it flowered. And everybody came, and there was a duke. And he said, I bet that would hold up a person. And he looked round, and there was his daughter, and she was seven. And he picked her up and he put her on it. And she stood there. And it did not go down. And she had got a wand, and she did not know what to do with it. And that night he had one out of the water, and he turned it over, and he looked at the back. And it was all ribs. And there were big ones going out from the middle, and there were little ones going across, and there was hardly anything of it, and it had held up a child. And he had to do a building for the queen, and it had to be as big as eighteen cathedrals, and he had got nine days. And he drew it on a bit of blotting paper. And it was a leaf.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: de7beb9dfabd3945b1feb51b7bb3206c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e5d1013e72b07e9b32fee8e86df162a1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 34091200
+    RestlessExitVolume: 34088000
+    FrenzyEnterVolume: 34137600
+    FrenzyExitVolume: 34128000

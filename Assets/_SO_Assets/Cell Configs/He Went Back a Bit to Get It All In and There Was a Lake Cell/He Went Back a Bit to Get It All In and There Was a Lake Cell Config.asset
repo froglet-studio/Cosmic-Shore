@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went Back a Bit to Get It All In and There Was a Lake Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went Back a Bit to Get It All In and There Was a Lake
+  Description: It is a man and he is just going to be in the lake. Doctor Syntax. It was in 1809, and he was in a book, and everybody had it. He was a schoolmaster, and he was very thin, with a wig, and his wife was not thin. And it was the holidays. And in those days people had started to look at hills, they had not done that before, they had only gone round them. There was a word for it, it was picturesque, and it had to be a bit broken. And he thought that he would go and find some, and he would draw it, and he would make a book, and they would be rich. So he got on his horse, she was called Grizzle, and he went. And there was a post at the cross roads with no writing on it, and he drew the post. And some robbers tied him to a tree. And a bull chased him up another one. And somebody cut off Grizzle's ears and her tail for a joke. And there was a lake and there was a castle. And he was drawing, and he wanted to get it all in, so he went back a bit. And he went back a bit. And there was a splash. And his hat was still on. And he said that it was a lovely view of the castle from there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 99f8657176ce62c10e1befbdf08b11cb, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 31ecc146d03fb93272c1bb82450d4218, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b5ea913806952dce603eef45ea322694, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 34596200
+    RestlessExitVolume: 34593000
+    FrenzyEnterVolume: 34643600
+    FrenzyExitVolume: 34634000

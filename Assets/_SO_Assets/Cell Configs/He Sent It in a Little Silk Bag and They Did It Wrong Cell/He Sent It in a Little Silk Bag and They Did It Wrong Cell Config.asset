@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Sent It in a Little Silk Bag and They Did It Wrong Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Sent It in a Little Silk Bag and They Did It Wrong
+  Description: There was a man who sold tea in New York. And he used to send some to people so that they could try it, and he sent it in a tin. And tins cost money. So he had a think. And he got some silk, and he had some little bags sewn, by hand, and he put a spoonful in each and he tied the top. And it was only to show them. You were meant to undo it and tip it in the pot. And he posted them. And there was a man in a restaurant, and he had got a lot to do, and he did not read the letter. And he put the whole thing in the pot, bag and all, and he poured it on. And it was brown. And he fished it out by the string, and there was nothing to wash up. And he thought, that is clever. And he wrote, and he said, can we have some more of those. And they all wrote. And the man with the tea said, more tea, how nice. And he sent them some tea. And they said, no, no, the bags. And one of them said that the silk was a bit too close, and could it have bigger holes. And he sat down on a box. He had not invented anything. He was only saving up. And he got some gauze. And in England they said that it was disgusting, and they said it for fifty years. And they put a cosy on the pot, and they had a strainer, and they had a little dish for the strainer. And now it is all bags. And nobody knows what to do with the wet one. You put it on the side, and it makes a ring.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f0e46e0eaa73bbfe00c47b24a75246, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd937528b686c54b41b0e8882c8d015a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 097502ab42194788eca9507952b7c4b6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 141a0374bfa0614281fcb015e07d6c19, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 25288200
+    RestlessExitVolume: 25285000
+    FrenzyEnterVolume: 25334600
+    FrenzyExitVolume: 25325000

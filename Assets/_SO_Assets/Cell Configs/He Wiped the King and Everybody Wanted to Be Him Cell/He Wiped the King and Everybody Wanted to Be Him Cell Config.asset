@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Wiped the King and Everybody Wanted to Be Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Wiped the King and Everybody Wanted to Be Him
+  Description: It is a box and it is covered in velvet and it has got a lid. And the king sat on it. And there was a man, and he was a lord, and his job was to hold the flannel. And he was the grandest one at court, everybody wanted to be him. Because he was the only one who could talk to the king with nobody else there. And so if you wanted something you asked him, and you gave him a present. And he had a gold key on a blue ribbon. And he wrote down how it had gone. And he got to have all of the old sheets. And one of them got his head chopped off, but it was not for that. And they had one for three hundred years, and then there was a queen, and she said, no thank you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 021394c4f5fb7747a65122df25d784c4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0da1a1b78ed4c80bd54edd1b07713bab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 58193200
+    RestlessExitVolume: 58190000
+    FrenzyEnterVolume: 58239600
+    FrenzyExitVolume: 58230000

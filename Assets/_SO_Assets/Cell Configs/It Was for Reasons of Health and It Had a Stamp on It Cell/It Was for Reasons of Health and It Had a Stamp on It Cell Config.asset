@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was for Reasons of Health and It Had a Stamp on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was for Reasons of Health and It Had a Stamp on It
+  Description: She wanted to paint a horse. And she did not want to paint one horse, she wanted to paint all of them, at the horse market, with the men hanging on, and the dust, and the white ones rearing up. And you had to stand in the middle of it. And it was up to your ankles, and she had got a long skirt on, and there was a law. So she went to the police. And she said, I would like to wear some trousers. And the man looked in the drawer, and there was a form for it, and he said, what is it for. And she said, horses. And he put, for reasons of health. And her doctor had to sign it. And it did not let her go to a dance in them. And she went twice a week for a year and a half, and nobody looked at her, and nobody trod on her. And she did it sixteen feet long, and you had to stand at the other side of the room, and you could hear it. And the queen of England had it brought round to the house so that she could have a look. And she lived in a big house after that, and she had a lioness, and the lioness was called Fathma, and it went up the stairs behind her. And they did not make you have a form for that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 66acb47124814665bd3fc9e0a1c275dc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b6cc897601100fdaca0a2e6d1c57da86, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 12800
+    FrenzyExit: 12200
+    RestlessEnterVolume: 51793200
+    RestlessExitVolume: 51790000
+    FrenzyEnterVolume: 51839600
+    FrenzyExitVolume: 51830000

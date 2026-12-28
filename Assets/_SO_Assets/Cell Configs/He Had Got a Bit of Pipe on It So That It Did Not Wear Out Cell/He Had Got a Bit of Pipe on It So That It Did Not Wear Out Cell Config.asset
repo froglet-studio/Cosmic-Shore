@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Got a Bit of Pipe on It So That It Did Not Wear Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Got a Bit of Pipe on It So That It Did Not Wear Out
+  Description: It is a nose, and there is a peanut in front of it, and it is a very big mountain. And he said, I bet that I can push a peanut all the way up that with my nose. And it is fourteen thousand feet. And he went on his hands and knees. And he had got a long nose made of wood tied on, because his own one would have worn out. And it took him twenty-one days. And he had to have a hundred new peanuts, because they broke, or they fell down a hole, or a squirrel had them. And he wore out thirteen pairs of trousers at the knees. And he only did it at night when it was hot, because of the peanut. And people drove past, on the road, in their cars, and they said, can we give you a lift? And he said, no, thank you, it is for a bet. And at the top there was a man from the newspaper and there was snow. And he got five hundred dollars. And it was a peanut, and he ate it, and he said that it was cold. And somebody else did it again, after, and he was a bit faster, and nobody knows why.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0b5604d35d92aa248c4867805aec67d4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c5262a08f3232f25962215b1d75963a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 26715200
+    RestlessExitVolume: 26712000
+    FrenzyEnterVolume: 26762600
+    FrenzyExitVolume: 26753000

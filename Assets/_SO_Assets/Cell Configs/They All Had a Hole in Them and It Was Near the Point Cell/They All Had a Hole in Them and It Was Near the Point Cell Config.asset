@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They All Had a Hole in Them and It Was Near the Point Cell Config
+  m_EditorClassIdentifier:
+  CellName: They All Had a Hole in Them and It Was Near the Point
+  Description: He was making a machine, and it was to do sewing. And his wife did sewing, and she did it all night, and he used to lie in bed and watch her arm. And he had got all of it, he had got the wheel, and he had got the handle, and it would not go. And he had put the hole at the top of the needle, because that is where it is. And he went to sleep on the bench. And he had a dream, and there was a king, and he had a very tall hat. And the king said, make me a machine that sews, and you have got until this evening. And he could not. And there was a drum. And they came to get him, and there were a hundred of them, and they had all got spears. And they were all round him in a ring, and they were pointing in, and they were coming up and they were going down, and they were coming up and they were going down. And he looked. And every one had got a hole in it, and it was right down near the point. And he said, excuse me, can I have a bit more time. And he woke up. And it was four o'clock, and it was cold, and he ran down with nothing on his feet. And he had made one by nine, out of a bit of wire. And it had a race against five ladies, and it won. And it has never once been a dream about the right thing for anybody else.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: c723a4910bbf38c01f15a9c44bafbf92, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 78d26c0f4af262f6bd23118e71de1814, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 33effca48b0f8cb7a8a82f3f445eee39, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 22088200
+    RestlessExitVolume: 22085000
+    FrenzyEnterVolume: 22134600
+    FrenzyExitVolume: 22125000

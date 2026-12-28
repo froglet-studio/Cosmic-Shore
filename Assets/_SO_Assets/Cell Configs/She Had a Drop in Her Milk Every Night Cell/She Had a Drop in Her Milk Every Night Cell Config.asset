@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had a Drop in Her Milk Every Night Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had a Drop in Her Milk Every Night
+  Description: It is a cat, and she is long and fluffy and she is brown all over like a tortoise, and she works at a place where they make whisky. And there was a lot of barley, in a heap, and mice like barley. And that was her job. And she caught three every day, and she put them in a row on the floor so that the man could count them. And somebody came from the record book, and they watched her for a few days, and then they did a sum. And it was twenty-eight thousand eight hundred and ninety-nine. And nobody else has ever got near it. And she was nearly twenty-four. And she was born at the same time as the Queen, well, on the same day. And they think that it was because they put a tiny drop of whisky in her milk at bedtime. And then there was another cat, after, and she was ever so nice, and she never caught anything, not one. And there is a statue of the first one, and it is outside, and it is looking at the grass. And her footprints are on the bottle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 45fc6a648720b60c17cfd07de226fdf8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cf2c2461b840a098279875b32f32b57b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 43005200
+    RestlessExitVolume: 43002000
+    FrenzyEnterVolume: 43051600
+    FrenzyExitVolume: 43042000

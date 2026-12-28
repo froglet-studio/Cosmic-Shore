@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Told Him That They Had Gone to See Her Mother Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Told Him That They Had Gone to See Her Mother
+  Description: He had made a car, and it was the only one there was, and he was worried about it. And he kept it in the shed and he kept on making it better, and nobody bought one, because nobody had ever seen one go anywhere. So one morning she got up at five, and she got the boys up, and they pushed it down the road until he could not hear. And she left a note on the table. And it was sixty miles. And there were not any roads for it, there were only the marks where the carts had been. And they ran out, so she went in a chemist's, and she bought all of the stain remover, and he said, that is a lot of stains. And a pipe got blocked, and she did it with her hat pin. And a wire wore through, and she put her garter round it. And it would not go up the hills, so the boys got out and pushed, and it would not stop going down them, so she went to a man who did shoes, and he nailed some leather on it. And everybody came out. And a horse sat down. And they got there when it was nearly dark, and they were black all over, and she sent him a telegram. And then she drove it home again. And she said to him, it wants another gear. And he put one in. And everybody has got one now.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 054e97cbf5d677d31bd395f93b3ae639, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0e91417e571ea6ab197c2ae641a1809, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 00e3a90fb799fb370e7e8f30d575daa5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ef62d1ff6935c31e9b0af3cee95bef9f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 25251200
+    RestlessExitVolume: 25248000
+    FrenzyEnterVolume: 25297600
+    FrenzyExitVolume: 25288000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They All Wanted to Be the First One to Do Something Cell Config
+  m_EditorClassIdentifier:
+  CellName: They All Wanted to Be the First One to Do Something
+  Description: There was a gap, and there was water in it, and it was very cold, and there was a wind that would take your teeth out. And everybody said, you will never do it. And he did it, and it was red. And the day before they let the cars go on it they let the people. And they had been there since six in the morning, and there was a hooter. And they ran. And everybody wanted to be the first one to do something. And there was a boy who was the first to run over it, and there were two sisters, and they were the first on roller skates. And there was a man who went over on stilts. And there was one who did it backwards, and there was a lady with her tongue out all the way, and she was the first at that. And there was somebody with a tuba. And there was a man who walked on the line down the middle with his eyes shut, and he was counting. And there was a cat. And two hundred thousand of them did it, and they went over, and then they turned round, and there it all was from the other side. And they had fifty thousand hot dogs. And it was foggy, and the top of it had gone. And at six o'clock they made everybody get off. And it was quiet. And it hummed a bit. And there was a hat on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 99f8657176ce62c10e1befbdf08b11cb, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 017b29560637ae49fb5237cad82128e9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f13abdc43e154c271045e45adf39f986, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 72e49a5889e9030071fe550aea456f30, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 24426200
+    RestlessExitVolume: 24423000
+    FrenzyEnterVolume: 24473600
+    FrenzyExitVolume: 24464000

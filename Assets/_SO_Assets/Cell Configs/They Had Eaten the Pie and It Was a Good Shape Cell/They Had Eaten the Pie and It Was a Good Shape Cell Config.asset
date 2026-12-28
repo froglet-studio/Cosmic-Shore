@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Eaten the Pie and It Was a Good Shape Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Eaten the Pie and It Was a Good Shape
+  Description: There was a baker, and he did pies, and he put them in a tin. And the tin had his name on the bottom. And there was a college next door, and they bought the pies, and they ate the pies, on the grass. And then there was a tin. And one of them threw it. He did not mean anything by it. And it went a long way, and it did not go like a stone goes, it sat on the air, and it went round a tree. And it hit somebody on the ear. So after that you had to shout. And you shouted the name of the baker. And it was the thing to do, and there were hundreds of them, going across, in the evening, and there was a dog. And the baker thought that they were all very fond of pies. And there was a man in California, and he was on the beach with his girl, and they were throwing the lid of a pop corn tin. And somebody came up and he said, I will give you a quarter for that. And it had cost him five cents. And he thought, hang on. And he made one out of plastic, and he made it look like a flying saucer, because everybody was seeing them that year. And he told people that there was an invisible wire, and that he was only selling the wire. And then he found out what they shouted. And the baker had shut by then. And when he was very old and he died they made him into some. They mixed him in. And his son gave them out to his friends. And there is one that has got stuck on a roof. And he would have liked that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d1e04be233e62154d8b3710fbe65c8d1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: af7cbe1baf830e5367f2ce99ecf26489, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 34374200
+    RestlessExitVolume: 34371000
+    FrenzyEnterVolume: 34421600
+    FrenzyExitVolume: 34412000

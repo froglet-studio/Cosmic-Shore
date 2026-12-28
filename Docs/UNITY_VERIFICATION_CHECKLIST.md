@@ -48081,3 +48081,558 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **He Did His Nails Pink and He Had Rocks for Furniture**: does the core sit in the chair, with the lid on the sky above it?
 31. **Somebody Told Him to Stand Over There and He Went Back**: does the picture read as a picture, with Lear round and she small?
 32. **You Could Tell It Was Sunday Because the Pigeons Were Pink**: do the pigeons make three rings of three colours round the core?
+
+## 🔴 Thirty-two more small worlds: Giotto's circle to a giant done with a broom (2026-12-27, `claude/small-worlds-61`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Put His Elbow In and He Went Round Once**: does the ring read as one red stroke of a brush round the core?
+2. **He Had Fooled the Birds and the Other One Had Fooled Him**: do the grapes read as one bunch, and the curtain as cloth?
+3. **She Called Him Three Times and He Was Doing a Hat**: does the ring look round and solid from every side?
+4. **He Did Them Fifty at a Time to Save on the Fire**: can you see that they are eggs in a pot of glue?
+5. **It Walked In by Itself and Then It Opened Down the Front**: does it read as a lion with its chest open?
+6. **He Had Done the Fence and Now He Was Doing the Floor**: does the kiln look like a room of fire that you can fly into?
+7. **There Were Two Hundred Plates and He Threw Them All In**: can you tell that the ring is a rim of hot metal?
+8. **They Had to Pass the Potatoes Round the Outside of It**: does the wombat read as an animal, or as a loaf?
+9. **They Left Him Some Socks and a Letter for the King**: does the tent read with its door open round the core?
+10. **He Went Up the Hill and He Did Fifty Goes at the Sky**: do the clouds look heaped and round, with light on top?
+11. **He Wanted to Do the Stars and He Could Not See His Paints**: is the hat plainly a hat from underneath?
+12. **He Did the One About the Bridge and They Threw a Herring**: does the tent feel like a big top, with the ring below?
+13. **They Used to Put the Clocks Right When He Went By**: do the lamp posts and the big clock read from the start?
+14. **He Got In Because It Was Cold and He Came Out With an Idea**: does it feel like being inside a tiled stove, looking out of a round door?
+15. **He Wrote a Very Long Book and Then He Did Some Boots**: are the tall slabs plainly books, and the boots plainly boots?
+16. **He Asked Them to Tie Him On and It Was Four Hours**: does the storm turn round the core, with the mast leaning?
+17. **He Won and the Chicken Did Most of It**: do the footprints read as footprints, and as maple leaves too?
+18. **It Is Only Seventeen Bits Long and That Is All of It**: can you see the two legs going in over the splash?
+19. **He Had Three Days to Make Them and He Did Not Make Any**: do the straw men look like hedgehogs?
+20. **He Was Born With White Hair and They Left Him on a Hill**: does the great ring read as two wings, with a head on top?
+21. **He Pretended to Be Mad and They Shut Him in With It**: can you find the man and the donkey upside down on the far wall?
+22. **They Lit It and He Went Up and Then He Swam Home**: do the seven rockets read as a ring round the cage?
+23. **They Were All Behind Him and He Did Not Want to Be Rude**: can you see that the donkey and the man look opposite ways?
+24. **He Wrote It All Out and He Went Home With the Geese**: does the long neck lead your eye round the core and up to the beak?
+25. **He Married the Picture and She Did Very Well Out of It**: does the core read as a face under a very grand hat?
+26. **They Were Going to Put It Back Up Afterwards**: does the chain of monkeys read, from the branch down to the water?
+27. **He Wrote Down How to Make All Fifty of Them**: do the two little men stand clear in their doors?
+28. **The Pockets Kept Coming Off and His Wife Was Fed Up**: does the pocket read as a pocket, with a rivet in each corner?
+29. **It Took Him Twelve Years and She Learned It in a Week**: can you see marks on the tall leaves?
+30. **They Had to Shovel Coal All Day to Make It Blue**: does the boat read as a shell, and the roof as rock?
+31. **He Only Got It Wrong by a Day in Five Thousand Years**: do the rings read as one long spiral, with a small end left over?
+32. **He Did the Eyebrows With a Broom and He Ran Out of Ink**: does it read as a face from the front, and as a scribble from the side?
+
+## 🔴 Thirty-two more small worlds: a planet called George to a castle full of guests (2026-12-27, `claude/small-worlds-62`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Wanted to Call It George After the King**: does the great tube read as a telescope that you look up into?
+2. **She Slept Up There All Night and It Was Very Quiet**: does the balloon read, with a very small basket under it?
+3. **He Went to the Shops in It and the Children Held the Rope**: can you see the airship tied to the railings?
+4. **He Did It Two Thousand Times and He Wrote Down All of Them**: do the wings spread wide over the core, with the hill below?
+5. **The Governor Said If He Gets Out of That I Will Let Him Go**: do the hat and coat stand in front of the hole like a man at work?
+6. **He Said If That Can Keep You Warm Then This Can Cook**: is the pot plainly much too far from the fire?
+7. **Everybody Else Had a Fat One and They Got Told Off**: does the cat read as arched and cross, beside its bowl?
+8. **He Went the Long Way and It Was Thirteen Thousand Miles**: does the big wheel read as the wheel of a bicycle?
+9. **They Took Her for the Milk and She Never Ran Out**: does the goat read from the first view, standing by the ship?
+10. **He Asked Them What They Thought of It for Forty Years**: does the great worm go round the core as one body?
+11. **Everybody Said They Came Out of Mud and She Had a Look**: do the four wings read as a butterfly, with the caterpillar below?
+12. **He Woke Her Up and He Said I Know What It Is**: does it read as a tortoise, with prints in the pastry?
+13. **She Was the Only One Who Was Asleep When They Got There**: does the dog curl round the core, with the airship above?
+14. **He Used to Mend Clocks and He Made It Out of Brass**: can you find the two butterflies holding up the handkerchief?
+15. **The Ink Had Frozen and She Was Still Doing It**: does the blanket feel like a tent with a desk in it?
+16. **He Had Never Seen One Before and It Went for Forty Years**: do the wheels look as if they turn one another?
+17. **She Put Ink in Her Hair and Nobody Looked at Her at All**: does the palace climb behind the core, with her on the rope in front?
+18. **They Did Not Let Go for Fifty Three Hours**: can you follow the rope through all three climbers?
+19. **Her Hair Was Coming Down and She Did Not Stop Talking**: does the big wheel look the same six times round?
+20. **He Came to Stay and He Asked You a Sum at the Door**: does the suitcase read as open, with the web of dots coming out?
+21. **He Said No It Is Not It Is a Very Interesting One**: can you read the number from where you start?
+22. **The Man on the Market Had Been Doing It All Along**: does the pile look neat, with the core on the top?
+23. **They Dropped It on the Wrong One and He Was So Pleased**: from behind, can you see that the houses are only fronts on sticks?
+24. **He Said What Is It For and He Shut the Door for a Week**: does it read as one peanut with its front off?
+25. **He Glued Its Feet Down and It Still Would Not Keep Still**: does it read as a flea, with its big back legs?
+26. **He Drew It Cut in Half and He Wrote Them All In**: do the plants change as you go up the sides?
+27. **She Was Too Ill to Go to the Shops So They Sent Her to Sea**: does the river read as one line that climbs round the core?
+28. **He Said Do Not Come and Look for Me and They All Did**: from above, can you see roads and a round bank?
+29. **Everybody Hated It and He Said I Am in Love With It Too**: do the legs lean in to one small room with people in it?
+30. **They All Looked for an Hour Before Anybody Asked Him**: can you find the key in the dark doorway?
+31. **Nobody Could Hear What He Was Saying and They Drew Him**: does the core look as if it is shouting inside the helmet?
+32. **He Built It to Be by Himself and They All Came to Lunch**: does the lunch table go round the front, full of guests?
+
+## 🔴 Thirty-two more small worlds: a hut with a frog in it to a zebra in the wrong wood (2026-12-28, `claude/small-worlds-63`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Told the Burglars to Have Anything but Not to Move It**: is the hut plain to see, with its roof on?
+2. **He Said I Am the Company and He Got His Spoon**: does the core look like a face in a great wig?
+3. **It Was Windy and Then It Rained a Bit and Then They Left**: do the hoops go back like the inside of a barn?
+4. **They Said if He Stopped Throwing Them Out Throw Him Out**: can you see the pages falling and the four men below?
+5. **He Asked for Four Weeks and It Was Four Months**: do the pipes stand up behind the core as an organ?
+6. **He Would Not Have Another One and You Can Hear It Squeak**: can you find the four legs of the chair round the core?
+7. **He Did It All With the Two That Still Worked**: does it read as a guitar with the core in the hole?
+8. **They Shut the Door and Nobody Could Tell When It Stopped**: do the rings go away from you to a door?
+9. **He Had Some of What They Were Having and He Joined In**: do they read as goats, up on their back legs?
+10. **They Heard It Through the Floor While It Was Rising**: does it read as a croissant with its points down?
+11. **She Dropped It and She Said That Is How We Do It Here**: are the apples in rings, with the pan in the air above?
+12. **It Went In by Itself and He Did Not Take It Out**: does the pot look big enough to swim in?
+13. **They Had a Clear Out and Somebody Had to Try It**: do you look in at the end of a barrel, with a web at the top?
+14. **He Said Come Quickly and I Am Drinking the Stars**: do the bubbles rise from the bottle on both sides of the core?
+15. **He Did It to Be Rude and They Asked Him for Some More**: do the thin things in the air read as crisps?
+16. **She Could Not Eat Any of It and It Was Named After Her**: from outside, can you see her head and arms above the skirt?
+17. **You Turn This One and That One Turns All by Itself**: can you read the row of numbers in the little windows?
+18. **They All Fell Out While Everybody Was Standing Up**: do the squares of paper look as if they are falling?
+19. **He Did Not Look Up He Only Held His Hand Out**: does it read as two slices with something between?
+20. **He Rolled One Up and He Held It Out Over the Counter**: is the core the ice cream, with drips over the edge?
+21. **He Had Swallowed a Pin and He Had Been Under a Cow**: can you follow the stairs all the way round?
+22. **He Said No Husband and She Thought About It for a Bit**: does the core sit in a cup, with the tune going up as steam?
+23. **They Had All Had a Big Dinner and It Was the Slow One**: does it feel like a bang, with the drum below?
+24. **He Was Eleven and He Did Not Tell Anybody Till Later**: does it read as a lolly with a stick, and is the core easy to see inside it?
+25. **It Came Open on the Steps of the Opera House**: does it read as a zip that has opened round the core?
+26. **They All Had a Hole in Them and It Was Near the Point**: can you see the hole near each point?
+27. **Come Here I Want You and He Had Spilt It on His Trousers**: do the rings go from one cup to the other past the core?
+28. **She Thought It Would All Melt and She Shut the Oven Door**: does it read as one biscuit broken in half?
+29. **It Had Learned All of Them From Him and It Did Them All**: is the parrot plain to see on top of the cage?
+30. **He Said If There Are More Then They Have Got Visitors**: do they read as birds, and is there room to fly among them?
+31. **He Did It in the Bath with His Boots On**: can you see that he is running in the bath, and does he look as if he stands on the shirts?
+32. **There Was a Queue to See It and It Bit the Man in Front**: does it read as a zebra from the first view?
+
+## 🔴 Thirty-two more small worlds: a horse market to an egg on its end (2026-12-28, `claude/small-worlds-64`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **It Was for Reasons of Health and It Had a Stamp on It**: do the horses read as horses, going round?
+2. **It Had to Be Made a Lord Before It Could Come In**: does it read as an elephant from the first view?
+3. **She Knew That It Was a Pint and a Half on Thursdays**: can you find the horse and the bottles on the steps?
+4. **He Had Been Looking at the Back of His Own Eye**: does the core sit in a planet with lines on it?
+5. **He Never Said Anything About the Gap**: can you see the gap at the top of the pillars?
+6. **He Said It Would Be Very Nice Without the Village**: does it read as a village under water?
+7. **Everybody Clapped and He Could Not Get the Hat Off**: does it read as a diver in a big helmet?
+8. **They Said That It Was Not in the Rules and They Were Right**: do the posts and the running boy read at once?
+9. **It Went Out for a Walk and It Did Not Want Anything**: can you follow one line all the way round?
+10. **She Said It Was Very Nice but It Wanted Some Deer**: are they donkeys, with antlers?
+11. **She Told Him That They Had Gone to See Her Mother**: does it read as a car with three wheels?
+12. **There Was One Where She Was Not Touching Anything**: does the horse look as if it is in the air?
+13. **He Said Down a Bit and Then He Said Up**: does it feel like the inside of a volcano?
+14. **He Said That an Englishman Can Put What He Likes on It**: does it read as a hat, and can you see the crowd?
+15. **It Went Off Bang and They Did Not Have One for Fifty Years**: does it read as a traffic light?
+16. **They Looked Behind Him for the Person and It Was Only Him**: can you see that he is playing a flute?
+17. **You Can Tell by What the Umbrella Is Doing**: does the wind grow stronger as you go round?
+18. **The King Had a Go and It Was a Little Bit Stuffy**: are you inside a boat, with the oars going out?
+19. **He Got Out and He Went in Up to His Knees**: does the great wing above read as an aeroplane?
+20. **There Were Forty Seven and They All Lit Them at Once**: do you see a chair with a man in it, and the kites?
+21. **He Wanted to Know Where the Rest of It Had Gone**: can you see that his chair hangs from the arm?
+22. **He Had to Do It With His Back to the King and It Was Rude**: does it read as an organ with a clock in the middle?
+23. **She Had Told Her Dad That She Would Be Back for Tea**: can you find the aeroplane and the map it follows?
+24. **He Liked the Bags and He Went Wherever They Went**: does he read as a dog, sitting on the bags?
+25. **They Put a Row of Books Down the Middle of the Table**: can you follow the cork over the books?
+26. **He Stopped for a Glass of Wine and He Asked Who Was Ahead**: does it read as a stadium with a runner coming in?
+27. **He Looked at the Back of It and He Thought of a Roof**: does the roof look like the back of the leaf?
+28. **He Went to the Pictures Afterwards Because It Was Cloudy**: can you find the dot that is not in the same place?
+29. **He Said That the Sun Shone Straight Down the Chimneys**: can you see the crooked chimneys on the island?
+30. **They Called It the Ark and It Was Only a House in Lambeth**: does the great bird read as a dodo?
+31. **She Had a Sip Between the Sets and Then She Flew**: does she look as if she is in the air?
+32. **He Would Not Tell Them How He Was Going to Do It**: does it read as a dome, open at the front, with an egg on the table?
+
+## 🔴 Thirty-two more small worlds: two boats that sank to a library on a donkey (2026-12-28, `claude/small-worlds-65`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **They Were Both Winning and Then They Were Both Underneath**: can you see that both boats are going under?
+2. **He Was the First One on It and He Had Nothing to Say**: does he read as Felix on a turntable?
+3. **He Said It Would Cheer Him Up and He Drew a Picture of It**: can you count the cats along the keys?
+4. **There Was a Mat on the Floor for Her and She Looked at It**: can you see who is sitting on what?
+5. **She Had Got a Skirt On and a Newspaper and Some Nails**: can you read VOTES?
+6. **He Pushed Him Off and They Wore Black Hats to the Office**: does the water read as a waterfall?
+7. **They Were Pulling It Down and He Said I Will Have It**: does it read as a village on a hill?
+8. **She Said Sorry to the Prayers When She Had Finished**: does it read as a room with a moon and a lake?
+9. **You Must Not Ask and You Must Not Tell Your Mum**: do the wheels read as a machine, with people in front?
+10. **He Wanted a Bigger One and Now There Is a Football Pitch**: does it look as if somebody stopped?
+11. **They Went Under the Top of the World and Had Chops**: can you see the ice above and the bottom below?
+12. **He Lay on His Back and He Put Up a Little Sail**: does he read as a man floating on his back?
+13. **He Went Up on the Horse and the Horse Looked at the View**: can you find the horse and its rider?
+14. **They Were on the Ladder and She Was Doing the Soup**: do the pot and the ladder read at once?
+15. **It Was Buried by Itself and It Had Its Own Band**: does it read as a leg on a stand?
+16. **It Is Raining and It Is Only Some Peas in a Tray**: can you see the two halves in his hands?
+17. **It Had a Seat by the Window and It Did Not Say Anything**: does it read as a cabbage, open at the front?
+18. **He Leaned Right Over and He Did Not Fall Down**: does he look as if he is leaning too far?
+19. **They Cut the Pie and a Very Small Knight Got Out**: do the pie, its lid and the small knight read?
+20. **It Was So You Could Get Off and Then Nobody Went Away**: can you look down between the planks?
+21. **You Pulled Up Your Dinner in a Basket and It Was a Chicken**: can you see the dinners going up on ropes?
+22. **He Said I Will Have the One on the Left**: do the two drops look as if they are racing?
+23. **They All Wanted to Be the First One to Do Something**: does it read as the bridge, full of people?
+24. **It Was Only Meant to Go in a Straight Line**: does it look as if it is coming towards the generals?
+25. **He Had Been Mending the Road and He Had Kept the Bits**: does it feel like a crowd looking at you?
+26. **They Came Sixteen Thousand Miles and It Was Twelve Minutes**: do the two ships look side by side?
+27. **They Were Only Stamping and Somebody Shouted for a Doctor**: can you see the dancers and the fight?
+28. **He Knew How Many Times You Had to Blow the Whistle**: does the hat read at once?
+29. **You Had to Be Careful Because the Whole Valley Could Hear**: do the lines go from one man to the other?
+30. **They Had Only Got It Until Eleven and Nobody Said So**: does everybody look at the pineapple?
+31. **It Was All the Wrong Way Round and a Man on a Train Saw**: can you find the crab and the two fishes?
+32. **He Had Bought Every Trunk in the Town and It Was All Books**: do the donkey and the trunks read?
+
+## 🔴 Thirty-two more small worlds: a moving staircase to a country with a nice name (2026-12-28, `claude/small-worlds-66`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **They Gave You a Drink at the Top for Being So Brave**: does it read as stairs that carry people?
+2. **There Was an Elephant and She Had a Blue Ribbon On**: can you find the elephant?
+3. **He Put the Bread In and It Has Been a Very Long Time**: does it read as an oven with loaves in front?
+4. **It Was So That He Would Stay the Same and He Did**: can you see that the core is the stone?
+5. **It Went Round and Round and They Asked What It Was For**: do the engine and the ring read?
+6. **It Was So Quiet and Then the Rats Found the Leather**: do you feel you are looking down a pipe?
+7. **They Were All Quite Famous and They Had Lost Their Chairs**: does it feel as if everybody is floating?
+8. **They Could Only Have It When There Was a Moon to See By**: does the core read as the moon over a table?
+9. **They Were All Going to the Same Place for a Shilling**: can you see how many people are on the train?
+10. **He Had His Dinner Down There and His Pen Would Not Work**: do you feel you are inside the bell?
+11. **He Said But She Has Only Just Had Her Breakfast**: does it read as a hen, and has it got a face?
+12. **They Had Been Eating It All at Once and He Said Oh Dear**: does it read as a lute over a dinner table?
+13. **He Said He Was a Cow and Could Somebody Make Him Into Stew**: can you find the cow and the knife?
+14. **They Were Looking for Somebody Who Did Not Look Like Snow**: do the white shapes read against the ice?
+15. **It Was Their Theatre but It Was His Field**: does it read as half a round theatre?
+16. **He Danced a Hundred Miles Because of Something He Had Said**: does he look as if he is dancing?
+17. **He Liked It So Much That They Had to Do It Three Times**: does the core sit inside a horn?
+18. **He Lent Him His Violin to See What He Would Do**: can you follow the tail all the way round?
+19. **He Was the Last One On and He Came Up Through the Floor**: does the core read as the sun behind him?
+20. **She Was Only This Big and She Was Behind a Sheet**: does she look as if she is coming at you?
+21. **He Told Her to Lift Up Her Foot and She Cried**: can you see the apple going to her mouth?
+22. **They Had Said It Was Made Up but That Was at the Start**: does it read as a water tower on three legs?
+23. **He Had Only Got Two Hands and He Had to Think Quickly**: does the core read as his head under the hat?
+24. **They Had Got In Before the Roof Was On and They Liked It**: can you see the sparrows up on the iron?
+25. **It Was a Very Long Service and He Did Not Know the Words**: can you read that it is writing?
+26. **He Had Thought of the Next Bit and He Had Not Got a Pen**: does it read as a bath with people in it?
+27. **They Took the Gold Off It and They Put It Under a Sod**: can you follow one line of the knot?
+28. **He Said That They Would Have to Be Shut In and Never Die**: can you see the ears, and the rows that curl?
+29. **They Said That It Was the Best One He Ever Did**: does it read as a statue with a heart?
+30. **He Told Him to Smell Them and Then He Would Know**: does the plate look as if somebody threw it?
+31. **He Only Put a Stick In and He Said How Much It Was**: does it read as a barrel cut in slices?
+32. **He Said That People Would Come if It Had a Nice Name**: does the ice feel like a wall all round?
+
+## 🔴 Thirty-two more small worlds: a balloon with a house to a ship in some hair (2026-12-28, `claude/small-worlds-67`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Said It Was to Show Them That Balloons Were No Good**: does it read as a balloon with a house?
+2. **He Fell Down Five Times and They Were All Shouting**: can you see that the great thing is a cup?
+3. **She Thought of It on the Tram and Nobody Wanted One**: do you feel you are looking out through the glass?
+4. **It Had Two Peacocks on It and It Had a Tree With Rubies**: do the two peacocks on the roof read?
+5. **They Rolled It and It All Came Out in Separate Bits**: do the rollers and the flakes read?
+6. **He Sent It in a Little Silk Bag and They Did It Wrong**: does it read as a bag in a cup?
+7. **They Had Eaten the Pie and It Was a Good Shape**: does it read as a tin in flight?
+8. **They Thought That People Would Like It on the Wall**: can you find the sofa?
+9. **He Only Twisted It Because He Was Worrying**: does the pin at the front read as a pin?
+10. **He Cut Round All of Them and They Had to Put It Back**: do the pieces read, and can you find the last one?
+11. **She Wanted to Show Them That It Was Not Fair**: does it read as a board with houses on?
+12. **They Had Tied It to a Tree for Him and He Would Not**: is it a bear, and does it look as if it is going to cry?
+13. **They Sent Some to Everybody and They Said It Was Lovely**: can you see that two people are pulling it?
+14. **He Wrote It All Down and He Gave It Away for Nothing**: does it read as a very wide man?
+15. **She Needed Two People to Get Across the Street**: do the shoes read under the frock?
+16. **He Had Rats on His Belt and He Bred the Pretty Ones**: does the great band read as a belt with rats on?
+17. **He Knelt Down Three Times and Then He Did the Cardinals**: does the elephant read from the front?
+18. **She Had Her Eyes Shut and She Had Some Beer**: can you find her beside the coach?
+19. **He Said Theirs Were Small and He Sent Him One of Ours**: do the antlers hold the core?
+20. **They Pulled It All Up the Hill So They Went on the Top**: can you see the oxen looking out?
+21. **He Said Please and He Left Them a Poem in the Box**: does it read as a man with a sack on his head?
+22. **She Was Twelve and She Had Done All the Sums for a Horse**: does it read as a horse with wings?
+23. **He Was Doing Eight and You Were Only Allowed to Do Two**: does the core read as the policeman with his mouth full?
+24. **They All Ran Into the Inn and They Would Not Let Him In**: does she read as jumping over the core?
+25. **She Would Not Say What Was in It and It Did Not Wear Out**: does it read as the face of a lion?
+26. **He Had Said That He Could Do Gold and He Could Not**: does it read as a teapot?
+27. **It Took Eighteen Minutes and Nobody Could Keep That Still**: do you feel you are in a tunnel?
+28. **It Was Always Engaged So He Made One With No Lady in It**: do the pins in rows read?
+29. **He Sent Them a Ship Full and They Did Not Know What It Was**: does it read as a ship full of ice?
+30. **He Said Take One Before It Comes and One When It Has Gone**: does the tail read?
+31. **He Had Only Got the Skin So He Blew It Up to Paint It**: does it read as a kangaroo?
+32. **She Had Got a Ship on Her Head and She Could Not Sit Up**: can you see the ship?
+
+## 🔴 Thirty-two more small worlds: a man in a lake to a boat made to fall apart (2026-12-28, `claude/small-worlds-68`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Went Back a Bit to Get It All In and There Was a Lake**: does the stout man over the water read?
+2. **He Had a Big Moustache So They Asked Him to Do a Sneeze**: does the core read as a face about to sneeze?
+3. **He Took a Washing Machine and He Did the Ladies' Hankies**: can you find the wire and the falls?
+4. **They Put Him in a Green Suit and He Slept on the Floor**: can you see his eyes on the core?
+5. **There Were Three of Them and They All Said It Was Them**: can you count three hats?
+6. **They Had Never Seen an Egg So They Thought It Was the Tree**: do the geese hanging in the tree read?
+7. **He Did It With One Hand and He Gave It to Everybody**: does the belt across the core read?
+8. **He Put It Round the Back to See What Colour It Would Go**: does it read as an eye?
+9. **He Got Out So Many Times They Gave Him the Job**: does the beard read as a disguise?
+10. **It Was a Thousand Years Old and They Had a Go at It**: does it read as a pot?
+11. **He Came In on Wheels and He Was Playing the Violin**: can you see the man on wheels against the floor?
+12. **He Tried It on Twelve of Them and Two Had the Oranges**: do the oranges read?
+13. **He Rolled Up Some Paper Because He Did Not Like to Ask**: does the paper tube read?
+14. **It Was Meant to Be Medicine and It Went on the Curtains**: does the cloth look as if it has just come out of the pot?
+15. **He Sawed the Legs Off It So He Could Feel It in the Floor**: does it read as a piano on the floor?
+16. **It Was Cold So He Wrote Another One and Did Not Get Up**: can you find the page under the bed?
+17. **It Was Only for a Laugh and He Would Not Let Them Have It**: does the swan read over the two pianos?
+18. **He Bounced Her Marbles Off the Bath in the Garden**: do the marbles read as bouncing?
+19. **He Worked Out How Big It Was and Then He Did It Double**: do you feel you are in a tunnel?
+20. **It Was Three Miles Long and They Wound It Past You**: does it read as a picture on two rollers?
+21. **He Stood Up on a Horse and That Is Why It Is That Big**: can you see the man standing on the horse?
+22. **It Was Ten Feet Wide and They Could All Get In It**: does it read as a bed?
+23. **She Put the Petrol in It Through an Ear Trumpet**: does it read as an aeroplane?
+24. **She Did So Many of Them That There Is Not Any Wall Left**: do the pictures round the room read?
+25. **She Was in a Hurry and One of Hers Was in the Way**: can you tell the two ships apart?
+26. **It Has Got One Stone for Every Day and You Lie On the Top**: does the tower read, with the core in its window?
+27. **They Can Say I Cannot Sing but Not That I Did Not Sing**: do the wings and the frock read?
+28. **They Only Had a Branch So She Put a Whole One In a Tub**: can you see the core between the branches?
+29. **He Said Take What You Can Carry So He Wore the Big Boots**: do the full cheeks and the boots read?
+30. **They Had All Brought Buckets and They Just Stood There**: can you find the two men who are arguing?
+31. **He Was Waiting for a Moth and He Got a Fern**: does it read as a glass bottle?
+32. **The Roof Fell In and She Said Thank You and Swam Home**: can you see that the boat is split down the middle?
+
+## 🔴 Thirty-two more small worlds: a rude shoe to the first film (2026-12-28, `claude/small-worlds-69`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **It Was Only a Number and They Put It on Everything**: can you read the 45 on his shoes?
+2. **It Was the Biggest One There Was and They Put a Pub in It**: do the great stones read?
+3. **He Had to Pick It Up Out of the Jar to Turn It Off**: does it read as a lamp?
+4. **It Was a Penny and You Got a Towel and He Did Your Shoes**: does it read as a basin with a chain?
+5. **She Had a Snake in Her Bag and She Brought It to Parties**: does the snake read, wound round the core?
+6. **He Had Got Spots So They Took His Pony Up in the Lift**: can you see that the pony is looking in a mirror?
+7. **They Sent Her for Dinner and She Got a Lead and a Bath**: does the raccoon read?
+8. **She Lived on the Lawn and That Was the President's Milk**: does the cow read with the core in her side?
+9. **He Stopped Him for Going Too Fast and It Was the President**: do the wheel and the horse read?
+10. **He Was a Very Tall Maid and He Kept Treading on It**: does the bonnet read round the face?
+11. **She Kept Taking Ladies In and Then She Took Him Out as One**: do the bars read as a cell window?
+12. **You Wind It Up and It Bites Him and He Goes Aargh**: does the tiger read?
+13. **It Looks at You and Then It Bends Down and Gets One**: does the bent neck read as a swan?
+14. **You Put a Coin in the Top and You Got a Bit of Holy Water**: can you see the coin tip the arm?
+15. **They Were on a Boat and They Did Fifty Tunes and One Bow**: does the band in the boat read?
+16. **There Was a Fire on Top and Donkeys Went Up With the Wood**: does it read as a lighthouse?
+17. **The Mirror Went Up and Down and It Did a Little Squeak**: do the round mirror and the weight read?
+18. **He Could Spell His Name and He Could Tell You the Time**: does the pig read, and can you find the letters?
+19. **He Rode for Three Days to Say You Are the King Now**: do the ring and the rider read?
+20. **He Made a Bird and He Let It Go and It Went**: does the pigeon read with its wings up?
+21. **He Came Home With a Fork and They All Laughed at Him**: does the fork read?
+22. **They Took Her Candles Away So She Did the Sums in Her Head**: can you find the girl in the bed?
+23. **She Drove the Coach and She Shot the Hats Off People**: does the coach read?
+24. **He Got There First and He Went to Say and Nobody Clapped**: can you see that he is sitting on the core?
+25. **He Had Come All That Way and He Did Not Know What to Say**: does the great hat read?
+26. **He Had to Touch Everybody and You Got a Coin on a Ribbon**: do the two hands read?
+27. **They Put Soot on Him and They Taught Him How to Walk**: does it read as a face with long hair?
+28. **They Had Their Dinner in a Horse Before They Put It Up**: does it read as a horse with people in it?
+29. **He Built Himself a Big Triangle So That He Could Look Out**: does the pointed tower read, with a man in front of it?
+30. **Somebody Had to Go and Tell the Bees That He Had Died**: does the straw hive read, with its black ribbon?
+31. **He Did the Drains Himself and Then He Went Along in a Boat**: do you feel that you are in a tunnel?
+32. **He Said Walk About a Bit and It Was Two Seconds Long**: can you find the people in the film strip?
+
+## 🔴 Thirty-two more small worlds: Liberty's arm to a cross man and the organs (2026-12-28, `claude/small-worlds-70`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **Her Arm Came First and It Was in the Park for Six Years**: does the arm with the torch read?
+2. **It Was Two Men and Some Bricks and That Was the Bridge**: can you see one man held up by two others?
+3. **He Had a Bit of the Page Left and He Made It a Diamond**: do the squares and letters read?
+4. **There Was a Dip in the Ground and They Dug for Ever**: do you feel that you are down a shaft?
+5. **He Put One Up Everywhere That She Stopped for the Night**: do the tall stone crosses read?
+6. **It Has Got a Point So That You Could Park a Balloon**: do the tower and the airship read?
+7. **He Said I Did It Myself and They Said Go On Then**: can you find the painter and the ones watching?
+8. **She Saw a Blue Fin Sticking Out and She Got a Taxi**: does the big old fish read?
+9. **It Was a Car Like a Fish and It Could Turn on a Penny**: does the long round car read?
+10. **He Was in the Cupboard and They Were Three Days Out**: can you find the boy in the locker?
+11. **They Were on an Island and They Were Not Allowed Off It**: does it read as a twisted glass jug?
+12. **He Laid an Egg and They Had Him Up in Front of the Judge**: does the cockerel read?
+13. **It Is the Oldest Song That Is All There and It Is Tiny**: do the letters wind round the column?
+14. **They Tried It After Dinner and the Chairs Went Over**: do you see them asleep under the table?
+15. **It Went a Long Way and Then a Bit and It Took the Same**: does the lamp look as if it is swinging?
+16. **There Were Two Hundred Monks and They All Jumped at Once**: does the ring of jumping monks read?
+17. **They Had a War and You Had to Leave a Bottle**: do the flag and the bottle read?
+18. **He Sold Everybody a House and He Had Made the Country Up**: does the opera house look like a flat front with sticks behind?
+19. **He Came to the War in a Crate That Said Oranges on It**: does the goat read?
+20. **He Had Put We All the Way Through and It Was Only Him**: do the cat and the typewriter keys read?
+21. **He Did Not Say a Word for an Hour and He Had a Spoon**: does the kettle read?
+22. **He Did It All About One Candle and It Was Christmas**: does the candle read?
+23. **It Has Got a Wire Hat On So That It Does Not Go Off Bang**: does the lamp with its wire cage read?
+24. **He Put Some Snow in a Chicken to See if It Would Keep**: does it read as a chicken on its back?
+25. **He Took a Thermometer With Him and It Was Their Holiday**: does the water look as if it falls round you?
+26. **He Got Her Some Stockings and She Said I Cannot Wear Those**: do the eye and the row of stockings read?
+27. **They Left It Outside the Pub and It Was Still on Fire**: does it read as a steam engine on a hill?
+28. **It Was the First Car There Ever Was and It Hit a Wall**: can you see the hole in the wall?
+29. **He Let It Go in the Lane and It Met the Vicar**: do the engine and the frightened vicar read?
+30. **The Sun Comes All the Way Through and It Is His Birthday**: does the sun look as if it shines through?
+31. **They Only Had One Bar Across and He Said I Will Go First**: can you find him up the rope?
+32. **He Hated the Organs so They All Came to His House**: can you find the monkey?
+
+## 🔴 Thirty-two more small worlds: a balloon duel to a car in the sea (2026-12-28, `claude/small-worlds-71`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **They Were Cross So They Went Up in Two Balloons About It**: do the two balloons read?
+2. **They Had Sold Him and He Got as Far as the Gate**: does the elephant lying down read?
+3. **He Could Only Look at It Out of the Window so She Built It**: do the wires sweep up on both sides?
+4. **They Sent the Pretend One with the Guards and Posted It**: does the parcel read?
+5. **It Was Christmas and They Pulled It and It Came in Half**: can you see that the stone has broken in half?
+6. **It Is the Whole Prize and It Is Only as Big as an Egg Cup**: does the urn read?
+7. **They Have Come to See Me Bat, Not to See You Bowl**: does the big bearded face read?
+8. **He Could Not Find Any That Fitted So He Did It in His Feet**: do the bare feet read?
+9. **He Was Winning and He Stopped and Let Them Go Past**: can you find all seven ducklings?
+10. **He Mended Clocks and He Thought of the Bend in the Pipe**: does the S bend read?
+11. **He Had Twelve to Dinner and They All Had a Butler Each**: can you see the dogs at the table?
+12. **He Thought That There Was Somebody in the Trumpet**: does the horn open round you?
+13. **They Milked Every Single Cow and It Went to the President**: does it read as a cheese with a slice out?
+14. **There Was One in the Bath and He Did Not Tell the Visitors**: can you find the alligator?
+15. **She Sat on His Trousers Until He Told Her About the Bank**: can you find his clothes?
+16. **She Wrote to Him and She Said You Ought to Have a Beard**: do the face and the tall hat read?
+17. **He Had It Every Morning and It Was Only Air**: do the curtains look as if they blow in?
+18. **He Had Such a Long Speech in His Pocket That It Stopped It**: does the hole in the coat read?
+19. **He Was on Platform One and He Had Got a Box on His Back**: does the dog with a penny slot read?
+20. **He Was Only a Kitten and the Captain Had Him in His Hat**: is he asleep in the captain's hat?
+21. **They Called Him Mrs and He Went Along the Edge of the Ship**: can you find the cat on the rail?
+22. **In the Night They Changed the Tree for a Different One**: can you find the soldier in the tree?
+23. **He Made Up Twenty Seven of Them and They Paid Them All**: does it read as one man and a crowd that is not there?
+24. **It Was a Piano and They Dropped It Out of an Aeroplane**: do the parachute and the piano read?
+25. **If It Had a Red Dot There Was a Map in the Board**: can you find the red dot?
+26. **They Did It Every Day and They Took Him Out There in It**: can you see the tunnel under it?
+27. **He Could Salute and He Caught One and He Held On**: does the dog in the coat read?
+28. **She Had a Pea in a Pipe and She Got the Whole Street Up**: does the round window read from the street?
+29. **He Sat Up on a High Chair and He Read to All of Them**: can you find the reader up on the chair?
+30. **He Had to Go Round the World in a Helmet and Get Married**: does the helmet read, with the core as the face?
+31. **He Drove It Up the Mountain and It Took Him Five Days**: do the winding road and the car read?
+32. **It Is a Car and They Drove It In the Sea and Kept Going**: does the car look as if it floats?
+
+## 🔴 Thirty-two more small worlds: war pigs to Jingle Bells in space (2026-12-28, `claude/small-worlds-72`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **They Were as Big as a House and They Did Not Like the Pigs**: do the elephants read?
+2. **He Wrote a Poem About His Cat in the Back of His Homework**: can you find the cat?
+3. **He Went on the Bus and He Got Them All Out of the Pub**: do the big dog and the bus read?
+4. **You Asked Him Which Tree It Was and He Put His Paw On It**: can you find the paw on the tree?
+5. **He Got Off to Stretch His Legs and Got Back On with a Bear**: does the bear read?
+6. **They All Went to See Him and He Was Asleep Under the Water**: does the hippopotamus look as if it is under the water?
+7. **He Went for a Walk Round the Zoo and Looked at the Others**: does the orangutan read?
+8. **They Stayed Up to See Who Kept on Putting the Light Out**: does the octopus read?
+9. **He Left His Book Open for One Night and He Knew Who It Was**: do the pointing hands read?
+10. **He Wiped the King and Everybody Wanted to Be Him**: is the joke clear, and is it one we want?
+11. **A Thousand Miles in a Thousand Hours and He Got Thinner**: does the walk go round the core?
+12. **There Were Twenty-Five of Them in It and Then It Rang**: does the box read, and the people in it?
+13. **It Is a Race and You Have Got to Be in Bed**: does it read as a bed that is being raced?
+14. **He Was Only a Shoemaker but He Had Got the Coat**: does the coat with nobody in it read?
+15. **He Had to Pay His Tax and So He Wrote It on the Cow**: does the writing on the cow read?
+16. **There Was Somebody in the Wall and He Knew All the Buses**: can you find Gef?
+17. **The Doctor Wanted to Look Down and He Knew a Man**: does it read as looking down a throat?
+18. **He Drank It and He Put It Out Again and Everybody Clapped**: does the face read?
+19. **He Walked About with Our Tea on His Head and Rang a Bell**: do the tray and the bell read?
+20. **The Pigeon Took a Picture and You Can See His Wings In It**: do the lens and the wings read?
+21. **It Was a Farthing and He Took You Home in the Dark**: does the torch read?
+22. **He Wanted It Up by Christmas and It Fell Down Again After**: does the tower look as if it is coming down?
+23. **He Had a Little Trumpet and He Blew It When It Was Going**: do the chimney and the fire at the bottom read?
+24. **He Was a King and He Was a Pig Man and He Jumped Off**: can you find the wings?
+25. **It Is a Whole Country and It Has Only Got Two Legs**: does it read as a fort in the sea?
+26. **One of Them Said Miaow and Then They All Did**: does the big face look like a nun with whiskers?
+27. **He Found a Shoe and It Was Older Than the King**: does the big shoe read?
+28. **She Had All the Money in New York and Had Cold Porridge**: does the great dress read?
+29. **The Prince Was Naughty and So the Other Boy Got It**: is the sad joke clear?
+30. **They Were at War for a Hundred Years and Nobody Said**: do the two arms read as a handshake?
+31. **They Got All of It Through a Hole as Big as a Dinner Plate**: does the piano read?
+32. **They Had Got Bells and Nobody Had Looked in Their Pockets**: do the two men in the capsule read?
+
+## 🔴 Thirty-two more small worlds: the Lutine Bell to a horse that made a king (2026-12-28, `claude/small-worlds-73`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **She Would Not Go Without Him and They Broke the Frame**: does the big picture read, and the table?
+2. **He Drew It Like Wires and They Gave Him Ten Guineas**: do the coloured lines read as the map?
+3. **They Did Not Want Any of Them and Then He Fell Over**: do the sweets read?
+4. **He Did Twenty Miles in Twenty Minutes and He Was Tiny**: does the plane frame the core, and can you find the pigeon?
+5. **He Had Caught Thirty Thousand and He Kept Them in a Tin**: does the big snake read?
+6. **He Had an Electric Horse and He Wore His Big Hat on It**: does the horse on its barrel read?
+7. **He Is Made of Little Stones and He Is Still Cross**: does the dog read on its floor of small tiles?
+8. **He Thought That They Had Come to Get Him and They Had**: does the curtain read, and his feet under it?
+9. **He Said He Would Climb In and the Duke Lost His Sword**: does the theatre read, with the bottle in it?
+10. **He Was the Cleverest Man There Was and He Was in the Pub**: does the great coin read?
+11. **There Was a Party and Two Goats Went Right Through It**: do the goats read?
+12. **He Was in the Navy and Then He Lived in the Roses**: does the shell over the core make it a tortoise?
+13. **If You Had a Piano You Had to Have a Cow**: is the joke of the piano and the cow clear?
+14. **It Was a Train With a Propeller and There Was Only One**: does it read as a carriage with a propeller?
+15. **It Was a Tram on Stilts and It Had Got a Lifeboat**: do the long legs read?
+16. **They Ring It Once if It Is Bad and Twice if It Is Good**: does the big bell stand out?
+17. **He Got Up at Seven and They Threw a Very Heavy Ball at Him**: does the ball read as heavy?
+18. **She Sawed the Bottom Off It and Then She Made a Sponge**: does the glass dish read?
+19. **The Tablecloth Was Electric and Somebody Spilt the Gravy**: do the lamps on the table read?
+20. **A Little Girl Threw Him a Badger and He Said Thank You**: does the end of the train read, and can you find the badger?
+21. **The Leg of the Piano Came Through and They Were Having Tea**: does the leg through the ceiling read?
+22. **They Were in a Sand Dune and They Looked Ever So Worried**: does the warder biting his shield read?
+23. **He Was Not Doing Any Work and Then Somebody Threw a Plate**: does the plate read as wobbling?
+24. **It Had Got First Class and Nobody Ever Asked for a Window**: is the quiet joke all right?
+25. **He Was Going to Have a War and He Stopped for the Summer**: does the horse in the water read?
+26. **There Was a Bedroom Under the Grass and It Had Shelves**: does the round stone room read?
+27. **It Was Three Thousand Years Old and It Had Got a Captain**: does the tube read?
+28. **It Was a Cotton Reel and It Was as Big as a House**: does the great reel read?
+29. **They Were Ever So Tiny and It Was a Quarter to Look**: is it told gently enough?
+30. **They Had Got a Job at the Post Office and They Had Paws**: does the big cat read?
+31. **It Was Going to Be Fair and Then He Told the Groom**: does the horse read against the rising sun?
+32. **He Is a Dog Made of Metal and His Nose Is Bright Gold**: does the dog read, with his shiny nose?
+
+## 🔴 Thirty-two more small worlds: a man in the pillory to a sack of coal (2026-12-28, `claude/small-worlds-74`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Had Flowers on a Stick and He Had an Orange for You**: does the pole with its flowers and orange read?
+2. **He Talked to It for Ages and It Was a Very Old Oak**: does the branch read as a hand?
+3. **It Is for the Whole World and It Is in a Village Hall**: does the pea shooter read?
+4. **He Shaved Half of His Head So That He Would Not Go Out**: does the mouth full of stones read?
+5. **It Has Been Eleven Hundred Years and He Has Not Missed One**: does the big horn read?
+6. **He Did Not Have a Desk and So He Had a Tall Hat**: does the hat read, with letters in it?
+7. **He Got In Three Times and After That They Built a Wall**: can you find the boy under the sofa?
+8. **He Posted Himself and His Mum Had to Sign for Him**: does the postbox read?
+9. **He Took His Teeth Out Specially and He Swallowed His Nose**: does the pulled face read?
+10. **He Danced and He Fell Down and Then They Sang Him Up Again**: does the round black skirt read as the Oss?
+11. **There Is a Man in It and It Takes Five Men to Do Him Up**: does the bear read as straw?
+12. **He Has a Drink Through a Straw and You Must Not Hug Him**: does he read as covered in burrs?
+13. **They Were Meant to Throw Eggs and They Brought Him Flowers**: is it told gently enough?
+14. **It Fell Off Its Perch and They Shut It In and Turned a Tap**: does the round cage read?
+15. **It Was Only for the Floor and They Made a Fuss**: does the rush cart read, with the man on top?
+16. **He Said Until It Goes Out and She Went Ever So Fast**: is it told gently enough?
+17. **He Kept His Coffin in the Front Room With the Drinks In**: does the bull read, with the core between its horns?
+18. **They Hit Each Other With Paper and the Winter Went Away**: does the church read, with the children running?
+19. **It Has Been Going Since Dinner and It Has Moved One Hedge**: does the heap of people read?
+20. **They Took the Bomb Out and They Put the Post In**: does the missile read?
+21. **They Were in a Chair and There Was a Pig on a Stick**: does the chair on the shoulders read?
+22. **They Had Boards on All of the Windows and Then They Let Go**: does the great ball in the street read?
+23. **He Was the Champion and He Had Never Won With His Left One**: do the two feet read?
+24. **They Were Not Looking for Gold and They Took His Cookbook**: do the walls of scrolls read?
+25. **They Had All Got Beards and They Were Plumbers Really**: does the galley read, on fire?
+26. **It Came in the Post and There Were Eighty Thousand of Them**: do the parcels read?
+27. **They Were for the Prime Minister and He Sent Them Back**: does the door read?
+28. **It Was the Queen and So Everybody Had to Have a Bun**: do the buns read?
+29. **It Was the Wars of the Roses and It Was Lunch**: does the pile of puddings up on its ledge read?
+30. **He Said Mine Is Longer and If It Is Not I Will Eat It**: do the tall nettles read?
+31. **You Must Not Put It Down, Not Even to Be Sick**: does the hill road read, with a sack on every back?
+32. **You Had to Be Heavier When You Went or He Was Upset**: do the scales read?
+
+## 🔴 Thirty-two more small worlds: kicked barrels to a moustache as wide as a bus (2026-12-28, `claude/small-worlds-75`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **They Asked for a Hare and They Were Sent a Pie**: do the kicked barrels read?
+2. **Nobody Slept and It Was Ready and Then It Went Brown**: does the flower picture read?
+3. **They Were Going to Go Fishing and It Was Too Windy**: does he read as all conkers?
+4. **She Was in the Bath and They All Went Past**: does the dance through the house read?
+5. **You Win What She Weighs and It Is All Beer**: do the two of them read, one upside down?
+6. **They Said We Will Not Tell You Who and Then Somebody Did**: does the temple read?
+7. **Nobody Was Looking and He Did Not Give It Back**: does the great ring read?
+8. **It Was All Feathers and Gold and It Was the Water Bill**: does the Byzant read, with its feathers?
+9. **He Said a Few Words and Then They Had Their Lunch**: is it told gently enough?
+10. **Nobody Knows Where It Is and They Still Pay the Rent**: does the horseshoe read?
+11. **There Was a Knob on One End and It Was for the Men**: do the long stick and the fox tail read?
+12. **He Got Paid for It but He Did Not Like the Legs**: does the toad read?
+13. **It Is Not for the Grass, They Take the Bit Off**: does the mower read?
+14. **She Did Not Want to Get Her Shoes Dusty**: does the bridge read?
+15. **It Was Two Minutes and Then the Fire Engine Washed Them**: does the bowl of gravy read?
+16. **It Goes On for Ten Minutes and Then One Walks Off**: do the two camels read?
+17. **If Everybody Had One Then Nobody Would Hold Anything Else**: does the guitar that is not there read?
+18. **You Could Have a House for Two Sticks of Eels**: do the eels read?
+19. **He Was a Cardinal and He Did Not Like Warm Wine**: does the water in the table read?
+20. **They Could Not Grow Anything and So They Got Rich**: does the weevil read, held up high?
+21. **It Took One Night and the Door Was Off Another House**: does the smoking chimney read?
+22. **He Had Got a Bit of Pipe on It So That It Did Not Wear Out**: does the nose on the peanut read?
+23. **There Were Twenty-Eight of Them and It Was Hot**: does the pie read, with its lid up?
+24. **They Forgot to Leave the Wood Out to Dry**: does the twist read?
+25. **He Planted It and He Never Saw the Umbrella**: does the judge's wig read?
+26. **There Was Some Coal Under It and So They Moved the Church**: does the church on its rails read?
+27. **You Had to Drink Beer and the Old Ladies Hid the Pot**: does the coffee pot read?
+28. **They Did a Sum and It Said a Planet of Spoons**: do the spoons read?
+29. **She Had a Drop in Her Milk Every Night**: does the copper still read?
+30. **There Were Two Thousand and He Knew Who Had Had Each**: do the drawers read?
+31. **He Had a Gold Collar and It Said His Name**: does the goose read?
+32. **You Are Allowed Wax but You Must Not Use a Hairpin**: does the moustache read?

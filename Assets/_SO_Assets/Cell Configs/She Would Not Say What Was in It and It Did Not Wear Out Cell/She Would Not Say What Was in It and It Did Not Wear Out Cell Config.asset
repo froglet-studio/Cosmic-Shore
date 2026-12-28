@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Would Not Say What Was in It and It Did Not Wear Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Would Not Say What Was in It and It Did Not Wear Out
+  Description: It is a lion and it is not stone. Eleanor Coade, in London. It was in 1769, and she bought a shop that was going wrong. They made pretend stone, and it fell to bits in the frost. And she did something to it. It was a sort of a clay, and she put in some old pots, ground up, and some glass, and some sand, and she baked it in an oven as big as a room for four days and four nights, and somebody had to sit up. And it came out just the size that it was meant to, and the rain did nothing to it at all. And everybody wanted some. She made gods for the garden, and faces over the doors, and the King had a whole screen, and she made a lion for a brewery. He weighed thirteen tons. And she never told anybody what was in it. She did not have a husband, but she was called Mrs, because of business. And the lion is on the bridge now. He was red once. And everything next to him that is real stone has gone all soft, and it has lost its nose, and he has still got every curl.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 99f8657176ce62c10e1befbdf08b11cb, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1202dd95301e073e6452c7a0aaa676b6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4e4d9a3faf3b35591867a15abe01053a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 31762200
+    RestlessExitVolume: 31759000
+    FrenzyEnterVolume: 31809600
+    FrenzyExitVolume: 31800000

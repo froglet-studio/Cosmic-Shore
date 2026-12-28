@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Lit It and He Went Up and Then He Swam Home Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Lit It and He Went Up and Then He Swam Home
+  Description: The sultan had just had a baby, and it was a girl, and there was a party, and there were fireworks. And there was a man and he had been making something. And it was a cage, and it had got seven big rockets round it, and they were full of the black powder, and it was fifty of the heavy ones. And he got on. And he said, your majesty, I am just going up. And his friends lit it. And it went up over the water, and everybody looked. And he had some more little ones, and he lit those when he was up there, and it was so that people could see him. And the big ones ran out. And he had thought about that. And he had some wings, and they were like an eagle's, and he opened them out. And he came down in the sea, and it was right in front of the palace, and he swam to the side, and he had not got a lot on. And he said that somebody up there sent the sultan his best wishes. And the sultan laughed, and he gave him a bag of silver and a job. And there is only one man who wrote it down, and he used to make things up. And they tried it on the television and it went.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d71469e257dcf144ef5ee8c57490b38c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2ba59dae04e79d8bd551629a49652f5a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a5f42a2adef6e00fc128dc43f674e61b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 809b33548d1df2f946a962baa5839f1e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 57362200
+    RestlessExitVolume: 57359000
+    FrenzyEnterVolume: 57409600
+    FrenzyExitVolume: 57400000

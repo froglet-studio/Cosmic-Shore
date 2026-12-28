@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Only a Shoemaker but He Had Got the Coat Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Only a Shoemaker but He Had Got the Coat
+  Description: It is a soldier, no, it is not, it is a man who mends shoes. And he was poor, and they would not let him have a paper to say that he could work, because he had not got one to say where he lived, and they would not let him have that one until he had got the other one. And so he went round all of the old clothes shops, and he bought a captain, bit by bit. And he put it on. And he walked along the street, and he saw some soldiers, and he said, you, come with me. And they did. And they all went on the train. And he said, arrest the mayor. And they arrested the mayor. And he took all of the money out of the safe, and he wrote a receipt. And then he went to the station and he got changed. And when the emperor heard he laughed and laughed, and he let him out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f3af956cd5776ecc6bfede62b902fa39, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 21d88ccf2725554b914a23aa7505201a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 59192200
+    RestlessExitVolume: 59189000
+    FrenzyEnterVolume: 59239600
+    FrenzyExitVolume: 59230000

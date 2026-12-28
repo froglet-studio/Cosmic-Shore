@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Dropped It on the Wrong One and He Was So Pleased Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Dropped It on the Wrong One and He Was So Pleased
+  Description: He was a magician, and his father was a magician, and his grandfather. And there was a war, and he put his name down, and they said, what can you do. And he said, I can do rabbits. And so they sent him to the desert. And there was a harbour with a lighthouse, and there were aeroplanes coming every night to drop things on it. And he had a look at it on the map. And there was a bay just along the coast and it was nearly the same shape and there was nothing in it, only mud. And he said, I will move it. And they all laughed. And he got some lamps and he put them on sticks in the mud, and they were just where the streets were. And he got some boxes and he painted windows on. And he made a lighthouse, and it was a lamp on a pole. And at night they turned the real one off, and they turned his on. And there were some bonfires, and he had a man with a button. And they came over, and they looked down, and they said, there it is. And they dropped it all on the mud. And in the morning he had to go to the real one and put some rubbish about, made of paper, so that it looked as if they had hit it. And there was a frog in one of his boxes and it had not slept.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 39010340abaa77706250dc8960777d70, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b5a97e74c753c4d5b62a91c72ea6cb95, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 50a83cda6a996b69065c46893c46d9f1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 28415200
+    RestlessExitVolume: 28412000
+    FrenzyEnterVolume: 28461600
+    FrenzyExitVolume: 28452000

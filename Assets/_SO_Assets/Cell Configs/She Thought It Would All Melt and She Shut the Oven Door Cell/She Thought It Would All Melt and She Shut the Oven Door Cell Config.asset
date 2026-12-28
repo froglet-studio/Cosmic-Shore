@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Thought It Would All Melt and She Shut the Oven Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Thought It Would All Melt and She Shut the Oven Door
+  Description: There was an inn, and it was half way, and you stopped there to change the horses. And she did the cooking, and people came from a very long way for the pudding. And she was doing some biscuits. And she had not got the right chocolate, she had only got a big bar that somebody had given her. And she got an ice pick, and she stabbed it, and it went all over the table in bits. And she thought, it will melt, and it will go brown all the way through. And she put it in, and she shut the door. And there was a clock. And there was a smell, and it went out of the kitchen, and it went along the passage, and all the doors opened, one after another. And she got them out. And they had not melted. They had only sat there. They had gone a bit soft in themselves, but they were still where she had put them. And she looked at them. And there was a lorry driver, and he said, I will have that one. And he shut his eyes. And some people say that she knew exactly what she was doing, and that she had been to college for it. And she had. And the chocolate people came, and they asked if they could write it on the packet. And she said yes, and it was one dollar, and as much chocolate as she could eat until she died. And you have to have it when it is still bendy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9689b1cd8740f67ca8eae18967bd3366, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ebe6e4353bd90c7510cb7349e59f595e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 36202200
+    RestlessExitVolume: 36199000
+    FrenzyEnterVolume: 36248600
+    FrenzyExitVolume: 36239000
