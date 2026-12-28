@@ -27721,6 +27721,90 @@ MonoBehaviour:
     - shelf: InByTheMouthFlora
       config: InByTheMouth Flora Time
       id: 2f600dc66e8319c6f4de6effc08afeea
+  - Name: DrinksForAYear
+    configs:
+    - shelf: DrinksForAYearFlora
+      config: DrinksForAYear Flora Charge
+      id: ef9f60429e3fa78536c1bfd7e7f1efce
+    - shelf: DrinksForAYearFlora
+      config: DrinksForAYear Flora Mass
+      id: d94a468f05487902d6c973cd4faa5640
+    - shelf: DrinksForAYearFlora
+      config: DrinksForAYear Flora Space
+      id: 048b5029fe0bc7183fde4dc799e86f5e
+    - shelf: DrinksForAYearFlora
+      config: DrinksForAYear Flora Time
+      id: 1f0ba8a0aaf5377eff997046e6bde7a0
+  - Name: AllOnOneSide
+    configs:
+    - shelf: AllOnOneSideFlora
+      config: AllOnOneSide Flora Charge
+      id: 97d2147f598f2131d587107e56dec7fd
+    - shelf: AllOnOneSideFlora
+      config: AllOnOneSide Flora Mass
+      id: f662213fe10ec18fe6d32e2de5982939
+    - shelf: AllOnOneSideFlora
+      config: AllOnOneSide Flora Space
+      id: 6c90a159563e16c4b5dee88e590036e7
+    - shelf: AllOnOneSideFlora
+      config: AllOnOneSide Flora Time
+      id: 9aadfcc0ab6f9d3a91a9a7039dacde76
+  - Name: OutAtTheBottom
+    configs:
+    - shelf: OutAtTheBottomFlora
+      config: OutAtTheBottom Flora Charge
+      id: c937e93c6c10c8971394cd143ddf0b73
+    - shelf: OutAtTheBottomFlora
+      config: OutAtTheBottom Flora Mass
+      id: 2624a49b2bd96d250bbde39bbc21d150
+    - shelf: OutAtTheBottomFlora
+      config: OutAtTheBottom Flora Space
+      id: 24c481f85d1968cf076e1e42069a8d59
+    - shelf: OutAtTheBottomFlora
+      config: OutAtTheBottom Flora Time
+      id: 76ef7a904a010d8d370a844dc22de971
+  - Name: ThreeSmallBones
+    configs:
+    - shelf: ThreeSmallBonesFlora
+      config: ThreeSmallBones Flora Charge
+      id: 9e981345a9e16ba87b925940930a993c
+    - shelf: ThreeSmallBonesFlora
+      config: ThreeSmallBones Flora Mass
+      id: 3134c2f9eb0aea3584356f90104dcb4c
+    - shelf: ThreeSmallBonesFlora
+      config: ThreeSmallBones Flora Space
+      id: b85e8374514a77a22a5824a0c318bbd4
+    - shelf: ThreeSmallBonesFlora
+      config: ThreeSmallBones Flora Time
+      id: b56df72fa3ec94837396d3eb96977d07
+  - Name: TiesWithItsBeak
+    configs:
+    - shelf: TiesWithItsBeakFlora
+      config: TiesWithItsBeak Flora Charge
+      id: 5a54593acdfb18df1892e774b33c4e61
+    - shelf: TiesWithItsBeakFlora
+      config: TiesWithItsBeak Flora Mass
+      id: 79e051fbed49b79d16b2b865fa59727f
+    - shelf: TiesWithItsBeakFlora
+      config: TiesWithItsBeak Flora Space
+      id: f686eac327759f943fbe15da15d7f95e
+    - shelf: TiesWithItsBeakFlora
+      config: TiesWithItsBeak Flora Time
+      id: b7d750431e81452cea1672fe4cdc8956
+  - Name: OneAndAThousand
+    configs:
+    - shelf: OneAndAThousandFlora
+      config: OneAndAThousand Flora Charge
+      id: cbc0fd8503675956b649c4ce3e7eaebb
+    - shelf: OneAndAThousandFlora
+      config: OneAndAThousand Flora Mass
+      id: 1d8d4f3225da5804659fab7b525c51ea
+    - shelf: OneAndAThousandFlora
+      config: OneAndAThousand Flora Space
+      id: 18fddbbfd5f54746c3b7897706238e1b
+    - shelf: OneAndAThousandFlora
+      config: OneAndAThousand Flora Time
+      id: 134e4d2764575b0b27de8a1a55e236bd
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -31740,6 +31824,18 @@ MonoBehaviour:
     Description: "Most of it is not there. Each element is its own plant."
   - Species: InByTheMouth
     Description: "It has never held its breath. Each element is its own plant."
+  - Species: DrinksForAYear
+    Description: "One wet night, and a year to spend it. Each element is its own plant."
+  - Species: AllOnOneSide
+    Description: "The clouds never get over it. Each element is its own plant."
+  - Species: OutAtTheBottom
+    Description: "It rained here before you were born. Each element is its own plant."
+  - Species: ThreeSmallBones
+    Description: "The whole world, through a door as wide as a pea. Each element is its own plant."
+  - Species: TiesWithItsBeak
+    Description: "It begins with one knot. Each element is its own plant."
+  - Species: OneAndAThousand
+    Description: "A thousand mouths and one skeleton. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
