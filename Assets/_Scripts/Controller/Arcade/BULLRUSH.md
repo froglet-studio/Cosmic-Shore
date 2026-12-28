@@ -61,7 +61,7 @@ Silenced hunters refuel at the clearings' crystals. Nothing presses Rush.
 <!-- bullrush-throttle:begin -->
 **Confirm, 300 s matches or to the gore target (5), four Rhinos 2v2** (gores a seat a minute, petals taken a seat a
 minute in brackets; composite = mean of the four rungs plus half the worst). "Full throttle (control)" is this build
-with `aiGovernsThrottle` off in memory: the hunter as it shipped. In progress: Legendary on seeds 1-3 and on fresh seeds 101-103 (with the full-throttle control on the same fresh seeds) is flown; the Easy, Medium and Hard rows are still flying.
+with `aiGovernsThrottle` off in memory: the hunter as it shipped. Done, 48 matches of 300 s. Verdict: the fix counts. Gores keep landing after second 30 (133 of 173 at Legendary; the full-throttle control lands 0 of 11 after it), the composite beats the control by far more than the 0.04 swing (0.74 on seeds 1-3 against shipped 0.03; 1.05 against 0.05 on the fresh seeds) and no rung is lost. The levels hold their order on the I2 and I4 mean (0.05 < 0.15 < 0.18 < 0.72) and on I4 alone; on I2 alone Hard (0.07) reads below Easy (0.10) and Medium (0.12), a gap of the swing's size on two seeds, so the lower three levels are not told apart there. The lower levels are held back by the existing belief ladders, not by the throttle: every level uses the same throttle numbers. Legendary matches now end at the 5-gore target after a median 157-188 s, the shortest at 85 s: a person has to judge that length in Unity.
 
 | AI | seeds | I1 | I2 | I3 | I4 | gores by second 30 / after | matches ended at the target | composite, per seed | composite, mean |
 |---|---|---|---|---|---|---|---|---|---|
@@ -73,10 +73,29 @@ with `aiGovernsThrottle` off in memory: the hunter as it shipped. In progress: L
 
 | level | I2 gores a seat a minute (petals) | I4 | mean | gores by 30 s / after | ended |
 |---|---|---|---|---|---|
+| Easy | 0.10 (0.07) | 0.00 (0.05) | 0.05 | 2 / 2 | 0 of 4 |
+| Medium | 0.12 (0.15) | 0.17 (0.17) | 0.15 | 2 / 10 | 0 of 4 |
+| Hard | 0.07 (0.12) | 0.29 (0.23) | 0.18 | 2 / 11 | 1 of 4, median 249 s |
 | Legendary | 0.66 (0.37) | 0.78 (0.64) | 0.72 | 8 / 22 | 4 of 4, median 181 s |
 
-36 matches scored so far.
+48 matches scored so far.
 <!-- bullrush-throttle:end -->
+
+**Flown beside it, because the change touches the Rhino and the shared hunter** (the judge does not repeat run to
+run, so each "before" was flown twice):
+
+| check | unchanged build, run 1 | unchanged build, run 2 | changed build |
+|---|---|---|---|
+| Headlong (the Rhino's Time game) I2 seed 1, shipped Rhino AI, 300 s | 8 of 40 gates, 387 prism hits | 8 of 40, 423 | 8 of 40, 423 (gate times identical to run 2) |
+| Jackstraw Legendary, seeds 1-3, strikes a seat a minute, I2 / I4 | 5.29 / 3.05 | 5.48 / 3.78 | 4.59 / 3.79 |
+
+The changed build sits inside the spread of the two unchanged runs on I4 and 0.7 below them on I2; Jackstraw's
+settings leave `aiGovernsThrottle` off and its Thresher never reads the channel, so no code path differs.
+
+**Not done.** Jackstraw was flown on I2 and I4 only, not all four rungs. The throttle numbers are single values, not
+per-level ladders: the levels already separate on the belief ladders, and a throttle ladder would make difficulty
+change the stick, which the vessel-AI rules forbid. Nothing was compiled or flown in Unity and the new edit-mode
+tests were not run (`Docs/UNITY_VERIFICATION_CHECKLIST.md`). No loop sign-off was written: promotion is Yash's.
 
 ## Why the AI stops goring (2026-12-28, diagnosis): the hull is pinned at 1400 u/s, and the hunter cannot slow it
 
@@ -149,8 +168,8 @@ only `claude/ai-train-bullrush-1227` in flight. Three ways out, each its owner's
 2. The strict faster-than-victim rule: two hulls at the same top speed can never satisfy it.
 3. An arena sized for a 1400 u/s hull, as "Why Jackstraw's heap" above already expects.
 
-**Not done.** No fix, no search and no confirm: steps 3 and 4 of the job wait on a decision above. The shared
-`JackstrawHunter` is unchanged, so the Thresher's Jackstraw was not re-flown. Nothing was flown in the Unity editor.
+**Since then.** Yash chose to let the Rhino AI set its throttle; the fix and its confirm are in "The throttle
+hunter" above. Nothing was flown in the Unity editor.
 
 ## AI (step 3), 2026-12-28: a day of search found no AI setting that beats shipped; nothing was written
 
@@ -271,7 +290,7 @@ Shipped's seed-to-seed swing on the composite: **0.04** (3 seeds). A candidate f
 The sweeps are the `SWEEPS` list in the campaign file. A winner would be written through
 `Tools/Build/author_bullrush_assets.py` (the `LADDERS` table, index 3) and its `--check`; none was.
 
-**Not done.** No winner, so the AI is the shipped one. Easy, Medium and Hard were not flown, so the order of the
+**Not done (as of that search; the throttle hunter above replaced the shipped AI later the same day and flew the levels).** No winner, so the AI is the shipped one. Easy, Medium and Hard were not flown, so the order of the
 levels is not known. 2v2 Rhino mirrors only; no human lobby, no 3-domain lobby. `bullrush_search.py`'s own command
 line was never flown end to end (the campaign calls its functions). Why open play gives a hunter no gore was not
 investigated: no flight was watched, only scores read. Not flown in the Unity editor
