@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Not Raining and It Was Not Even a Rainbow Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Not Raining and It Was Not Even a Rainbow
+  Description: I was lying on my back and I saw it. And it was right up at the top, where you do not look. And it was a rainbow, and somebody had put it up the wrong way. And it was a smile. And I told my mum and she said, yes, love. And she did not look up. And then she did. And she stopped, with the shopping. And then a man stopped because she had stopped. And there was a whole street of people and they had all got their chins in the air. And nobody was talking. And it is not rain, it is ice. And there are little tiny plates, and they are up in the thin cloud, and they are all lying flat, like when you carry a tray and you are being careful. And the sun goes in at the top and out of the side, and it has to be just so low. And it only stays till one of them wobbles. And it is brighter than a real one, and the red is at the bottom. And there was a lady who was having an awful day, and she had a letter in her bag, and she looked at it for a long time. And it was looking at her. And she went, all right, then. And she laughed. And the bus driver got out. And there was a dog and he was looking at all of us. And then it was gone. And everybody was still smiling, and they did not know where to put it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fede4b0008f12a121199e20bcda82f2b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5193acedad4222d88c7fb45d895d5d0b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 77549200
+    RestlessExitVolume: 77546000
+    FrenzyEnterVolume: 77600600
+    FrenzyExitVolume: 77591000

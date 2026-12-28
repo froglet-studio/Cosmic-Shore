@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: And They All Went Home and They Rang Somebody Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: And They All Went Home and They Rang Somebody Up
+  Description: It is a museum and all the things in it are only ordinary, and each one is in a glass box with a light on it, and there is a card. And there were two people and they loved each other and then they did not, and they had to share the things out, and there was a wind-up rabbit. And they said, who is having the rabbit? And neither of them wanted it, and neither of them wanted it thrown away. And so they made a museum. And other people sent things. And there was an axe, and a lady had used it on her girlfriend's furniture, one bit every day, and by the end of it she felt better. And there was a garden gnome, and it had been thrown at a car. And there was a toaster and the card said, how are you going to toast anything now? And there was one shoe. And there was a parachute. And there was a jar of pickled onions with a face on. And it is very quiet in there. And people hold hands in the first room, and in the third room they hold on tighter. And there is a book at the end and you can write in it, and somebody put, I nearly sent you mine. And the rabbit is still by the door. And you can still wind it up. And it goes along a little way, and it stops, and it waits.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0dc306de08b578d3a0ab2cb712c0738b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9c3d6108527b787b8cddf1be01d2cf00, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 41457200
+    RestlessExitVolume: 41454000
+    FrenzyEnterVolume: 41513600
+    FrenzyExitVolume: 41504000

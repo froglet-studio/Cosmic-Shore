@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Cloudy Day and He Had Always Come Home Before Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Cloudy Day and He Had Always Come Home Before
+  Description: A pigeon always knows where home is. And you can put him in a basket, and you can put a cloth on, and you can drive him for a hundred miles and go round a roundabout three times. And you let him go. And he goes round once, and he goes home, and he is there before you are. And how does he do it. And it is the sun, somebody said, he has got a clock in him. But he does it when it is cloudy. And so there was a man and he had an idea, and he got some glue. And on half of the pigeons he put a little bar of brass. And on half of them he put a little magnet. And they looked the same. And they all looked like they were going to a wedding. And it was a sunny day, and they all went home. And then it was a cloudy day. And the brass ones went home. And the magnet ones went off to the left. And there was one, and he went past a church, and he went past the same church. And he went to the sea. And he sat on a chimney, and there was a gull, and he did not like to ask. And there is a whole other map and we can not see it, and it goes all round the world like the lines on a melon, and he has got a needle in his head somewhere, and nobody has found it yet. And the lady in the loft counted them in. And there was one short. And then it was the evening, and the sun came out, just at the end, under the cloud. And there was a little tapping.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6b5ecc5e5e4224fdcde0fcdfbf4b1bff, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6877f4b39b1fad36d13411be8eba1687, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 31722200
+    RestlessExitVolume: 31719000
+    FrenzyEnterVolume: 31775600
+    FrenzyExitVolume: 31766000

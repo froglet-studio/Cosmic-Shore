@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Hard and They Said Sorry to It and It Went Runny Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Hard and They Said Sorry to It and It Went Runny
+  Description: An egg is all string. And it is all wound up in little balls, very tidy, and it is runny because the balls roll. And when you boil it they all come undone. And they get hold of each other, and they get in such a tangle that nobody can move, and that is a hard one. And everybody knows that you cannot go back. And you can say it to people, you can say, well, you cannot unboil an egg. And some people did. And they did it for twenty minutes first, so it was really hard, it would have bounced. And they put some stuff on it, and it is the stuff that is in wee, and it goes round and it says to every one, let go, let go. And then it is all soup and they are all loose. And then they put it in a machine and it spins, ever so fast, and it pulls them all straight, and it lets go, and they go, ping, and they wind themselves back up. And it took five minutes. And there it was in the glass, and it was clear. And everybody looked at it. And the hen came to have a look. And she did not say anything for a while. And then she said, what else can you do. And there is a man and he burned the toast. And he is outside with it, and he is knocking on the door.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aea34eb0ac12cb72bf490aa0ccd2daf8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8def9fe5a6d376dd4ce6d03dae1fd3d0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 24800
+    FrenzyExit: 24200
+    RestlessEnterVolume: 52965200
+    RestlessExitVolume: 52962000
+    FrenzyEnterVolume: 53020600
+    FrenzyExitVolume: 53011000

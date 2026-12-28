@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: His Daddy Won It Ten Times and Then He Did and Then He Did Cell Config
+  m_EditorClassIdentifier:
+  CellName: His Daddy Won It Ten Times and Then He Did and Then He Did
+  Description: It is a stone out of a cherry, and it is going ever so far, and it came out of a man. And there was a farmer and he had too many cherries, and he had a party for his neighbours, and he said, let us see. And it was meant to be only once. And there is a long, long piece of carpet, and there is a line, and your feet must not go over it. And you eat the cherry first, you have to eat all of it. And you roll your tongue up like a pipe. And there are two people crawling along with a tape measure to look for it. And there is one family and they always win it, the grandpa did, and the daddy did, and the boy did, and they have got it on their lorry, and the mummy does it too. And you are not allowed false teeth, no, you are, but if they come out then they do not count. And it is ninety-three feet, and that is longer than two buses. And there was a man who blew so hard that he went backwards. And in the field behind there are a lot of very small trees. And nobody planted them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 47eb95b932fa80d471ce66a5d380de87, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1350bac4ae857921de94bfeac5352c41, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 32378200
+    RestlessExitVolume: 32375000
+    FrenzyEnterVolume: 32425600
+    FrenzyExitVolume: 32416000

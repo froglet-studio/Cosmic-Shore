@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was From the Fish Counter and They Asked It How It Felt Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was From the Fish Counter and They Asked It How It Felt
+  Description: There was a big machine and it could see you thinking. And you lie down in it, and it goes round your head, and there is a picture of your brain and there are little lights in it. And one day they wanted to test it, and they had tried a pumpkin. And so somebody went to the shop, early, and they got a whole salmon. And it was dead. It was very dead, it was for supper. And they put it in the machine, and they gave it a bit of foam so it would not wobble. And they read it out the rules, properly, they said, you will see some people. And you have got to say if they are happy or if they are cross. And they showed it a lady at a party. And they showed it two men and a car. And the fish did not say. And then they looked at the picture of its brain. And there was a light on. It was a tiny one, and it was red. And they all looked at each other. And nobody said anything for quite a long time. And then a man said, well, either that is a very clever fish. Or we have been doing the sums wrong. And then they had it for supper.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1776a544fb27dbb48a30185b3b21fd62, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 19ba91d37bebc2468f26dcb4c391551d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 48780200
+    RestlessExitVolume: 48777000
+    FrenzyEnterVolume: 48835600
+    FrenzyExitVolume: 48826000

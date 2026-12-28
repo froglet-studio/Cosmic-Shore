@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Look at Them but You Are Not Allowed to Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Look at Them but You Are Not Allowed to Go
+  Description: It is a museum and it is all toilets, and there are ever so many, and there is one with roses painted in it, and there is one that is a pile of books, only it is not, you lift up Shakespeare. And there was a king of France and he had his in his throne, and he sat on it, and he did the government, and people came in and they bowed, and they pretended. And there was a pot and it had a picture of somebody that you did not like, right at the bottom, looking up. And there was one with a lion holding it. And there was one and it was two storeys. And you would not want the downstairs. And there is one from four and a half thousand years ago and it had a proper pipe. And there was a man who started it, and he was from a posh family, and when he was little he touched a lady that they said you must not touch, because she cleaned them, and his granny made him eat something horrid. And so he thought about it all his life. And he said, nobody should have to do that job. And he built a better one, and it made some gas, and he cooked his dinner on it and he put the lights on. And he gave everybody one. And you go all the way round and there is a gift shop. And you say, excuse me, where is the. And they point outside.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f58403b2cec131ec90bb68232e9d303c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8abcc1b5c14659710d58231af3fb87b9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 54953200
+    RestlessExitVolume: 54950000
+    FrenzyEnterVolume: 55005600
+    FrenzyExitVolume: 54996000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had to Be Good at It or They Would Not Have It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had to Be Good at It or They Would Not Have It
+  Description: It is a museum, and it is by the toilets, and that is on purpose, and all the pictures in it are awful. And there was a man and he bought old things, and he was looking at the rubbish that was out for the dustmen, and he saw a picture of an old lady, and she was in a field, and the wind was going in all different ways, and she had one hand on her chair, only there was not a chair, and the sky was yellow like mustard. And he only wanted the frame. And his friend said, you can not throw that away, that is so bad that it is good. And they put it on the wall, and people came. And then they had another one, and it was a dog on a tightrope with some bones. And there was one of some feet. And there was one and it was a lady with a blue face, and it was called Blue. And they said no to nearly all of them, because they were not bad enough, they were only a bit bad, and that is not the same. And you had to have really tried. And somebody stole one. And they said, we will give you six dollars and a half. And nobody brought it back. And there was a lady and she came in and she cried. And she said, that is my granny. And it was. And they said, she is our favourite.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 749e03dc31e7e252bfe65e7c6d2c9125, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 58a34aa24025d3af5d10a2577e128412, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 23600
+    FrenzyExit: 23000
+    RestlessEnterVolume: 55544200
+    RestlessExitVolume: 55541000
+    FrenzyEnterVolume: 55601600
+    FrenzyExitVolume: 55592000

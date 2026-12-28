@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Used to Be a Real One but It Fell to Bits Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Used to Be a Real One but It Fell to Bits
+  Description: It is a fish and it is as big as a boy, and it is flying, and it has got a rope on its tail. And there is a town by the sea and they catch them there, and they are so heavy, and they have to throw them from the boat up onto the lorry. And if you wanted a job, the man said, throw that. And so everybody practised. And now it is a party. And you hold the rope, and you go round, and round, and round, and you go red, and then you let go. And it is best if you know which way you are pointing. And there was a man who was in the Olympics, he did the hammer, and he came, and he had a go, and he threw it further than anybody ever did. And that was a long time ago and nobody has beaten it. And one time it went into the people and it sat down next to somebody. And it was a real fish, and it had been in the freezer, and after ten throws the end came off. And so now it is a rubber one until the last bit. And a pelican goes every year. And he sits on the lamp. And he is hoping.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6c2f17d3ce7563e9632e6d5245e1ee6d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 83ac47893a486ced9242b62d4be2f0bb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 46580200
+    RestlessExitVolume: 46577000
+    FrenzyEnterVolume: 46626600
+    FrenzyExitVolume: 46617000

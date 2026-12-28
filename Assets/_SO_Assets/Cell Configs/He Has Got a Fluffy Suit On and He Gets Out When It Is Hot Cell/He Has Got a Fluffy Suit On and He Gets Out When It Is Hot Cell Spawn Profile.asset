@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Has Got a Fluffy Suit On and He Gets Out When It Is Hot Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: ff1d6080d384f390cdfd2369a4e50bb0, type: 2}
+  - {fileID: 11400000, guid: b0070a3424e0eb7c347cf2d76cc4b355, type: 2}
+  - {fileID: 11400000, guid: 01e36dbfd90ec13f8df05759a6407427, type: 2}
+  - {fileID: 11400000, guid: fb204cd3d0f4b5987f060e3fee1660d4, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 13b31ae8c2d13434b67745f4ad09e104, type: 2}
+  - {fileID: 11400000, guid: 8ec79846158447607c9f7d9e9c301d2b, type: 2}
+  - {fileID: 11400000, guid: 2b835bdf18dbddf27afe0a4bee2767da, type: 2}
+  - {fileID: 11400000, guid: 160262b3c82e0af4ab9d6b7eef030143, type: 2}
+  - {fileID: 11400000, guid: 5cf319eebde904e2c47980914b911287, type: 2}

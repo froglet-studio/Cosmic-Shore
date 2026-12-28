@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Four of Them Grew One and Nobody Would Sit Next to Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: Four of Them Grew One and Nobody Would Sit Next to Them
+  Description: There was a man and he worked in a laboratory with germs, and he had got a beard. And the boss said, is that safe, and who goes home and gives his wife a kiss. And so somebody had to find out. And four of them said, all right. And they grew one, and it took them seventy three days, and one was ginger, and one of them only had bits. And then they put a white coat on, and they squirted them with germs, right in the beard, on purpose. And then they had to wait. And then they had to wash it, with soap. And then they looked, and there were some still in there. And they had moved in. And so they had to see if you could catch it. And there was a dummy, and it was just a head, and they gave it a beard, and it was a real one, and it was called nothing. And they squirted that. And then there were some chickens. And they had to hold up the chickens, one at a time, and rub their faces on the beard for five minutes. And the chicken looked at him. And he looked at the chicken. And it was the longest five minutes that anybody ever had. And there was a man at the door and he had come about the radiator. And it is all written down, with a picture. And it says that you should wash it. And one of them kept his. And there were three wives, and they had a meeting. And the dummy got a job in a shop window at Christmas.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 170a7d11b8a120877771c2fa104f60c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 26765af8b2c9466423498af8a32ab0b5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e59d9cfaa4d2e4c68503c9bbdaadc8f4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 24000
+    FrenzyExit: 23400
+    RestlessEnterVolume: 37551200
+    RestlessExitVolume: 37548000
+    FrenzyEnterVolume: 37603600
+    FrenzyExitVolume: 37594000

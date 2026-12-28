@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Was a Trillionaire and I Had Not Had Any Breakfast Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Was a Trillionaire and I Had Not Had Any Breakfast
+  Description: It is a hill and it is made of money, it is all paper, and there is one loaf of bread on the top. And there was a country and the money went wrong. And a bun was a dollar, and then it was ten, and then it was a hundred before you got to the front of the queue. And the people at the bank got up early and put on some more noughts. And there was one note and it had fourteen noughts on it, and it had got a picture of some rocks, balancing. And it was a hundred trillion dollars, and you could go on the bus with it, one way. And everybody was a trillionaire, and they were so hungry. And if you went in a cafe you paid before you had your tea, because after your tea it was more. And people had a wheelbarrow of money, and somebody pinched the wheelbarrow, and he left the money. And there was a sign on the toilet and it said, please do not use money. And then one day they stopped, and they used somebody else's money, and it was quiet. And people on holiday buy those notes now, and they are worth more than they were. And there is a lady and she has one on her wall. And she says, that was a Tuesday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a6bd2a86b597b809bd06665fb01ae3eb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 068d3af6171527cdd41c6c39aaca3ced, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 476b5a613d260e05ea2fef4d910f0f4b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 24800
+    FrenzyExit: 24200
+    RestlessEnterVolume: 29989200
+    RestlessExitVolume: 29986000
+    FrenzyEnterVolume: 30043600
+    FrenzyExitVolume: 30034000

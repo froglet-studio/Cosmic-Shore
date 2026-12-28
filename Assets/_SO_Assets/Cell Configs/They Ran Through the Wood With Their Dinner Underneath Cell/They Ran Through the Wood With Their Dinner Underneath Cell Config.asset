@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Ran Through the Wood With Their Dinner Underneath Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Ran Through the Wood With Their Dinner Underneath
+  Description: It is a wood at night, and there are ever so many dogs, and they are all running the same way, and they are all much too fat. And it is salt. And in France a long time ago there was a line, and on this side the salt was cheap and on that side it was thirty times as much, and you had to buy it, even if you had got some. And so there was a man and he had a dog, and he was horrid to it on the dear side and he was lovely to it on the cheap side, no, it was the other way, and it always wanted to go home. And so he tied some salt round its tummy and he took it over and he let go. And it ran home. And it was a very good dog. And then everybody had one. And there were men in green coats and they had a hedge, and they hid in it, and they had dogs too, and their dogs knew the other dogs, and they stopped and they said hello. And ladies had some under their skirts, and they walked funny. And there was a coffin and it was very heavy, and it was salt. And if you got caught you had to row a ship for nine years. And they only ever caught one in ten. And the dog came in, and they undid the string. And it had the soup. And it had just the right amount of salt in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fc982d5d1d79e83fc2d56135a53f900b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4e2fb9574b12d582448fe60336ca6e3d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 49700200
+    RestlessExitVolume: 49697000
+    FrenzyEnterVolume: 49752600
+    FrenzyExitVolume: 49743000

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Was From the Fish Counter and They Asked It How It Felt Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 02eddd363bb9446967c51dd010785925, type: 2}
+  - {fileID: 11400000, guid: ba3a921bdd4fca1470fd318dea823089, type: 2}
+  - {fileID: 11400000, guid: 7b607e526729cd9f10917c8dcfe583f2, type: 2}
+  - {fileID: 11400000, guid: 279c8d6d414f7178ed1ae0bd9c80534a, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 261d46f9f862dcc92e0ea8202bfa47af, type: 2}
+  - {fileID: 11400000, guid: 409474dab3799d66e3449f6d29c86317, type: 2}
+  - {fileID: 11400000, guid: 38c980e50209ddcd2db8a99f2b5132a8, type: 2}
+  - {fileID: 11400000, guid: 03883d7d774f3d27f365bb24c496a685, type: 2}
+  - {fileID: 11400000, guid: 2318351c27e7ff0977ec8eaf0c1c4e72, type: 2}

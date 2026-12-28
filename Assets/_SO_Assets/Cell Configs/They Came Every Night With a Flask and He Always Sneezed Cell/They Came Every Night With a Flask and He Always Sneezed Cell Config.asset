@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Came Every Night With a Flask and He Always Sneezed Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Came Every Night With a Flask and He Always Sneezed
+  Description: The sun is going down and it is in the sea, and it is like a biscuit. And there is only half of it. And there are two people on a bench and they have been coming for eleven years. And somebody told them that there is a green bit. And it is the very last bit, and it is as small as a sequin, and it goes, green, and it is gone. And you must not blink. And it is because the air is a sort of a window and it is bent, and the red has gone home already, and then the yellow goes, and the blue got lost on the way. And so green has to turn out the light. And there is a story and it says that if you see it then you will always know what is in somebody's heart. And she has seen it. She saw it on the Thursday. And he had sneezed. And he said, did you see it. And she said, no, dear, it was cloudy. And so they came back. And there is a boat and it is going across at just the wrong time. And there is a gull. And there is a man selling ice creams and he has seen it nine times and he is not bothered. And there is a flask, and it has got two cups. And here it comes, it is nearly, it is nearly. And she is not looking at the sun at all. She is looking at him. And his whole face has gone green.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9fe275956190cee73e667f89e949e7ae, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 407db7c59c3cc4bc1e4f424ff3738034, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 51992200
+    RestlessExitVolume: 51989000
+    FrenzyEnterVolume: 52042600
+    FrenzyExitVolume: 52033000

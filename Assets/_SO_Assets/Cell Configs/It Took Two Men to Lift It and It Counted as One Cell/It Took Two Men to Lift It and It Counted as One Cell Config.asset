@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Took Two Men to Lift It and It Counted as One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Took Two Men to Lift It and It Counted as One
+  Description: It is a wall and all the bricks at the bottom are little and all the bricks at the top are enormous. And there was a king and he had lost America, and it had cost a lot. And so somebody counted the bricks. And if you made a thousand you had to pay four shillings. And there was a man who had a brick place, and he scratched his head, and he said, a thousand of what? And he made his mould bigger. And it was twice as big. And it was still one brick. And so the house only had half as many, and the bricklayers said, my back. And there was one as big as a baby's bath. And the king's men came with a ruler, and they said, right, if it is bigger than this it is double. And so they went back a bit. And that is how old a house is, you look at the bricks. And some people made it out of wood, and they hung tiles on the front to look like bricks, and they were so good that you had to knock on it. And a tile was not a brick. And then there was a tax on tiles. And it went on for sixty-six years. And there is a wall in Measham, and they are called gobs, and you can go and put your arms round one. And a cat sits on it. And it only needs the one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 03c43b9082fa34db0759c0f64192fc74, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cd65e2890a6c92f76a6973cadd894b56, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 123465200
+    RestlessExitVolume: 123462000
+    FrenzyEnterVolume: 123516600
+    FrenzyExitVolume: 123507000

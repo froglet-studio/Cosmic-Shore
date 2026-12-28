@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had a Cup of Tea First and Then They Started Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had a Cup of Tea First and Then They Started
+  Description: It is a funeral, and nobody much came, and so they rang up the shop. And six ladies came in a van, and they had black on, and they had their own hankies. And they said, what was his name? And did he have a dog? And they wrote it on their hand. And then they put their bags down and they cried. And they were so good at it. And one did the wobbly lip, and one did the big howl, and one fell on her knees, and that was extra. And in Egypt they had them, and they had their hair all down and they threw dust on their heads. And in Rome there was so many of them with flutes that there was a law, it said no more than ten. And in one place you got paid by how many tears, and they had a little bottle to catch it in. And in England there was a man and he only stood by the door with a stick with a black bow on it, and he looked sad, and it was a job for a boy with a long face, and Oliver Twist did it. And at this one there was a real person, and he was at the back, and he was the only one who was not crying, and he was the brother. And one of the ladies saw him. And she stopped. And she went and she sat next to him, and she did not make any noise at all. And she did not charge for that bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 989ade99a2fb961786b718eb3e85e94b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 88130fd671fa136f8f792de0c6bdc927, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 15400
+    FrenzyExit: 14800
+    RestlessEnterVolume: 73315200
+    RestlessExitVolume: 73312000
+    FrenzyEnterVolume: 73371600
+    FrenzyExitVolume: 73362000

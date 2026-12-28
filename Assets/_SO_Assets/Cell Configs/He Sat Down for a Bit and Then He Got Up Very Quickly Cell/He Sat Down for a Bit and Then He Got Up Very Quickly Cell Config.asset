@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Sat Down for a Bit and Then He Got Up Very Quickly Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Sat Down for a Bit and Then He Got Up Very Quickly
+  Description: There was an island, and there was a man there and he could not go home because of the war. And there were some chimps. And one of them was called Sultan and he was the cleverest. And there was a banana, and it was hanging on a string. And he jumped. And he jumped again. And he got a stick and he threw it at the banana, and he shouted at it. And then he went and he sat in the corner with his back to everybody. And there was a box. And it had been there all day, and it was just a box. And he looked at it. And you could see it happen. And he got up, and he got the box, and he pushed it right across the yard, and he got on it, and he got it. And the next day the banana was higher. And so there were two boxes. And he put one on the other one, and he put it on the corner, and it was all wobbly, and there was another chimp holding on to it and he was not helping. And he was up there on one foot. And there were three boxes, and there were four. And they were all in a crowd at the bottom and they were looking up. And nobody told him. And the man had a note book, and he wrote, he had an idea. And that was all that he wrote on that day. And on the next day there were no boxes. And Sultan had a look round. And he took the man by the hand. And he walked him over, very nicely. And he climbed up him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ea3310f427bce036a3508c7c5b30816, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 575caa9bf856e0c007afddf6d9425988, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 16000
+    FrenzyExit: 15400
+    RestlessEnterVolume: 50271200
+    RestlessExitVolume: 50268000
+    FrenzyEnterVolume: 50321600
+    FrenzyExitVolume: 50312000

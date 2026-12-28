@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Her Apron On in Church and She Was Not Even Sorry Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Her Apron On in Church and She Was Not Even Sorry
+  Description: It was pancake day, and it was nearly six hundred years ago. And a lady was doing hers. And she had got one just going brown. And the bell went, DONG, and it was for church. And she had not got her shoes on. And she ran. And she had her apron on, and a hanky on her head, and she had still got the pan. And there was still a pancake in it. And she did not want to drop it, and so she tossed it, and she ran, and she tossed it. And all the people were going to church, all in a line and all very good, and she went past them like a goose. And she got in. And she sat down with it on her knee. And it was still warm. And the next year they all did it. And now it is a race, and you have to have lived there for three months, and you have to have a skirt on and an apron, and you have to toss it at the start and at the end so they can see you have not stuck it down. And then the man who rings the bell gives you a kiss. And there is a town, and it is in America, and they do it on the same day, and they ring each other up to say who was quickest. And there is a dog who is there every year. And he runs behind.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dd0354b7ac26f2b386f78ed3dca9a861, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bd54db3dbd14db0b45346286aa21bbbc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 15100
+    FrenzyExit: 14500
+    RestlessEnterVolume: 50814200
+    RestlessExitVolume: 50811000
+    FrenzyEnterVolume: 50869600
+    FrenzyExitVolume: 50860000

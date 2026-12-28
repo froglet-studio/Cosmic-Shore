@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Was So She Had Something to Hold Her Tummy In Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 7aaee6904d26a0b7dd03664e1e4f2ab9, type: 2}
+  - {fileID: 11400000, guid: b00e2a7b438191430fce7a65178d102c, type: 2}
+  - {fileID: 11400000, guid: f104c1f10df907abaddda1f95d66dcd7, type: 2}
+  - {fileID: 11400000, guid: f69c4d69bf1218e7494c387c3f3f3c47, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: e0a5bd8bd06b879557914563af7a530c, type: 2}
+  - {fileID: 11400000, guid: 424cb345db20316845d205fd764460ab, type: 2}
+  - {fileID: 11400000, guid: a0d08e1dce701a5c00f9a33f53ec05cb, type: 2}
+  - {fileID: 11400000, guid: 97a27945f09d038814aadbf112b2cf44, type: 2}
+  - {fileID: 11400000, guid: 41e99644fbb4e61cc3a4c85404221707, type: 2}

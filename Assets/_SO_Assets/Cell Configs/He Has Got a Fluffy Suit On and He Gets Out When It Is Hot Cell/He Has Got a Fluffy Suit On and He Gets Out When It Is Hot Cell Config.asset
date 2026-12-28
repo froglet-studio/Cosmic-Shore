@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got a Fluffy Suit On and He Gets Out When It Is Hot Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got a Fluffy Suit On and He Gets Out When It Is Hot
+  Description: It is a hotel, and it is snowing, and the bed is freezing, and you ring up, and a person comes. And he has got a big white fluffy suit on, all in one, with a hood and feet. And he says good evening. And he gets in your bed. And he lies there with his arms by his sides and he looks at the ceiling, and he has got a thermometer. And it is five minutes. And you have to stand there. And you do not know what to say. And you say, have you come far. And he says, room twelve. And when it is twenty degrees he gets out, and he says, sleep well, and it is lovely, it is all warm in the shape of a man. And then he goes next door. And a doctor said it was good for you, and people wrote about it in all the newspapers. And it was only for one winter. And there is a whole row of them in the corridor, and they are all white and fluffy, and they are waiting to be rung. And one of them has gone to sleep. And that is a very warm bed and nobody has got it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 532c3d0192d4cccf52667201f79712d8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 859d65f49fa8e613da29cb008d60b14d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 16600
+    FrenzyExit: 16000
+    RestlessEnterVolume: 51829200
+    RestlessExitVolume: 51826000
+    FrenzyEnterVolume: 51890600
+    FrenzyExitVolume: 51881000

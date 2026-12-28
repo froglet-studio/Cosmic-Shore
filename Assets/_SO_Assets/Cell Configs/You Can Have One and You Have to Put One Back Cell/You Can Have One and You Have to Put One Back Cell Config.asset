@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Have One and You Have to Put One Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Have One and You Have to Put One Back
+  Description: There was a phone box and nobody rang anybody, and there was a library on a bus, and it stopped coming. And so there was no library and there was a box. And a lady had a cup of tea and she thought about it. And they bought it, and it was one pound. And they put shelves in it, and everybody brought a book, and it was full up. And it is red, and it has got a light on, so you can go in the middle of the night. And it is only big enough for one person, or one person and a thin one. And nobody stamps it. And you take one, and you put one back. And there is a man who takes the cowboy ones, and he puts back the cooking ones, and nobody knows whose they are. And there is one about how to get divorced and it keeps going in and out. And there is a queue, and it is raining, and they are all reading in the queue. And once, when a man was in there, choosing, it rang. And there is not a phone in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf579bcba052f51a605d2bd8b011afb2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 161e0fac25e70ecf98664699f26fd3b9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 117090200
+    RestlessExitVolume: 117087000
+    FrenzyEnterVolume: 117144600
+    FrenzyExitVolume: 117135000

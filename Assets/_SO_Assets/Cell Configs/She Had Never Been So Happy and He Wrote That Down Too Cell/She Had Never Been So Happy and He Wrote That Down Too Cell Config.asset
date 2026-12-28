@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Never Been So Happy and He Wrote That Down Too Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Never Been So Happy and He Wrote That Down Too
+  Description: It is a face, and it is going very fast, and its eyes are popping out and its chin is sticking out. And it is because of a bicycle. And bicycles were new and ladies had started to go on them, and they went to the seaside by themselves, and they wore trousers. And some men did not like it. And so a doctor said, it is dangerous, you will get bicycle face. And it is from trying to balance. And your eyes go like that, and your mouth goes like that, and it might never come off. And it was in the newspaper. And there was a list of things that you must not do, and it was, do not shout, look at my legs, and do not ride with your hat on the ground, and do not chew gum. And a lady read it and she laughed so much that she fell in a hedge. And another doctor was a lady and she had a bicycle, and she said, I have looked, and it is only what your face does when you are having a nice time. And they all went faster. And the first doctor got a car. And you should have seen his face.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 14fbe31eb455c62ce359d5da4bc4c9b5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 390d5e2986fbf775648da5cf31293fb0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 33660200
+    RestlessExitVolume: 33657000
+    FrenzyEnterVolume: 33706600
+    FrenzyExitVolume: 33697000

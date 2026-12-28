@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Never Once Did the Washing Up and She Was Cross Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Never Once Did the Washing Up and She Was Cross
+  Description: She had got some plates, and they were three hundred years old, and they had come on a ship. And she had parties. And afterwards they did the washing up in the kitchen, and it went, chink. And there was a chip. And the next time there was another chip. And she said, right, I will do it. And she did it for one day. And she did not like it. And she said, if nobody else is going to invent a machine then I shall. And she got a cup, and she measured it. And she got a saucer. And then her husband died, and there was no money, there was only bills. And she went in the shed. And there was a man who mended trains and he helped, and he had got big hands and she had got a small voice, and it was her voice that they did. And there was a copper pot, and there was a wheel in it, and there was a little wire bed for every plate, and one for every cup. And it went round, and the water went, whoosh. And it was the first one that threw the water at them and it did not scrub. And she had to go across the hall of a hotel, all by herself, to ask, and ladies did not. And she said that it was a mile wide. And then there was a big fair, and there were nine of them, and they did all the plates for everybody, and they got a prize. And they came out and they were hot and they were shiny. And she picked up one. And she looked all the way round the edge.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3245b734b6cb51a86d062dd749bf7f93, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 17da5e38c907fe8b6f9545031209dc95, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 48300200
+    RestlessExitVolume: 48297000
+    FrenzyEnterVolume: 48353600
+    FrenzyExitVolume: 48344000

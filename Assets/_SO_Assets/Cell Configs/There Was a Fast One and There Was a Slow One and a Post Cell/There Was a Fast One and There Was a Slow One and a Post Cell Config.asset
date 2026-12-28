@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Fast One and There Was a Slow One and a Post Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Fast One and There Was a Slow One and a Post
+  Description: It is a pavement and it is going along, and the people on it are standing still. And it was in Paris and there was a very big party for all of the world, and it was so big that your feet hurt. And so somebody made a pavement, out of wood, and it went round in a big loop, up in the air, on legs, past everybody's windows. And there were three bits, side by side, and one did not move, and one went slowly, and one went fast. And you got on the slow one, and you held on to a post, there was a post with a knob on, and then you stepped on to the fast one. And ladies fell over. And gentlemen fell over on purpose so that they could help the ladies. And a man went round on it five times and he read his newspaper. And there was a man with a camera, and he was one of the very first ones, and you can see it, everybody is waving and holding on to their hats. And the people who lived upstairs had to have their curtains shut. And it made a noise like a train. And when the party was over they took it down, and everybody had to walk.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bc4e45e8bf03fe3ecf983054244b63cc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 53ef958ed05e251536d1ba13238385fb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 76057200
+    RestlessExitVolume: 76054000
+    FrenzyEnterVolume: 76104600
+    FrenzyExitVolume: 76095000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got White Gloves On and He Says Excuse Me Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got White Gloves On and He Says Excuse Me
+  Description: It is a train, and it is in Tokyo, and it is eight o'clock, and it is full. And there are two hundred more people who are going to get on it. And there are some men and they have got a smart hat on and white gloves, and they put their hands on somebody's back, very polite, and they push. And it all goes in, like when you sit on a suitcase. And there is always a bit left, and it is a coat, or it is a bag, or it is a leg, and they tuck it in. And the door goes shut, and it opens, and it goes shut. And inside nobody can fall over because there is not anywhere to do it. And there is a man and he is asleep, standing up, and his feet are not on the floor. And there is somebody with a newspaper and he has folded it eight times, and he can read one word. And when it was new they got students to do it, and they were called the bottom pushers. And in the winter they have to have more of them, because of the coats, everybody is fatter. And nobody says anything at all. And there is a lady and her face is on the window like a fish. And the train goes. And the men all bow. And it is two minutes. And then there is another one, and it is just the same, and they do their gloves up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66a340bb0d838f5e7532ebfdc906e2e2, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8082e6f24a6c0a822524abea920132a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e664c5cfd1e7751d122b950d7420fcb2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13000
+    RestlessExit: 12800
+    FrenzyEnter: 27700
+    FrenzyExit: 27100
+    RestlessEnterVolume: 56782200
+    RestlessExitVolume: 56779000
+    FrenzyEnterVolume: 56834600
+    FrenzyExitVolume: 56825000

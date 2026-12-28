@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Not the Sky or the Bottom It Was the Actual Water Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Not the Sky or the Bottom It Was the Actual Water
+  Description: There is an island, and it has got the blue sea all round it, and it has got a green wood. And in the wood there is a lake and it is pink. And it is not pink like when the sun goes down. It is pink like a milk shake. And there was a sailor and he climbed up the hill to see where he was, and he looked down, and he sat down. And he wrote it in the book, and he rubbed it out, and he wrote it again. And the captain said, have you been at the rum. And so he went and he got a bottle and he filled it. And if you put blue sea in a bottle, it is not blue any more. And he held it up. And it was still pink. And it is ever so salty, and you can float in it with your knees out and read the paper. And there is something that lives in it, and it is too small to see, and it likes the salt, and it has got a pink coat on so that it does not get sunburned. And there are a lot of them, and that is all it is, it is everybody's coats. And there were some men and they took the salt out and sold it. And there was a flamingo who came for the weekend. And it stood there. And nobody could find it. And from up in an aeroplane it looks like somebody has dropped a sweet. And one year it rained, and it rained, and it went blue. And they all went, oh.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e7d1a92c2a5d98b98d28b4d33c3a5011, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b335c3d50cab908d532f9753c6a22cea, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 42673200
+    RestlessExitVolume: 42670000
+    FrenzyEnterVolume: 42728600
+    FrenzyExitVolume: 42719000

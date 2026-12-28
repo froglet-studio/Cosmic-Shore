@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Came Every Night With a Flask and He Always Sneezed Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: ea8618b51d67f7b124442c91880221c3, type: 2}
+  - {fileID: 11400000, guid: a0231354f579e4d65467e14fe6a24bd8, type: 2}
+  - {fileID: 11400000, guid: 65cdded5cca56c995bdd7b8579c3bf36, type: 2}
+  - {fileID: 11400000, guid: 5d5319171087b580c1515819802f6064, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: bdb6df7d998f3bf457596a5ad544c7f0, type: 2}
+  - {fileID: 11400000, guid: cedf478c497521708b0b095d3c0500b2, type: 2}
+  - {fileID: 11400000, guid: 8712441a7098782fd8d4d3bf06ae306d, type: 2}
+  - {fileID: 11400000, guid: f5d8341828498c7eb3c6682ffac5e4f0, type: 2}
+  - {fileID: 11400000, guid: dbb633149b31230e9d508f23edf25964, type: 2}

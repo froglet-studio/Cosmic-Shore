@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Sawed It in Half and It Was Like Snow and It Ran Away Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Sawed It in Half and It Was Like Snow and It Ran Away
+  Description: There was a bottle of gas, and he opened the tap, and nothing came out. And so he said, it is empty. And there was another man and he picked it up, and he said, it is not. And they put it on the scales. And it weighed the same as it did when it was full. And they poked a wire up it. And they shook it. And they looked at each other. And you must not saw a bottle of gas in half. And they got a saw. And they stood behind a door. And inside there was no gas, there was some white stuff, all round the walls, and it was like snow, and it was like wax. And they put it on a finger and it went off again. And they tried to stick it to something and it did not want to. And they tried to burn it, and they tried to melt it, and they poured the worst thing they had got on it, and it just sat there. And nothing would hold hands with it. And there was a lizard who can walk on a ceiling, and he can walk on anything in the world. And they put him on it. And he went, wheeeee. And there was a man in France and he put it on his fishing line. And his wife looked at the fishing line. And she looked at the pan. And then there was an egg, and it went round and round and round all by itself. And it slid onto the plate, and it slid off the plate. And the dog was ready.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 170a7d11b8a120877771c2fa104f60c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4e8626b389915c498e4cb2346a8b7ee6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5f2f6fd40d91458ec3c001ca12b9f604, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 52375200
+    RestlessExitVolume: 52372000
+    FrenzyEnterVolume: 52433600
+    FrenzyExitVolume: 52424000

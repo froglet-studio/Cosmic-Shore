@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: You Can Have One but You Must Not Look Like That About It Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: d08cc18df9b0c3800b38b2de3d0a1c0c, type: 2}
+  - {fileID: 11400000, guid: 9b8781189c1267ffbc6fee9c8a5c878b, type: 2}
+  - {fileID: 11400000, guid: 0183b1afaad40b4e2c15c5ad13c99ff7, type: 2}
+  - {fileID: 11400000, guid: f3cb0c28531ec0c30d0d0f56fa24253c, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 59dc2da2aa5186b2ef5cb70a3fb83196, type: 2}
+  - {fileID: 11400000, guid: 57a6437483861ecc7751c24c072a6985, type: 2}
+  - {fileID: 11400000, guid: 76389d30928e8abed71c8d35389dde8e, type: 2}
+  - {fileID: 11400000, guid: ab255a72e02a698629434375f6625b5d, type: 2}
+  - {fileID: 11400000, guid: 1e0e3f9b403cc76d0bef47a783a720d9, type: 2}

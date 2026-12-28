@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were All Awake and They Were All Holding On Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were All Awake and They Were All Holding On
+  Description: It is a big tall house and it is all flats, and it is night time, and it is very very clean. And there is a paper on the wall downstairs, and it is all the rules. And you are not allowed to do the washing on a Sunday. And you are not allowed to hang it out either. And you are not allowed to flush the loo after ten o'clock. Because it wakes up Mr Huber. And it is one minute to ten. And everybody is on the stairs in their slippers and they are running, but they are running quietly. And at ten o'clock it all goes, whoosh, whoosh, whoosh, whoosh, whoosh, all down the pipes, all the way to the bottom. And then it stops. And you could hear a pin. And there is a man on the fourth floor. And he had some prunes. And he is sitting in the dark, and he is looking at the chain. And he puts his hand out. And he takes it back. And the lady upstairs is lying in bed with her eyes open, and she knows. And it is only a rule in some of the houses. And it is not really a law. And everybody thinks it is. And at six in the morning, it is like the sea. And Mr Huber says, I did not sleep a wink. It was too quiet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 935d57862c933f6a03779dfb73c661a8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b1a8356820afa2dcab992ddde3dbaeb5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 14000
+    FrenzyExit: 13400
+    RestlessEnterVolume: 49013200
+    RestlessExitVolume: 49010000
+    FrenzyEnterVolume: 49062600
+    FrenzyExitVolume: 49053000

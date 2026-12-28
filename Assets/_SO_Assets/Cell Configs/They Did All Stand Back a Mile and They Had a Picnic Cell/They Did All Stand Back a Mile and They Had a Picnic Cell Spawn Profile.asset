@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Did All Stand Back a Mile and They Had a Picnic Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 8eeb83392377012f70e2a1356901f2fd, type: 2}
+  - {fileID: 11400000, guid: 3fc955fd22c2e9df16288286ae01f02c, type: 2}
+  - {fileID: 11400000, guid: 5f28e954fc8cb5c1f4edd25f89f47088, type: 2}
+  - {fileID: 11400000, guid: b7da6714f4caf786c0687bf25ae26b7d, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 70a94d5bf2432e05940df6f2807d4b94, type: 2}
+  - {fileID: 11400000, guid: 6bee839c37281705ab2888748f7706a9, type: 2}
+  - {fileID: 11400000, guid: 5ee21371e2d779af0dfce4ee17e7f1be, type: 2}
+  - {fileID: 11400000, guid: 3c27c4aa6ab1b5b521d835fad181adba, type: 2}
+  - {fileID: 11400000, guid: 6b623123052de42ce9c77624319bd39d, type: 2}
