@@ -34945,6 +34945,90 @@ MonoBehaviour:
     - shelf: RollsUpTheShuttersFlora
       config: RollsUpTheShutters Flora Time
       id: b026c7dfbba07e198e98ac7114490dc1
+  - Name: WearingItToTheOffice
+    configs:
+    - shelf: WearingItToTheOfficeFlora
+      config: WearingItToTheOffice Flora Charge
+      id: 8200f32fb90f153dbbce688706cdc71f
+    - shelf: WearingItToTheOfficeFlora
+      config: WearingItToTheOffice Flora Mass
+      id: ba04542b193b0267cb973c10855a763c
+    - shelf: WearingItToTheOfficeFlora
+      config: WearingItToTheOffice Flora Space
+      id: e792e7ba1041b1c68c6ad9f6e62487b8
+    - shelf: WearingItToTheOfficeFlora
+      config: WearingItToTheOffice Flora Time
+      id: 9e8a99daa8fed4fb810bf15405ca0e74
+  - Name: NoGardenRequired
+    configs:
+    - shelf: NoGardenRequiredFlora
+      config: NoGardenRequired Flora Charge
+      id: 33011df322e0abc4613a4fe0fecf26c4
+    - shelf: NoGardenRequiredFlora
+      config: NoGardenRequired Flora Mass
+      id: 12ed5b04a2cd660e55e31a75bc379c8d
+    - shelf: NoGardenRequiredFlora
+      config: NoGardenRequired Flora Space
+      id: 0c9417337a12820b39214f9885f10a2b
+    - shelf: NoGardenRequiredFlora
+      config: NoGardenRequired Flora Time
+      id: b8bacfc296f4c7639f21de177988b368
+  - Name: OneCoatOverAnother
+    configs:
+    - shelf: OneCoatOverAnotherFlora
+      config: OneCoatOverAnother Flora Charge
+      id: 74e77f02fdb026ceb0fdda37326211b6
+    - shelf: OneCoatOverAnotherFlora
+      config: OneCoatOverAnother Flora Mass
+      id: c4a7acbbee628713ae6edcc67b0569e4
+    - shelf: OneCoatOverAnotherFlora
+      config: OneCoatOverAnother Flora Space
+      id: 7ecf726222b59869c565116f3009182e
+    - shelf: OneCoatOverAnotherFlora
+      config: OneCoatOverAnother Flora Time
+      id: 9d998a79cda6244d52dd5382e0102278
+  - Name: MindTheOwl
+    configs:
+    - shelf: MindTheOwlFlora
+      config: MindTheOwl Flora Charge
+      id: 31bb445f2c259bcc6104f47d491fd47b
+    - shelf: MindTheOwlFlora
+      config: MindTheOwl Flora Mass
+      id: 09e15a06bc080d1b4e0b5be589d5b2e0
+    - shelf: MindTheOwlFlora
+      config: MindTheOwl Flora Space
+      id: b059ae3ecd6d0e4d53d14a3287c99876
+    - shelf: MindTheOwlFlora
+      config: MindTheOwl Flora Time
+      id: b33e7fdae78108b868a61a3447dd972f
+  - Name: QuietInThere
+    configs:
+    - shelf: QuietInThereFlora
+      config: QuietInThere Flora Charge
+      id: 23882312c3812112ca01c562e0e60f29
+    - shelf: QuietInThereFlora
+      config: QuietInThere Flora Mass
+      id: f9c98e5a43a162ea05e5923f3335d653
+    - shelf: QuietInThereFlora
+      config: QuietInThere Flora Space
+      id: 77d5c2dc503f1500b4554bed9e363cca
+    - shelf: QuietInThereFlora
+      config: QuietInThere Flora Time
+      id: cd63fadb572701a998fb1328eeca672e
+  - Name: WetFeet
+    configs:
+    - shelf: WetFeetFlora
+      config: WetFeet Flora Charge
+      id: d2bbd2aa9ae9c0e20218f404114e6b04
+    - shelf: WetFeetFlora
+      config: WetFeet Flora Mass
+      id: 32f37f264f7b93b5fec0d422169dd26e
+    - shelf: WetFeetFlora
+      config: WetFeet Flora Space
+      id: 7fda54d18682177efb91bd595c10746a
+    - shelf: WetFeetFlora
+      config: WetFeet Flora Time
+      id: 914af218008ddc742d392d9834475dc7
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -39996,6 +40080,18 @@ MonoBehaviour:
     Description: "They set off this morning. Do not wait up. Each element is its own plant."
   - Species: RollsUpTheShutters
     Description: "It worked for three hundred million years. Then it did not. Each element is its own plant."
+  - Species: WearingItToTheOffice
+    Description: "None of them has ever been asked to a pillow fight twice. Each element is its own plant."
+  - Species: NoGardenRequired
+    Description: "They pay the tree in nothing at all, and the tree says it is fine. Each element is its own plant."
+  - Species: OneCoatOverAnother
+    Description: "Only one of them makes you cry. The others take longer. Each element is its own plant."
+  - Species: MindTheOwl
+    Description: "No rent since 1620. Nobody has read the lease. Each element is its own plant."
+  - Species: QuietInThere
+    Description: "Five meals and one diner, and they are still deciding which. Each element is its own plant."
+  - Species: WetFeet
+    Description: "You need not water them. You need not remember to. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

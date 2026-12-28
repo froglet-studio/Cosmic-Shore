@@ -1467,6 +1467,9 @@ Each of these was wrong in the first picture and right after the change named.
 * An animal rolling up is any animal: show it once from above with its own outline, then the side views.
 * The dark seas of the moon are thinly tiled, not empty; empty ones read as a hole.
 * Four of one kind of tree are told apart by their trunks before their leaves.
+* Four plants of one country (desert, pond) read as a set at once when no two have the same outline.
+* The weakest of four borrows its name from the rest: draw the hard one last and beside the easy ones.
+* Animals living in a tree are read only when each is a quarter as wide as the crown; push the leaves up out of their way.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

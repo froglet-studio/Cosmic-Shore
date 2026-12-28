@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 WearingItToTheOffice, WetFeet, OneCoatOverAnother, NoGardenRequired, MindTheOwl, QuietInThere (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WearingItToTheOffice**: an armadillo, or an aardvark?
+2. **WetFeet**: does the pondweed read as a plant?
+3. **OneCoatOverAnother**: the Earth, or a cut stem?
+4. **NoGardenRequired**: a bough, or a slab of soil?
+5. **MindTheOwl**: can the lodgers be told apart?
+6. **QuietInThere**: does the hydra stand clear of the paramecium?
+
 ## 🔴 BringYourOwnHammer, AlwaysTheSameSide, RollsUpTheShutters, AllTheLeavesAtTheTop, NobodyIsLate, SummerPutBy (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
