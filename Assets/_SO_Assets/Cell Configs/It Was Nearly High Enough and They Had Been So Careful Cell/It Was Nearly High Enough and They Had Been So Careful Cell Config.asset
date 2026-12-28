@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Nearly High Enough and They Had Been So Careful Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Nearly High Enough and They Had Been So Careful
+  Description: They had noticed something. When the cuckoo comes then it is nice out. And when it goes away then it is not nice any more. So they had a meeting about it. And somebody said, well, do not let it go away then. And everybody looked at him. And it was so easy, and nobody had ever thought of it. So they found where it was, and it was sitting in a bush. And they all joined hands, and they went round it very quietly. And they put a hedge in. And they put it all the way round, and it was a good thick one, and there was not a hole anywhere. And they said to it, now then, you can stay here and sing, and you can have whatever you like. And they got it some cake. And it was going to be summer all of the time, and they had thrown their coats away. And it had a look at them. And it went cuckoo. And it went up. And they all stood there and they watched it, and it went over the top. And nobody said anything. And then one of them said, it wanted to be a bit higher, that was all it was.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 88f0652b35352e775415ca001ff283fc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 7989283c7acc96e7d9981d2717a813dc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9e9baefcfea48c26dc69582a8ec6d9a4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 53c658bc751b08cc850608f37a4e4ad7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 41819200
+    RestlessExitVolume: 41816000
+    FrenzyEnterVolume: 41865600
+    FrenzyExitVolume: 41856000

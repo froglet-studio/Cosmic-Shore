@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said All of Them but That One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said All of Them but That One
+  Description: He had a very big house, and he had gold plates, and he had a blue beard. And it was really blue. And he had been married before, and nobody knew where they had gone. And he said, I have to go away for six weeks, and here are all of the keys. This one is for the plates, and these are for the boxes with the money in. And this little one is for the little room at the end of the corridor. And you can go in all of them, but you are not to go in there. And why did he tell her, then. She would not have even known. And everybody came round and they were all looking in the cupboards, and she was not listening, she went down the back stairs so fast that she nearly broke her neck. And she opened it. And I know what was in it but I am not supposed to know. And she dropped the key. And it had got a mark on it, and she washed it, and she did it with sand. And it came off of one side, and it came up on the other. And he came home the same night. And her sister was up at the top of the tower, and she said, can you see anybody coming. And it was only the dust. And then it was only some sheep. And I know where my mum keeps the presents. I have only looked once.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 06a3704c41c27f9ca887f555c38757ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4e84680ad9aec3d8a6b9154591ad4074, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: d7556f3589c5dce61d74ad50eb24e40d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6a832b2337689f5efe61e7822c526eda, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ddda52846d7fce28326b9cf580b8238c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 60112200
+    RestlessExitVolume: 60109000
+    FrenzyEnterVolume: 60159600
+    FrenzyExitVolume: 60150000

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -296,6 +297,7 @@ def build(w):
     furrows(w)
     country(w)
     core(w)
+    air.fill(w, "wheel", "rope", (W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]), SHOTS, SEED, second="sheep")
     land.first(w, "people", "plough", "engine", "drum", "wheel", "wire", "gull", "furrow", "stubble", "smoke", "lane", "grass", "core")
     room.open_starts(w)
 
@@ -328,7 +330,7 @@ SHOTS = {
     "furrow": look(spot(1, -0.7, -0.95) * 620, spot(1, 0.1, 0.1) * 500, 106, spot(1, -0.3, -0.4)),
     "gulls": look(spot(2, 0.25, -0.05) * 720, spot(2, -0.1, -0.5) * 560, 100, spot(2, 0, 0)),
 }
-PARTS = {"nucleus": "Railway", "membrane": "Strata", "cytoplasm": ("Feather", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Railway", "membrane": "Trojanhorse", "cytoplasm": ("Farriery", "even"), "sky": "Pylons"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

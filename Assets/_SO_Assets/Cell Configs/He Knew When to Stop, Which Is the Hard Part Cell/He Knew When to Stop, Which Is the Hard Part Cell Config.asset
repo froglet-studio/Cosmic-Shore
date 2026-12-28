@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Knew When to Stop, Which Is the Hard Part Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Knew When to Stop, Which Is the Hard Part
+  Description: There was a chimpanzee at London Zoo and he painted. Somebody'd given him a pencil and he'd done a line. And he looked at it, and he did another one. And he did these fans, they'd come down to him like that. And if you put a dot on one side of the paper, he'd put something on the other side. To level it up. And if you took it off him before he'd finished, he'd go mad. And if he had finished, you could give him it back all day and he'd not touch it. He just wouldn't. He did four hundred. And there was an exhibition, and people came in hats. Picasso had one on his wall. And somebody asked him about it, what did he think of the monkey one, and he bit them. That's what it says. It wasn't the chimp that bit them, it was Picasso.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bdd09fef7a9e69ff4c0a76dd431cb572, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5a67199674e1788caf52ed34f4c1dd86, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 81951200
+    RestlessExitVolume: 81948000
+    FrenzyEnterVolume: 82000600
+    FrenzyExitVolume: 81991000

@@ -127,7 +127,7 @@ SHOTS = {
     "slime": eye([260, -420, -1040], [0, -640, -300], 92),
     "above": eye([300, 1040, -460], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Agate", "membrane": "Fangs", "cytoplasm": ("Bubbles", "streams"), "sky": "Coal"}
+PARTS = {"nucleus": "Swordinstone", "membrane": "Fangs", "cytoplasm": ("Bubbles", "streams"), "sky": "Nearlycalm"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

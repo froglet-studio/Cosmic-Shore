@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Four Songs and He Counted All the Tents Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Four Songs and He Counted All the Tents
+  Description: He was a king, and he had lost nearly all of it. He had got a bog, and he had got some friends, and that was the lot. And the other ones had got everything else, and they were on a hill, and they were having a party. And he said, what do they like. And somebody said, they like a tune. So he took his crown off, and he put some mud on. And he borrowed a harp, and he walked in at the front. And nobody said anything, because nobody ever looks at the band. And he sat down next to their king. And he did a sad one, and he did one about a duck. And while he was doing it he had a good look round. And he counted the tents, and he counted the horses, and he had a look at the bit of the fence that was broken. And there was nobody awake on the gate. And they gave him a chicken leg. And they said, you are all right, you are, come back on Friday. And he said that he would. And he did come back, and it was not on the Friday, and he had not brought the harp. And afterwards they all had a big wash in the river and they were friends, mostly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 6fdf0ba78b02b258fa95098ed2d14135, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c949b9205c90a6e06cba9fb816c64e8c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 72dcd3d108790b02138d764e6befff2c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 52655200
+    RestlessExitVolume: 52652000
+    FrenzyEnterVolume: 52702600
+    FrenzyExitVolume: 52693000

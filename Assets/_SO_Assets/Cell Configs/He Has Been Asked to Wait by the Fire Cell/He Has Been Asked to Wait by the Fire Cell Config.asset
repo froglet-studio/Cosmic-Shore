@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Asked to Wait by the Fire Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Asked to Wait by the Fire
+  Description: He has come about the position. He was told ten o'clock, and he was here at a quarter to, and the maid said would he like to come in out of the cold. It is a very good fire. The core is the fire, in a round grate, and somebody has just put on another log. He is sitting right on the edge of the chair with his hat on his knees. She has brought him a cup of hot tea. He has said thank you to everything, because he does want it, and because it is not a thing that he likes to bring up. He put it in his letter, but it was near the bottom. His nose has slipped a little. One of his buttons has gone down the side of the cushion. There is a puddle, and the dog has found it. He has been looking at the picture over the sideboard, which is of a mountain, for quite a long time now. He can hear them coming. He hopes that they will not want to shake hands.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 359570080d4e4807c88df243f86908ff, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 88f8b9ecd06d16fb2e9187f6e2afbdde, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f91aac52db79e5c71b49459464fc47f9, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ebb9261482b32d3563eb06976701e5e7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6d913a6843335f637f24ed2381702d15, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 46359200
+    RestlessExitVolume: 46356000
+    FrenzyEnterVolume: 46413600
+    FrenzyExitVolume: 46404000

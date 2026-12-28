@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Come On Better If You Do Not Look Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Come On Better If You Do Not Look
+  Description: The core is the big one. He has not mentioned it to anybody. There are three hundred miles of tunnel under Paris, where the stone came out to make it, and his family have had these four since 1870, and what they do down there is mushrooms. It is all in rows. It smells like the inside of a boot. He goes along in his slippers with a small lamp and he keeps it low, because they are shy. He never says anything out loud. If you look at one, it stops. But if you turn round and you hum, and you do something with your keys, and you turn back, well, there it is, and it has got a hat on. He has seen it do it once in forty years, out of the corner of his eye. Pop, it went. There are people up there in the cafes, eating omelettes and looking at the sky. He has turned round again. He is humming. Behind him the big one has just got a bit bigger.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: afdc4faae220c5ac5037b656cbabd667, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1fbea537dd97147f88301f74df96a825, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9f3c06a948481b4158a1167c596ea6b8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d8d60da5e41feb64a901a6d84f705953, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 115540200
+    RestlessExitVolume: 115537000
+    FrenzyEnterVolume: 115600600
+    FrenzyExitVolume: 115591000

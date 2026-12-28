@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Dropped a Stitch Where the Pub Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Dropped a Stitch Where the Pub Was
+  Description: The core is the green wool. She is doing the valley. She has done the hills, and she has done the river, and it all comes down off the loom and lies on the floor, and people move into it. You can see where she was tired. There is a field that is meant to be square. The sheep are only a kind of knot. She does not look at the pattern now, she has done so many, and she talks while she does it, and that was how it happened. She dropped a stitch at about ten to eleven last night. The pub was there, and then there was a hole with a bit of wool round it. They have put a rope up. Eleven men are standing at the edge and looking down with their hats off. She says it is no trouble. She can pick it up from the other side, and it will be a little bit nearer to the church.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: c9712bf9390067d2f9e29ce52e0817b0, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: df06d41c11ff414f8030cba6b307aaee, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4e42c70cbd3652919e6093e80444d73a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15200
+    RestlessExit: 15000
+    FrenzyEnter: 28600
+    FrenzyExit: 28000
+    RestlessEnterVolume: 98892200
+    RestlessExitVolume: 98889000
+    FrenzyEnterVolume: 98944600
+    FrenzyExitVolume: 98935000

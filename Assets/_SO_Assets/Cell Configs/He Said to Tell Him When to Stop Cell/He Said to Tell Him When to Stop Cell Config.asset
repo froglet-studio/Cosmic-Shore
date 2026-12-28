@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said to Tell Him When to Stop Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said to Tell Him When to Stop
+  Description: The little ones had been down to the end of the pond and they came back shouting. And they said, dad, we have seen a monster. And it was as big as a hill, and it had horns, and its tail had a brush on it, and it had got two bits to each foot. And he said, that is only an ox. That is not so big. I could be that big. And he took a breath. And he went up a bit. And he said, was he as big as this. And they said, oh, much bigger. So he took another one, and all of his spots got further apart. And he said, now. And they said, dad, it is not even near. And there was an old frog on a lily, and he said, I should leave it there if I were you. And he took another one. And he was so tight that you could see the sun through him. And his feet had come up off the mud. And his arms would not go down. And his eyes had gone a long way away from each other. And he said, and he could only say it very small, how about that. And they looked at the ox. It was over by the gate, and it was having some grass. And they looked at him. And the littlest one said, if you did that until you went bang, you would still not be as big as his nose. And everybody went very quiet. And he looked at them. And there was a bit of room left, just behind the ears. And the ox lifted its head up. And it had a look round, because it had thought that it heard something.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f60d2a13bb8ffc6c0425712bfdbcacb1, type: 3}
+  Sky: {fileID: 2100000, guid: e756ed8d6ab5fd4b94c934c28e90781f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 53a8d15db1e7f40dd536ed7dd3e84e83, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bb8452643049d267b605887a0d7608fa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 34457200
+    RestlessExitVolume: 34454000
+    FrenzyEnterVolume: 34503600
+    FrenzyExitVolume: 34494000

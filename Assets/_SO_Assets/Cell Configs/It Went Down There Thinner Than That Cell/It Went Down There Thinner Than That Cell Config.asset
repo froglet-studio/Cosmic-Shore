@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went Down There Thinner Than That Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went Down There Thinner Than That
+  Description: There's a drain in the road, and there's a lid on it with holes in. And there's a raccoon come up through one of the holes. Its head's come up, and its arms have come up. And its tummy hasn't. It's had a very good winter. And there's a lady stopped with her shopping. And she's rung the fire brigade, and they've sent nine. And one's got it by the hands and he's pulled, and it's just got longer. And one's said, butter. And there's one gone down the next drain along, and he's walked up underneath and he's pushed. And it's gone, pop. And it's sat there in the road with its fur all up. And it's looked round at the hole. And it's gone straight back down it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 07fb15012143c5fd987c032b922aea61, type: 3}
+  Sky: {fileID: 2100000, guid: bc5fc59bebd40dd6cc77c0c393031e40, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 320f4ae6e6f6f975f4e881f2268367a8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3f83480d414cb637eebc23c13e3ac42e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 60688200
+    RestlessExitVolume: 60685000
+    FrenzyEnterVolume: 60735600
+    FrenzyExitVolume: 60726000

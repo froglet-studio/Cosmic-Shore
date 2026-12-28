@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Looked Everywhere but Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Looked Everywhere but Up
+  Description: The core is the head of an octopus who has lost her glasses. She has got eight arms, and it still takes all morning. She has been through the boots and the teapots and down the back of the anchor. She has looked in the chest twice, and there was only gold in it. She has had the lodger out of his shell and she has shaken it. She has asked the crab if he has seen them, and he has said that it depends what is meant by seen. The flatfish has tried to help. He has both of his eyes on the top of his head, so he spotted them at once, and he keeps on pointing up, and she has told him that this is no time for games. She will sit down in a minute, to think, and she will put her hand to her forehead.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d784f956f6684f8d0611f41751355f28, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c219e3f125a29b28269a8c137290def1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8a8b8936bd8938488458921bac45d1ce, type: 3}
+  Sky: {fileID: 2100000, guid: 8fc4e2e6a57730145c5892433573c1f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 15178d2e7422b2af1df30156b4e28034, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 75383c2bbc09d154f9acc487be165775, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 39962200
+    RestlessExitVolume: 39959000
+    FrenzyEnterVolume: 40022600
+    FrenzyExitVolume: 40013000

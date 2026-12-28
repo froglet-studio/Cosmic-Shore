@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Told Them That It Was Wet Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Told Them That It Was Wet
+  Description: The core is Una's mammoth. She did it on the Monday, in red, and it is the best one that she has ever done, you would think that it was coming at you. It only wanted leaving until the Thursday. So she got a burnt stick, and she thought of writing, and she wrote, it is wet. And they all came in to look at the writing. And Ogg said, is it. And he put his hand on it. And he went, oh, and he looked at his hand, and he wiped it on the wall. And that was one. And the next one in had a look at that, and he said, is that wet as well. She tried standing in front of it. She tried shouting. She had put her arms out, and somebody reached round. She only turned her back to get a drink of water, and it was her own mother. Her mother said, I was only seeing. And there were four hundred and eleven by the week end, and it did not dry until the Sunday. And it is a good while later now, and there is a professor in there, with a lamp on his hat. He has done a book about it. He says that it is a prayer. He says that it is people a very long way off, holding up a hand, and saying, we were here. He was ever so moved. He was all on his own, and it had been a damp sort of a week, and he had a look over his shoulder. And there is one at the bottom, on the left, with a wrist watch on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12827fc1fc9c9975b50c4b5eb9c02096, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c3ab9eaca3625b299131de58a9d89408, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: df2a76815a8e1eb2ac5773e2134982c6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7c4e79d439510e856a2283250e200e59, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 186598200
+    RestlessExitVolume: 186595000
+    FrenzyEnterVolume: 186653600
+    FrenzyExitVolume: 186644000

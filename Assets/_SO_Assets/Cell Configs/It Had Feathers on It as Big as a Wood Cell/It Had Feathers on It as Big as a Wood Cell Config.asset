@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Feathers on It as Big as a Wood Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Feathers on It as Big as a Wood
+  Description: It was the morning of the wedding, and everybody was in the chapel, and he was late. And his father sent somebody to get him, and the man came running back, and he could not speak, and he pointed. And they all went out into the yard. And there was a helmet. It was a hundred times too big for anybody. And it had come down on top of him. And nobody had seen it come. And it had got black feathers on it, and they were waving about, and there was no wind. And a boy from the village said, that is like the one on the statue in the church. And they went and looked, and the statue had not got its hat on. And the father was so cross that he shut the boy up under it. And after that there was a foot on the big stairs, in armour, and it was only the one foot. And there was a hand on the banister. And it took a hundred men to carry the sword. And somebody walked out of a picture and shook his head and shut the door. And he should have thought about it, because it was not his castle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dc80b20fbd4f09adf84d2d27172dc6c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 65be894ebbbdbb2879a2ddb6417931c1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f89162929a0da29cde3f42f6cde356c3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2cd3ab6dba6d00c24c2c2c86c5cc0ec7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 114442200
+    RestlessExitVolume: 114439000
+    FrenzyEnterVolume: 114488600
+    FrenzyExitVolume: 114479000

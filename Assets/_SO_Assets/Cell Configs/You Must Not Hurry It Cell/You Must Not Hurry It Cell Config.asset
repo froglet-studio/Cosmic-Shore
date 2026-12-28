@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Must Not Hurry It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Must Not Hurry It
+  Description: You start off with just a bit of string. And you put it in, and you take it out, and it looks like a bit of string. And you hang it up, and you do the next one, and by the time that you have done them all the first one is cold. So then you put it in again. It is only a tiny bit each time. It is like when you grow. And they hang in rows, all in twos over a stick, by the string, like socks, and they get rounder at the bottom than they are at the top, so you have to cut that off. If you leave it in too long then it all comes off again and you are back to the string. My gran says that is what happens if you hurry. There were bees in it, at the start.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1dcdeedc08e5c20d4e2b17663dd3669f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f1c66cf4c02331073e524f9b54f2878, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fc19ab05ae9fd740c4c3c81e8b8c2c7e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ee342bc327432bc21d573987eaab048f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 64225200
+    RestlessExitVolume: 64222000
+    FrenzyEnterVolume: 64272600
+    FrenzyExitVolume: 64263000

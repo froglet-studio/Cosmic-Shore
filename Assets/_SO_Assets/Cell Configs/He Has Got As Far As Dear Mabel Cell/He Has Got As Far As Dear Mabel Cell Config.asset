@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got As Far As Dear Mabel Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got As Far As Dear Mabel
+  Description: The core is Lionel, and he has ink on his chin. He has got ten arms, and there is a pen in eight of them. It ought to be quick. It is not quick. They have all got their own ideas. One of them does very good capitals, and one of them only does kisses, and there is one at the back that has been doing a drawing of a horse. And he is writing to Mabel. She does the lamp on the lighthouse. He has seen her sleeve. He has done three hundred, and they are up on the shelves, and every one of them has gone wrong in the same place. It says Dear Mabel, and it says how he is, and what the sea has been like. And he gets to the last bit, and he thinks about what it says, and he comes over all hot. And you know what they do when they have had a fright. It goes everywhere. You cannot see the table. So he has never got one to the post. And on Thursday he had a sit down, and he was very tired, and he just put them all in the bag, the whole three hundred. And she has read them. She held them up in front of the big light, one after another, and there was a great blot on every one, right at the end. She did not have to be told. He had a letter back this morning. It is quite a short one. It has got a blot on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f59fb3fcdf1b33156555ebccf8022fd0, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dce80560ce77445093b3f202c3d4fd8a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1bb0997ee7aa3c9956569a7e05ea4df4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 25800
+    FrenzyExit: 25200
+    RestlessEnterVolume: 200771200
+    RestlessExitVolume: 200768000
+    FrenzyEnterVolume: 200831600
+    FrenzyExitVolume: 200822000

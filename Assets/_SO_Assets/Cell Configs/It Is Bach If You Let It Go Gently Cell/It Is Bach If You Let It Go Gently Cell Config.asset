@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Bach If You Let It Go Gently Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Bach If You Let It Go Gently
+  Description: Four hundred and thirteen wooden steps down a hillside, each one cut to a different length so that it is a different note, and one wooden ball that is let go at the top and plays the whole tune by falling off one on to the next. Fly down behind the ball.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 72777b8f2d5bb9efee621a20df7c7c15, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 032b9b5f4af26cb5decb53a782d58a4f, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5cadea42168608e3f6e58d3845ed04d3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f4e7dbf932f54b97f0fd6c04ba94833f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13300
+    RestlessExit: 13100
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 50996200
+    RestlessExitVolume: 50993000
+    FrenzyEnterVolume: 51043600
+    FrenzyExitVolume: 51034000

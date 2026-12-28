@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Number Three Is Late Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: Number Three Is Late Again
+  Description: The core is number three. It is a perfectly good saucepan. It is his sister's. There are eighty drips in this cave and they have been going since the ice, and nobody has ever done anything with them. He came in out of the rain, at Easter, and he stood there, and he thought, that is nearly a tune. It was nearly the one about the bicycle. So he went home and got a pan and put it under. And then he got some more. The small ones go plink. The jam pan goes dong. He has moved a few, and he has put a sock in the frying pan, and he stands on a box with a small stick and a flask, and he brings them in. And it goes plink, plink, and then there is a gap where everybody waits. He has been down and looked up at it. You can see it there. It is just hanging on. He has asked it nicely. Everybody is in their seats tonight, and he has got his good jacket on, and it goes plink, plink. He has shut his eyes. And then from the back, his sister goes plonk.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 35185a1c2725eefc10647e53f7efcac3, type: 3}
+  Sky: {fileID: 2100000, guid: 33e5dfff4094fd51ff6a6a22ac36fd6b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bbede0844d464244ea68be6cc0bb2846, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 061bd5c01e316ddb188c2979c02b73be, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 133969200
+    RestlessExitVolume: 133966000
+    FrenzyEnterVolume: 134029600
+    FrenzyExitVolume: 134020000

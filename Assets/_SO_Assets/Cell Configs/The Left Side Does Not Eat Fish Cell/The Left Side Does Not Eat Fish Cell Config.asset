@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Left Side Does Not Eat Fish Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Left Side Does Not Eat Fish
+  Description: The core is Philippa. You are quite all right, she has got her dark glasses on. She has thirty-one snakes, and it is lovely thick hair, and she has never had to do a thing with it. But it does want feeding. It is every night at a quarter past six, and it is little bowls. The front ones will have anything. The left side does not eat fish. There are two behind the ear who are not speaking, and they have got to be done at the same moment, and there is a small one on the top who will only have it if it has been an aeroplane. So she has got a cook. Mr Tapper is the ninth. The other eight are in the hall, they looked up, and they have come out very well, she hangs the coats on them. Mr Tapper has got a bucket on his head. He does it all by counting. He knows that it is eleven steps to the stove, and four to the left, and then you hold it up, and you wait until it goes light. He has not dropped one yet. And there is one at the back who has never said a word. It has not come forward, and it has not been any trouble, and she has been leaving it a bowl of soup since the spring. And Mr Tapper has just had a feel of it, very gently, to see if it was poorly. It is a ribbon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: db9740c93e37f57d1513037c174ce261, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b09c5c89c88b2b47f9753d72563da4bf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9e50204da339bef7a28c50f0e4aa35d2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13000
+    RestlessExit: 12800
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 212908200
+    RestlessExitVolume: 212905000
+    FrenzyEnterVolume: 212972600
+    FrenzyExitVolume: 212963000

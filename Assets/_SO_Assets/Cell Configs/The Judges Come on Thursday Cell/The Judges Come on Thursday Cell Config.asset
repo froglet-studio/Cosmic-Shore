@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Judges Come on Thursday Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Judges Come on Thursday
+  Description: Every window in the village has got a box, and every box is full of red flowers, all the way up to the roof. On Thursday three people are coming up from the valley with a book to say which house is best. Nobody is speaking to anybody. Last night somebody went round with a pair of scissors, but only to number eleven.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5199388c9c42211f9132f74da73be269, type: 3}
+  Sky: {fileID: 2100000, guid: bc129d8eb6fa8c46fa4836160f8c7d31, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2b79b11b509dab442906a4941ebc41d4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5417863fb2f087f018572542bf674e0d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13700
+    RestlessExit: 13500
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 60583200
+    RestlessExitVolume: 60580000
+    FrenzyEnterVolume: 60630600
+    FrenzyExitVolume: 60621000

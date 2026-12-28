@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Meant to Be a Short Stop Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Meant to Be a Short Stop
+  Description: The steepest street in town, a minute after the back of a lorry came open at the top of it. Oranges are going down it in one great wave, over the steps and past the shops, and everybody at the bottom is holding out whatever they have got.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8a9fad130a0ee04aadf3b103f49b63cd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0e8ddd8cb9ae3678583796c0b62ee8e4, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4944edc37318054094b343109ecef5cd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d52f2f0aeba1ab3d29056582ccc10d47, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 88857200
+    RestlessExitVolume: 88854000
+    FrenzyEnterVolume: 88904600
+    FrenzyExitVolume: 88895000

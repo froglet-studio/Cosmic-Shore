@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Two Flat Ones Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Two Flat Ones
+  Description: They are both flat. You can look at them all you like. And they are nearly the same, but they are not, that one was took from a bit further over. And you put them in the holder, and you put your nose in, and one eye gets that one and the other eye gets the other one, and they have a talk about it. And then it goes in. It goes right in, you could put your arm in it. There is a man on a bridge and he is in front of the bridge. The Queen had a go on it at the Exhibition, and then everybody wanted one, there were a quarter of a million of them in three months. If you shut one eye he goes flat again. Nobody has touched him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8b593c8318fc9b2df0d73abbcc14b4c8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 667111a1d24ba07ac133b60684ba2f56, type: 3}
+  Sky: {fileID: 2100000, guid: c2e1362e8a1c77ac5b539fd0c6242819, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 137fec2b35ba53101c9493f34f02ed4f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7413031c247cea73f8e5610b7853323e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 7200
+    FrenzyExit: 6600
+    RestlessEnterVolume: 45299200
+    RestlessExitVolume: 45296000
+    FrenzyEnterVolume: 45346600
+    FrenzyExitVolume: 45337000

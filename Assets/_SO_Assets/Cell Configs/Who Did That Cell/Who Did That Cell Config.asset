@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Who Did That Cell Config
+  m_EditorClassIdentifier:
+  CellName: Who Did That
+  Description: The core is Professor Tawny, who has been hit on the hat by an ink pellet. The Professor turned round, and it was very quiet, and the Professor said, who did that. And the whole class said who. That was at nine o'clock. It is now a quarter past two. Nobody is being rude. It is the only thing that any of them can say, and it is the only thing that the Professor can say, and it is what is written on the blackboard as well. They have done very well so far. They have got all the way through the lesson with it. But owls can do one other thing, which is to turn their heads right round to the back, and just now, one after another, without getting up, they all did. They are looking at the desk by the door. There is a new pupil sitting there, who has got ink on both hands, and who is not an owl. It is you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 789fa8ede9a3247bd78f479bb33ebde0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d7105c092b0a9de17048d115da2a4170, type: 3}
+  Sky: {fileID: 2100000, guid: 20d8f5cb0706728aafac4bbe1a34e44d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f7bbef0943229e459604508b936cb543, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e5bc2f9ce20231350f9249f1bd141087, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 18400
+    FrenzyExit: 17800
+    RestlessEnterVolume: 102921200
+    RestlessExitVolume: 102918000
+    FrenzyEnterVolume: 102980600
+    FrenzyExitVolume: 102971000

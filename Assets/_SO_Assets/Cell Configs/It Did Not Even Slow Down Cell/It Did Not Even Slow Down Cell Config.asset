@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Did Not Even Slow Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Did Not Even Slow Down
+  Description: There is no time to stop, so it doesn't. They hang the bag on a post by the line, and the train puts out an arm, and it has gone. There is a net on the side for that. Inside there are forty people standing up at a very long wall of little holes, sorting letters, with the train going round a bend. They know where everywhere is. One of them has a postcard with no stamp, and has read it to the others. Go along inside the train between the sorters, out through the door with the net, and catch the next one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 133581963cc655fe74eb07b5c62d80b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e156e3691224213c729889e78392ce22, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a5184df7a2847f401a0c3d1ba5d0860, type: 3}
+  Sky: {fileID: 2100000, guid: d701537f2d115382e4ef4077fb29f1e6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dab566bc55e27be85c2239702c82e939, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1f3735659ffecb3a78fc8ad95878651a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 70359200
+    RestlessExitVolume: 70356000
+    FrenzyEnterVolume: 70405600
+    FrenzyExitVolume: 70396000

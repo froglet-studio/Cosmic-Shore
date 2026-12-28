@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Not Know Why They All Ran Away Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Not Know Why They All Ran Away
+  Description: They were doing a play, and they were not very good at it, and they were practising in the wood because it was a secret. And one of them wanted to do all of the parts. He wanted to be the lion as well. And he went behind a bush, and somebody was in there, who does tricks, and when he came out again he had got a donkey's head. And everybody screamed and they ran away. And he said, what are they doing that for. And he did not know. He walked up and down and he sang, so that they would know he was not scared. And there was a queen, and she was a fairy and she was asleep in some flowers, and somebody had put some juice on her eyes. And she woke up and he was the first thing, and she thought that he was the best thing that she had ever seen. And she put roses round his ears. And he had got fairies to scratch him, and they were called Mustardseed and Cobweb. And he said, what I would really like is some hay. And in the morning he had got his own head back and he thought it was a dream. And he said, it has not got a bottom.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d78b68567262c4a611ad650dffd74770, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e3097fc8fc6ed4a06c838dc6a7db0e37, type: 3}
+  Sky: {fileID: 2100000, guid: c67f2274f48f29484ea048b6260f4404, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5ff81664883987199f70da92cfd3cc56, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 53771fce423c6d6e9ed269abb0e7518e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 46087200
+    RestlessExitVolume: 46084000
+    FrenzyEnterVolume: 46133600
+    FrenzyExitVolume: 46124000

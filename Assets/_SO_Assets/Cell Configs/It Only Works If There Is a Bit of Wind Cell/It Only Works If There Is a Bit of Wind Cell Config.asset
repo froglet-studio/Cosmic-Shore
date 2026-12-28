@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Works If There Is a Bit of Wind Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Works If There Is a Bit of Wind
+  Description: Everybody has got a wooden fork, and they are all standing on a round stone floor on a hill, waiting for the wind. The two white oxen have been round on the corn all day, pulling a board with somebody's children sitting on it to make it heavier. Then you throw it all up in the air. What is heavy comes down again, and that is bread. What is light goes over the wall and all down the hill, and that is your neighbour's hair.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9af717f84c84dddcbe82bddee6d43682, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 715c37dda904dcd7d49c728596489181, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 11cdbba4e66d2183af12380ec2a15304, type: 3}
+  Sky: {fileID: 2100000, guid: 5060bcdfe064df59dd0bcaf1a60653c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 331f2f8339e10bfaf61cabff5b3b2d42, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a39f2b22cbc181ca544c14d2d0a98e0e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 59764200
+    RestlessExitVolume: 59761000
+    FrenzyEnterVolume: 59810600
+    FrenzyExitVolume: 59801000

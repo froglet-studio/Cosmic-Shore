@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Got a Hundred Thousand Votes Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Got a Hundred Thousand Votes
+  Description: It's Brazil, it's 1959, and it's the council elections. And there's five hundred and forty people standing, and nobody can stand any of them. The drains are open. There's no meat. And there's a rhino at the zoo. She's only on loan, she's from the other zoo. And there's some students and they've got a printing press and somebody's said, better a rhinoceros than a donkey. So they've done two hundred thousand bits of paper with her name on. Cacareco. And it's the day. And they're opening the boxes, and it's her, and it's her, and it's her again. And there's a man writing it down and he's stopped writing. She's got a hundred thousand. She's got more than the whole of the next party put together. Well, they said it didn't count. They'd sent her back two days before, to be on the safe side, in a lorry. And one of the ones that lost, he said he'd never been so insulted. And she was having a bit of a lie down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: abf01595f93896d724196f298d5e94f9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 74dc97abc9b64d29f313f3779ec16a8c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 48613200
+    RestlessExitVolume: 48610000
+    FrenzyEnterVolume: 48663600
+    FrenzyExitVolume: 48654000

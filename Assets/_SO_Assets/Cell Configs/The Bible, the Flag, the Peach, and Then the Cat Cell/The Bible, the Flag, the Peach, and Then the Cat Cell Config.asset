@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Bible, the Flag, the Peach, and Then the Cat Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Bible, the Flag, the Peach, and Then the Cat
+  Description: There were pipes under the street, eight inches across, with air in them, and you put the letters in a tin with felt round it, and it went off at thirty miles an hour, and came out at the other post office with a bang. It was the first day. A hundred men in good hats had been asked to come. So what do you send first? They sent a Bible, wrapped up in a flag, and everybody clapped. Then they sent an artificial peach, because one of the men was called that in the newspapers. And then somebody looked round the room, and there was the post office cat. Nobody had asked the cat. It went from one end to the other, and round several corners, and it came out, and they opened the lid. It sat there. It was a black one, and it looked at all of them, one after another, for quite a long time. A man wrote afterwards that it seemed to be dazed for a minute or two, but then it started to run, and they caught it, and put it in a basket that had been got ready. So somebody had known. The core is the cat, in the tin, with the lid just off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8b593c8318fc9b2df0d73abbcc14b4c8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2f7e259a19ca0efa7ff762770251496c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: f46fc943552d42b60f42404769c25c80, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 502579a4be8a1fd5dda10553181c180b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ef4519501b30d5b030ea6061be8e0440, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12300
+    RestlessExit: 12100
+    FrenzyEnter: 25200
+    FrenzyExit: 24600
+    RestlessEnterVolume: 101980200
+    RestlessExitVolume: 101977000
+    FrenzyEnterVolume: 102055600
+    FrenzyExitVolume: 102046000

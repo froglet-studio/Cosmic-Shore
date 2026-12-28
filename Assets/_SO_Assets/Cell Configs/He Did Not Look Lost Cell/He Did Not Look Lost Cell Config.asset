@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Not Look Lost Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Not Look Lost
+  Description: There's a film of some penguins and they're all going to the sea. That's what you do, you go and get your fish. And there's one that's stopped. And he's looked at the sea, and he's looked at where they've come from. And he's turned round, and he's gone off by himself towards the mountains. There's nothing there. It's seventy kilometres of nothing, and then it's mountains. And the feller with the camera's said, can't somebody go and get him, and they've said no, you mustn't. If you fetched him back he'd only set off again. And he's got his arms out a bit. He's going along at a fair lick. And everybody's got a view about it, why he's done it. My sister said he was depressed. I said, he might just want to see a mountain. Nobody's asked him. He's still going, on the film. He gets very small.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 87b0d3c74dfae96873c630532087deb5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 86d51045b557c5512d3795c11890e732, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 26120200
+    RestlessExitVolume: 26117000
+    FrenzyEnterVolume: 26171600
+    FrenzyExitVolume: 26162000

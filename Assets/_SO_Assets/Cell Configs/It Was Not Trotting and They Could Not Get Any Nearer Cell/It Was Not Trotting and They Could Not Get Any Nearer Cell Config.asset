@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Not Trotting and They Could Not Get Any Nearer Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Not Trotting and They Could Not Get Any Nearer
+  Description: There was a little hill, and if you sat on it, then either somebody hit you or you saw something wonderful. So he went and sat on it. And there was a lady going past, on a big white horse, and she had got a gold dress on. And it was only walking. And he said, go and ask who she is. And somebody ran down, and she had gone by. So he ran after her. And the more he ran the further off she was, and she was still only walking. And they went and got the fastest horse that there was. And he went as fast as it could go, and she was the same, she was just up there in front. And they did it all again the next day. And the day after that he went himself. And he went so fast that he thought the horse was going to drop. And she was not hurrying at all. And he was all out of breath, and he shouted. He said, please will you stop. And she did. And she said, of course I will, and it would have been a lot better for the horse if you had asked me that before. And she put her veil back. And she had come to see him. And she had three birds, and when they sang it did not matter how long you had been there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 02c6e521461acd15da2247839ae0587f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7f0b69ebe06e76b9fe54d683eb997dd8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bd4bea0ffe9bfc0110cfe0b6b71dd06c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f2402f888b38d60c79d839f436c0ce8f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 36149200
+    RestlessExitVolume: 36146000
+    FrenzyEnterVolume: 36195600
+    FrenzyExitVolume: 36186000

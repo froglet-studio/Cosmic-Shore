@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Whoever Had My Yoghurt Cell Config
+  m_EditorClassIdentifier:
+  CellName: Whoever Had My Yoghurt
+  Description: The core is the yoghurt. It had a name on it. On Monday there was one small note, and it said please. By Tuesday somebody had written on the bottom of it, and somebody else had put right the spelling. There are three hundred and six now, and they go all the way round, and some of them are only an arrow to another one. A judge sits on top of the fridge with a tea towel on his head. They have heard from the man in accounts, who only ever has soup. They have heard from a lady who saw a spoon. It was strawberry. Everybody has said that it was not them, and they have said it slowly, and looked at Graham. Graham is new. Nobody has asked her if she could have had it herself. She has just remembered Sunday, and the bus, and a very nice yoghurt. She gets out a pen. She writes, let us say no more about it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f05188e25c1879c0e23ac0ef2df1e4d0, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2dcdbbf1e297f25f04f77829ce1d3616, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ceb3c49d350d5ff7a31ecf37c95483e8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 118123200
+    RestlessExitVolume: 118120000
+    FrenzyEnterVolume: 118178600
+    FrenzyExitVolume: 118169000

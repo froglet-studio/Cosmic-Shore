@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Not Her Real Mum That He Meant Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Not Her Real Mum That He Meant
+  Description: It had rained for nine days and it had all gone under, and there were dolphins in the trees. And there was one little boat, more like a box, and it bumped on the top of a mountain. And it was only the two of them. An old man and an old lady. And everybody else had gone. And it was so quiet. And they were too old to make any more people. So they went to a temple, and it was all over seaweed, and the fire was out. And it said, go outside, and cover your heads up, and throw your mum's bones over your shoulder. And she started to cry. And she said, I will not do that to my mum. And he thought about it. And he said, I think that it means the ground. And the bones are only stones. And they felt a bit silly, and they said, well, it can not hurt. So they picked some up and they threw them behind them, and they walked along, and they did not look. And the stones went soft. And then they went a bit like somebody that you have not finished. And the wet bits went to skin, and the hard bits went to bones, and the veins stayed veins. And all of his ones were men and all of hers were ladies. And that is why people are so stubborn.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1be655522b35b4e425c99ecbb4bf0d72, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 858c0df8fbbe73339515b095cea1dd81, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e0801dd79fcdd57abdc2b04555b15459, type: 3}
+  Sky: {fileID: 2100000, guid: bfaca3c73cb0ea912a0432d7dd717bd8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f60e0c8616cd4f090f3e8de62e3f5b95, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1890a15f689833509813386b41f43bc6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 40410200
+    RestlessExitVolume: 40407000
+    FrenzyEnterVolume: 40456600
+    FrenzyExitVolume: 40447000

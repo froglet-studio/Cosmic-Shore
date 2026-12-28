@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Would Like Hers Back, Please Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Would Like Hers Back, Please
+  Description: The core is the big one. It was handed in on a bus in 1968, and nobody has ever come for it, and it is not surprising. Most of them are quite small. They go in a jar with a label, and they bang on the lid until about Thursday, and then they sulk. You would know them. There is one from a car park, and there are two from the same wedding. The hot ones are on the top shelf, and there is a whole wall that was lost over a board game. Now there is a lady at the desk. She is very small, and she has a nice hat on, and she has been ever so polite. She has filled in the form. She has described it. The sergeant has gone to have a look at the door of the big one, and he has come back, and he has asked her if she would like to sit down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 133581963cc655fe74eb07b5c62d80b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f10e6ac1c7e7461fd88411225e111c94, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 71bae89e1d1e520fa9d1a39aca05d01a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2199e3cd749bef7ff2f2b41b8c30478f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14100
+    RestlessExit: 13900
+    FrenzyEnter: 23600
+    FrenzyExit: 23000
+    RestlessEnterVolume: 107768200
+    RestlessExitVolume: 107765000
+    FrenzyEnterVolume: 107825600
+    FrenzyExitVolume: 107816000

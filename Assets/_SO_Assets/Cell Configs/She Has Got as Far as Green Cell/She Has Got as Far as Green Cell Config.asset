@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Got as Far as Green Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Got as Far as Green
+  Description: The core is a fish. It is white, and it has not got any eyes, and nor had its mother. There has been nothing to look at down there for a million years, so they gave them up. The lady comes down on Tuesdays with a lamp, which is for her, and a bag of colours. She thinks that somebody ought to tell them. She did red with a hot water bottle. She did yellow with a lemon. She did blue with a flannel, and they came right in to the edge for blue, all of them, they put their chins on the stone. Now it is green. She has been at it since the spring. She has tried mint, and moss, and a cucumber, and a bit of a song. It is sort of like when you have been let out early, she says. And not one of them moved. And then the smallest one went all the way round the pool as fast as it could go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c2376d16e762980cef53ea04e0d5c77, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4468cc1e2bd1a92220868f1e1c6cb414, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: df30401cf94049e6a8ca50e8a0959927, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 88003200
+    RestlessExitVolume: 88000000
+    FrenzyEnterVolume: 88057600
+    FrenzyExitVolume: 88048000

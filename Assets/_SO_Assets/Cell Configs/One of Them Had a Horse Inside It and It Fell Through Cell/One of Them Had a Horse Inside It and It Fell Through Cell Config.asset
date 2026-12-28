@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Had a Horse Inside It and It Fell Through Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Had a Horse Inside It and It Fell Through
+  Description: There was going to be a railway, and they did not know what to have on it. And one lot said horses. And one lot said a long rope. So they had a race, and it was a mile and a half, and you had to go up and down it twenty times. And ten thousand people came, and there was a band, and there was a grandstand for the ladies. And there were five of them. And one of them was a horse. It was in a box and it was walking on a belt, and it was going quite well, and then it put its foot through the floor. And one of them had fallen off a cart on the way there. And one of them drank too much coal. And one of them was very pretty, and it was blue, and it was the one that everybody wanted, and it went whoosh, and then there was a bang underneath. So it had a mend, and it went whoosh, and then there was another bang. And there was a yellow one. And it had a white chimney, and it was the tallest thing on it, and it had got twenty five pipes in its tummy where the others had only got one. And it just went along. And it went up and it went down. And it did all twenty. And then he took the wagons off, and he went past everybody at thirty miles an hour, for a treat. And a lady fainted.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 054e97cbf5d677d31bd395f93b3ae639, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e156e3691224213c729889e78392ce22, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0e91417e571ea6ab197c2ae641a1809, type: 3}
+  Sky: {fileID: 2100000, guid: d701537f2d115382e4ef4077fb29f1e6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7e164629c04cd1d8404908682123baf3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 753966fc1e33ecb87a9080417e551f32, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 60655200
+    RestlessExitVolume: 60652000
+    FrenzyEnterVolume: 60702600
+    FrenzyExitVolume: 60693000

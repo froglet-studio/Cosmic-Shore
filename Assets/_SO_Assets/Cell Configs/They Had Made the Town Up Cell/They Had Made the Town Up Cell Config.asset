@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Made the Town Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Made the Town Up
+  Description: Two men drew a road map. It takes a very long time to draw a road map, and it takes no time at all to copy one. So they mixed up the letters of their own names until they had something that sounded like a town, and they put it on the map, at a place where two dirt roads crossed and there was nothing at all, only some trees and a cow. If it was ever on anybody else's map, they would know. A few years went by. Then it was on somebody else's map. They were delighted. They went straight round there with a lawyer. But the other company said that they had not copied it. They said that they had looked, and that there was a shop there, with the name of the town over the door. And there was. The man who built the shop had wanted to know what the place was called, so he had looked it up on a map. For a time it had a shop and two houses, and a petrol pump. The shop has shut now, and people still drive out to have their picture taken beside the sign. The core is the map, with a pin in it. The cow has lived there all along, and nobody asked her.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c1d62647309a68f5a3c352db4a68a12, type: 3}
+  Sky: {fileID: 2100000, guid: d6ef21582bb6468e8cfe3b25748bc0b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7b8acdc4d23c74ff1fcba40dcfb52fd7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 50db8be2c71e1d9d7c1191c0028c9941, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 25000
+    FrenzyExit: 24400
+    RestlessEnterVolume: 67384200
+    RestlessExitVolume: 67381000
+    FrenzyEnterVolume: 67450600
+    FrenzyExitVolume: 67441000

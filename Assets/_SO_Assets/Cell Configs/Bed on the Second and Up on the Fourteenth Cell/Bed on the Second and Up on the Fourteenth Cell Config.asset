@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Bed on the Second and Up on the Fourteenth Cell Config
+  m_EditorClassIdentifier:
+  CellName: Bed on the Second and Up on the Fourteenth
+  Description: The calendar was wrong. It had been wrong for hundreds of years, by about eleven minutes a year, which does not sound like a lot. Everybody else in Europe had put it right already, and did not like to say so. So there was a law. After Wednesday the second of September it would be Thursday the fourteenth, and there would not be anything in between. People got into bed as usual. Nobody was eleven days older. But if you had a birthday on the ninth then you did not have one, and if you paid your rent by the month then you had been done. The bankers said that they would not pay their tax eleven days early for anybody, and they still pay it on the sixth of April. The cows wanted milking at the same time. There was a thorn bush that came out at Christmas, and a crowd went to see which Christmas it was going to go by, and it kept to the old one. A man called William Willett had bet that he could dance for twelve days and nights, and he started on the evening of the second, and in the morning he went and got his money. The core is the month. You can see where the bit is missing. Nobody has ever found it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 019803b1f6a9b8bd1822db4b81f5a7ab, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e9c5d15220c5482e07d8d3944852bf5, type: 3}
+  Sky: {fileID: 2100000, guid: 92223f8330b6faecb2fff63d1dab6d31, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b67bd2189f095621e8a16a49a7563efa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b2ae341c4aaa6e427c209a955c20a248, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 139076200
+    RestlessExitVolume: 139073000
+    FrenzyEnterVolume: 139131600
+    FrenzyExitVolume: 139122000

@@ -232,7 +232,7 @@ SHOTS = {
     "above": {"pos": P(260, 880, 560).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(420, -640, 760).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Nest", "membrane": "Webs", "cytoplasm": ("Sprig", "clumps"), "sky": "Gauze"}
+PARTS = {"nucleus": "Birdbath", "membrane": "Marshdawn", "cytoplasm": ("Saltlake", "clumps"), "sky": "Herons"}
 FLORA = [
     {"species": "Reed", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.5},
     {"species": "Iris", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.5},

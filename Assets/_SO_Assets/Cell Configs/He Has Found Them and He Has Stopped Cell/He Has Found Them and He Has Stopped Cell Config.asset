@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Found Them and He Has Stopped Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Found Them and He Has Stopped
+  Description: There's a lady wants to know how many bumblebees there are. You can't count them, they go in a hole. You can sit in a field all day with a sandwich and find one. So she's borrowed a dog. He's from a rescue, he'd been sent back twice for being too much. He's got two ears and he's got a nose, and the rest of him's just to carry it. And she gives him a bit of old nest in a pot to have a sniff at, and he goes. He goes up and down like somebody doing a lawn, he's got his whole back end going. And then he stops. You've never seen him stop. He's put his chin right down and he's gone flat, and he's looking at her out of the tops of his eyes. And there's nothing there, it's a bit of moss. And there's a hum. So she gets down in the wet with him and they both have a listen. She writes it on her hand. A hundred and fourteen. And he gets his tennis ball. It's all he ever wanted out of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 88bacc05a36fa8301092f068c061cd13, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: bc129d8eb6fa8c46fa4836160f8c7d31, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ba136d900d63d5d1603ffc5035193676, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 186eabb5da670963162b6975b7121666, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 39051200
+    RestlessExitVolume: 39048000
+    FrenzyEnterVolume: 39099600
+    FrenzyExitVolume: 39090000

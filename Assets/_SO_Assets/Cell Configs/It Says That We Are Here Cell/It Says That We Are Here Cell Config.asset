@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Says That We Are Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Says That We Are Here
+  Description: The core is the sign. They got it off a man who had one over. Mr Bagnold dug the railway, he is a mole, he did it with his own two hands, and it has a hundred and thirty stations and it goes all the way round the hill. And he said that a station has got to have a sign. Moles do not see very well. They had one read to them, and it was HERE, and he said, that is exactly what you want to know. So they did a hundred and thirty of them. And it has been a great success. Nobody on that line has ever been lost. You get on, and it goes along for a bit, and you put your head out and you ask, and somebody says it is Here, and that is where you get off. They say it is a wonder how it always knows. And then there was a rabbit came down with a suitcase, on a Wednesday, and he said, a single, please, to There. Well, they had never been asked for it. They had a look on the map. Mr Bagnold took his hat off. And they have dug one, it was six weeks, it is right out at the end of the line, by the sea, and there is a sign up, THERE, it cost a bit extra for the T. The rabbit was the first one on. And when he got to it he had a look round, and he put his case down, and he said, oh, it is lovely here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e156e3691224213c729889e78392ce22, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd6cccf7ac0b1e7baaaac21a2dd464e6, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 35e5d5262f107a1c2bf130d1301a0de1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: faf54ae94a09314a693dfb183b7b8f4a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 175335200
+    RestlessExitVolume: 175332000
+    FrenzyEnterVolume: 175390600
+    FrenzyExitVolume: 175381000

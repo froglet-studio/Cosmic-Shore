@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Go, and Stop, and Go, and Stop Cell Config
+  m_EditorClassIdentifier:
+  CellName: Go, and Stop, and Go, and Stop
+  Description: That wheel goes round all the time. It never stops, it does not know how. And it has got one pin on it. And the other wheel has got slots, it looks like a flower, and it does not do anything at all until the pin comes round and gets in the slot, and then it goes one bit, and the pin gets out, and it stops. It has to wait for the pin to come all the way back. And that is how you get a film. If the pictures went past all smooth then it would only be a smear. It has got to go and stop, and go and stop, twenty-four times, and you only see the stops. In between it is dark. Half the time that you were in the pictures you were sitting in the dark, and you did not notice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f3a0f7c30689694e5c306c68009cffd3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a2fb0156e627fc227908d676e9e8208, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2537fe9a203ec9b4e7e294079d50c5c5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8e9494dafac20682f0d4ec071290ebb7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 19996200
+    RestlessExitVolume: 19993000
+    FrenzyEnterVolume: 20042600
+    FrenzyExitVolume: 20033000

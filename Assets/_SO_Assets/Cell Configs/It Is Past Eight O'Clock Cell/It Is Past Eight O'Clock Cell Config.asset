@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Past Eight O'Clock Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Past Eight O'Clock
+  Description: It is a town, and it is all dark. And there is a boy, and he is in his nightgown, and he has got no shoes on, and he is running. He is going up the stairs of everybody's house, and he is going down. And he is knocking on the windows, and he is shouting through the holes in the locks. And he says, are all the children in bed? And he is a child! He is not in bed. And nobody ever says that to him. And there is one little boy who will not go to sleep. He is as wide awake as anything, and he is on his dad's arm, and he is wriggling. And my mum says it is not a bit like that really, there is no boy. She says he is a feeling. It comes up the road and it gets in your legs. And there is a thing in the middle of your head, and it is as big as a pea, and when it goes dark it says so. It tells all the rest of you. And it does not work if there is a light on, a blue one, so it is no good looking at a tablet, because it thinks it is the morning. And I said, how does it know, it is inside my head? And she said, your eyes tell it. There is a bit in your eye that can not see anything. It only knows if it is day.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 800a255e852a8d86462d538016dea92e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7a073fd30e854a9e61901fc0a87a3f43, type: 3}
+  Sky: {fileID: 2100000, guid: d8957b297207f99032e09804934fc5d4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eb0761585e78ef8d2d3ac47388b381cd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 95f7283d772f8e3d5f6b9ae936364768, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 28379200
+    RestlessExitVolume: 28376000
+    FrenzyEnterVolume: 28426600
+    FrenzyExitVolume: 28417000

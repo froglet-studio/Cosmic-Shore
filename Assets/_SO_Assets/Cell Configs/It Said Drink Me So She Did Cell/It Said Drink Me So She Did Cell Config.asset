@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Said Drink Me So She Did Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Said Drink Me So She Did
+  Description: There was a bottle and it did not say poison. So she drank it, and her head bumped on the ceiling. And she had to lie down, and she had to put one arm out of the window, and she had one foot up the chimney. And she said, now I can not do any more, whatever happens. And they were all in the garden. There was a rabbit who wanted his gloves, and they put a lizard on a ladder and he went down the chimney. And she did a little kick. And they threw stones in, and the stones turned into cakes. And my sister gets that. Not the cakes. She gets it before she has got a headache, she lies on the bed and she says it is doing it again. And her hands go big. She says that the door is a long way off, and it is tiny, and I am tiny. And she looks at her hand and it is just a hand and it is as big as the wardrobe. And mum took her to the doctor, and he was not surprised at all. He said there is a name for it. And the name is the name of the book! He said that it is only the bit of your head that does how big things are, it goes wrong for ten minutes and it comes back. And the man who wrote it had bad heads, he put it in his diary. So nobody is sure. And I read it to her, and I got to the arm, and she said, yes. She said, it is like that. She had thought that she was the only one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: 6614c9c98f6d4d9bf478eea61c124f13, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b228c4f02b2696da64a5bb85ce0e7ed9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7e8304cf993b4e2676b76863cf33ebb9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 69601200
+    RestlessExitVolume: 69598000
+    FrenzyEnterVolume: 69647600
+    FrenzyExitVolume: 69638000

@@ -160,7 +160,7 @@ SHOTS = {
     "under": eye(rd(4.2) * 860 - N * 620, N * -200, 110),
     "above": eye(N * 1090 + _d * 130, [0, 0, 0], 114),
 }
-PARTS = {"nucleus": "Carousel", "membrane": "Netting", "cytoplasm": ("Playroom", "globes"), "sky": "Nursery"}
+PARTS = {"nucleus": "Teacups", "membrane": "Hurdles", "cytoplasm": ("Playroom", "globes"), "sky": "Tallclocks"}
 FLORA = [
     {"species": "Hibiscus", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},
     {"species": "Mistletoe", "element": "Space", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

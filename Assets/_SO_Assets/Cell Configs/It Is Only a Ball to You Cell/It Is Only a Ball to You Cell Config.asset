@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only a Ball to You Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only a Ball to You
+  Description: It came up here in the summer. There was a boy, and there was a noise, and there was a man who said that was the last one. The core is the ball. It is a bit bald and it has gone green down one side. It has stopped the water going down the hole, and so there is a pool. The sparrows come at eleven. There is a deep end. They have got a rule about running and a rule about the starling. Mrs Next Door comes with all of hers, and she counts them in, and she counts them out. There is moss for the ladies to sit on. There is a snail who does the towels. The boy still looks up when he goes by. He thinks about it. Every sparrow in the pool stops, and holds its breath, and watches him, and they do not breathe until he has gone in for his tea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: ea5809cef41413fa6cf9cf2ef54ab8b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fe47e4d53079bf4c161dd26bb8a49753, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d7c139e29226a71f583f26c7af36f268, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 93505200
+    RestlessExitVolume: 93502000
+    FrenzyEnterVolume: 93558600
+    FrenzyExitVolume: 93549000

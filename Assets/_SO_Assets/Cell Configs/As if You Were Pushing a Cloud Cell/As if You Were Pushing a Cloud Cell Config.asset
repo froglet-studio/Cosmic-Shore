@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: As if You Were Pushing a Cloud Cell Config
+  m_EditorClassIdentifier:
+  CellName: As if You Were Pushing a Cloud
+  Description: Three hundred people in a park at six in the morning, all pushing the same thing very slowly, and there is nothing there. They all have one knee bent. They will have finished moving that arm by about twenty past. The teacher is up on the steps, and she is ninety-one. A dog came through the middle and even the dog went slowly. The man in the third row is late, and he is not allowed to hurry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 525becaaf6abfda9660a121ef61c2654, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3868185a2cab9d4732c8acd3ebc3b1a0, type: 3}
+  Sky: {fileID: 2100000, guid: 1283221127d5e87a097a1b318efc8a5f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: be02f30d401267b4a8ab304810374003, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9407f54cead811d919ff36e4123630a2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12900
+    RestlessExit: 12700
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 74318200
+    RestlessExitVolume: 74315000
+    FrenzyEnterVolume: 74364600
+    FrenzyExitVolume: 74355000

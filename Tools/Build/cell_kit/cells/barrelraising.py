@@ -213,7 +213,7 @@ SHOTS = {
     "above": {"pos": P(300, 1060, 300).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(560, -460, 820).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Husk", "membrane": "Woodgrain", "cytoplasm": ("Shaving", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Husk", "membrane": "Woodgrain", "cytoplasm": ("Joinery", "even"), "sky": "Allpoints"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Barley", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

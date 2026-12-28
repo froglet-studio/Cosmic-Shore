@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Only Gone to Get an Apple Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Only Gone to Get an Apple
+  Description: It was nearly empty. You had to get right in. And he got in, and it was dark, and the ship was going up and down, and he sat there with his apple and he nearly went to sleep. And then somebody sat down on the outside of it, bump. And he knew who it was. It was his friend. It was the cook, and he had got one leg, and he had got a parrot, and he had always been so nice to him, and he always said, come and have a chat. And he was saying it to somebody else. He was saying just the same things, in just the same voice, you are smart as paint, you are. And then he said what they were going to do. And he said who they were going to do it to. And he did not breathe. And one of them said, get us an apple out of there, will you. And he heard him get up. And he had not got any legs, it felt like, he could not have run anyway. And another one said, oh, leave the apples, have some rum. And then the moon came in on him. It came right down in the barrel and it was all white. And somebody up at the top shouted out, land. And everybody ran. I was behind the settee once, and I had a biscuit, and they were talking about me.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ed0944832f76ec2dc9fe92ab9dce759, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1dc006e2d7ea6e853880b9a71a9a9230, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c6867af46081d9df0c9ebffd9f52a537, type: 3}
+  Sky: {fileID: 2100000, guid: d572296e6f368d64c20cbe470985b551, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0528f172a5d06988bd631fc96c48b92d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1d7e10889189fecaa9fa80beb35f7483, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 69019200
+    RestlessExitVolume: 69016000
+    FrenzyEnterVolume: 69065600
+    FrenzyExitVolume: 69056000

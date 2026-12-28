@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Pepper Works Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Pepper Works Again
+  Description: It is the pepper works again. The whole street has gone. That is the church, with its hat off, and those are all of the doors. It is going to be very loud in a minute. The man from number nine is over the canal with his tea, and he has not spilled it yet. Bless you, says the bus.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6a2058a8103020b352085a7d87e27c20, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f80dfb720fffd24e70ef53dabd1f1a99, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 74cfe71f460a7e755789ceac381639b6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 78024200
+    RestlessExitVolume: 78021000
+    FrenzyEnterVolume: 78071600
+    FrenzyExitVolume: 78062000

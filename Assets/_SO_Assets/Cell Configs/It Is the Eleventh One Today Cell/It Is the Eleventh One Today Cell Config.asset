@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Eleventh One Today Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Eleventh One Today
+  Description: The buck stops here. There is a line painted. He came down the corridor, past everybody, they all jumped out of the way, and he has stopped, with his feet together. That is the eleventh today. They have run out of hay. There is a lady with a form who says, and who sent you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c54ff9bba71e9c373caabac9c49d40fa, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f2e19ca4cd9f386d65a09de8179481b5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9ce98f7b962577fd4eb8964dfc5b2284, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 75411200
+    RestlessExitVolume: 75408000
+    FrenzyEnterVolume: 75458600
+    FrenzyExitVolume: 75449000

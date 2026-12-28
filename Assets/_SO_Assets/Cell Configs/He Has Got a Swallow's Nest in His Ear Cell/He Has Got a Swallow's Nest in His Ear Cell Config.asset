@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got a Swallow's Nest in His Ear Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got a Swallow's Nest in His Ear
+  Description: Four enormous stone faces on a cliff, having their noses done with small brushes by people on ropes. It is once every ten years. There are weeds in the eyebrows, and something with roots has got into his chin and it will have to be filled. You start at the hair and work down, because it all runs. She has been on the same nostril since Monday. They were going to do them all down to the waist, but the money ran out at the collar.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ccc5b3ae2f6b3bdcf6cd5280825016f9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8863afc7090d6c56ad79dcee11814a85, type: 3}
+  Sky: {fileID: 2100000, guid: 1b4e3787d47ac98b88be811b3a0dbff2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8d172e2c907363591441b421eca46f77, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a6dcdda95972629652bc8eff5301631e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 56892200
+    RestlessExitVolume: 56889000
+    FrenzyEnterVolume: 56938600
+    FrenzyExitVolume: 56929000

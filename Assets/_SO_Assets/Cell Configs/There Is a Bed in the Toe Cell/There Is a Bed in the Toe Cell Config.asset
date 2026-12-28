@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Bed in the Toe Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Bed in the Toe
+  Description: It is a boot, and it is as big as a house, because it is a house. And it has got a chimney, and it has got a door in the heel, and it has got windows all the way up where the holes for the laces were. And there are children coming out of every one. There are children down the tongue like a slide. And there is an old lady and she did not know what to do. I would have started with the washing. It goes all the way from the top of it to a tree, and there are nineteen pairs of trousers, and they go down in size like an organ. And the ones that are in the toe have got the best bed, because it is warm, but you have to go to sleep in a line. And she gave them some soup. And my nan says that they did not have bread because there was not any bread, and it was not that she was cross. People leave that bit out. And whose was it? That is what nobody ever says. It is a shoe. So there is somebody, and he has got one foot that is as big as a street, and he is hopping. He has been looking for it for three hundred years. And they are all keeping very quiet and hoping that he does not try it on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d1ef34e8b6e9db28e21d0301d214ff22, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5d7c34c522b7805e2c4a5fdcd99b2ec1, type: 3}
+  Sky: {fileID: 2100000, guid: b63b9c5a4537a7f782b76eda57a1bf91, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f593350476307badad00985870089be9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2100421820f416fbc1d448f5b4bb0941, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 11500
+    FrenzyExit: 10900
+    RestlessEnterVolume: 63098200
+    RestlessExitVolume: 63095000
+    FrenzyEnterVolume: 63144600
+    FrenzyExitVolume: 63135000

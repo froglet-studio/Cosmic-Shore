@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Only Got the One Line Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Only Got the One Line
+  Description: The core is the tune. It is not even a tune that you like. It was on in the shop. It has got one line, and it does not go anywhere, and when it gets to the end it goes back and does it again. The worm came in with it on Monday, by the left ear, and it has gone round twice and made itself at home. It means no harm. It really thinks that you are enjoying it. There is a gang in with crowbars. They got one end of it up on Tuesday, and it went quiet, and everybody stood back, and then somebody dropped a spoon in the kitchen and it was exactly the first note. The foreman says that there is only one thing for it, and that is to give it to somebody else. He was quite sharp about it. Then one of the men at the back was seen to be tapping his foot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4791a3cea03b73859c2d71afcd9c7cd3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fceeaf55f2dedeef17899f6becc495ef, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 82052200
+    RestlessExitVolume: 82049000
+    FrenzyEnterVolume: 82106600
+    FrenzyExitVolume: 82097000

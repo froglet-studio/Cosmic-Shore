@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Could Do This All Day Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Could Do This All Day
+  Description: There's a cheetah and it's got its chin on the grass, it's been twenty minutes getting here. And they've seen it. They all go, and there's one that doesn't go. It goes up. It goes straight up in the air with its legs like four sticks and its back humped and its white behind all fluffed out, and it comes down, and it goes up again in the same place, more or less. It's six feet off the ground. It's not running away at all, it's got its head down, it's having a look at the cheetah in between. What it's saying is, look, I've got all this left over. You could try me. Or there's that one, over there, who only did two. And the cheetah has a think. And it sits up, and looks at something else, as if it had only come out for the view.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fc5f50c8211894c51344c597b60c0d3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a88d3ca6e51a30154c4e4fc76f54d6fa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cbbd9d0fb1d3083350ac990c807ef5a2, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5cfc75d016369e702a5331565180734f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 526641926a91c35f80db587a65751296, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 10362200
+    RestlessExitVolume: 10359000
+    FrenzyEnterVolume: 10412600
+    FrenzyExitVolume: 10403000

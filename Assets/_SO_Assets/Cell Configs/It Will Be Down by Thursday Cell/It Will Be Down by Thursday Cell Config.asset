@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Be Down by Thursday Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Be Down by Thursday
+  Description: The core is the front drop. It set off on Monday. The river had always come down here all at once, with a great noise, and nobody could hear the wireless, and so somebody went to the top and had a word. Now it comes down a drop at a time, and it takes until Thursday. You can walk about in between. A family came over the edge in a boat this morning, and they are about a third of the way, and they have got the sandwiches out. The fish have had to be told. There is a duck who has been going up the other way, by the steps, and has met the same trout four times, and it is getting hard to know what to say.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cbc89c5243d7648a5440dee02a5f7204, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: beabd0b6e64d2ad827050c06a2f00bd1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b1f4905829d332b8a7ad29534ec55c8b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 80753200
+    RestlessExitVolume: 80750000
+    FrenzyEnterVolume: 80813600
+    FrenzyExitVolume: 80804000

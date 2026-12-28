@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Whoever Is Doing the Twit, Could They Not Cell Config
+  m_EditorClassIdentifier:
+  CellName: Whoever Is Doing the Twit, Could They Not
+  Description: The core is the soloist. She has got the first bit. It is a very hard one. It goes, too wit. And there are eighty of them down the left side who only do that, and there are eighty down the right side who only do the too woo, and they have never got on. Everybody thinks that it is all one owl. It takes a hundred and sixty of them, and a lady called Miss Hebblethwaite. She has got a stick. She says, from the beginning. And they all go up on their toes, and it is so quiet that you can hear a mouse changing its mind. And somebody goes, twit. Only that. It is always just before. And she puts down the stick, and she looks along all the rows, and a hundred and sixty of them look at the one next to them. They can turn right round to do it. It has been going on for eleven weeks. They have had it slower, and they have had it louder. They have had it without the tenors. And the concert is tonight. They have all been brushed. They will go out along the branches, in the dark, and somebody will give them the note, and it will be the best that they have ever done it. And there is a lady down there in a cottage, and she will open the window, and she will put her hand up. She will say, listen. There is an owl.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e7cf19ba745b885242d7b5f505f4d7d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4207bc415ad5c6aec97bb12812bee62, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9ae3093a09b49c3a41bf8c36db0b0b1b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: da06c4f60be015cd5f67be2fc5164a9a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12600
+    RestlessExit: 12400
+    FrenzyEnter: 24800
+    FrenzyExit: 24200
+    RestlessEnterVolume: 228954200
+    RestlessExitVolume: 228951000
+    FrenzyEnterVolume: 229007600
+    FrenzyExitVolume: 228998000

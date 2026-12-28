@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Hundred People Are Here to Watch Him Get Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Hundred People Are Here to Watch Him Get Up
+  Description: There is one for the left sleeve and one for the right sleeve. There is one who hands over the shirt, and it is his whole job, and his father had it. Behind the mirrors there are two thousand rooms and no lavatory. Outside, the fountains only go when he walks past them, and a boy whistles.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 961d79ec7ab770eaf6c6bb650c0d32fb, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 03679962bdf4d9948b48ed6bbec95234, type: 3}
+  Sky: {fileID: 2100000, guid: 4322af2c13de245d42131bcb7a4cb1a0, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5b92f18f9db62789fdb9b27ec64ef929, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0b60f1777ae5bee845f833c095248b32, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13400
+    RestlessExit: 13200
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 63663200
+    RestlessExitVolume: 63660000
+    FrenzyEnterVolume: 63709600
+    FrenzyExitVolume: 63700000

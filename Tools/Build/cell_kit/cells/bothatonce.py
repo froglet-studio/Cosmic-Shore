@@ -147,7 +147,7 @@ SHOTS = {
     "pieces": eye([1090, -330, -120], [420, -230, 60], 98),
     "front": eye([60, 60, -1160], [40, 0, 0], 104),
 }
-PARTS = {"nucleus": "Linked", "membrane": "Neurons", "cytoplasm": ("Helix", "layers"), "sky": "Colony"}
+PARTS = {"nucleus": "Bottomrow", "membrane": "Neurons", "cytoplasm": ("Helix", "twine"), "sky": "Ladderup"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Banksia", "element": "Space", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

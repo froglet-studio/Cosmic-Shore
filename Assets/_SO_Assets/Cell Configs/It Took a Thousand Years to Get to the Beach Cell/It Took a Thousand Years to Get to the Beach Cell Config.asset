@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Took a Thousand Years to Get to the Beach Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Took a Thousand Years to Get to the Beach
+  Description: It fell as snow on top of a mountain, when there were Vikings. Then some more fell on it, and squashed it, and it set off down the hill at about the speed that your hair grows. It has been under there in the dark all that time. Then the front fell off, and it floated round a lagoon for a year or two, and went out under the road bridge with the tide, and the sea turned it over and polished it and put it back. So here it is on the sand, and the sand is black, and the sun is coming through it. There is one like a swan, and one like a chair. By tonight they will all have gone, and there will be some more tomorrow. Go in between them with the sun behind, through the one with a hole in it, and out under the bridge to where they come from.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9fc93221d6c6d6f0a01b6335b0808ac0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2cb227d91cb1c01f6e13cd360dc567a6, type: 3}
+  Sky: {fileID: 2100000, guid: 3f2032b3f352e6fab56b2dcbd075d901, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7ee967558490de448ee9c09909969e0e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e54493b8a7dd58cec910eb70cf97f76d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 44859200
+    RestlessExitVolume: 44856000
+    FrenzyEnterVolume: 44906600
+    FrenzyExitVolume: 44897000

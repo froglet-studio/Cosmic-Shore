@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Still Got the Flower Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Still Got the Flower
+  Description: She works in a cigar factory, and when the bell goes they all come out, and all of the soldiers stand there and look. And there was one who was not looking. He was mending a bit of chain. So she took the flower out of her dress and she threw it at him, and it got him right between the eyes. And that was that. And then there was a fight in the factory and somebody got a face with a cross on it, and he was supposed to take her to prison. And she sang him a song about it, and he let her go, and he went to prison. And when he came out he had still got the flower. It was all flat. It still smelled. And she danced for him and she did the clicking with some bits of a plate. And then there was a bull fighter. And he had a song as well, and everybody knows it. And she had some cards, and they told her what was coming, and she turned them over again, and they still said it. And on the last day you can hear them all cheering in the bull ring, and she is outside, and so is he.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9a00feab7342a3a28be76a4c1636a404, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3aac8017535b1c289cff1bdaa18455b2, type: 3}
+  Sky: {fileID: 2100000, guid: f8254bdc4ff0b588e1392dddaeb7d5cc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7c6a288b7a36da727591346d118afce3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e8db94a2153a8b4fda0220a6e61fe687, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 65385200
+    RestlessExitVolume: 65382000
+    FrenzyEnterVolume: 65431600
+    FrenzyExitVolume: 65422000

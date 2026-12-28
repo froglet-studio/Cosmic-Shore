@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Wiped Their Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Wiped Their Feet
+  Description: Three sheep in somebody's front hall, one of them stood right over the core. She'd only gone to put the bin out. And she's come back in and there's a sheep by the coats, and there's one with its foot on the stairs, and there's one looking at itself in the mirror. And they've not made a noise. They've not touched anything. They're just stood there, like people who've come about the gas. And she's said, can I help you. She didn't know what else to say. And they've all looked at the one by the stairs. And it's coughed. And her husband's shouted down, who is it. And she's said, it's for you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2656d314f41ccb1dc4b27b8201e4218, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eb1dcec7e233f61aa7c532a20ff39c4e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 08ac0df3dba74581c6603c1feaa4b54b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 71665200
+    RestlessExitVolume: 71662000
+    FrenzyEnterVolume: 71715600
+    FrenzyExitVolume: 71706000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Goes Brekekekex and Then Two More Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Goes Brekekekex and Then Two More
+  Description: There were not any good poets left. They had all died. And there was a god who liked going to plays, and he said, right, I will go down and I will get one back. And he was scared, so he put a lion skin on, over his nice yellow dress. And he had a club. And he asked somebody the way who had been before, and he laughed so much that he had to hold his mouth. And you get to a lake, and it has not got a bottom, and there is a man with a boat. And he said, sit to your oar. And he sat on the oar. And he said, not on it. And he said, I have never done this. And the man said, you will hear some singing, it will help you, it is lovely. And they set off. And it was frogs. And they went brekekekex, koax, koax. And he got a blister, and he said, can you stop. And they said no, we are musical. And they went brekekekex, koax, koax. And his bottom hurt. And he said, I will burst. And they said koax. So he did it back to them. And he did it louder. And they did it louder, and he was rowing and he was shouting, and he had forgotten to be frightened. And he went BREKEKEKEX. And it all went quiet. And he said, I knew that I would stop you in the end. And they had got to the other side. And the man said, that will be two pence.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: dc01a80c76ec5de3c5c99a65eda9c5d8, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eb79b9c8e1aef896dee442cda1e377ba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 875cc1afdd3d036bf43f78fb5a4e90c2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 29945200
+    RestlessExitVolume: 29942000
+    FrenzyEnterVolume: 29992600
+    FrenzyExitVolume: 29983000

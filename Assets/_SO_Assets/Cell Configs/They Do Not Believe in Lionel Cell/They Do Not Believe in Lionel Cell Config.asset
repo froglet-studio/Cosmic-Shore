@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Do Not Believe in Lionel Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Do Not Believe in Lionel
+  Description: The core is Agatha, she takes the register. It is nice for them. You do not get asked, if there is no such thing as you. So they have a circle, and there is a kettle. You say your name, and you say what it is that you are, and everybody says that they can see you. She is a unicorn. There is a sea serpent, he has a good cry, he said that there was a man looked right at him, off a boat, with a camera, and he said, it is a log. They have brought their footprints to show each other. And there was a new man. He had a hat on, he had come in out of the wet. He said that he was called Lionel and that he did the drains for the council. It went very quiet. They were ever so kind. Agatha said, and how long have you felt that. He said that he had got a card. They passed it round, and the serpent held it up to the light, and he said that you can get those done. Somebody asked if there was a photograph, and he had got one, and it was a bit out of focus, he was standing next to a van. You could see them all look at each other. She put her hoof on his arm. She said, it does not matter what they tell you, Lionel, out there. He comes every week. He says that he has never had anybody take such an interest.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a6c96e560a676c565a5afb291c8bcdb8, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 369ac4903c6056c57c98d8da6d97390a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b1ad11ce51146df8543303729b956fda, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 145190200
+    RestlessExitVolume: 145187000
+    FrenzyEnterVolume: 145251600
+    FrenzyExitVolume: 145242000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went In on Monday with a Rope Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went In on Monday with a Rope
+  Description: The core is her uncle. He is four hundred and nine, and he has never had it cut. It goes down over his knees, and it goes across the floor, and it goes round behind the stove. He put his glasses down for one minute, and that was before Easter. And Bianca said, have you looked in your beard. He said that it was the first place anybody would look. So she had a feel about. And she got a tea pot, and it was warm. And she got a boot, and she got three clocks, and a bucket with a fish in it. There was the good umbrella. There was a bicycle, and somebody had been riding it. She has put it all out on the shelves so that he can say what he wants to keep, there are a hundred and thirty of them so far, and she has only got down as far as his belt. The man from the village went in on Monday, with a rope and a lamp. He gives it a tug every so often. This morning he sent up a note to say that there is a hill, and that the people are very friendly. And Bianca is holding the other end. And the owl came out on Tuesday, in a temper. It is sat there behind her. It has been watching her go through it, hand over hand, for two days. It has got them on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e9e2499d7e6a82e0dcfa2e3bf7542902, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f128078cf2c5560931fc338b2bd91b93, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8a3acc33d391f24da7f4fef955b319f1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 82df6963e58005e2f55c94a0997aa947, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 176527200
+    RestlessExitVolume: 176524000
+    FrenzyEnterVolume: 176581600
+    FrenzyExitVolume: 176572000

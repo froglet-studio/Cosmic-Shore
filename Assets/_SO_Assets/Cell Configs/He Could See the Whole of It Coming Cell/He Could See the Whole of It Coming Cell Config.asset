@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Could See the Whole of It Coming Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Could See the Whole of It Coming
+  Description: He knew everything that was going to happen. He had told the king about the sword, and about the lady, and about the end. And he knew about this one as well. He said, there is a girl, and she is going to put me in a tree, and I am going to show her how. And they said, well, do not show her then. And he said, no. And he went and he showed her. And she was called Nimue, and he was very old, and he followed her all about, and she was fed up with it. And she said, do the one with the river. And she wrote it down. And she said, how would you shut somebody up, so that there was no rope and no wall. And he knew what it was for. And they sat down under a hawthorn, and it was all out, and he had his head on her knee and she did his hair. And he went to sleep. And she got up, and she had her scarf, and she walked round him and round the tree. Nine times. And she said all of it right. And when he woke up it was a tower, and it was only made of air. And the bark came up over him, as if it was a blanket. And he said, that was very good. And the king had a war on, and he said, where is he. And if you go in there, and it is a windy day, you can hear somebody giving advice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: be93bf65fef1b76eac767be9d314eb24, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b3ade8c9910a0e756589fbb8545ffad4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 452c105f12f5e16e25019352fa44b7b0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 63041200
+    RestlessExitVolume: 63038000
+    FrenzyEnterVolume: 63087600
+    FrenzyExitVolume: 63078000

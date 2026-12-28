@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -338,6 +339,7 @@ def build(w):
     tailings(w)
     land_(w)
     core(w)
+    air.fill(w, "barrel", "river", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="bucket")
     land.first(w, "bucket", "stone", "her", "fence", "cable", "belt", "beam", "window", "house", "home", "hull", "deck", "gantry", "funnel", "heap", "bank", "water", "gravel", "grass", "core")
     room.open_starts(w)
 
@@ -370,7 +372,7 @@ SHOTS = {
     "trail": look(spot(-3.3, 0.0, 640), spot(-2.3, 0.0, 490), 104, spot(-2.8)),
     "far": look(-S1 * 900 + UP * 420 - S2 * 640, UP * 200, 104, UP),
 }
-PARTS = {"nucleus": "Waterwheel", "membrane": "Frogs", "cytoplasm": ("Croaking", "layers"), "sky": "Stillwater"}
+PARTS = {"nucleus": "Waterwheel", "membrane": "Dragonhoard", "cytoplasm": ("Croaking", "layers"), "sky": "Stillwater"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

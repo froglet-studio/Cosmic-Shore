@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Ran Out of Time for the Last Sleeve Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Ran Out of Time for the Last Sleeve
+  Description: She had got six brothers and somebody turned them into swans. And they could be boys for a quarter of an hour, every night, and then it was back to swans. And she said, how do I make it stop. And they said, it is too hard. And it was that you have to make six shirts, and they have to be made of flowers, little white ones that look like stars, and you must not speak, and you must not laugh, and it is for six years. So she went and she sat up a tree and she got on with it. And people said all sorts of things about her, and she could not say, that is not true. And they were going to burn her. And she was stood on the top of the sticks and she had got the shirts over her arm. And it was the last day. And then there was a noise and it was swans. And they came right down round her, and she threw the shirts on them, one, two, three, four, five, six. And they were boys. And the last one was not finished, it had only got one sleeve. And so he had got one arm and he had got one wing. He had it for ever. I would want to be that one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f26b53836b40aaf00e5984ef77c971de, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7cb950d3d842a86a876b7f89355e6f85, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: f1d02eb3d5b592fd227af9afb0e37458, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9221d7b2658314c4fd4c72c0964b256c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 97857436050c0c3bcd18e562607a283c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 48091200
+    RestlessExitVolume: 48088000
+    FrenzyEnterVolume: 48137600
+    FrenzyExitVolume: 48128000

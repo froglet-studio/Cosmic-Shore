@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went to Bed for Fifteen Years and He Wrote It All Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went to Bed for Fifteen Years and He Wrote It All Down
+  Description: The people upstairs were having something done. And there were trams, and there was a tree and he was allergic to it. And so he had some men in, and they did the walls, and they did the ceiling, and it was all cork. And it was like being in a bottle. And they had the shutters shut and they had the curtains shut, and he had got all his jumpers on, and he had got a hot water bottle, and there was a fur coat on top. And he slept in the day, and he got up at night, or he did not get up, he sat up. And he had very big eyes, and he had a moustache, and he had coffee with milk, and there was a croissant. And he wrote it on his knees. And it was about when he was little, and his mum had not come up to say good night. And there was a cake, and it was shaped like a shell, and he dipped it in his tea. And it all came back. And it was a very long book, and one of the sentences goes on for two pages. And they sent it to him to check, and he put some more in. And there was not any room, and so he stuck a bit on the side, and he stuck a bit on that, and you could pull it out and it went all the way across the bed. And she glued them in for him. And there were some musicians, and it was one in the morning, and he sent a taxi, and they came and they played it in the bedroom. And he said, can you do it again. And one night he said to her, something has happened. And she said, what. And he said, I have put, the end.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 017b29560637ae49fb5237cad82128e9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f242d6a1725a68e0f1210b7617d2ee83, type: 3}
+  Sky: {fileID: 2100000, guid: 16f17e6695e3e536b927054edea68f44, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ff1f10d4ac3c56b2f6def5ca68fa20f4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ef7aa5bff68ab5f6f2936bac5761717f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 64306200
+    RestlessExitVolume: 64303000
+    FrenzyEnterVolume: 64352600
+    FrenzyExitVolume: 64343000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Eleven Feet from the Dining Room Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Eleven Feet from the Dining Room
+  Description: The core is a fried egg. They cannot see it yet. The weather came down on Monday, very fast, and they could not see their own mittens, so they dug a hole. They did it just as you are meant to, with a small door and a shelf to sit on and a place for the cold to go. They have got a candle. They have got one spoon. They have told each other everything. Hugo has been in love since 1988, and Pat snores in two notes, and there were nine squares of chocolate and now it is just the paper, and they have been licking the paper. They have said some very fine things about life. And it is Wednesday, and it has gone quiet, so they dig. And the axe goes tink. It is a window. There is a lady on the other side of it in a pink cardigan with a fork half way. There are forty people in there, having breakfast. There is toast in a rack. And nobody moves, and then Hugo gives a small wave, and says, very quietly, we do not ever tell anybody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 9e480a544232303944ba6d6f6977a968, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8195117acfb8a87910e073016732e034, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9706503fd059a4ea165e5e9d3524afef, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 352333200
+    RestlessExitVolume: 352330000
+    FrenzyEnterVolume: 352385600
+    FrenzyExitVolume: 352376000

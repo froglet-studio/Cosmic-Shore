@@ -1,0 +1,183 @@
+"""The face of a great grey owl, rings and rings of it, with the core where its nose would be.
+
+It isn't looking for you. It's listening.
+"""
+import math
+
+import numpy as np
+
+import bodies as B
+import detail as D
+from hides import ball, skin
+import room
+import world as W
+
+KEY = "greatgrey"
+SEED = 1606
+NAME = "It Heard You Put Your Sandwich Down"
+DESCRIPTION = "It's mostly a hat. If you got it wet there'd be a thing about the size of a pigeon in there, being very cross. But it's got the biggest face of anything that's got a face like that, and it's all for listening. It's a dish. It's got one ear up here and one ear down there, they don't match, that's how it knows. And there's two foot of snow, and there's a vole underneath, and it's only going along its little corridor, it's got its slippers on, it's not saying anything. And this is on a post, a hundred yards off. It turns round. It doesn't turn round, only the face does. You see the rings all go the same way and stop. It's got two little yellow eyes quite near together as though it's trying to read a bus number, and a white bow tie. And you're stood there with a flask. And you think, it's looking at me. It's not. It's heard your stomach. It's worked out what you had."
+SUBJECT = "Great grey owl's face, concentric rings of the facial disc, yellow eyes, white bow tie, hearing a vole."
+PARTS = {"nucleus": "Falseteeth", "membrane": "Witchhouse", "cytoplasm": ("Feather", "even"), "sky": "Hush"}
+ORIGIN = {
+    "maker": "a living great grey owl, and a vole in a corridor",
+    "today": "somebody with a flask",
+    "needs": "a field in Finland, in February",
+}
+Y = W.unit(np.array([0.0, 0.98, 0.16]))
+Z = W.unit(np.array([0.20, 0.0, -0.97]) - Y * (np.array([0.20, 0.0, -0.97]) @ Y))
+X = np.cross(Y, Z)
+EYE, SPRUCE, OWL = W.TEAMS
+
+
+def at(x, y, z=0.0):
+    return X * x + Y * y + Z * z
+
+
+def hold(p, lo=474.0, hi=1120.0):
+    r = np.linalg.norm(p)
+    return p * (min(hi, max(lo, r)) / r)
+
+
+def tube(w, P, wide, tall, n, pane, look, back=None, lo=480.0, hi=1115.0, thick=18):
+    b = B.Body(B.path([hold(p, lo, hi) for p in B.bezier(P, 40)], 30), wide, tall, back=Y if back is None else back)
+    skin(w, b, n, pane, thick, look)
+    return b
+
+
+
+def curve(P, lo=500, hi=1090, step=40):
+    """A smooth line through all of these, kept off the core and inside the wall."""
+    C = []
+    Q = [P[0]] + P + [P[-1]]
+    for a, b, c, d in zip(Q, Q[1:], Q[2:], Q[3:]):
+        for t in np.linspace(0, 1, 16, endpoint=False):
+            C.append(0.5 * ((2 * b) + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
+    return W.resample(np.array([hold(p, lo, hi) for p in C]), step)
+
+
+def tube_(w, P, V, part, pane, thick, look, back=Y):
+    b = B.Body(B.path(P), V, V, back=back); skin(w, b, len(P), pane, thick, lambda t, f, i, q: (part, look(t, f, i, q))); return b
+
+
+def leg_(w, K, V, part, C, foot=None, pane=30, thick=15):
+    Q = curve(K, 500, 1090, 25); tube_(w, Q, V, part, pane, thick, lambda t, f, i, q: foot if foot is not None and t > 0.86 else W.BLUE if i % 6 == 5 else C, Z); return Q
+
+
+def face_(w, c, f, k, part, C, NOSE, long=5, wide=1.0):
+    """A head: a ball, a muzzle, two eyes that can be found. Gives back its own three directions."""
+    s = W.unit(np.cross(Y, f)); u = np.cross(f, s); w.part = part + " head"; ball(w, c, (s, u, f), (100 * k * wide, 98 * k, 112 * k), int(100 * k ** 1.3), (32 * k ** 0.4, 18, 32 * k ** 0.4), lambda i, d: W.BLUE if i % 9 == 0 else C)
+    w.part = part + " nose"; w.rod([hold(c + f * (112 * k + 6 + 23 * i) - u * (10 + 4 * i) * k, 474, 1140) for i in range(long)], 66 * k * wide + 6, 56 * k + 6, 22, lambda i, *_: NOSE if i == long - 1 else W.BLUE if i % 3 == 2 else C, taper=lambda t: 1.15 - 0.45 * t)
+    for m in (-1, 1):
+        e = c + (W.unit(s * m * 0.78 + u * 0.35 + f * 0.55) * [106 * wide, 106, 116] if False else W.unit(s * m * 0.78 + u * 0.35 + f * 0.55) * 110) * k; o = W.unit(e - c); w.part = part + " eye"; w.plate(hold(e, 474, 1145), o, u, (38 * k + 6, 22, 38 * k + 6), NOSE); w.plate(hold(e + o * 22, 474, 1145), o, u, (17, 17, 17), W.BLUE)
+    return s, u
+
+
+def ring(a, r, z=0.0):
+    return at(r * math.cos(a), r * math.sin(a), z)
+
+
+def rd(w, V, *a, **k):
+    """a rod through the points that are inside the world"""
+    V = [v for v in V if 484 < np.linalg.norm(v) < 1125]
+    if len(V) > 1:
+        w.rod(V, *a, **k)
+
+
+def flier(w, c, f, n, k, col, tip, tag, flap=0.0):
+    """a bird on the wing, seen flat: c its middle, f where it goes, n the side that faces you"""
+    s = np.cross(n, f); P = curve([c - f * k * 0.50, c - f * k * 0.1, c + f * k * 0.35, c + f * k * 0.62], 500, 1100, max(13, k * 0.13)); tube_(w, P, [(0, k * 0.07), (0.4, k * 0.19), (0.75, k * 0.13), (1, k * 0.07)], tag, k * 0.13, 13, lambda t, g, i, q: W.BLUE if i % 4 == 3 else col, n)
+    h = c + f * k * 0.74; w.part = tag + "head"; ball(w, h, (s, n, f), (k * 0.10, k * 0.10, k * 0.13), 22, (k * 0.09, 13, k * 0.09), lambda i, d: tip); w.part = tag + "bill"; rd(w, [h + f * k * (0.15 + 0.08 * i) for i in range(2)], k * 0.07, k * 0.06, k * 0.08, W.BLUE)
+    for m in (-1, 1):
+        for i in range(1, 8):
+            t = i / 7; b = c + s * m * k * (0.12 + 0.95 * t) + f * k * (0.22 + 0.10 * math.sin(math.pi * t) - 0.26 * t * t) + n * flap * k * t; L = 3 if t < 0.8 else 2
+            for j in range(L):
+                p = b - f * k * 0.17 * j; w.part = tag + "wing"
+                if 484 < np.linalg.norm(p) < 1112:
+                    w.plate(p, W.unit(n - s * m * flap), f, (k * 0.125, 13, k * 0.15), W.BLUE if j == L - 1 and i % 2 else tip if t > 0.8 else col)
+    for j in (-1, 0, 1):
+        w.part = tag + "tail"; rd(w, [c - f * k * (0.55 + 0.11 * i) + s * j * k * (0.05 + 0.04 * i) for i in range(3)], k * 0.09, 13, k * 0.10, lambda i, *_: W.BLUE if i == 2 else col, normal=n)
+
+
+def eye_(w, c, o, u, k, dark, tag="eye"):
+    w.part = tag; w.plate(c, o, u, (k, 22, k), dark); w.plate(c + o * 22, o, u, (k * 0.5, 17, k * 0.5), W.BLUE)
+
+
+def disc_(w, c, n, r, col, tag, m=10, th=14):
+    """a flat round of two rows"""
+    g = W.unit(np.cross(n, Y + X * 0.013)); h = np.cross(g, n); w.part = tag
+    for rr, k in ((0.72, m), (0.28, max(4, m // 3))):
+        for i in range(k):
+            e = i / k * math.tau; o = g * math.cos(e) + h * math.sin(e); p = c + o * r * rr
+            if 484 < np.linalg.norm(p) < 1135:
+                w.plate(p, n, o, (math.tau * r * rr / k * 0.88, th, r * 0.42), col)
+
+
+def man_(w, b, k, f, coat, skin, tag):
+    """somebody standing: b the hem of the coat, k how tall the coat is, f where they look"""
+    s = W.unit(np.cross(Y, f)); n = max(3, int(k / 34))
+    for j in range(n):
+        t = j / (n - 1); r = k * (0.33 - 0.13 * t)
+        m = max(8, int(math.tau * r / 38))
+        for i in range(m):
+            a = i / m * math.tau; o = s * math.cos(a) + f * math.sin(a); p = b + Y * k * t + o * r; w.part = tag
+            if 484 < np.linalg.norm(p) < 1130:
+                w.plate(p, o, Y, (math.tau * r / m * 0.86, 20, k / (n - 1) * 0.84), W.BLUE if j == n - 2 and i % 3 == 0 else coat)
+    h = b + Y * k * 1.26; w.part = tag + "face"; ball(w, h, (s, Y, f), (k * 0.15, k * 0.18, k * 0.16), 46, (k * 0.09, 17, k * 0.09), lambda i, d: coat if d[1] > 0.35 or d[2] < -0.3 else skin); return h, s
+
+
+def owl(w):
+    for j in range(8):                                                     # rings and rings of it
+        r = 500 + 52 * j; z = 250 - 0.00105 * (r - 500) ** 2 * 2.2 - 24 * j; n = int(math.tau * r / 52)
+        for i in range(n):
+            a = i / n * math.tau; e = 1 - 0.13 * max(0, math.sin(a)) ** 6; p = ring(a, r * e, z)
+            if 470 < np.linalg.norm(p) < 1120:
+                w.part = "disc%d" % j; w.plate(p, W.unit(Z + ring(a, -0.45)), ring(a, 1), (46, 16, 48), W.BLUE if j in (1, 4) else OWL)
+    n = 58
+    for i in range(n):                                                     # a dark edge to it
+        a = i / n * math.tau; p = ring(a, 925 * (1 - 0.10 * max(0, math.sin(a)) ** 6), 20); w.part = "edge"; w.plate(p, W.unit(ring(a, 1) + Z * 0.7), Z, (84, 40, 74), SPRUCE)
+    for i, d in enumerate(W.fibonacci(560)):                               # it's mostly a hat
+        x, y, z = d @ X, d @ Y, d @ Z
+        if z < -0.05:
+            w.part = "hat"; w.plate(d * 1000 * (0.94 if y > 0 else 0.98), d, Y if abs(y) < 0.9 else X, (76, 13, 88), W.BLUE if int((y + 2) * 13) % 3 == 0 else EYE)
+    for m in (-1, 1):
+        c = at(215 * m, 262, 590); o = W.unit(at(0.10 * m, 0.02, 0.99)); w.part = "eye"
+        for r, k, col in ((112, 20, SPRUCE), (76, 14, EYE), (40, 8, EYE)):
+            for i in range(k):
+                t = i / k * math.tau; g = X * math.cos(t) + Y * math.sin(t); w.plate(c + g * r + o * (26 - 0.2 * r), W.unit(o + g * 0.25), g, (math.tau * r / k * 0.88, 24, 34), col)
+        w.part = "pupil"; w.plate(c + o * 44, o, Y, (42, 24, 42), W.BLUE)
+        V = [at(m * (46 + 4 * i + 4.4 * i * i), 180 + 44 * i, 580 - 7 * i * i * 0.6) for i in range(9)]; w.part = "crescent"; rd(w, V, 54, 24, 44, W.BLUE, normal=Z, taper=lambda t: 0.6 + 0.8 * math.sin(math.pi * t))
+        for q in range(9):                                                 # a white bow tie
+            for j in range(3):
+                p = at(m * (70 + 46 * q), -548 - 14 * q + (j - 1) * (18 + 7 * q), 330 - 7 * q); w.part = "tie"
+                if np.linalg.norm(p) < 1110:
+                    w.plate(p, W.unit(Z + Y * -0.2), X, (42, 28, 18 + 5 * q), W.BLUE)
+    w.part = "bill"; w.rod([at(0, 190 - 30 * i, 590 + 26 * math.sin(math.pi * i / 9)) for i in range(9)], 66, 48, 31, EYE, taper=lambda t: 1.2 - 0.85 * t)
+    for i in range(7):
+        w.part = "bib"; w.plate(at(0, -500 - 46 * i, 350 - 14 * i), W.unit(Z - Y * 0.2), Y, (60 - 5 * i, 26, 42), SPRUCE)
+
+
+def build(w):
+    owl(w)
+    B.first(w, "pupil", "eye", "bill", "crescent", "bib", "tie", "edge", "disc0", "disc1", "disc2", "disc3", "disc4", "disc5", "disc6", "disc7", "hat")
+    B.plots(w, W.BED, 9, air=(430, 460))
+    B.plots(w, W.LEDGE, 4, air=(700, 1080))
+    B.plots(w, W.CLIMB, 5, air=(430, 470))
+    B.plots(w, W.BASKET, 6, air=(640, 1050))
+    room.open_starts(w)
+
+
+SHOTS = {
+    "whole": {"pos": at(0, 40, 1168).tolist(), "target": at(0, 0, 0).tolist(), "fov": 120},
+    "eyes": {"pos": at(60, 260, 1180).tolist(), "target": at(0, 240, 560).tolist(), "fov": 90},
+    "side": {"pos": at(820, 240, 840).tolist(), "target": at(200, 60, 200).tolist(), "fov": 96},
+    "behind": {"pos": at(-420, 420, -1000).tolist(), "target": at(0, 0, 0).tolist(), "fov": 112},
+}
+FLORA = [
+    {"species": "Snowdrop", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Thistle", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Crocus", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Clover", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+]
+FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
+    ("Rootvole", "Mass"), ("Moth", "Time"), ("Mouse", "Charge"), ("Hare", "Space"))]
+HIVES = []

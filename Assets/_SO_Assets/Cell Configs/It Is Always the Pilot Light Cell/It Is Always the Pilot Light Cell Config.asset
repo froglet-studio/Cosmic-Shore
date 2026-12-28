@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Always the Pilot Light Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Always the Pilot Light
+  Description: The core is where the fire ought to be. It went out on Sunday, in the middle of a village, and everybody was very nice about it. The man has come out with his bag, and he has got his head right in, past the first row of teeth, and he has breathed in slowly through his nose in the way that they do. It is always the pilot light. He can get the part, but it will be Thursday. The knight has been told that it is all off until then, and he has sat down, and somebody has given him a cup of tea, and he is holding the torch. The dragon says aah whenever he is asked. He has been very good about it. He wants to know whether there is a sticker.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93806bae324d217b09d83ad28a3800a6, type: 3}
+  Sky: {fileID: 2100000, guid: 861f5f53c43aae54e12f452b19020cfa, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f768cee3972b2b4b2b9dab5778735f2d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 78247bbac413b1fadb0832e50e4ff628, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 43923200
+    RestlessExitVolume: 43920000
+    FrenzyEnterVolume: 43978600
+    FrenzyExitVolume: 43969000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Three Hundred and Fifty Ships Have Found It by Accident Cell Config
+  m_EditorClassIdentifier:
+  CellName: Three Hundred and Fifty Ships Have Found It by Accident
+  Description: It is twenty six miles long and you can throw a stone across it. It is the shape of a smile, and it is only sand, and it moves a little bit to the east every year. It does not show up in fog, and there is always fog. So there is a ring of ships all round it, with their ribs sticking out. The horses came off one of those. They swam. Nobody has ever combed them, and they have hair down to their knees, and they dig for water with their feet. One person lives there, who counts them, and who has got one tree, which has been growing since nineteen sixty and is as high as your waist. Gallop along the top of the island with them, go in through the side of a ship, and come out over the surf.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: de576410bc1fb9d4c715de15643b25c1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd2d3bfb39b3de5278d7e197385de972, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d778482df52dc95151165597456250ec, type: 3}
+  Sky: {fileID: 2100000, guid: ecbc37def528ff5cfa1135133eab301c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1e1df383ba9108e92b2e78c4ca087cd2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c4a6eae9d018d506dc248bf1e379fa3f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 36444200
+    RestlessExitVolume: 36441000
+    FrenzyEnterVolume: 36490600
+    FrenzyExitVolume: 36481000

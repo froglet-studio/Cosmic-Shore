@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Been Going the Right Way All Along Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Been Going the Right Way All Along
+  Description: He had a bet. He said that you can go round the world in eighty days, and they said no you can not, and he said, right then, I will catch the quarter to nine. And he took one man and one bag. And there was a policeman after him the whole way because he thought that he was a robber. And they went on a ship and they went on a train, and the train just stopped. In a wood. Because nobody had done the next bit. It said in the paper that it was finished! So he bought an elephant. And they got a lady out of a fire. And he missed a boat, and they had a sledge with a sail on it, and he ran out of coal so he bought the ship and he burned it. He burned it while he was on it, all of the top. And he got home and it was too late. It was five minutes. And he sat in his house and he had not got any money and he did not say anything. And she said, would you like to marry me. And he sent the man to ask about it for the Monday. And the man came running back with no hat on. He said, it is not Sunday tomorrow, it is today, I mean it is Saturday. They had gone round the same way as the world does. And if you do that then you get a day given to you, a little bit at a time, and they had never noticed. And he got there with three seconds left. And he had spent all of it. All he got was her.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 359570080d4e4807c88df243f86908ff, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: bf60e96191f61de9b91c28825dace239, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7a7905552eccb9596db0e6f0e8fb8c8c, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 079b469ac2fa70fd9afbabf015329db1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 64ccef53fb269995e005b8636173075d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 40518200
+    RestlessExitVolume: 40515000
+    FrenzyEnterVolume: 40564600
+    FrenzyExitVolume: 40555000

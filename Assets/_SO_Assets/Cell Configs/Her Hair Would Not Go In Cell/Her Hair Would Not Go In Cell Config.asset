@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Her Hair Would Not Go In Cell Config
+  m_EditorClassIdentifier:
+  CellName: Her Hair Would Not Go In
+  Description: It is a cupboard with a chair in, and it has got windows with curtains, and it has not got any wheels. It has got two poles, and there is a man at the front and there is a man at the back, and they run. And they shout have care! have care! and you have to get against the wall. And she can not stand up in there. And her hair is so tall that they had to make the roof open, like a boiled egg, and it came out of the top. It had a ship in it. And she could get in it in her own bedroom! They came right up the stairs and they got her, and they put her down again in somebody else's hall, and her shoes never touched anything. It was all mud, and worse. The one at the back can not see where he is going. All that he has ever seen of the whole of Bath is the back of a cupboard. And there was one where the bottom fell out. And they did not notice, because she was too polite to say. So she had to run as well, inside it, all the way to the dance.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e6e8a35b7670ddc53861e7eca39f6db3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 19e9359411553e5511c7963c30f25f85, type: 3}
+  Sky: {fileID: 2100000, guid: bf7765dd891d801bd415850addb4f208, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c7ca846425fe5bd3490b0c9236d3f79e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0134af198b542af7c2006d6866d0e4d2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 48288200
+    RestlessExitVolume: 48285000
+    FrenzyEnterVolume: 48335600
+    FrenzyExitVolume: 48326000

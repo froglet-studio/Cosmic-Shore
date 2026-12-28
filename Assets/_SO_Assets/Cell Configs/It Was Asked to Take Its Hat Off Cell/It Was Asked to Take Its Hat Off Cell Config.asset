@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Asked to Take Its Hat Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Asked to Take Its Hat Off
+  Description: The core is the pot. It is Bernard's, he lets it. He is a mouse and he has got the bit in between, and it is warm in there from ten to eight until about a quarter past. It is by the half hour. You get a towel. There is a hole on one side for the spout and one on the other side for the handle, so it has got a view both ways. He has had a wren in, for her chest. There is a moth who asks every winter, and he has to say no to her, he says that it is nothing personal, it is the walls. And then on the Sunday it went up. It all went up, with him in it, it was at the time of the second cup. And it came down on something that was not the pot. It was warm, though. It had got hair. He looked out of the spout side and there was an ear, and he looked out of the handle side and there was another one. It was Uncle Maurice. He only did it to make the baby laugh. He forgot that he had got it on, and he went to church in it. And the vicar did ask. And Uncle Maurice took it off, he was ever so sorry, and there was Bernard, on the top of his head, with the towels. Everybody had a good look. And a lady in the third row put her hand up. She said, how much is it for the half hour?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ae045741ab0277ea170bb9b9cd9ed3c2, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: de8c216cd5f02dd08d0e3240cfd8225a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 76550e0054278d75002771bb82b36ef5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 96715200
+    RestlessExitVolume: 96712000
+    FrenzyEnterVolume: 96769600
+    FrenzyExitVolume: 96760000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Pays by the Week Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Pays by the Week
+  Description: The core is the moon, and he is just getting up. He took the room in the spring. He is very quiet and he has no visitors, and the landlady would have no complaint in the world if he did not stay out all night. She has told him about it. He says that it is his work. She has asked what sort of a job it is that a man has to do in the dark, and he went rather pale. She has got his supper under a cover. The gentleman from the first floor front, who travels in brushes, thinks that he is a burglar. Some weeks he comes down to breakfast and he looks so round and well, and a fortnight later there is hardly any of him. She has begun to put a bit extra on the plate. Then there is always the one night when nobody sees him at all, and she does not charge him for that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 00a54263dc4f48896975b096a671e0cb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6c36cb5422e463d95f2d71bc7d50b8a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7f2148187382b6e2a2ae7fbbbc0ad596, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 87000200
+    RestlessExitVolume: 86997000
+    FrenzyEnterVolume: 87054600
+    FrenzyExitVolume: 87045000

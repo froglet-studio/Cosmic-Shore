@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not a Violin Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not a Violin
+  Description: There are no dogs on this train. It is on the ticket, and it is on a notice, and the guard has said it twice, looking at the case. The core is a dog. He is called Franz, and he is a very long dog, but he goes round. He fits. He has got the velvet, and a rug, and a place for his chin, and there is a hook to hang his lead on where the bow would go. He has chewed the bow. He has been to Vienna eleven times. He has had an ovation. If somebody asks, his man will say that it is very old, and Italian, and that it does not like the cold. It has just snored. The lady across from him is a professor of music. She has shut her book. She has asked if she might be allowed to see it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1fa9418fda2861933e7c473de0e4c6dc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ad72cb96d37794ed3746eda6fea55e78, type: 3}
+  Sky: {fileID: 2100000, guid: 61e872f3477e9974ce652b6db865e503, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2dfde89d06a0e1c8811f6ff394195eaf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 40ed305acb73bf3930859ee70bc62ea3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 36248200
+    RestlessExitVolume: 36245000
+    FrenzyEnterVolume: 36320600
+    FrenzyExitVolume: 36311000

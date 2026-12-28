@@ -235,7 +235,7 @@ SHOTS = {
     "above": {"pos": P(300, 1020, 420).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(140, -250, 1060).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Butterflies", "cytoplasm": ("Leaf", "even"), "sky": "Well"}
+PARTS = {"nucleus": "Nearlythere", "membrane": "Balloonrace", "cytoplasm": ("Overthehills", "even"), "sky": "Balloons"}
 FLORA = [
     {"species": "Orchid", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Bromeliad", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Always Say Grace First Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Always Say Grace First
+  Description: You're asleep in a tent in Tasmania and somebody is being murdered. It isn't one scream, it's a lot of different ones, and growling, and something that sounds like a very old door. In the morning there's nothing there, not a bone. It was supper. They're about as big as a corgi and they turn up one by one, from miles round, and every single one of them has to stand there and open its mouth as wide as it goes, and shout, and be shouted at, with its ears gone red. It's how they settle who sits where. Hardly anybody gets hurt. Then they all put their heads down and it goes quiet, except for the crunching. They eat the lot, hair and buttons and all. They're good about washing up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0217d859f0cdbd0c416a75f357129b8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 13c81e0bdfc688bbe948931c775f2c06, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 01adb4b2068ae51a2ddcb077856f984d, type: 3}
+  Sky: {fileID: 2100000, guid: 7e32badf4f1cddda93076c89e77fd672, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 012722226c0eebf7c07368f0e03257e5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 499ef858109cc40b5bd50fc48bf01b85, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 71125200
+    RestlessExitVolume: 71122000
+    FrenzyEnterVolume: 71175600
+    FrenzyExitVolume: 71166000

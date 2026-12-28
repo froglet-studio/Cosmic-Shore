@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Did It a Few Pages at a Time So That It Would Catch Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Did It a Few Pages at a Time So That It Would Catch
+  Description: She had been married for six months, and she was so bored. And her husband was very happy, because his auntie had found his slippers. And he was writing a book about brooms. And there was another man, and he used to like her, and he had written a book as well. And everybody said that it was the best one that there had ever been. And it was the only one that he had got. And he went to a party with it in his pocket, and he had too much to drink, and he dropped it in the road. And her husband found it. And he gave it to her to look after. And the man came round and he said, I have lost it. And she did not say, it is in my desk. She said, what are you going to do now. And she gave him one of her dad's pistols, she had got two, in a nice box. And then he had gone. And she got the parcel out. And she sat down in front of the stove. And she opened the little door. And she said, I am burning your baby. And she put the rest in. And her husband came in, and he said, where is it. And she said, I did it for you. And he was ever so pleased. And then he found out that somebody had got all of the notes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3a5de24d42ad40e63e6e664ac332b089, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a958f3ce1cdce8cd2aaa376de7aafd59, type: 3}
+  Sky: {fileID: 2100000, guid: 16f17e6695e3e536b927054edea68f44, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0340584f9567112865df0b2a30129c3c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cca6c1690a1965ccf9a58de4bde217c2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 94785200
+    RestlessExitVolume: 94782000
+    FrenzyEnterVolume: 94831600
+    FrenzyExitVolume: 94822000

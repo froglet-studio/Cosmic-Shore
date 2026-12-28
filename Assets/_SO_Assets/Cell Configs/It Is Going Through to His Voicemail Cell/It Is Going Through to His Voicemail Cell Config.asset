@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Going Through to His Voicemail Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Going Through to His Voicemail
+  Description: There's a feller on the pier and he's took his phone out to do a picture of a pelican. And it's had it. It didn't even chew. It's gone down in one. And he's stood there with his hand still up. So he's borrowed his wife's phone and he's rung it. And everybody's gone quiet. And the pelican's rung. It was the theme off a cowboy film. And it's looked down at itself. And it's looked at him, like it might be for him. And it's gone on ringing. And then it's stopped, and it's gone to the message, and you could just hear him, from inside, saying he can't get to the phone right now. And they rang the vet. He said, it'll come out by itself, give it a day. And the feller said, what do I do till then. And the vet said, well, have you anything important on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 09e2ba09dc5ec6ae8cd18cd8f39d380f, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 93813b0184af6e06111c2e82b0bd708e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 97ee130c715091eb1807b8053f072fa4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 47359200
+    RestlessExitVolume: 47356000
+    FrenzyEnterVolume: 47409600
+    FrenzyExitVolume: 47400000

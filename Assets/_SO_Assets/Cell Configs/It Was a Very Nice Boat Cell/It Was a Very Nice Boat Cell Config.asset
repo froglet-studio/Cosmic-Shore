@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Very Nice Boat Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Very Nice Boat
+  Description: She came up the fjord by herself in the summer. She's from the ice, and there wasn't any, and you've got to lie on something. You can't sleep in the water, not properly. And there was this place with hundreds of them, all tied up in rows, all flat, with nobody in. She thought, well, that's kind. So she put her tusks over the side of one and got in. She weighs six hundred kilos. It went down a bit at the back. She had a look round, and she had a scratch, and she went to sleep. It went down a bit more. And in the morning there's people on the bank with coffee, and there's a man in a suit who's just come down with his keys. He's not saying anything. It was new in April. She's got one flipper over the edge. She slept for twenty hours in one last week. They put a statue up. She opened an eye when the camera went, and she turned over, and that was the other side of the boat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11e736316451514372fc81657464446a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fca18745bdc7fa9d4a307de37ccb90f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bc3479ed104809010b7c7faf78778aa5, type: 3}
+  Sky: {fileID: 2100000, guid: 3bf653ea8e57b41f02c9030e67db8f9c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 537ad4f0c2b6f3411012b58aac293d4f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7c51f1e12b3af31f3d879d6600bca149, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 14500
+    FrenzyExit: 13900
+    RestlessEnterVolume: 47679200
+    RestlessExitVolume: 47676000
+    FrenzyEnterVolume: 47728600
+    FrenzyExitVolume: 47719000

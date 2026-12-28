@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had So Many Boats That They Gave Her What She Wanted Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had So Many Boats That They Gave Her What She Wanted
+  Description: She had married a pirate, and he said, what would you like, and she said, half. And he had some boats. And then there was a storm and that was the end of him. And everybody looked at her. And she said, right. And there got to be four hundred boats, and then there got to be a lot more, and there was a red lot and there was a black lot and there was a white one. And the big ones had vegetables growing on the back. And it was seventy thousand people, and that is more than most kings have got. And there were rules. And you had to write down everything that you pinched, and it went in a big shed, and you got two out of every ten. And you were not allowed to be horrible to anybody from the village who sold you rice. And if you ran off then you lost an ear. And the emperor sent his boats, and she kept them. And he sent the English, and he sent the Portuguese. And it was nine years. And then she went to see the governor, and she did not take a sword, she took seventeen ladies and some children. And she sat down. And she said, I will stop if I can keep the money. And they said, yes please. And she opened a place where you could play cards, and she lived to be nearly seventy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 8190c032b8c546c337e6388dad219714, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 107e984f0cecb86e117c30ef1d21eb17, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 73ffdc6e1046d5226a91a3ca827056ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 48500200
+    RestlessExitVolume: 48497000
+    FrenzyEnterVolume: 48546600
+    FrenzyExitVolume: 48537000

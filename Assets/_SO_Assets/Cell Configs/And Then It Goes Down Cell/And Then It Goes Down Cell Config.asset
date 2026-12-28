@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: And Then It Goes Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: And Then It Goes Down
+  Description: He has got to get it to the top. And he pushes it, and he has got his shoulder on it and his face, and it is nearly there. And then it goes down. It goes all the way down to the bottom. And he walks after it. And he has got to do it for ever, because he tricked somebody. He tied up death, and nobody could die, not even if you chopped them up, and it was a big muddle. And my dad says that he does that. He does the washing up and then there is some more washing up. And there is a man who wrote a book about it, and he said to look at him when he is going down. Nobody looks at that bit. He is not pushing. He has got his hands in his pockets and he can see all of the view. And it is his stone, he knows every bit of it. And there is a beetle that does it. It has got a ball that is bigger than it is, and it pushes it with its back feet, and if it rolls away then it goes and gets it. And nobody thinks that it is sad. So it might be that you only have to not mind about the top. My dad was singing. He was doing the pans.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: bc44069bcd7351c0e0f9ca2132664614, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 07fb15012143c5fd987c032b922aea61, type: 3}
+  Sky: {fileID: 2100000, guid: 3cb150bc219a7add2eea16f49ebfcd7b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c90873497937ab6128c1df0f8b5438c8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 78f957ec174dae98716a67c058dd139c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 18016200
+    RestlessExitVolume: 18013000
+    FrenzyEnterVolume: 18062600
+    FrenzyExitVolume: 18053000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is No More Ridiculous Than a Dog Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is No More Ridiculous Than a Dog
+  Description: There's a poet, he's got a bit of money this week, and he's coming through the gardens of the palace, very slowly. People go round him. He's got a hat on, and he's got a ribbon in his hand, it's blue, it's silk, and it goes down, and there's a lobster on the end. It's having a look at a pigeon. So they've come over. There's a man with a stick and he says, sir, really. And he says, why? He says, I like them. They're quiet, they're serious, they know what's at the bottom of the sea, and they don't bark. Well, there's no answer to that. He'd got it out of a net. He'd bought it, they were going to eat it. And it goes along, it goes tick tick tick on the gravel, it's got a lot of feet to think about. A little girl gave it a biscuit. Some people say it never happened, there wasn't any lobster. There's a lady wrote it down, though, and she said it was him and he held the ribbon ever so loosely.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 07b9e4f1933a515c65be6138c66c72b7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f41b7b8572630abbd5b948882524363, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: bc715962fd4fff56eade53ead082d617, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 569dc39c80e5e37e71b0dae744e71685, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ddccc1b30497adc59652a2b4863e74f7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 14500
+    FrenzyExit: 13900
+    RestlessEnterVolume: 42543200
+    RestlessExitVolume: 42540000
+    FrenzyEnterVolume: 42592600
+    FrenzyExitVolume: 42583000

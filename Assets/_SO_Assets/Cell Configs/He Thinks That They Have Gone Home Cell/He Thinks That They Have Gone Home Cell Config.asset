@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Thinks That They Have Gone Home Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Thinks That They Have Gone Home
+  Description: The core is a blancmange. It is how he tells. He is a Mr Capstick, and he lives in a football, and he does not follow football. He has got a dresser and a rug and a good armchair. He thinks that it is the weather. He moved in at the end of the summer and it was ever so still, it was in a cupboard. And then there was a Saturday. He has got hooks for everything now. He has got a strap on the chair. It goes up and it comes down, and it goes round, and there is a man who bounces it, and there is a great big roar that comes in at the stitches, he thinks that is the sea. And you look at the blancmange. If it is only trembling then you can pour the tea. And today it has been the worst that he has ever known. It has been two hours. He has been on the ceiling with the cat. And then it stopped. Somebody put it down, ever so gently, and turned it so that the lace was at the front. And it went quiet. It has gone so quiet out there that you can hear a flag. He thinks that they have all gone home. He has got the cups down off the hooks. He has put his slippers on, and he is cutting himself a slice. And there is a pair of feet. It is only the one pair, a long way off, and they are running.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3668dac9ded7bb4768f60ae1d8fe0f1e, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 40022ad101f45a985f205696c1d84ea0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6c62a0573ff4a3625c541441e62ec973, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 234579200
+    RestlessExitVolume: 234576000
+    FrenzyEnterVolume: 234632600
+    FrenzyExitVolume: 234623000

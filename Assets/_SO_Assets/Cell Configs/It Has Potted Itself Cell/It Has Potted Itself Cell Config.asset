@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Potted Itself Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Potted Itself
+  Description: Looking down on a snooker table with a python in it, in one pocket and out of the next, and the core's the white. It lives in the flat upstairs. It's come down the pipe. And it was the semi final. And a man's potted the blue and it's not dropped, and he's bent down to have a look, and the pocket's looked back at him. And it's come up, and gone along the cushion, and gone down the next one. And it's done all six. And nobody's gone near it. And the referee's got white gloves on. And he's said, well, it hasn't touched a ball. So it's still in. It's better than what the other fella's doing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f9215ba06389947df2334f905ed2639c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9faa43347da5e2e63d7f7cd69434a572, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 46717200
+    RestlessExitVolume: 46714000
+    FrenzyEnterVolume: 46766600
+    FrenzyExitVolume: 46757000

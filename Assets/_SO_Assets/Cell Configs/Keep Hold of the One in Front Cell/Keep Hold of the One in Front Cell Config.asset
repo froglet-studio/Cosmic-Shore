@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Keep Hold of the One in Front Cell Config
+  m_EditorClassIdentifier:
+  CellName: Keep Hold of the One in Front
+  Description: There was a storm on Tuesday and it got cold, and they all came out. They don't discuss it. Somebody sets off and somebody else puts a feeler on her tail, and there's somebody on theirs, until there are sixty of them going across the bottom of the sea in single file, day and night, like a school trip. It's easier, behind. The one in front does the work, and when she's tired she drops back and it's the next one's go. If a triggerfish comes they all turn into a circle, tails in, prickles out, and wait till it's gone away. Then there's the business of who's in front. This lot met their own back end, about an hour ago. They're making very good time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 40d77abeeb42be9660e272c7830b0277, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f396e53c67dcb2e69a02f88f8c2e761, type: 3}
+  Sky: {fileID: 2100000, guid: 742190095c440e374ae64cee5b6a5516, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 22707ae6d83c02d7e1c785e390d0e6ff, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ad211f4c6a26bc64939e0db62a35eec8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 13900
+    FrenzyExit: 13300
+    RestlessEnterVolume: 17687200
+    RestlessExitVolume: 17684000
+    FrenzyEnterVolume: 17735600
+    FrenzyExitVolume: 17726000

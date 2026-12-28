@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had It Turned Round to Face the Wall Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had It Turned Round to Face the Wall
+  Description: He was the nicest looking person that anybody had ever seen. And somebody painted him, and it was so good that he was cross with it. Because it was going to stay like that and he was not. And he said, I wish it was the other way round. He said, I would give anything. And then he was horrible to a girl. And he got home, and he looked at it, and there was something about the mouth. It was only a little bit. And he put a cloth over it. And he did lots and lots of things after that, and he was always out, and everybody said, you never get any older, what do you do. And it was twenty years. And he had it up in the attic, in his old schoolroom, and he had got the only key. And he used to go up with a mirror. And he held it up next to it. And it had gone all bald, and it had got one hand that was red. And he thought that if he got rid of it then that would be that. So he got the knife. And they heard a shout. And they went in, and the picture was lovely, it was all new. And there was an old man on the floor and they only knew who it was from his rings. And my school photo is on the stairs. I do check it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dc80b20fbd4f09adf84d2d27172dc6c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2ed7047a224bf9c19a1a35a0c82ffd68, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cde2a29134bdd22406a859c70c166382, type: 3}
+  Sky: {fileID: 2100000, guid: ef19dd0f7ad08051c986cf4914a8ba1d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5f55eb07b02e7df3e532e414614e4b92, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5eb1c7a17d855fd1060193f012843315, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 55241200
+    RestlessExitVolume: 55238000
+    FrenzyEnterVolume: 55287600
+    FrenzyExitVolume: 55278000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Bird Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Bird
+  Description: They were new. They're wood, they were made to measure, somebody'd come round with a tape. You pull one string and they go up and you pull the other one and they go flat, and you'd got them just so, with the light coming in in stripes. Then there was a noise. It was like somebody dropping a xylophone. And there's a head in the middle, looking out, with one slat over its eyebrow and one under its chin and its ears pressed down, and two paws. It isn't stuck. It's perfectly comfortable. It only wanted to see who it was. It was a pigeon. You can hear it breathing on the glass. There's nine of them bent, and one's come right off and it's hanging, and it's still going round. It's got its own window, in the kitchen, with a cushion on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 25cbd02e861addd28c161a31a0ddf919, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c7d4995156333960343d5d99038f4752, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c585751b7e0f2a2def1d7c81ab25a147, type: 3}
+  Sky: {fileID: 2100000, guid: 0c56e12a6cbd200007c5a4c740b9d0e3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 36f8feac470cea2f45495ec4c50fef80, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a7299197dd2d94237557a2b6320e0b11, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 14267200
+    RestlessExitVolume: 14264000
+    FrenzyEnterVolume: 14316600
+    FrenzyExitVolume: 14307000

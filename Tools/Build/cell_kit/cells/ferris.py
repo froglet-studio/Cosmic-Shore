@@ -182,7 +182,7 @@ SHOTS = {
     "great": aloft(0.4, 930, 170, 0.75),
     "fair": by(6, -280, 260, -170, 92),
 }
-PARTS = {"nucleus": "Swings", "membrane": "Lampions", "cytoplasm": ("Confetti", "streams"), "sky": "Moonring"}
+PARTS = {"nucleus": "Pennyfarthings", "membrane": "Bigdipper", "cytoplasm": ("Matinee", "streams"), "sky": "Switchback"}
 FLORA = [
     {"species": "Trumpet", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},

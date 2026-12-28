@@ -186,7 +186,7 @@ SHOTS = {
     "inside": by(7, 230, -210, 40, 86),
     "grass": by(9, 560, 220, -30, 94),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Canopy", "cytoplasm": ("Samara", "streams"), "sky": "River"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Canopy", "cytoplasm": ("Samara", "streams"), "sky": "Lanternroom"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Barley", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

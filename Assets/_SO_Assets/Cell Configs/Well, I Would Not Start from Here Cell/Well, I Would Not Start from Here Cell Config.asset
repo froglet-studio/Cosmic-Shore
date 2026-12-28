@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Well, I Would Not Start from Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: Well, I Would Not Start from Here
+  Description: The core is the thing that you can not miss. They have all missed it. There are ninety cars in the lane, and in every one of them there is somebody who is not speaking. Turn left where the pub used to be. Go on past the horse, unless he is in. If you come to a bridge then you have gone too far, and they have all been over the bridge twice, and they waved to one another. She said that they should have asked. He is asking now. The old man has been leaning on that gate since the spring, and he does love this. He takes off his hat. He looks up the lane, and he looks down the lane, and he breathes in through his teeth. Now then, he says, and he turns all the way round with his back to it, and it is as high as a hill and it is bright orange, and he points at the bridge.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 09a57da9f84a080d8dd64e2760d0ac60, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 959c83bcea88dfbd3237a15f3f337e17, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c96ef4aeb44f55f4527d7761e7d60b01, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 71606200
+    RestlessExitVolume: 71603000
+    FrenzyEnterVolume: 71662600
+    FrenzyExitVolume: 71653000

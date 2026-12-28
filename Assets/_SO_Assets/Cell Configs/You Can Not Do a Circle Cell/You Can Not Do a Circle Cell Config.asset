@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Not Do a Circle Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Not Do a Circle
+  Description: There are two knobs. That one goes along, and that one goes up and down. And there is a little line that comes out wherever you go, and you can never take it off. So if you want to do a house, and then a tree, the house and the tree have to be joined on. I did some stairs. Everybody can do stairs. If you want to do a circle then you have to turn both of them at the same time, and one has to be slowing down while the other one is speeding up, and it comes out like a potato. It is silver dust in there. It sticks to the glass, and the point scrapes it off, so the line is not really a line, it is a gap, and you are looking in at the dark. And when you are fed up you turn it over and shake it, and it is all gone. My sister did a whole castle. It took her all of Sunday. Then the dog sat on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6e94b9e19071dfdd88902d722e2874c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7d7abb4517cc48fd151c101dee9a49a5, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bc1580f4f5a4a91c3c70acc033ac36a3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: adf136a1419dd039ad4d80c62789e6ff, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 28666200
+    RestlessExitVolume: 28663000
+    FrenzyEnterVolume: 28713600
+    FrenzyExitVolume: 28704000

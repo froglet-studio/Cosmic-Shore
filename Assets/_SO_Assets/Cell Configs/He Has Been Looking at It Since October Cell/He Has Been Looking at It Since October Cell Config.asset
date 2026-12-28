@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Looking at It Since October Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Looking at It Since October
+  Description: It is the red one. He comes at ten to four, when school is out, and he stays till the lights go off, and there is a mark on the glass at the height of his nose that the girl wipes off every night. The core is him. He has got his hat on with the bobble. His hands are flat on the window and his nose is flat on the window and he has steamed it up. This is what it looks like from in here. There is a train going round. The bear has sat across from him for nine weeks, and has got to know him quite well. The two dummies in the winter coats do not look at anybody. It has a ticket on it with a number, and he has got nearly half of that, in a sock. What he does not know is that there was a lady in on Tuesday, with the same nose. The girl had to go up the ladder for the box. She has put a different red one in the window so that he would not see.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 528a892275e49e61b3ed814b84c776af, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c483856e4415c5d991e2a636ab45e823, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7d7a70cd0009518a745856ecdc0beab3, type: 3}
+  Sky: {fileID: 2100000, guid: 0e5d2db7aee8b1c32cee0b95196d3583, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ec312d406081617641a2775be2692153, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a0f70726743ccb387ee9e802f041d4d0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 136582200
+    RestlessExitVolume: 136579000
+    FrenzyEnterVolume: 136649600
+    FrenzyExitVolume: 136640000

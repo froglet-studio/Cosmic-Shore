@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Would You Mind Standing to One Side Cell Config
+  m_EditorClassIdentifier:
+  CellName: Would You Mind Standing to One Side
+  Description: The core is the moth ball. Somebody had put it in for them. It is such a nice thought, it is like a night light. It is a very good sleeve. It is satin, and it has got a hole near the elbow, for the view. She is called Winifred, she has got a hundred and four of them in here in their beds, and she has read them the label. And at a quarter past eight she claps. She says, now then, would you mind standing to one side. And they all get out in their night shirts, and they stand along the seam with their backs in. And it comes down the middle. It is an arm. It has got a watch on it. They count the hairs. And then it is trams, and somebody's umbrella, and there is a very nice man who says good morning, and at six it goes out again backwards. And then there was an April when it did not come. The coat went on a rail in a shop, it had got a ticket. They stood along the seam at a quarter past eight, all the same. It was May when somebody put an arm in. It was thin and it had got a stick. She stopped at the elbow. She said to the girl, there is a hole. She said, I shall take it, I have got a bit of blue. She did the sleeve and she did the hem. She did look at the one by the elbow. She has left that one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66a340bb0d838f5e7532ebfdc906e2e2, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7545ddd87ea8d626c49f9b71cf56abab, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fbe63ab9f5ee1465e20d3ed7bd983046, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 132335200
+    RestlessExitVolume: 132332000
+    FrenzyEnterVolume: 132393600
+    FrenzyExitVolume: 132384000

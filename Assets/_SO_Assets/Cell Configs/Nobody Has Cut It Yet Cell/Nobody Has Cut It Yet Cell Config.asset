@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Cut It Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Cut It Yet
+  Description: She was getting dressed. She had got one shoe on. And it was twenty to nine in the morning, and a letter came, and he was not coming. So she stopped all of the clocks. And she shut the curtains. And she did not take the dress off, not ever, and she never put the other shoe on. And there was the breakfast, all laid out on a long table, for everybody. And there was the cake in the middle. And she said, leave it. So they left it. And that was a very long time ago. And it is all over cobwebs, and you can not see what it was, and there are spiders with spotty legs running in and out of it, as if something big had happened in there. And you can hear the mice behind the wall. And there are beetles, and they are a bit deaf. And a boy came to play. And she said, what do you think that is, where those cobwebs are. And he said, I can not guess what it is. And she said, it is a great cake. A bride cake. Mine. And there was a girl there, and she was ever so pretty, and she said that he had thick boots. And she had been told to say that. And round and round the table they went.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57422aefa0a5359f044ce96b450dd36e, type: 3}
+  Sky: {fileID: 2100000, guid: 2aadc69161ecd50509779c66e67c4dfd, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5332135af96a96b0312ee8f5896b819e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f7b50861883aaedae205ef1f26f17acd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 65018200
+    RestlessExitVolume: 65015000
+    FrenzyEnterVolume: 65064600
+    FrenzyExitVolume: 65055000

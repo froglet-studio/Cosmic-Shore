@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Real Gold and It Grows Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Real Gold and It Grows
+  Description: She had got the best hair out of everybody. It was yellow and it went all the way down, like a field. And there was one of them who could not leave things alone, and he got in when she was asleep and he cut it all off. All of it. And in the morning her husband was so angry that he was going to break every bone in him, and he is the one with the hammer. So he said, wait, wait, I will get her some new hair. And he went down under the ground where the dwarfs are, and he said nice things to them, and they made some out of gold. It was so thin that it moved when you breathed on it. And you just put it on her head and it stuck, and it grew, like the other sort. And she had a look in the mirror. And while they were at it they made a ship that folds up and goes in your pocket.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 689fb064e5e709a5e14fc2082a7dd098, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: 06a8ac0ac1ebc3757336d4facbb2bb72, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b0dce931db6a42d9758f30a5d9f442a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 176e53d32a156b06c46c278238026d77, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 75220200
+    RestlessExitVolume: 75217000
+    FrenzyEnterVolume: 75267600
+    FrenzyExitVolume: 75258000

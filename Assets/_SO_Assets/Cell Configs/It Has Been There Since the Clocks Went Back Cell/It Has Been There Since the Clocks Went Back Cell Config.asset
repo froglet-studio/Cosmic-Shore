@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been There Since the Clocks Went Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been There Since the Clocks Went Back
+  Description: There's a lady, and she's got a house on a hill, and there's a noise. It's under the kitchen. And it's sort of snoring. And there's a little door at the side, for the pipes, it's about that big, and it's been pushed in. And she's got the torch and she's had a look. And there's a bear. It's got its feet up. And they've sent a man, and he's played it a barking dog on a tape, and it's gone back to sleep. And they've put a trap out with a chicken in it, and they've caught a different bear. And it goes out at night, does the bins, and it's back for six. It has to breathe in to get through the door. She's heard it thinking about it. And her grandson's been and he's said, is it in the bedroom. And she's said, no. It's in the basement, it's got its own place.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c73677fd49094e9148d9aaede746f066, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cfdddf1078730c9c7ddf222161949529, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 74950200
+    RestlessExitVolume: 74947000
+    FrenzyEnterVolume: 74998600
+    FrenzyExitVolume: 74989000

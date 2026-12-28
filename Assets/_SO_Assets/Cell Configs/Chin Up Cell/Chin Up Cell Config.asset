@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Chin Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: Chin Up
+  Description: The core is the knot. It is nearly a knot. His father has got hold of both of the ends, and he can only do it on himself, so he has gone round behind and he is doing it like that, with his chin on the top of the boy's head. Over, he says, and round, and up through the hole. It is through. It is behind the ear. They have had it come out as a bow, and as a sort of fish. One end is always too long. It goes out of the door, and down the stairs, and right round the garden, and the other end is about as long as a thumb. They start again. All down the road, in every window, there are two people standing like that, very still, with their chins up. There. That is not bad. His father has not let go of it yet. He just has a bit of a look.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c7fb3132282b91467000f9a56459c2b, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf7cbeff207b3d74eaf99fe704a5588f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cc2e544586b1bee2ccf5873b7cdc3d4c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 106071200
+    RestlessExitVolume: 106068000
+    FrenzyEnterVolume: 106133600
+    FrenzyExitVolume: 106124000

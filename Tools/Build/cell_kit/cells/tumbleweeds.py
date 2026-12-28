@@ -128,7 +128,7 @@ SHOTS = {
     "inside": {"pos": (C + place(FENCE - 0.4, 0.9, 40)).tolist(), "target": place(FENCE - 0.9, 0.1, 640).tolist(), "fov": 112},
     "coming": {"pos": place(FENCE + 1.9, 0.75, 940).tolist(), "target": place(FENCE + 2.5, -0.1, 600).tolist(), "fov": 98},
 }
-PARTS = {"nucleus": "Swings", "membrane": "Telegraph", "cytoplasm": ("Drought", "streams"), "sky": "Sundown"}
+PARTS = {"nucleus": "Rodeo", "membrane": "Telegraph", "cytoplasm": ("Drought", "streams"), "sky": "Hasallday"}
 FLORA = [
     {"species": "Saxifrage", "element": "Charge", "count": 6, "cap": 10, "sites": W.BED, "scale": 0.8},
     {"species": "StarMoss", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},

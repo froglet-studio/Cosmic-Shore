@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Which One Is the Plough Cell Config
+  m_EditorClassIdentifier:
+  CellName: Which One Is the Plough
+  Description: It does it all at once, about four o'clock, with a long creak. The houses have got their doors on top. The church has its arms behind its head. You have to get into bed by climbing down to it. Milk has gone everywhere, and nobody minds. A dog is standing on what was a wall. The town hall is saying that one looks like a duck. The chimneys all smoke sideways along the street. On Monday it will get up again and have bits of grass on it. Fly along over the front doors, between the smoke, down into a window, and out past the soles of its feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6142420adbabe6134cd2ce6dedff1cba, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f8d5a45296a98a49f1021ff3a8a7a545, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fdcfebb61bd1daefb3dd7cca1cfcf7e1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 57284200
+    RestlessExitVolume: 57281000
+    FrenzyEnterVolume: 57331600
+    FrenzyExitVolume: 57322000

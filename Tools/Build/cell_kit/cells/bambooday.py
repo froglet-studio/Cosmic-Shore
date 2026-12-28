@@ -218,7 +218,7 @@ SHOTS = {
     "above": {"pos": P(300, 940, 540).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-240, -560, 920).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Zoetrope", "membrane": "Shoal", "cytoplasm": ("Grain", "rings"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Tuktuk", "membrane": "Insideflower", "cytoplasm": ("Knuckles", "rings"), "sky": "Bambootime"}
 FLORA = [
     {"species": "Bamboo", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Maidenhair", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

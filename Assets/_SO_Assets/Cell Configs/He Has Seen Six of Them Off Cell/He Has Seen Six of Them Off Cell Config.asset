@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Seen Six of Them Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Seen Six of Them Off
+  Description: There's a door. Everybody knows the door. There's always about forty people stood opposite in the rain with cameras, and something's happened, somebody's resigned. They've got the lectern out. And it opens. And they all go click click click click, and it's the cat. He'd like to go out. He's had a look at it, and it's raining, and he's sat down on the step. So nobody can shut the door. He was from a dogs' home. He was got in for the rats, there'd been one went past behind somebody on the news. He's on the books, he's got a title. He's had, I think it's three. And there's six of them come up that step, waving, with their husbands and their wives, and there's six of them gone back down it with a box. He doesn't get up. There's a policeman who does the knocker for him. And there was a president's car, it was as long as a bus, it had all the flags on. And he'd gone to sleep underneath it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 346746bc01a2a1177672c2ed87a55fc6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 12374583f6eb146be7c2bf7611efba54, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 33c64db9fa2a29cc28ea9cd1146ccb8b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7e0966d0ea47af4b826e95bc980a739d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 74204200
+    RestlessExitVolume: 74201000
+    FrenzyEnterVolume: 74253600
+    FrenzyExitVolume: 74244000

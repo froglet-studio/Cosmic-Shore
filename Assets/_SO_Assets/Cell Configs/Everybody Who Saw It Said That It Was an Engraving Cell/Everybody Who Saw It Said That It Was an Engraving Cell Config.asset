@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Who Saw It Said That It Was an Engraving Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Who Saw It Said That It Was an Engraving
+  Description: There was a weaver in Lyon who had thought of a way to tell a loom what to do. It was a card with holes in it. Where there was a hole the hook went through and picked up its thread, and where there was not a hole it did not, and that was one line of the cloth. Then the next card came round. Some of the other weavers threw his loom in the river, because of what it would do to them. After he had died somebody made his portrait on it, in black and white silk, and he is sitting in a chair with a lot of little models behind him and a pair of compasses in his hand. You could not see the threads. It took twenty-four thousand cards. A man in London bought one, and he hung it on his wall, and when he had visitors he used to ask them how they thought it had been done. They said that it was an engraving. A duke said it, and he was looking at it from very near. The man in London was building an engine out of wheels, that was going to do sums. He had been thinking about the cards. The core is the picture, and it is still on the loom, and there is one card with a hole in the wrong place. Look at his ear.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9e898dad55431a2f28f882445449141f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 429979d766e7a2d5a16372eb11597707, type: 3}
+  Sky: {fileID: 2100000, guid: ce2fbc333711178b92690913b08e0cfd, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ef99e3b03d5237c891263c0827fcb27, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bf6173ac86774714f9d4bec9e5c7eed2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 25500
+    FrenzyExit: 24900
+    RestlessEnterVolume: 69984200
+    RestlessExitVolume: 69981000
+    FrenzyEnterVolume: 70057600
+    FrenzyExitVolume: 70048000

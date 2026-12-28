@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Walls Are Empty Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Walls Are Empty
+  Description: There was no wood. There was nothing out there but sand, and people digging for gold, and they were very thirsty people. So there was no wood, but there was no end of bottles. He put them in rows on their sides, with mud in between and the bottoms facing out, and he did not have to buy one of them. It took him a year and a half. In the evening the sun comes in through the wall, and everybody in the kitchen is green down one side and brown down the other. When the wind blows, the whole house hums. Come in at the door, wait until the sun is behind it, and go out through the hole where there is one bottle missing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6748ef289e3c517215902f7d591a2fee, type: 3}
+  Sky: {fileID: 2100000, guid: 8b5f6d709fa4b7c01ef825060aaa67da, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cea7420d4f062b5ea7275ff63fce5e7c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dc55e359b4187365dfb121190587985a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 63752200
+    RestlessExitVolume: 63749000
+    FrenzyEnterVolume: 63799600
+    FrenzyExitVolume: 63790000

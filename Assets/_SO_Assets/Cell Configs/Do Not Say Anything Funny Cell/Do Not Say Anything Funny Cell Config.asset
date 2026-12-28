@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Say Anything Funny Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Say Anything Funny
+  Description: He let my dad hold it first, and it is a real one, and it is as long as my arm and my other arm. And then he puts his head right back, so that he is looking at the roof, and it goes in. And it keeps on going in. You think, well, that must be all of it. And there is still some more. And then there is only the handle. It is not a trick! They did a photograph of the inside of him, and there it is, going past his heart. It pushes his heart over a bit. He said that anybody could do it, only when you put a thing at the back there, you are sick. It is so that you do not choke. It is the first thing that you ever learnt. And so he had to do it with a spoon every day for four years, until it gave up. And he wipes it, before and after. A doctor saw him do it, and that is how they thought of putting a tube down with a light on, to look at people. A real sword man was the first one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8b593c8318fc9b2df0d73abbcc14b4c8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3f64ff41fe4ec717dfae4a4b90f36ca3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2505aa44d8f9ddfee46cbcef8c16fb00, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f43573afc539fb199c0bb25cc304a985, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 7200
+    FrenzyExit: 6600
+    RestlessEnterVolume: 12050200
+    RestlessExitVolume: 12047000
+    FrenzyEnterVolume: 12097600
+    FrenzyExitVolume: 12088000

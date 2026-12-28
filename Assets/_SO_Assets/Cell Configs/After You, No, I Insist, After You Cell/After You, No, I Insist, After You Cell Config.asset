@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: After You, No, I Insist, After You Cell Config
+  m_EditorClassIdentifier:
+  CellName: After You, No, I Insist, After You
+  Description: The core is the stone that is in the way. There is a cave with a way in at each end, and there is one place in the middle that is about as wide as a letter box. And a Mr. Alder had got to it from the one side, and at exactly the same moment a Mr. Finch had got to it from the other. They could see each other's lamps. Mr. Alder said, after you. And Mr. Finch said, no, after you. And Mr. Alder would not hear of it. They are both very well brought up. That was at ten past eleven. And there were some people behind Mr. Alder, and there were some behind Mr. Finch, and they all thought that somebody else would say something. By four o'clock it was out of the door at both ends and round the car park. There was a coach. A lady came down it selling tea. They have found out that they both keep bees, and that they have been to the same hotel. Neither of them will budge. And there was a little boy, at the back, on the one side, and he was fed up. He went and he sat down on a rock, and there was another way through. It was behind the rock. It was quite wide, you could have got a pram down there. And he went along it, and he came out at the other end, and he looked at all those people. And there was a little girl sitting on the other end of it. He had his mouth open to tell them. And she put her finger up, and she said, wait, they are getting to the bit about the bees.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12827fc1fc9c9975b50c4b5eb9c02096, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f6387f95d138aa58cf94bfd4566a81b5, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ceab330398b0015f502e84fb76a51936, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f96e6d3aeae06e5850cfaa7996f649f4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 178250200
+    RestlessExitVolume: 178247000
+    FrenzyEnterVolume: 178305600
+    FrenzyExitVolume: 178296000

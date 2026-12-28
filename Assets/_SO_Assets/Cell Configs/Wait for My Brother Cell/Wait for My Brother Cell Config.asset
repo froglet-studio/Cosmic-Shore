@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Wait for My Brother Cell Config
+  m_EditorClassIdentifier:
+  CellName: Wait for My Brother
+  Description: It is a bridge, and it goes trip trap. And there is a troll under it, and he has got eyes like plates and a nose like a poker. And there are three goats and they have all got the same name! And the little one goes first. And he says, who is that on my bridge? And the little goat is not brave at all. He says do not eat me, there is a bigger one coming. And the next one says it as well. And I said to my dad, that is not very nice. He is telling on his brother. And dad said no, he knows his brother. And the troll could have had one goat. And he could have had two goats. He said yes both times, because the next one was going to be better. And there is a test that they do with a sweet. You can have one now, or if you wait then you can have two. And they say that you should wait! And that is what he did. He waited, and it was the biggest one that he had ever seen. And it had horns. And they got to the grass and they were so fat that they could not walk home. And there is nobody on that bridge now. And you still go a bit quicker over the middle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 443f93b641c08fa22467e36b4805c6d0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 124cafb70c3c89919a0d391252dece52, type: 3}
+  Sky: {fileID: 2100000, guid: 8712e35a6bb95adc2b61cc53a8949341, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6d29bcd6aa7e6ab0a0d28a35e59ef3da, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0159d9a76f1974372e46806d94c945a9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 29349200
+    RestlessExitVolume: 29346000
+    FrenzyEnterVolume: 29395600
+    FrenzyExitVolume: 29386000

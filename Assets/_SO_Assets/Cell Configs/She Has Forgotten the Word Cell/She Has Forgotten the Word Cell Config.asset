@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Forgotten the Word Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Forgotten the Word
+  Description: There is a word that makes it start and there is a word that makes it stop, and the girl knows both of them, and the girl has gone out. It was very nice to begin with. Then it was over the edge of the stove, and then it was up to the table, and then the front door came open on its own. Now it has got to the baker's. It is warm and it is as deep as a horse. People are sitting on their roofs with spoons. If anybody wants to come home tonight then they are going to have to eat their way in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5e4a97d24eb6042603f5e04df0653a00, type: 3}
+  Sky: {fileID: 2100000, guid: f7571ea8ebbb28f40a074b1f10d9a51a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9f9b14b16c4fceac576a9e527ccc3ba1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: da8a90d7c72f422d844c7be6c35d3466, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 77497200
+    RestlessExitVolume: 77494000
+    FrenzyEnterVolume: 77544600
+    FrenzyExitVolume: 77535000

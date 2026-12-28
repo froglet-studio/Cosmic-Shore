@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Is to Let Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Is to Let Go
+  Description: The core is the hill, and it is asleep. It is resting on the posts. They are only small oak posts, and they were put in a very long time ago and told to hold it up, and nobody has been back to say that they can stop. So they are holding it up. They don't talk much. They don't scratch. A new one came down on the last cart, and he has got a question. He would like to know what happens if they all let go at once. The oldest post waited until the new one had gone to sleep. Then he said that somebody did, in 1840. He had to sneeze. And nothing happened at all. The hill stayed exactly where it was. He has never told the others. He said that it is very good for a post to have something to hold up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ebdf954bff477d8ed612365dc3f423d1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: eaef5dc545a81c2415a1fae38a3ec899, type: 3}
+  Sky: {fileID: 2100000, guid: 64f5405ee2908c4bb804f7758e936fad, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e951e248ced2e6edbadee336bd6fb1d0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 47062e5174ae4df0ad28baf1dff570be, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 180033200
+    RestlessExitVolume: 180030000
+    FrenzyEnterVolume: 180087600
+    FrenzyExitVolume: 180078000
