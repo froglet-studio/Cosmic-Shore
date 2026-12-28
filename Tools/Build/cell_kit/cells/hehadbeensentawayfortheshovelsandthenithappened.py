@@ -238,7 +238,7 @@ SHOTS = {
     "cabbages": eye([350, -450, -1600], [340, -690, -620], 40),
     "ice": eye([-900, 500, -1500], [0, -80, 0], 66),
 }
-PARTS = {"nucleus": "Nautilus", "membrane": "Icicles", "cytoplasm": ("Snowflake", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Nautilus", "membrane": "Icicles", "cytoplasm": ("Snowflake", "streams"), "sky": "Shecomesdowneventually"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

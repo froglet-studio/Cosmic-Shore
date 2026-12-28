@@ -17,7 +17,7 @@ SEED = 1737
 NAME = "It Has Been There Since the Clocks Went Back"
 DESCRIPTION = "There's a lady, and she's got a house on a hill, and there's a noise. It's under the kitchen. And it's sort of snoring. And there's a little door at the side, for the pipes, it's about that big, and it's been pushed in. And she's got the torch and she's had a look. And there's a bear. It's got its feet up. And they've sent a man, and he's played it a barking dog on a tape, and it's gone back to sleep. And they've put a trap out with a chicken in it, and they've caught a different bear. And it goes out at night, does the bins, and it's back for six. It has to breathe in to get through the door. She's heard it thinking about it. And her grandson's been and he's said, is it in the bedroom. And she's said, no. It's in the basement, it's got its own place."
 SUBJECT = "A black bear hibernating in the crawl space under a house in California, squeezing through the vent door"
-PARTS = {"nucleus": "Shutthatdoor", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Halfwayisfar"}
+PARTS = {"nucleus": "Hesstillinit", "membrane": "Oneofeach", "cytoplasm": ("Leaf", "even"), "sky": "Halfwayisfar"}
 ORIGIN = {
     "maker": "a living bear who isn't in anybody's way",
     "today": "a lady with a torch",

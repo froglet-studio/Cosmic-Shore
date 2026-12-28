@@ -17,7 +17,7 @@ SEED = 1944
 NAME = "They Have Let It a Ladder Down and They Have All Run"
 DESCRIPTION = "There's a village in India and there's a well. And there's a noise coming out of it in the morning. So the lady's looked over, and there's a leopard. It's swimming round. It's been after a cat. And it's looked up at her. And there's soon forty people looking down, and it's looking up, and somebody's chucked it a tyre. So it's sat on the tyre. And they've had a talk about it. And they've got the long ladder, and they've tied it on, and they've let it down. And then somebody's thought. And they've all looked at the ladder. And they've all gone. You never heard so many doors. And it's come up very careful, one foot and then another foot. And it's looked over the top. And there's nobody there. And there's the cat."
 SUBJECT = "leopard fallen in a well rescued with a ladder by Indian villagers"
-PARTS = {"nucleus": "Splash", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Alongwaydown"}
+PARTS = {"nucleus": "Itisdeceptivelyspacious", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Alongwaydown"}
 ORIGIN = {
     "maker": "a living leopard who has found the ladder",
     "today": "forty people, looking down",

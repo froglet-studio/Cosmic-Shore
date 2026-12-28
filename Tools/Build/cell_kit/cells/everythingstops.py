@@ -189,7 +189,7 @@ SHOTS = {
     "bus": eye([-820, -420, -660], [200, -640, 0], 104),
     "crossing": eye([-60, -640, 940], [0, -560, 0], 108),
 }
-PARTS = {"nucleus": "Nightbus", "membrane": "Telegraph", "cytoplasm": ("Duckling", "even"), "sky": "Everythingtheyown"}
+PARTS = {"nucleus": "Allofyouacross", "membrane": "Telegraph", "cytoplasm": ("Duckling", "even"), "sky": "Everythingtheyown"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

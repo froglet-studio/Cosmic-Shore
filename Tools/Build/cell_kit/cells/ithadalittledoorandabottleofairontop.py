@@ -242,7 +242,7 @@ SHOTS = {
     "canary": eye([-500, -250, -1850], [-310, -260, -640], 34),
     "miners": eye([200, -300, -1950], [420, -600, -560], 42),
 }
-PARTS = {"nucleus": "Molecule", "membrane": "Signals", "cytoplasm": ("Feather", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Molecule", "membrane": "Signals", "cytoplasm": ("Feather", "even"), "sky": "Rifling"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -239,7 +239,7 @@ SHOTS = {
     "bird": eye([100, 250, -1600], [-330, 400, -430], 56),
     "other": eye([-500, 420, -1200], [380, 300, 560], 60),
 }
-PARTS = {"nucleus": "Snowglobe", "membrane": "Kites", "cytoplasm": ("Snowflake", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Snowglobe", "membrane": "Kites", "cytoplasm": ("Snowflake", "even"), "sky": "Library"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

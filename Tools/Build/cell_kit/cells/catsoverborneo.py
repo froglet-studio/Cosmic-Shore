@@ -208,7 +208,7 @@ SHOTS = {
     "under": eye([420, -560, -900], [-60, 420, 0], 104),
     "roofs": eye([-880, -360, -560], [260, -720, 240], 100),
 }
-PARTS = {"nucleus": "Goldfishbowl", "membrane": "Alleycats", "cytoplasm": ("Paw", "even"), "sky": "Comingdown"}
+PARTS = {"nucleus": "Goldfishbowl", "membrane": "Nobodysawathing", "cytoplasm": ("Paw", "even"), "sky": "Comingdown"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Acacia", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.5},

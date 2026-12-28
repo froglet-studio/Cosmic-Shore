@@ -228,7 +228,7 @@ SHOTS = {
     "coin": eye([-250, -450, -1600], [0, -580, -330], 40),
     "crown": eye([900, 950, -1250], [0, 300, 0], 54),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Chandeliers", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Druse", "membrane": "Chandeliers", "cytoplasm": ("Star", "even"), "sky": "Toedancers"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

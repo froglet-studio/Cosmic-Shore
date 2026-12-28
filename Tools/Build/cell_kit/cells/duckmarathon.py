@@ -17,7 +17,7 @@ SEED = 1714
 NAME = "It Had Been Saving Itself for the Last Mile"
 DESCRIPTION = "It's New York, and it's the marathon, and there's fifty thousand of them. And there's a duck. It's a white one, it's called Wrinkle. And somebody's made it some shoes. They're red. And it's come out on to the road and it's running. It's going like this, it's all from the hips. And there's a man who's trained for a year. He's had his toenails off. And he's heard this noise behind him, slap, slap, slap. And it's gone past. It didn't look at him. And everybody's shouting, go on, duck. They'd not been shouting for him. And there's a woman on the corner with a cup of water, she's held it down, it's had it, it's had the cup. Well, it only did the half a mile. But they gave it a medal. It's got it on in the bath."
 SUBJECT = "A white pekin duck in red shoes running the New York marathon among the runners"
-PARTS = {"nucleus": "Onlyaminute", "membrane": "Onetoomanyinthelegs", "cytoplasm": ("Petal", "streams"), "sky": "Itisntmine"}
+PARTS = {"nucleus": "Onlyaminute", "membrane": "Onetoomanyinthelegs", "cytoplasm": ("Petal", "ripples"), "sky": "Itisntmine"}
 ORIGIN = {
     "maker": "a living duck in red shoes",
     "today": "a man who has trained for a year",

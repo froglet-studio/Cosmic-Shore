@@ -239,7 +239,7 @@ SHOTS = {
     "postman": eye([-100, -350, -1950], [40, -640, -700], 40),
     "mule": eye([-1000, -200, -1600], [-460, -620, -420], 46),
 }
-PARTS = {"nucleus": "Dice", "membrane": "Signals", "cytoplasm": ("Button", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Dice", "membrane": "Signals", "cytoplasm": ("Button", "streams"), "sky": "Billfull"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

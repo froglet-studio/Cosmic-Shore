@@ -251,7 +251,7 @@ SHOTS = {
     "car": eye([420, -330, -1950], [0, -520, -780], 38),
     "band": eye([-1500, 450, -1000], [-350, -30, -100], 50),
 }
-PARTS = {"nucleus": "Gears", "membrane": "Climbers", "cytoplasm": ("Snowflake", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Gears", "membrane": "Climbers", "cytoplasm": ("Snowflake", "even"), "sky": "Sierra"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
