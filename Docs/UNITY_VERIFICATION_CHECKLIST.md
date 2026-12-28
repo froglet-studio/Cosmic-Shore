@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 How Long Has It Been Like That, No, No, I Insist, Lift Your Feet, Yours Is in the Oven, Ooh, They Are Like Ice, Sit Down, Love (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "How Long Has It Been Like That, No, No, I Insist, Lift Your Feet, Yours Is in the Oven, Ooh, They Are Like Ice, Sit Down, Love". Never run in Unity. Toy Box, Cell Selector.
+
+1. **How Long Has It Been Like That**: Down the river from its nose to its hall, and round the doctor
+2. **No, No, I Insist**: Along the path between the two of them, somebody has got to
+3. **Lift Your Feet**: Through the sock storm, up the bag, and round the hose
+4. **Yours Is in the Oven**: Between the two plates, over the sunset, and out by the oven door
+5. **Ooh, They Are Like Ice**: Under their hands, and all the way along the mittens' string
+6. **Sit Down, Love**: Round the chair, past her hand, and through the steam
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Come in Its Nightie, It Says Out Here, It Is Quarter to Five, Just the Landing One, You Do Not Want to Start From Here, They Have Left a Note About the Boiler (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Come in Its Nightie, It Says Out Here, It Is Quarter to Five, Just the Landing One, You Do Not Want to Start From Here, They Have Left a Note About the Boiler". Never run in Unity. Toy Box, Cell Selector.

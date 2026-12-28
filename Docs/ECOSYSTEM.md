@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**How Long Has It Been Like That, No, No, I Insist, Lift Your Feet, Yours Is in the Oven, Ooh, They Are Like Ice, Sit Down, Love** (2026-12-25), six cells:
+
+- **How Long Has It Been Like That**: It's up on the couch. The doctor's having a feel of it. It's only when it rains, and has it been lifting anything, and there's a barge says ooh, careful.
+- **No, No, I Insist**: It's stopped. It's got its hat off. He says no, no, you first, and it says no, please, and there's eleven thousand tons of it stood on one foot.
+- **Lift Your Feet**: It's got the hoover out. It's doing under the village. They've all got their feet up, and there's a cow, and it's had one of somebody's socks.
+- **Yours Is in the Oven**: There's a plate on top of it. It's gone a bit dry round the edge. She's kept it back for him. It's ten to nine, and there's still some of the pink.
+- **Ooh, They Are Like Ice**: It only wants to hold hands. He's had mittens knitted for it, on a string. It's holding a tree. The tree says it's fine, it's fine, just warn me.
+- **Sit Down, Love**: They've sent somebody he knows. She's got his hand. There's a kettle on, she's had to move that. He says he feels fine, and there's a carrot on the floor.
+
 **It Has Come in Its Nightie, It Says Out Here, It Is Quarter to Five, Just the Landing One, You Do Not Want to Start From Here, They Have Left a Note About the Boiler** (2026-12-25), six cells:
 
 - **It Has Come in Its Nightie**: It's put the daffodils out. It's half past January. There's lambs stood in the snow looking at it, and it's got the calendar the wrong way up.
