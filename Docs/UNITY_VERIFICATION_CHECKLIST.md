@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Mind Your Head, It Is Ten Past Three, They Did Try Everything Else First, It Depends Who You Ask, Is That a Thumb, He Has Bought a Boat Now, The Loft Is Behind the Shed (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mind Your Head, It Is Ten Past Three, They Did Try Everything Else First, It Depends Who You Ask, Is That a Thumb, He Has Bought a Boat Now, The Loft Is Behind the Shed". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Mind Your Head, It Is Ten Past Three**: In at midnight and through every hour, and breathe in at three.
+2. **They Did Try Everything Else First**: Along the front, right to the end of the pier, and back for tea.
+3. **It Depends Who You Ask**: Start where you can, and keep going until somebody says something.
+4. **Is That a Thumb**: In through the frame, round by the sun, and have a look at the corner.
+5. **He Has Bought a Boat Now**: Have the biscuit, and go down it all the way round to the boat.
+6. **The Loft Is Behind the Shed**: Over the knobs, and back along the rings, between the pans.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Else Thinks So, That Is Only Eight, It Was a Spoon, You Did Tick the Box, They Have Asked Him to Come Down, It Comes Up to Here (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nobody Else Thinks So, That Is Only Eight, It Was a Spoon, You Did Tick the Box, They Have Asked Him to Come Down, It Comes Up to Here". Never run in Unity. Toy Box, Cell Selector.

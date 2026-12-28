@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Mind Your Head, It Is Ten Past Three, They Did Try Everything Else First, It Depends Who You Ask, Is That a Thumb, He Has Bought a Boat Now, The Loft Is Behind the Shed** (2026-12-25), six cells:
+
+- **Mind Your Head, It Is Ten Past Three**: Everybody has heard of the small hours. These are them. One o'clock comes up to about here. Three you have to go through sideways. There is a man in his pyjamas on his hands and knees, trying to get out at four, and the clock is all round him and it has got its elbows in.
+- **They Did Try Everything Else First**: They tried everything else first, and this is the last resort. It has got a pier and one hotel. The vacancies sign has never been off. Everybody on the beach looks as though they had meant to be somewhere else, but the ices are very good, and nobody has ever asked to leave.
+- **It Depends Who You Ask**: That side you can. That side you can't. This is the bit in the middle. Nobody has put a line down. There is a man in a deck chair on it with a barbecue, and there is another man coming over with a book, and he is reading it as he walks, and he has slowed down.
+- **Is That a Thumb**: You have to look at the big picture. It goes all the way round and over the top and it has got a gold frame. It took nine men and a crane. He is down in the corner with his glasses on his head, and he says, is that a thumb.
+- **He Has Bought a Boat Now**: It is a slippery slope. It starts at the top with one biscuit, and it goes round and round and down. By the second bend he has got a hat. By the fourth bend there are nine dogs. Everybody on it is waving, and there is a queue at the top, and it has only got one biscuit.
+- **The Loft Is Behind the Shed**: It has been put on the back burner. So has the shed, and the loft, and learning the clarinet. It is an ordinary hob but the pans go back and back. They are all just keeping warm. There is nothing at all on the front one, it is very clean.
+
 **Nobody Else Thinks So, That Is Only Eight, It Was a Spoon, You Did Tick the Box, They Have Asked Him to Come Down, It Comes Up to Here** (2026-12-25), six cells:
 
 - **Nobody Else Thinks So**: He has gone out on a limb here. It is quite a thin one, and it is a long way from the tree. Everybody else is back at the trunk with a flask. He has said what he thinks and he is not going to un-say it. It has started to make a noise.
