@@ -1016,6 +1016,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **A life cycle is one picture.** Four stages in a ring with bent arrows were named at once, the surest thing in the set. Other cycles are worth drawing.
 * **The young stands clear of the mother.** A lamb in front of its ewe was a second pair of legs. Half a body behind her, only its head under her, it was a lamb drinking.
 * **A habit nobody else has settles the kind.** A plain white whale is any whale. With a bubble ring before its lips it is a beluga.
+* **Every whole life was named.** Nine life cycles in a ring, eighteen first guesses, all right. One stage nobody could name alone is carried by the other three.
+* **One stage gives the kind away: draw it largest.** The spotted beetle, the hooked jaw, the coiled frond. Put it on the left, where the ring ends.
+* **An arrowhead is solid.** Two bent strokes were loose tiles to every judge. Three bars, each shorter than the last, are an arrow.
+* **A chart is one helper.** `Wall` (lifetimes_figures.py) gives the leaning plane, the ring of arrows and a leaf. A new cycle is only its stages.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

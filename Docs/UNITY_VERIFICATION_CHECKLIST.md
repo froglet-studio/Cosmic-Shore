@@ -5562,6 +5562,20 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 SproutAges, ChickAges, JellyAges, ButterflyAges, DragonflyAges, FernAges, SalmonAges, MushroomAges, LadybirdAges (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SproutAges**: is the hooked seedling seen as a seedling, or as a bird?
+2. **ChickAges**: is the hole in the second egg seen from where a ship flies?
+3. **JellyAges**: five stages. Can the order be followed by the arrows?
+4. **ButterflyAges**: hit the twig. Does the chrysalis go with it and the rest stay?
+5. **DragonflyAges**: is the skin on the reed seen apart from the one climbing out?
+6. **FernAges**: does the green plate read as a heart?
+7. **SalmonAges**: are the bars on the young fish dark sky, or closed up by distance?
+8. **MushroomAges**: do the threads read as threads, and the falling dust as dust?
+9. **LadybirdAges**: are the spots seen as spots? They are square holes.
+
 ## 🔴 ShrewLine, GannetDive, MacawClay, FrogAges, EweLamb, LynxSnow, BelugaRing, StarMussel, GorillaSilver (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

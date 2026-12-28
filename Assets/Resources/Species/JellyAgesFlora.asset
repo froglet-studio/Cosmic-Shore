@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: JellyAgesFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 345c36816f7602310be821c16f6cf4cb, type: 2}
+  - {fileID: 11400000, guid: 58daee8cd13f4daa77d2f1aa227c7f8f, type: 2}
+  - {fileID: 11400000, guid: 79d8ff747d56b4106a29e28ccefc3c7e, type: 2}
+  - {fileID: 11400000, guid: 7dd67aecd5be82592d3f0b1ee7a8edb9, type: 2}
