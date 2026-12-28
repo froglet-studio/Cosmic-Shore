@@ -1731,6 +1731,20 @@ button bites (LT), Space holds still.
    the Charge card (first of the four): the Stoat in your colour lunging onto a red fish inside a ring of four white
    arcs. The arcs are faint with nothing in your lock ring and bright while a creature or rival is locked. At Charge 5
    two more small fish appear in the ring. Say whether it reads as a bite at HUD size, on PC and on a phone.
+7. **The Mass, Space and Time cards and the omni picture are redrawn (2026-12-28; four cards' art, the paint rules in
+   `StoatHUDView.RefreshParts`, and the omni sprite on `StoatHUDVariant.prefab`; compiled with Unity's own compiler,
+   never seen on the HUD).** Fly the Stoat and look at the row:
+   - **Mass:** three red prisms, a white disc (the hole) and a prism in your colour (the stone). The prisms and the disc
+     are faint until you place a hole and bright while one is up. At Mass 5 the stone wears a thick white shell.
+   - **Space:** your Stoat on a half circle. With no hole up there is a white ring (the reticle) inside it; place a hole
+     and the ring becomes a solid disc; while the hole swings you the half circle is bright. At Space 5 a small prism
+     sits by the hole, half red and half your colour.
+   - **Time:** a white disc and your Stoat to its right. While the swing turns you the Stoat sits on a short arc at the
+     disc; for about a second after it lets you go a white bar shows between them. At Time 5 a second ring hangs
+     linked under the disc.
+   - **Omni:** take an omni crystal. Its card shows the crystal and a ring on a fish, not the old lightning bolt.
+   Say for each card whether it reads at HUD size, and whether any part is missing, the wrong colour or in the wrong
+   place (a part that never shows means the prefab lost its picture).
 
 ### 🔴 Stoat: the feel pass - slower, a smaller aim area, a gentler bend (`claude/stoat-feel-pass`, 2026-12-10, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
 

@@ -631,3 +631,15 @@ least one options round; together they are the pre-send review in SKILL.md §3 s
     reads as a skimmer (the Dolphin's Time card). The gaps also give the hull a way in: the Stoat crosses the upper
     left arc, cut clear of it by 3 px, and the lunge runs left to right, shallow (20 degrees), so it stays clear of
     the plate's fill line (lesson 55).
+96. **Redrawing a card for a new ability usually needs its paint rules too; check them before calling it art only.**
+    The Charge redraw fitted the view's rules as they stood. The Mass, Space and Time cards did not: the view lit a
+    "kick" for 1.2 s after a throw and hid a window that no longer exists, so new drawings in the old slots would have
+    flashed a black hole on and off. `StoatHUDView.RefreshParts` was rewritten with the drawings (2026-12-28), the
+    serialized field names left as they were so the prefab did not move. Read `RefreshParts` and the controller's
+    pushes first, and write down per slot what it is painted as and when.
+97. **One prism in two colours says "stolen".** The diamond is already two halves (lesson: prisms are two close
+    triangles), so the half nearest the thief takes the domain colour and the far half stays danger: one object, no
+    arrow. Used for the Stoat's Accretion.
+98. **A sprite another hull binds is not yours to redraw.** `Stoat_Fulmen.png` lives in the Stoat's folder but the
+    Meerkat's omni card binds its guid. The Stoat's new omni picture is a new sprite (`Stoat_Lookout.png`) and a
+    `fields=` rebind; sweep the guid across `Assets/` before changing any picture.
