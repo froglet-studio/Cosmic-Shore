@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Drummer Is Only in the Toilet Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Drummer Is Only in the Toilet
+  Description: A monkey sat at a drum kit, going like the clappers, with the core for the big drum. The drummer's only gone to the toilet. He said nobody touch anything. And it's come down off the marquee, and it's had a look, and it's picked up both the sticks. And it's hit the one. And it's looked at everybody. And then it's hit all of them. It's got no idea. It's got no idea at all, but it's very quick, and it means it. And the bass player's looked at the guitarist. And he's gone, shall we. And they're all up dancing, there's an auntie on a table. And the drummer's come back. He's stood by the door with wet hands. And somebody's said, are you with the band. And he's thought about it, and he's said no.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: bea500c35026375648e14ff0b6adc3d8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a44890acb3cc8a1b8657fda8741f532e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8fa1d902bf2ba1f097c1eeebc300c6f4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 99046200
+    RestlessExitVolume: 99043000
+    FrenzyEnterVolume: 99094600
+    FrenzyExitVolume: 99085000
