@@ -19628,6 +19628,16 @@ And six more, six more seen face on or from underneath, from an elephant to a he
 
 They ask for a track with somewhere to back up, a front room on a wet afternoon, a kitchen with the light on, a yard with a wall to lean on, a glass table with a fruit bowl on it, and a road with long grass on the far side.
 
+And five more, five callers, from a grub in an apple to a moth at the window:
+
+- **It Would Have Liked You to Knock**: half an apple, with the core for the core, and a grub looking out of the side of it.
+- **She Has Counted You and Got a Different Number**: the whole face of a vixen looking down into her den, seen from down in it, and the core's her nose.
+- **It Can Undo That and It Is Just Being Polite**: the whole face of a pig with its nose through a gate, and the core's the nose.
+- **It Says Next Day and It Did Not Say Next to What**: a tortoise with a parcel tied on its back, and the core's the parcel.
+- **It Has Missed Two and It Would Like to Know What Happened**: the whole face of a moth looking in at somebody's window, and the core's the lamp they've left on.
+
+They ask for a kitchen with cheese in it, a bank with bins behind it, a village with its televisions on, a garden path with a front door at the end of it, and a front room with one lamp on.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

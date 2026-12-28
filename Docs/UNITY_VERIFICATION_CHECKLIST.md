@@ -5293,6 +5293,17 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Would Have Liked You to Knock, She Has Counted You and Got a Different Number, It Can Undo That and It Is Just Being Polite, It Says Next Day and It Did Not Say Next to What, It Has Missed Two and It Would Like to Know What Happened (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Would Have Liked You to Knock**: does it read as an apple cut in half, and do you see the grub and its tunnel?
+2. **She Has Counted You and Got a Different Number**: does it read as a fox's face, and do you see the cubs, and which one isn't a cub?
+3. **It Can Undo That and It Is Just Being Polite**: does it read as a pig, and do you see the gate and the bucket?
+4. **It Says Next Day and It Did Not Say Next to What**: does it read as a tortoise, and do you see the string, the bow and the cap?
+5. **It Has Missed Two and It Would Like to Know What Happened**: does it read as a moth's face, and do you see the feelers and the window?
+6. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Is Making Itself Look Big in Case, It Has Been Told It Is a Lion and It Is Thinking about It, It Is Not Looking at You There Is a Moth, It Heard You the First Time and It Is Finishing This Bit, You Were Only Looking for a Pound, There Is a Soft Side and Hardly Anybody Gets Shown (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
