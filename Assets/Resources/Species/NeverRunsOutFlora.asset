@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: NeverRunsOutFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 259bf94b04803acad752440d6d7578ef, type: 2}
+  - {fileID: 11400000, guid: 84815f2c5f44b1597c24a4478de2e58a, type: 2}
+  - {fileID: 11400000, guid: a2b205839b1496c487222ea4972c0e98, type: 2}
+  - {fileID: 11400000, guid: d87904007b3c8b67b793f16e986220e1, type: 2}

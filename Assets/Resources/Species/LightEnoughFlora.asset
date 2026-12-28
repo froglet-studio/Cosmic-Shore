@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: LightEnoughFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 109a5eaa0e4eafbab02f141735148648, type: 2}
+  - {fileID: 11400000, guid: 1437651a9581d5b10ffe88049e0a16df, type: 2}
+  - {fileID: 11400000, guid: 83bfa0569fa9c91fabd6a6553e489cf5, type: 2}
+  - {fileID: 11400000, guid: e79d3b63fcbef4e8f73778be5b9537ab, type: 2}

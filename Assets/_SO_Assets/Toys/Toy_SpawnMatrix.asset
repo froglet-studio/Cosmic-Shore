@@ -27623,6 +27623,104 @@ MonoBehaviour:
     - shelf: FindsAHoldFlora
       config: FindsAHold Flora Time
       id: 6e0f0fe168d937d1863fd1248b723b9f
+  - Name: TenThousandFeet
+    configs:
+    - shelf: TenThousandFeetFlora
+      config: TenThousandFeet Flora Charge
+      id: b403f13cf35bf5a48048c3241441be54
+    - shelf: TenThousandFeetFlora
+      config: TenThousandFeet Flora Mass
+      id: 4ba3cec35de26777187163da391fda29
+    - shelf: TenThousandFeetFlora
+      config: TenThousandFeet Flora Space
+      id: 1b09314dcb924a122d3470c4898f6997
+    - shelf: TenThousandFeetFlora
+      config: TenThousandFeet Flora Time
+      id: 56e77f07f775f3b74be302b94d6a7692
+  - Name: TheGroundReachesUp
+    configs:
+    - shelf: TheGroundReachesUpFlora
+      config: TheGroundReachesUp Flora Charge
+      id: 8cf96a18d9d57d9b507a0c853f2fc39b
+    - shelf: TheGroundReachesUpFlora
+      config: TheGroundReachesUp Flora Mass
+      id: 705f12c27cb2ec8d3e6c03c7089d1a01
+    - shelf: TheGroundReachesUpFlora
+      config: TheGroundReachesUp Flora Space
+      id: edaa65bc27853dd0a70ae1c462355945
+    - shelf: TheGroundReachesUpFlora
+      config: TheGroundReachesUp Flora Time
+      id: 97933c0410c98af2d20c73be9983141a
+  - Name: TurnsOnATail
+    configs:
+    - shelf: TurnsOnATailFlora
+      config: TurnsOnATail Flora Charge
+      id: 682b02c1437a2ef3f95f013e73e25cde
+    - shelf: TurnsOnATailFlora
+      config: TurnsOnATail Flora Mass
+      id: 357709bd3e4884e24ab6d7584fe79ba8
+    - shelf: TurnsOnATailFlora
+      config: TurnsOnATail Flora Space
+      id: da6451090b80fc43f42771516f93cb4a
+    - shelf: TurnsOnATailFlora
+      config: TurnsOnATail Flora Time
+      id: aa4ab1b92885788e758f4add7f11512f
+  - Name: KeptSharp
+    configs:
+    - shelf: KeptSharpFlora
+      config: KeptSharp Flora Charge
+      id: 748f8562eca09105ddfd1e8c5298f6a2
+    - shelf: KeptSharpFlora
+      config: KeptSharp Flora Mass
+      id: f4619147b188e12d884a41973e8eb194
+    - shelf: KeptSharpFlora
+      config: KeptSharp Flora Space
+      id: 688a477eabdc727e8d8b44b277d0fc92
+    - shelf: KeptSharpFlora
+      config: KeptSharp Flora Time
+      id: 91c651964b7aa47e1abb65d499c7d1c9
+  - Name: NeverRunsOut
+    configs:
+    - shelf: NeverRunsOutFlora
+      config: NeverRunsOut Flora Charge
+      id: 84815f2c5f44b1597c24a4478de2e58a
+    - shelf: NeverRunsOutFlora
+      config: NeverRunsOut Flora Mass
+      id: d87904007b3c8b67b793f16e986220e1
+    - shelf: NeverRunsOutFlora
+      config: NeverRunsOut Flora Space
+      id: 259bf94b04803acad752440d6d7578ef
+    - shelf: NeverRunsOutFlora
+      config: NeverRunsOut Flora Time
+      id: a2b205839b1496c487222ea4972c0e98
+  - Name: LightEnough
+    configs:
+    - shelf: LightEnoughFlora
+      config: LightEnough Flora Charge
+      id: 83bfa0569fa9c91fabd6a6553e489cf5
+    - shelf: LightEnoughFlora
+      config: LightEnough Flora Mass
+      id: e79d3b63fcbef4e8f73778be5b9537ab
+    - shelf: LightEnoughFlora
+      config: LightEnough Flora Space
+      id: 1437651a9581d5b10ffe88049e0a16df
+    - shelf: LightEnoughFlora
+      config: LightEnough Flora Time
+      id: 109a5eaa0e4eafbab02f141735148648
+  - Name: InByTheMouth
+    configs:
+    - shelf: InByTheMouthFlora
+      config: InByTheMouth Flora Charge
+      id: 5f1578d48d01e015b1125fbc2bd305c1
+    - shelf: InByTheMouthFlora
+      config: InByTheMouth Flora Mass
+      id: e946e2418d4758d29ad6f117515934e8
+    - shelf: InByTheMouthFlora
+      config: InByTheMouth Flora Space
+      id: 2f0bd9c93abb46cd19b41eb65cfe0464
+    - shelf: InByTheMouthFlora
+      config: InByTheMouth Flora Time
+      id: 2f600dc66e8319c6f4de6effc08afeea
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -31628,6 +31726,20 @@ MonoBehaviour:
     Description: "Over before the water knows. Each element is its own plant."
   - Species: FindsAHold
     Description: "It holds on first and pulls itself up after. Each element is its own plant."
+  - Species: TenThousandFeet
+    Description: "It lets go more easily than it holds. Each element is its own plant."
+  - Species: TheGroundReachesUp
+    Description: "Look what comes to meet it. Each element is its own plant."
+  - Species: TurnsOnATail
+    Description: "Three seconds more and it must stop. Each element is its own plant."
+  - Species: KeptSharp
+    Description: "The softest step in the wood. Each element is its own plant."
+  - Species: NeverRunsOut
+    Description: "Lose one, there is another coming. Each element is its own plant."
+  - Species: LightEnough
+    Description: "Most of it is not there. Each element is its own plant."
+  - Species: InByTheMouth
+    Description: "It has never held its breath. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

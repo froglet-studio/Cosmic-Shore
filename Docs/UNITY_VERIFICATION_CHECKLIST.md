@@ -5562,6 +5562,18 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 TurnsOnATail, TenThousandFeet, TheGroundReachesUp, KeptSharp, NeverRunsOut, LightEnough, InByTheMouth (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TurnsOnATail**: does the gazelle stand clear of the cheetah's head?
+2. **TenThousandFeet**: do the three pictures read as one foot, closer each time?
+3. **TheGroundReachesUp**: do the plus and minus signs read inside the cloud?
+4. **KeptSharp**: does the upper claw read as folded away?
+5. **NeverRunsOut**: does the long oval read as a jaw?
+6. **LightEnough**: do the props in the hollow bone read?
+7. **InByTheMouth**: does the arrow read as water, not as a bill?
+
 ## 🔴 ShoulderToShoulder, OneBlow, TheWholeRiverKnows, TwiceRound, FloorEnough, BendsToIt, FindsAHold (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

@@ -1180,6 +1180,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Field lines are beads in nested bows**, broken where something lies in them.
 * **The whole animal above, one part of it very large below** (a fly on a ceiling, its foot): the lower one alone is a face, the pair is sure 5.
 * **The same thing twice with one cause moved** (a seedling, the sun) is sure 5.
+* **Signs inside a cloud need an open cloud.** On a cloud of tiles plus and minus vanish; inside a bare outline both judges read them at once.
+* **Put the owner above the part**: a gull over a hollow bone and a bear over a full one, sure 5.
+* **An arrow into a mouth reads as a tongue or a bill** unless a second picture shows the arrows coming out.
+* **One mechanism, two states, one over the other** (a claw in and out, a fish breathing in and out) keeps working.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
