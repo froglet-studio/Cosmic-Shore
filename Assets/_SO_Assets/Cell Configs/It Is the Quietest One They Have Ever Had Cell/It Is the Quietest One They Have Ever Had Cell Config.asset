@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Quietest One They Have Ever Had Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Quietest One They Have Ever Had
+  Description: A piggy bank from the side, all shiny, with a curly tail and a flower on it, and the core in its tummy, and a real pig on its back with its eye to the slot. It was in the window of the bank. The real one had got out of a trailer. It's seen it through the glass, and it's gone very shy, and it's gone in. There's a queue. It's let two people go in front. And it's gone up to it, and it's said something, and it's rattled. And it's thought, it's poorly. So it's sat with it. It's fetched it a cabbage, it's posted it in, a leaf at a time. The manager's come out and he's got a form. And it's Friday, and they've to shut up, and it wouldn't come away. So they've opened it an account. It's got eleven pounds in, and there's a cabbage in there gaining interest. And there were four little ones, in the spring, pink ones, and one of them goes clink.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 124cafb70c3c89919a0d391252dece52, type: 3}
+  Sky: {fileID: 2100000, guid: 2688070c34762eab455803b2f2fe685f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c8d98e12d1cc7955bc37497002389f95, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f6b27bc8b901c2323f00358a88df7b26, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 18394200
+    RestlessExitVolume: 18391000
+    FrenzyEnterVolume: 18443600
+    FrenzyExitVolume: 18434000
