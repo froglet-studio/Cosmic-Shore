@@ -201,8 +201,8 @@ def build(w):
                 u = (i + 0.5) / nf; a = 2.5 - 2.35 * u; R = 500 + 46 * r; q = P(e * (150 + (R - 150) * abs(math.cos(a * 0.5 - 0.35)) ** 0.5), -300 + 78 * r + 200 * math.sin(a), 0) * 1.0; z = 470 * math.cos(a); q = P(e * (430 + 40 * r - 90 * (z / 470) ** 2), -330 + 118 * r + 40 * math.cos(1.3 * u) - 60 * (z / 470), z); (fill(w, q, W.unit(P(e, 0.15 - 0.10 * r, 0.12 * e * 0)), W.unit(P(0.12 * e, 0.62, 0.78)), (74, 8, 138), W.BLUE if i % 4 == 0 and r % 2 else SWAN, "it is silver and it is as big as a swan", 446, 1130) if 455 < np.linalg.norm(q) < 1085 else None)
     for r in range(5):
         for n in range(30): a = math.tau * (n + 0.5 * (r % 2)) / 30; ph = -0.50 - 0.20 * r; d = P(math.cos(a) * math.cos(ph) * 0.86, math.sin(ph), math.sin(a) * math.cos(ph) * 1.10); q = d * 505; (fill(w, q, W.unit(d), W.unit(UP - W.unit(d) * W.unit(d)[1]), (math.tau * 505 * math.cos(ph) / 30 * 0.88, 11, 94), W.BLUE if (n + r) % 6 == 0 else SWAN, "it is silver and it is as big as a swan", 446, 1130) if np.linalg.norm(q) > 455 else None)
-    tube(w, [P(0, -330, -470), P(-40, -160, -640), P(-80, 120, -640), P(-100, 390, -560), P(-150, 600, -560), P(-300, 690, -640), P(-440, 610, -700), P(-500, 480, -700)], [104, 92, 74, 62, 56, 54, 54, 56], SWAN, "it bends its neck right down", 12, 50, lambda t, k: W.BLUE if int(t * 26) % 4 == 0 else SWAN)
-    h = P(-515, 400, -705); f = W.unit(P(-0.35, -1, -0.1)); ball(h, P(64, 74, 58), SWAN, "it has a good look at you", 27, 11); [fill(w, h + f * (74 + 34 * m) + P(0, 0, 0), -Z, f, (54 - 9 * m, 38 - 6 * m, 31), LEAVES if m else W.BLUE, "it has a good look at you", 446, 1130) for m in range(4)]; ball(h + P(-44, -6, -44), P(15, 15, 15), LEAVES, "it has a good look at you", 13, 9)
+    tube(w, [P(0, -350, -470), P(-190, -300, -630), P(-360, -90, -690), P(-400, 170, -680), P(-430, 380, -650), P(-530, 480, -640), P(-650, 440, -640), P(-705, 330, -640)], [104, 92, 74, 62, 56, 54, 54, 56], SWAN, "it bends its neck right down", 12, 50, lambda t, k: W.BLUE if int(t * 26) % 4 == 0 else SWAN)
+    h = P(-715, 250, -640); f = W.unit(P(-0.35, -1, -0.1)); ball(h, P(64, 74, 58), SWAN, "it has a good look at you", 27, 11); [fill(w, h + f * (74 + 34 * m) + P(0, 0, 0), -Z, f, (54 - 9 * m, 38 - 6 * m, 31), LEAVES if m else W.BLUE, "it has a good look at you", 446, 1130) for m in range(4)]; ball(h + P(-44, -6, -44), P(15, 15, 15), LEAVES, "it has a good look at you", 13, 9)
     c = h + f * 226; ball(c, P(74, 27, 20), W.BLUE, "it gets one and you can see it in its beak", 19, 10); [fill(w, c + P(84 + 14 * m, e * 14 * (m + 1), 0), -Z, W.unit(P(1, e * 0.8, 0)), (17, 11, 36), LEAVES, "it gets one and you can see it in its beak", 446, 1130) for e in (-1, 1) for m in range(2)]
     # it is sitting on some water, and that is glass, and it goes round
     FY = -640
@@ -229,7 +229,7 @@ def eye(p, q, fov=92, up=UP):
 SHOTS = {
     "whole": eye([-20, 60, -1168], [0, -20, 0], 124),
     "swan": eye([-200, 200, -1950], [-60, 0, 0], 66),
-    "fish": eye([-900, 350, -1600], [-450, 260, -640], 42),
+    "fish": eye([-900, 350, -1600], [-600, 200, -640], 46),
     "water": eye([500, 200, -1500], [0, -560, -300], 52),
 }
 PARTS = {"nucleus": "MusicBox", "membrane": "Chandeliers", "cytoplasm": ("Note", "even"), "sky": "Pinpricks"}
