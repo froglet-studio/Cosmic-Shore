@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: StayThereFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 04f8751570c664504a352bb898fe32e5, type: 2}
+  - {fileID: 11400000, guid: 500a9ed5bf1036e66a514c8ae2036d3a, type: 2}
+  - {fileID: 11400000, guid: a6c86fa5d7973e6630c797d06f3f5d6b, type: 2}
+  - {fileID: 11400000, guid: d2ec2b25cd72114e9c584034fb036df9, type: 2}

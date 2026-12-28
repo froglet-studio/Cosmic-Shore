@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 SaysItWithLight, TwoClawsToAWing, TwoSummersAYear, StayThere, NewGround, TwoWaysToBend (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SaysItWithLight**: does the tail read as shining, not as spraying?
+2. **TwoClawsToAWing**: do the chick's wing claws read as claws on wings?
+3. **TwoSummersAYear**: does the line round the globe read as the bird's road?
+4. **StayThere**: do the holes in the fawn's back read as spots?
+5. **NewGround**: do the arrows and the ridge read as a sea floor moving apart?
+6. **TwoWaysToBend**: do the hip and the knee read as two kinds of joint?
+
 ## 🔴 PaysNoRent, NoShadow, LastOfThePlain, SleepsUpThere, OutOfAllProportion, FollowMe (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

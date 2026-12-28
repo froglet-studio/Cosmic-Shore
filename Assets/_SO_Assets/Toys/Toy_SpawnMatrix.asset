@@ -31417,6 +31417,90 @@ MonoBehaviour:
     - shelf: OutOfAllProportionFlora
       config: OutOfAllProportion Flora Time
       id: 3bbe95fc5d4ec76503be4cd44d8d3623
+  - Name: TwoSummersAYear
+    configs:
+    - shelf: TwoSummersAYearFlora
+      config: TwoSummersAYear Flora Charge
+      id: 0987d8f62f6b29721736e28cb69eb485
+    - shelf: TwoSummersAYearFlora
+      config: TwoSummersAYear Flora Mass
+      id: 23131c0e33a0b9deb59bb397512fc93f
+    - shelf: TwoSummersAYearFlora
+      config: TwoSummersAYear Flora Space
+      id: 7e51327e0924a98bb736594aabd80eeb
+    - shelf: TwoSummersAYearFlora
+      config: TwoSummersAYear Flora Time
+      id: 73e4962b52fa5dc0aadb5de5c585265a
+  - Name: StayThere
+    configs:
+    - shelf: StayThereFlora
+      config: StayThere Flora Charge
+      id: d2ec2b25cd72114e9c584034fb036df9
+    - shelf: StayThereFlora
+      config: StayThere Flora Mass
+      id: 500a9ed5bf1036e66a514c8ae2036d3a
+    - shelf: StayThereFlora
+      config: StayThere Flora Space
+      id: a6c86fa5d7973e6630c797d06f3f5d6b
+    - shelf: StayThereFlora
+      config: StayThere Flora Time
+      id: 04f8751570c664504a352bb898fe32e5
+  - Name: SaysItWithLight
+    configs:
+    - shelf: SaysItWithLightFlora
+      config: SaysItWithLight Flora Charge
+      id: f5a604e5779fa5851b84e3752847be4e
+    - shelf: SaysItWithLightFlora
+      config: SaysItWithLight Flora Mass
+      id: 161cd9b6de3cdfb96307f9465fb2599f
+    - shelf: SaysItWithLightFlora
+      config: SaysItWithLight Flora Space
+      id: 65a431d1067d9bc7c62f2df1bf9ea566
+    - shelf: SaysItWithLightFlora
+      config: SaysItWithLight Flora Time
+      id: accc261d1b2e84a8d26ef89630e13d9b
+  - Name: TwoClawsToAWing
+    configs:
+    - shelf: TwoClawsToAWingFlora
+      config: TwoClawsToAWing Flora Charge
+      id: 13e2b1c35f0db4a1c55ae1b4a2647992
+    - shelf: TwoClawsToAWingFlora
+      config: TwoClawsToAWing Flora Mass
+      id: d9c34764ba10b0eec02d166d960d768d
+    - shelf: TwoClawsToAWingFlora
+      config: TwoClawsToAWing Flora Space
+      id: bf6a84e2afe10d417440183f707d578a
+    - shelf: TwoClawsToAWingFlora
+      config: TwoClawsToAWing Flora Time
+      id: e1e34d8009fbbe5937627a75526a722f
+  - Name: TwoWaysToBend
+    configs:
+    - shelf: TwoWaysToBendFlora
+      config: TwoWaysToBend Flora Charge
+      id: 31b4eecb038ee2a9fcd603daf1064a05
+    - shelf: TwoWaysToBendFlora
+      config: TwoWaysToBend Flora Mass
+      id: e22ead2f63be0886196292880fdccfd4
+    - shelf: TwoWaysToBendFlora
+      config: TwoWaysToBend Flora Space
+      id: 351ffba52065e089de54afe7cdf32641
+    - shelf: TwoWaysToBendFlora
+      config: TwoWaysToBend Flora Time
+      id: fef97e686da4d606f919cab42e2e7504
+  - Name: NewGround
+    configs:
+    - shelf: NewGroundFlora
+      config: NewGround Flora Charge
+      id: 335d063244b45250e207adcbf968f785
+    - shelf: NewGroundFlora
+      config: NewGround Flora Mass
+      id: d30a8a12a392faff27112864899bfe8f
+    - shelf: NewGroundFlora
+      config: NewGround Flora Space
+      id: 93395011aca449cf9316c856ad49d812
+    - shelf: NewGroundFlora
+      config: NewGround Flora Time
+      id: 2d041f99ac15dbe482d068b3dbbab192
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -35964,6 +36048,18 @@ MonoBehaviour:
     Description: "It ate the tongue and took the job. Each element is its own plant."
   - Species: OutOfAllProportion
     Description: "The smallest hunter with fur, and it did not get the message. Each element is its own plant."
+  - Species: TwoSummersAYear
+    Description: "Sees more daylight than anything alive. Each element is its own plant."
+  - Species: StayThere
+    Description: "No smell, no sound, and somebody always watching. Each element is its own plant."
+  - Species: SaysItWithLight
+    Description: "Same hook, same hour, until somebody down there answers. Each element is its own plant."
+  - Species: TwoClawsToAWing
+    Description: "Fall in the river, climb home, say nothing. Each element is its own plant."
+  - Species: TwoWaysToBend
+    Description: "One goes anywhere, one goes back and forth, and walking takes both. Each element is its own plant."
+  - Species: NewGround
+    Description: "As fast as a fingernail grows, and it has moved the continents. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

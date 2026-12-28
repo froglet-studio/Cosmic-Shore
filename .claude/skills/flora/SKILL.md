@@ -1344,6 +1344,9 @@ Each of these was wrong in the first picture and right after the change named.
 * A hunter with its catch in its jaws is a mother with her young until the body says otherwise: the weasel had to be long and low, with short legs, and the vole needed a tail.
 * A bird cut out of a full moon is named as a bird at once and as a kind only by its outline: line the hole with a bright edge, and give a swift long bent wings and a forked tail.
 * The camera fits by height: tall grass behind a long low animal brings both its ends back into the picture.
+* Two joints side by side need no labels: a ball in a cup beside a hinge, and both judges named the hip, the knee and the lesson.
+* An arrowhead drawn as two slanted bars is swallowed by its own thick shaft: build a big one from three columns that shrink to the point.
+* Spots cut in a body show only when the body is thin: two bulging faces a hand apart hide the dark between them.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
