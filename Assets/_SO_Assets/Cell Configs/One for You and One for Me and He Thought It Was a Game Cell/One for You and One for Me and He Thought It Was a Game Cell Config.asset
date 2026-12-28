@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One for You and One for Me and He Thought It Was a Game Cell Config
+  m_EditorClassIdentifier:
+  CellName: One for You and One for Me and He Thought It Was a Game
+  Description: They used to just throw it. A man went up and down with a bag and he threw it, and there were eleven hundred sparrows. And they had thought that it was a wedding. And it was every year. And there was a vicar and he had an organ to mend, and he had got the back of it off, and he had looked at all the pipes. And he had thought, turnips. And he had made it out of a bit of the organ and a barrow. And it went along behind the horse, and it put one down, and then it put the dirt back over. And it was very neat. And there was a sparrow and he had stood there with his napkin on. And it had gone by. And there was nothing, there were just the lines. And he had walked along behind it, and he had been brought up nicely, he had not liked to dig. And he had said, excuse me. And it was the pipe on the end. It had still got a bit of music in, it had been the low G. And it had looked at him. And it had gone, one for the row, and it had done a little cough. And there was one on the top. And he had said, was that for me. And it goes all the way up the field like that. And if you look at it in the June there are nine rows and there is a very bad one at the side. Fly in between the wheels, under the box, down a pipe, round the core, and mind the horse.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6146194d589d7ae9ca7436833e9b7641, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 76e2dd517f9b2487ea372ed6a65015bb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 51696200
+    RestlessExitVolume: 51693000
+    FrenzyEnterVolume: 51745600
+    FrenzyExitVolume: 51736000

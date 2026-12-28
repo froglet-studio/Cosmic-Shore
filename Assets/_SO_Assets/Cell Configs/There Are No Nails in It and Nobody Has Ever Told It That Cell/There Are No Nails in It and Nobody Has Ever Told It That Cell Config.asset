@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are No Nails in It and Nobody Has Ever Told It That Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are No Nails in It and Nobody Has Ever Told It That
+  Description: It was meant to go all the way across. And there was not a tree as long as that. There was one that was two thirds and there was one that was two thirds. And they had lain there in the yard, and they had not got on. And there was a man called Hob and he had looked at the two of them. And he had got a bit of chalk, and he had drawn it, and it was like a flash of lightning. And he had cut it on the one, and he had cut it on the other. And he had not put a nail in. He had got hold of a peg and he had given it a knock. And they had gone together, and there was a noise, it was like a kiss. And they have been up there ever since. They have had a roof on them, and bells. And they had a war. And there was a beaver and she had come with her tape and she had been up a ladder for a week. And she had tapped it, she had listened. And she could not see how it was done. And she had said, how do you manage. And the one had said, well, he leans. And the other one had said, she leans. And they had both said, you want to leave a bit of a gap for the summer. And she had written that down. And she had gone home to her husband. And she had moved up. Fly in along the beam, down the zig, up the zag, through the gap, round the core, and lean.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c4d19a3f05c0d136024a4f1a89392670, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9c030ddeb483c726ac2aaf5a887e5603, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 42437200
+    RestlessExitVolume: 42434000
+    FrenzyEnterVolume: 42489600
+    FrenzyExitVolume: 42480000

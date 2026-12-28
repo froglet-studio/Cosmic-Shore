@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Suck It, She Said, Do Not Bite, and Do Not Laugh Cell Config
+  m_EditorClassIdentifier:
+  CellName: Suck It, She Said, Do Not Bite, and Do Not Laugh
+  Description: There are rules with a santol. You throw it against the wall, that is the first one. You throw it and you pick it up and you throw it again, and then it is soft. And his gran had shown him. And you split it, and it is all white wool in there and it has got hold of the stones and it will not let go. And you suck it. And it makes your ears move. And you do not swallow the stone, and you do not say anything funny to somebody who has got one in. That was how they had lost his uncle, he had only been told about a duck. And there was the one time and they were all on the step, there were nine of them, and they had all got one in. And nobody was looking at anybody. And there was a duck come round the corner. And it was only walking. It was only having a walk. And you could hear them all breathing down their noses. And his gran had got her eyes shut. And it had stopped, that duck, and it had looked along the lot of them. And it had said, what. And there were nine stones went across that yard. And one of them had hit a bucket. And it is a tree now, by the bucket. And they have never told the duck. Fly in where it is split, over the wool, between two stones, round the core, and whatever you do, do not think of a duck.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6e8b0171149551440f84e5d0a6be3742, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 570fd9fbec9e410083061a2d2f0af402, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 94578200
+    RestlessExitVolume: 94575000
+    FrenzyEnterVolume: 94628600
+    FrenzyExitVolume: 94619000

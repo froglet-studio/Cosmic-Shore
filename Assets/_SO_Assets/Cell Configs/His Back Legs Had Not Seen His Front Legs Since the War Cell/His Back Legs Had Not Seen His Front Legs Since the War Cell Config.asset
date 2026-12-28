@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: His Back Legs Had Not Seen His Front Legs Since the War Cell Config
+  m_EditorClassIdentifier:
+  CellName: His Back Legs Had Not Seen His Front Legs Since the War
+  Description: He had been one elephant. And he had been carved out of the one lump, and a man had taken a saw and had said, there. And they had put a book in. It was only one book, it was a thin one, it was about gravy. And his back legs had said, I am only here if you want me. And then there was a birthday. And then there was a set. And they kept on putting them in, and he had got the sea in him and four murders. And he could not hear his own back legs. He would say, are you all right. And it would come back a week later through all the pages and it had got mixed up, it said, are you all right, said the captain. And there was a giraffe who had come about a book, and it was the thin one. And she had got her head in from the top. And she had lifted it out. And there was a gap. And it was as wide as a finger. And he had looked down it. And there he was, right down at the far end, there was his own tail. And it had moved. And he had said, you have not changed. And the giraffe had not known what to do with herself. And she had stood there and she had read the whole of it, about gravy, twice. And she takes a very long time over it, and she always puts it back tomorrow. Fly in under the trunk, along the backs of the books, down the gap, round the core, and out by the tail.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b14d22f59c48fb2760cb0669727a4d2f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7d470cc16cbbeb157cc9bc39ac148fef, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 34815200
+    RestlessExitVolume: 34812000
+    FrenzyEnterVolume: 34864600
+    FrenzyExitVolume: 34855000

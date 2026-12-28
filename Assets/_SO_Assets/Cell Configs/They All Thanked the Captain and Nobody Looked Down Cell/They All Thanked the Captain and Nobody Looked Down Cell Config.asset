@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They All Thanked the Captain and Nobody Looked Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: They All Thanked the Captain and Nobody Looked Down
+  Description: It hangs on the back and it is always wet. And it has got weed on it. And the captain stands up at the top in his hat, he says, hard over, and everybody looks at him. And there is a wheel, and there are two ropes, and they go down through the floor and nobody asks where. And there is the rudder. And it leans. And there is a whole sea wants to go one way. And it says, no, we are going this way. And it does that all day. And there was a frog and he had got the wheel for a week because the captain had a cold. And he was enjoying it, he had bought a jacket. And there was a rock. And he had shut his eyes and he had spun it and it had come off in his hand. And he was stood there with it. And the ship had gone round the rock like a cat round a chair. And they had all of them cheered, they had carried him down the deck. And he had gone out by himself in the night with a lamp, and he had hung over the back of it. And there was this great door in the water with a beard on. And he had said, was that you. And it had said, I saw it at the tea time. And he had said, do you want the jacket. And it had thought. And it wears it over the one shoulder. Fly in under the ship, along the keel, out round the back of the rudder, round the core, and lean.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c34b6500d982af6b6baefc164b3126bf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e3bd7bafcdb338076ea88b4756dac028, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 51072200
+    RestlessExitVolume: 51069000
+    FrenzyEnterVolume: 51121600
+    FrenzyExitVolume: 51112000

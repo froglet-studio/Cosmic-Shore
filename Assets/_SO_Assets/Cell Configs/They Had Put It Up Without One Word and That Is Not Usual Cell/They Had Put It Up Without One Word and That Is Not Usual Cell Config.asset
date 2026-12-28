@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Put It Up Without One Word and That Is Not Usual Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Put It Up Without One Word and That Is Not Usual
+  Description: There were two hundred of them and it was their first time away. And they had got to the fork and it was getting dark. And you know what that is like, there is always somebody who has left the poles. And they had not got any poles. They had just gone round and round, and it went up. And it was all silk and it had got rooms. And there was a bear on the next pitch and he had been there since the four o clock. And he had got a tent, it was orange, he was in it, he was wearing it. And he had looked over. And they had come out, two hundred of them in a line with their little feet, and they had gone up the tree and had their tea, and they had come back in a line, and nobody had lost a sock. And the bear had sat down on the bag. And one of them had come along the branch. It had said, excuse me. It had said, do you want a hand with that. And he had said, no, no, I have done this before. And there was a bit of a rip. And it was a lovely night, they had made his of silk as well, all round the poles. And he had made them beans, he had cut them up small. And in the morning there was dew on the lot. And he has booked for next year. He has asked if he can go next to the caterpillars. Fly in at the door flap, up a floor, along the line for tea, round the core, and mind the ropes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7dd9e55ca431d4aae3cc2183d639ba13, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eb6c39512f8cfb1c77f2509a34ad1961, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 15000
+    FrenzyExit: 14400
+    RestlessEnterVolume: 33490200
+    RestlessExitVolume: 33487000
+    FrenzyEnterVolume: 33539600
+    FrenzyExitVolume: 33530000

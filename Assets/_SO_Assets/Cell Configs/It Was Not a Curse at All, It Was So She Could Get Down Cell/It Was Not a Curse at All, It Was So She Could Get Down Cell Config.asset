@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Not a Curse at All, It Was So She Could Get Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Not a Curse at All, It Was So She Could Get Down
+  Description: They had found it in the roof when they had the roof off. It was a long bit of rope, and it had got feathers in it, all the way up. And there was a professor, and he had gone white, and he had said that it was to stop your neighbour getting any milk. And they had put it in a glass case. And people had come from Exeter, they had stood a long way off it. And there was a crow and he had come in when it was raining. And he had looked in the glass, and he had looked at number nineteen. And it was one of his. It was on the side of his Nan, anyway. And he had asked at home. And they had told him. There had been an old lady who lived on her own up there, and she had got no stairs. And she could go up but she did not like to come down. And there were some birds, and they had each said, well, you had better have one of mine. And she had made it. And it was so that when she got hold of it she would weigh a bit less. And she used to come down it of a night in her stockings, with her eyes shut, and she would say thank you to every one of them, by name. And the crow had left a note on the case. It says it is not for milk. Fly in at the bottom, round a knot, up past the feathers, round the core, and say thank you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 31cd64a297aa11dd581f216e07783e66, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: faebff3311d6857bfba4a280f86669c6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 17318200
+    RestlessExitVolume: 17315000
+    FrenzyEnterVolume: 17367600
+    FrenzyExitVolume: 17358000

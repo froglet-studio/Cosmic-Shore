@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Only Small So He Had Got Himself a Leaf Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Only Small So He Had Got Himself a Leaf
+  Description: He was a small one. There were some big ones on that bush, and they had got it, they had got the voice, you could feel it in your teeth. And he had stood there and he had gone, tsee. And a moth had said, bless you. And he had thought about that. And he was sat on a leaf. And he had had a bite of it, he always ate when he was upset. And there was a hole. And he had put his head through it to see what was on the other side. And he had gone, tsee, he had not even meant it. And the whole leaf had gone. And it was like somebody had dropped a tray. And there was a toad downstairs and he had come out in his vest. And there was a lady, she was three gardens over, and she had put her knitting down, and she had said, now that is a big lad. And she had come over the wall and through the beans and up. And there he was. He was about as long as a grain of rice, and he had got his head through a leaf. And he had said, I am sorry, it is only the leaf. And she had looked at him, and she had looked at the leaf. And she had said, did you think of that. And he had said, yes. And she had sat down next to it. And she had said, go on then, deafen me. Fly in along the leaf, through the hole, out over the wings, round the core, and shout.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fa8ed6d218261e56fbfa8674a3108b58, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e12959854bbdbec97c409a50163b63c8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 34842200
+    RestlessExitVolume: 34839000
+    FrenzyEnterVolume: 34890600
+    FrenzyExitVolume: 34881000

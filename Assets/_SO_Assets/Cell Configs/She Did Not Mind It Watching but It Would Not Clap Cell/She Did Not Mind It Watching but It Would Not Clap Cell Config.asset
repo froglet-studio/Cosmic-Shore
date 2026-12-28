@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Did Not Mind It Watching but It Would Not Clap Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Did Not Mind It Watching but It Would Not Clap
+  Description: You get it once in a while, you cut a maple and it looks back at you. And nobody knows why. It has got eyes all the way through. And there was a man and he had made a fiddle of it, and it was beautiful, it was the most beautiful one that he had made. And nobody would keep it. They would have it for a week, and they would bring it back in a pillow case. They would say, it is lovely, it is just, it looks at me. And there was a bird and she played on the corner outside of the bank. And she was used to people not looking. And she had got it for four pounds. And she had put it under her chin, and she had seen all of them looking up at her. There were a hundred and nine. And it was raining and there was nobody else. And she had said, well, thank goodness for that. And she had played them the lot. She had played the sad one. And they do not blink, that is a thing about them, they do not go and catch a bus. And she had got to the end. And it was very quiet. And there was one, it was down by the bottom string. And it was wet. And it could have been the rain. And she had wiped it with her cuff. And she had said, I know, it gets me and all. Fly in along the grain, round an eye, round the next one, round the core, and do not blink.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 45e3ce6f20e56df4a4918aa48e5f8c13, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 78ba0db75eaceaf8b629763197c2d05f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 26577200
+    RestlessExitVolume: 26574000
+    FrenzyEnterVolume: 26629600
+    FrenzyExitVolume: 26620000

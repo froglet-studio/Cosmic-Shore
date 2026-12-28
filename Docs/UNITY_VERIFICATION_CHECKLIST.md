@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Had Put It Up Without One Word and That Is Not Usual to One for You and One for Me and He Thought It Was a Game (2026-12-27, `claude/forest-cells-216`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{tentcaterpillarwood,treecricketwood,scarfjointwood,punkahwood,bookendwood,birdseyewood,santolwood,kissinggatewood,rudderwood,chaletwood,witchladderwood,seeddrillwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Had Put It Up Without One Word and That Is Not Usual: in at the door flap, up a floor, along the line for tea, round the core, and mind the ropes.
+- [ ] He Was Only Small So He Had Got Himself a Leaf: in along the leaf, through the hole, out over the wings, round the core, and shout.
+- [ ] There Are No Nails in It and Nobody Has Ever Told It That: in along the beam, down the zig, up the zag, through the gap, round the core, and lean.
+- [ ] He Had Been Told to Keep It Slow and He Had Said Fine: in under the fringe, up over the mat, along the string, round the core, and wait for it.
+- [ ] His Back Legs Had Not Seen His Front Legs Since the War: in under the trunk, along the backs of the books, down the gap, round the core, and out by the tail.
+- [ ] She Did Not Mind It Watching but It Would Not Clap: in along the grain, round an eye, round the next one, round the core, and do not blink.
+- [ ] Suck It, She Said, Do Not Bite, and Do Not Laugh: in where it is split, over the wool, between two stones, round the core, and whatever you do, do not think of a duck.
+- [ ] It Is for Keeping Cows Out and She Was Taking That Up: in at the one side, round the end of the gate, out of the other, round the core, and you know the rule.
+- [ ] They All Thanked the Captain and Nobody Looked Down: in under the ship, along the keel, out round the back of the rudder, round the core, and lean.
+- [ ] The Roof Was the Only Bit of It That He Had Ever Wanted: in under the eaves, along the balcony, up over the stones, round the core, and out by the chimney.
+- [ ] It Was Not a Curse at All, It Was So She Could Get Down: in at the bottom, round a knot, up past the feathers, round the core, and say thank you.
+- [ ] One for You and One for Me and He Thought It Was a Game: in between the wheels, under the box, down a pipe, round the core, and mind the horse.
+
 ## 🔴 Twelve forests, They Had All Agreed That Nobody Was to Ring It to He Had Only Come Up to Say That There Was One Missing (2026-12-27, `claude/forest-cells-215`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{bellflowerwood,treetopperwood,taguawood,kazoowood,lanternflywood,jewelbeetlewood,windswepttreewood,swanboatwood,spaltedwood,fairylightswood,snakecubewood,clinkerboatwood}.py`.
