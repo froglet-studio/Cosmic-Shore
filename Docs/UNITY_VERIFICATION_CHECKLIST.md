@@ -46335,3 +46335,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **They Had Only Got It Until Eleven and Nobody Said So**: does everybody look at the pineapple?
 31. **It Was All the Wrong Way Round and a Man on a Train Saw**: can you find the crab and the two fishes?
 32. **He Had Bought Every Trunk in the Town and It Was All Books**: do the donkey and the trunks read?
+
+## 🔴 Thirty-two more small worlds: a moving staircase to a country with a nice name (2026-12-28, `claude/small-worlds-66`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **They Gave You a Drink at the Top for Being So Brave**: does it read as stairs that carry people?
+2. **There Was an Elephant and She Had a Blue Ribbon On**: can you find the elephant?
+3. **He Put the Bread In and It Has Been a Very Long Time**: does it read as an oven with loaves in front?
+4. **It Was So That He Would Stay the Same and He Did**: can you see that the core is the stone?
+5. **It Went Round and Round and They Asked What It Was For**: do the engine and the ring read?
+6. **It Was So Quiet and Then the Rats Found the Leather**: do you feel you are looking down a pipe?
+7. **They Were All Quite Famous and They Had Lost Their Chairs**: does it feel as if everybody is floating?
+8. **They Could Only Have It When There Was a Moon to See By**: does the core read as the moon over a table?
+9. **They Were All Going to the Same Place for a Shilling**: can you see how many people are on the train?
+10. **He Had His Dinner Down There and His Pen Would Not Work**: do you feel you are inside the bell?
+11. **He Said But She Has Only Just Had Her Breakfast**: does it read as a hen, and has it got a face?
+12. **They Had Been Eating It All at Once and He Said Oh Dear**: does it read as a lute over a dinner table?
+13. **He Said He Was a Cow and Could Somebody Make Him Into Stew**: can you find the cow and the knife?
+14. **They Were Looking for Somebody Who Did Not Look Like Snow**: do the white shapes read against the ice?
+15. **It Was Their Theatre but It Was His Field**: does it read as half a round theatre?
+16. **He Danced a Hundred Miles Because of Something He Had Said**: does he look as if he is dancing?
+17. **He Liked It So Much That They Had to Do It Three Times**: does the core sit inside a horn?
+18. **He Lent Him His Violin to See What He Would Do**: can you follow the tail all the way round?
+19. **He Was the Last One On and He Came Up Through the Floor**: does the core read as the sun behind him?
+20. **She Was Only This Big and She Was Behind a Sheet**: does she look as if she is coming at you?
+21. **He Told Her to Lift Up Her Foot and She Cried**: can you see the apple going to her mouth?
+22. **They Had Said It Was Made Up but That Was at the Start**: does it read as a water tower on three legs?
+23. **He Had Only Got Two Hands and He Had to Think Quickly**: does the core read as his head under the hat?
+24. **They Had Got In Before the Roof Was On and They Liked It**: can you see the sparrows up on the iron?
+25. **It Was a Very Long Service and He Did Not Know the Words**: can you read that it is writing?
+26. **He Had Thought of the Next Bit and He Had Not Got a Pen**: does it read as a bath with people in it?
+27. **They Took the Gold Off It and They Put It Under a Sod**: can you follow one line of the knot?
+28. **He Said That They Would Have to Be Shut In and Never Die**: can you see the ears, and the rows that curl?
+29. **They Said That It Was the Best One He Ever Did**: does it read as a statue with a heart?
+30. **He Told Him to Smell Them and Then He Would Know**: does the plate look as if somebody threw it?
+31. **He Only Put a Stick In and He Said How Much It Was**: does it read as a barrel cut in slices?
+32. **He Said That People Would Come if It Had a Nice Name**: does the ice feel like a wall all round?
