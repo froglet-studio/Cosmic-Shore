@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Can See Him Perfectly Well From There Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Can See Him Perfectly Well From There
+  Description: A goshawk on the top of a church, and the core's the clock. It isn't coming down. He's got the glove on. He's got half a quail in it, he's holding it up as high as it goes, and he's whistling. It was going to be the display. There's forty people on folding chairs. And it went up, it was beautiful, and it went round the once. And it's sat there. It's looking at him. It's got a bell on, you can hear it when it scratches. And the vicar's said is it a Tuesday thing. And he's said no, he's said it's just seeing what it's like. And it's gone two. And the glove's getting heavy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 118818b5cae11a7a0b294b0a9e537c70, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a48e546d65dcfc77938a09be51b94c71, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 15100
+    FrenzyExit: 14500
+    RestlessEnterVolume: 29696200
+    RestlessExitVolume: 29693000
+    FrenzyEnterVolume: 29745600
+    FrenzyExitVolume: 29736000
