@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 GroundOpens, SeaChimney, SkyFloors, GeeseSouth, FoodFromLight, DeepShrug (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **GroundOpens**: can you fly in under the thin roof and down the open pit?
+2. **SeaChimney**: is it a vent in the deep sea, or a factory with two stacks?
+3. **SkyFloors**: do the five floors stay apart, and is the curtain more than a row of posts?
+4. **GeeseSouth**: is it a flight of geese from below as well as from in front?
+5. **FoodFromLight**: do the arrows read as arrows from the side the player comes from?
+6. **DeepShrug**: can you fly under the curl of the last wave?
+
 ## 🔴 StoneMemory, RockToForest, IslandSinks, TwoPulls, HighLowLoudSoft, IceRiver (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

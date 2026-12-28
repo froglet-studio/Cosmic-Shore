@@ -25719,6 +25719,90 @@ MonoBehaviour:
     - shelf: IslandSinksFlora
       config: IslandSinks Flora Time
       id: 6da0a37a5a249ffa7235898087b527c4
+  - Name: GeeseSouth
+    configs:
+    - shelf: GeeseSouthFlora
+      config: GeeseSouth Flora Charge
+      id: 3b50e7555770b574460f050c618c722d
+    - shelf: GeeseSouthFlora
+      config: GeeseSouth Flora Mass
+      id: 9227b5b4ec34303372acb9f82a030d75
+    - shelf: GeeseSouthFlora
+      config: GeeseSouth Flora Space
+      id: b9978d838a784f44843a9f184c1f6029
+    - shelf: GeeseSouthFlora
+      config: GeeseSouth Flora Time
+      id: 72160de618aed3420f6f2c9bad305784
+  - Name: FoodFromLight
+    configs:
+    - shelf: FoodFromLightFlora
+      config: FoodFromLight Flora Charge
+      id: 4866966d5c9f7c61f9a0b029d2e2efb5
+    - shelf: FoodFromLightFlora
+      config: FoodFromLight Flora Mass
+      id: 3ef6824a8f84e27aa0af50065445823a
+    - shelf: FoodFromLightFlora
+      config: FoodFromLight Flora Space
+      id: 6ce6de128a00b32a7440a7b2163bcb0a
+    - shelf: FoodFromLightFlora
+      config: FoodFromLight Flora Time
+      id: b5249b6f4afaa838c67993e874980614
+  - Name: DeepShrug
+    configs:
+    - shelf: DeepShrugFlora
+      config: DeepShrug Flora Charge
+      id: aee7ad9ef60ec45e15668d37aff4ec4b
+    - shelf: DeepShrugFlora
+      config: DeepShrug Flora Mass
+      id: b1153537d37f68e82990c36cdde8c45c
+    - shelf: DeepShrugFlora
+      config: DeepShrug Flora Space
+      id: ff653dea20c98d9f2fe26dbd1846e3ed
+    - shelf: DeepShrugFlora
+      config: DeepShrug Flora Time
+      id: 8773fe2bcaaceafbd7c0f7bf6a2bf3a8
+  - Name: GroundOpens
+    configs:
+    - shelf: GroundOpensFlora
+      config: GroundOpens Flora Charge
+      id: d9183c07a933b76a6b728ba1f46d380c
+    - shelf: GroundOpensFlora
+      config: GroundOpens Flora Mass
+      id: 9947ce6365d25d865fa5bc321bb96d91
+    - shelf: GroundOpensFlora
+      config: GroundOpens Flora Space
+      id: 533c66e116d824b5b1fecb7a50b71b68
+    - shelf: GroundOpensFlora
+      config: GroundOpens Flora Time
+      id: 1054b89297eddb89d5288d250946d9c9
+  - Name: SeaChimney
+    configs:
+    - shelf: SeaChimneyFlora
+      config: SeaChimney Flora Charge
+      id: ba8a921137a31ff6ca33b47819054dbf
+    - shelf: SeaChimneyFlora
+      config: SeaChimney Flora Mass
+      id: a8ed68ccb0d3a442b0cb10319f0655da
+    - shelf: SeaChimneyFlora
+      config: SeaChimney Flora Space
+      id: c8984d5fb9a7b1d9fbdc8a4916b8760e
+    - shelf: SeaChimneyFlora
+      config: SeaChimney Flora Time
+      id: 46459985d81db631b6dc0c687e0f6a6c
+  - Name: SkyFloors
+    configs:
+    - shelf: SkyFloorsFlora
+      config: SkyFloors Flora Charge
+      id: 689509cbf82280dda2f97ccd5fdbc523
+    - shelf: SkyFloorsFlora
+      config: SkyFloors Flora Mass
+      id: eaf5cfd0f080c4bdd3136df8a2cd34f3
+    - shelf: SkyFloorsFlora
+      config: SkyFloors Flora Space
+      id: 77ee944d1e09fb8ee41acd39e4e66a23
+    - shelf: SkyFloorsFlora
+      config: SkyFloors Flora Time
+      id: c0d43397738da9081947183dad5066cb
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -29452,6 +29536,18 @@ MonoBehaviour:
     Description: "Moss is only a forest that has just begun. Each element is its own plant."
   - Species: IslandSinks
     Description: "The mountain left and the garden round it stayed. Each element is its own plant."
+  - Species: GeeseSouth
+    Description: "Every one of them has it easier because of the one in front, and they take turns. Each element is its own plant."
+  - Species: FoodFromLight
+    Description: "It eats what falls on it from very far away. Each element is its own plant."
+  - Species: DeepShrug
+    Description: "Out where it began, no one so much as spilled a drink. Each element is its own plant."
+  - Species: GroundOpens
+    Description: "The field was hollow for a thousand years before anyone heard it. Each element is its own plant."
+  - Species: SeaChimney
+    Description: "Nothing here has ever needed the sun. Each element is its own plant."
+  - Species: SkyFloors
+    Description: "Every floor of it is thinner than the last, and the top one has no roof. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

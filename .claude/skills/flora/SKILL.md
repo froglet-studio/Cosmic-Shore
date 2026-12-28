@@ -1079,6 +1079,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **Slow change reads at once as a row of the same place at three times.** Fossil, bare rock to wood and atoll were all named at first sight, two with arrows and one without.
 * **A mountain built of even rings is a pyramid.** Give it five faces with ridges, let the rows of each face step in and out, and lean the top.
 * **Fine tiles beside coarse ones are two materials.** Soil in crumbs over bedrock in blocks was read as soil getting deeper, in one colour.
+* **A chimney of even rings is brick.** What told both judges that it stands in the deep sea was the thicket of tube worms at its foot: give a doubtful thing the neighbour nothing else has.
+* **A wave drawn as a strip is a pipe.** Fill its cut side with tiles and it is water.
+* **Birds in a formation need air between them.** Nine geese touching were a chain; seven with a wing's width between were geese to both judges.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

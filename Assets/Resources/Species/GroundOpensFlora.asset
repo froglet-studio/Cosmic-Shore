@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: GroundOpensFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 1054b89297eddb89d5288d250946d9c9, type: 2}
+  - {fileID: 11400000, guid: 533c66e116d824b5b1fecb7a50b71b68, type: 2}
+  - {fileID: 11400000, guid: 9947ce6365d25d865fa5bc321bb96d91, type: 2}
+  - {fileID: 11400000, guid: d9183c07a933b76a6b728ba1f46d380c, type: 2}
