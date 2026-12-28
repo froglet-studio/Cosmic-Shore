@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Get a Cloth, All Those in Favour of Drizzle, It Has Never Been This Far, It Has Brought Some Flowers, You Have Got a Bit of Snow On You, It Was Going to Give Them Back (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Get a Cloth, All Those in Favour of Drizzle, It Has Never Been This Far, It Has Brought Some Flowers, You Have Got a Bit of Snow On You, It Was Going to Give Them Back". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Get a Cloth**: Follow the spill to its edge, past the cat and up to the fridge
+2. **All Those in Favour of Drizzle**: Round between the benches, under all the hands, and over the chair
+3. **It Has Never Been This Far**: Along the road to the very end, and look where it is looking
+4. **It Has Brought Some Flowers**: Round the front room, past the ducks, and behind the settee
+5. **You Have Got a Bit of Snow On You**: Between the mountain and the mirror, where the goat is
+6. **It Was Going to Give Them Back**: Along the rows of sixpences and round the glass eye
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Only Had Something in Its Eye, That Was Supposed to Last Till Sunday, One of Us Will Have to Go Home and Change, It Was Meant for Number Nine, And Who Has Not Brushed Their Keel, It Has Been Saying Four Miles for Years (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Only Had Something in Its Eye, That Was Supposed to Last Till Sunday, One of Us Will Have to Go Home and Change, It Was Meant for Number Nine, And Who Has Not Brushed Their Keel, It Has Been Saying Four Miles for Years". Never run in Unity. Toy Box, Cell Selector.

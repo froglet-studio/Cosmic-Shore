@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Get a Cloth, All Those in Favour of Drizzle, It Has Never Been This Far, It Has Brought Some Flowers, You Have Got a Bit of Snow On You, It Was Going to Give Them Back** (2026-12-25), six cells:
+
+- **Get a Cloth**: It was on the side. It's gone everywhere. It's right across the lino with the stars in it, and it's got as far as the cat, and they're picking them out.
+- **All Those in Favour of Drizzle**: They've all come. There's hands up everywhere. It's nine for drizzle and nine for not, and there's one little one hasn't put its hand up, and they've all turned round.
+- **It Has Never Been This Far**: It's stopped at the edge with its case. You can see right across. It's sent a postcard, and it's got hold of the last gatepost with one hand.
+- **It Has Brought Some Flowers**: It's wiped its feet. It's sat on the edge of the settee with its knees together. It's trying not to rumble, and there's a cup and saucer going.
+- **You Have Got a Bit of Snow On You**: It didn't know. Somebody's told it. It's trying to look, it's going cross-eyed, and there's a goat with a mirror.
+- **It Was Going to Give Them Back**: It's got it all laid out. There's four hundred and six sixpences and a set of teeth. It's put them in order. It's kept a glass eye because it likes it.
+
 **It Only Had Something in Its Eye, That Was Supposed to Last Till Sunday, One of Us Will Have to Go Home and Change, It Was Meant for Number Nine, And Who Has Not Brushed Their Keel, It Has Been Saying Four Miles for Years** (2026-12-25), six cells:
 
 - **It Only Had Something in Its Eye**: It didn't mean anything by it. It's been coming past every night since, with flags on, and there's a brass band.
