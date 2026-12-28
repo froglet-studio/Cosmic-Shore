@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**That's Far Enough, In or Out, It Has Been Stood, It Did Not Say That Yesterday, It Has Come Off That Corner Again, Hang On a Minute** (2026-12-25), six cells:
+
+- **That's Far Enough**: There's a line, and it's been told. That's where the snow stops. It's got one foot over it. When you look round it's stopped and it's looking at the sky, and when you look back again there's a bench gone.
+- **In or Out**: It's not day and it's not night. It's stood in the doorway with one foot in and it's letting the bats in. They've said in or out. It says it's just looking. It does this every single evening.
+- **It Has Been Stood**: It's been stood there since before supper and it's got a skin on it. Nobody wants the skin. She's come out with a spoon as long as a street and she's lifting it off by the one corner, and there are stars all stuck to the underneath.
+- **It Did Not Say That Yesterday**: He's got the map up and he's putting a cloud on it. There's a real one looking over his shoulder. It says it wasn't going to do that. It had something else planned. He says could it possibly do it anyway, he's already told everybody.
+- **It Has Come Off That Corner Again**: It goes on that side and then it comes off this side. There aren't any corners. It's got the one end held under its chin and it's reaching right round the back. There's an old man who lives on it who's been wrapped up in it twice.
+- **Hang On a Minute**: It came ninety-three million miles and it was fine. It's got something in its shoe now, right at the end. It's leaning on the church. It's got the shoe off and it's shaking it, and half of the village has gone dark and come back again.
+
 **It Is All Gap, I Could Not Eat Another Ship, Breathe Out Normally, No, No, Carry On, Carry On, I Only Turned Round for a Minute, Are You Using This One** (2026-12-25), six cells:
 
 - **It Is All Gap**: It says mind the gap. It's got it painted all the way along the edge. The canyon's been minding it for eleven million years, and nobody's ever said what happens if it doesn't.
