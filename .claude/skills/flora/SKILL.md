@@ -1353,6 +1353,9 @@ Each of these was wrong in the first picture and right after the change named.
 * A small picture inside a tile wall can't be cut out of it, the tiles are too big: open a dark hollow in the wall and draw the thing standing in it.
 * A round glass beside the whole thing says 'the same, larger' to everybody; two lines from one to the other are enough.
 * Any mark inside a ring is read as a letter or a clock: a thing that is only meant to be round must be a plain ball.
+* BONES read better than anything drawn so far: a skeleton is already made of separate tiles, so every judge named every one at the first guess. One bone is one row of tiles, joints are a square or an orb.
+* A backbone is a chain along a smooth curve, and each bead carries its own pair of ribs swept back; the sweep shows which way the animal faces.
+* Move the crystal BESIDE the body (shift the whole figure by its half width) when it would cut the backbone in two.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

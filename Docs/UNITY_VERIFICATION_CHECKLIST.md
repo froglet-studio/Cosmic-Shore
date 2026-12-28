@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 EqualSlices, TheShorterWay, WhereTheNoseWas, AllTheWayDown, TwoHundredRibs, ItsOwnHand (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **EqualSlices**: do the short fat slice and the long thin one read as one planet at two speeds?
+2. **TheShorterWay**: does the crowd on the short road read as ants?
+3. **WhereTheNoseWas**: does the skull read as an elephant's without its trunk?
+4. **AllTheWayDown**: can you follow the thread from the grain to the egg?
+5. **TwoHundredRibs**: do the bends read as one snake from far off?
+6. **ItsOwnHand**: do the long fingers read as wings without skin?
+
 ## 🔴 OnlyOneFits, SmallOrLarge, OldestAtTheBottom, InAtTheFront, ZipsItselfUp, SmellsLeftAndRight (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

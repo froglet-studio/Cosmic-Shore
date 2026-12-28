@@ -31669,6 +31669,90 @@ MonoBehaviour:
     - shelf: SmallOrLargeFlora
       config: SmallOrLarge Flora Time
       id: e4cd5751fa1632c99b5ddad345b848b2
+  - Name: TheShorterWay
+    configs:
+    - shelf: TheShorterWayFlora
+      config: TheShorterWay Flora Charge
+      id: 1445f81ba0aecba7dd48ad93aa122217
+    - shelf: TheShorterWayFlora
+      config: TheShorterWay Flora Mass
+      id: f895a4d707d4fe00951db7041893a09e
+    - shelf: TheShorterWayFlora
+      config: TheShorterWay Flora Space
+      id: d88892cb086ef3b15a6f34eabcfb4334
+    - shelf: TheShorterWayFlora
+      config: TheShorterWay Flora Time
+      id: 0ed98cdc75093f2963b3dfd6a6dbdbde
+  - Name: ItsOwnHand
+    configs:
+    - shelf: ItsOwnHandFlora
+      config: ItsOwnHand Flora Charge
+      id: 5340cabc6530d61554ad1510d3d7150d
+    - shelf: ItsOwnHandFlora
+      config: ItsOwnHand Flora Mass
+      id: d7020afb65f9fd67e94a3675a6a8c10f
+    - shelf: ItsOwnHandFlora
+      config: ItsOwnHand Flora Space
+      id: cf6fd2cdfc4bee1f7573fe15678cd154
+    - shelf: ItsOwnHandFlora
+      config: ItsOwnHand Flora Time
+      id: 9bbcf5b2b8a1522a351865c77dfd9091
+  - Name: WhereTheNoseWas
+    configs:
+    - shelf: WhereTheNoseWasFlora
+      config: WhereTheNoseWas Flora Charge
+      id: d86406753f9cd7c860c1411af9e9200d
+    - shelf: WhereTheNoseWasFlora
+      config: WhereTheNoseWas Flora Mass
+      id: 6f4da11c93ff5777cc96350945743b04
+    - shelf: WhereTheNoseWasFlora
+      config: WhereTheNoseWas Flora Space
+      id: 2885948d2ad13589c2e9c73eb6bf2443
+    - shelf: WhereTheNoseWasFlora
+      config: WhereTheNoseWas Flora Time
+      id: 105b09d9b42231cc7d5599d5d1d5fdb5
+  - Name: EqualSlices
+    configs:
+    - shelf: EqualSlicesFlora
+      config: EqualSlices Flora Charge
+      id: be77122b85f234562212812caa31463d
+    - shelf: EqualSlicesFlora
+      config: EqualSlices Flora Mass
+      id: 2ec83f459942b00ae0593e9df0a7a7ae
+    - shelf: EqualSlicesFlora
+      config: EqualSlices Flora Space
+      id: bb10c217115b0587f9a3f8ff3c897098
+    - shelf: EqualSlicesFlora
+      config: EqualSlices Flora Time
+      id: 9cda7a678bcbfed1599009fef3f5e38f
+  - Name: AllTheWayDown
+    configs:
+    - shelf: AllTheWayDownFlora
+      config: AllTheWayDown Flora Charge
+      id: 1a00e0c5bde153a5fab067b1fdc5d057
+    - shelf: AllTheWayDownFlora
+      config: AllTheWayDown Flora Mass
+      id: 008e5f4ad4cf7974c307196d7e494bcb
+    - shelf: AllTheWayDownFlora
+      config: AllTheWayDown Flora Space
+      id: 76b77d651ce7f303c26cb716fe0a2a7d
+    - shelf: AllTheWayDownFlora
+      config: AllTheWayDown Flora Time
+      id: 8857368c2e9721d1bb5a478ad85aa970
+  - Name: TwoHundredRibs
+    configs:
+    - shelf: TwoHundredRibsFlora
+      config: TwoHundredRibs Flora Charge
+      id: fe1f959de36ff16abcbb2c301b36de6e
+    - shelf: TwoHundredRibsFlora
+      config: TwoHundredRibs Flora Mass
+      id: e6508af7cb8417e96d61af3121666d13
+    - shelf: TwoHundredRibsFlora
+      config: TwoHundredRibs Flora Space
+      id: da92243af845df57c36ca5be4a31cee6
+    - shelf: TwoHundredRibsFlora
+      config: TwoHundredRibs Flora Time
+      id: 8211b428df67f2f8414d1c52b17cd62d
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -36252,6 +36336,18 @@ MonoBehaviour:
     Description: "Two tips, two answers, and it turns toward the louder one. Each element is its own plant."
   - Species: SmallOrLarge
     Description: "The heavier it starts, the sooner it is over. Each element is its own plant."
+  - Species: TheShorterWay
+    Description: "Nobody measured it. The smell on it was simply fresher. Each element is its own plant."
+  - Species: ItsOwnHand
+    Description: "It flies with the hand it might have held things with. Each element is its own plant."
+  - Species: WhereTheNoseWas
+    Description: "People dug up that hole and told stories of one-eyed giants. Each element is its own plant."
+  - Species: EqualSlices
+    Description: "Quick when it is close, slow when it is far, and never late. Each element is its own plant."
+  - Species: AllTheWayDown
+    Description: "The grain is dust, the road is a hundred times its length, and it starts at once. Each element is its own plant."
+  - Species: TwoHundredRibs
+    Description: "It kept every bone that repeats and gave up all the others. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
