@@ -19664,6 +19664,19 @@ And seven more, seven more, from a lion with its mane in curlers to a hen in a w
 
 They ask for a rock with grass round it, a sea bed with room for a crowd, a street corner with people posting things, a cold sea with a ship going slowly, a road with kerbs and a wall in the sun, an island with four hundred parrots and a table laid, and a kitchen with a towel in it.
 
+And eight more, from a mouse in a banjo to a moth on a fan:
+
+- **Do Not Fix It, They Have Only Just Got to Sleep**: a banjo with a hole in the front, a mouse looking out over the top and four more round the edge, and the core's in the hole.
+- **It Would Like You to Put the Other Half Back**: a lettuce cut in half with a snail in it, and the core's the heart.
+- **It Has Done Four Thousand Miles and One Careful Owner**: a car tyre on the sea bed with an eel lying all the way round the inside, and the core's where the wheel was.
+- **It Has Had Its Hand on That Slice Since Ten Past Eight**: a whole pizza from above with a raccoon pulling a slice away, and the core's where the slices meet.
+- **It Does Twenty Before Work and Then It Has the Biscuit**: a cup of tea from above with a mouse swimming round the core and half a biscuit floating.
+- **Everybody Else Had to Take Theirs Out**: the face of a goat blowing a bubblegum bubble, and the core's inside the bubble.
+- **It Loses Four Minutes Whenever He Has a Sit Down**: the wheels of a pocket watch with a beetle walking on the biggest one, and the core's the balance wheel.
+- **It Is on Number One and It Would Like to Try Number Two**: an electric fan with a moth hanging on the front of it, and the core's where the blades meet.
+
+They ask for a cupboard under the stairs with a bit of carpet, a back step with a light on, a sandy bottom under a pier, a table with a chair to spare, a kitchen at quarter past seven, a school with a hedge, a waistcoat with a leaf on it, and a window sill in January.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

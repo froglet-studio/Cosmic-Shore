@@ -5293,6 +5293,20 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Do Not Fix It, They Have Only Just Got to Sleep, It Would Like You to Put the Other Half Back, It Has Done Four Thousand Miles and One Careful Owner, It Has Had Its Hand on That Slice Since Ten Past Eight, It Does Twenty Before Work and Then It Has the Biscuit, Everybody Else Had to Take Theirs Out, It Loses Four Minutes Whenever He Has a Sit Down, It Is on Number One and It Would Like to Try Number Two (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Fix It, They Have Only Just Got to Sleep**: does it read as a banjo, and do you see all five mice?
+2. **It Would Like You to Put the Other Half Back**: does it read as half a lettuce, and do you see the snail and its shell?
+3. **It Has Done Four Thousand Miles and One Careful Owner**: does it read as a tyre, and do you see which end of the eel is its head?
+4. **It Has Had Its Hand on That Slice Since Ten Past Eight**: does it read as a pizza, and do you see the slice coming away and the raccoon?
+5. **It Does Twenty Before Work and Then It Has the Biscuit**: does it read as a cup of tea, and do you see the mouse, its tail and the biscuit?
+6. **Everybody Else Had to Take Theirs Out**: does it read as a goat blowing a bubble, and do you see its eyes and its horns?
+7. **It Loses Four Minutes Whenever He Has a Sit Down**: does it read as the inside of a watch, and do you see the beetle?
+8. **It Is on Number One and It Would Like to Try Number Two**: does it read as a fan, and do you see the moth on the front?
+9. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 If Anybody Rings It Is Not In, There Was Going to Be a Band but It Has All the Sticks, All the Letters Have Been Late but They Smell Lovely, He Had Only Got as Far as the Bottom Ones, He Has Pushed It All the Way In, He Did Not Like to Ride, It Said It Would Give Them a Shout, She Is On Delicates and She Has Asked for a Bit Longer (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
