@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Says He Will Wait, They Have Asked for a Blanket, He Says It Is a Better View, He Has Brought the Same Ladder, He Does Not Know Anybody Either, It Is the Eleventh One Today** (2026-12-25), six cells:
+
+- **He Says He Will Wait**: They are keeping the wolf from the door. There are eleven of them with their feet against it and a piano. He is a very big wolf. He has knocked twice. He has sat down on the step now, with his tail round him, and he has got their parcel, it came to his by mistake.
+- **They Have Asked for a Blanket**: It is cold enough for the brass monkeys. There are three of them up on the wall. They have got one hot water bottle and they are passing it along. Somebody has gone round underneath with a lamp and a bucket, having a look, just in case. He says, no, nothing yet.
+- **He Says It Is a Better View**: They have put the cart before the horse. The horse does not mind, he says it is a better view. He has got his feet on the board and a rug. The cart is going up the hill ever so slowly, and there is a man underneath it, and he is the one saying gee up.
+- **He Has Brought the Same Ladder**: Third time lucky, he says. The first time is over there, it has got ivy on it. The second time went a lot further, it is in the pond. He has got a bigger spring. He has got a helmet, it is a colander. They have moved the greenhouse. Somebody has written two on a card and crossed it out.
+- **He Does Not Know Anybody Either**: He is a fish out of water. He has got a glass in each fin and he has been stood by the curtain since four. Everybody is dancing. Somebody has come over and said, and how do you know the bride, and he has opened his mouth, and shut it, and opened it.
+- **It Is the Eleventh One Today**: The buck stops here. There is a line painted. He came down the corridor, past everybody, they all jumped out of the way, and he has stopped, with his feet together. That is the eleventh today. They have run out of hay. There is a lady with a form who says, and who sent you.
+
 **It Is Mostly Hole, She Has Only Stood Up, The Other One Has Got a Bunion, For the Want of a Nail, He Stopped Off at His Sister's, It Was Last Seen by the Canal** (2026-12-25), six cells:
 
 - **It Is Mostly Hole**: He slipped through the net. Everybody has. It is a lovely net, it goes from one side to the other, and it is mostly hole. They have asked for some string. Underneath it there are sixty people with bumped heads having a sandwich, and they look up, and they say, mind out.

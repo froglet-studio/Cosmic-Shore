@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Says He Will Wait, They Have Asked for a Blanket, He Says It Is a Better View, He Has Brought the Same Ladder, He Does Not Know Anybody Either, It Is the Eleventh One Today (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Says He Will Wait, They Have Asked for a Blanket, He Says It Is a Better View, He Has Brought the Same Ladder, He Does Not Know Anybody Either, It Is the Eleventh One Today". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Says He Will Wait**: Round him, politely, over the roof, and see who is holding the door.
+2. **They Have Asked for a Blanket**: Along the wall behind them, and do not touch the tails.
+3. **He Says It Is a Better View**: Up the hill, over the horse, and back round to push.
+4. **He Has Brought the Same Ladder**: Up through the spring, over the first go, and on to the pond.
+5. **He Does Not Know Anybody Either**: Between the glasses, round the curtain, and in among the dancing.
+6. **It Is the Eleventh One Today**: Down the corridor, over the line, and mind the antlers.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Mostly Hole, She Has Only Stood Up, The Other One Has Got a Bunion, For the Want of a Nail, He Stopped Off at His Sister's, It Was Last Seen by the Canal (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Mostly Hole, She Has Only Stood Up, The Other One Has Got a Bunion, For the Want of a Nail, He Stopped Off at His Sister's, It Was Last Seen by the Canal". Never run in Unity. Toy Box, Cell Selector.
