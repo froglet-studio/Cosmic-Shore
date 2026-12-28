@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Did Have Forty, It Was Something Somebody Said, It Was a Very Good Speech Otherwise, He Has Got Eleven Miles of It, He Has Done the Other Four Thousand, He Will See You in a Minute (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Did Have Forty, It Was Something Somebody Said, It Was a Very Good Speech Otherwise, He Has Got Eleven Miles of It, He Has Done the Other Four Thousand, He Will See You in a Minute". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Did Have Forty**: Between its three legs, under it, and back down the hill past all the ones it had before
+2. **It Was Something Somebody Said**: Pick one apple, stay with it right round the world, and come up behind the cart with it
+3. **It Was a Very Good Speech Otherwise**: Down with the egg as far as the chin, then turn round and look at who is in the audience
+4. **He Has Got Eleven Miles of It**: Follow the queue right round, over his scales, and then up the rope to the man on the top
+5. **He Has Done the Other Four Thousand**: Low over all the ones he has done, up between his arms, and look it in the face
+6. **He Will See You in a Minute**: Down the carpet, over the mouse, and through the slice that the shareholders had
+7. Frame rate in each with the plants grown.
+
 ## 🔴 They Have Not Said Anything to It, There Is Not Room for the Band, He Has Got a Chair in There Now, It Had Only Just Sat Up, There Is a Good Bit Near the End, The Other Wing Is in Holland (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Have Not Said Anything to It, There Is Not Room for the Band, He Has Got a Chair in There Now, It Had Only Just Sat Up, There Is a Good Bit Near the End, The Other Wing Is in Holland". Never run in Unity. Toy Box, Cell Selector.

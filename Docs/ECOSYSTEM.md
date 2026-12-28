@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Did Have Forty, It Was Something Somebody Said, It Was a Very Good Speech Otherwise, He Has Got Eleven Miles of It, He Has Done the Other Four Thousand, He Will See You in a Minute** (2026-12-25), six cells:
+
+- **It Did Have Forty**: It is on its last legs. It had forty when they bought it. It is a sideboard. They are behind it in a row down the hill, all the others, stood where it left them. It has got three to go, and it is taking its time, it wants to get to the corner, it has heard there is a nice view.
+- **It Was Something Somebody Said**: Somebody has upset the apple cart. It has got its shafts over its face. It will not say what it was. The apples have gone everywhere, they have gone right round, they are coming up the other side. A man has gone down on one knee by the wheel, and he says I am sure they did not mean it.
+- **It Was a Very Good Speech Otherwise**: He has got egg on his face. It is a big egg. It has gone down one side and set. Nobody has mentioned it. They have got it as a slide. He has done forty minutes on the drains, and he says any questions, and there is one at the back, it is a hen, and she says is that mine.
+- **He Has Got Eleven Miles of It**: He gives money for old rope. He is very fair. They have come from all over with it, over their shoulders, on prams, there is a lady with a very small bit in a tin. He has got eleven miles. It is stacked up higher than the church. And somebody says what do you do with it. And he says do with it.
+- **He Has Done the Other Four Thousand**: He has left no stone unturned. He started at the sea. He has done the wall and the church and a very nice rockery. They are all lying there with their wet side up, blinking. And that is the last one. He has got his fingers under it. And it says, in a small voice, do you mind.
+- **He Will See You in a Minute**: You have got to see the big cheese. You go up in the lift. There is a carpet. He is behind the desk and he is, he is enormous, and he has gone a bit soft in this weather. There is a girl who turns him on a Wednesday. He says sit down, and there is a mouse in the chair.
+
 **They Have Not Said Anything to It, There Is Not Room for the Band, He Has Got a Chair in There Now, It Had Only Just Sat Up, There Is a Good Bit Near the End, The Other Wing Is in Holland** (2026-12-25), six cells:
 
 - **They Have Not Said Anything to It**: It does stick out. It is a street of little houses, all the same, and then there is a thumb. It is six floors. It has got a bandage on. It has got a very nice front door. It has tried bending down. The rest of them have all got their curtains drawn on that side, and it is only trying to get a bus.
