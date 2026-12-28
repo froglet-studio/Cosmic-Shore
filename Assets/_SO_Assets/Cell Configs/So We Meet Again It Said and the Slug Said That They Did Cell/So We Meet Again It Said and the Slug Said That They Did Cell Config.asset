@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: So We Meet Again It Said and the Slug Said That They Did Cell Config
+  m_EditorClassIdentifier:
+  CellName: So We Meet Again It Said and the Slug Said That They Did
+  Description: It is short for nemesis. It is on the packet, if you turn it over. And it had been in the pot for a week and nothing had happened, and it had been practising. It did it in the dark. It had got a laugh. And on the Thursday at about midnight there was a noise on the path like somebody ironing. And there was a slug. He had got a mask on, and a cape, his mother had made it. And the flower drew itself up. And it said, so, we meet again. And the slug said that they did. And he said, last year it was marigolds. And the flower said that that was its cousin. And there was thunder, and that was only the bins. And it did the laugh. And he waited for it to be done. And he said that it was good, but it could come from lower down. And they went at it. And at half past two it had got one petal with a hole in it, and he was very tired, and it had stopped being so much fun. And it said, same time tomorrow. And he said that he could not do tomorrow, it was his mother. And they have put the Saturday. Fly in at the mouth, over the lip, and up behind the crest, and laugh from lower down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1977655252302819d2b5992e059bf4a0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bc516ef5bcbed45f6ed2d469cd6885ec, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c79e9b52145e0ac5e86a1588e33842d6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2500
+    RestlessExit: 2300
+    FrenzyEnter: 7100
+    FrenzyExit: 6500
+    RestlessEnterVolume: 18744200
+    RestlessExitVolume: 18741000
+    FrenzyEnterVolume: 18790600
+    FrenzyExitVolume: 18781000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Put It in the Dark and Do Not Look Until It Has Said So Cell Config
+  m_EditorClassIdentifier:
+  CellName: Put It in the Dark and Do Not Look Until It Has Said So
+  Description: It is so that it will think that it is winter. You put it in a glass and you put the glass in the cupboard under the stairs, and you shut the door on it. And you do not look. It has got to do it by itself. And they said, do you understand, and he said, yes. And he used to sit on the bottom stair. And he could hear it. It is not a thing that you can hear, but he could. And he did not look. He did not look for the whole of November. He told it what they had had for tea. And there was a day when it was very bad at school. And he came in, and he sat down in the dark with his back up against the door. And he did not say anything. And then there was a smell. It came out underneath. It was blue, it was like being let off. And he put his hand on the knob. And he said, are you ready. And you know, he waited, to see if it would say. Fly down past the roots, round in the water, and up by the flower, and shut the door after you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2a86f337eedaa6be37cc09ebfe5312b0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aa0c283116a1f04af4ca556d1ce60c5d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 20797200
+    RestlessExitVolume: 20794000
+    FrenzyEnterVolume: 20844600
+    FrenzyExitVolume: 20835000

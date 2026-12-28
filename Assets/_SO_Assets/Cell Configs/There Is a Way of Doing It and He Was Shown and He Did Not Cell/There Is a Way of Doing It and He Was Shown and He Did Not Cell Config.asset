@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Way of Doing It and He Was Shown and He Did Not Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Way of Doing It and He Was Shown and He Did Not
+  Description: There were nine people at the table and every one had a way of doing it. And his uncle said that you do it with a spoon. And his grandfather did it with a string, he had been four hours. And his aunt said that in her house they had it in the bath. And somebody was crying about a mango that they had had in 1971. And he sat there. And nobody was looking at him. And it was only that it was on the edge of the plate. And it had been cut one way and cut the other, and somebody had pushed it from behind. And it had all stood up. And he put his face in it. And it went very quiet in there. It was orange. And he could hear them a long way off, somebody was saying, a fork, a fork. And he had got it in his ears. And he came up. And they were all looking. And his grandfather put down the string. And he had one look at him, and he picked up the other half, and he put his face in it. And they went round the table like that. And afterwards they had to be done with a hose. Fly in between the blocks, along one row and back down the next, and come out sticky.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4d420e48efbe0a7f8a256fa812796ed5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b3ad0cdadee453c2480d28656bdf6542, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 45234200
+    RestlessExitVolume: 45231000
+    FrenzyEnterVolume: 45281600
+    FrenzyExitVolume: 45272000

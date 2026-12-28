@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Two of Everything Except for the Dog Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Two of Everything Except for the Dog
+  Description: He did them in the evenings. He was not a carver, he mended roads. And it was pine, it was the ends of boxes. And he did a cow, and it was a good cow, and he did another one to go with it. And there was a lion, and he had not ever seen a lion, and he gave it his brother face. And he painted them with what there was. And there was a girl had it, and then there was a girl had that. And it went under a bed, it went in a boat, it was in a box with a lot of hats. And there was always somebody would lie down flat with their chin on the floor, and put them in a row. And there was the one thing. There was only one dog. Somebody had chewed him, it was a real dog that did it, it was eighty years ago. And they always put him at the end. And he did not mind. He had got the best place, he could see the whole lot of them, all the way up. And there was a boy, and he was lying there, and he had got the lamp on. And he was looking at it for a long time. And he got up. And he came back and he had made something. It was out of a cork and four pins. It did not look like a dog. It did not look like anything. And he put it down there next to him. And it had got one ear up. Fly in along the plank, two by two, round the ark, and keep together.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e5871548af226b006c8bc498333cd834, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5d66422db6ef8c60c21f489039c00ad9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2200
+    RestlessExit: 2000
+    FrenzyEnter: 6000
+    FrenzyExit: 5400
+    RestlessEnterVolume: 33991200
+    RestlessExitVolume: 33988000
+    FrenzyEnterVolume: 34037600
+    FrenzyExitVolume: 34028000

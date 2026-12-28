@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Put the Spirit of the Corn on a Nail in the Hall Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Put the Spirit of the Corn on a Nail in the Hall
+  Description: He used to have forty acres. He used to go through it of an evening, he would go right across, and it would all lie over and get up again. And they started from the outside. They went round and round, and he moved in a bit. And there was some more, and he moved in a bit. There were some rabbits in there with him. And then it was just the one piece, it was about as big as a table, and they all stood round it with their hats off. Nobody wanted to be the one. And they cut it. And an old woman sat down with it, and she did a bit of plaiting. And he had to go somewhere. And so he is in there. He is on a nail in the hall. There is a coat next to him. And it is quite dry, and there is a clock. And they are nice people, they say good night to him. And in the spring they are going to take him out and plough him in. And sometimes in the night there is a draught. And all of the coats lie over, and get up again. Fly round inside of the plait, up to the loop, and out by the bow.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: df61aca28dfa3765fbc77f42b1005c7b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: de0543631b729f01485301978d163c36, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 22165200
+    RestlessExitVolume: 22162000
+    FrenzyEnterVolume: 22212600
+    FrenzyExitVolume: 22203000

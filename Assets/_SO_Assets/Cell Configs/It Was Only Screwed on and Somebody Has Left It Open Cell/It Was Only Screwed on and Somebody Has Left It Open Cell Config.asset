@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Screwed on and Somebody Has Left It Open Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Screwed on and Somebody Has Left It Open
+  Description: There had been a complaint. It was number forty on his list, it said, item, one door, not to scale. And he had got the screwdriver out. And he thought that he would knock. He did not know why he did. There was nobody looking. And he knocked with one finger, it was a very small knocker. And there was a bit of a wait. And there was somebody coming down some stairs. They were a good many stairs. And there was a chain, and there was another one. And it opened. And there was the light came out all over his boots. And there was somebody there with a tea towel. And they looked at his boots, and they looked up, and it took some time. And he said that he was from the council. And they said, oh, thank goodness. They said that they had written, and they had written. They said, it is the damp. And he got down on his knees. He had a look. And it was damp, it was coming in under the step. And he had a bit of felt in the van. And he did the step, and he did the hinge, and he was asked if he took sugar. It was about as much tea as you would get on a leaf. And he got back in the van. And he looked at his list. And it said, action taken. And he put, new seal. Fly in at the door, wipe your feet, round the core, and shut it behind you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 45e1093d858480effa92ca96081939c6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 93f32939930f6ba953f3505a81b2b7c3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2300
+    RestlessExit: 2100
+    FrenzyEnter: 6100
+    FrenzyExit: 5500
+    RestlessEnterVolume: 32666200
+    RestlessExitVolume: 32663000
+    FrenzyEnterVolume: 32712600
+    FrenzyExitVolume: 32703000

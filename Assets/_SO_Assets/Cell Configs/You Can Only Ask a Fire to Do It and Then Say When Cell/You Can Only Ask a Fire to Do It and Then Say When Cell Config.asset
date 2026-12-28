@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Only Ask a Fire to Do It and Then Say When Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Only Ask a Fire to Do It and Then Say When
+  Description: Nobody could cut it, it was much too hard. It was as long as a street and it had been standing up for five hundred years, and it had come down by itself in the wet. And so they had asked it. They lit a small one, right in the middle, on its back. And they said, just there. And they had got mud, and they put it all the way along where the sides were going to be. And there was an old woman who sat with it. She had done eleven. And she did not do very much. She looked at it, and she had got a shell. And it would go down a bit. And it would start to think about going along. And she would say, no. She said it quite quietly. And she put a handful on. And it was warm, and there was the river going by. And the tree had thought that it was all over. It had been lying there and it had been listening to its own leaves. And it could feel something opening. It was not like being cut. It was like when you have had a word in your mouth for a very long time. And it went down, and it went down. And the sides were as thick as two fingers. And she put her ear on it. And she said, that will do. And it went out. And there was room in it for nineteen people and a dog, and it was dark, and it smelled of dinner. And in the morning it rained, and it floated. Fly in over the stern, down the hollow, round the fire, and say when.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 94d664478e66eb2b82e7375f54184c8e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9c3679c6faf6679640099e076b42a6be, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 30678200
+    RestlessExitVolume: 30675000
+    FrenzyEnterVolume: 30725600
+    FrenzyExitVolume: 30716000

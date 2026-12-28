@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Said Who Is Playing but They Are All For It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Said Who Is Playing but They Are All For It
+  Description: It was the last week in March, and nobody was up. There was not one leaf. And it was cold, and it was a Monday. And there was a man at the bus stop, and he had not got the job. And he had got his good tie on. And behind the wall there was somebody said, give me an H. And he looked. And it was a bush. It had got about ninety arms, and it had got a pompom on every one. And he looked behind him to see who it was for. And they said, give me an A. And there was a lady with a pushchair, and she gave them it. And there was a boy who gave them an R. And he could see where it was going. It was his name. It was Harold. And they went right through it, and they did the splits, and there was a small one got thrown up in the air and they caught it. And he stood there with his hat in his hand. And the bus came, and it went. And he has gone back to see them about the job. He walked in at the front door. You could hear it from there. Fly up between the arms, over the top, and shake whatever you have got.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b1bd56871b173e20a5ddd816fb5e837f, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8e37190e9961af05f7b3efab67eb6cd0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7e0185531691efe3f4657a769f8bf058, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 6600
+    FrenzyExit: 6000
+    RestlessEnterVolume: 27214200
+    RestlessExitVolume: 27211000
+    FrenzyEnterVolume: 27261600
+    FrenzyExitVolume: 27252000

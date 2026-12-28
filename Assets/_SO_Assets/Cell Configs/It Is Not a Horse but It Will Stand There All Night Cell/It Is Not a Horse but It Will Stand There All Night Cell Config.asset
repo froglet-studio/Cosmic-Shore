@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not a Horse but It Will Stand There All Night Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not a Horse but It Will Stand There All Night
+  Description: It had come down in buckets. And they had both of them come in like something out of a pond, and they had stood on the mat. And there was nothing for it. It was all off, it was all over the horse, and there was the fire with its back to them. And they were in two blankets. And they had known each other for four hours. And there was nothing to look at but the washing. And there were his socks, there was a hole in the left one. And there were hers, and there was a hole in them, it was the same toe. And neither of them had said. And there was his shirt with its arms down. And the steam was coming off, and it was getting its shape back. And there was the sleeve of it, and it moved. It was only the hot air. And it lifted up a bit, and it was next to her blouse. And it went round it. It went right round it, like that, as if it had been doing it for years. And they both looked at the ceiling. And there was the rain. And he said, I am so sorry about my shirt. And she said, I do not think that I have ever been so warm. And they were married in it, it was a bit short in the arms by then, it had shrunk. Fly in between the sleeves, round the fire, and out dry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ec0f505ae9ac54b5cd6e0c3dc6f72f81, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e961132daa0d2bef5d6ef7c452b03324, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 20336200
+    RestlessExitVolume: 20333000
+    FrenzyEnterVolume: 20383600
+    FrenzyExitVolume: 20374000

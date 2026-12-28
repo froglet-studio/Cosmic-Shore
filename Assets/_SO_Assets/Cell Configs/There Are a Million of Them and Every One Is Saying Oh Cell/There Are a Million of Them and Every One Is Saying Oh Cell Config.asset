@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are a Million of Them and Every One Is Saying Oh Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are a Million of Them and Every One Is Saying Oh
+  Description: He started at the stalk end. It took him till ten. And he had a pole with a hook on, like the ones they have in schools for the high windows, and he went along, and it was click, and it was click. And they did not like it. They were in the middle of something. They would be all open, with the evening going in, and it smelled of hay, and he would come along with the hook. And there was one by the big vein who always said, five minutes. And he said, no. And it said, there is a moon coming. And he said, it is the rules. And he put the hook up. And he did not pull it. He was tired in his arms. And he had never seen what they were looking at, he had always had his back to it. He had been doing it since the leaf was made. And he turned round. And there was the hill, and there was all of the sky over it, green, and it was getting up from behind the barn, it was so big that it had to come up sideways. And he said it. He did not mean to. It just came out of him, it was the same thing that they were all saying. And he stood there with the pole. And there were nine hundred thousand of them not done. And nothing happened at all, it was only that the leaf was a bit tired in the morning. Fly in between the lips, round the core, and out with a breath.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eec806a6518a2ca01aeed2f1a6a092c4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 767c207281f3996f01a1f0b9628e7067, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 12521200
+    RestlessExitVolume: 12518000
+    FrenzyEnterVolume: 12569600
+    FrenzyExitVolume: 12560000

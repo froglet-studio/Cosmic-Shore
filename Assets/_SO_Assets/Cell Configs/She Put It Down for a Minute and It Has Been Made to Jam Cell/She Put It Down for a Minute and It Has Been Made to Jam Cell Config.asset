@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Put It Down for a Minute and It Has Been Made to Jam Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Put It Down for a Minute and It Has Been Made to Jam
+  Description: It was heavy, and it was hot, and there was nobody about. And she had taken it off. And she had hung it on a bush. And she had only gone to have a look at a duck. And when she came back there were four hundred of them. They were all along the hedge, they were red and they had points on. And there was a woman going along with a basket. And the queen did not like to say. And she said, are you picking those. And the woman said that she was. And she said, would you like a hand. And they did the whole of the row. And they did not talk much. The woman told her about her feet. And they carried it in, one handle each, and there was a big pan. And the queen stirred. And she had never stirred. And she had got it on her sleeves. And something went clonk. And they both looked in. And the woman fished it out with a spoon, and it was gold, and it had got jam on. And she looked at it. And she looked at the person. And there was a long pause in which you could hear it boiling. And the woman said, well, it will want a good soak. And she put it on the side. And she said, you have missed a bit, there, at the back. And the queen went on stirring. Fly in between two of the points, round the cushion and the core, and out, and lick the spoon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9b5885d3a1f98807a52879d7fbd5951a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fc544340367e9ec3a8ebbee075273e98, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 34074200
+    RestlessExitVolume: 34071000
+    FrenzyEnterVolume: 34121600
+    FrenzyExitVolume: 34112000

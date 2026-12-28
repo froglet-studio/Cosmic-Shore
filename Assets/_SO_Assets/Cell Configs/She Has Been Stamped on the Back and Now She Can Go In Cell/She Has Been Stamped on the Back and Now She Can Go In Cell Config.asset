@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Been Stamped on the Back and Now She Can Go In Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Been Stamped on the Back and Now She Can Go In
+  Description: You go in at the front and you wait behind the line. And there is somebody in there, you cannot see them, you can only see the arm. And you put your head in, and the arm comes down, and it goes bonk. And it is on your back, so you never see what it says. And you go to the next one, and they turn you round, and they look at it, and they say, ah. And they let you in. And then their arm comes down. And she has been to four hundred since breakfast. And she asked the wasp what it said. And the wasp read it, and the wasp went red. And he would not say. And she asked a moth, and the moth said, it is very kind. And so she went home, and she asked the queen, and the queen put her glasses on. And it said, she has come a long way, please give her something nice. And they have every one of them said that. Fly in over the lip, under the hood, and keep your head down for the arm.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a958f3ce1cdce8cd2aaa376de7aafd59, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 082a76bb45f0d1e371cd86dca05c44f3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f0d13b83fba8b8c7a370a9bffb345b6c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 22104200
+    RestlessExitVolume: 22101000
+    FrenzyEnterVolume: 22151600
+    FrenzyExitVolume: 22142000

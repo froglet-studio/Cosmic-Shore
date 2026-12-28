@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said It Was the Best Thing There Is and Sat on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said It Was the Best Thing There Is and Sat on It
+  Description: He had come on the boat to give a talk. And they had put it on his chair, and nobody had told him. And it was a white suit. And there was a small noise. And he sat there. And he went on with the talk, he did not turn a hair, he did the one about the frog. And people were crying. And he thought, well, I can not get up now. And he did another one. And it was half past eleven. And it was getting in. And he put his hand down, very slowly, and he had a bit off his finger. And he stopped in the middle of a word. And he had another bit. And he looked at them all sitting there, and he said, ladies and gentlemen, it is deliciousness itself. And they did not know what he was talking about, and they cheered. And somebody passed him up a spoon. And he ate it from there. He did it with a great deal of dignity. And they carried him home on the chair, they thought that it was a custom. And he wrote it in the paper. He did not say how he had come by it. He said that you ought to try to have it cold. Fly in over the rim of it, round between the seeds, and look behind you before you sit down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 19d7a324ea97041fce1fdb27897322d5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cbf464ac8b7d0c203fd28b2b7d72f89b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 27038200
+    RestlessExitVolume: 27035000
+    FrenzyEnterVolume: 27085600
+    FrenzyExitVolume: 27076000

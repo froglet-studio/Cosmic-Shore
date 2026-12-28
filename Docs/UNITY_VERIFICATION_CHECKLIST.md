@@ -44538,6 +44538,466 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, The Bishop Was Only Going to Put His Hand on It to She Shouted Contact and It Went Over Once and Coughed (2026-12-27, `claude/forest-cells-175`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{banisterwood,jackplanewood,crosscutwood,dovetailwood,acorncupwood,crowsnestwood,toyarkwood,gavelwood,gildedwood,waterclockwood,dugoutwood,propellerwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] The Bishop Was Only Going to Put His Hand on It: in at the top, down the rail, round and round the core, and mind the ball.
+- [ ] It Came off in One Piece and Nobody Has Dared to Move: in at the plane, along the inside of the curl, round the core, and do not sneeze.
+- [ ] You Pull and Then You Let Him Pull and That Is All: in along the teeth, into the cut, round the core, and give it back.
+- [ ] They Were Each Cut to Go Round the Other: in at the corner, between the tails, round the core, and shut without a noise.
+- [ ] She Had Asked Everybody and It Was Only Eleven Acorn Cups: in over the rim, round the tea, out past the saucers, and wipe your feet.
+- [ ] He Shouted Land but It Was Only the Moon Coming Up: in up the ratlines, round the barrel, over the yard, and shout if you see anything.
+- [ ] There Were Two of Everything Except for the Dog: in along the plank, two by two, round the ark, and keep together.
+- [ ] He Banged It Down and Then He Said He Had Been Wrong: in under the hammer, past the block, round the core, and be upstanding.
+- [ ] The Picture Was Gone and He Had Never Seen a Better One: in through the frame, round the core, out by the corner with the snail, and stand well back.
+- [ ] The Water Went on Counting While Everybody Was Asleep: in under the drip, from bowl to bowl, round the core, and do not hurry.
+- [ ] You Can Only Ask a Fire to Do It and Then Say When: in over the stern, down the hollow, round the fire, and say when.
+- [ ] She Shouted Contact and It Went Over Once and Coughed: in off the tip, down the blade, round the hub, and stand clear.
+
+## 🔴 Twelve forests, Every Island Had Its Own and He Only Wanted One of Each to It Was to Keep the Deer Away and Now It Comes to Listen (2026-12-27, `claude/forest-cells-174`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{treesnailwood,fairydoorwood,barkboatwood,cartwheelwood,ninepinwood,barkletterwood,shinglewood,seatreewood,leafmaskwood,windsorwood,slingwood,bonkwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Every Island Had Its Own and He Only Wanted One of Each: in at the door, up round the stairs, past the green line, round the core, and do not knock.
+- [ ] It Was Only Screwed on and Somebody Has Left It Open: in at the door, wipe your feet, round the core, and shut it behind you.
+- [ ] He Only Meant It to Go as Far as the Bridge: in under the leaf, round the mast, round the core, and out to sea.
+- [ ] The Hub Is Elm and the Spokes Are Oak and They Fell Out: in between the spokes, round the hub, round the core, and out along the road.
+- [ ] There Are Nine of Them and They Have Seen the Ball: in between two of them, round the back, round the core, and go over with a clatter.
+- [ ] He Was Meant to Be Doing His Letters and He Did a Horse: in round the edge of it, along the lines, round the core, and mind the spear.
+- [ ] Thirty Thousand of Them and No Two of Them the Same: in where a bit is left off, up inside to the point, round the core, and out over the water.
+- [ ] It Was Told to Stay Where It Was and It Has Seen Japan: in between the roots, round the barnacles, round the core, and hold on.
+- [ ] She Was Not There Because She Had a Leaf on Her Face: in at the mouth, round the core, out at an eye, and say that you have not seen anybody.
+- [ ] He Did the Legs for Forty Years and He Never Sat Down: in over the arm, between the sticks, round the core, and sit down.
+- [ ] He Had It Pulled Right Back and Then He Saw Who It Was: in between the forks, along the rubber, round the core, and let go.
+- [ ] It Was to Keep the Deer Away and Now It Comes to Listen: in along the bamboo, under the water, round the core, and wait for it.
+
+## 🔴 Twelve forests, They Filled in the Whole Door and Left a Hole for One Bee to He Had a Curry on Tuesday and the Whole Bus Wants Pancakes (2026-12-27, `claude/forest-cells-173`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{propoliswood,shipbottlewood,clogdancewood,lenticelwood,blowpipewood,chainsawowlwood,decoywood,coinwood,stickracewood,woodtypewood,tonguewood,fenugreekwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Filled in the Whole Door and Left a Hole for One Bee: in by the hole that is left, round the core, past the forty thousand, and shut the door.
+- [ ] You Pull the Thread and She Stands Up and Nobody Breathes: in by the neck, round between her masts, round the core, and do not touch the sides.
+- [ ] There Was a Hundred of Them and It Was Only Feet: in on the heel, round by the toe, round the core, and mind the irons.
+- [ ] It Is All Mouths and It Has Said Nothing in Eighty Years: in at the big mouth, over the lip, round the core, and keep it to yourself.
+- [ ] It Did Not Make a Noise but He Had to Tell Somebody: in down the pipe, out at the end, round the bung, and off along the splinter.
+- [ ] He Said That There Was Already an Owl in There: in between the wings, along the cuts, round the core, and whisper.
+- [ ] She Had Never Met Anybody Who Listened Like That: in by the tail, under the wing, round the core where the hole is, and out by the bill.
+- [ ] She Had Come Back for the Penny and She Knew Which One: in along the log, between the pennies, round the core, and leave one.
+- [ ] They All Let Go Together and Then You Have to Run Across: in with the sticks, under the bridge, round the core, and come out first.
+- [ ] There Is an E Missing and Everybody Is Being Very Quiet: in between the letters, round the back of the alphabet, round the core, and mind your Ps.
+- [ ] It Keeps Its Tongue Wrapped Round Its Head and It Forgets: in along the beak, round by the tongue, over the top, round the core, and do not think about yours.
+- [ ] He Had a Curry on Tuesday and the Whole Bus Wants Pancakes: in along a pod, down the inside of the curve, round the core, and out where it has split.
+
+## 🔴 Twelve forests, She Is Looking Straight at It and She Would Like Her Lunch to You Must Not Let It Burn and You Must Not Let It Go Out (2026-12-27, `claude/forest-cells-172`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{pepperedmothwood,hobbyhorsewood,hatstandwood,clotheshorsewood,lazysusanwood,cocktailumbrellawood,treenailwood,rollingpinwood,lerpwood,driptipwood,carnaubawood,tarkilnwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] She Is Looking Straight at It and She Would Like Her Lunch: in between the wings, over the pepper, round the core, and out by a feeler.
+- [ ] You Have to Do the Legs Yourself and It Is Very Fast: in under the bridle, round the eye, out along the mane, and do the noise.
+- [ ] Everybody Has Gone Home and There Is One Coat Left on It: in under the hats, between the coats, round the core, and remember your scarf.
+- [ ] It Is Not a Horse but It Will Stand There All Night: in between the sleeves, round the fire, and out dry.
+- [ ] It Has Gone Past Him Four Times and He Was Brought Up Well: in low over the dishes, round with them, past the core, and take one.
+- [ ] It Is Very Small and It Has Never Once Been Rained On: in under the rim, round the core, up between the ribs, and out by the cherry.
+- [ ] There Is Not a Nail in It and It Is Better for a Wetting: in at the stem, between the ribs, round the core in the hold, and out over the stern.
+- [ ] It Was Only for a Small Pie but He Was Thinking of Her: in along the pastry, through a star, round the core, and look out for the pin.
+- [ ] It Is Very Well Made and It Is Made Out of Sugar: in under the flap, along the ribs, round the core, and lick your wing.
+- [ ] It Has Been Going to Fall for Some Time and He Is Ready: in down the vein, off the point, round the core in the drop, and let go.
+- [ ] He Had Got It So Shiny That It Was Tomorrow in There: in along a fold, down to the middle, round the core, and off the end like a drop.
+- [ ] You Must Not Let It Burn and You Must Not Let It Go Out: in between the logs, along to the middle, round the glow, and out by the spout.
+
+## 🔴 Twelve forests, He Had Not Made One for Seventy Years and It Still Went to There Is a Rope on the Bottom of the Sea and It Is Talking (2026-12-27, `claude/forest-cells-171`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{whistlewood,lotusrootwood,annattowood,dillwood,toothpickwood,veneerwood,espartowood,marquetrywood,woodwoolwood,combwood,lacquerwood,guttaperchawood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Had Not Made One for Seventy Years and It Still Went: in at the end, along the bore, round the core, and out by the notch as a note.
+- [ ] You Can Break It in Two but You Cannot Make It Let Go: in through any of the holes, along the threads, round the core, and out through the other half.
+- [ ] It Is a Small Red Hedgehog and It Has Got a Lipstick In: in between the bristles, through the open lid, round the core, and out with some on you.
+- [ ] They Were All in the Lift Together and Nobody Said a Word: in over the rim, down between the cucumbers, round the core, and up and out before the lid.
+- [ ] It Is a Hedgehog and It Has Been Told to Mingle: in between the sticks, round the core, mind the cheese, and stay as long as you like.
+- [ ] They Unrolled It and It Went All the Way to the Back Gate: in along the sheet, round and round with it, past the core, and out at the back gate.
+- [ ] It Is Made of Grass and It Has Danced Holes in Two Floors: in along a ribbon, round and round the plait, round the core, and out at the toe.
+- [ ] It Is Perfectly Flat and He Fell down Four Flights of It: in over the steps, up or down, round the core, and do not stare.
+- [ ] It Came by Sea and It Was Packed by Somebody Who Loved It: in at the open side, through the curls, round the core, gently, and out by the lid.
+- [ ] There Is One Knot and It Is from When You Were Small: in between the teeth, round the core, through the knot, and out smooth.
+- [ ] It Is the Twenty Ninth Coat and There Is a Fly in the Room: in over the rim, down from red to black to red, round the core, and touch nothing.
+- [ ] There Is a Rope on the Bottom of the Sea and It Is Talking: in at the cut end, along the cable, three times round the core, and out under the ship.
+
+## 🔴 Twelve forests, She Only Wanted Somewhere to Put the Children to He Has One Tooth and He Has Found Something to Do with It (2026-12-27, `claude/forest-cells-170`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{barkbeetlewood,stomatawood,xylemwood,spanglegallwood,mameywood,acaiwood,arganwood,marjoramwood,spurtlewood,tanbarkwood,leafscarwood,arrowrootwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] She Only Wanted Somewhere to Put the Children: in at the hole, down the straight road, and out along any of the small ones.
+- [ ] There Are a Million of Them and Every One Is Saying Oh: in between the lips, round the core, and out with a breath.
+- [ ] Do Not Let Go of the Person in Front and Do Not Look Down: in at the root, up between the pipes, round the core, and off the top into the air.
+- [ ] Somebody Has Sewn Buttons All over the Back of a Leaf: in under the edge, from button to button, round the biggest, and out by the stalk.
+- [ ] There Was a Piano in the Fruit and Somebody Can Play: in at the slice, round the core, along the edge of the sunset, and out before the last note.
+- [ ] He Went up with White Socks on and He Came down with None: in up under the strings, round the core, and out through the beads with your mouth shut.
+- [ ] You Have to Sing or You Will Hit Your Thumb and They Sang: in between the shells, over the mat, round the core, and out on the beat.
+- [ ] It Is Only for People Who Are Happy and They Let Him in: in under the crown, round by the ribbon, past the core, and out at the bow.
+- [ ] The Spoon Has Gone Flat on the Side She Always Leans On: in along the handle, down into the stirring, round the core and round the core, and out on the spoon.
+- [ ] Nobody Sits Next to Him on the Bus but He Has Good Shoes: in low, from pit to pit, round the core, and hold your nose, and out.
+- [ ] There Is a Horseshoe on the Twig and There Was No Horse: in under the bud, through the open end of the shoe, round the core, and out past the horse.
+- [ ] He Has One Tooth and He Has Found Something to Do with It: in through the bite, over the crumbs, round the core, and out by one of the small holes.
+
+## 🔴 Twelve forests, It Is Eating Its Way out and It Has Never Seen the Outside to There Is No Glue in It and There Is No Nail and He Dances (2026-12-27, `claude/forest-cells-169`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{leafminerwood,cuckoospitwood,pincushionwood,treecorewood,mosscapsulewood,sorghumwood,sphagnumwood,fernsporewood,logflumewood,woodenshoewood,tarspotwood,cooperwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Is Eating Its Way out and It Has Never Seen the Outside: in along the road from the thin end, round the bends, and out to the core.
+- [ ] He Is Having a Bath and Everybody Thinks That It Is Spit: in where it is thin, between the bubbles, round the core, and out, and do not look.
+- [ ] Everybody Said That It Was His So He Has Learned to Sew: in between the threads, round the core on tiptoe, and out along a long one.
+- [ ] It Has Written Down the Weather Every Year Since Year Six: in at the bark end, along the years, three times round, and in to the very first one.
+- [ ] It Has Sixteen Teeth and It Only Uses Them for the Weather: up out of the jar between the teeth, over the rim, and round.
+- [ ] It Was a Whole Field Once and Now It Does the Kitchen: in up the bristles, through the stitching, round the core, and out along the sweep.
+- [ ] He Thought It Was a Cushion and It Had Been Saving Up Rain: in between the arms, low, over the drops, round the core and out wet.
+- [ ] They Have Been Told to Keep Their Arms in and Not Look: in under the ring of springs, hold still in the cup with the core, and go when it goes.
+- [ ] You Must Be as Tall as the Squirrel to Go on This Tree: in at the top, along the trough, round the core, and hold on to your hat.
+- [ ] There Was Only Ever One of Them and It Was for the Left: in at the heel, down round the core to the toe, and out over the point.
+- [ ] He Had a Brush in His Hand and a Great Deal of Tar: in along a vein, from spot to spot, round the core and off the point of the leaf.
+- [ ] There Is No Glue in It and There Is No Nail and He Dances: in between the staves at the bottom where they are wide, up round the fire, and out at the top through the hoop.
+
+## 🔴 Twelve forests, She Kept a Scarf over It and It Was the Best Part of Her to It Has Never Once Come Out Straight and He Has a Level (2026-12-27, `claude/forest-cells-168`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{burlwood,logjamwood,bogoakwood,buckwheatwood,barkrubbingwood,salakwood,waterwheelplantwood,radicchiowood,sweetflagwood,quandongwood,rosellawood,wychelmwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] She Kept a Scarf over It and It Was the Best Part of Her: along the grain, round the eyes, and in round the core, and take your hand down.
+- [ ] One of Them Has Stopped to Look at Something on the Way: in between the logs, round the core, and out before it goes, and do not touch the one with the eye.
+- [ ] It Had Only Lain Down for a Minute and It Was a Long One: down the steps, one at a time, in under the oak and round the core, and wipe your feet.
+- [ ] It Is Very Good for the Neck and It Talks All Night Long: in through the middle, out with the husks, and round to all of the four corners, hush, and hush.
+- [ ] She Is Drawing What It Feels like and It Has Never Seen It: along inside the paper, over the ridges, all the way round the core, and out at the end where it is white.
+- [ ] He Has Been Playing to It Since Nine and It Is a Fruit: in down the front where it is peeled, round one lobe and the core, and out over the scales, and sway.
+- [ ] It Has Got a Hundred Mouths and None of Them Are Friends: up the middle, from wheel to wheel, round the core, and do not touch the whiskers.
+- [ ] It Is Only Bitter Because Nobody Asked It What It Wanted: in down one of the white stalks, between the leaves, and all round the core, and be nice to Bruno.
+- [ ] It Smells Best When You Tread on It and He Was Too Polite: in low over the floor, round the core among the swords, and tread on it.
+- [ ] He Has Swallowed One of the Marbles and It Is His Go Next: in over a point of the star, from hole to hole, round the core, and home on the other side.
+- [ ] She Put It Down for a Minute and It Has Been Made to Jam: in between two of the points, round the cushion and the core, and out, and lick the spoon.
+- [ ] It Has Never Once Come Out Straight and He Has a Level: up along the middle, out along a vein to the teeth, and round the core, and lean a bit.
+
+## 🔴 Twelve forests, It Was Told That It Would Grow into It and It Did Not Stop to He Was the Champion of the Back Step and He Still Has It (2026-12-27, `claude/forest-cells-167`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{tomatillowood,soursopwood,kumquatwood,curryleafwood,kolawood,lovespoonwood,cloudberrywood,harakekewood,foxtaillilywood,silverweedwood,phloxwood,loquatwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Was Told That It Would Grow into It and It Did Not Stop: in where it has split, round between the fruit and the paper, and out at the top.
+- [ ] It Has Been Called Sour to Its Face for Three Centuries: in over the spines, the way that they are combed, and in between the wedges, and round the core.
+- [ ] She Has Come to See How You Have Grown and to Tell You: in between the fruit, round the trunk and the core, and out by the bow, and stand up straight.
+- [ ] It Was in There the Whole Time and It Was Put on the Side: round the rim from bowl to bowl, and in along the branch, and leave a clean plate.
+- [ ] You Have to Eat It All and Then You Are One of the Family: in between two of the lobes, round the core, and out between another two, and keep chewing.
+- [ ] He Carved Her a Spoon and She Asked Where the Fork Was: in through the heart, round the core, and down past the twist and the cage to the bowl.
+- [ ] She Knows a Place and She Has Never Told Anybody Where: in between the beads, round the core, and out across the bog from lamp to lamp, and tell nobody.
+- [ ] You May Take the Grandparents but You Must Leave the Child: up between the leaves, round the core, and look in the basket, and be quiet.
+- [ ] He Has Lit the Blue Paper and It Will Not Be Until June: up them one after another, round the core with the stars, and stand well back.
+- [ ] It Was in His Boot All the Way to Here and It Has Got Off: in at the top past the laces, round the core, and out by the hole in the toe, in step.
+- [ ] He Has Got One Penny and It Has Got to Be the Right One: in along a stripe, round the eye and the core, and out along another, and take all the time that you like.
+- [ ] He Was the Champion of the Back Step and He Still Has It: in round the pips, between them and the core, and out over the wall, and count the yards.
+
+## 🔴 Twelve forests, They Did All of the Work and Somebody Else Blows down It to It Has a Very Good Head on Its Shoulders and Nothing Else (2026-12-27, `claude/forest-cells-166`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{didgeridoowood,lightgapwood,barberrywood,gentianwood,lupinwood,rosehipwood,willowherbwood,kowhaiwood,torchgingerwood,cowparsleywood,vervainwood,quillajawood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Did All of the Work and Somebody Else Blows down It: in at the big end, round the core and out over the rim, and hum if you can.
+- [ ] The Roof Has Come off and They Have All Started Running: in at the hole with the sun, down round the core, and up again past everybody.
+- [ ] He Does It with a Thorn and He Asks if You Have Come Far: round the poles, in and out, under the berries, and say that you are only looking.
+- [ ] He Has Used Up All the Blue There Was in Four Countries: in over one of the points, down the rows of spots, and round the core before it shuts.
+- [ ] He Has to Count Them All and He Starts Again if You Cough: round it in rings, from the bottom to the top, and do not breathe out until you are past him.
+- [ ] It Was Meant for His Brother and It Has Gone down His Own: in at the open side, in between the seeds and the skin, all round the core, and do not think about your back.
+- [ ] It Got on without a Ticket and Now It Has Its Own Station: along the line, between the flowers, all the way round, and wave.
+- [ ] It Has Got Two Voices and They Have Stopped Speaking: in under the flowers, up through the bunches, and round the core, and hum both parts.
+- [ ] They Have Put Water on It Since Tuesday and It Has Grown: in over the folded flames, up through the rings, and round the core, and mind the hose.
+- [ ] It Is Waiting for the Rain to Stop and It Has Not Started: in under the edge, up a spoke, and round the core and back, and say that it looks like rain.
+- [ ] It Keeps Off Witches and She Would Like to Buy Some of It: in at the neck past the cork, down among the stems, round the core, and out before they see you.
+- [ ] It Has a Very Good Head on Its Shoulders and Nothing Else: in along one of the points, over the seeds, and round the core, and out by the next, and do not sneeze.
+
+## 🔴 Twelve forests, There Is a Way of Doing It and He Was Shown and He Did Not to There Is One in the Straw and It Has Been in There an Hour (2026-12-27, `claude/forest-cells-165`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{mangowood,pricklypearwood,laurelwreathwood,ashkeywood,tarowood,woadwood,leekwood,courgettewood,indigowood,treetubewood,woodenchainwood,cassavawood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] There Is a Way of Doing It and He Was Shown and He Did Not: in between the blocks, along one row and back down the next, and come out sticky.
+- [ ] He Sells Balloons and He Has Turned Down the Wrong Road: in and out between the pads and keep your elbows in.
+- [ ] He Came Second and It Was a Good Second and He Is Fine: in through the gap at the top, down the one side among the leaves, and up the other.
+- [ ] One of Them Is the Key and He Is on His Sixty Third: round the ring and in and out of the keys, and see if you can hear one that is iron.
+- [ ] He Has Counted His Ears Again and It Still Comes to Eleven: up between the stalks, and round under the ears, and do not say anything that you do not want heard.
+- [ ] He Has Done His Own Back and Nobody Has Liked to Tell Him: in along the one spiral, round the middle, and out along another.
+- [ ] He Has Slept in the Shed with It Since the End of August: down through the fan at the top and between the skins, round the core, and out under the roots.
+- [ ] It Was a Courgette on Friday and They Were Back on Sunday: into the flower and round the core, and then go out along the back of the marrow from end to end.
+- [ ] It Does Not Come off and She Has Shaken All Their Hands: round between the sheets and through the gaps, and do not touch anything that is still green.
+- [ ] There Is One in Every One of Them and They Can Hear You: low along the rows and knock on one.
+- [ ] He Will Do the Dishes When He Gets to the End of the Tree: in through one link and out through the next, all the way round to the log.
+- [ ] There Is One in the Straw and It Has Been in There an Hour: down past the straw to the bottom, in among the pearls, and come up on the other side.
+
+## 🔴 Twelve forests, It Has Got All Its Thorns up for Somebody Who Has Gone to There Was a Meeting and It Has Been Called That Ever Since (2026-12-27, `claude/forest-cells-164`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{honeylocustwood,seabuckthornwood,stringofpearlswood,toadlilywood,telegraphplantwood,clockvinewood,larkspurwood,treeofheavenwood,jutewood,tworoadswood,sweetgumwood,tamarillowood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Has Got All Its Thorns up for Somebody Who Has Gone: round inside the bough, in and out of the pods, and do not lean.
+- [ ] You Can Not Pick Them You Can Only Ask Them Very Firmly: along the branch from the bottom, twice round, and out at the tip, and keep your eyes shut if you touch one.
+- [ ] He Came for the Pearls and He Has Been Watering Them Since: in under the pot, and in and out of the strings, and leave them how they were.
+- [ ] He Has Told Everybody That She Is a Cousin on His Side: in over a petal, and up between the arms of the fountain, and say hello to the family.
+- [ ] The Admiral Read It Out and It Says Has Anybody Got a Cat: round the ring from one flag to the next, and read it out as you go.
+- [ ] It Has Said Ten to Four for Years and He Is Late for It: round it from the one to the twelve, and under the big hand, and take as long as you want.
+- [ ] It Is the Smallest Thing in Town and It Has Its Spurs On: in between two of the petals and round the back, and up along the spur to the very tip.
+- [ ] It Is Not on the List but It Has Come Up through the Floor: in at the gate and round the back and out over the top, he is not looking.
+- [ ] He Has Got the One End and He Is Looking for the Other: in along the rope from the outside, round and round to the middle, and see if you can find where it starts.
+- [ ] He Has Been at the Fork Since the Morning with a Case: up the left hand road and round the back and home by the other.
+- [ ] He Only Went Out for the Milk and He Had Not Got Shoes On: in at the front, between the beaks, and do not put your feet down.
+- [ ] There Was a Meeting and It Has Been Called That Ever Since: in at the bottom and up through the seeds on the one side, and back down through the other.
+
+## 🔴 Twelve forests, They Are Runners and the Runner in the Lead Is Being Sick to There Is a Bag of Them on the Step and Nobody Rang (2026-12-27, `claude/forest-cells-163`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{runnerbeanwood,bambooshootwood,flyagaricwood,buddleiawood,jasminewood,primrosewood,sedgewood,salsifywood,sitkawood,vetchwood,waterchestnutwood,feijoawood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Are Runners and the Runner in the Lead Is Being Sick: up round one of the poles, always the same way, and down through the middle.
+- [ ] He Hung His Hat on It to Have His Lunch and Up It Went: in at the front and up the inside to the point, and mind that you come down before it does not.
+- [ ] The Reindeer Had One and That Is How Flying Got Started: up under the gills and round, and over the top by the spots, and do not eat anything.
+- [ ] There Is a Moth on the Door and He Is Not Letting You in: in past him, along one of the cones to the end, and it is your round.
+- [ ] She Made It on the Bus and It Is for Whoever Gets Off: round the loops, from the top one to the bottom one, and hold on to the string.
+- [ ] It Is a Lovely Easy Slope and There Is Tea at the Bottom: down between the primroses, round and round, and see how far the first seat is.
+- [ ] Sedges Have Edges and It Would Like You to Mind Them: in at one of the sides, and up round the three corners, and mind your fingers.
+- [ ] They Told It That There Is a Root That Tastes the Same: in between the frills, round the pearl and back out before it stops talking.
+- [ ] There Is Not Another One for a Hundred and Seventy Miles: round under the tiers from the one side to the other, and go out along the long branch.
+- [ ] Somebody Said the Name of It and the Dog Went and Got It: up one of the ladders and round the curl at the top of it, and down the next.
+- [ ] They Are Still Crunchy and Nobody Has Ever Worked Out Why: over the top with the slices, and down into the wok, and round, and up again.
+- [ ] There Is a Bag of Them on the Step and Nobody Rang: in between the red pins, round the middle, and out again over one of the petals.
+
+## 🔴 Twelve forests, He Has Tried Open Barley and He Has Tried Open Porridge to He Has Had Half and He Says It Was the One in the Mirror (2026-12-27, `claude/forest-cells-162`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{sesamewood,ginsengwood,madderwood,soapwortwood,dockwood,groundelderwood,luckyheatherwood,chicorywood,cuckooflowerwood,cherimoyawood,spurgewood,milletwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Has Tried Open Barley and He Has Tried Open Porridge: in between two of the pieces, and up past the seeds in their rows, and do remember it for the way out.
+- [ ] He Dug It Up and It Asked Him What Time It Was: in under one arm and round behind and out under the other, and do not wake it up.
+- [ ] The Sheep Fell in and Now They Will Not Let It Back: in between the skeins, and right round inside the rail, and wash your hands.
+- [ ] They Only Wanted to Wash the Tapestry Not the County: up the lather from the small ones to the big ones, and do go behind your ears.
+- [ ] It Grows Next to the Nettles and It Says That It Is Sorry: in where the leaf is open, along the red rib and round, and hold still, it will not hurt.
+- [ ] He Took Out Every Bit of It and It Held the Door for Him: round all of the hoops, one after another, and do check your shoes before you go home.
+- [ ] She Said He Had a Lucky Face and She Would Like It Back: in over the silver paper, up between the spikes, and cross your hand with something.
+- [ ] It Shuts at Noon and He Has Still Got a Table of Six: in between two petals, once round the middle, and be out of there by twelve.
+- [ ] She Put It Down on the Grass and It Took in the Field: in at the front, up past the smocking and out down a sleeve, and do look in the pocket.
+- [ ] He Said It Was the Best Thing There Is and Sat on It: in over the rim of it, round between the seeds, and look behind you before you sit down.
+- [ ] He Was Too Sad to Look at Anything Else So He Counted It: down into the cup, round the three and the three again, and you need not learn anything.
+- [ ] He Has Had Half and He Says It Was the One in the Mirror: down the one side and under the bottom and up the other, and if anybody asks you, you have not seen him.
+
+## 🔴 Twelve forests, It Does Not Smell of Anything Until the Curtain Goes Up to It Has Been Round the World by Way of the Bathroom Shelf (2026-12-27, `claude/forest-cells-161`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{dameswood,mockorangewood,escalloniawood,mignonettewood,sourwoodwood,deutziawood,alstroemeriawood,aubrietawood,astrantiawood,saxifragewood,harebellwood,inchplantwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Does Not Smell of Anything Until the Curtain Goes Up: in under the arch when it is nearly dark, up one side and down the other, and shout out.
+- [ ] It Was Doing the Voice When He Came Round the Corner: in between two of the petals, round through the yellow bits, and out past him with a straight face.
+- [ ] The Wind Did the Hedge and She Is Not Going to Pay for It: up the hedge from the low end to the high end, with the wind behind you, and wipe the sand off.
+- [ ] He Had Been Sent to Get Egypt and He Got Her a Plant: up the spike from the fat end, round and over, and put your nose in it.
+- [ ] The Honey Is the Best There Is and Do Not Lick the Tree: in under the boughs, through the bells, up round the trunk, and keep your tongue in.
+- [ ] It Was Called After His Lawyer and He Sent a Bill for It: in under the branches and up the middle and out over the top with the stars, and do sign for it.
+- [ ] They Were to Say Sorry and They Have Outlasted the Row: in between the stripes, round the core and out by the whiskers, and say that you are sorry anyway.
+- [ ] The Wall Has Got Its Duvet Hanging Out Over the Front: along the wall over the cushions, round to the far end, and do not wake it.
+- [ ] She Came in and There Was a Flower in the Same Collar: in between two of the points and round by the pins, and bow on the way out.
+- [ ] He Had Hit It Four Hundred Times and It Was the Plant: in through the crack, between the flowers, right round the inside, and shut it after you.
+- [ ] It Rings for the Hares and It Has Not Got a Sound in It: in at the mouth of it, round the clapper and out over the lip, and go and wash your hands.
+- [ ] It Has Been Round the World by Way of the Bathroom Shelf: up the stalk from corner to corner, and bring a bit back for the woman next door.
+
+## 🔴 Twelve forests, It Means a Little Dragon and It Has Been Meaning to Say to Nobody Knows Who It Was and It Goes All Round the House (2026-12-27, `claude/forest-cells-160`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{tarragonwood,redcurrantwood,elderflowerwood,bougainvilleawood,lovagewood,mastictreewood,corianderwood,tamarackwood,nemesiawood,allspicewood,oleanderwood,turmericwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Means a Little Dragon and It Has Been Meaning to Say: round him from his tail to his nose, and breathe in.
+- [ ] It Is the Best Chandelier and the Blackbird Has Had Six: up through the three hoops from the bottom, and say tinkle.
+- [ ] The Vicar Made It in the Bath and It Has Just Gone Off: up out of the neck and over the top with the stars, and look out for the cork.
+- [ ] There Is a House in There and He Has Had This Since March: up the front, in at the hole, and through the paper, and knock on the way out.
+- [ ] He Has Been Sucking Since Noon and It Is Nearly There: along the straw from the glass, twice round, and see if you can get there first.
+- [ ] He Trod in It on Monday and He Has Got as Far as the Gate: up between the strings, and in and out, and do not touch the sides.
+- [ ] She Says That It Is Lovely and He Says That It Is Soap: in at the gap, right round the inside of one half, and then the other, and say which.
+- [ ] He Stepped Out of Them for a Minute and There Is His Hat: through the net of one of them, round the middle, and through the net of the other.
+- [ ] So We Meet Again It Said and the Slug Said That They Did: in at the mouth, over the lip, and up behind the crest, and laugh from lower down.
+- [ ] They Have Been Told That the New Man Can Do All of It: along the shelves, behind the jars, and out by the new man, and wipe your feet.
+- [ ] He Was Half Way Over When They Opened It in 1990: round with the traffic, over the hedge, and round again the other way, and wave.
+- [ ] Nobody Knows Who It Was and It Goes All Round the House: up the cloth, foot by foot, all round the house, and wipe your own on the way out.
+
+## 🔴 Twelve forests, They Have Called It After Him So He Has Put It On to They All Bowed and She Looked Behind Her to See Who It Was (2026-12-27, `claude/forest-cells-159`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{sumacwood,privetwood,myrrhwood,weigelawood,kerriawood,plumbagowood,tuberosewood,wintergreenwood,boxwoodwood,skimmiawood,waterlettucewood,hemlockwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Have Called It After Him So He Has Put It On: up one side and down the other, from flame to flame, and follow him home.
+- [ ] They Have Not Spoken Since the Hedge and It Has a Hole In: through the hole, and round the end, and through it again, and say good morning.
+- [ ] The Other Two Did Gold and Something Nice and He Did Myrrh: in along the boughs, zig and then zag, and mind your ear.
+- [ ] It Has Been All Trumpets Since Six O Clock This Morning: in at any of the mouths, and out by another one, and come in on the third beat.
+- [ ] Nobody Has Said Who Is Playing but They Are All For It: up between the arms, over the top, and shake whatever you have got.
+- [ ] He Went Through the Plumbago and He Says That It Is a Coat: round the tail from the tip to the cat, in and out of the flowers, and do not say a word.
+- [ ] At Nine O Clock It Got Him by the Nose and Off He Went: along the ribbons with your nose up, right round, and mind the nun.
+- [ ] He Has Been Told Two Minutes and He Has Got a Lot of Teeth: up the stripes, round and round, right to the curl, and spit.
+- [ ] He Only Went Out to Take a Bit off the Side of It: up the ramp, round and round, and do not touch anything.
+- [ ] There Is Him on the Left and Her on the Right and a Bee: from his side to hers, and back again, and take something with you.
+- [ ] All of You Hold Hands and Nobody Is to Let Go of Anybody: along the line from the big one to the cup, and hold on, and wave.
+- [ ] They All Bowed and She Looked Behind Her to See Who It Was: round behind them, over the bent tops, and go down as low as you can in front.
+
+## 🔴 Twelve forests, He Has Licked All of Them and It Is Not Any Flavour to It Is So Blue That He Has Had to Get Off His Bicycle (2026-12-27, `claude/forest-cells-158`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{burnetwood,lemongrasswood,cardamomwood,ironwoodwood,caperwood,figwortwood,lisianthuswood,galangalwood,sealavenderwood,jarrahwood,pieriswood,ceanothuswood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Has Licked All of Them and It Is Not Any Flavour: in between the sticks, and duck, and leave the one on the end.
+- [ ] He Is Having a Day to Himself and Nobody Is to Scream: up the middle, over the top, and come down with the blades, slowly.
+- [ ] They Opened It to See and Now It Is All Over the Harbour: in at the crack, between the rows, and out at the next one, and declare it.
+- [ ] He Has Broken Nine Axes on It and It Said Come In: up round the three of them, like a rope, and knock.
+- [ ] He Cut a Caper and It Has Been in Vinegar Ever Since: out along the whiskers, all of them, and click your heels at the end.
+- [ ] It Is the Only Place Where They Are Pleased to See a Wasp: in under the ears, and right round the bar, and mind your hat.
+- [ ] It Gets Into Weddings by Saying That It Is a Rose: round with the frills, in under one and out over the next, and say that you are a cousin.
+- [ ] It Is Not Ginger and They Say Yes Ginger: round on its back, from ring to ring, and get the name right.
+- [ ] It Has Been Dead for Nine Years and Nobody Has Told It: round it, out to the tips and in again, and do not say a word.
+- [ ] They Laid Him Flat in London and He Still Thinks It Is Hot: in along the boughs, round the back of the trunk, and out up the middle of the road, on your toes.
+- [ ] If He Rings It Then Somebody Has to Bring Him His Dinner: in through the strings, along the row, and ring as many as you can carry.
+- [ ] It Is So Blue That He Has Had to Get Off His Bicycle: up under the hood, right into the hum, and leave your bicycle at the wall.
+
+## 🔴 Twelve forests, It Came Out in a Hurry and It Has Forgotten Its Leaves to It Went as a Pineapple and There Was One There Already (2026-12-27, `claude/forest-cells-157`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{forsythiawood,mimosawood,corncocklewood,rosemarywood,stephanotiswood,chickpeawood,ranunculuswood,totarawood,candytuftwood,mahoniawood,watercresswood,pineappleweedwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Came Out in a Hurry and It Has Forgotten Its Leaves: over with the canes and down, and in underneath where it is dry.
+- [ ] She Says That They Are All Hers and She Is Doing Her Best: in between the sprays, soft as you can, and say how like her they are.
+- [ ] It Is Wanted in Nine Counties and It Has Come to the Door: in along the lines, from the edge to the middle, and do not say who you saw.
+- [ ] He Has Tied a Knot in It and He Cannot Think What For: in between the stems, all the way up, and shut your eyes for a minute.
+- [ ] She Threw It Over Her Shoulder and It Has Not Come Down: up under the ribbons, in among the stars, and put your hands out.
+- [ ] There Are Two in There and One of Them Has All the Bed: in at the front, round behind the big one, and take your shoes off.
+- [ ] It Is Very Well Wrapped and She Is Sure It Is a Horse: round and round, in through the paper, a leaf at a time, and have you got a carrot.
+- [ ] It Is Half a Tree and They Have Got In at the Other Half: along the side, from the curls to the leaves, and get in.
+- [ ] They Put Their Elbows Out and There Is Room for One More: round behind them, and then in at the front, and somebody will budge up.
+- [ ] It Has Got Spikes All Over and It Smells of a Summer Dance: in between the ladders, and keep your elbows in, and ask it nicely.
+- [ ] They Stayed Together and Went Down the Step All at Once: down the steps with the water, one, two, three, and stay together.
+- [ ] It Went as a Pineapple and There Was One There Already: round with the spirals, up to the leaves, and breathe in.
+
+## 🔴 Twelve forests, It Is All Spoons and He Cannot Find the Soup Anywhere to She Saw Who Did It but Her Mouth Is Full of Seeds (2026-12-27, `claude/forest-cells-156`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{pakchoiwood,liatriswood,nectarinewood,gerberawood,freesiawood,deodarwood,celeriacwood,cannawood,cliviawood,iceplantwood,kahikateawood,guavawood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Is All Spoons and He Cannot Find the Soup Anywhere: in over the rim, down between the spoons, and there is the core at the bottom of the bowl.
+- [ ] It Was Lit at the Wrong End and It Is Going Down Nicely: up beside it, round and round, and start at the top.
+- [ ] It Is a Peach That Has Had a Shave and His Mother Is Upset: in along the cut, round the stone, and mind out on the side with the fluff.
+- [ ] She Drew It on the Wall and In the Morning It Had Come Up: round it, row behind row, and go behind, and see where it is joined on.
+- [ ] They Are All Lined Up on a Shelf and She Has Got a Cold: along the row, from the big end to the little end, and take a breath.
+- [ ] It Is Holding Its Sleeves Out and It Has Just Come In Wet: up through the shelves, one after another, and mind out for the flump.
+- [ ] It Is Not Much to Look At and the Mirror Has Been Kind: round to the front, and in at the smile, and be civil.
+- [ ] They Came for the Paddles and They Are Not for Hire: in between the paddles, they are all upright, and round the back there is one with a ticket on.
+- [ ] It Lives Under the Stairs and They All Think It Is a Lamp: in between the leaves, under the stairs, and pull the door to.
+- [ ] It Looks Like Ice and He Has Been Sitting on It Since One: in at noon, through the shine, and say brrr.
+- [ ] They Were Told Not Above the Knee and They Have Been Good: in at the knees, in and out, and then go up, and up, and tell her.
+- [ ] She Saw Who Did It but Her Mouth Is Full of Seeds: in through the pink, round between the seeds, and do not swallow.
+
+## 🔴 Twelve forests, It Has Waited Four Hundred Bars to Come In and It Sneezed to They Are Not on the List and She Is Standing in the Way (2026-12-27, `claude/forest-cells-155`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{petuniawood,chrysanthwood,hyacinthglasswood,kohlrabiwood,cornflowerwood,carnationwood,echinaceawood,corncobwood,raggedrobinwood,parsnipwood,salviawood,marigoldwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Has Waited Four Hundred Bars to Come In and It Sneezed: down the trumpet, round behind the core, and be out of there by bar three hundred and ninety.
+- [ ] He Has Judged Them for Fifty Years and Never Had a Touch: round with the swirl, in at the front, and mind that you do not touch it.
+- [ ] Put It in the Dark and Do Not Look Until It Has Said So: down past the roots, round in the water, and up by the flower, and shut the door after you.
+- [ ] It Was Only Meant to Be Soup and It Has Been Round Twice: round it with your lights off, in at the hatch, and give the dog a biscuit.
+- [ ] He Has Got It in Water and He Is Reading to It Until Four: in past the teeth, round from trumpet to trumpet, and open the door.
+- [ ] She Used the Wrong Scissors and Said That It Was Meant: round the ruffles, one behind another, and do not ask to see the back.
+- [ ] They Named It After Him and So He Went and Lived in It: in under the skirt, up through the spikes, and do not wake him.
+- [ ] He Eats It Along and When He Gets to the End It Goes Ding: along the row, right to the end, and say it.
+- [ ] He Came Out of a Hedge and You Should See the Hedge: through between the strips, there are twenty, and not one of them is straight.
+- [ ] It Has to Have a Frost on It and Then It Is a Nice Person: down beside him, ring by ring, to the thin end, it is a long way and he would like the company.
+- [ ] She Has Been Stamped on the Back and Now She Can Go In: in over the lip, under the hood, and keep your head down for the arm.
+- [ ] They Are Not on the List and She Is Standing in the Way: round the ruffles, and in, and you had better be on the list.
+
+## 🔴 Twelve forests, The Gladiators Have Come and It Is Only a Flower Show to The Enchanter Said It Twice and Now There Are Two of Those (2026-12-27, `claude/forest-cells-154`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{gladioluswood,pomanderwood,cosmoswood,lantanawood,hooppinewood,gypsophilawood,serviceberrywood,spekboomwood,begoniawood,feverfewwood,wallflowerwood,enchanterwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] The Gladiators Have Come and It Is Only a Flower Show: up the frills, round from spear to spear, and in through the tent flap.
+- [ ] She Has Put a Hundred and Ten Cloves in and It Said Ow: in at the front, round under the skin, and go out carefully between the nails.
+- [ ] He Has Found the Whole of the Cosmos and It Was in a Pot: round from petal to petal, one world at a time, and land by the yellow.
+- [ ] They Change Colour When They Shut and He Is Colour Blind: in from the outside, ring by ring, and stop when you get to the one who is shouting.
+- [ ] The Tree Was Getting Changed and They Have Run Off With It: up through the hoops, one after another, and do not stop or it will go clack.
+- [ ] She Has Been at the Back of Every Wedding There Ever Was: in through the cloud, as slow as you can, and come out on the other side with some in your hair.
+- [ ] There Is One Berry and They Have Been Passing It All Day: along the bough with the berry, over the top, and hand it on to the next one.
+- [ ] There Is a Hole in the Hedge and It Is Shaped Like Someone: in through her, by the ears, and mind where you say that you have been.
+- [ ] Every One of Them Has Got One Shoulder Up Higher Than That: round behind the shoulders, in and out of the spots, and lean over a bit.
+- [ ] It Is Not Very Well and All of the Daisies Have Come Round: in quietly round the bed, up over the ice bag, and do not say how it looks.
+- [ ] They Have Been Looking at Each Other Since Half Past Seven: out over the squares, from the one side to the other, and do not go back.
+- [ ] The Enchanter Said It Twice and Now There Are Two of Those: in between the two petals, out along a stamen, and only say it once.
+
+## 🔴 Twelve forests, There Are a Hundred and Fifty Pegs and He Is on This One to One Brush Is for the Chimney and One Is for Your Teeth (2026-12-27, `claude/forest-cells-153`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{karriwood,rimuwood,mopanewood,lodgepolewood,chiveswood,deadnettlewood,corndollywood,poinsettiawood,salwood,parasolpinewood,boabjailwood,bistortwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] There Are a Hundred and Fifty Pegs and He Is on This One: up the pegs, round and round, and say something kind on the way by.
+- [ ] The Two Fat Parrots Are Waiting for the Tree to Say When: in through the curtain, go round behind it, and be as quiet as you can.
+- [ ] It Is Too Hot for the Tree So the Tree Has Closed: in between the wings, shut or open, and round by the elephants, and it may be four.
+- [ ] She Said Not Until It Is Warm and She Has Meant It: in at a scale while it is open, and come out with the seeds.
+- [ ] The Snail Is Open for Haircuts but You Do Have to Wait: up between the pipes, round under the hats, and say that you are just looking.
+- [ ] It Looks Like a Nettle and It Would Like to Say Something: up from ring to ring, and look in at the mouths, and wait until the bee has backed out.
+- [ ] They Have Put the Spirit of the Corn on a Nail in the Hall: round inside of the plait, up to the loop, and out by the bow.
+- [ ] It Has Been Given a Drink by Everyone and It Is Drowning: in along a red leaf, once round the buttons, and if you have got a jug, keep it.
+- [ ] He Has Swept Up Every One of the Flowers but the Next: in through the ropes, round from cup to cup, and try not to knock one off.
+- [ ] The Umbrella Has No Cloth in It but It Was Kindly Meant: from wheel to wheel, in under the ribs and up through the middle, and mind the drips.
+- [ ] The Tree Was the Jail and It Let Them All Out at the Back: in at the back, once round the inside, and if you see him you have not seen it.
+- [ ] One Brush Is for the Chimney and One Is for Your Teeth: between the brushes, all along the rows, and keep your mouth shut.
+
 ## 🔴 Twelve forests, They Drove for Two Hours and They Have Got Eleven Berries to He Sent Her Some Flowers and They Are All Called William (2026-12-27, `claude/forest-cells-152`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{bilberrywood,nightshadewood,knapweedwood,oldmansbeardwood,tansywood,duckboardwood,revolvingwood,horseradishwood,valerianwood,azaleawood,bogbeanwood,sweetwilliamwood}.py`.

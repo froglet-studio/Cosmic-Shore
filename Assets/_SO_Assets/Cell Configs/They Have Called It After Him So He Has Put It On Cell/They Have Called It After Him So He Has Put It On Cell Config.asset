@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Called It After Him So He Has Put It On Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Called It After Him So He Has Put It On
+  Description: There was a stag, and he had dropped his in the spring. They come off. It is very quick, and you walk lopsided until the other one goes. And he did not like to be seen. And he was going along by the back of the garages. And there was a tree there, and it had got a label on it. And he read it. It said, stag horn. And he looked round. And he thought, well, that is very decent of them. They had even done the velvet. And he put his head down, and he got it on. It took him a bit of doing. And he stood up. And it had got twenty two points on it, and they were all red. And he walked into the wood. And nobody said a word. There was a doe who dropped her sandwich. And there was a very big old stag who had been king for nine years, and he moved over. And it was getting dark, and there were some small ones who were lost, and they had been crying. And they saw it. They thought that it was torches, and that somebody was coming. And somebody was. Fly up one side and down the other, from flame to flame, and follow him home.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4da1be38420eb73db8bb384bf80fc6c6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1343a73b64fde3b7f194d69256358319, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 6600
+    FrenzyExit: 6000
+    RestlessEnterVolume: 13380200
+    RestlessExitVolume: 13377000
+    FrenzyEnterVolume: 13427600
+    FrenzyExitVolume: 13418000

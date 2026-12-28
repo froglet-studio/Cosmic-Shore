@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Gone Past Him Four Times and He Was Brought Up Well Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Gone Past Him Four Times and He Was Brought Up Well
+  Description: You did not reach. That was how he had been brought up. You waited until it stopped at you. And it was a big table, there were fourteen of them, and there were the prawns. And they were on the far side. And somebody turned it. And they came, they came by the twins, and they came by his brother in law, and he had got his chopsticks up. And it stopped. It had stopped at the cabbage. And he took some cabbage. And he said how nice it was. And there was a child on two cushions, she had been watching. And she had seen how it was. It went round, and there were nine, and it went round and there were five. And he had got four helpings of cabbage. And she did not say anything, she could not see over the edge if she sat down. And she put one finger on it. And she turned it, only a very little bit, when they were all looking at the soup. And it went by the grandmother, and it went by the soup. And she had her tongue out. And it slowed down, and it went a bit more. And there was one. And it stopped. And he looked down, and he looked all round the table, and nobody was looking at him at all. And there was a small finger going back under the cloth. Fly in low over the dishes, round with them, past the core, and take one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9c15e5f1740b0fcfa7edf3bebc3fa254, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 31cd17c3f7beb4eb2706a9ad072e78ed, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 7000
+    FrenzyExit: 6400
+    RestlessEnterVolume: 12471200
+    RestlessExitVolume: 12468000
+    FrenzyEnterVolume: 12517600
+    FrenzyExitVolume: 12508000
