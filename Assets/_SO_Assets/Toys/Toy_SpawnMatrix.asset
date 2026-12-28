@@ -25383,6 +25383,90 @@ MonoBehaviour:
     - shelf: WaistOrNoneFlora
       config: WaistOrNone Flora Time
       id: 5fa36257a7837ff046f9967dc21a3bd1
+  - Name: TwoStrandsOrOne
+    configs:
+    - shelf: TwoStrandsOrOneFlora
+      config: TwoStrandsOrOne Flora Charge
+      id: 0b1043b37e272f108605dccea1514c38
+    - shelf: TwoStrandsOrOneFlora
+      config: TwoStrandsOrOne Flora Mass
+      id: 6476564af0fcdbc3a1b67dd883e7c0c3
+    - shelf: TwoStrandsOrOneFlora
+      config: TwoStrandsOrOne Flora Space
+      id: 5220202f29104bfbc77bf9052b011cb4
+    - shelf: TwoStrandsOrOneFlora
+      config: TwoStrandsOrOne Flora Time
+      id: 8c5fb8cde8e9a76ddecee380e1d0aeb6
+  - Name: ShakeOrSqueeze
+    configs:
+    - shelf: ShakeOrSqueezeFlora
+      config: ShakeOrSqueeze Flora Charge
+      id: e03394231c01a70fbbde6cbbc2ed55ea
+    - shelf: ShakeOrSqueezeFlora
+      config: ShakeOrSqueeze Flora Mass
+      id: 512fa40705df8b1110b359a1bc1ed1a2
+    - shelf: ShakeOrSqueezeFlora
+      config: ShakeOrSqueeze Flora Space
+      id: 2ecfabb9e773c07bc8f97f1ddf240da1
+    - shelf: ShakeOrSqueezeFlora
+      config: ShakeOrSqueeze Flora Time
+      id: 2b4c67e0f1e0de9bb962ddd545d32ea5
+  - Name: AboveOrBelow
+    configs:
+    - shelf: AboveOrBelowFlora
+      config: AboveOrBelow Flora Charge
+      id: a7be4925679b553764a971249df2a666
+    - shelf: AboveOrBelowFlora
+      config: AboveOrBelow Flora Mass
+      id: 5c91c951228b410280875181915b6e61
+    - shelf: AboveOrBelowFlora
+      config: AboveOrBelow Flora Space
+      id: 869505f02742de56f374736e8404ae1e
+    - shelf: AboveOrBelowFlora
+      config: AboveOrBelow Flora Time
+      id: 038711caa8f17e18e3f0c8fa1a90caa2
+  - Name: PaddleOrRudder
+    configs:
+    - shelf: PaddleOrRudderFlora
+      config: PaddleOrRudder Flora Charge
+      id: 09a6db15365716f37a8c3211f5ea58a1
+    - shelf: PaddleOrRudderFlora
+      config: PaddleOrRudder Flora Mass
+      id: e41dcf1a501928808f5b86c4de14ca96
+    - shelf: PaddleOrRudderFlora
+      config: PaddleOrRudder Flora Space
+      id: e772c47ca31afb1c5d822006c849751b
+    - shelf: PaddleOrRudderFlora
+      config: PaddleOrRudder Flora Time
+      id: 880aedb9879778f304469ec6be7e04ee
+  - Name: ArrowOrOval
+    configs:
+    - shelf: ArrowOrOvalFlora
+      config: ArrowOrOval Flora Charge
+      id: 18a270a123d6be9bd5ba043c7a2c3e81
+    - shelf: ArrowOrOvalFlora
+      config: ArrowOrOval Flora Mass
+      id: 36898b9870d838526811c83b62da9a41
+    - shelf: ArrowOrOvalFlora
+      config: ArrowOrOval Flora Space
+      id: c987ebb3187536b410b7c51673a4ca32
+    - shelf: ArrowOrOvalFlora
+      config: ArrowOrOval Flora Time
+      id: 5595ac6b328dc4a685acaaeba1ded6d3
+  - Name: FlukeOrPaddle
+    configs:
+    - shelf: FlukeOrPaddleFlora
+      config: FlukeOrPaddle Flora Charge
+      id: 6103c430f93b8a21f723679ed6573859
+    - shelf: FlukeOrPaddleFlora
+      config: FlukeOrPaddle Flora Mass
+      id: 51f0241d02080698febfda1bcfeccce0
+    - shelf: FlukeOrPaddleFlora
+      config: FlukeOrPaddle Flora Space
+      id: b7bb2ef26cd03d71d4597caea2119c22
+    - shelf: FlukeOrPaddleFlora
+      config: FlukeOrPaddle Flora Time
+      id: 08f3128842925ca292956667e00fc655
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -29068,6 +29152,18 @@ MonoBehaviour:
     Description: "Turn either one over and you have the other. Each element is its own plant."
   - Species: WaistOrNone
     Description: "They have been at war for longer than there have been flowers. Each element is its own plant."
+  - Species: TwoStrandsOrOne
+    Description: "One keeps the book. The other is a page torn out and sent. Each element is its own plant."
+  - Species: ShakeOrSqueeze
+    Description: "Light goes the first way and your voice goes the second. Each element is its own plant."
+  - Species: AboveOrBelow
+    Description: "Two holes in the ground, and they are both somebody else's fault. Each element is its own plant."
+  - Species: PaddleOrRudder
+    Description: "One works all night on the house. The other is on holiday in it. Each element is its own plant."
+  - Species: ArrowOrOval
+    Description: "Only one of them would like you to be afraid. The other is hoping. Each element is its own plant."
+  - Species: FlukeOrPaddle
+    Description: "Sailors fell in love with one of them, and nobody will say which. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

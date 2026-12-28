@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 PaddleOrRudder, ArrowOrOval, FlukeOrPaddle, TwoStrandsOrOne, ShakeOrSqueeze, AboveOrBelow (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **PaddleOrRudder**: is the upper one a beaver by its flat tail, the lower an otter?
+2. **ArrowOrOval**: do the viper's dark diamonds read as a pattern, or as damage?
+3. **FlukeOrPaddle**: can you tell the dugong's forked tail from the manatee's round one?
+4. **TwoStrandsOrOne**: do the rungs of the left one meet in the middle?
+5. **ShakeOrSqueeze**: does the upper one read as a spring, or as a caterpillar?
+6. **AboveOrBelow**: do the stones over the crater read as thrown out, or as flowers on stalks?
+
 ## 🔴 WallOrNone, BellOrCup, WaistOrNone, SoftOrHard, BeakOrTongue, BananaOrHelmet (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
