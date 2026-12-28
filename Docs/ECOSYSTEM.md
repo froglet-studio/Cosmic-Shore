@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Do Not Look at It, He Did Say He Would, He Does It on Tuesdays, Oh, I See, Is It a Left Bend, Forty Has Got a Horse in It** (2026-12-25), six cells:
+
+- **Do Not Look at It**: It is a very big pan and it never boils, because there are ninety people round the edge watching it. The water knows. It gets as far as one bubble, and then it sees them all lean in, and it stops. If somebody would just go and put the washing out.
+- **He Did Say He Would**: He said that if it snowed in May he would eat his hat. It is a big hat, it is a bowler, and there is snow on everything. He has got a knife and fork, and a serviette in his collar. They have all come to watch. He has started at the brim.
+- **He Does It on Tuesdays**: The grass is greener on the other side. There is a man who does it with a brush. He starts at the gate, blade by blade, and by the time he has got to the end the front has gone ordinary again. All the people from this side are looking over the fence and he will not tell them.
+- **Oh, I See**: This is where the penny drops. Somebody told him the joke on Thursday. It has been coming down ever since, turning over, past the ears and the back of the eyes, and everybody is underneath looking up with their hats held out. Any minute now.
+- **Is It a Left Bend**: Everybody goes round the bend in the end, and this is what is there. It is another bend. There is a nice cafe on it. They wave when you go by, and they wave the next time, and after that they put out a chair for you.
+- **Forty Has Got a Horse in It**: If you lose the plot it comes here. There are two hundred of them, all numbered, with a bit of string round, and everybody is walking up and down the paths looking at the numbers. One has beans. One has a murder in it and a butler, and nobody has watered it.
+
 **Do Not Drop Any Crumbs, Only a Stone's Throw From the Sea, Your Uncle Had That Coat Then, It Needs a Signature on the Bow, Try It the Other Way Up, They Are Both Quite Loud** (2026-12-25), six cells:
 
 - **Do Not Drop Any Crumbs**: This is the lap of luxury. It is a very big lap, in a good skirt, and it has a rug on it and a tray and a whole town with gold taps. They have everything there. Nobody has told them about the telephone. If it rings she will have to get up.

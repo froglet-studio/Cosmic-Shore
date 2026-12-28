@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Do Not Look at It, He Did Say He Would, He Does It on Tuesdays, Oh, I See, Is It a Left Bend, Forty Has Got a Horse in It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Look at It, He Did Say He Would, He Does It on Tuesdays, Oh, I See, Is It a Left Bend, Forty Has Got a Horse in It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Look at It**: Down round the bubbles while nobody is looking, and there is always somebody looking.
+2. **He Did Say He Would**: Under the brim, over the plate, and out through the bite.
+3. **He Does It on Tuesdays**: In at the gate, along the wet bit, and do not touch anything.
+4. **Oh, I See**: Turn over with it all the way down, and do not tell him.
+5. **Is It a Left Bend**: Keep left, then right, then left, and wave.
+6. **Forty Has Got a Horse in It**: Up and down the paths until you find yours, it will be the one you did not lose.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Do Not Drop Any Crumbs, Only a Stone's Throw From the Sea, Your Uncle Had That Coat Then, It Needs a Signature on the Bow, Try It the Other Way Up, They Are Both Quite Loud (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Do Not Drop Any Crumbs, Only a Stone's Throw From the Sea, Your Uncle Had That Coat Then, It Needs a Signature on the Bow, Try It the Other Way Up, They Are Both Quite Loud". Never run in Unity. Toy Box, Cell Selector.
