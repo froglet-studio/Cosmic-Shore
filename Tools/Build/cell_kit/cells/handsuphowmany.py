@@ -179,7 +179,7 @@ SHOTS = {
     "inside": eye([520, -260, -560], [0, 60, 900], 104),
     "floor": eye([-560, -440, -420], [-200, -640, 480], 92),
 }
-PARTS = {"nucleus": "Bagpiper", "membrane": "Ammonites", "cytoplasm": ("Ash", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Andbreathe", "membrane": "Ammonites", "cytoplasm": ("Ash", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

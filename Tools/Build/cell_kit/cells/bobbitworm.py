@@ -16,7 +16,7 @@ KEY = "bobbitworm"
 SEED = 1171
 NAME = "The Sand Moved"
 DESCRIPTION = "There are nine feet of it down there, in a hole no wider than a drainpipe, with only five striped feelers showing, and it has not got eyes that are good for anything. It waits until something treads on a feeler. Then it comes out of the ground like a jack in a box, with jaws that are wider than its own head, and it has been known to cut the fish in two by accident. Come up out of the hole, along the rings, and down between the jaws past the core."
-PARTS = {"nucleus": "Hourglass", "membrane": "Caravanserai", "cytoplasm": ("Seabed", "hourglass"), "sky": "Nightfishers"}
+PARTS = {"nucleus": "Wheresthelastone", "membrane": "Caravanserai", "cytoplasm": ("Seabed", "hourglass"), "sky": "Nightfishers"}
 ORIGIN = {
     "maker": "a living bobbit worm in a sandy sea bed",
     "today": "you can see what is about to eat you",

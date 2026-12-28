@@ -504,6 +504,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Mindyournose | somebody bent right back under a burning pole, and the band | low places, dancing, parrots, flames |
 | Itisagiant | a thin knight on a thin horse, and a windmill | mills, blades, turning things, horses |
 | Holdverystill | a man with a bow, and somebody with an apple on her head | trees, fruit, bows, thorns |
+| Threeofthem | a troll under his bridge, and three goats going over it | bridges, goats, horns, streams |
+| Wheresthelastone | a centipede doing up its boots, and one of them missing | legs, feet, things that crawl |
+| Halfway | a sheep half way through being shorn | wool, fur, hair, coats |
+| Doingthehall | a cat in a crown riding the vacuum cleaner | cats, machines, floors, things that go round |
+| Andbreathe | a flamingo taking the exercise class | balance, long legs, long necks, stillness |
+| Handsfull | an octopus doing the washing up | arms, bubbles, kitchens, the sea bed |
+| Goodspot | somebody fishing for stars off the end of the moon | the moon, stars, night, hooks |
+| Nineofthem | a princess on nine mattresses, and the pea | seeds, layers, sleep, crowns |
+| Theysaidwhen | a pig that has got wings, over the farm | wings, pigs, feathers, flight |
+| Notthatone | a mole, a lawn, and a man with a mallet looking the other way | burrows, grass, soil, digging |
+| Bessiewentfirst | somebody under a parachute with a cow | falling, floating, canopies |
+| Signhere | a stork over the roofs with a delivery | nests, eggs, bills, roofs |
 | Itislovelyout | a snowman in a deckchair with a tall drink | snow, ice, beaches, hot days |
 | Heisallours | a very big cuckoo in a small nest, and the two who feed it | nests, reeds, eggs, birds |
 | Whoiswalkingwho | one man being walked by eight dogs | dogs, parks, ropes, anything that pulls |
