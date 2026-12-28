@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Had Each Got an Egg Box and They Were Let Out at Six Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 7f6f3af22d3809ef5657fa8f4dda0a47, type: 2}
+  - {fileID: 11400000, guid: f8714e6cfd33a9ecbe14b4a9a24a80b4, type: 2}
+  - {fileID: 11400000, guid: 41e9efb664659792b782d6de8c3e0b64, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 344c3a3951a3df85b2603e81adbb4aa2, type: 2}
+  - {fileID: 11400000, guid: 50ed612364e6b83fee5b6c648cb8b7de, type: 2}
+  - {fileID: 11400000, guid: fd4dabc92cd70cfd2c1cccf999c389f7, type: 2}
+  - {fileID: 11400000, guid: 53d5c287be24cef2d7c2b944602deac2, type: 2}
+  - {fileID: 11400000, guid: 9cc5ff939cd62bf1969cb95b1b0f1690, type: 2}
+  - {fileID: 11400000, guid: 3336bb56df15fccb0fd1ff352211bbab, type: 2}

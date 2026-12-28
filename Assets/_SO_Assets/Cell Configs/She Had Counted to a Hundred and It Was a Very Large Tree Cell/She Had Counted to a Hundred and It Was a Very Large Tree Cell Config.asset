@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Counted to a Hundred and It Was a Very Large Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Counted to a Hundred and It Was a Very Large Tree
+  Description: There was a big flat wood, and the ground was like cake. You would put one foot in it and it would keep the shoe. And there was a tree and it had wanted to be two hundred feet, and it had looked at the ground. And it had put a wall out. And it had put another one out. They were as thin as a door, they went up higher than your head, and they went out and round and off between the other trees like somebody who is building a house and has not told anybody. And there were some children and they were playing at hiding. And there was a girl and she was on. And she had put her face against it and she had counted. And it was a very good tree for it. There was a room there and there was another room, there was one with a puddle in. And she had said, coming. And she had gone round the first wall. There was a tapir. And she had said that he did not count. And she had gone round the next one, and there was somebody there that she had not seen since she was about four. And there was one with a whole wedding in it. And she had been going round for a good while by then. And there was her own back. And it was somebody with her face against the tree and she was counting, and she had got to ninety nine. Fly in between two walls, round to the next room, round the core, and say that you are coming.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9ab9ec85ffd9e5412b2f0b8cd1311e27, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ada38b9676b64a243dc69b0507fe6259, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 29326200
+    RestlessExitVolume: 29323000
+    FrenzyEnterVolume: 29375600
+    FrenzyExitVolume: 29366000

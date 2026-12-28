@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Got the Saddle On and That Was as Far as It Went Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Got the Saddle On and That Was as Far as It Went
+  Description: There was a lady and she lived in a tree, and she had lived in it for three hundred years, and she had never once been to the sea. And there was a saddle. It had come out on the side one morning in May, it was a big brown one with feathers done on it, it was just her size. And she had thought, well. And she had got some boots. And she had gone out along the bough, and she had put her leg over. And she had said, walk on. And nothing had happened. And there was a horse in the next field and it had come over to the hedge. It had looked at the saddle and then it had looked at the feet. They went down about thirty foot. And it had said that you had to use your knees. And she had used her knees. And there was a bit of a creak. And the tree had said, what are you doing. And she had said, sea. And the tree had said, you want to have said. And it had thought about it. It was a Thursday. It is a big thing for a tree, there is all the packing. And they had set off, on the quiet, about as much as your thumb a year, and the horse had gone back to its grass. And there is a wood down there now that has got a sort of a lean to it. And on a clear day she can smell the salt. Fly in over the saddle, along the feathers, round the core, and use your knees.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ba4da7c2d70694eeef3d8cbe1c2e929c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7ade5cf6da39d0e512d58a1afa762d75, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 20192200
+    RestlessExitVolume: 20189000
+    FrenzyEnterVolume: 20240600
+    FrenzyExitVolume: 20231000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Sold the House and It Had Never Been So Happy Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Sold the House and It Had Never Been So Happy
+  Description: There was a wood where it was always wet, the trees went up out of sight, and there was a slug and it was as yellow as a banana. And it had had a house. They had all had one, once, the whole family, it was a nice one, it went round to the right. And it had got to the age. And it had looked at it one morning and it had thought, I have been carrying this about. And it had put it up for sale. And its mother had said, and where will you go when it is raining. And it had said that it would go out in it. And there was a hermit crab who had come to see it with a tape measure, and he had said that the hall was a bit narrow, and he had taken it. And it had gone. And it was only a slug and the wood. And it had felt the wind on its back for the first time. It had a very odd feeling. And it had gone up over a log, and it was slow, but it was not carrying anything, and it had put its eyes right out on the ends and it had had a look round. And it had eaten a mushroom. It had said good afternoon to a bear. And there was a snail that it was at school with, and she had stopped, and she had looked, and she had been thinking about it since. And there was a letter on her mat with no name on. It was a bit shiny. It had said, just try it to the gate. Fly in under the slug, along its silver road, round the core, and leave your house by the gate.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: da8745acb8e3c15df867a8ded8db4854, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1048aad3ad7389ad5651d7f0fa4b829d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 13700
+    FrenzyExit: 13100
+    RestlessEnterVolume: 29928200
+    RestlessExitVolume: 29925000
+    FrenzyEnterVolume: 29979600
+    FrenzyExitVolume: 29970000

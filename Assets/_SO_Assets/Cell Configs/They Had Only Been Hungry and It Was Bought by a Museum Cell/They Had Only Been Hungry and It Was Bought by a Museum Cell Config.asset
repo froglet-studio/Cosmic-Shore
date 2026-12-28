@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Only Been Hungry and It Was Bought by a Museum Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Only Been Hungry and It Was Bought by a Museum
+  Description: There was a farmer and there was a block of salt. It was as square as a box and he had put it down in the wood for the cows, and he had gone home. And there was a cow, and she had done the one corner. And in the night there was a deer, and she had done along the top. And there was a goat. And the goat had walked round it. It had stood back. It had put its head on one side and it had shut one eye. And it had said, there is something in there. And it had started on the middle. And it had gone on all the winter. And the cow would come along and she would say, have you done, I only want a bit, and it had said, not there, not there, it is all about the hole. And then it was the spring and the farmer had come to see how it was getting on. And it was like a cloud. It was all smooth, it went in and it came round and it went out again and you could see the sky through it. And he had sat down. And he had not thought about anything for about an hour. And there were some people in a van and they had white gloves. And it is in a big room now with a rope round it, and there is a lady in a chair. And every so often they have to change it, because somebody has been at it in the night. And there is some hair. Fly in through the hole, round the smooth side, round the core, and do not say that you only want a bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f32430f59d463d96a160c18abe8354cc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7016e98507025ab479e27899b34c266c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 85120200
+    RestlessExitVolume: 85117000
+    FrenzyEnterVolume: 85168600
+    FrenzyExitVolume: 85159000

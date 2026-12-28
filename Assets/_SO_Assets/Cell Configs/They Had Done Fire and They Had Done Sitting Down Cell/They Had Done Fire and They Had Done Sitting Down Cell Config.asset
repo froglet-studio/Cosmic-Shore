@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Done Fire and They Had Done Sitting Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Done Fire and They Had Done Sitting Down
+  Description: There was a school and it had not got a roof. It was in the wood, it was on Wednesdays, and there were eleven of them and they had all got the wrong shoes. And there was a lady with a whistle. And she had said, now, today we are going to build a house. And they had got the sticks. There was a big one, it took four of them. And there was a boy called Desmond, and he did not do sums. He sat at the back, at the other school, and he looked out of the window. And he had gone round it once with his hands in his pockets. And he had said, that one wants to go there. And it had. And they had leaned them all up one after another, and there was a door, and it did not fall down. And it had started to rain. And they had all got in, all the eleven, and the lady with the whistle. And it was dry. There was not a drop. And they had sat round on the logs and there was the fire going, and there was a potato each. And nobody had said a thing. And she had looked up at how it went. And she had said, Desmond, how did you know that. And he had thought about it. And he had said that it is what he looks at. Out of the window. Fly in at the door, up inside the sticks, round the fire, and sit on a log until it stops.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2a3cdcee1a52bd6a3033bca95b45ed1b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eebfe96d1d912fd24a9016e49f5b5137, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 17700
+    FrenzyExit: 17100
+    RestlessEnterVolume: 19907200
+    RestlessExitVolume: 19904000
+    FrenzyEnterVolume: 19956600
+    FrenzyExitVolume: 19947000

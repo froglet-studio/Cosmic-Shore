@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Walked There for a Year and It Was Eleven Inches Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Walked There for a Year and It Was Eleven Inches
+  Description: There was a rock in the wood and there was a yellow patch on it, and it had a black line all the way round. And there was a mapmaker and he had sat down on it to have his egg. And he had looked. And there was a coast. There were about thirty countries, and every one had got its border on as neat as anything, and there was not one of them that he knew. And he had put his egg back in his pocket. And he had got his pen out, and he had started to draw it. And he had thought, I had better go and see. And he had set off. And he had gone in at the bottom left. And it was a dry sort of a place and it was very yellow, and he had gone over a border, and there was a mite and it had stamped his book. And he had gone on all through the winter. And there was a war on between two of them, and it had been going on for four hundred years, and they had got one millimetre. And he had come to the middle and there was a sort of a palace. And they had asked him where he was from. And he had said that it was just over there, by the egg. And they had said that nobody had ever got as far as the egg. And he had gone all the way home, and he had put it on the wall. And his wife had said, that is a bit of a rock. Fly in over the coast, along a border, round the core, and have your book stamped.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 400ae7447ab06932245f344fd6a58c7f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fdd3d7773ad5492d4dedc5048b77ae54, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 61432200
+    RestlessExitVolume: 61429000
+    FrenzyEnterVolume: 61481600
+    FrenzyExitVolume: 61472000

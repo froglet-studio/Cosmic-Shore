@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Lovely Manners and Nobody Had Ever Come Back Twice Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Lovely Manners and Nobody Had Ever Come Back Twice
+  Description: There was a wood and there was a mushroom in it, and it was the nicest one there. It was a sort of a pale green like a good tie, and it had a white skirt on and it had never got a slug on it. And there was a man with a basket. And it had said good evening. It had said, do come in, you must be frozen. And it had smelled of honey, it had smelled of rose petals. And he had said to his wife that this was more like it. And they had had it with butter. And it was delicious. They had both of them said so. And that was the Saturday. And there was a gentleman in the porch and he was in a long black coat, and he had a tape. And he had said, do not get up. And they had said that they were quite all right. And he had said that he knew, he was a bit before his time, he would just sit. And on the Sunday they had not been very well at all. And on the Monday they were better. They were up, they were laughing about it, they had hung the washing out. And he had not laughed. He had looked at his watch and he had written down the length of the sofa. And all the time it was standing out there by the gate in its skirt with the light on. And it had set the table for two more. Fly in under the hat, past the skirt, round the core, down in the bag, and say that you have eaten.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9796962a5da85acc893b28376b5268d4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 14b652a83c495937c23eef41098a54d4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 12400
+    FrenzyExit: 11800
+    RestlessEnterVolume: 32971200
+    RestlessExitVolume: 32968000
+    FrenzyEnterVolume: 33019600
+    FrenzyExitVolume: 33010000

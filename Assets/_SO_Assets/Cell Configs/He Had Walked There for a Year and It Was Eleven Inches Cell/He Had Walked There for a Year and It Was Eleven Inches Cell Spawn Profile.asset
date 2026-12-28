@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Had Walked There for a Year and It Was Eleven Inches Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: f6cbeda2558f6895d3de60df549925e5, type: 2}
+  - {fileID: 11400000, guid: 8f5084830dcc659db089eb76314311df, type: 2}
+  - {fileID: 11400000, guid: bd92fc58feaecc7c20c4671e02afd056, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: c99b1bea12606c189563205e6a5f7646, type: 2}
+  - {fileID: 11400000, guid: 7d66562c963dad484cd3c13d46b27a19, type: 2}
+  - {fileID: 11400000, guid: 029e9caefe3ad9c516f27ca0b2ed69f7, type: 2}
+  - {fileID: 11400000, guid: 57be8d06fd090f8e6a8f58e4058c966d, type: 2}
+  - {fileID: 11400000, guid: 32953a6c58a269fe7d5235bda52be305, type: 2}
+  - {fileID: 11400000, guid: defb8f95bef5466d1b677edcc64737a8, type: 2}

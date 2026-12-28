@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Had Lovely Manners and Nobody Had Ever Come Back Twice to One Said She Did and One Said She Didn't (2026-12-27, `claude/forest-cells-209`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{deathcapwood,dryadsaddlewood,guttationwood,waitabitwood,saltlickwood,birdringingwood,forestschoolwood,buttresswood,maplichenwood,mothtrapwood,bananaslugwood,katydidwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Had Lovely Manners and Nobody Had Ever Come Back Twice: in under the hat, past the skirt, round the core, down in the bag, and say that you have eaten.
+- [ ] She Had Got the Saddle On and That Was as Far as It Went: in over the saddle, along the feathers, round the core, and use your knees.
+- [ ] They Had All Drunk Too Much and They Were Handing It Back: in between the blades, under the drops, round the core, and do not knock one.
+- [ ] He Had Been Let Go of and Then It Had Got the Other Sleeve: in one way and out the other, round the core, and wait a bit.
+- [ ] They Had Only Been Hungry and It Was Bought by a Museum: in through the hole, round the smooth side, round the core, and do not say that you only want a bit.
+- [ ] It Said if Found Tell London and It Had Told Everybody: in through the ring, round the number, round the core, and say who sent you.
+- [ ] They Had Done Fire and They Had Done Sitting Down: in at the door, up inside the sticks, round the fire, and sit on a log until it stops.
+- [ ] She Had Counted to a Hundred and It Was a Very Large Tree: in between two walls, round to the next room, round the core, and say that you are coming.
+- [ ] He Had Walked There for a Year and It Was Eleven Inches: in over the coast, along a border, round the core, and have your book stamped.
+- [ ] They Had Each Got an Egg Box and They Were Let Out at Six: in to the lamp, round and round, down the hole, and say that it was the lamp.
+- [ ] It Had Sold the House and It Had Never Been So Happy: in under the slug, along its silver road, round the core, and leave your house by the gate.
+- [ ] One Said She Did and One Said She Didn't: in between the two of them, round the core, and say that you were not there.
+
 ## 🔴 Twelve forests, They Were Only Painted On but You Did Not Like to Check to He Was Only Minding It for Somebody and It Was Still Warm (2026-12-27, `claude/forest-cells-208`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{spicebushwood,leatherboatwood,pagodatreewood,camelthornwood,huonpinewood,reindeermosswood,witchsbutterwood,coralfungiwood,chickenofthewood,hairicewood,beefsteakwood,hooffunguswood}.py`.

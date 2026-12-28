@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Each Got an Egg Box and They Were Let Out at Six Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Each Got an Egg Box and They Were Let Out at Six
+  Description: There was a man who counted moths and he had a box, and it had got a lamp on the top. And inside there were egg boxes, so that they would have somewhere to sit. And he would put it out in the wood and he would go to bed. And they had come. They had come from all over. There was a big brown one with eyes on, it had got a cold. There was one like a bit of twig, and it was a bit of a twig, it had come by mistake. And they had gone round and round the lamp and they had gone down the hole. And it was very nice in there. There was a place each. It was quiet. There was one who had been a week on her own up in the oak tree, and she had sat down next to somebody, and he had said, do you come here often. And she had said that it was the lamp. And he had said that it was always the lamp. And they were talking until it was getting light. And there was the man in his slippers with a list. And he had said, good morning, and he had said what each of them was called, in Latin, and he had got it all right. And they were very struck by that. And he had tipped them all out under a hedge. And the next night he had not put it out, it was raining. And there they were. They were standing round where it goes. There were about two hundred. And one of them had brought a cake. Fly in to the lamp, round and round, down the hole, and say that it was the lamp.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: de18f1d9c89d79b4602fd4b397d2a320, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4895cb037000df382b0bf2c9d41699fb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 13000
+    FrenzyExit: 12400
+    RestlessEnterVolume: 50323200
+    RestlessExitVolume: 50320000
+    FrenzyEnterVolume: 50372600
+    FrenzyExitVolume: 50363000

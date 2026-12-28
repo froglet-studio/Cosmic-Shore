@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Said if Found Tell London and It Had Told Everybody Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Said if Found Tell London and It Had Told Everybody
+  Description: There was a man in the wood with a pair of pliers, and he had a very small bird in his hand. It weighed about the same as a letter. And he had put a ring on its leg, it was as light as anything, and he had written it down. And he had opened his hand. And it had gone. And that was the August. And it had gone over the sea, and it had gone over the big desert in the dark, by itself, it had never been, and nobody had told it. And it had told everybody about the ring. It had said, it is from London. It had a number on. It had said, I am 4 7 2. And there was a crocodile and he had been quite impressed. And there was a boy in a village, and he had been lying on his back under a tree, and it had come down on a twig right by his face, and he had read it. It was all in very small writing. And he had not got a stamp. And in the April the man was in the wood with his pliers and he was a year older, he had got a bad knee. And there was a bird. And it had put its leg out. And he had got his glasses. And it was 4 7 2. And underneath there was something scratched on it with a pin. And it had said, he is fine, he is eating well. Fly in through the ring, round the number, round the core, and say who sent you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 852411df84000c914d78f77fe51406f1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b7917c25e3d17cd6be913e2f8af42993, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 15000
+    FrenzyExit: 14400
+    RestlessEnterVolume: 41252200
+    RestlessExitVolume: 41249000
+    FrenzyEnterVolume: 41302600
+    FrenzyExitVolume: 41293000
