@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Come in Its Nightie, It Says Out Here, It Is Quarter to Five, Just the Landing One, You Do Not Want to Start From Here, They Have Left a Note About the Boiler** (2026-12-25), six cells:
+
+- **It Has Come in Its Nightie**: It's put the daffodils out. It's half past January. There's lambs stood in the snow looking at it, and it's got the calendar the wrong way up.
+- **It Says Out Here**: It's been in once. It's back. It says ten past six and it's nine at night, that's how you're holding it, and everybody's got their deckchairs on the roof.
+- **It Is Quarter to Five**: It's come all the way up in its good dress. It's trailing it over the hedges. There's nobody up, only a cat, and it's gone back down before the milk.
+- **Just the Landing One**: It's got the covers up. It's enormous. It's only got its eyes out, and there's a little lamp on shaped like a mushroom, and don't shut the door right to.
+- **You Do Not Want to Start From Here**: It's got its window down. It wants the Plough. He says left at the church, and she says no, no, that's shut, and it's melting the road a bit.
+- **They Have Left a Note About the Boiler**: There's a penguin reading how you do the boiler. There's a bear got the wrong bedding. They've left them some milk, and it's all exactly the same.
+
 **Best of Three, Number Forty-One, Do Not Look at Me, It Has Applied for a Lighthouse, You Are Nearly There, Shut That Pass** (2026-12-25), six cells:
 
 - **Best of Three**: They said it couldn't. It's got its tongue out. It's missed by a shed, it's missed by a duck, and there's an old tree stood there saying left a bit.

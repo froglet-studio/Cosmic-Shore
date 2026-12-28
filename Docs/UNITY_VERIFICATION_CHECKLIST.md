@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Come in Its Nightie, It Says Out Here, It Is Quarter to Five, Just the Landing One, You Do Not Want to Start From Here, They Have Left a Note About the Boiler (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Come in Its Nightie, It Says Out Here, It Is Quarter to Five, Just the Landing One, You Do Not Want to Start From Here, They Have Left a Note About the Boiler". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Come in Its Nightie**: Up the nightie to the bobble, and read the calendar on the way past
+2. **It Says Out Here**: Low over the water between the roofs, then up under the wave
+3. **It Is Quarter to Five**: Up the lane under its train, and out past the hat
+4. **Just the Landing One**: Over the quilt to its eyes, round the lamp, and mind the door
+5. **You Do Not Want to Start From Here**: Along the road to the car and under the signpost
+6. **They Have Left a Note About the Boiler**: Round the pole at the top, then all the way down to the one that is just the same
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Best of Three, Number Forty-One, Do Not Look at Me, It Has Applied for a Lighthouse, You Are Nearly There, Shut That Pass (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Best of Three, Number Forty-One, Do Not Look at Me, It Has Applied for a Lighthouse, You Are Nearly There, Shut That Pass". Never run in Unity. Toy Box, Cell Selector.
