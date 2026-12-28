@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Was Outside When I Went to Bed, Not That Stair, If That Is the Sea I Am Not In, Get Down Off That, The Other Left, No Shoes** (2026-12-25), six cells:
+
+- **It Was Outside When I Went to Bed**: It all goes there. There's a man come about a shed. There's nine hundred hats, and half a caravan, and a cow that nobody's asked for, and she's got a ticket on.
+- **Not That Stair**: It's got its boots in its hand. It's come home at four. It knows which one creaks, it's the third one, and there's a tray on the landing.
+- **If That Is the Sea I Am Not In**: It's only just sat down. It's got a biscuit. It's been ringing since ten to six, it'll be the sea, it's always the sea, and it's let it ring.
+- **Get Down Off That**: It's only supposed to fall the once. It's going up and down. It's day, it's night, it's day, and all the chickens are on their feet.
+- **The Other Left**: It's got to go right up to the bridge and it's all mud. It's got the one on. It's hopping. There's a whole estuary holding on to the wall.
+- **No Shoes**: They've got them against the door. There's a pencil. There's one been up on its toes for four hundred thousand years, and there's one's got a book.
+
 **Get a Cloth, All Those in Favour of Drizzle, It Has Never Been This Far, It Has Brought Some Flowers, You Have Got a Bit of Snow On You, It Was Going to Give Them Back** (2026-12-25), six cells:
 
 - **Get a Cloth**: It was on the side. It's gone everywhere. It's right across the lino with the stars in it, and it's got as far as the cat, and they're picking them out.

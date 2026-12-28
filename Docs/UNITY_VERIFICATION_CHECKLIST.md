@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Was Outside When I Went to Bed, Not That Stair, If That Is the Sea I Am Not In, Get Down Off That, The Other Left, No Shoes (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was Outside When I Went to Bed, Not That Stair, If That Is the Sea I Am Not In, Get Down Off That, The Other Left, No Shoes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was Outside When I Went to Bed**: Along the shelves, all five rows, and back over the counter
+2. **Not That Stair**: Up the stairs behind it, and not that one
+3. **If That Is the Sea I Am Not In**: Round the armchair, and follow the flex to see who it is
+4. **Get Down Off That**: Under it while it is up, and out before it comes down
+5. **The Other Left**: Round it while it hops, and along the wall
+6. **No Shoes**: Up the door past all the years, and down the queue
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Get a Cloth, All Those in Favour of Drizzle, It Has Never Been This Far, It Has Brought Some Flowers, You Have Got a Bit of Snow On You, It Was Going to Give Them Back (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Get a Cloth, All Those in Favour of Drizzle, It Has Never Been This Far, It Has Brought Some Flowers, You Have Got a Bit of Snow On You, It Was Going to Give Them Back". Never run in Unity. Toy Box, Cell Selector.
