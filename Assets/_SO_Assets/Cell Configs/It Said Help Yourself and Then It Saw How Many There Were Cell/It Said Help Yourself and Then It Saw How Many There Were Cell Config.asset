@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Said Help Yourself and Then It Saw How Many There Were Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Said Help Yourself and Then It Saw How Many There Were
+  Description: It is called the bird cherry because of a bird. It was a blackbird, he came in the snow, he was all fluffed up, he was like a ball. And it felt sorry for him. And it had got some cherries left, they were very black and they were very bitter, nobody else would have them. It said, help yourself. He ate one. He pulled a face. And he sang to it, he sang the whole of April. And it was so happy that it came out in flower, it had them hanging off it everywhere, it was dripping. And he went away. And it thought, well, that was nice. And in June there was a noise. It was a sort of a dark cloud, it was coming over the hill, and it was talking. And he was in the front. He was saying, it is just along here. He was saying, she is lovely, you will love her, she said have as many as you like. And it did its hair. It said, how many is that. Fly up inside of the white tails, go round the light the once, and look out for the elbows.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d36f6203d68b8e8434fdd0d42e2b5066, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d4199f1143129db1b8ae20cad4b4616b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 22597200
+    RestlessExitVolume: 22594000
+    FrenzyEnterVolume: 22645600
+    FrenzyExitVolume: 22636000

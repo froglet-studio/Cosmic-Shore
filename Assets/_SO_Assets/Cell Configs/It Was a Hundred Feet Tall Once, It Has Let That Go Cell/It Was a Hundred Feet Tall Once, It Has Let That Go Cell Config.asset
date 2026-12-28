@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Hundred Feet Tall Once, It Has Let That Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Hundred Feet Tall Once, It Has Let That Go
+  Description: You would step over it. It is a bit of green string on the ground, with some candles on. It comes up to your laces. And there are some ants going along it, with a crumb, they have got a road. And one of them said, what do you do. And it said, oh, I just go along. And that was all it said. And it was not going to say any more. And there was an old beetle who had read something. And he said, is it true, that you were a tree. And it did not answer. It went along a bit. And he said, is it true that there were a whole lot of you, and it was hot, and it was all you, there was not anybody else, and you were as high as a church. And that you all fell over. And that you are the coal. And it said, I had a big coat, yes. And the ants all stopped. And they looked at it. And you could see that they were trying to work out where the top would have been. And it said, mind that crumb. And it put up two more little candles. And it is much nicer down here, there is always somebody going by. Fly along the green string with the ants, round and round the light, in and out of the candles, and look up, and then get on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6d13b6d4b211be749de1ad75a66c334f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b2930fa3736ab5fdc838c4dde2aa3b07, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 61c27b242cd4572b723f3db3fbcd5379, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 6498200
+    RestlessExitVolume: 6495000
+    FrenzyEnterVolume: 6545600
+    FrenzyExitVolume: 6536000

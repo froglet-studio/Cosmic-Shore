@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Put Them Right at the End, Where You Can Not Reach Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Put Them Right at the End, Where You Can Not Reach
+  Description: They are as long as your arm. They are longer than that, they are as long as your arm and somebody else's. And he does not put them near the trunk, where there would be some support. No. He holds them out. At the end of every bough, a long way over, there is a pair of them, hanging, and he has got both arms out and he is quite tired. And it is because of the squirrel. And the squirrel is looking up. And she has got as far as the thick part of the bough and she has got as far as the thin part of the bough. And there is a bit after that which is really only an idea. And she sat there and she thought about her children. And there was a man came, and he walked from Scotland for one of them, he shot at it, with a gun, to get it down. And it came down. And he had to climb up a tree himself, there was a bear. And it does taste of sugar, where it has been burnt. It is very good for a cough. Fly round in between the cones, they all swing, and past the end of the thin part of the bough, right round the light, and hold your arms out, and wait.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 340177301c3989596f5715f6b305cd81, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f60feddec1d3fdb072e8afdb88bb6841, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 13087200
+    RestlessExitVolume: 13084000
+    FrenzyEnterVolume: 13134600
+    FrenzyExitVolume: 13125000

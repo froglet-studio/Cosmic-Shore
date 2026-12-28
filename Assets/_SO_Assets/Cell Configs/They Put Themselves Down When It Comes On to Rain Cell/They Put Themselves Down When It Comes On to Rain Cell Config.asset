@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Put Themselves Down When It Comes On to Rain Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Put Themselves Down When It Comes On to Rain
+  Description: There is a woodlouse under there and he has been coming for years. He likes it. It is green, it is a green light, it is like being in a bottle. And there are three hearts up there on every stick, and they are joined in the middle at the points. And they are an umbrella. Anybody can see that. And it was a fine day and they were all up. They were up all morning, and there was nobody under them, it was just dry. And there was a bit of thunder. And there was a drop. And the woodlouse came in and he shook himself, and he stood there with some other people. And they all heard it. It was a sort of a creak. And they went down. All of them, all together, the three hearts folded down flat against the stick, like that. And it came straight in. And nobody said anything. It ran down his neck. And he looked up at it. And it was so pleased with itself. It said, I felt that coming. And he said, yes. He said, well done. And there is a white flower, with very thin pink lines on it, like somebody has done it with a mapping pen. And it has shut as well. And tomorrow it will be lovely and they will all be up. Fly in under the leaves, round the thin stalks, up through the gap between two hearts, over the top and round the light and in again, and get wet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 31e64ef62f035f46cf84104a51594e47, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e15743323c44203ec1c332eea1d8ac46, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f29cc7e1df032b4d0bd27cfadd8a8723, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 12274200
+    RestlessExitVolume: 12271000
+    FrenzyEnterVolume: 12321600
+    FrenzyExitVolume: 12312000

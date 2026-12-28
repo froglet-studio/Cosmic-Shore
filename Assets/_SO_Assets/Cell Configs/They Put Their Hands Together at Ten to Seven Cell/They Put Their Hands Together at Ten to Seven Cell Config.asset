@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Put Their Hands Together at Ten to Seven Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Put Their Hands Together at Ten to Seven
+  Description: Nobody showed them. That is what I can not get over. They are on the shelf by the bread bin. And all day long they have got their hands out flat, like that, for the light, and they have got red lines on them like a map of the buses. And then it is ten to seven. And there is a small noise. It is like somebody turning over a page. And they all bring them up. And they put them together. And they stand there. And everybody in the kitchen stops, with the plates. And the dog stops. And nobody knows what it is they say. The big one on the left has always got a lot, she does everybody by name. And there is one who does it in about a second, and he says, and the same as yesterday. And there is one at the back who has got one eye open, and he is looking to see if the others have finished. And then it is morning, and they put them down again, and there is the map, and the bread. And someone who lives in that house said that they did not believe in anything. And they have moved the telly so that they do not have to have it on at ten to seven. Fly in over the flat ones and along the red lines, round behind the light where it is getting late, and up between the hands, very quietly, and out at the top.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 37bde94640a1ec82f837c543dc4fa0d3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8021c02b4866a49b19b5edc98a5fc5a2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 14590200
+    RestlessExitVolume: 14587000
+    FrenzyEnterVolume: 14637600
+    FrenzyExitVolume: 14628000
