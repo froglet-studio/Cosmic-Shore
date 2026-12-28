@@ -29989,20 +29989,6 @@ MonoBehaviour:
     - shelf: NeverLetsGoFlora
       config: NeverLetsGo Flora Time
       id: 6c2e687f83a3517075e69d766c72a532
-  - Name: OneItForgot
-    configs:
-    - shelf: OneItForgotFlora
-      config: OneItForgot Flora Charge
-      id: 79bb97917840e9e672222dffe839c7e9
-    - shelf: OneItForgotFlora
-      config: OneItForgot Flora Mass
-      id: 0f554a37a9fd101b6d111ba05420d3eb
-    - shelf: OneItForgotFlora
-      config: OneItForgot Flora Space
-      id: f9a0de2e48d9c782c42a9f4e27e988ce
-    - shelf: OneItForgotFlora
-      config: OneItForgot Flora Time
-      id: 73792815d0fef2198a50b9575047de0c
   - Name: TheRoofShines
     configs:
     - shelf: TheRoofShinesFlora
@@ -30059,6 +30045,90 @@ MonoBehaviour:
     - shelf: LivingHatFlora
       config: LivingHat Flora Time
       id: 0a8f348bf9c3f684da98fa22b7524776
+  - Name: OneDigsOneWatches
+    configs:
+    - shelf: OneDigsOneWatchesFlora
+      config: OneDigsOneWatches Flora Charge
+      id: f0a19350e2d362ea576442bfd33dd432
+    - shelf: OneDigsOneWatchesFlora
+      config: OneDigsOneWatches Flora Mass
+      id: 5e69ce51abd72d32b8457a3eeab83d25
+    - shelf: OneDigsOneWatchesFlora
+      config: OneDigsOneWatches Flora Space
+      id: e5d56fcaebed9903a01eba0ea3c32002
+    - shelf: OneDigsOneWatchesFlora
+      config: OneDigsOneWatches Flora Time
+      id: 947055037101300ff4575133c2c3f59a
+  - Name: TiesItself
+    configs:
+    - shelf: TiesItselfFlora
+      config: TiesItself Flora Charge
+      id: 607ce2cead53418cac3ff274cf7628ef
+    - shelf: TiesItselfFlora
+      config: TiesItself Flora Mass
+      id: 2e117fa40957906b12fe506b7bc01ef8
+    - shelf: TiesItselfFlora
+      config: TiesItself Flora Space
+      id: 964a6055e571d709c1c9a7bfd66b9ff4
+    - shelf: TiesItselfFlora
+      config: TiesItself Flora Time
+      id: adf151f30af829839134ed0a95e75b3c
+  - Name: OneLeafCradle
+    configs:
+    - shelf: OneLeafCradleFlora
+      config: OneLeafCradle Flora Charge
+      id: ae150f5db4fd9c93f4515811e55a661e
+    - shelf: OneLeafCradleFlora
+      config: OneLeafCradle Flora Mass
+      id: cb184853ccbad0661894656f5fbb30c7
+    - shelf: OneLeafCradleFlora
+      config: OneLeafCradle Flora Space
+      id: 9ab86607ed281520d254d62cb5478f1c
+    - shelf: OneLeafCradleFlora
+      config: OneLeafCradle Flora Time
+      id: 33388acb63aac494690043bc698f605c
+  - Name: TreeThatFliesAway
+    configs:
+    - shelf: TreeThatFliesAwayFlora
+      config: TreeThatFliesAway Flora Charge
+      id: 29e0b11007447e7cf2f999a25f3e237c
+    - shelf: TreeThatFliesAwayFlora
+      config: TreeThatFliesAway Flora Mass
+      id: f6583aaa0b97d575e2a23fd84d390cba
+    - shelf: TreeThatFliesAwayFlora
+      config: TreeThatFliesAway Flora Space
+      id: e899754dce0e285511ab4420760bae14
+    - shelf: TreeThatFliesAwayFlora
+      config: TreeThatFliesAway Flora Time
+      id: 662f8953c4cfc59ebca6728f868d7a99
+  - Name: SmellsUnderwater
+    configs:
+    - shelf: SmellsUnderwaterFlora
+      config: SmellsUnderwater Flora Charge
+      id: 603db31a58d63b541378fc4503101054
+    - shelf: SmellsUnderwaterFlora
+      config: SmellsUnderwater Flora Mass
+      id: ca4a1c2dd782a7f124700e7b6faf3ae0
+    - shelf: SmellsUnderwaterFlora
+      config: SmellsUnderwater Flora Space
+      id: 35f6aadf92998be1bdb4dda0c33dde65
+    - shelf: SmellsUnderwaterFlora
+      config: SmellsUnderwater Flora Time
+      id: 8691aa99ff9a0325197b31ab5aec771a
+  - Name: CannotLookAway
+    configs:
+    - shelf: CannotLookAwayFlora
+      config: CannotLookAway Flora Charge
+      id: 802272585e75008876de17ba80964a5d
+    - shelf: CannotLookAwayFlora
+      config: CannotLookAway Flora Mass
+      id: 903660a9797d0992c6d2dad9a9123728
+    - shelf: CannotLookAwayFlora
+      config: CannotLookAway Flora Space
+      id: 300989f032a54527fc7f883d48bcae08
+    - shelf: CannotLookAwayFlora
+      config: CannotLookAway Flora Time
+      id: 9b9a66c6e455531fa820b6ca36edc0f1
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -34402,8 +34472,6 @@ MonoBehaviour:
     Description: "It looked at a great many. This was the nicest one. Each element is its own plant."
   - Species: NeverLetsGo
     Description: "He found her in the dark, once. He was not going to risk it twice. Each element is its own plant."
-  - Species: OneItForgot
-    Description: "It hid a hundred and remembered ninety-nine. That is how you plant a wood. Each element is its own plant."
   - Species: TheRoofShines
     Description: "It looked like the night sky, so the midge flew up to it. Each element is its own plant."
   - Species: MapOverhead
@@ -34412,6 +34480,18 @@ MonoBehaviour:
     Description: "It heard the tails twisting and it was quite sure. It was very nearly right. Each element is its own plant."
   - Species: LivingHat
     Description: "It cut the hat to measure. The hat has gone on growing. Each element is its own plant."
+  - Species: OneDigsOneWatches
+    Description: "One cannot dig. One cannot see. A feeler on a tail is the whole contract. Each element is its own plant."
+  - Species: TiesItself
+    Description: "Too much slime, even for the one who made it. A knot, a pull, and it is wiped clean. Each element is its own plant."
+  - Species: OneLeafCradle
+    Description: "One leaf, one egg, no glue. The wall is also the supper. Each element is its own plant."
+  - Species: TreeThatFliesAway
+    Description: "All winter it was a tree. One warm morning it flew away. Each element is its own plant."
+  - Species: SmellsUnderwater
+    Description: "It breathes out a bubble, breathes it in again, and knows who is there. Each element is its own plant."
+  - Species: CannotLookAway
+    Description: "It was the best dance the rabbit had ever seen, and it kept getting nearer. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

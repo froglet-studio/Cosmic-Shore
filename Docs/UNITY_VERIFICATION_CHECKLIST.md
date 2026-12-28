@@ -5562,7 +5562,18 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
-## 🔴 WrongEndAgain, NeverLetsGo, MapOverhead, TheRoofShines, OneItForgot, LivingHat (2026-12-28)
+## 🔴 TiesItself, OneDigsOneWatches, CannotLookAway, SmellsUnderwater, OneLeafCradle, TreeThatFliesAway (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TiesItself**: does the body pass over and under itself like a real knot, with a head at one end?
+2. **OneDigsOneWatches**: does the shrimp's feeler touch the goby's tail, and does the great claw read?
+3. **CannotLookAway**: is it a stoat, reared up and leaping, in front of a rabbit?
+4. **SmellsUnderwater**: does the star at the nose read, with bubbles rising to the surface?
+5. **OneLeafCradle**: do the three leaves read left to right, whole, half rolled and rolled right up?
+6. **TreeThatFliesAway**: do the butterflies read as clinging to the trunk?
+
+## 🔴 WrongEndAgain, NeverLetsGo, MapOverhead, TheRoofShines, LivingHat (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
 
@@ -5570,8 +5581,7 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **NeverLetsGo**: does the tiny male look joined to the big anglerfish's belly, and not like prey swimming by?
 3. **MapOverhead**: does the slanting band read as the Milky Way over the beetle, or as a branch?
 4. **TheRoofShines**: do the beaded threads hang from the cave roof, with the midge rising from the ripples?
-5. **OneItForgot**: from left to right, is it the squirrel, the winter, and the young oak?
-6. **LivingHat**: does the dome with holes read as a sponge that the crab is holding on?
+5. **LivingHat**: does the dome with holes read as a sponge that the crab is holding on?
 
 ## 🔴 AllTogetherNow, EveryOneForItself, TheNicestOne, SomethingWrapped, MindTheRiver, EveryoneFacesHer (2026-12-28)
 

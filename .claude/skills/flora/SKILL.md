@@ -1297,6 +1297,9 @@ Each of these was wrong in the first picture and right after the change named.
 * A tail or a branch drawn as a chain of blocks breaks into lumps; a closed outline (`shape`) reads as one thing (a squirrel's tail).
 * An animal's eyes and patches vanish on a body 20 deep, because it bulges: draw the body 9 deep and set the eyes in front.
 * A scene in three pictures along one cut strip of ground (autumn, winter, spring) is read left to right without help.
+* An animal and the thing it makes: the work in small steps along the top, the maker large underneath. Drawn at the same size, the leaf-rolling weevil was lost behind its own leaf.
+* A knot drawn upright and even is a pretzel: lean it, and give the two ends different shapes.
+* A small butterfly's wing is four wedges with dark lines between them; a closed outline at that size is a scribble.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
