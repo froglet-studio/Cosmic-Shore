@@ -112,7 +112,7 @@ flown in Unity.
   candidate below shipped after its first seed is flown no further.
 
 <!-- ai-step3-table:start -->
-Search seeds 1, 2, 3; 44 matches flown so far. I1-I4 are points a seat a minute; petals are taken a seat a minute.
+Search seeds 1, 2, 3; 56 matches flown so far. I1-I4 are points a seat a minute; petals are taken a seat a minute.
 
 | Candidate | Seeds | Composite | Shipped, same seeds | I1 | I2 | I3 | I4 | Petals I1-I4 | Mean match s | Ended on target | Result |
 |---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---|
@@ -121,4 +121,5 @@ Search seeds 1, 2, 3; 44 matches flown so far. I1-I4 are points a seat a minute;
 | `aiInterceptLeadSeconds=1.6` | 1,2,3 | 6.20 | 5.53 | 3.36 | 4.29 | 5.21 | 5.24 | 0.00 / 0.33 / 1.30 / 0.13 | 41 | 12 of 12 | inside the swing; loses I2, I4 |
 | `aiRetargetSeconds=0.75` | 1,2,3 | 8.57 | 5.53 | 6.09 | 4.90 | 6.22 | 7.26 | 0.00 / 0.42 / 0.00 / 0.20 | 29 | 12 of 12 | inside the swing; loses I2 |
 | `aiRetargetSeconds=3` | 1 | 4.58 | 5.40 | 6.69 | 4.65 | 1.13 | 3.59 | 0.00 / 2.04 / 0.00 / 0.00 | 67 | 4 of 4 | dropped after its first seed |
+| `aiRetargetSeconds=0.375` | 1,2,3 | 4.83 | 5.53 | 3.59 | 6.78 | 0.85 | 6.40 | 0.00 / 0.70 / 0.28 / 0.40 | 65 | 11 of 12 | below shipped; loses I3, I4 |
 <!-- ai-step3-table:end -->
