@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Going to Be for the One Night Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Going to Be for the One Night
+  Description: A ram sat at one end of the sofa with the core on its lap. They'd brought it in when it was a lamb. It was only for the night. It'd had a bottle, and a box by the fire, and it was this big. And it slept on his chest. And now it's fifteen stone and it knows where the biscuits are. They've put it out. They've put it out with thirty-one others and it stood at the gate and looked at the house. And it can do the door. So they've got a throw. And there's one end of the sofa it sits at, and her mother won't come.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 124cafb70c3c89919a0d391252dece52, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e3e92db6ea1822032e0538d5f4bad831, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2c6430c21fca88a0d75a13280efaa0a5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 61324200
+    RestlessExitVolume: 61321000
+    FrenzyEnterVolume: 61372600
+    FrenzyExitVolume: 61363000

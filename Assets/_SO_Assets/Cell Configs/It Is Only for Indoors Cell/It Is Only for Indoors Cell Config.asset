@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only for Indoors Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only for Indoors
+  Description: The core is the doughnut. It is the one that worked. Fergus is a unicorn, and he is no trouble at all, he is very clean, but he will turn round to see who is at the door. He has had the curtains down twice. He has had a hole in the sofa. He went to look at the baby and there was a bit of a scream. So Mrs Tarrant said that he would have to have something on the end of it, it is only for indoors, and she has tried a hundred and forty things. She tried a cork, and he sneezed, and it went through the clock. She tried an apple, and he could smell it, and he went round in a circle for an hour with his eyes crossed. A thimble was too small and a bucket was too sad. And then she had a doughnut in her hand, and he put his head down, and it went all the way on. It is soft and it does not fall off. He looks very nice in it, it has got the pink on. And there is only one thing wrong with it. He goes out for a walk after his tea, and she says, have you got your doughnut on, and he says yes. And he comes back in without it. And it is always the same four children that he has seen, and they are always ever so pleased with him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c483856e4415c5d991e2a636ab45e823, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d289ead73e5a35517115529a2805dc9e, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bfd0aa9b8b266cb9427c9d4dffb5db58, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63963396c958fa5d163c1ae75eec9ca9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 187591200
+    RestlessExitVolume: 187588000
+    FrenzyEnterVolume: 187646600
+    FrenzyExitVolume: 187637000

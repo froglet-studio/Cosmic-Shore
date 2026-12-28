@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Just Needs a Little Something Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Just Needs a Little Something
+  Description: The core is the special. Orsino makes them himself. He has got the oven, and he has got the flour from Naples, and he throws them up and he catches them, he has been doing it for three hundred years. The candles are lovely. He has got a hundred and ten tables. And everybody is ever so nice about it. They say that the base is wonderful. And then they put down the fork, and they look up at the ceiling, and they do this with their fingers. They say that it just needs a little something. They can not think what it is. And Orsino says, basil. He says, a little more salt. He says it a bit too fast. He knows what it is. There was a new boy in the kitchen, in 1911, and he put some in, only the one, to be helpful, and Orsino had to lie down until the war. And there has never been any in the building since. He looks in your bag. And tonight there is a lady at table nine, on her own, with a very large hat. And she had a mouthful, and she did not do the thing with her fingers. She smiled. She said that it was perfect. And he has just seen her put something back in the hat. His eyes have started to water. He is serving table nine from table six, with a pole.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deeb31c205de14f443b39515387ede69, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2ef47e4ac07be0a2ca2f3c7f12606b4a, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6d78829af1417c907c8b3302bf677a3a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b97452c4328dd8fcf1bb50760dbb9bfc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 183547200
+    RestlessExitVolume: 183544000
+    FrenzyEnterVolume: 183610600
+    FrenzyExitVolume: 183601000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Said They Came Out of Mud and She Had a Look Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Said They Came Out of Mud and She Had a Look
+  Description: When she was thirteen she had some silkworms, and she watched them, and she drew what they did. And everybody said that caterpillars came out of mud, or out of old meat. And she had a box, and she put a leaf in, and she waited. And she did it for fifty years. And she put it all on one page, and nobody had ever done that. And there was the egg, and there was the one that eats, and there was the one that sleeps, and there was the one that flies. And there was the plant that it likes, with holes in it. And when she was fifty two she sold everything. And she got on a boat with her daughter, and nobody was paying her, and it was two months. And it was so hot there. And there were caterpillars as big as her hand. And the ants cut a whole tree down in one night, and they made a bridge out of themselves. And there was a spider and it was having a bird. And at home they said, that is not true, spiders do not. And it was true. And she was ill, and she came back after two years, and she had it all in brandy, and there was a crocodile. And she did a very big book. And if you open it now the colours are still wet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5218cf7faeae3c90e2311dbcf4a2bb19, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8cc86bd871bb078c73a052e93b975ad7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 99af2452f2b0d3edaa5e4d05aa1063f9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a0765971ff9632a6dd6a8cb9bd89bd1b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 19764200
+    RestlessExitVolume: 19761000
+    FrenzyEnterVolume: 19810600
+    FrenzyExitVolume: 19801000

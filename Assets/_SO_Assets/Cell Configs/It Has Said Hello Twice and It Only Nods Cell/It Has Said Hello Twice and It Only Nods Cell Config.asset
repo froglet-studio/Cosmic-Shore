@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Said Hello Twice and It Only Nods Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Said Hello Twice and It Only Nods
+  Description: A horse with its head in at the nursery window, over the core, looking at a rocking horse. It could see there was somebody in. It's been looking up at that window since the spring. And they've left it open, it was hot. It's said hello. And it's put its nose out, and it's just touched it. And it nodded. It went on nodding for quite a while. And it's told it about the field. It told it that there's a gate, and an apple tree, and a pony that bites. And it nodded. It's a very good listener. It's come every night for eleven years, and it says good night, and it gives it a push. When they moved the men couldn't find the rocking horse anywhere. It was in the field. It was under the tree. And there was a rug on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 16f17e6695e3e536b927054edea68f44, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 103958facfa62489c3ec415553fba809, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 93c1d88834bee407838e7a2ba962ede6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 15800
+    FrenzyExit: 15200
+    RestlessEnterVolume: 38875200
+    RestlessExitVolume: 38872000
+    FrenzyEnterVolume: 38924600
+    FrenzyExitVolume: 38915000

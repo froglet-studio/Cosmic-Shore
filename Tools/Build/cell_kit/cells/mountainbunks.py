@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -452,6 +453,7 @@ def build(w):
     sleepers(w)
     rest(w)
     core(w)
+    air.fill(w, "pillow", "steps", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="sock")
     land.first(w, "face", "snow", "goat", "river", "slipper", "foot", "ladder", "pillow", "rail", "mountain", "post", "bed", "hill", "window", "door", "house", "roof", "tree", "carpet", "land", "core", "core")
     room.open_starts(w)
 

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Never Seen One Before and It Went for Forty Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Never Seen One Before and It Went for Forty Years
+  Description: He had a farm, and it was tobacco, and he was twenty one. And there was a man who came past and he had a watch. And he had never seen a watch. And he said, can I look at it. And the man said, you can have it. And he took it home and he took it to bits. And he drew every bit, and he worked out how many teeth everything had. And then he put it back together. And he thought, I could do a big one. And there was not any metal. And so he got some wood, and he had a knife. And he cut all the wheels, and it was every single tooth. And it took him two years. And it was like the watch, but it was as big as a cupboard. And it went. And it struck the hours. And there was not another clock for miles, and people walked a very long way and they stood in his house and they waited for it to go. And it went for forty years. And when he was old somebody lent him some books about the stars, and he taught himself, and he did an almanac, with all the days in it and when the moon was. And he wrote a letter to a very important man, and he said, you said that everybody was equal, and you did not do it. And he put an almanac in with it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: fdf763ce6a05fd8b83cc2eeffd95928c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf633a89c85df159ec1426c6b836b008, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5fa562b958910082a35cd3bdb4972e6e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 42880200
+    RestlessExitVolume: 42877000
+    FrenzyEnterVolume: 42926600
+    FrenzyExitVolume: 42917000

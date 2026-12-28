@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Had Eleven Missed Calls Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Had Eleven Missed Calls
+  Description: A beluga coming up beside the core with somebody's phone in its mouth. She'd leaned over to stroke it. She'd had it in her top pocket. And it's gone straight down, it's gone down like a stone, forty feet, and everybody's gone ooh. And that was that. And they've been sat there. And it's come up, slowly, by the side of the boat, with its mouth open a bit, and it's got it. It's holding it like you'd hold a biscuit. And it's put it in her hand. And it's waited. And she didn't know what you say. And they do say it's a spy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0d1bc1e707cf06299646599825f9e9d5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e97f832e2cdda4a48d4dd307f4f8106d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 16500
+    FrenzyExit: 15900
+    RestlessEnterVolume: 63650200
+    RestlessExitVolume: 63647000
+    FrenzyEnterVolume: 63701600
+    FrenzyExitVolume: 63692000

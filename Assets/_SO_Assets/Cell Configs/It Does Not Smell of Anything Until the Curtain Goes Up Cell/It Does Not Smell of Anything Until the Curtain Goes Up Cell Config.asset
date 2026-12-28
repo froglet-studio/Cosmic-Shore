@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Does Not Smell of Anything Until the Curtain Goes Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Does Not Smell of Anything Until the Curtain Goes Up
+  Description: They had sent it back twice. It said on the packet that it was the best smelling thing in the garden, and a man had come at eleven in the morning with his nose, and he had put it right in, and he had said, no. And they said that it was only resting. And he came again after his dinner, and there was still nothing, there was a bit of a smell of him. And he wrote it down. And at a quarter to eight there was a sort of rustle. And somebody said, five minutes please. And the light went pink. And they all stood up a bit straighter, and one of them did her throat. And then it was the smell. It came right down off the front and it went along the rows. There were people crying at the bus stop. And the man was at home, and he was two streets away, and he had got the window open for the cat. And he put down his fork. And he went in his slippers. And she had just come on, and she looked at him over the top of everybody, and she said, oh, he is behind you. And there was only a moth. Fly in under the arch when it is nearly dark, up one side and down the other, and shout out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5af8d9e10c8e672f8014f0f0fcd031eb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 42348e44558796fc2e5038d3bfe34556, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2200
+    RestlessExit: 2000
+    FrenzyEnter: 6300
+    FrenzyExit: 5700
+    RestlessEnterVolume: 13779200
+    RestlessExitVolume: 13776000
+    FrenzyEnterVolume: 13826600
+    FrenzyExitVolume: 13817000

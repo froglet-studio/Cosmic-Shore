@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Boards on All of the Windows and Then They Let Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Boards on All of the Windows and Then They Let Go
+  Description: It is a ball and it is as big as an armchair, and there are a hundred people on it, and it is in the High Street. And it is pancake day. And it has got ribbons on, and if you get a ribbon you get ten pounds. And somebody famous throws it out of a window upstairs. And there are not any goals. And there are not any sides. And there is one rule and it is that you must not kill anybody. And all the shops have got wood on, the bank and the chemist and the one that does wool. And it goes up the street and then it comes down the street. And you are allowed to kick it for a bit and then a man blows a horn. And after that you can do what you like, you can hide it, you can let all the air out and sit on it. And whoever has got it at the end has got it. And he takes it home. And they have been doing it for eight hundred years and there is always somebody new in the window.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 24832eca02948dbe4067c672f0044484, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3208ba365e4f646ae8b63bbb42abb6d4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 58245200
+    RestlessExitVolume: 58242000
+    FrenzyEnterVolume: 58291600
+    FrenzyExitVolume: 58282000

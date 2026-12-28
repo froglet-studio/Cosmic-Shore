@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -455,6 +456,7 @@ def build(w):
     pullers(w)
     rest(w)
     core(w)
+    air.fill(w, "boat", "river", (W.TEAMS[0], W.TEAMS[2], W.TEAMS[1]), SHOTS, SEED, second="fish")
     land.first(w, "eye", "beak", "head", "neck", "wing", "stilt", "body", "barge", "bridge", "fish", "folk", "river", "window", "door", "house", "roof", "tree", "land", "core", "core")
     room.open_starts(w)
 

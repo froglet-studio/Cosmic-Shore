@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Meant to Be Doing His Letters and He Did a Horse Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Meant to Be Doing His Letters and He Did a Horse
+  Description: He had done the A and he had done the B. And there was a good deal of bark left. And it was raining. And his master had got his back to him. And he did a horse. It had got a tail like a broom. And there was somebody on it, and he put his arms on, and he put fingers on the ends. He thought about how many there were. He did three, you could tell that they were fingers. And he put a spear in, and there was somebody underneath, lying down, who had been very sorry. And he wrote, Onfim, by it, so that they would know. And he looked at it, and it was him. It was the best that he had ever been. And there was a hand came down over his shoulder. And he dropped it. It went between the boards, and it went in the mud. And he had to do it all again, he had to do all of it from the A. And it was dark down there. There were kings going by up on top, there was a fire, there were a good many wars. And he went on. He was winning. And there was a small light, and there was somebody with a brush. And they brushed. And there was a tail like a broom. And they sat back on their heels in the mud, and it was a minute before they said it. They said, look. They said, there he is. Fly in round the edge of it, along the lines, round the core, and mind the spear.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2f151e2c623ce67766cdcca00b334835, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8ab4ed8e97f6bc1d528cc9f8ef089093, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 19873200
+    RestlessExitVolume: 19870000
+    FrenzyEnterVolume: 19920600
+    FrenzyExitVolume: 19911000

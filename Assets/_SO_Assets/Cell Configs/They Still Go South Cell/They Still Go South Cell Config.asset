@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Still Go South Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Still Go South
+  Description: The core is the old grey one. He was on the front of the wing, and he did the steering. They are all feathers in here, there are about four thousand, and they were a goose. They were several. It is a very good cushion, it has got a cord round it, and it lives on the window seat. And they do not think about it from one month to the next. And then there is a morning in October. There is a bit of a nip, and somebody goes over the house, very high up, all talking at once. And they all turn round. They do not decide to. They get into a point, with him at the front, and they lean. Mrs Aldous finds it on the floor every year. She will find it by the garden door. One time it had got as far as the gate. She gives it a good thump, and she puts it back, and she says that it must have been the cat, and she has not got a cat. And this year she has had a cough. She has got the big case down off the wardrobe. She has got a hat with a brim. It is her sister's, it is in Portugal, it has a lemon tree. And she had a look round, and she thought that it would be a hard seat, on the boat. So she has got it under her arm. They are all pointing the right way. And nobody is pushing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e6e8a35b7670ddc53861e7eca39f6db3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6165ebb23bb1d6e491b9cbb1a421008d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 26e614a0a40ece7da526bcb6f29e1e1a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 159910200
+    RestlessExitVolume: 159907000
+    FrenzyEnterVolume: 159964600
+    FrenzyExitVolume: 159955000

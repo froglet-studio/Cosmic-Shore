@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had a Sip Between the Sets and Then She Flew Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had a Sip Between the Sets and Then She Flew
+  Description: Everybody else played in a corset, and you could see it on the washing line, and it was not very comfortable. And you patted it back, and you said, oh, well played. And she came on, and she had bare arms, and she had a white fur coat over the top, and she had yards of something orange round her head. And she had not got a corset. And you could see her ankles. And she jumped. And nobody had ever seen anybody jump, not like that, with both feet, and one arm right out, like somebody getting an apple. And the queen sat up. And her dad used to put a handkerchief on the court, and she had to hit it, and then he folded it in half, and then he folded it in half again. And then it was a coin. And when it was going badly he threw her down a little silver flask, and it had brandy in, and she had a sip of it, and she did up the top, and she threw it back. And then she went up in the air. And there was a queue right round the ground to see her, and they had to go and build a bigger one. And she lost one match in seven years. And she never looked as if she was running. She only looked as if the ball had been told where she would be.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 24b6cbf8d5be4a38b124d9b0ea691341, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 812291faf5dddadfe38f875e533be897, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 29239200
+    RestlessExitVolume: 29236000
+    FrenzyEnterVolume: 29285600
+    FrenzyExitVolume: 29276000

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -471,6 +472,7 @@ def build(w):
     dancers(w)
     town(w)
     core(w)
+    air.fill(w, "trumpet", "road", (W.TEAMS[0], W.TEAMS[2], W.TEAMS[1]), SHOTS, SEED, second="drum")
     land.first(w, "eye", "mouth", "fin", "scale", "shoe", "pole", "hat", "arm", "man", "horn", "drum", "plane", "onion", "bottle", "cocoa", "trestle_", "parasol", "shed", "tin", "canoe", "palm", "window", "house", "roof", "street", "sea", "land", "core", "core")
     room.open_starts(w)
 

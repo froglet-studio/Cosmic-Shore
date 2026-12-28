@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -316,6 +317,7 @@ def build(w):
     rails(w)
     town(w)
     core(w)
+    air.fill(w, "bell", "road", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="case")
     land.first(w, "person", "stick", "lamp", "pole", "wire", "window", "wheel", "tram", "post", "gable", "house", "island", "rail", "cobble", "street", "roof", "core")
     room.open_starts(w)
 

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -474,6 +475,7 @@ def build(w):
     table_things(w)
     town(w)
     core(w)
+    air.fill(w, "button", "rope", (W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]), SHOTS, SEED, second="crown")
     land.first(w, "pin", "eye", "button", "tie", "ear", "hat", "arm", "man", "thread", "needle", "tape", "hair", "face", "lapel", "shirt", "neck", "hand", "boot", "ladder", "sleeve", "trouser", "pinned", "coat", "reel", "scissors", "bunting", "window", "house", "wall", "roof", "square", "land", "core", "core")
     room.open_starts(w)
 

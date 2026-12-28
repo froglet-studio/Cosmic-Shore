@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Number Fourteen Will Have to Wait for the Little One Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Number Fourteen Will Have to Wait for the Little One
+  Description: A family of otters crossing a road in the middle of a city, in a ring round the core, which is the green light. There's a hotel on one side. There's a very good fountain on the other. And they've come up the steps from the river, wet, all five, holding on to each other more or less. And there's a man in a suit who's never done anything like this. He's got his briefcase up. He's got one hand out flat, and there's a number fourteen, and a cement lorry. And nobody's beeped. And they're going over. They're squeaking. And the little one's stopped in the middle because there's a drain, and it goes down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: bc5fc59bebd40dd6cc77c0c393031e40, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 604742910144a186bd32a277f1d022be, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8d17da6de2117a44cfbdbbdaf01cec30, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 15000
+    FrenzyExit: 14400
+    RestlessEnterVolume: 33923200
+    RestlessExitVolume: 33920000
+    FrenzyEnterVolume: 33970600
+    FrenzyExitVolume: 33961000

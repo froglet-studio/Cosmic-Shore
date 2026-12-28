@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Keeps Looking for the Other Six Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Keeps Looking for the Other Six
+  Description: The core is what he asked for. It is a heart, and it says mum. He had been very brave about it. He is six foot four, and he has been round the Horn, and he sat down, and he rolled his sleeve up, and he looked at the ceiling. Olwen is the best on the whole coast. She is an octopus. She makes all her own ink, there are a hundred and forty bottles of it, and she has got a needle in every hand. And that is the only trouble. She can not do just the one. By the time that he had said heart, she had done the heart, and a very good swallow, and an anchor, and a ship with all of her sails, and somebody called Doris. And she did not do it to be greedy. She had only got started. She has had a look at the one side of him, and she has had a look at the other. She went all the way round behind the chair. She has asked him very politely where he keeps the rest of them. And he said, the rest of what. He has only got two. And she has gone ever so quiet. She has patted him, with four. She has not charged him. She has put a plaster on the place where the others must have come off, and she has given him a biscuit for each.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 42bbd212958efb65347413dc921aa089, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed65fe447e5787153c44bc8b8399350d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9898222f1e3b226e024cd544ada908b5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bbedb0b1f75b147703639d95625aef5d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 184907200
+    RestlessExitVolume: 184904000
+    FrenzyEnterVolume: 184967600
+    FrenzyExitVolume: 184958000

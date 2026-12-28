@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Ring It Once if It Is Bad and Twice if It Is Good Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Ring It Once if It Is Bad and Twice if It Is Good
+  Description: It is a bell and it is in the middle of an enormous office, and it has got a little roof of its own with pillars, and there is a man in a red coat with his hand on the rope. And it was on a ship. And the ship was full of gold, it was a million pounds, and it sank, in a storm, off Holland. And the office had promised to pay, and they did pay, all of it, in two weeks, and that is why people trusted them. And they went down to get the gold and it was all under the sand, and they got a bit. And they got the rudder, and they made it into a table. And they got the bell. And when a ship was late everybody in the office was worried. And if it had sunk he rang it once. And if it had turned up he rang it twice. And the bell has got the wrong name on it, and nobody knows why.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: efd537c5cadcfeac8766cfb0dca6cb6a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7b080dab8244d20244b89ffe670dd721, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 70643200
+    RestlessExitVolume: 70640000
+    FrenzyEnterVolume: 70689600
+    FrenzyExitVolume: 70680000

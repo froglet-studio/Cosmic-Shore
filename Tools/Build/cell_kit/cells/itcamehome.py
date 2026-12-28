@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -398,6 +399,7 @@ def build(w):
     church(w)
     sea(w)
     core(w)
+    air.fill(w, "anchor", "rope", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="candle")
     land.first(w, "hat", "head", "arm", "man", "mast", "sail", "hull", "keel", "string", "rib", "door", "bench", "aisle", "pane", "wall", "tile", "water", "land", "core", "core")
     room.open_starts(w)
 

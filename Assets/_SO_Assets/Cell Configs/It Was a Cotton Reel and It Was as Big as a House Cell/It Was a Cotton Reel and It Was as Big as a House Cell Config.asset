@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Cotton Reel and It Was as Big as a House Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Cotton Reel and It Was as Big as a House
+  Description: It is a cotton reel and it is floating in the sea, and it has not got cotton on it, it has got a pipe. And there was a war, and all of the lorries needed petrol, and they were on the other side of the sea. And somebody said, we could have a pipe. And they said, do not be silly. And he said, we could wind it up. And they made a reel and it was as high as a house, and they wound seventy miles on it, and they put pointed ends on so that it went along nicely. And three tugs pulled it. And it unwound, all the way to France, and it lay down on the bottom. And they hid the other end in an ice cream shop. And they had pretend garages and a pretend bungalow with a pump in it. And it leaked a bit. And they rolled it all up again afterwards and they sold it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d574905f7875d38cadf16cf633882471, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 86f378762717b0662a19fd887e8809e2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 101876200
+    RestlessExitVolume: 101873000
+    FrenzyEnterVolume: 101922600
+    FrenzyExitVolume: 101913000

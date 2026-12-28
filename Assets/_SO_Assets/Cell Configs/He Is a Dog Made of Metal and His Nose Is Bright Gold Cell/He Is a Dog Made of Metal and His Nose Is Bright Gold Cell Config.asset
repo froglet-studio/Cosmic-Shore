@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is a Dog Made of Metal and His Nose Is Bright Gold Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is a Dog Made of Metal and His Nose Is Bright Gold
+  Description: It is a dog and he is made of bronze, and he is black all over, and his nose is gold. And it is in a station in Moscow, under the ground, and there are lots of statues, and they are all kneeling down because the arches are too low. And there is a soldier with a dog. And somebody had an exam. And he was going past and he gave the nose a rub. And he passed. And he told his friend. And now everybody does it, all day, they do not even stop, they just put out a hand when they go by. And there is a hen as well and you are not supposed to touch the hen, that is bad luck. And his nose has worn right down, it is getting shorter. And if you sit there with a sandwich you can see them, there are ladies with shopping, and there is a man with a tuba. And some of them do the whole of the dog's face, in case.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0ab3ae087daccbeec9def2d1bda63dfe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6b9b9da314eb5f17e7f7c7753da952f2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 73517200
+    RestlessExitVolume: 73514000
+    FrenzyEnterVolume: 73564600
+    FrenzyExitVolume: 73555000

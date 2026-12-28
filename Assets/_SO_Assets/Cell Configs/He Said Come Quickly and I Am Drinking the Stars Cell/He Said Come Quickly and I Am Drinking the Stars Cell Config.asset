@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said Come Quickly and I Am Drinking the Stars Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said Come Quickly and I Am Drinking the Stars
+  Description: He was a monk, and he was in charge of the cellar. And he was very careful. And there was a thing the matter with the wine, and every spring it woke up. And it went fizzy, and it blew up. And one would go, and it set off the one next to it, and it went all along the row. And there were whole years when there were only half of them left. And if you went down there you had to have an iron mask on, like a knight, and you walked down the middle. And they called it the devil's wine. And his job was to stop it. And he tried everything. And he used thick glass, and he tied the corks down with string. And he could not see very well, and he used to taste one grape, and he could tell you which side of the hill it was. And he never did get the bubbles out. And one evening he had some. And it was all going up his nose. And he shouted up the stairs, brothers, come quickly, I am drinking the stars. And they all came down, and they had their masks on. And people say that he never said it, it was a poster. And he said, it is a fault really. And there was a lady called the widow, and she turned them all upside down. And that is why there is a sort of a bang at weddings.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 170a7d11b8a120877771c2fa104f60c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 815d33968285640177dd321c1a856376, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b41bbc1de20b8e97e8d84a288611a580, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 13500
+    FrenzyExit: 12900
+    RestlessEnterVolume: 21883200
+    RestlessExitVolume: 21880000
+    FrenzyEnterVolume: 21929600
+    FrenzyExitVolume: 21920000

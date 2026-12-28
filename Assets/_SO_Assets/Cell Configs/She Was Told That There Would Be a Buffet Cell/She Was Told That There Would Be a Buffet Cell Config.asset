@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was Told That There Would Be a Buffet Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was Told That There Would Be a Buffet
+  Description: The core is the light. It is what does it. Everybody let go at once, down there, and there was a lot of ooh, and up it went. It is only paper and four hoops. And there was a moth in it. She is called Mrs. Eave, and she had thought that it was the boat. She has got a case. She has always wanted to go on a cruise. She has asked for a table by the window and it is all window. There is one other person, and that is the candle, and she takes it that he is the captain. He does not say much. He was tall when they set off. She told him all about her knees. They went over a town, and it was like a tray of rings. They went over a railway. She said that you do not get this at home. And at about one o'clock he was down to his collar, and he said, madam, there is something that you should know. She said, I do know. She said, I have been in a lot of lamps, dear. And she moved her chair up, and she put her wings round, so there was not a draught. It gave him another forty minutes. They came down in a field in the dew, ever so gently, and there was a cow. And Mrs. Eave got her case. She said that it was the best holiday of her life, and was there a form.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd6cccf7ac0b1e7baaaac21a2dd464e6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 730b8669def29282f2b6bdd431aff0e8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f2440d743bf220f17018c6f01dcb0fc2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 117703200
+    RestlessExitVolume: 117700000
+    FrenzyEnterVolume: 117764600
+    FrenzyExitVolume: 117755000

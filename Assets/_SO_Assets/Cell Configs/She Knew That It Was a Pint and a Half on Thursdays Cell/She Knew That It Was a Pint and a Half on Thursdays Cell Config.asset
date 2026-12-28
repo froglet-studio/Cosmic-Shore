@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Knew That It Was a Pint and a Half on Thursdays Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Knew That It Was a Pint and a Half on Thursdays
+  Description: It is five o'clock, and it is dark, and there is only one noise. And she has done it for sixteen years. And he gets down with two bottles, and he goes up the path, and she does not wait for him, she goes on to the next gate, and she stops, and he comes out and she is there. And she knows that the one with the green door is away until Monday. And she knows which one has got a carrot. And she stands outside that one, and she will not go on, and it does not matter what you say to her, and then a window goes up and an arm comes out. And one day he was poorly, and there was a new man, and the new man had got a list. And he said, whoa, and she did not whoa. And he looked at his list, and he looked at her, and he was at the wrong house. So he put the list in his pocket. And then they bought a van. And it was a nice van. And it was very quick, and he got to the end of the road, and he came out of the gate with the empties in his hand, and it was not there. It was still at the other end where he had left it. And he stood on the pavement. And he looked at it. And he said, well, come on then.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 416b1717264ef6d1d7bbb752faedf954, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3debd3a4f57c7db12c1a77a243692a8b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7e74b972e2f3c70cc43a8ca8f69b93d4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 30125200
+    RestlessExitVolume: 30122000
+    FrenzyEnterVolume: 30171600
+    FrenzyExitVolume: 30162000

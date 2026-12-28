@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Shines Dark Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Shines Dark
+  Description: The core is the lamp. It is a lighthouse, and it is for the bats, so it hangs down, and it shines dark. It goes round, and wherever it goes you can not see your hand in front of your face, and they are ever so glad of it. They would be flying out into the afternoon, otherwise. It is Mr Pip who does it. He goes down to the top at sunset and he gives it a polish. And there is the other one, on the floor, that is only the ordinary sort, and a Miss Trewin has that. She goes up to the top. And they had never met. You would not. He can not see a thing in hers, and she can not see a thing in his. But they go round, the pair of them, and on the stroke of nine they go across each other. And there is a place, out on a rock, where it is not the one and it is not the other. It is about as big as a table. It is the colour that you get just after tea. And he had looked at that every night for eleven years, and he thought, I wonder. And she had been wondering as well, she had brought a flask. They have put out two chairs. He hangs off the back of his. It is only four seconds, and then it is a minute and ten until it comes round. They have got as far as the names of their sisters. Last night they both of them forgot to wind it up. It stopped just there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d3b8cc2e3c9f3b1f9c37fd61dc69f7cd, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7a90b5fa34b9f0a97ee003919a95ff0c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f42a5d2aead8537126726a1bc45f22fa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 25700
+    FrenzyExit: 25100
+    RestlessEnterVolume: 172441200
+    RestlessExitVolume: 172438000
+    FrenzyEnterVolume: 172496600
+    FrenzyExitVolume: 172487000

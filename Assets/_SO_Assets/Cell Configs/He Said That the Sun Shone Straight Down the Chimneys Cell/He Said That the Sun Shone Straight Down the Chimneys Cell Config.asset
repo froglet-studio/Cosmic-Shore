@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That the Sun Shone Straight Down the Chimneys Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That the Sun Shone Straight Down the Chimneys
+  Description: He had fair hair and he came from France, and he told everybody that he was from Formosa. And nobody in London had ever been there. And they said, you do not look like it. And he said, ah, I am a nobleman, and we live under the ground. And they wrote that down. And he slept sitting up in a chair, with a candle, and he ate his meat raw, with a lot of pepper. And he did them the alphabet, and he had made it up, and he did them the Lord's Prayer in it. And he drew the castles, and the boats, and the money, and what the viceroy wears to go out. And he said that they went about on camels, and that they had snakes round their necks to keep cool. And there was a very clever man, and it was the man with the comet, and he said, does the sun shine down your chimneys. And he said, no. And he said, aha. And he said, our chimneys are crooked. And he wrote a book, and it had folding out pictures, and it sold out, and they sent him to Oxford to teach it to people. And he did it for years. And then he was tired, and he said, I made it up. And he was a good man after that, and he was so good that Doctor Johnson was quite afraid of him. And he never said what his real name was. And there is a whole island, and it has got everything, and nobody has ever been.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f0e46e0eaa73bbfe00c47b24a75246, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ae88059fbcbaf97148f3aec63fd6afa0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a7cbfd47469e7e18295a3276abd2ba27, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 30295200
+    RestlessExitVolume: 30292000
+    FrenzyEnterVolume: 30342600
+    FrenzyExitVolume: 30333000

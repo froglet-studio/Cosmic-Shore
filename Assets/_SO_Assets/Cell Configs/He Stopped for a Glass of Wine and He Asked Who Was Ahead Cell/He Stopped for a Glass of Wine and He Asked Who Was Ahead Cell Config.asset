@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Stopped for a Glass of Wine and He Asked Who Was Ahead Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Stopped for a Glass of Wine and He Asked Who Was Ahead
+  Description: It was the first one there had ever been, and it was twenty five miles, and it was hot. And they had won nothing at all, and it was their own country, and there were eighty thousand people in the seats and they were very quiet. And he was a man who carried water. And he ran it every day at the side of his mule. And they set off. And there was a Frenchman, and he went off like a rabbit, and there was an Australian, and there was an American. And he went along. And he came to his own village, and his stepfather was standing at the side of the road with a glass of wine, and he stopped, and he had it. And he said, who is in front. And they told him. And he wiped his mouth. And he said, I will catch them up. And the Frenchman lay down, and the American lay down, and the Australian hit somebody. And a man came in the stadium on a horse, covered with dust, and he shouted, it is a Greek. And there he was in the gate, and he was very small. And the whole place stood up. And two princes jumped down and they ran at the side of him all the way to the end, in their boots. And the king said that he could have anything that he wanted. And he thought about it. And he said, I would like a better cart, for the water.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0b3b8b61a5799c38ae36c1b13d378941, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bff1ef9005282df563f81788251764a2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 31289200
+    RestlessExitVolume: 31286000
+    FrenzyEnterVolume: 31335600
+    FrenzyExitVolume: 31326000

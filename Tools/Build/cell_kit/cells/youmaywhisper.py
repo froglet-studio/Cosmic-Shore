@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -399,6 +400,7 @@ def build(w):
     stacks(w)
     floor_(w)
     core(w)
+    air.fill(w, "book", "steps", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="lamp")
     land.first(w, "hat", "head", "arm", "man", "pencil", "page", "lamp", "desk", "ring", "book", "gallery", "case", "rib", "pane", "egg", "floor", "land", "core", "core")
     room.open_starts(w)
 

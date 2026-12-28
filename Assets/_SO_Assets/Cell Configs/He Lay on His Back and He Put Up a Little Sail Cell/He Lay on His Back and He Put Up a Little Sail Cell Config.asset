@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Lay on His Back and He Put Up a Little Sail Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Lay on His Back and He Put Up a Little Sail
+  Description: There was a man, and somebody had made him a suit out of rubber, and it blew up. And there was a bit for each leg and a bit for his behind, and there was a bit under his head like a pillow. And he got in the sea in it, and he did not sink. And he lay on his back, and he had a paddle, and he smoked a cigar. And he had a little boat on a string, and it was called Baby Mine, and it had his dinner in it and a trumpet. And he put a sail on his foot. And he went over to France like that, on his feet, with his feet first. And in the night a big fish came and looked at him, and he blew the trumpet, and it went. And he stood up on the beach, and it was two in the morning, and a lady had been waiting up. And the Queen asked him to come round and do it in a pond. And he did the Rhine, and there was a band on every bridge, and he did the Mississippi, and he did the Tiber, and he came out of the river at Rome with weed on him and people ran. And he ate in the water. He cooked an egg on his chest. And he did not ever drown. And after that the lifeboat people all wanted one. And what I like is that he was going along, by himself, in the middle, in the dark. And he had got a flag. And a ship went by, and somebody leaned over and said, do you want any help. And he said, have you got a newspaper.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3e8d24052bd9e1ae4e58115d912fdecb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4810f78d26329a6da23c5c6dd00a4d90, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 36674200
+    RestlessExitVolume: 36671000
+    FrenzyEnterVolume: 36720600
+    FrenzyExitVolume: 36711000

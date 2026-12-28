@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Going to Put It Back Up Afterwards Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Going to Put It Back Up Afterwards
+  Description: There were some monkeys, and it was night, and they were playing. And one of them looked in the well. And he said, oh no. And they all came and they looked. And it was the moon, and it was right at the bottom, and it was in the water. And the oldest one said, this is very bad, everybody will be in the dark. And he said, we have got to get it out. And there was a tree and it hung over. And he held on to the branch with his hands. And the next one held on to his tail. And the next one held on to that one's tail. And they went down and down, and there were a great many of them, and the last one was the little one. And he could nearly get it. And he put out his hand. And it went all to bits. And he said, I have broken it. And they all said, what have you done. And then it came back. And he had another go. And the branch was not a very big branch. And the one at the top was getting tired, and so he looked up. And he said, oh. And he said, it is up there. And nobody said anything for a bit. And then it went crack.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 524b1035ae979ec5ba0da23dffe2d37b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3d3266b4e2a48cfcee159008f7ebc5e0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a2b123a77a9f1955ef3154c0d5d93bb5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 31907200
+    RestlessExitVolume: 31904000
+    FrenzyEnterVolume: 31954600
+    FrenzyExitVolume: 31945000

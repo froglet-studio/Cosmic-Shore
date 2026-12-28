@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Told Not to Flap Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Told Not to Flap
+  Description: The core is Mr. Purdy. He is keeping very still. It is a hat with a net all round it, and it is so that they cannot get in. And there is one in. She is called Doreen. She has said that she is ever so sorry, she thought that it was a porch. He has been told that you must not flap, and he has not flapped. He has been there for forty minutes. His wife has called him in for his dinner. Doreen walked right round, she had a look at his ear. She has only ever been in the dark with sixty thousand people, and she had never seen just the one. And after a bit he hummed. He only did it to be friendly. And she hummed, she could not help it, and it was the same note. They looked at each other. It turned out that she could go down. They did a hymn. He used to be in the choir at St. Jude's, he was a bass, and he stopped going when his friend did. Well, the vicar will tell you that he came back on the Thursday. He had got his hat on. They have not liked to say anything. But there is a bit in the third verse where they all go down as far as they can get, and it goes quiet, and there is one more, underneath. It goes right along the floor. They all think that it is Mr. Purdy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: 6b7227e12ae275a4b2d8a079e7d71b04, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7ffaeafd932b367e323fabc439672679, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3b1e7b46762aefadda685626cf3a57fc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 65336200
+    RestlessExitVolume: 65333000
+    FrenzyEnterVolume: 65395600
+    FrenzyExitVolume: 65386000

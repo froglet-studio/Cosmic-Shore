@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -483,6 +484,7 @@ def build(w):
     marks(w)
     desert(w)
     core(w)
+    air.fill(w, "lamp", "trail", (W.TEAMS[0], W.TEAMS[2], W.TEAMS[1]), SHOTS, SEED, second="post")
     land.first(w, "crew", "gardener", "washing", "cabbage", "catcher", "dome", "funnel", "cab", "boiler", "plate", "wheel", "hung", "crane", "passed", "door", "roof", "truck", "fence", "track", "dent", "smoke", "window", "house", "cactus", "rock", "sand", "core", "core")
     room.open_starts(w)
 

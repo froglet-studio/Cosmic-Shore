@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -410,6 +411,7 @@ def build(w):
     falling(w)
     county(w)
     core(w)
+    air.fill(w, "scissors", "washing", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, 18, 4, second="flake")
     land.first(w, "flake", "paper", "cutter", "book", "rail", "table", "column", "roof", "floor", "cloud", "tree", "window", "house", "snow", "core", "core")
     room.open_starts(w)
 

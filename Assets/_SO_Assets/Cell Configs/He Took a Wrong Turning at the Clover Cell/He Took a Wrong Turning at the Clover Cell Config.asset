@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Took a Wrong Turning at the Clover Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Took a Wrong Turning at the Clover
+  Description: The core is Cyril, he is hung up by his feet. He came in on a foggy night with a small bag, and he said that he was ever so sorry that he was late, and he found a hook, and he went off. And nobody liked to say. He is a bee. He is yellow. They thought that he would notice. He goes out with them at dusk and he does the flowers, in the pitch dark, with a little lamp, and you can hear him saying excuse me. He has done the walls. He started in the one corner, he said that he did not want to come with empty hands, and it is right round now, it is all six sided, and it is ever so nice, but there is nowhere to hang. It gets on your ears. They have had to get to like it on toast. Mildred is the one next to him, and she had said that she would have a word. She had it all ready. And he looked at her, upside down, with his feelers all anyhow, and he said that he had never felt so at home. He said that it had been awful at the last place, everybody up at six, everybody dancing. And there has been a letter from a hive, over by the church. It is very polite. They have got one of ours, it says, he hangs up in the porch, he is out all night. They have not liked to say.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b5c6fe1cb8ba50ba2cad5fcf22a229e9, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cdf5d9a5bf5e9b5d3af283adae7658af, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a3a3bd3d8d5ecd4a25967be9bdefd7b7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 23600
+    FrenzyExit: 23000
+    RestlessEnterVolume: 155843200
+    RestlessExitVolume: 155840000
+    FrenzyEnterVolume: 155898600
+    FrenzyExitVolume: 155889000

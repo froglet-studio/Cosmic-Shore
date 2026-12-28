@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -472,6 +473,7 @@ def build(w):
     sofa(w)
     rest(w)
     core(w)
+    air.fill(w, "snowman", "washing", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="pillow")
     land.first(w, "eye", "snore", "beard", "flake", "bloom", "lamb", "folk", "bag", "wheel", "icicle", "arm", "boot", "rug", "winter", "spring", "van", "sofa", "window", "door", "house", "roof", "tree", "grass", "snow", "land", "core", "core")
     room.open_starts(w)
 

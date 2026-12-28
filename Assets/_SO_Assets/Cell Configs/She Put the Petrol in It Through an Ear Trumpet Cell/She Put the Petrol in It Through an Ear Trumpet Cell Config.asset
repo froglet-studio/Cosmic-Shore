@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Put the Petrol in It Through an Ear Trumpet Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Put the Petrol in It Through an Ear Trumpet
+  Description: It is an aeroplane and she has made it in the shed. Lilian Bland. It was in 1910, in Ireland. She wrote about horses in the paper, and she wore trousers, and she smoked, and she could do ju jitsu. And her uncle sent her a postcard, and there was an aeroplane on it. And she did not think much of the postcard because it did not say how big it was. So she went and lay on some rocks and she looked at the seagulls. And she made one, out of some wood and some cloth, and it had got the handlebars off a bicycle. And it was called the Mayfly. It may fly and it may not. And first she did it with no engine, and she wanted to know if it would lift, so she got four big policemen, and they held on to it, and the garden boy, and the wind got up, and they all went up in the air. And the policemen let go. So that was all right. And she went and got an engine, on the train, and it came before the tank for the petrol did. And she did not want to wait. So she got a whisky bottle, and she put the petrol in with her aunt's ear trumpet. And there was a field with a bull in it. And it went. It went thirty feet up. And her dad said if you stop doing that I will buy you a car. And she said all right. She had proved it, she said.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 054e97cbf5d677d31bd395f93b3ae639, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 25b7c63a7a61cfa2040139971d724495, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a2369e3b398ffff2716528e6fd3bbea9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 23149200
+    RestlessExitVolume: 23146000
+    FrenzyEnterVolume: 23195600
+    FrenzyExitVolume: 23186000

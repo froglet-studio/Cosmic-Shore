@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -484,6 +485,7 @@ def build(w):
     cloud(w)
     rest(w)
     core(w)
+    air.fill(w, "cloud", "train", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, 18, 4, second="case")
     land.first(w, "clock", "pram", "folk", "tea", "smoke", "wheel", "stair", "rail", "post", "canopy", "coach", "lid", "cloud", "window", "door", "house", "roof", "tree", "land", "core", "core")
     room.open_starts(w)
 

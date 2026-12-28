@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -375,6 +376,7 @@ def build(w):
     passers(w)
     country(w)
     core(w)
+    air.fill(w, "chair", "rope", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="note")
     land.first(w, "man", "piano", "rope", "hook", "bicycle", "window", "gable", "bridge", "boat", "roof", "wall", "trunk", "tree", "water", "quay", "garden", "core")
     room.open_starts(w)
 

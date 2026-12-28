@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Did Not Want to Get Her Shoes Dusty Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Did Not Want to Get Her Shoes Dusty
+  Description: It is a bridge and it goes from her house, over the road, and into her garden. And she was a lady and her husband was away at the war. And she bought the garden over the road, and it was all roses. But the road was all dust, because of the corn, and it got on her shoes. And so she built a bridge, and it was only a little one, and she did not ask anybody. And you have to ask. And they were cross, and they said, you will have to pay, every year, for ever. And they did not want her to be sad, because her husband was very brave. And so they said, it is one red rose, on midsummer day. And that was six hundred years ago. And the bridge has gone. And the house has gone. And the garden is only a little garden with a bench now. And every June they pick one rose and they put it on a velvet cushion, and a lot of men in boats' clothes walk all through London with it, and they give it to the mayor. And he says thank you. And that is the rent.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a3b5286fce3c1bd7e46fd39c2c857045, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e416f4875304eeabbe7bab75300fd6f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 28966200
+    RestlessExitVolume: 28963000
+    FrenzyEnterVolume: 29012600
+    FrenzyExitVolume: 29003000

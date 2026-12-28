@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -396,6 +397,7 @@ def build(w):
     walkers(w)
     village(w)
     core(w)
+    air.fill(w, "barrel", "fence", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="sheep")
     land.first(w, "string", "basket", "hat", "arm", "man", "cow", "hole", "nave", "tower", "roof_", "washing", "steam", "window", "house", "wall", "roof", "street", "land", "core", "core")
     room.open_starts(w)
 

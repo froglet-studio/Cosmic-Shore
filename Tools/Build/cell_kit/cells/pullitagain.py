@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -392,6 +393,7 @@ def build(w):
     band(w)
     square(w)
     core(w)
+    air.fill(w, "trumpet", "flags", (W.TEAMS[0], W.TEAMS[1], W.TEAMS[2]), SHOTS, SEED, second="drum")
     land.first(w, "horn", "rope", "hat", "arm", "man", "coat", "plinth", "sheet", "stand", "window", "cornice", "front", "house", "roof", "wall", "cobble", "streets", "core", "core")
     room.open_starts(w)
 

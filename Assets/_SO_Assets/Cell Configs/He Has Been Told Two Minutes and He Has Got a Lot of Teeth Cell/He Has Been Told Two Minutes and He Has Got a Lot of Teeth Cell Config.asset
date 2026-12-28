@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Told Two Minutes and He Has Got a Lot of Teeth Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Told Two Minutes and He Has Got a Lot of Teeth
+  Description: It was November, and he was going to bed until the spring. And she said, have you done your teeth. And he said that he had. And she said, let me smell. And he went back. And it is a long way to the river when you are in your pyjamas. And there was a little plant there, it was creeping about under the snow, and it smelled like being told off by somebody clean. And there was a tube. And he had never been let do it by himself. And he only wanted a bit. But he is a bear, and he has got a grip. And it came out. It came out in three stripes and it kept on coming, and he did not know how to say stop. And it went round. And it went round on top of that. And there was a beaver came by, and he put his hat over his heart. And it did a curl at the end. And he looked at it. And he looked at the brush. And he has got forty two teeth. And he has done them all, and the beaver has done his, and so has the whole of the bank. And he is asleep now. You can see it when he breathes out. Fly up the stripes, round and round, right to the curl, and spit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50116ed82e07e9eed455485a8be567b9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0adba513347ceecdee6f2dcc53d2747f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 61003200
+    RestlessExitVolume: 61000000
+    FrenzyEnterVolume: 61049600
+    FrenzyExitVolume: 61040000

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -285,6 +286,7 @@ def build(w):
     hedge(w)
     country(w)
     core(w)
+    air.fill(w, "tree", "fence", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="tent")
     land.first(w, "person", "lamp", "sack", "cart", "bar", "gate", "thorn", "hedge", "hut", "path", "dry", "field", "core")
     room.open_starts(w)
 

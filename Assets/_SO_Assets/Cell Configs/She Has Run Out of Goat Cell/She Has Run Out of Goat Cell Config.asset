@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Run Out of Goat Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Run Out of Goat
+  Description: The core is the wool. That is the last ball of it. Sidonie is ninety one, and she likes to have something on the needles. She had only meant to do a scarf. It was for a giant, he is on the next hill, he had said that he feels it in his neck. And she did not like to ask him how big. So she did a bit, and she held it up to the window, and he shook his head. She has been doing it since the spring. It goes out of the door and down past the church. She did the white goats first, and then she did the brown ones for a stripe, and by August she was asking the neighbours. There are a hundred and thirty goats in there now and not one of them has got a hair on. And it has turned cold, and they were all stood looking at her. So she has stopped the scarf, and she has knitted every one of them a cardigan. They are very smart. They have got a pocket. It has all gone back on to the goats, that is the thing, it is just where it was in April, but that now you can do it up at the front. And the giant has looked in at the door to see how it is coming on, and he has seen them. He would sooner have one of those.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8d70d5c1dd3b1edcba8b1308cac96875, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4b4f990b2d64c313c3ed32423d3db440, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7390d327846dffb3b58ddab85076214f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 23900
+    FrenzyExit: 23300
+    RestlessEnterVolume: 175246200
+    RestlessExitVolume: 175243000
+    FrenzyEnterVolume: 175300600
+    FrenzyExitVolume: 175291000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Two Fat Parrots Are Waiting for the Tree to Say When Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Two Fat Parrots Are Waiting for the Tree to Say When
+  Description: They are the heaviest parrots there are. They cannot fly. They go for a walk, at night, they have got whiskers. And there are about two hundred and fifty of them, in the whole of the world, they have all got a name. And everybody would like there to be some more. There are people who sit up with them. There is a man with a thermos. And the parrots say, well, there is a time and a place. And he says, this is the place. And they look up. And there is this tree. It is a thousand years old. It has got hair right down to the ground. And they say, has it got any berries on. And he goes and looks with a torch. And he says, no. And they say, well then. And that is that until next year. And it was the fourth year. And he went out with the torch. And it had. It was red, it was all the way down. And he ran. And you could hear it, across the valley, he sits in a hole and he goes boom. Fly in through the curtain, go round behind it, and be as quiet as you can.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f6af806d3440e70f8eee062c7b3a0de9, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 374873b3a5a79ee0686966f01f104147, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 922080b8c29520c8601cd61a2bb1e5b0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 40430200
+    RestlessExitVolume: 40427000
+    FrenzyEnterVolume: 40477600
+    FrenzyExitVolume: 40468000

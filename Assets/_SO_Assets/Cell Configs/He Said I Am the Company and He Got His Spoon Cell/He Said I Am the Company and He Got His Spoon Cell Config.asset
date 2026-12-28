@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said I Am the Company and He Got His Spoon Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said I Am the Company and He Got His Spoon
+  Description: He went in and he sat down, and he said, dinner for three. And the man went away and he came back, and there was not anything on the table. And he said, where is it. And the man said, I am waiting for the company to come, sir. And he said, I am the company. And so they brought it, and there was a goose, and there was a ham, and there was a very big pudding, and he had a napkin with a hole for his wig. And he was such a big man, and he was cross in four languages all at once. And there was a singer who would not sing what he had written, and he picked her up and he held her out of the window. And she sang it. And he had written one for the king, on a boat, and the king had it three times, and they were all still playing at four in the morning. And there was one for fireworks, and the pavilion burnt down. And then he wrote a very long one, and he did it in twenty four days. And they put his dinner outside the door, and it was still there. And that had never happened. And he was crying all over the page. And the first time they did it they asked the ladies not to wear hoops, so that they could get some more people in. And everybody stands up for that bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 017b29560637ae49fb5237cad82128e9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57422aefa0a5359f044ce96b450dd36e, type: 3}
+  Sky: {fileID: 2100000, guid: fdf763ce6a05fd8b83cc2eeffd95928c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5dc7e88e84e6dd491c2cbb338398cdcd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cbeef12bb224b0e9135cb64e3f4d7a89, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 29618200
+    RestlessExitVolume: 29615000
+    FrenzyEnterVolume: 29664600
+    FrenzyExitVolume: 29655000

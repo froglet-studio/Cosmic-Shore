@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -255,6 +256,7 @@ def build(w):
     rice(w)
     floor(w)
     core(w)
+    air.fill(w, "parcel", "fence", (W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]), SHOTS, SEED, second="cup")
     land.first(w, "people", "flag", "smoke", "chimney", "door", "step", "odd", "hill", "rice", "water", "core")
     room.open_starts(w)
 

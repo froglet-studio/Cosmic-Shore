@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Been Looking at the Back of His Own Eye Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Been Looking at the Back of His Own Eye
+  Description: He was a rich man, and he built a telescope on top of a mountain in the desert, and he looked at Mars. And it wobbled. And every so often it stopped wobbling, for as long as it takes to blink, and he saw lines. And they were perfectly straight. And he thought, nobody makes a line like that but somebody. So he drew them. And he drew a hundred and eighty of them, and where they crossed there was a dot, and he gave them all names. And he worked it out. And it was a very old place, and it was drying up, and they had dug all of these to bring the water down from the ice, and they must have all agreed about it, and he thought that was wonderful, and he told everybody. And nobody else could see them. And they said, are you sure, and he said, you want a better mountain. And then he looked at Venus. And it had got lines on it as well, and they were like the spokes of a wheel. And he drew them, and he kept that drawing. And a long time after he was dead an eye doctor had a look at it. And he said, I know what that is. I see that every day. And it was the little red threads at the back of an eye, with the light coming in. And it was his. And he had drawn it beautifully.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ebf0f2d461281e219502b3c9d05befdf, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c742317a9659aa8e63325d6205903da1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e350d92cdb50040a1d6f379ca69dbf64, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 12861200
+    RestlessExitVolume: 12858000
+    FrenzyEnterVolume: 12908600
+    FrenzyExitVolume: 12899000

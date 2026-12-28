@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Came In on Wheels and He Was Playing the Violin Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Came In on Wheels and He Was Playing the Violin
+  Description: It is a very big mirror and it was five hundred pounds. John Joseph Merlin, in Soho. It was in about 1760. He made clocks, and he made a silver swan that eats a fish, and he made a chair that you could drive yourself, and he had made some shoes, and they had little metal wheels on. Nobody had ever seen them. And there was a party, at Mrs Cornelys's, and it was a masked one, and everybody was there. And he thought that he would come in on them. And he thought that it would be good if he was playing the violin. And the doors opened. And he came in very fast, and it was beautiful, everybody said so, he went all down the room, and he was playing. And he had not thought about how you stop. He had not thought about how you turn a corner either. And at the end of the room there was a mirror. He could see a man coming the other way with a violin. And he went straight in it. And it was in bits, and so was the violin, and so was he, a bit. And it was a hundred years before anybody made any that went round corners. He was all right. He went to the next one as a barmaid, and he had a bar on wheels, and he served people as he went past.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: abad0e48bcc074b1bf4b88e96ca23aa8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 72365e7b23d4a7eeb026b5b7d2a4c2ae, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 16240200
+    RestlessExitVolume: 16237000
+    FrenzyEnterVolume: 16286600
+    FrenzyExitVolume: 16277000

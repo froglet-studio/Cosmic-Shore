@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All His Shirts Are on the Floor and It Wants the Wood One Cell Config
+  m_EditorClassIdentifier:
+  CellName: All His Shirts Are on the Floor and It Wants the Wood One
+  Description: A crow on the edge of a nest that's made of coat hangers, and the core's the egg. There's not a tree with a decent twig on it for a mile and a half. It's all flats. But there's a balcony on the fourth floor, with a rail on it, and that's where he dries his shirts. And she's worked it out. You lift it, and the shirt drops off, and you go. And it bends a bit, and it stays where you've bent it. It's better than twigs. And there's seventy-one. And he's stood there in his vest. He's got a wedding. And she's come back for the last one. It's a good one, it's wood, it's off a suit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a212d51d1981efcc3516f7432807b663, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f6b7f41ee8780e838d7ac4408951b140, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 53388200
+    RestlessExitVolume: 53385000
+    FrenzyEnterVolume: 53436600
+    FrenzyExitVolume: 53427000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Buried by Itself and It Had Its Own Band Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Buried by Itself and It Had Its Own Band
+  Description: There was a general, and he was the president, and then he was not, and then he was again, and he did it eleven times. And there was a war, and it was about some cakes. And there was a cannon ball. And it took his leg off, just under the knee. And he had it put in a garden. And then he was the president again, and he thought about it. And he had it dug up. And it went in a glass coach, and there were soldiers in front and there were soldiers behind, and there was a band. And there was a poem. And they put it up on a pillar with a gold thing on top. And everybody had to take their hat off. And then he was not the president any more. And they pulled down the pillar, and they ran all round the town with it, and shouted. And he had another one by then, and it was cork, and it had a boot on. And he was having his dinner by the road, and it was a chicken, and he had taken it off to be comfy. And some soldiers came out of the bushes. And he got on his horse and he went, and there it was by the plate. And they had the chicken. And they took it home to Illinois, and it was a dime to have a look at it. And some of them used it for a baseball bat. And they have been asked for it back. And they have said that they are thinking about it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cc990e2e9bbad3364485f8b0f09a6059, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ef24067ddee5654ee98ecf90f9620481, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 14800
+    FrenzyExit: 14200
+    RestlessEnterVolume: 27035200
+    RestlessExitVolume: 27032000
+    FrenzyEnterVolume: 27081600
+    FrenzyExitVolume: 27072000

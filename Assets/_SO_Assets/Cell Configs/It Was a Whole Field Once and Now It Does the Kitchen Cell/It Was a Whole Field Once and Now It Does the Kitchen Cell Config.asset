@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Whole Field Once and Now It Does the Kitchen Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Whole Field Once and Now It Does the Kitchen
+  Description: It had been very tall. It used to look over the barn. And there had been wind, there had been miles of it, and they had all gone one way and then they had all gone the other. And they made a noise when they did it, hush, they said, hush. And now there was a corner behind a door. And there was a bucket. And it did not like to think about it. And the woman had got it by the neck, and she was cross about something, it was about a letter. And she went at the floor. And there was the flour, and there was a button, and there was a dead wasp. And it did its best. And she had stopped. She was standing there, in the middle, with her chin on the end of the handle. And the back door was open. And it was evening, and she looked at the hill. And she was not cross any more, she was the other thing. And then she did it slowly. She did it from side to side, and she was not even on the floor half the time. And it went hush. And it went hush. And there was a cat on the step who lifted up its head. And there was not a barn, and there was not a field for nine miles. And she shut her eyes. She could have sworn. Fly in up the bristles, through the stitching, round the core, and out along the sweep.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ab377c154f61cd54083b34c5722a4fad, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a5e78d187c4c892f3b638eb070de400e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 20365200
+    RestlessExitVolume: 20362000
+    FrenzyEnterVolume: 20411600
+    FrenzyExitVolume: 20402000

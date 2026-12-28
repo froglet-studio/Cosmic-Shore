@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had a Pea in a Pipe and She Got the Whole Street Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had a Pea in a Pipe and She Got the Whole Street Up
+  Description: It is a street and it is still dark and there is a lady with a long pipe. And they had not got an alarm clock, they cost too much. And they had to be at work at six o'clock, or they would be locked out. And so she came round, and she blew a dried pea at your window. And it went tick. And she did not go away until you had come to the window. And there was a man too and he had a long stick with a wire on the end. And they wrote the time on the wall in chalk, by your door. And it was twopence a week. And the best thing is, who got her up. And nobody knows. And some people say that she just did not go to bed until she had done it, and then she did.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 06c8c0f2a7651d3c45bc3a7769e3e848, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 36cbb15e9b259da124d82cc4fbfbb5fe, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 68027200
+    RestlessExitVolume: 68024000
+    FrenzyEnterVolume: 68073600
+    FrenzyExitVolume: 68064000

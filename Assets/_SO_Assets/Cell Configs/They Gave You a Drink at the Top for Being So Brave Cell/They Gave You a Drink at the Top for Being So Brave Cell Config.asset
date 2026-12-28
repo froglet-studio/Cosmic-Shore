@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Gave You a Drink at the Top for Being So Brave Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Gave You a Drink at the Top for Being So Brave
+  Description: There was a shop, and it was a very grand one, and they had put in a new sort of stairs. And you did not have to do anything. You stood on it. And it was a long bit of leather, and it was going up, and there was a wooden rail with silver on it. And everybody stood at the bottom. And nobody wanted to be first. And there was a man in a tall hat, and he put his foot on, and he took it off, and he said that he had only been looking at it. And then a lady went, and she shut her eyes. And she went up, and she got smaller, and all the people underneath went, oh. And at the top there was a man in a white coat, and he had a tray. And it had brandy on it, and it had smelling salts on it, and that was for people who had come over funny. And they thought that it would be one or two. And everybody had come over funny. And there was a colonel, and he had come over funny four times, and it was not half past eleven. And he went down by the ordinary stairs, and he held on to the wall, and he got in the queue. And there was a boy who could go up it backwards. And there was a dog, and it sat down, and it went up like that, looking about. And a lady said that it was against nature. And she got off at the top, and she looked at the tray. And she said, well, perhaps just the one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 170a7d11b8a120877771c2fa104f60c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cb38ffe41ee1f80905da3abb7e00ace1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c97cc34a4acb647b62584ffaf578f151, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 15489200
+    RestlessExitVolume: 15486000
+    FrenzyEnterVolume: 15536600
+    FrenzyExitVolume: 15527000

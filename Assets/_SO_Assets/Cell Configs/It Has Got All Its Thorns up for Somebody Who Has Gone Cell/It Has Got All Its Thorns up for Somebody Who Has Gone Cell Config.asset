@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got All Its Thorns up for Somebody Who Has Gone Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got All Its Thorns up for Somebody Who Has Gone
+  Description: It put the thorns on for one animal. It was as big as a shed, and it had a nose, and it used to lean. And it ate the pods, it was very fond of the pods. And it was a nuisance. And the tree grew a thorn, and it leaned on that. And the tree grew a thorn on the thorn. And they went on like that for about a million years and neither of them would have said that they were close. And one morning there was not anybody leaning. And the tree thought, good. And it kept them up, in case. And it was a long winter, it was eleven thousand years. And there were birds, there was a thing called a squirrel. And nobody leaned. And it still makes the pods. It makes them sweet. It makes far too many of them, and it puts them down at about that height. And people say, why has it got those, who is it so cross with. And there was a night last week, with a fog, and there was a sort of a creak. And it felt it, all along the one side. And it did not move. And it pulled its thorns in as far as they would go. Fly round inside the bough, in and out of the pods, and do not lean.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 43434f71171d799c1a3e6fd09a659b20, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 732e4d89e5d391024fc71be2e3c03db4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 6700
+    FrenzyExit: 6100
+    RestlessEnterVolume: 16056200
+    RestlessExitVolume: 16053000
+    FrenzyEnterVolume: 16103600
+    FrenzyExitVolume: 16094000

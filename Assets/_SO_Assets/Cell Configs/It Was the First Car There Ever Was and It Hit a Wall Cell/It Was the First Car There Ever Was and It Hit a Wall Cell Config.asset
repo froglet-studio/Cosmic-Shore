@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the First Car There Ever Was and It Hit a Wall Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the First Car There Ever Was and It Hit a Wall
+  Description: It is a car and it has got a big kettle on the front. And there were not any, he had made it up. And it was for pulling guns. And it has got three wheels, and the pot is hanging right out over the front one, it is as heavy as anything. And it goes as fast as you can walk, and it has to stop every quarter of an hour and have a rest and get its steam back. And you turn a handle and it goes round, but it does not go round very quickly. And there was a wall. And it was in the garden of the army place. And so that was the first car, and it was the first crash as well. And the king gave him some money. And it is in a church in Paris, and it is in ever such good condition.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bf9b077774fcaf11ef29ac9e55474f19, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4db23fc34e829c190f10faaa3f350393, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 59829200
+    RestlessExitVolume: 59826000
+    FrenzyEnterVolume: 59875600
+    FrenzyExitVolume: 59866000

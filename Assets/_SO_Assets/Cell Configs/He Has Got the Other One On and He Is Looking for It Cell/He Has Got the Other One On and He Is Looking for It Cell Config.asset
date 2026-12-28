@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got the Other One On and He Is Looking for It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got the Other One On and He Is Looking for It
+  Description: A mouse asleep in a slipper, with its chin on the back of it, and the core's the bobble on the front. It's tartan. It's got a woolly inside. It was by the fire, it was still warm from a foot. And it's got in at the top and it's turned round, and it's gone down as far as the toe, and it's come back up, because of the smell. And it's stopped there. It's got its tail hung over the side. And he's looked under the chair, and he's looked in the kitchen. He's got the other one on. He's going round like that, one up and one down. And the cat's sat next to it with its back to everybody. It's not said. It's been told about mice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dc1516d6fcf16209c34d0d25e8cb3949, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1f692b20f8809a920c19a340df493637, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 18400
+    FrenzyExit: 17800
+    RestlessEnterVolume: 77899200
+    RestlessExitVolume: 77896000
+    FrenzyEnterVolume: 77948600
+    FrenzyExitVolume: 77939000

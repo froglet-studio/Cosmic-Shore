@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has to Count Them All and He Starts Again if You Cough Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has to Count Them All and He Starts Again if You Cough
+  Description: It was a good steady job. It was nights. And there was a stool, and he had a lamp and an egg. And all he had to do was to start at the bottom, and go round, and up one, and go round. And there were eighty to a ring, about. And he had got as far as eleven hundred and six. It was a very quiet night. And he could feel it coming, he could see the top. And he had never seen the top. He had been told about it by the man before. And there was a hedgehog going by, and it could see that he was nearly there. And it stopped with one foot up. And there was an owl who had been about to say something, and it held it in, and you could see that it hurt. And there was not a leaf that moved. And eleven hundred and thirty. And eleven hundred and thirty one. And a flower opened. That was all it was. It went pop. And he said, one. And the hedgehog put its foot down. And he went back to the bottom with the lamp, and he was not cross, he never is. He says that they look different from down there each time. Fly round it in rings, from the bottom to the top, and do not breathe out until you are past him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d32372f684b85bcf783659c14fe1551c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c76ed9500421c840380be3706853637a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 27865200
+    RestlessExitVolume: 27862000
+    FrenzyEnterVolume: 27912600
+    FrenzyExitVolume: 27903000

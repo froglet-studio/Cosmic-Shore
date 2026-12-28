@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Thousand Years Old and They Had a Go at It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Thousand Years Old and They Had a Go at It
+  Description: It is a pot and it is made of brass, and do not put your nose in it. Bald's book. He was a doctor, or it was his book anyway, it says so in the front, and it was about a thousand years ago. And there is one in there for when you have a lump on your eye. You take some garlic and you take another one, it is an onion or it is a leek, nobody is sure. And you pound them well together. And you take some wine, and you take a bull's gall. And you put it in a brass pot, and you leave it for nine nights, and then you wring it through a cloth, and at night you put it on with a feather. And there was a lady who did Vikings, and there was a lady who did germs, and they were at the same university, and they had a cup of tea. And one of them said shall we. And they had to find an old sort of wine, it was from a vineyard that was there at the time. And they made it, and it was disgusting, and it went green. And they put it on the worst germs that they had got, the ones that do not mind anything. And they came back in the morning. And there were nine hundred and ninety nine dead ones out of a thousand. And they did it again, because they did not believe it. And if you left out the onion it did not work.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 26310d43ff236f28901983a482c08d6b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 79821976d8242964e42bd50c6c4e598d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 24425200
+    RestlessExitVolume: 24422000
+    FrenzyEnterVolume: 24471600
+    FrenzyExitVolume: 24462000

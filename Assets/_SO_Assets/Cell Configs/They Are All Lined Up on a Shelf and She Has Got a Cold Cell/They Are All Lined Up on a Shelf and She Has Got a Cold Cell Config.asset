@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are All Lined Up on a Shelf and She Has Got a Cold Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are All Lined Up on a Shelf and She Has Got a Cold
+  Description: It is the best smell that there is. Everybody says so. They shut their eyes. And her sister sent her a bunch, and on the card it said, smell these. And she smelled them. And there was nothing at all. She had got a cold. And she thought, I will not say. And she smelled them harder. And she rang up her sister. And she said, oh they are lovely, they are like, and she could not think what they are like. And she said, they are like soup. And there was a quiet on the telephone. And she smelled every one. There are nine, they go along in a row, and the big ones are first and then they get little, and the last is only a green one. And she had got right along to the green one, and it was a Thursday. And her nose went pop. And she stood there. And it all came in, all of them, all at once. And she had to sit down on the coal. And she rang up her sister. And she could not say anything at all. Fly along the row, from the big end to the little end, and take a breath.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ae884c9a60c6b2fed78486ce8658f9d0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 10e1b7db9a11ee8a00eb817318100394, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 7600
+    FrenzyExit: 7000
+    RestlessEnterVolume: 10822200
+    RestlessExitVolume: 10819000
+    FrenzyEnterVolume: 10869600
+    FrenzyExitVolume: 10860000

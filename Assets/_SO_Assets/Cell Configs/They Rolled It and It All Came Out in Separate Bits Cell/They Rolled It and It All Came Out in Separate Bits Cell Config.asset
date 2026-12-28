@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Rolled It and It All Came Out in Separate Bits Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Rolled It and It All Came Out in Separate Bits
+  Description: There were two brothers, and they had a sort of a hospital, and people went there to be told off. And they were not allowed meat, and they were not allowed coffee, and they had to laugh for an hour after dinner, and somebody hosed them. And the big brother was a doctor, and he had a white suit, and he had a white parrot on his shoulder. And the little one did all of the work. And the toast was so hard that a lady broke her teeth, and she wanted ten dollars. So they were trying to make something soft. And they boiled some wheat. And then somebody wanted them, and they went away, and they left it, and it was two days. And it had gone a bit off. And it had cost money, so they did not like to waste it. And they put it through the rollers, and they thought that it would come out in a sheet. And it did not. It came out as flakes. It was one for every bit of wheat. And they put them in the oven, and they went crunchy. And everybody in the hospital wanted some more, and that was unusual. And then he did it with corn. And the little brother said, what about some sugar. And the big one went purple. And there was a man staying there, for his stomach, and he looked in the kitchen, and he went across the road and he started doing it himself. And then there were a hundred factories in that one town. And the brothers did not speak. And the little one put his name on it, in red, in his own writing. And it is still there. It is next to the milk.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a6bd2a86b597b809bd06665fb01ae3eb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c1ce863c2edd604857981a2e44ec7abd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2a2e49ac25dae98c0916e1333fbe5dc4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 39683200
+    RestlessExitVolume: 39680000
+    FrenzyEnterVolume: 39729600
+    FrenzyExitVolume: 39720000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Unrolled It and It Went All the Way to the Back Gate Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Unrolled It and It Went All the Way to the Back Gate
+  Description: It took them eleven minutes. And it had taken the tree a hundred and forty years. And he was on the end of it, he had only started on the Monday, and his job was to walk. You took hold of the edge and you walked backwards. And it came. It came off like a road. It was warm, and it was wet, and it smelled of the inside of something. And he walked, and he went by the clock, and he went by the kettle, and it was still coming. And there was a knot went by. And there it was again, and it was the same one, and it was a bit smaller. And it went by, and it went by, and every time it was smaller, and he was counting. And he had gone out through the big doors by then, and he was in the yard. And it was a dot. It was a twig. And it was a bud, it had been one bud, and it had thought about it. And then there was a bit with no knot in at all. And it was very plain and pale. And he had stopped. He was against the back gate. And they were shouting something from inside, it was a long way off. And he had got the edge of it in his two hands, and that was the year that it came up. Fly in along the sheet, round and round with it, past the core, and out at the back gate.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ff887ef1e395600839834fae1e0327d1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7241828bc92a6e3c06f19160a4b4354f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 41281200
+    RestlessExitVolume: 41278000
+    FrenzyEnterVolume: 41328600
+    FrenzyExitVolume: 41319000

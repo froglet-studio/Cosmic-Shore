@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Told It That There Is a Root That Tastes the Same Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Told It That There Is a Root That Tastes the Same
+  Description: It had been on a rock for eleven years, saying nothing. That is what it was known for. And there was a waiter, and he said, we have got the oyster, or there is the oyster plant, that is a root, you can not tell the two apart. And it heard that. And it opened. And everybody put down their forks. And it said, bring him here. And they brought him. And he was long and thin and brown, and he had got a small beard, and he had put on a tie. He had been in the ground until the Wednesday. And it looked at him. And it said, say something. And he said that he was very fond of the sea. And had he seen it. And he had not, he had heard it in a shell. And it was quiet. And it said, that was my mother. And he did not know what to do with his hands, and he had not got any. And it said, what do you really taste of. And he said, well. He said, a bit of parsnip. And it had such a laugh. It had not had a laugh since it was sand. And they were in there until they stacked the chairs. And it told him about the pearl, how it had only been a bit of grit, and it had not known how to say so. Fly in between the frills, round the pearl and back out before it stops talking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 78f57efec8f8d6b0dec797bc4f2d4397, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7da372243d457fc2bcc1d7c95a1d37cc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 7100
+    FrenzyExit: 6500
+    RestlessEnterVolume: 23020200
+    RestlessExitVolume: 23017000
+    FrenzyEnterVolume: 23067600
+    FrenzyExitVolume: 23058000

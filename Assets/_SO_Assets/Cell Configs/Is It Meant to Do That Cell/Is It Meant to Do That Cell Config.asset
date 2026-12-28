@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is It Meant to Do That Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is It Meant to Do That
+  Description: The core is a pillowcase. It is one of Mrs Bidwell's, it has got a B on it. There was a bag by the front door, and there was another bag by the front door. They were both green. So he got to eleven thousand feet, and there was a man with a hat on who shouted, and off they all went, and he counted to ten and he pulled the string. And out it came. It was the sheets first. It was four doubles and a single, and the big tablecloth that was only for Christmas, and somebody had sewn all of the corners together, because it is quicker to hang it out that way. And it went whoomf. And he looked up. It was holding very well. There were eleven socks on the lines. It smelled lovely. He went past a man who was on a proper one, and the man looked at it for a bit, and he said, is it meant to do that. And they came down quite slowly past the church. She was in the garden, with the other bag. She had got it all out, and it was pegged up from the gate to the plum tree and back, and she had her hands on her hips. She said that she did not know who he had been sleeping with, but it was somebody enormous.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2e2bd4cc11086527343120a6ec6dd61a, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cc3058db30b7a18bd4b5aedabfcb0780, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b08554d10196ee9bf044bfb055417d04, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 96622200
+    RestlessExitVolume: 96619000
+    FrenzyEnterVolume: 96674600
+    FrenzyExitVolume: 96665000

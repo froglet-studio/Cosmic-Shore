@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -370,6 +371,7 @@ def build(w):
     wool(w)
     town(w)
     core(w)
+    air.fill(w, "sock", "washing", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="button")
     land.first(w, "needle", "lady", "knitting", "chair", "rider", "soldier", "general", "horse", "tank", "bus", "track", "lamppost", "plinth", "wool", "roof", "house", "street", "core")
     room.open_starts(w)
 

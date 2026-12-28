@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Thinks It Is a Bigger Dog a Long Way Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Thinks It Is a Bigger Dog a Long Way Off
+  Description: A trumpet pointing straight at you, with the core down in the bell of it, and a dog sat behind with its nose up, singing. He's practising. He's got a concert on the Sunday. And he's done the first note, and the dog's put its head on one side. And he's done the second. And it's sat down, and it's shut its eyes, and it's joined in. It thinks it's a bigger dog, a long way off, and it's telling it where they live. And he's stopped, and it's stopped. And it's looked very moved. And next door's banged on the wall. And he's gone out in the shed with it, and it's come out in the shed. And on the Sunday they've got to the slow bit, and it's gone lovely and quiet. And there's just the one other voice, from the car.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 256565b3a3f236417c52530d5ae1091a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2ebec193a3f3c490e0f0bc52d350bdd1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 769e59f8aa5c9ff668b45cd2be7e27c2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 80643200
+    RestlessExitVolume: 80640000
+    FrenzyEnterVolume: 80692600
+    FrenzyExitVolume: 80683000

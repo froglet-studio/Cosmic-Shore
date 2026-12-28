@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -454,6 +455,7 @@ def build(w):
     custard(w)
     harbour(w)
     core(w)
+    air.fill(w, "spoon", "flags", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="pumpkin")
     land.first(w, "eater", "spoon", "gull", "ladder", "cherry", "sauce", "custard", "cut", "shelf", "pudding", "sail", "boat", "wave", "window", "door", "house", "roof", "plate_", "sea", "core", "core")
     room.open_starts(w)
 

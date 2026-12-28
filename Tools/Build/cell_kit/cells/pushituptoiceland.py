@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -315,6 +316,7 @@ def build(w):
     balcony(w)
     map(w)
     core(w)
+    air.fill(w, "boat", "fence", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="clock")
     land.first(w, "arrow", "ship", "block", "rake", "man", "telephone", "lamp", "clock", "bracket", "balcony", "coast", "country", "water", "core")
     room.open_starts(w)
 

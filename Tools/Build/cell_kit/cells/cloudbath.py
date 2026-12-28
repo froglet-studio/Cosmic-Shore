@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -450,6 +451,7 @@ def build(w):
     heap(w)
     rest(w)
     core(w)
+    air.fill(w, "bucket", "washing", (W.TEAMS[0], W.TEAMS[2], W.TEAMS[1]), SHOTS, SEED, second="drop")
     land.first(w, "eye", "umbrella", "man", "shoe", "folk", "splash", "small", "arm", "face", "basket", "wet", "folded", "giant", "rain", "cloud", "pole", "window", "door", "house", "roof", "tree", "pool", "land", "core", "core")
     room.open_starts(w)
 

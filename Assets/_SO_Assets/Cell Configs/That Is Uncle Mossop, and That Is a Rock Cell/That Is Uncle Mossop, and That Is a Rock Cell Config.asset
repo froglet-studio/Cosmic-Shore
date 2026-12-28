@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is Uncle Mossop, and That Is a Rock Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is Uncle Mossop, and That Is a Rock
+  Description: The core is Great Grandfather, or it is a boulder. Nobody likes to ask. The trouble with trolls is that if they are out in the sun they turn into a rock, just like that, and it might be in the middle of a sentence. It is not sad, they say that it is very restful. But they are a proud family and they had their portraits done, all six hundred, in good gold frames, and some of them were painted before and some of them were painted after. And nobody wrote on the back. So there is Aunt Bertha and there is Cousin Grist, and then there is one that is a rock, and it might be Uncle Mossop. It might only be a nice rock. They say good morning to all of them, to be on the safe side. They do the dusting on a Sunday. And the painter was a very little man from the town and he did not like to say anything, and he sent a bill for the lot. And they have got a big grey stone by the door, where you put your hat. It has always been there. There is a small troll called Pip who does the dusting for a penny, and it was today, and he did the stone while he was at it, he did it with the feather end. And it sneezed. It is Aunt Hilda. She had only looked in at Easter, to see how they all were, and they had been so quiet that she had not liked to interrupt.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 42251238b7c958b11b0fa621945e62d4, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ab9db5b30777cb99105104668e70a1bc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f5d4ac04f0fd376aecf5c9055d5ea702, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13800
+    RestlessExit: 13600
+    FrenzyEnter: 26800
+    FrenzyExit: 26200
+    RestlessEnterVolume: 148204200
+    RestlessExitVolume: 148201000
+    FrenzyEnterVolume: 148256600
+    FrenzyExitVolume: 148247000

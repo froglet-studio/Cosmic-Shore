@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Married the Picture and She Did Very Well Out of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Married the Picture and She Did Very Well Out of It
+  Description: There was a king, and he had already had three. And he wanted another one. And they said, there is one in Cleves. And he said, what does she look like. And nobody would say. And so he sent his painter. And the painter went all the way there, and he did her from the front, because if you do somebody from the front you cannot see their nose. And he did all the gold and the red, and he did the hat, and it took him a long time, because he liked the hat. And it went back in a round ivory box with a lid like a rose. And the king opened it. And he said, yes. And she came all the way in the winter. And he could not wait, and he dressed up as somebody else and he ran in to surprise her. And she did not know who it was, and she was looking out of the window, and she went on looking out of the window. And he said, I like her not. And it was six months. And then he said, can you be my sister instead. And she said yes, straight away. And he gave her a castle, and another castle, and she had new dresses every day. And she was the only one who won. And the painter did not get told off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 58187383adc28a0089b20e2cbd304838, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 032fd8ec9605cb1231c59b2d013262b7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b57a2f26a8c8838af6366ca5e84e4f8b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 49397200
+    RestlessExitVolume: 49394000
+    FrenzyEnterVolume: 49443600
+    FrenzyExitVolume: 49434000

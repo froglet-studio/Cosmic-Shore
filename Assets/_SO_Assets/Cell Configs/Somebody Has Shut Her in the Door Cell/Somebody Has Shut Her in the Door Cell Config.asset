@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Shut Her in the Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Shut Her in the Door
+  Description: The core is her, as she was on Tuesday. Nofret had heard a knock, and she went to see who it was, and there was nobody, there never is. And she pulled the door to. And then she thought that as she was up she might as well have a walk. She went down by the jars, and round by the boat, and up the long way, and back. She did think that it was a bit draughty. It was Kenamun who noticed, he has got the head of a jackal and he does the nights. He was following a bandage. It was going round the walls, and he went round after it, it had been round seven times, and at the one end of it there was the front door, shut, and at the other end there was Nofret. There was such a lot of her. Her mother had paid for the good stuff, it was four hundred yards. So he is winding it up. He has got a ball as big as a goat, and he is being a gentleman about it, he is looking at the ceiling. But it is all right. She has got a frock on. She had forgotten all about it, it has been under there for three thousand years, and it is yellow. It has got pockets. She has had a feel in one of them, and there is a date, and she was saving it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e4a1d20502f165ffbdf3293ac0e68bd9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2914894f70a9e197cd3dce005c6c07d2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 37cd44f18a9e2dc6fe7379004cbeadfa, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 32aa6a427f8cf3b36499a8140ec38cc4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 518a5bf717e3ac5e61db44b17eedc149, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 177491200
+    RestlessExitVolume: 177488000
+    FrenzyEnterVolume: 177546600
+    FrenzyExitVolume: 177537000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Only Meant Lunch Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Only Meant Lunch
+  Description: The core is the lamp. You open the shutters and you shut them, long and short, and it is a letter, and there is another ship over the other side of the harbour, and it says a letter back. It is all done by a glow worm. She is called Miss Tansy Oakes. She has very quick hands, and she cannot spell. She has told everybody. She told them when they took her on. And they said, it does not matter, it is only the weather. So she does the weather. She said that it was going to be fine with a little rein. And there is somebody on the other ship, he is called Neville, and she has never seen him, he is just a light. But he always says, say again. And he is ever so nice about it. And on the Tuesday it was five to twelve, and she had not had a thing since six, and she thought that she would ask him. She thought, I will just put, lunch. That is all. And she did it, very neat, and she shut the shutters and she went red all the way down. Well. She had put in an extra letter. It is only a small one. It said, launch. And forty men came down the side of that ship on ropes, and they got in the boat, and they rowed over as hard as they could go. It took them four minutes. And there was one at the back, with a lamp and his tea in a tin, looking up. He said, I did wonder. He said, is it cheese?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1e5fd82292a9a171e7b2a4aae539f27c, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 21a87464815a549243df59d9f4851a86, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a9c0e3c657d9745031ad45687b333ddd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 132185200
+    RestlessExitVolume: 132182000
+    FrenzyEnterVolume: 132239600
+    FrenzyExitVolume: 132230000

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -467,6 +468,7 @@ def build(w):
     seabed(w)
     lagoon(w)
     core(w)
+    air.fill(w, "crown", "flags", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="boat")
     land.first(w, "hat", "arm", "man", "ring", "throne", "sword", "flag", "prow", "gold", "oar", "post", "velvet", "deck", "hull", "oarsman", "awning", "boat", "dome", "campanile", "weed", "quay", "window", "roof", "house", "water", "land", "core", "core")
     room.open_starts(w)
 

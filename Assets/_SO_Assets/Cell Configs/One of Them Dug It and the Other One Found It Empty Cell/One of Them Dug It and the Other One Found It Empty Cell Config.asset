@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Dug It and the Other One Found It Empty Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Dug It and the Other One Found It Empty
+  Description: A puffin and a rabbit, one each side of a hole in a cliff top, and the core's the hole. She dug it. She dug it last spring, with her feet, it goes back four foot and there's a bit at the end for the bed. And then she'd gone to sea. She'd gone to sea for eight months, which is what you do. And she's come back, she's come nine hundred miles, she's walked up to her own front door. And there's a face in it. There's a rabbit in it, chewing. And there's others. There's a smell of rabbit. And she's a foot high, and she's gone straight up to it, and she's got it by the ear. It said it was empty. It said there was nobody's name on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f7a55a1f5007c10cc58213b739afdb65, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 69687ba8cbcc0e0814335292e2538175, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 18400
+    FrenzyExit: 17800
+    RestlessEnterVolume: 36369200
+    RestlessExitVolume: 36366000
+    FrenzyEnterVolume: 36418600
+    FrenzyExitVolume: 36409000

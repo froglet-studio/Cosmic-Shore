@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Smallest Thing in Town and It Has Its Spurs On Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Smallest Thing in Town and It Has Its Spurs On
+  Description: The doors went. And the piano stopped. And they all looked round, and there was nobody there. And they looked down. And it was a lark. And it had got the hat on, and it had got the spurs. And it said, I am looking for somebody. And a very big man with a scar put his cards down. And he said, who. And it said, it does not matter who, I have been out on my own since the Monday. And nobody moved. And it walked across the floor, and it took a good while. Ching, it went. Ching. And it got up on a stool, by way of another stool. And it said, what is there. And there was milk. And it drank it. And you could hear a fly. And it said that where it came from you sang. You went straight up, and you sang, and you did not stop until you could not see the ground. And it had not felt like it. And the big man said, since when. And it did not say. And it went out. And they all sat there. And then there was something very high up, and they went outside. And they stood in the street with their hats off, all of them, and it was only a dot. Fly in between two of the petals and round the back, and up along the spur to the very tip.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f512140f6edde5b84077336d205fd61b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9804d445bfea13b910b4cffdeee55554, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 19281200
+    RestlessExitVolume: 19278000
+    FrenzyEnterVolume: 19328600
+    FrenzyExitVolume: 19319000

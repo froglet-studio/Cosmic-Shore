@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Been Looking at Each Other Since Half Past Seven Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Been Looking at Each Other Since Half Past Seven
+  Description: There is a wall, and that is where you stand. She has got a yellow one on. Her mother did it. And she has had eleven glasses of squash, because if you have got a glass then you are doing something. And he is over there. He is by the coats. He has read the whole of the fire notice. And it is only a floor. It is about thirty steps, he has counted them, it is fifteen black ones and fifteen white. And he has done two. And he went back. And there was a waltz, and there was another waltz. And the man on the drum said, take your partners for the last. And she looked in her glass. And he thought about the fire notice. It says, do not stop to collect anything. It says walk, do not run. And he put down his plate. And he was looking at his feet the whole of the way, so as to get it right. And he looked up. And he had got to the middle. And she was in the middle. She had been counting as well. Fly out over the squares, from the one side to the other, and do not go back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8b5b724e988ea1146c7b903c551fd4ac, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 81019cd22b92d7e4fc1465a399c516e0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 30156200
+    RestlessExitVolume: 30153000
+    FrenzyEnterVolume: 30203600
+    FrenzyExitVolume: 30194000

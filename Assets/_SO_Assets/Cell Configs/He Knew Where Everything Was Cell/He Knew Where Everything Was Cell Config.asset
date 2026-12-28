@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Knew Where Everything Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Knew Where Everything Was
+  Description: The core is the big crown. It has come up beautifully. You would not have known that there was a rabbit on it. Mrs Pugh comes on a Tuesday and a Friday. The dragon had only wanted the floor done. He is Sigismund, he is nine hundred, he had gone out for a fly round while she got on, and he said, just do what you can. And she took one look at it. It was all in a heap. He had been sleeping on it. So she got it all off the floor, and she washed it, and she has put it up on the ledges, with the cups at the bottom, and then the crowns, and then the rings, and it all goes by size. She found eleven left gloves. She has thrown away the bones. And he has come in, and he has wiped his feet, and he is sat there with his mouth open. It has never been so clean. He could cry. He had it all just how he liked it. There was a cup that he got from a queen, and it was four down, and a bit to the left, under the thing with the elephants, and he used to put his foot out in the night and touch it. He does not know what to say to her. She has said, there, that is better, is it not. And he has said yes. And he has asked her very quietly where she would like him to sleep.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5bea973fba960809c071f41cb070049c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c603edf00d0909219c395aef98ade400, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 25300
+    FrenzyExit: 24700
+    RestlessEnterVolume: 186615200
+    RestlessExitVolume: 186612000
+    FrenzyEnterVolume: 186675600
+    FrenzyExitVolume: 186666000

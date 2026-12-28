@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Sing the One about the Cabbage Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Sing the One about the Cabbage
+  Description: The core is the eye that is still open. He is nine months old and he is as big as the town hall. He has had his bath. And when he does not go off, it is not a noise, it is weather, there was a tram went over. So there is a bell, and they all get up, and they put a coat on over the top and they go up the hill with a candle. They do him the one about the boat. Everybody knows the first verse, it is lovely, they do it in parts. And then it gets to the second one and it all goes a bit quiet. It is mostly humming. Nobody has ever known it. And one night it was Septimus, he is the baker, he was so tired, and he just sang out, all on his own, and it was about a cabbage. It did not even rhyme. And there was a laugh, up there in the dark, like somebody rolling barrels. So now he will not have the boat. It has got forty one verses. She buys a hat, the cabbage, she gets the train. They sing it with their eyes shut. The mother is always off by the third, sitting up, she has got her mouth open. And down it comes. It comes down, and it comes down. And nobody breathes. And right at the back, every single night, there is one man who has got to sneeze.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 524b1035ae979ec5ba0da23dffe2d37b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2ef47e4ac07be0a2ca2f3c7f12606b4a, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c663069327457c04c3470aceb697d941, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c9192184fb75373bca59d46feda8dc36, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 186891200
+    RestlessExitVolume: 186888000
+    FrenzyEnterVolume: 186943600
+    FrenzyExitVolume: 186934000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Two Plain, Two Purl, and No Neck Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Two Plain, Two Purl, and No Neck
+  Description: The core is Sir Roland, with it on. She does one every year. It comes in brown paper, and there is a card with a robin, and it says, wrap up. And he has not got anywhere to put it. He lost it in a battle. It was foggy, and there was a lot going on, and he has looked. He has never told her. He writes, and he says that he is keeping well, and that the scarf is lovely, and it is just what he wanted, and then he hangs it up with the others. There are three hundred and eighty-three. And this year she has written on the back, I should so like to see you in it. So he has had a go. If you wind it round, and you go on winding, and you use about nineteen of them, there comes a point where you can put a hat on the top. He looked in the pond. He thought that it was not half bad. He went on the Sunday, and he kept to the dark side of the room, and he nodded a lot. She gave him the good cup. She said, you look warm. And she let him get all the way to the pudding. And then she said, Roland, you left it here. She said, you put it down on the sideboard on your way out, you were in such a hurry, I ran after you as far as the gate. And there it was, in the best chair, by the fire. It has not been any trouble, she says, it likes the wireless. It had a woolly hat on. She has done it one every year.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66a340bb0d838f5e7532ebfdc906e2e2, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1edb5ebed32ca63f18a38bc7512cc464, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8b6c64bcef4aa0c8657cba0390c55b6c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13700
+    RestlessExit: 13500
+    FrenzyEnter: 24900
+    FrenzyExit: 24300
+    RestlessEnterVolume: 189477200
+    RestlessExitVolume: 189474000
+    FrenzyEnterVolume: 189533600
+    FrenzyExitVolume: 189524000

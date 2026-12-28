@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Can Hear the Band Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Can Hear the Band
+  Description: The core is a button. It is off a good coat. They have hung it up, because of how it catches the light. It is a big front room, and they have pushed back the chairs, and somebody took the one end of the carpet and somebody took the other, and they rolled it up and they stood it in the corner for the dancing. And in the middle of it there is everything that has ever been swept under it. There is a peanut and a hair grip, there is a bus ticket, there is a match. They have been under there since the old king. And they have never stood up before. They have always just been flat. It is very round in here, and it is warm, and there is a band. So the peanut went over to the hair grip. He had been next to her since the Christmas of the big snow, and he had never known what to say. He said, would you like to. She said, I am a bit bent. He said, who is not. And they went round, and then everybody was going round. And the band has stopped. Somebody out there is looking for their shoes. It all goes down again now, it is flat until the next one, and that might be years. And she said, quick, get hold of somebody. So they have all got hold of somebody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 378231ee9624ba60e9ff6be508e120c0, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1906af3ae309a5a4f3b1446ff7a3f93e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: edd3b6537b2a5492eddc9d912c5d94a5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 24200
+    FrenzyExit: 23600
+    RestlessEnterVolume: 191548200
+    RestlessExitVolume: 191545000
+    FrenzyEnterVolume: 191603600
+    FrenzyExitVolume: 191594000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was His Turn to Bring the Biscuits Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was His Turn to Bring the Biscuits
+  Description: The core is Sergeant Mould. He has been in disguise for nine years. He came in with a mask on and he said a rude word, and they shook his hand. There are forty of them. And he has got the whole lot down in his notebook. They meet on a Tuesday, about the big one, it is the bank in the High Street. And somebody always says, ought we to find out what time it opens. And somebody else says, I do not think that you can park there. They have got as far as the zebra crossing. And last week it was his turn to bring the biscuits, and he put his sack down, and his helmet came out of it. It went all the way across the floor, on its rim. And it stopped. And it was very quiet. And then somebody else's helmet came out, and it went and stood next to it. There are four from Hull. There is an inspector. They had all been thinking how good the others were. And they have had a talk, and nobody is going to say anything, because it is nice to have somewhere to go on a Tuesday. There was only ever the one real one. That was old Fingers, it was his cave. Nine years he sat there, and they would not let him so much as go home with a pencil. It got him down. And he saw a card in a window, and it said, experience an advantage. He started on Monday. They have given him a helmet, and a whistle. And they have got a job for him, he is to go in disguise. It is a cave, they said. They said, take biscuits.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a29d0be266ddaaf24361f78b45253fd7, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4b3865f9ac9ea8726be5c9e5d5fbdcf5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d0af75af895577dffaf1f7cb206c95fc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12400
+    RestlessExit: 12200
+    FrenzyEnter: 26000
+    FrenzyExit: 25400
+    RestlessEnterVolume: 198707200
+    RestlessExitVolume: 198704000
+    FrenzyEnterVolume: 198758600
+    FrenzyExitVolume: 198749000

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -446,6 +447,7 @@ def build(w):
     shop(w)
     rest(w)
     core(w)
+    air.fill(w, "hat", "trail", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="feather")
     land.first(w, "feather", "eye", "mouth", "crown", "brim", "wind", "lady", "folk", "ladder", "box", "shelf", "sign", "entrance", "wall", "window", "door", "house", "roof", "tree", "floor", "road", "land", "core", "core")
     room.open_starts(w)
 

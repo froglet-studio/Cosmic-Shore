@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Asked Them What They Thought of It for Forty Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Asked Them What They Thought of It for Forty Years
+  Description: He was a very old man and he was the most famous one there was. And everybody wanted to know what the last book was going to be about. And it was about worms. And he had them in pots, and they were in the drawing room, and he sat up with them at night. And he wanted to know what they could hear. And he shouted at them. And they did not do anything. And he got his son to play the bassoon at them, very loud and as low as it goes. And they did not do anything. And his grandson blew a whistle. And his wife played the piano, and they did not look up. And then he put the pot on the piano. And she played one note. And they all shot down their holes. And he breathed on them. And he gave them cabbage, and he gave them carrots, and they liked carrots best. And he cut up lots of little bits of paper, and they were triangles, and they pulled them down the hole by the sharp end. And he thought, that is clever. And he had a big flat stone in the garden, and he measured it every year. And it was going down. And it was them, and they had buried half of the Romans. And it sold faster than the one about the monkeys.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3149d040c9a82cf77d7e4fe51249c0b7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 3a3eda96430e3c4cdb88fd478a5fad87, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3d700d23be559e442e321d0b5d92bae4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6de368d5e6c2610329fc548eeb368b4f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 31873200
+    RestlessExitVolume: 31870000
+    FrenzyEnterVolume: 31919600
+    FrenzyExitVolume: 31910000

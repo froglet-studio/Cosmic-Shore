@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Got It Down to Nine Minutes Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Got It Down to Nine Minutes
+  Description: The core is the buoy, and when it goes ding you have got nine minutes. It comes in twice a day, and it comes right up to the second floor. They have always lived here. So there is a whistle, and up it all goes. There are the beds, and the hens, and there is grandfather, in his chair, with the soup, and he does not stop. It takes eleven of them for the piano. And they put it all out again, just the same, with the clock on the shelf, and at ten to ten they take it back down. It used to be half an hour. They are very proud of it. And on Tuesday there was the ding, and up they went, and they stood there. And it did not come. They leaned over the rail and had a look. It was four o'clock. And nobody had ever been down there at four o'clock. And the sun came in. It came right in at the door, and across the floor, and it went up the wall, and it was all gold, and there was a picture on that wall that they had never been able to make out, and it was a boat. Nobody said a word. The hens went and lay down in it. And it came at ten past five, ever so quietly. It had got held up at Norway. They told it not to worry. They have put a note in a bottle, it is very polite. It only says that if it was ever held up again then they would not mind at all. It has been late every Tuesday since.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 949531a8011c8e03938c06edf36fb76a, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dfb47e1b0a5db9572d149eb2a91b8319, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8c83a78e8770d009f0f4f7e448e42344, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 112600200
+    RestlessExitVolume: 112597000
+    FrenzyEnterVolume: 112659600
+    FrenzyExitVolume: 112650000

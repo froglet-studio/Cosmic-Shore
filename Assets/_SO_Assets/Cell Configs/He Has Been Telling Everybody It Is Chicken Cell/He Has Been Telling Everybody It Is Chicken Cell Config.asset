@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Telling Everybody It Is Chicken Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Telling Everybody It Is Chicken
+  Description: The core is a mushroom. He is a button one. He has been in there since eleven, in a sauce. There were two hundred of them and they are not all the same, there are the chicken ones and there are the others, and it was the waitress's first day, and somebody had asked her. She went pink. She said, chicken. So he has been chicken, ever since. He has done his best. He has sat up. He has not said a word to anybody about where he is from. And there is an ant going round it with a tray of his own, he is called Mr. Tibbet, and it goes up in there like the inside of a cliff, there are a hundred and forty layers, and he has said to him, twice, well, you do not look like chicken. And there was a man on table nine. He had a good suit on. He had clapped at the right places. He had danced with somebody's aunt. And he had known since the soup that he was at the wrong wedding. His one was at the other hotel. It had gone a bit late to say so. Everybody had been so nice. He looked at the tray, and he had a look inside, and he said it ever so quietly. He said, you are a mushroom. And it was such a weight off. He did not eat him. He put him in his top pocket, where the flower goes. They got the ten to six, the two of them, they sat at the front.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: afdc4faae220c5ac5037b656cbabd667, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ab60486f468b3578307aef74b0e3f51c, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 48d21a676f77cdc17db79b55fea076ad, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 93899f48a12a034fd3ec80522e131a91, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 245792200
+    RestlessExitVolume: 245789000
+    FrenzyEnterVolume: 245846600
+    FrenzyExitVolume: 245837000

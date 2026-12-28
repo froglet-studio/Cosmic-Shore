@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Packed a Sun Hat Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Packed a Sun Hat
+  Description: The core is the soup. It is tomato. It went in at six o'clock this morning, in a kitchen, and it was a lovely morning. And then the lid went round. It can not see out. It has got nice silver walls, and it is ever so warm, it has not changed at all, so it thinks that it must be one of those summers. It has got its hat on. It has got the dark glasses. It keeps saying to the peas that they could not have picked a better day for it. And it is swinging along, there is a bit of a breeze by the sound of it. It is a big breeze. It is forty below. There are two men on a ledge the size of a tray, and they have lost the map, and one of them has got an icicle on his nose, and they have not spoken since the bridge. And they have stopped. They can feel it stop. The soup said, here we are, then. The peas have all got their bags. And the lid is going round, it goes round and round, and there is a crack of white coming in, all the way round the top. And the soup said, look at that. Not a cloud.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 28176cc80035e1327351ff2dbc93717f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 322d9b4282410b152625d08e91bda9ff, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 198829200
+    RestlessExitVolume: 198826000
+    FrenzyEnterVolume: 198890600
+    FrenzyExitVolume: 198881000

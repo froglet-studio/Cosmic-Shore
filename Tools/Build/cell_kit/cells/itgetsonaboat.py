@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -460,6 +461,7 @@ def build(w):
     ship(w)
     shore(w)
     core(w)
+    air.fill(w, "case", "train", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="boat")
     land.first(w, "lantern", "hat", "arm", "man", "bunk", "wheel", "engine", "coach", "smoke", "fish", "rail", "visor", "funnel", "side", "deck", "house_", "crane", "quay", "boat", "window", "house", "roof", "sea", "land", "core", "core")
     room.open_starts(w)
 
