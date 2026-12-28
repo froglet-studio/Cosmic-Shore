@@ -269,7 +269,7 @@ SHOTS = {
     "pot": eye([920, -420, -840], [100, -520, -260], 90),
     "face": eye([-560, 760, -960], [0, 380, 0], 92),
 }
-PARTS = {"nucleus": "Atom", "membrane": "Bottles", "cytoplasm": ("Spark", "even"), "sky": "Bringingalamp"}
+PARTS = {"nucleus": "Atom", "membrane": "Lasttoleave", "cytoplasm": ("Spark", "even"), "sky": "Bringingalamp"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

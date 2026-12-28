@@ -17,7 +17,7 @@ SEED = 1356
 NAME = "It Went for the Submarine"
 DESCRIPTION = "There were three people in it, in a steel ball about as big as a cupboard, looking at the bottom of the sea out of a round window. They had only just got there. They saw it come out of the dark, quite fast, and it didn't turn. It hit them just beside the window. It'd put its whole sword into a crack between two plates, up to the face, and it couldn't get it out again, and the alarm was going, and so they went up, all of them together, which takes a good while. Nobody knew what it had thought they were. It was a very big fish. I'd like to tell you that they let it go. They had it for supper."
 SUBJECT = "A swordfish that attacked the research submersible Alvin in 1967 and got its bill wedged in the hull."
-PARTS = {"nucleus": "Pearldive", "membrane": "Swords", "cytoplasm": ("Wreck", "even"), "sky": "Silentrunning"}
+PARTS = {"nucleus": "Pearldive", "membrane": "Nextplease", "cytoplasm": ("Wreck", "even"), "sky": "Silentrunning"}
 ORIGIN = {
     "maker": "living swordfish, a long way down",
     "today": "a creature that charges at a light without asking what it is",

@@ -910,6 +910,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Slowtown | a snail with a town on its shell | still | spirals, shells, streets, gardens |
 | Hundredstrokes | a mermaid doing her hair while the ships wait | still | the sea, rocks, hair, scales |
 | Exactchange | a machine that sells animals, and the queue | still | stations, shelves, boxes, anything in rows |
+| Lasttoleave | a table lamp and every moth in the parish | still | moths, lamps, wings, late nights |
+| Doorwasopen | a birdcage with the door open, and the parrot who stayed | still | birds, cages, gardens, wire |
+| Nothingtowear | a lady with snakes for hair, and those who looked | still | snakes, statues, temples, tendrils |
+| Lidwasloose | a jack out of its box | still | springs, toys, coils, surprises |
+| Shallibemother | a teapot pouring into a cup with boats on it | still | kitchens, water, falls, pictures of tea |
+| Wrongwayround | a bat asleep, wrapped up in itself | still | bats, attics, hanging things, the night |
+| Nextplease | a sword in a stone, and the queue for it | still | swords, stones, blades, crowns |
+| Airyinhere | a suit of armour with a family living in it | still | shells, armour, houses, husks |
+| Onlysomuch | an hourglass with a beach in the top and a town in the bottom | still | sand, clocks, deserts, falling things |
+| Upforthewedding | a wig with a ship in it | still | curls, ships, roses, grand rooms |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

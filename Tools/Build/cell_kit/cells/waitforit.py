@@ -143,7 +143,7 @@ SHOTS = {
     "between": eye([60, 900, -560], [0, 0, 60], 104),
     "side": eye([1040, 260, -380], [0, 0, 0], 106),
 }
-PARTS = {"nucleus": "Cloudynine", "membrane": "Hourglasses", "cytoplasm": ("Horology", "layers"), "sky": "Sentries"}
+PARTS = {"nucleus": "Cloudynine", "membrane": "Lidwasloose", "cytoplasm": ("Horology", "layers"), "sky": "Sentries"}
 FLORA = [
     {"species": "PricklyPear", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Mistletoe", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

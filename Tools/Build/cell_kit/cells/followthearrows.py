@@ -333,7 +333,7 @@ SHOTS = {
     "lamp": look(at(LEAD + 1.70, 0.40, 800), at(LEAD + 1.75, 0.12, 690), 104, at(LEAD + 1.7, 0.2)),
     "far": look(at(LEAD + 2.7, -0.70, 1150), at(LEAD + 2.5, 0.0, 480), 104, at(LEAD + 2.6)),
 }
-PARTS = {"nucleus": "Signposts", "membrane": "Constellation", "cytoplasm": ("Volley", "streams"), "sky": "Couldifitried"}
+PARTS = {"nucleus": "Signposts", "membrane": "Lasttoleave", "cytoplasm": ("Volley", "streams"), "sky": "Couldifitried"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
