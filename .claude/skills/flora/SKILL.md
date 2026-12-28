@@ -1424,6 +1424,9 @@ Each of these was wrong in the first picture and right after the change named.
 * In a chart with arrows, check the arrow against what moved: both judges saw that the sliding fault went the other way.
 * A braided river with even crossings is DNA. Give it three strands, islands of different size and no rhythm.
 * An odd shape from above (a crescent, a star, a horseshoe) needs its wind beside it, or it is a moon, a starfish and a magnet.
+* Two wings filled side by side with a small head between them are a pair of eyes. Build a soaring bird from rows of long feathers and give it a real head and neck.
+* When the crystal falls inside a body, move the whole drawing sideways or up; do not leave a hole in the animal.
+* A thin thing by itself under a face (whiskers) is a hand or a twig: leave it off.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

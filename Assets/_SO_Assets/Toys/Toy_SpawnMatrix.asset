@@ -33853,6 +33853,90 @@ MonoBehaviour:
     - shelf: FourWaysToPileSandFlora
       config: FourWaysToPileSand Flora Time
       id: 9baeeecdd0b110b282a562cf9940d3e7
+  - Name: CarriesLunchForEveryone
+    configs:
+    - shelf: CarriesLunchForEveryoneFlora
+      config: CarriesLunchForEveryone Flora Charge
+      id: cede7004a2e6595b223df012c9133f5d
+    - shelf: CarriesLunchForEveryoneFlora
+      config: CarriesLunchForEveryone Flora Mass
+      id: 6dc7dfb557389b282ebd41945da65cef
+    - shelf: CarriesLunchForEveryoneFlora
+      config: CarriesLunchForEveryone Flora Space
+      id: 149a2d5d9d867ad6d05f24decb5507ce
+    - shelf: CarriesLunchForEveryoneFlora
+      config: CarriesLunchForEveryone Flora Time
+      id: b29546be02371b931cf3e0b6d01c0bc9
+  - Name: NobodyFliesTheSame
+    configs:
+    - shelf: NobodyFliesTheSameFlora
+      config: NobodyFliesTheSame Flora Charge
+      id: af62f87f3fafbc6be7328572c0d523fa
+    - shelf: NobodyFliesTheSameFlora
+      config: NobodyFliesTheSame Flora Mass
+      id: 09c63d3125dd8b83aae296cbbea6b04f
+    - shelf: NobodyFliesTheSameFlora
+      config: NobodyFliesTheSame Flora Space
+      id: 930994f6e00ad2605423ca773cf655c1
+    - shelf: NobodyFliesTheSameFlora
+      config: NobodyFliesTheSame Flora Time
+      id: 7b9f9d672150c8f299fde6295d9bcc49
+  - Name: NobodyFlaps
+    configs:
+    - shelf: NobodyFlapsFlora
+      config: NobodyFlaps Flora Charge
+      id: bb336564a74302f018d65782417d1362
+    - shelf: NobodyFlapsFlora
+      config: NobodyFlaps Flora Mass
+      id: ab70378d084ac5cc7db0776353cbccd1
+    - shelf: NobodyFlapsFlora
+      config: NobodyFlaps Flora Space
+      id: 8e34f553cabf57319256397e505bac24
+    - shelf: NobodyFlapsFlora
+      config: NobodyFlaps Flora Time
+      id: afabcea3751e176cb95a3d2f7f2e990f
+  - Name: TheHillSitsDown
+    configs:
+    - shelf: TheHillSitsDownFlora
+      config: TheHillSitsDown Flora Charge
+      id: 110179b25def7d08737430d35262af2b
+    - shelf: TheHillSitsDownFlora
+      config: TheHillSitsDown Flora Mass
+      id: ff02449668d1a9c482d71bc59b484b3e
+    - shelf: TheHillSitsDownFlora
+      config: TheHillSitsDown Flora Space
+      id: a1c25cba215dd4aebba4ce1bb28f0595
+    - shelf: TheHillSitsDownFlora
+      config: TheHillSitsDown Flora Time
+      id: 73de046f300e457ae97981ce98a7c284
+  - Name: NotAnElephantNotAShrew
+    configs:
+    - shelf: NotAnElephantNotAShrewFlora
+      config: NotAnElephantNotAShrew Flora Charge
+      id: 8ee975ce8beb6e64df7cf4bad089a95d
+    - shelf: NotAnElephantNotAShrewFlora
+      config: NotAnElephantNotAShrew Flora Mass
+      id: ca179b233722785f7d8cca2adc006122
+    - shelf: NotAnElephantNotAShrewFlora
+      config: NotAnElephantNotAShrew Flora Space
+      id: dd9a56b8230edaf692b03f7e1f9335e0
+    - shelf: NotAnElephantNotAShrewFlora
+      config: NotAnElephantNotAShrew Flora Time
+      id: a2743cebdfd469789df6163d51245215
+  - Name: ThreeSunsToday
+    configs:
+    - shelf: ThreeSunsTodayFlora
+      config: ThreeSunsToday Flora Charge
+      id: 8e6a4017b32a2dd3b66072ba34016ba1
+    - shelf: ThreeSunsTodayFlora
+      config: ThreeSunsToday Flora Mass
+      id: 7ec533b927f05a29d29945c41d599516
+    - shelf: ThreeSunsTodayFlora
+      config: ThreeSunsToday Flora Space
+      id: 11c02b9053dc35e21ff4c7a5686cbf8d
+    - shelf: ThreeSunsTodayFlora
+      config: ThreeSunsToday Flora Time
+      id: a478ed0932f1b23546f5670e76ca2d23
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -38748,6 +38832,18 @@ MonoBehaviour:
     Description: "None of them asked for directions. Each element is its own plant."
   - Species: FourWaysToPileSand
     Description: "The wind has not finished. Each element is its own plant."
+  - Species: CarriesLunchForEveryone
+    Description: "Ask politely and it will spit some up. Each element is its own plant."
+  - Species: NobodyFliesTheSame
+    Description: "The falcon does not call it falling. Each element is its own plant."
+  - Species: NobodyFlaps
+    Description: "Falling, with opinions. Each element is its own plant."
+  - Species: TheHillSitsDown
+    Description: "It had been standing all day. Each element is its own plant."
+  - Species: NotAnElephantNotAShrew
+    Description: "It is neither, and has stopped explaining. Each element is its own plant."
+  - Species: ThreeSunsToday
+    Description: "Only one of them is warm, and not very. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
