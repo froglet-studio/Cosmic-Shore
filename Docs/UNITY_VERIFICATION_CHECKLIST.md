@@ -5293,6 +5293,19 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Says Here That There Is a Bear in the Park, It Is Warm and It Is Dry and It Has Lights On, They Have Asked If Somebody Could Wet It, It Would Like Them Dry before It Goes Back In, There Is Somebody Else Who Wants to Get in There, It Will Not Say but There Is Grass on the Paper, It Said to Put It on the Bill (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Says Here That There Is a Bear in the Park**: does it read as a bear, and do you see that it's holding a newspaper?
+2. **It Is Warm and It Is Dry and It Has Lights On**: does it read as a rhinoceros lying down, and do you see the tunnel round it?
+3. **They Have Asked If Somebody Could Wet It**: do they read as penguins, and do you see the slide going round?
+4. **It Would Like Them Dry before It Goes Back In**: does it read as a pig, and do you see its trotters on the cushions?
+5. **There Is Somebody Else Who Wants to Get in There**: does it read as a giraffe, and do you see the water coming down?
+6. **It Will Not Say but There Is Grass on the Paper**: does it read as a sheep, and do you see the pencil and the paper?
+7. **It Said to Put It on the Bill**: does it read as a fox, and do you see the loaf?
+8. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 They Have Tried the Whistle and It Rather Liked It, It Has Done the Tail and It Needs a Sit Down, It Has Said Hello Twice and It Only Nods, It Was Best in Show Until About Half Past Nine, The Cello Has Gone Home on the Bus by Itself, There Is No Water in the Hall and That Is Why, She Is Only Going to Lean on It, It Can Read the Menu from There, It Has Had a Hundred Litres and It Is Still Thinking (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

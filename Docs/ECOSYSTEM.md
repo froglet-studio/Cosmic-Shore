@@ -19574,6 +19574,18 @@ And nine more, from a bull on a railway line to a camel at a petrol station:
 
 They ask for a line across a farm, a picnic blanket, a nursery, a tent at a vegetable show, a room with a case left open on the floor, a front hall, a zoo, a restaurant with a tank in it, and a petrol station on the edge of a desert.
 
+And seven more, from a bear with a newspaper to a fox with a loaf:
+
+- **It Says Here That There Is a Bear in the Park**: a bear on a park bench reading the paper, and the core's the picture on the front.
+- **It Is Warm and It Is Dry and It Has Lights On**: a rhinoceros asleep across a road tunnel, and the core's the light at the end of it.
+- **They Have Asked If Somebody Could Wet It**: penguins on the big slide in a playground, going round the core, and a queue up the ladder.
+- **It Would Like Them Dry before It Goes Back In**: a pig having its trotters painted in a beauty parlour, and the core's the lamp that dries them.
+- **There Is Somebody Else Who Wants to Get in There**: a giraffe in somebody's shower, bent round under the ceiling, and the core's the soap.
+- **It Will Not Say but There Is Grass on the Paper**: a sheep in the polling booth with the little pencil, and the core's the light in there.
+- **It Said to Put It on the Bill**: a fox going over the core with a long loaf in its mouth, and the baker coming out after it.
+
+They ask for a park with bins in it, a road under a hill, a playground at the bottom of a hill, a beauty parlour, a house with one bathroom, a school hall on a Thursday, and a square with a baker's on the corner.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
