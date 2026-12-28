@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 HeBuiltItHimself, GrowsItWhenNeeded, EvenIfItIsnt, WrongPairOfEyes, SaysItWithSteps, AllFrontNoShout (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HeBuiltItHimself**: do the fish read as sticklebacks, with three spines each, over a nest?
+2. **GrowsItWhenNeeded**: does the right-hand water flea read as the same animal in a helmet?
+3. **EvenIfItIsnt**: is the egg under the goose's bill seen apart from her head?
+4. **WrongPairOfEyes**: do the hind wings look back like two eyes, and does the bird read as leaving?
+5. **SaysItWithSteps**: does the track read as a dance, with a zigzag up the middle?
+6. **AllFrontNoShout**: is the small head on top found, or do the two air sacs read as eyes?
+
 ## 🔴 ThrowsTheWholeNet, GoesWhereBlown, PullsTheTail, DrillsANursery, RoomForEveryone, KnocksForSupper (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

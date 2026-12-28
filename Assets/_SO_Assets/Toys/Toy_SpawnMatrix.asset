@@ -30997,6 +30997,90 @@ MonoBehaviour:
     - shelf: PullsTheTailFlora
       config: PullsTheTail Flora Time
       id: 4760bf9848d2dedd3543ab6a41821e7f
+  - Name: EvenIfItIsnt
+    configs:
+    - shelf: EvenIfItIsntFlora
+      config: EvenIfItIsnt Flora Charge
+      id: f833b2dc91dc457b8e0ee6f09116c3e3
+    - shelf: EvenIfItIsntFlora
+      config: EvenIfItIsnt Flora Mass
+      id: cfd26a0f3810fc88c236fb329974eb8c
+    - shelf: EvenIfItIsntFlora
+      config: EvenIfItIsnt Flora Space
+      id: a4acad0e7c6936b5d074a829deeb9a58
+    - shelf: EvenIfItIsntFlora
+      config: EvenIfItIsnt Flora Time
+      id: 7f97cca7bbc8ba02bbf5dc315faf73d8
+  - Name: GrowsItWhenNeeded
+    configs:
+    - shelf: GrowsItWhenNeededFlora
+      config: GrowsItWhenNeeded Flora Charge
+      id: cd2d13befafb6e2bf9fe1ec4cbe2535e
+    - shelf: GrowsItWhenNeededFlora
+      config: GrowsItWhenNeeded Flora Mass
+      id: 5c45e11c6f7ac0d00c448159c888051e
+    - shelf: GrowsItWhenNeededFlora
+      config: GrowsItWhenNeeded Flora Space
+      id: be2ae270c6aba7fb1c94a9eeddf23689
+    - shelf: GrowsItWhenNeededFlora
+      config: GrowsItWhenNeeded Flora Time
+      id: da9f9faa863bfefe6f0ae4e4464069b0
+  - Name: WrongPairOfEyes
+    configs:
+    - shelf: WrongPairOfEyesFlora
+      config: WrongPairOfEyes Flora Charge
+      id: ddf2804b945c4fb94a67fe2211d7e4ed
+    - shelf: WrongPairOfEyesFlora
+      config: WrongPairOfEyes Flora Mass
+      id: e3f2cd5f00b1828ea65fc81f41e70885
+    - shelf: WrongPairOfEyesFlora
+      config: WrongPairOfEyes Flora Space
+      id: dbd4ec4ff7c8d82c8fc187a70accb859
+    - shelf: WrongPairOfEyesFlora
+      config: WrongPairOfEyes Flora Time
+      id: fe8f74d1bdcb8609a7991b2f4edbd261
+  - Name: AllFrontNoShout
+    configs:
+    - shelf: AllFrontNoShoutFlora
+      config: AllFrontNoShout Flora Charge
+      id: b0bf1b68d8e718fda0e89d7ed0788884
+    - shelf: AllFrontNoShoutFlora
+      config: AllFrontNoShout Flora Mass
+      id: 9a8c8db18f2a304a2c393beb31d760c2
+    - shelf: AllFrontNoShoutFlora
+      config: AllFrontNoShout Flora Space
+      id: 2eccbf60936c4d3a1a1fe1b441592b96
+    - shelf: AllFrontNoShoutFlora
+      config: AllFrontNoShout Flora Time
+      id: 78c1996aa6951eaec522a6e87e40c643
+  - Name: HeBuiltItHimself
+    configs:
+    - shelf: HeBuiltItHimselfFlora
+      config: HeBuiltItHimself Flora Charge
+      id: 3fc61627909dcdee9c887aff5486b3f7
+    - shelf: HeBuiltItHimselfFlora
+      config: HeBuiltItHimself Flora Mass
+      id: 081420e989f584b7fb6d2247c9de57c2
+    - shelf: HeBuiltItHimselfFlora
+      config: HeBuiltItHimself Flora Space
+      id: 4217a8fba48b37c4723b247017ae1705
+    - shelf: HeBuiltItHimselfFlora
+      config: HeBuiltItHimself Flora Time
+      id: cd5afb276e0b6e7a37cb35bb243ccbe4
+  - Name: SaysItWithSteps
+    configs:
+    - shelf: SaysItWithStepsFlora
+      config: SaysItWithSteps Flora Charge
+      id: e8c1dadba14276ce8d7c323f37cf0f06
+    - shelf: SaysItWithStepsFlora
+      config: SaysItWithSteps Flora Mass
+      id: 16106ae44a0ac5014e21cb21ef9a1224
+    - shelf: SaysItWithStepsFlora
+      config: SaysItWithSteps Flora Space
+      id: a6797861c9f015a93f1b7a9c6d973a5d
+    - shelf: SaysItWithStepsFlora
+      config: SaysItWithSteps Flora Time
+      id: 8627f22a12976d161e106670e1633dcb
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -35484,6 +35568,18 @@ MonoBehaviour:
     Description: "Press here. Each element is its own plant."
   - Species: PullsTheTail
     Description: "When he turns round, somebody else has the bone. Each element is its own plant."
+  - Species: EvenIfItIsnt
+    Description: "She will finish the movement even if you take the egg away. Each element is its own plant."
+  - Species: GrowsItWhenNeeded
+    Description: "It smells trouble and grows a hat. Each element is its own plant."
+  - Species: WrongPairOfEyes
+    Description: "Neither of them can see a thing. Each element is its own plant."
+  - Species: AllFrontNoShout
+    Description: "He has been at it since four. She is looking at the grass. Each element is its own plant."
+  - Species: HeBuiltItHimself
+    Description: "She stays a minute. He stays a month. Each element is its own plant."
+  - Species: SaysItWithSteps
+    Description: "That way, about a mile, and it is good. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
