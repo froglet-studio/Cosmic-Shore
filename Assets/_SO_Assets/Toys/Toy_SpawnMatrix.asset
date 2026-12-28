@@ -34273,6 +34273,90 @@ MonoBehaviour:
     - shelf: TeethThatGotAwayFlora
       config: TeethThatGotAway Flora Time
       id: b53f6605ada0d2e6a342ea538edfdb7e
+  - Name: SidewaysClub
+    configs:
+    - shelf: SidewaysClubFlora
+      config: SidewaysClub Flora Charge
+      id: 10ddc5bdf0f8c24929aa451c94dfb092
+    - shelf: SidewaysClubFlora
+      config: SidewaysClub Flora Mass
+      id: ce47c49f9886b38a4a5cf4ee693b152d
+    - shelf: SidewaysClubFlora
+      config: SidewaysClub Flora Space
+      id: 1d9234b9d91ec6e0242036f8e79594e2
+    - shelf: SidewaysClubFlora
+      config: SidewaysClub Flora Time
+      id: 9bcd3f8454f6884c58b1bbdf0088cac9
+  - Name: MostlyWater
+    configs:
+    - shelf: MostlyWaterFlora
+      config: MostlyWater Flora Charge
+      id: c73d741dfbcf7b4fd88a0f10a7b6e001
+    - shelf: MostlyWaterFlora
+      config: MostlyWater Flora Mass
+      id: 36f18bb964a301294e0bf2f2ecbe3eb2
+    - shelf: MostlyWaterFlora
+      config: MostlyWater Flora Space
+      id: bd7e32a0437113df393d41a925cf3267
+    - shelf: MostlyWaterFlora
+      config: MostlyWater Flora Time
+      id: 115a4cced826ff6edbc7de8ad5d0f804
+  - Name: LongStoryBehind
+    configs:
+    - shelf: LongStoryBehindFlora
+      config: LongStoryBehind Flora Charge
+      id: a24441f467096bc5907e672f349e30a4
+    - shelf: LongStoryBehindFlora
+      config: LongStoryBehind Flora Mass
+      id: a98de7bf0e7a85626a497734b3e0590d
+    - shelf: LongStoryBehindFlora
+      config: LongStoryBehind Flora Space
+      id: 465d82bf0bd126046a7bdbdf4335f89a
+    - shelf: LongStoryBehindFlora
+      config: LongStoryBehind Flora Time
+      id: 0ed89922596c3e89f7d28f24abf95579
+  - Name: SomethingToSneezeAt
+    configs:
+    - shelf: SomethingToSneezeAtFlora
+      config: SomethingToSneezeAt Flora Charge
+      id: b91f6b52e52bef6d7ab27715ef30de6c
+    - shelf: SomethingToSneezeAtFlora
+      config: SomethingToSneezeAt Flora Mass
+      id: 75d53cf2e39899ba6060aa9ff3f4515d
+    - shelf: SomethingToSneezeAtFlora
+      config: SomethingToSneezeAt Flora Space
+      id: 7757671dd0c8bef2ba23cd7204b232fc
+    - shelf: SomethingToSneezeAtFlora
+      config: SomethingToSneezeAt Flora Time
+      id: 07fe663214a3bd36578d81ec4da15da2
+  - Name: DownhillFromHere
+    configs:
+    - shelf: DownhillFromHereFlora
+      config: DownhillFromHere Flora Charge
+      id: ecc08a19d65904b97edf17a5e88a2009
+    - shelf: DownhillFromHereFlora
+      config: DownhillFromHere Flora Mass
+      id: bf7703eba233296a792ca64c1fb53dcd
+    - shelf: DownhillFromHereFlora
+      config: DownhillFromHere Flora Space
+      id: ac9bc528c824734c8394034970db14fb
+    - shelf: DownhillFromHereFlora
+      config: DownhillFromHere Flora Time
+      id: 44b32c1276db5fd06c717f3f1006d5a4
+  - Name: NobodySweeping
+    configs:
+    - shelf: NobodySweepingFlora
+      config: NobodySweeping Flora Charge
+      id: bb8f216bd86a481ca6dbe3f1e0782a18
+    - shelf: NobodySweepingFlora
+      config: NobodySweeping Flora Mass
+      id: 37102b39b2ee6de0f8577c34e20185df
+    - shelf: NobodySweepingFlora
+      config: NobodySweeping Flora Space
+      id: 33386f294d5615cdfb0c651d28b26286
+    - shelf: NobodySweepingFlora
+      config: NobodySweeping Flora Time
+      id: 48f863d6590330a878a853d200d873f5
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -39228,6 +39312,18 @@ MonoBehaviour:
     Description: "Somebody in every one. Each element is its own plant."
   - Species: TeethThatGotAway
     Description: "Brushing takes all morning. Each element is its own plant."
+  - Species: SidewaysClub
+    Description: "One of them is no crab at all, and nobody has liked to say. Each element is its own plant."
+  - Species: MostlyWater
+    Description: "Nothing in there at all, and it stings. Each element is its own plant."
+  - Species: LongStoryBehind
+    Description: "Doors are a trouble. Each element is its own plant."
+  - Species: SomethingToSneezeAt
+    Description: "Each is addressed to one flower. Your nose opened it by mistake. Each element is its own plant."
+  - Species: DownhillFromHere
+    Description: "None of them has brakes. Each element is its own plant."
+  - Species: NobodySweeping
+    Description: "Some of it is dust, and all of it is late. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

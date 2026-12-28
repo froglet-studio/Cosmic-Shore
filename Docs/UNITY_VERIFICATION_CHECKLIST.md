@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 SidewaysClub, MostlyWater, DownhillFromHere, SomethingToSneezeAt, LongStoryBehind, NobodySweeping (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SidewaysClub**: does the coconut crab read as a crab, or an insect with big eyes?
+2. **MostlyWater**: is the upside-down jelly understood?
+3. **DownhillFromHere**: does the tumbleweed read as twigs, or a wheel?
+4. **SomethingToSneezeAt**: pollen, or a virus?
+5. **LongStoryBehind**: are the quetzal's streamers a tail, or legs?
+6. **NobodySweeping**: shooting stars, or tools?
+
 ## 🔴 PreferToWalk, GlassHouses, TeethThatGotAway, HowManyRooms, HoldsItselfUp, DoNotHug (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

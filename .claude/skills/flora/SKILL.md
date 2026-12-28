@@ -1440,6 +1440,10 @@ Each of these was wrong in the first picture and right after the change named.
 * Four fruits cut across are named by how many rooms they have; round the apple off, or it is an okra.
 * A tusk that curls out to the side and back is an arm on a hip: keep it close to the face and stop it early.
 * Four things of one kind name each other: a spiky ball alone is a virus, beside a thistle and a lionfish it is a sea urchin.
+* A snail from in front, two stalks before a round shell, is an electric machine with a wheel; a scallop open a crack is a dividing cell. Faces from in front only work for animals people know from in front.
+* A rolled-up animal needs one thing sticking out to say who it is: two feelers made the ball a pill bug.
+* A thin tail streamer that hangs from a bird on a branch is a leg. Give the set a peacock or a pheasant and the eye goes to the tails.
+* The spikes of one round ball say virus; three other grains beside it say pollen.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
