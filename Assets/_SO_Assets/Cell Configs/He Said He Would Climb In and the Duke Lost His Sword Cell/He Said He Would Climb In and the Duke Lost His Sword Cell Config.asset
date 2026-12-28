@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said He Would Climb In and the Duke Lost His Sword Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said He Would Climb In and the Duke Lost His Sword
+  Description: It is a stage and there is a table on it with a bottle on it, and there is nobody else. And it said in the newspaper, a man will get into a bottle, an ordinary one, it is for wine. And he will sing in it. And you can pick it up and have a look at him. And everybody came. And there were dukes. And they had all got tickets. And they waited, and there was not any music. And they started to miaow. And somebody came out and he said, he is not here. And a man shouted, if you will pay double he will get into a smaller one. And somebody threw a candle. And they all ran out, and they lost their hats, and they took the whole theatre outside, the seats and the curtains, and they had a bonfire of it in the street. And the duke's sword was never seen again. And it was a bet. Somebody had said that people would believe anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5193847e6b308db92313732d39ecbabc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 298e20b6ee04d4d7457ce9e4d971f543, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 71477200
+    RestlessExitVolume: 71474000
+    FrenzyEnterVolume: 71523600
+    FrenzyExitVolume: 71514000

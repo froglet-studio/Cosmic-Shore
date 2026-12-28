@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was the Cleverest Man There Was and He Was in the Pub Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was the Cleverest Man There Was and He Was in the Pub
+  Description: It is a pub and there is a man in the corner with a false beard on, and it is Isaac Newton. And he had finished doing gravity. And they gave him a job, it was looking after the money, and they thought that he would just have a sit down. And he did not. And people were clipping it, they cut a tiny bit off the edge of every coin and they melted it. And one in ten of them was a pretend one. And he got ever so cross. And he put on a disguise and he went in all of the worst pubs, and he sat, and he bought people drinks and he wrote it down. And there was a man called William, and he had a gold coat and a carriage, and he had made thirty thousand pounds, he had made it, with a hammer. And he said in Parliament that Isaac was an idiot. And that was a mistake. And that is why a pound has got words round the edge.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e58a663c0f3c7f0ef8338fd47886fa90, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 28958d40d30d347e36f25efd334f7880, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 50707200
+    RestlessExitVolume: 50704000
+    FrenzyEnterVolume: 50753600
+    FrenzyExitVolume: 50744000
