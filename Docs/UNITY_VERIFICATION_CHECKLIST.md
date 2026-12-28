@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 I Never Asked for Salt, It Is Two Pounds a Go, They Want It in Writing, It Is Mostly From March, It Will Be Back by Tea, It Has Got All Its Arms In (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "I Never Asked for Salt, It Is Two Pounds a Go, They Want It in Writing, It Is Mostly From March, It Will Be Back by Tea, It Has Got All Its Arms In". Never run in Unity. Toy Box, Cell Selector.
+
+1. **I Never Asked for Salt**: Over the top of the sea with the boat, then down the counter to the pile of salt
+2. **It Is Two Pounds a Go**: In with the first ones, once round with the bride, and out with the second
+3. **They Want It in Writing**: Between the shadows and their placards, past the tall one, and out at the gates
+4. **It Is Mostly From March**: Along the shelves of old summers, round the good one, and mind the cat
+5. **It Will Be Back by Tea**: Under the village between all of its legs, then up over the roofs
+6. **It Has Got All Its Arms In**: In along the road, round and round, as quietly as you can, to where it has got its head down
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Can I Just Have the Kettle, That Is the Turning Up, It Was Only a Joke, It Said Two Hills and Some Milk, It Said Cold, They Are Having It Raised (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Can I Just Have the Kettle, That Is the Turning Up, It Was Only a Joke, It Said Two Hills and Some Milk, It Said Cold, They Are Having It Raised". Never run in Unity. Toy Box, Cell Selector.
