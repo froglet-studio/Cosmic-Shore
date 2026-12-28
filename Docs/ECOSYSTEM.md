@@ -19547,6 +19547,19 @@ And nine more, from an otter in a teapot to a pigeon on a chess board:
 
 They ask for a kitchen with a stove, a harbour wall, a street with a wind down it, a rock with a light on it, a house with a pane of glass, a sea front with railings, the last road before the ice, four gardens in a row, and a park with a table.
 
+And eight more, from a fox with a bag of chips to a cow on a bandstand:
+
+- **It Has Had a Long Night as Well and It Would Like a Fork**: a fox sat up on a bench at night with a bag of chips, and the core's in the middle of the chips.
+- **They Have Told Him It Is Bigger Than It Looked in the Wood**: a horse bringing a Christmas tree home on a sledge, and the core's the light in the window.
+- **There Is Half a Tree in There and Somebody Who Lives in It**: a lion having its mane combed by a man on a ladder, and the core's in the middle of its face.
+- **It Is Dry and It Is Dark and There Is Only the One Way In**: a bat asleep hanging in a wellington boot, and the core's down where the foot goes.
+- **It Has Not Made a Noise So They Have Got Nothing to Go On**: a peacock with its tail up in the reading room of a library, and the core's the lamp on the desk.
+- **It Is Whatever Time It Says It Is and It Says Ten Past**: a parrot hanging out of the doors of a cuckoo clock, and the core's the face.
+- **Nothing Is Wrong with It and It Gets a Lift Every Day**: a goat sat in a wheelbarrow being pushed home, and the core's in there with it.
+- **She Is Not in the Band but She Has Got the Only Roof**: a cow stood in a bandstand out of the rain, and the core's the big drum that they left.
+
+They ask for a street at night, a yard in the snow, a plain with one tree, a back door with boots by it, a reading room, a front room with a mantelpiece, a lane with a hedge, and a park in the rain.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

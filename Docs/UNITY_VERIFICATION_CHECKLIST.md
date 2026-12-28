@@ -5293,6 +5293,20 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Had a Long Night as Well and It Would Like a Fork, They Have Told Him It Is Bigger Than It Looked in the Wood, There Is Half a Tree in There and Somebody Who Lives in It, It Is Dry and It Is Dark and There Is Only the One Way In, It Has Not Made a Noise So They Have Got Nothing to Go On, It Is Whatever Time It Says It Is and It Says Ten Past, Nothing Is Wrong with It and It Gets a Lift Every Day, She Is Not in the Band but She Has Got the Only Roof (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Had a Long Night as Well and It Would Like a Fork**: does it read as a fox, and do you see the paper in its lap?
+2. **They Have Told Him It Is Bigger Than It Looked in the Wood**: does it read as a horse, and do you see the tree behind it on the sledge?
+3. **There Is Half a Tree in There and Somebody Who Lives in It**: do you see a lion's face with its mane right round, and the rake?
+4. **It Is Dry and It Is Dark and There Is Only the One Way In**: does it read as a bat hanging upside down, and do you see the boot round it?
+5. **It Has Not Made a Noise So They Have Got Nothing to Go On**: does it read as a peacock with its tail up, and do you see the bookshelves?
+6. **It Is Whatever Time It Says It Is and It Says Ten Past**: do you see a clock, and the parrot at the top of it?
+7. **Nothing Is Wrong with It and It Gets a Lift Every Day**: does it read as a goat, and do you see that it's sat in a wheelbarrow?
+8. **She Is Not in the Band but She Has Got the Only Roof**: does it read as a cow, and do you see the bandstand round it?
+9. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 There Is Only the One That Keeps It Warm, It Is Not Coming Out of There Now It Has Got a Handle, It Has Let Go Twice and Come Straight Back for Another Go, It Has Come to See If He Would Mind Turning It Down, She Was Told It Is a Boy and She Is Doing It in Yellow, There Is a Boat in It and It Is Not in the Other End, It Has Not Got Any Money and He Is Not Bringing It Up, It Has Gone Through Four Gardens and It Has Got a Sheet, It Has Knocked Them All Over and It Is Walking Up and Down (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
