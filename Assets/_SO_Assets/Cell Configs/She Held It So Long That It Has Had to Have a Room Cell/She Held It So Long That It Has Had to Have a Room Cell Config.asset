@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Held It So Long That It Has Had to Have a Room Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Held It So Long That It Has Had to Have a Room
+  Description: The core is the note. It is the last one of the opera, and she is supposed to hold it for six, and it was going very well. So she kept it. They stood up. They sat down again. The band had got nothing else to play, and they put on their coats, and the lady next to the aisle had a train. She took it out to the car with her, and she had her supper, and after that she went to bed, and it was still going. They cannot have it in the theatre, because of the insurance. So they have got it a room. It has been very good. It has put its slippers on, and it is only going down the landing to see if there is a glass of water, and it is trying ever so hard to do it quietly. It is an A. Every single door has come open, just a crack. There is a man in twenty six who has got a meeting. They have asked it if it wants an egg in the morning, and it has said aaah.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95c128064d665a983df697ec5ba97e53, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d099300da4cbe957ec0999c7ceadc980, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f37fef96ab81274eef950570b6ca877a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 25600
+    FrenzyExit: 25000
+    RestlessEnterVolume: 329753200
+    RestlessExitVolume: 329750000
+    FrenzyEnterVolume: 329813600
+    FrenzyExitVolume: 329804000

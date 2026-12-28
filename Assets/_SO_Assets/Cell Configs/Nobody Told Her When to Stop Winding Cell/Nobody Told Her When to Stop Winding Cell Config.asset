@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Told Her When to Stop Winding Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Told Her When to Stop Winding
+  Description: The core is the pom pom. You have two rings of card and a bit of wool. You go round and round, her nan said, until the hole in the middle is full, and then she went to answer the door. It was a very long conversation. That was on Monday. When the wool ran out there was a cardigan on the chair. It has gone through her floor, and it has gone through the floor under that, and everybody has been very nice. Mr Okafor has given her his good socks. The twins have given her one mitten each. Nobody in the whole building has got anything on that is knitted. There is a lady on the ground floor with a hat, and she is holding on to it. She is six on Thursday. She has just had a look, and she says that she thinks it is nearly full. Then you have to cut it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 63d3177a8a2ab2e00876ea685deb058b, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b151fbec43dd9c1f50a93dec5cb3894b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6d60d87c3a90ec58ab4b8e0ec2baa696, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 24300
+    FrenzyExit: 23700
+    RestlessEnterVolume: 374749200
+    RestlessExitVolume: 374746000
+    FrenzyEnterVolume: 374800600
+    FrenzyExitVolume: 374791000

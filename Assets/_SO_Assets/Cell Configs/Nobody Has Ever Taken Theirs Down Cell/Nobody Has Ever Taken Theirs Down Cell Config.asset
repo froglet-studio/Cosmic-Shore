@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Ever Taken Theirs Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Ever Taken Theirs Down
+  Description: The core is the sleeping bag. It is a very nice flat pitch, everybody wants it. When they got here there was a tent on it already, and there was nobody about, so they just put theirs up over the top. They could hear somebody underneath saying the same thing. You go in through the zip, and you go in through the next zip. In the second one there is a family from 1974 with a radio. In the third there are two sisters and a dog, they are waiting for it to brighten up. Below that they all have poles, and it smells of wax. And right at the bottom there is a scout, and he has got a kettle on. He is supposed to be waiting here until somebody comes to fetch him. He is very clean. He has got a badge for it. He would like to know if there is anybody on top, only it has been a bit dark, since the war.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 234cf4da348347f07a6f7d5482733a32, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e514e1dcaae23f8086443743953a1ff7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 11363fc0f354d6699f123c97e8f39900, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 433817200
+    RestlessExitVolume: 433814000
+    FrenzyEnterVolume: 433871600
+    FrenzyExitVolume: 433862000

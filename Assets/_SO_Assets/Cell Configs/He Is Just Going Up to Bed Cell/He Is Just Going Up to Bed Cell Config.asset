@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Just Going Up to Bed Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Just Going Up to Bed
+  Description: The core is the bed. It would not go up. It is a very good bed, it was his grandmother's, it is brass, and they had it on the stairs for three weeks and people had to be fed over it. And one of the men said, as a joke, that it would be easier to bring the upstairs down. They came with a crane. It is all out there on the lawn, and it is all in the right order. There is the landing with the plant on it. There is the bath, with the tap, and there is the little room with the hats. They have put the stairs in as well, so that he will know where he is, only there was nowhere for them to go up to. They are lying down. At ten o'clock he puts the cat out, and he winds the clock, and he locks the back door from the outside. And he takes his candle and he goes up all fourteen of them, on the flat, holding on to the rail. He still misses out the one that creaks.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 234cf4da348347f07a6f7d5482733a32, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 56d16aa46e9afbed30c0a1eff941852c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0c6dede7ccdc46e375fcb8f710e2c689, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 24700
+    FrenzyExit: 24100
+    RestlessEnterVolume: 294034200
+    RestlessExitVolume: 294031000
+    FrenzyEnterVolume: 294096600
+    FrenzyExitVolume: 294087000

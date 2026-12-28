@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nan Has Said to Mind the Bones Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nan Has Said to Mind the Bones
+  Description: The core is the fish. She does it on a Friday, with parsley. And she says mind the bones. She says it every week. And he did get one. He did not say anything, you do not like to. It was about as long as a ladder. So he put it on the side of his plate. And then his brother had got one, and that took two of them. There was not any more room on the plates, so they have been leaning them up against the wall. His uncle is something in a museum. He has gone very quiet, and he has been up and down with a bit of wire, and he has asked them all if they would mind not eating the middle. It goes all the way round now. It has got forty ribs. It has got legs. And nobody has liked to ask her where she gets it. She has said that there is plenty more if anybody wants it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2ec52d87b8cb902e399b7700c557b5d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 821aa55e6b5dbef5bd372efadf0d9a52, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ba42c91744056d600fcc70352a084d87, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a356ef31a84f6060305a361757856904, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11900
+    RestlessExit: 11700
+    FrenzyEnter: 25000
+    FrenzyExit: 24400
+    RestlessEnterVolume: 306211200
+    RestlessExitVolume: 306208000
+    FrenzyEnterVolume: 306263600
+    FrenzyExitVolume: 306254000

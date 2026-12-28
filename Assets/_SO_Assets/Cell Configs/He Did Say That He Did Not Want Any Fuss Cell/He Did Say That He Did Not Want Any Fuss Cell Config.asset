@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Say That He Did Not Want Any Fuss Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Say That He Did Not Want Any Fuss
+  Description: The core is Mr Penny, in flowers. It took nine thousand, and they have got his ears. He has been at the water board for forty four years, and he did say that he did not want any fuss. So they have only got the six elephants. There were to be ten. There is a fly past, and that is on its second time round, because he was not looking. The band is from the pipe works. There is a lady who comes out of a pie. They have all shouted speech. They have shouted it four times now, and somebody has gone to look behind the curtain. He went at ten past. He has gone out by the little door, and he is at home, and he has had an egg. He can hear all of it from there with the window open. He does think that it sounds as if they are having a very nice time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c9d4083e9f77a8ef66191f0b3ce394d, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b581ab111373b59ca798569f52c8d751, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 597add12d575b47410dc829f243498b8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 348534200
+    RestlessExitVolume: 348531000
+    FrenzyEnterVolume: 348590600
+    FrenzyExitVolume: 348581000

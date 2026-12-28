@@ -65,6 +65,107 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Ninety-six more caves, from Somebody Has Put a Towel On It to He Threw It Up and It Has Not Come Down (2026-12-28)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what the core is, can you fly right round between the core and the walls, and are the plants and creatures alive?
+
+- [ ] **Somebody Has Put a Towel On It**: the sun with a very large towel put over it
+- [ ] **He Did Say That He Did Not Want Any Fuss**: a very large round head made of flowers with a flat cap on
+- [ ] **It Started With a Grape**: a very large round grandad asleep in a chair
+- [ ] **He Did Not Like to Move**: a very large round man who is wide awake with his hat in his hand
+- [ ] **He Did Think That It Was a Nice Lot of People**: a very large round bale of hay on a trailer
+- [ ] **Somebody Ought to Go and Have a Look**: a very large round firework on a stick
+- [ ] **He Has Let Go**: a very large round man on one skate with his arms out
+- [ ] **He Should Be Back by Thursday**: a very large wheel with spokes
+- [ ] **They Did Say to Dress Up**: a very large man dressed as a lobster
+- [ ] **He Will Just Finish His Sandwich**: an engine house under a bridge, with a card in the window
+- [ ] **It Did Say That It Was Waterproof**: a very large picnic hamper with straps
+- [ ] **It Has to Be on the Table When She Comes**: a very large and very ugly vase
+- [ ] **It Is Quite Simple Really**: a very large die that shows a five
+- [ ] **They Both Had a Black One**: a very large black bag with a clasp
+- [ ] **He Was Only Leaning on It**: a very large pot of green paint
+- [ ] **It Is the One Next Door That Is for Sale**: a very large bath with a man in it
+- [ ] **It Very Nearly Reaches**: a very large plug in a very large socket
+- [ ] **There Is One That Will Not Lie Down**: the head of a very large man with one hair that stands up
+- [ ] **Somebody Has Started It in the Middle**: a very large cake with a hole in the middle of it and two eyes in the hole
+- [ ] **She Said That She Would Only Be a Minute**: a very large baby with a bonnet and a beard, held up in two hands
+- [ ] **It Has Come Off in His Hand**: a very large round door handle with a keyhole
+- [ ] **Nan Has Said to Mind the Bones**: the head of a very large fish on a dish
+- [ ] **It Did Not Say Whose Year It Was**: a very large round cheese with holes in it
+- [ ] **The Giraffe Has Seen Where They Are**: a very large hat with tickets in the band of it
+- [ ] **They Have Put Him Up the Wrong Way Round**: a very large round statue of a general who points
+- [ ] **It Is a Very Nice Day Next Door**: two very large houses joined on in the middle
+- [ ] **He Is Being the Tree**: a very large round top of a tree that a boy has got on
+- [ ] **It Is Cold by the Time It Gets to Him**: a very large round soup tureen with a lid and a ladle
+- [ ] **He Says That There Is Plenty of Time**: the very large round glass at the big end of a telescope
+- [ ] **Nobody Can Be the First to Get Up**: a very large round heap of folding chairs
+- [ ] **They Think That It Is Called That**: a very large round island with a word written on it in stones
+- [ ] **He Has Got Everybody Else**: a very large round sheep who has sat down
+- [ ] **They Said That It Was Better Than Last Year**: a man who is behind a very large newspaper
+- [ ] **He Has Been All the Way Round It Twice**: a very large round cement mixer
+- [ ] **He Has Stopped to Have a Chat**: a very large round fish who blows down a hose
+- [ ] **The Horse Has Seen Some Clover**: a very large round helmet that hangs from a chain
+- [ ] **It Turns Out to Be the Same Hand**: a very large round hand that is held up flat
+- [ ] **It Is Going Perfectly Well Without It**: a very large round wheel with teeth
+- [ ] **He Would Not Swap It for the World**: a very large round knob on a post
+- [ ] **It Is Your Go with It**: a very large round sun that comes up
+- [ ] **He Has Not Liked to Say That He Is Hot**: a very large round snowman in a great many scarves
+- [ ] **He Has Found the One with the String In**: the back of the head of a very large king with his crown on
+- [ ] **He Is Still in the Lead**: a very large paper number nine with a pin at each corner
+- [ ] **It Has Been Lovely for the Time of Year**: the front of a very large ship, with ropes that go back to the quay
+- [ ] **They Both Think That the Other One Is Steering**: the front of a very large piano with its lid up
+- [ ] **It Has Come Up Again over There**: a very large bump in a carpet with all of the pattern on it
+- [ ] **He Is Waiting for the Nod**: a very large gong with a pattern on it, hung up in a frame
+- [ ] **They Have Even Had an Elephant to It**: a very large walnut
+- [ ] **It Was Only Up There to Dry**: a very large checked tablecloth on a flag pole, with two pegs
+- [ ] **You Want Number Six for That**: a very large ball of wire, all in a tangle
+- [ ] **They Have Seen Some Smoke at Last**: a very large pie with strips of crust across it
+- [ ] **He Has Been the Ambassador since the Soup**: a very large bowl of flowers in the middle of a dinner
+- [ ] **They Are Having the Other One on Sunday**: the underneath of a very large foot, with five toes along the top
+- [ ] **Grandfather Got It as Far as the Pink**: a very large round sweet in layers of colour, with one side of it gone
+- [ ] **He Is Doing the Goodbyes**: a very large cactus with its arms out
+- [ ] **Some Old Fool Is Holding Everybody Up**: a very large dog in goggles, in a very large basket
+- [ ] **They Have Never Had Such a Good Manager**: the round door of a very large vault
+- [ ] **Nobody Else Had Put Any In**: a very large round pot on a fire, with soup in it
+- [ ] **They All Think That He Is a Hill**: a very large tall furry hat with a face under it
+- [ ] **They Are Each Very Sorry for the Other One**: a very large lion with a big mane, behind bars
+- [ ] **It Is the One He Threw in Nineteen Fifty Six**: a very large saucepan upside down on top of a church
+- [ ] **He Is the Only One Who Knows That There Is a Sale**: a very large sign made of bulbs with a word on it
+- [ ] **It Must Be on His Side**: a very large smear with drips and finger marks
+- [ ] **Most People Take the Lift**: a very large rock that hangs over with ropes on it
+- [ ] **They Are Very Comfortable Where They Are**: the front of a very large bus with a number on it
+- [ ] **He Is Just Going Up to Bed**: a very large brass bed with a patchwork quilt
+- [ ] **They Were Booked for Two O'Clock**: a very large dustbin with a lid and roses in it
+- [ ] **It Is Further Than It Was at Christmas**: the back of a very large sailor with a map on it
+- [ ] **She Held It So Long That It Has Had to Have a Room**: a very large note of music with a stem and a tail
+- [ ] **They Have Put a Rope across His Chair**: a very large armchair with buttons and a rope across it
+- [ ] **He Did Not Read the Bit about the Size**: a very large box with a picture of a horse on it
+- [ ] **This Year It Is Only Him**: a very large duck full of air on strings
+- [ ] **It Wants to Go Left**: a very large shopping trolley full of shopping
+- [ ] **There Is a New Country in the Corner**: a very large splash of paint in the shape of a country
+- [ ] **He Heard What They Said about the Soup**: the dark hole at the bottom of a very large ear trumpet
+- [ ] **It Comes In at Eight and Nobody Mentions It**: a very large silver dish with a lid on it
+- [ ] **Would the Owner of a Grey Castle**: a very large castle with a yellow clamp on it
+- [ ] **Play On, He Said, It Is Only a Balloon**: a very large balloon with stripes that has gone soft
+- [ ] **Nobody Likes to Be the First to Move**: a very large cat asleep in a ring on a record
+- [ ] **He Was on the Second Floor When They Built It**: the top of a very large tree with leaves and apples
+- [ ] **They Have Built It Just As She Drew It**: a very large sun with a face and rays
+- [ ] **They Have Still Got It Tied On**: a very large knot in a striped scarf
+- [ ] **He Has Come Out for Some Milk**: a very large milk jug
+- [ ] **The O Has Come Off**: a very large letter O from the front of a hotel, covered in bulbs
+- [ ] **He Has Caught the Plug**: a very large fishing reel
+- [ ] **Nobody Has Ever Taken Theirs Down**: a very large sleeping bag, rolled up with two straps
+- [ ] **It Was the One Holding the Rest of It Up**: a very large book with a bee on the front
+- [ ] **They Are Miles Away**: the end of a very large telescope with a tiny ship in it
+- [ ] **There Was a Road under the Road**: a very large round board on a pole that says STOP
+- [ ] **Nobody Told Her When to Stop Winding**: a very large striped pom pom with two rings of card round it
+- [ ] **He Has Cut a Hole for His Hat**: a very large elbow in a tweed sleeve, with a patch sewn on
+- [ ] **The Saint Has Got a Cold**: a very large round window made of coloured glass, with a hole in it
+- [ ] **He Is Four Sheets Short**: a very large bundle of washing tied up in a spotted sheet
+- [ ] **He Read the Last Page First**: a very large magnifying glass with a finger print in it
+- [ ] **Nobody Has Told Him He Can Put It Down**: a very large medal with a star on it, hanging on a striped ribbon
+- [ ] **He Threw It Up and It Has Not Come Down**: a very large ball of mozzarella
+
 ### 🔴 Eighty-eight more caves, from It Comes Through at About Four to He Knows Exactly Where He Is (2026-12-28)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what the core is, can you fly right round between the core and the walls, and are the plants and creatures alive?
