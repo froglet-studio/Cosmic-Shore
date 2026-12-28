@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Again, Again, It Will Only Go Like That Again, Has Anybody Got Any Butter, It Has Slammed the Door, Does It Suit You, It Has Gone Very Quiet (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Again, Again, It Will Only Go Like That Again, Has Anybody Got Any Butter, It Has Slammed the Door, Does It Suit You, It Has Gone Very Quiet". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Again, Again**: Under it, between its hands, and then get in the queue
+2. **It Will Only Go Like That Again**: Along the board in front of the iron, but be quick
+3. **Has Anybody Got Any Butter**: Round the back, and push
+4. **It Has Slammed the Door**: Round the bed, and mind the cars
+5. **Does It Suit You**: Round the brim, but do not touch the palm
+6. **It Has Gone Very Quiet**: Along the row behind them, by the mirrors
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Do Not Wake It Up, Can You See the Sea Yet, Do Not Bite It, It Goes All the Way to Leeds, It Has Asked How Far It Is to Holland, It Is Not Decent Yet, It Pulls (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Do Not Wake It Up, Can You See the Sea Yet, Do Not Bite It, It Goes All the Way to Leeds, It Has Asked How Far It Is to Holland, It Is Not Decent Yet, It Pulls". Never run in Unity. Toy Box, Cell Selector.

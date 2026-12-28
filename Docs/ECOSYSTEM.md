@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Again, Again, It Will Only Go Like That Again, Has Anybody Got Any Butter, It Has Slammed the Door, Does It Suit You, It Has Gone Very Quiet** (2026-12-25), six cells:
+
+- **Again, Again**: The mountain is being a horse. It is on its hands and knees and there are four little hills on its back and one of them has got hold of its ears. It said once round the valley, and that was in March.
+- **It Will Only Go Like That Again**: Somebody has slept on the sea and it is all creases. There is a big flat iron going over it and the steam is coming up, and there is a boat in the pocket.
+- **Has Anybody Got Any Butter**: A cloud has got its head stuck in the railings outside the town hall. It only wanted to look. There are two firemen and a lady with some butter. It says that it can breathe in but that only makes it rain.
+- **It Has Slammed the Door**: The volcano has been sent to its room and it has slammed the door. All the pictures have come down in the next valley. It says it is not sorry. There is some smoke coming out from under.
+- **Does It Suit You**: The sea is trying on an island. It is only a small one with a palm tree on. It has had four on and it has got its head on one side. The man in the shop says it is very her.
+- **It Has Gone Very Quiet**: Five mountains are in the barber's in a row and they have all got the sheet on. The first one only wanted a tidy up and it has gone very quiet. The other four are looking at each other in the mirror.
+
 **Do Not Wake It Up, Can You See the Sea Yet, Do Not Bite It, It Goes All the Way to Leeds, It Has Asked How Far It Is to Holland, It Is Not Decent Yet, It Pulls** (2026-12-25), six cells:
 
 - **Do Not Wake It Up**: The moon is sleepwalking. It has got its nightshirt on and its arms out and it is going along the tops of the houses, one after another. Everybody is at the window in case it gets to the end.
