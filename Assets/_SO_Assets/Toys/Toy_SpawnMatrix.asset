@@ -30213,6 +30213,90 @@ MonoBehaviour:
     - shelf: DrinksWithItsFeetFlora
       config: DrinksWithItsFeet Flora Time
       id: c732dea99f1c39cfac1f1e44f9d3a49e
+  - Name: PaidInHoney
+    configs:
+    - shelf: PaidInHoneyFlora
+      config: PaidInHoney Flora Charge
+      id: ee7d863c99d712e667be0bf2bad44053
+    - shelf: PaidInHoneyFlora
+      config: PaidInHoney Flora Mass
+      id: 0cbe7f8e1399ff85ec7c1b59f7dc1f92
+    - shelf: PaidInHoneyFlora
+      config: PaidInHoney Flora Space
+      id: 063485c321aadc909d1bfe9daf0ddec6
+    - shelf: PaidInHoneyFlora
+      config: PaidInHoney Flora Time
+      id: d1830b73bc8ac8fa162b8ca909dc0cb9
+  - Name: TurnsEveryEgg
+    configs:
+    - shelf: TurnsEveryEggFlora
+      config: TurnsEveryEgg Flora Charge
+      id: 1c520432501a055eadb572a7dfc2fd34
+    - shelf: TurnsEveryEggFlora
+      config: TurnsEveryEgg Flora Mass
+      id: f1ac31d06a9f51f0cb2d9840e2f61534
+    - shelf: TurnsEveryEggFlora
+      config: TurnsEveryEgg Flora Space
+      id: 9f8f009b65a296300203c8f2f61d0f3f
+    - shelf: TurnsEveryEggFlora
+      config: TurnsEveryEgg Flora Time
+      id: 8c53edfe8cd45c2d6b67f6a4d16e9b55
+  - Name: BowlsBackwards
+    configs:
+    - shelf: BowlsBackwardsFlora
+      config: BowlsBackwards Flora Charge
+      id: 66fa41ebb5014d837f868e44ca9fe78c
+    - shelf: BowlsBackwardsFlora
+      config: BowlsBackwards Flora Mass
+      id: 8849c87988b7fa434f11983c77f9e3ba
+    - shelf: BowlsBackwardsFlora
+      config: BowlsBackwards Flora Space
+      id: bdfd26bd514a0e03da3c75b5312777db
+    - shelf: BowlsBackwardsFlora
+      config: BowlsBackwards Flora Time
+      id: 7db246fe04dfbe3c2a250777329add1c
+  - Name: NoEyelids
+    configs:
+    - shelf: NoEyelidsFlora
+      config: NoEyelids Flora Charge
+      id: 71440339de00673b9bfe1833c2661cab
+    - shelf: NoEyelidsFlora
+      config: NoEyelids Flora Mass
+      id: e5aad2a7be87e119e42335ed37980faf
+    - shelf: NoEyelidsFlora
+      config: NoEyelids Flora Space
+      id: 107ff60420aab69726949420fcd3aa3b
+    - shelf: NoEyelidsFlora
+      config: NoEyelids Flora Time
+      id: 08ab060bd9b74c9d8f5cb6489d414837
+  - Name: OneThreadEach
+    configs:
+    - shelf: OneThreadEachFlora
+      config: OneThreadEach Flora Charge
+      id: c8dd83f923c17edc512af86eca788601
+    - shelf: OneThreadEachFlora
+      config: OneThreadEach Flora Mass
+      id: 1fbae8750d024df42603a6c3d35226af
+    - shelf: OneThreadEachFlora
+      config: OneThreadEach Flora Space
+      id: e55e8425207d32e6cac20793f8c642aa
+    - shelf: OneThreadEachFlora
+      config: OneThreadEach Flora Time
+      id: 6c9137a1767a978b067e6b32864bfe7c
+  - Name: LarderUpstairs
+    configs:
+    - shelf: LarderUpstairsFlora
+      config: LarderUpstairs Flora Charge
+      id: 1b559c2d02808bb11f86d373b17077e7
+    - shelf: LarderUpstairsFlora
+      config: LarderUpstairs Flora Mass
+      id: 88e3d4e704f0cc9d7cf3ca88e4eade7f
+    - shelf: LarderUpstairsFlora
+      config: LarderUpstairs Flora Space
+      id: 05a91f1d129e60e0aedd70e36e16e862
+    - shelf: LarderUpstairsFlora
+      config: LarderUpstairs Flora Time
+      id: 7a330c235558560e69f06b288b35ce78
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -34588,6 +34672,18 @@ MonoBehaviour:
     Description: "One washed the sand off. Another liked the salt. Now it is how things are done. Each element is its own plant."
   - Species: DrinksWithItsFeet
     Description: "It steps in a puddle and waits. The drink walks up by itself. Each element is its own plant."
+  - Species: PaidInHoney
+    Description: "It sings to them through the twig. They come, they drink, they stand guard. Each element is its own plant."
+  - Species: TurnsEveryEgg
+    Description: "All winter she turns them, licks them, counts them. Nobody ever says so. Each element is its own plant."
+  - Species: BowlsBackwards
+    Description: "Too round to bite. So it turns its back on the problem. Each element is its own plant."
+  - Species: NoEyelids
+    Description: "It has no eyelids to blink with. It has never needed any. Each element is its own plant."
+  - Species: OneThreadEach
+    Description: "She hangs every egg on a thread of its own. Ants walk past underfoot, and hungry brothers cannot reach hungry brothers. Each element is its own plant."
+  - Species: LarderUpstairs
+    Description: "Stairs are the best lock there is. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

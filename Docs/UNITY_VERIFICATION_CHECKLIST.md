@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 BowlsBackwards, PaidInHoney, LarderUpstairs, TurnsEveryEgg, OneThreadEach, NoEyelids (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BowlsBackwards**: is the egg in the air between the mongoose and the boulder?
+2. **PaidInHoney**: does the long body read as a caterpillar, with an ant at the drop on its back?
+3. **LarderUpstairs**: does the gazelle read as hanging over the bough, with the hyena below?
+4. **TurnsEveryEgg**: do the pincers show at the tail, and the eggs as a heap?
+5. **OneThreadEach**: do the eggs hang on separate threads, with the ant above?
+6. **NoEyelids**: does the tongue reach the eye without hiding all of it?
+
 ## 🔴 RakesThePond, GardenInside, DrinksWithItsFeet, SaltedByAccident, StartsAtTheToes, TheWholeTownKnows (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
