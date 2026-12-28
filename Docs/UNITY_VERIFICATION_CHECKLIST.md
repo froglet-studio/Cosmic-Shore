@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Did All of the Work and Somebody Else Blows down It to It Has a Very Good Head on Its Shoulders and Nothing Else (2026-12-27, `claude/forest-cells-166`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{didgeridoowood,lightgapwood,barberrywood,gentianwood,lupinwood,rosehipwood,willowherbwood,kowhaiwood,torchgingerwood,cowparsleywood,vervainwood,quillajawood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Did All of the Work and Somebody Else Blows down It: in at the big end, round the core and out over the rim, and hum if you can.
+- [ ] The Roof Has Come off and They Have All Started Running: in at the hole with the sun, down round the core, and up again past everybody.
+- [ ] He Does It with a Thorn and He Asks if You Have Come Far: round the poles, in and out, under the berries, and say that you are only looking.
+- [ ] He Has Used Up All the Blue There Was in Four Countries: in over one of the points, down the rows of spots, and round the core before it shuts.
+- [ ] He Has to Count Them All and He Starts Again if You Cough: round it in rings, from the bottom to the top, and do not breathe out until you are past him.
+- [ ] It Was Meant for His Brother and It Has Gone down His Own: in at the open side, in between the seeds and the skin, all round the core, and do not think about your back.
+- [ ] It Got on without a Ticket and Now It Has Its Own Station: along the line, between the flowers, all the way round, and wave.
+- [ ] It Has Got Two Voices and They Have Stopped Speaking: in under the flowers, up through the bunches, and round the core, and hum both parts.
+- [ ] They Have Put Water on It Since Tuesday and It Has Grown: in over the folded flames, up through the rings, and round the core, and mind the hose.
+- [ ] It Is Waiting for the Rain to Stop and It Has Not Started: in under the edge, up a spoke, and round the core and back, and say that it looks like rain.
+- [ ] It Keeps Off Witches and She Would Like to Buy Some of It: in at the neck past the cork, down among the stems, round the core, and out before they see you.
+- [ ] It Has a Very Good Head on Its Shoulders and Nothing Else: in along one of the points, over the seeds, and round the core, and out by the next, and do not sneeze.
+
 ## 🔴 Twelve forests, There Is a Way of Doing It and He Was Shown and He Did Not to There Is One in the Straw and It Has Been in There an Hour (2026-12-27, `claude/forest-cells-165`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{mangowood,pricklypearwood,laurelwreathwood,ashkeywood,tarowood,woadwood,leekwood,courgettewood,indigowood,treetubewood,woodenchainwood,cassavawood}.py`.

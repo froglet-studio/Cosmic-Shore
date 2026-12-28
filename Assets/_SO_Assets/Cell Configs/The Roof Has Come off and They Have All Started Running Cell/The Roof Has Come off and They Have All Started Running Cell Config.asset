@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Roof Has Come off and They Have All Started Running Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Roof Has Come off and They Have All Started Running
+  Description: You wait. That is all it is, down there. It is very dark and you have got four leaves, and you do not spend anything. And there was one who had been at it since 1911. It had seen two kings go by. And it knew all of the others, there were about sixty, they used to do quizzes. And there was a night with a wind. And there was a crack, and then there was a long sort of a sigh, and then there was a bump that made everybody jump. And they lay there. And one of them said, who was that. And it was him from the corner, he was four hundred. And nobody said anything. And they were sorry, he had been very good company. And then it got to be the morning. And something came down and it was warm. And it was yellow. And it was on the floor right in the middle of them, about as big as a plate. And they all looked at it. And they looked at each other. And the one from 1911, it said, well. It said, it has been a pleasure. And they went. Fly in at the hole with the sun, down round the core, and up again past everybody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f295e5b5fe979e2c6e92ed47dbe6f810, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b40194d957dd71a1e23cd5325761ee3b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 33436200
+    RestlessExitVolume: 33433000
+    FrenzyEnterVolume: 33484600
+    FrenzyExitVolume: 33475000
