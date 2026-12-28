@@ -136,10 +136,10 @@ Shipped's seed-to-seed swing on the composite: **0.04** (3 seeds). A candidate f
 
 | Candidate | seeds | I1 | I2 | I3 | I4 | composite, per seed | composite, mean |
 |---|---|---|---|---|---|---|---|
-| shipped | 101, 102 | 0.03 (0.00) | 0.08 (0.03) | 0.00 (0.00) | 0.05 (0.03) | 0.03 / 0.05 | 0.04 |
+| shipped | 101, 102, 103 | 0.03 (0.00) | 0.08 (0.02) | 0.00 (0.00) | 0.05 (0.02) | 0.03 / 0.05 / 0.05 | 0.04 |
 | aiRetargetSeconds 0.25 | 101, 102 | 0.08 (0.00) | 0.05 (0.00) | 0.08 (0.00) | 0.00 (0.00) | 0.04 / 0.06 | 0.05 |
 
-228 matches scored; 0 reached the gore target.
+235 matches scored; 0 reached the gore target.
 <!-- bullrush-search:end -->
 
 **To continue on a bigger machine** (32 GB or more lets `REGATTA_JUDGE_WORKERS` rise by one a 10 GB):
