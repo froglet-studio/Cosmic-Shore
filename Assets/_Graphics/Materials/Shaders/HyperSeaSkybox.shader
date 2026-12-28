@@ -761,6 +761,8 @@ Shader "CosmicShore/HyperSeaSkybox"
 
         // Gaussian band
         float band = exp(-dist * dist / (2.0 * width * width));
+        // Far off the plane the band is under a millionth of its brightness: nothing a screen can show.
+        if (band < 1e-6) return half3(0.0, 0.0, 0.0);
 
         // Internal particulate structure
         float detail = fbm3(dir * 10.0 + time * _DriftSpeed * 0.2);
@@ -784,6 +786,13 @@ Shader "CosmicShore/HyperSeaSkybox"
         float3 p = dir * _NebulaScale;
         float drift = time * _DriftSpeed;
 
+        // Large-scale directional mask - breaks uniform tiling,
+        // creates nebula-rich regions and vast dark voids
+        float regionNoise = valueNoise(dir * 1.3 + float3(42.0, 17.0, 91.0));
+        float regionMask = smoothstep(0.3, 0.7, regionNoise);
+        // In a void everything below is multiplied by exactly 0: skip its fifteen noise reads.
+        if (regionMask <= 0.0) return half3(0.0, 0.0, 0.0);
+
         // Domain warping - organic flowing shapes instead of blobby camo
         float3 warp = float3(
             valueNoise(p * 1.5 + float3(drift * 0.2, 0, 0)),
@@ -791,11 +800,6 @@ Shader "CosmicShore/HyperSeaSkybox"
             valueNoise(p * 1.5 + float3(2.1, 0, 7.8))
         );
         float3 wp = p + (warp - 0.5) * 1.4;
-
-        // Large-scale directional mask - breaks uniform tiling,
-        // creates nebula-rich regions and vast dark voids
-        float regionNoise = valueNoise(dir * 1.3 + float3(42.0, 17.0, 91.0));
-        float regionMask = smoothstep(0.3, 0.7, regionNoise);
 
         // Three warped noise fields at different scales & offsets
         float n1 = fbm4(wp * 2.0 + float3(drift, 0, 0));
@@ -7112,30 +7116,107 @@ Shader "CosmicShore/HyperSeaSkybox"
         return float3(d, lamp, 0.0);
     }
 
-    float3 standShape(float kind, float x, float y, float a, float b)
-    {
-        if (kind < 15.5) return standPart0(kind, x, y, a, b);
-        if (kind < 31.5) return standPart1(kind, x, y, a, b);
-        if (kind < 47.5) return standPart2(kind, x, y, a, b);
-        if (kind < 63.5) return standPart3(kind, x, y, a, b);
-        if (kind < 79.5) return standPart4(kind, x, y, a, b);
-        if (kind < 95.5) return standPart5(kind, x, y, a, b);
-        if (kind < 111.5) return standPart6(kind, x, y, a, b);
-        if (kind < 127.5) return standPart7(kind, x, y, a, b);
-        if (kind < 143.5) return standPart8(kind, x, y, a, b);
-        if (kind < 159.5) return standPart9(kind, x, y, a, b);
-        if (kind < 175.5) return standPart10(kind, x, y, a, b);
-        if (kind < 191.5) return standPart11(kind, x, y, a, b);
-        if (kind < 207.5) return standPart12(kind, x, y, a, b);
-        if (kind < 223.5) return standPart13(kind, x, y, a, b);
-        if (kind < 239.5) return standPart14(kind, x, y, a, b);
-        if (kind < 253.5) return standPart15(kind, x, y, a, b);
-        if (kind < 269.5) return standPart16(kind, x, y, a, b);
-        if (kind < 285.5) return standPart17(kind, x, y, a, b);
-        if (kind < 301.5) return standPart18(kind, x, y, a, b);
-        return standPart19(kind, x, y, a, b);
-    }
+    // One drawing per compiled variant. _SKY_STAND_<part> and _SKY_SLOT_<n> together name it: drawing = the part's first
+    // kind + n. Three hundred drawings in one program timed out in Unity's compiler and every sky went magenta
+    // (2026-12-28), so a new part needs its keyword in BOTH places (the #pragma below, a line here with its kinds), and
+    // Tools/Build/check_sky_shader.py fails until it has them. A part holds 16 kinds at most.
+    #if defined(_SKY_SLOT_1)
+        #define SKY_SLOT 1.0
+    #elif defined(_SKY_SLOT_2)
+        #define SKY_SLOT 2.0
+    #elif defined(_SKY_SLOT_3)
+        #define SKY_SLOT 3.0
+    #elif defined(_SKY_SLOT_4)
+        #define SKY_SLOT 4.0
+    #elif defined(_SKY_SLOT_5)
+        #define SKY_SLOT 5.0
+    #elif defined(_SKY_SLOT_6)
+        #define SKY_SLOT 6.0
+    #elif defined(_SKY_SLOT_7)
+        #define SKY_SLOT 7.0
+    #elif defined(_SKY_SLOT_8)
+        #define SKY_SLOT 8.0
+    #elif defined(_SKY_SLOT_9)
+        #define SKY_SLOT 9.0
+    #elif defined(_SKY_SLOT_10)
+        #define SKY_SLOT 10.0
+    #elif defined(_SKY_SLOT_11)
+        #define SKY_SLOT 11.0
+    #elif defined(_SKY_SLOT_12)
+        #define SKY_SLOT 12.0
+    #elif defined(_SKY_SLOT_13)
+        #define SKY_SLOT 13.0
+    #elif defined(_SKY_SLOT_14)
+        #define SKY_SLOT 14.0
+    #elif defined(_SKY_SLOT_15)
+        #define SKY_SLOT 15.0
+    #else
+        #define SKY_SLOT 0.0
+    #endif
 
+    #if defined(_SKY_STAND_0)  // kinds 0 to 15
+        #define SKY_KIND (0.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart0
+    #elif defined(_SKY_STAND_1)  // kinds 16 to 31
+        #define SKY_KIND (16.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart1
+    #elif defined(_SKY_STAND_2)  // kinds 32 to 47
+        #define SKY_KIND (32.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart2
+    #elif defined(_SKY_STAND_3)  // kinds 48 to 63
+        #define SKY_KIND (48.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart3
+    #elif defined(_SKY_STAND_4)  // kinds 64 to 79
+        #define SKY_KIND (64.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart4
+    #elif defined(_SKY_STAND_5)  // kinds 80 to 95
+        #define SKY_KIND (80.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart5
+    #elif defined(_SKY_STAND_6)  // kinds 96 to 111
+        #define SKY_KIND (96.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart6
+    #elif defined(_SKY_STAND_7)  // kinds 112 to 127
+        #define SKY_KIND (112.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart7
+    #elif defined(_SKY_STAND_8)  // kinds 128 to 143
+        #define SKY_KIND (128.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart8
+    #elif defined(_SKY_STAND_9)  // kinds 144 to 159
+        #define SKY_KIND (144.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart9
+    #elif defined(_SKY_STAND_10)  // kinds 160 to 175
+        #define SKY_KIND (160.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart10
+    #elif defined(_SKY_STAND_11)  // kinds 176 to 191
+        #define SKY_KIND (176.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart11
+    #elif defined(_SKY_STAND_12)  // kinds 192 to 207
+        #define SKY_KIND (192.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart12
+    #elif defined(_SKY_STAND_13)  // kinds 208 to 223
+        #define SKY_KIND (208.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart13
+    #elif defined(_SKY_STAND_14)  // kinds 224 to 239
+        #define SKY_KIND (224.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart14
+    #elif defined(_SKY_STAND_15)  // kinds 240 to 253
+        #define SKY_KIND (240.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart15
+    #elif defined(_SKY_STAND_16)  // kinds 254 to 269
+        #define SKY_KIND (254.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart16
+    #elif defined(_SKY_STAND_17)  // kinds 270 to 285
+        #define SKY_KIND (270.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart17
+    #elif defined(_SKY_STAND_18)  // kinds 286 to 301
+        #define SKY_KIND (286.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart18
+    #elif defined(_SKY_STAND_19)  // kinds 302 to 313
+        #define SKY_KIND (302.0 + SKY_SLOT)
+        #define SKY_STAND_PART standPart19
+    #endif
+
+    #if defined(SKY_STAND_PART)
     half4 computeStand(float3 dir)
     {
         if (_StandStrength < 0.001) return half4(0.0, 0.0, 0.0, 1.0);
@@ -7150,7 +7231,7 @@ Shader "CosmicShore/HyperSeaSkybox"
         float warm = glow * _StandWarm * exp(-max(up, 0.0) / 0.08);
         float lamps = 0.0;
         float show = 1.0;
-        float kind = floor(_StandKind + 0.5);
+        float kind = SKY_KIND;
         float loose = 1.0 - _StandEven;
         // Nothing is taller than this, so most of the sky stops here
         if (up > 0.0 && up < _StandTall * 1.6)
@@ -7170,7 +7251,7 @@ Shader "CosmicShore/HyperSeaSkybox"
                 float wide = 6.2831853 / many;
                 float x = (u - spot - 0.5 - 0.35 * loose * (r2 - 0.5)) * wide / tall;
                 float y = up / tall;
-                float3 it = standShape(kind, x, y, r2, r3);
+                float3 it = SKY_STAND_PART(kind, x, y, r2, r3);
                 float away = it.x * tall;
                 float lamp = it.y;
                 if (_StandEven < 0.99 && r3 >= 0.93 - 0.35 * loose * (1.0 - _StandFull))
@@ -7215,6 +7296,7 @@ Shader "CosmicShore/HyperSeaSkybox"
         warm += _StandLamps * lamps * (1.0 - 0.5 * pale);
         return half4((_CellOverlayColor.rgb * cool + _CoreColor.rgb * warm) * _StandStrength, 1.0 + (show - 1.0) * saturate(_StandStrength));
     }
+    #endif
 
     // ================================================================
     // A SKY THAT IS A SURFACE
@@ -7486,11 +7568,9 @@ Shader "CosmicShore/HyperSeaSkybox"
     // SHARED FRAGMENT
     // ================================================================
 
-    half4 hyperSeaFrag(float3 viewDir)
+    // The open sky: what every world has, behind all scenery.
+    half3 computeOpenSky(float3 dir, float time)
     {
-        float3 dir = normalize(viewDir);
-        float time = _Time.y;
-
         // 1. Base atmosphere - the living medium
         half3 color = computeAmbient(dir, time);
 
@@ -7517,55 +7597,72 @@ Shader "CosmicShore/HyperSeaSkybox"
 
         // 9. Atmosphere bridge - directional haze in membrane palette
         color += computeAtmosphereBridge(dir);
+        return color;
+    }
 
-        // 10. Shafts of light and curtains - lit water, only in a cell's own sky
+    // Lays one piece of scenery over what is behind it, and keeps count of how much of the open sky still shows.
+    void lay(half4 layer, inout half3 color, inout half open)
+    {
+        color = color * layer.w + layer.rgb;
+        open *= layer.w;
+    }
+
+    // The scenery is worked out first, back to front, and the open sky last and only where it still shows: behind the
+    // ground, a hill or a wall it costs nothing. A sky compiles only the scenery it has (its material's keywords, written
+    // by the cell kit from its numbers), so what another world wears costs this one neither compile time nor GPU time.
+    half4 hyperSeaFrag(float3 viewDir)
+    {
+        float3 dir = normalize(viewDir);
+        float time = _Time.y;
+        half3 color = half3(0.0, 0.0, 0.0);
+        half open = 1.0;
+
+        #if defined(_SKY_HEAVENS)
+        // Shafts of light, curtains and currents: lit water
         color += computeShafts(dir, time);
         color += computeCurtains(dir, time);
-
-        // 11. Currents - level lines, only in a cell's own sky
         color += computeCurrents(dir, time);
-
-        // 12. Sister cells - they stand before the rest, so they shut some of it out
-        half4 sisters = computeSisters(dir);
-        color = color * sisters.w + sisters.rgb;
-
-        // 13. Rings of light, one near world, the far hills, then clouds, the sea, the rooftops, the trunks, the rock, a room's windows, a pipe, things along the horizon, a written or tiled surface, arches, shelves, wheels, tall grass, a tent and a stage's curtains, each before the last - only in a cell's own sky
+        // Sister cells - they stand before the rest, so they shut some of it out
+        lay(computeSisters(dir), color, open);
         color += computeHalos(dir);
-        half4 globe = computeGlobe(dir);
-        color = color * globe.w + globe.rgb;
-        half4 ridges = computeRidges(dir);
-        color = color * ridges.w + ridges.rgb;
-        half4 clouds = computeClouds(dir);
-        color = color * clouds.w + clouds.rgb;
-        half4 sea = computeSea(dir);
-        color = color * sea.w + sea.rgb;
-        half4 town = computeTown(dir);
-        color = color * town.w + town.rgb;
-        half4 trunks = computeTrunks(dir);
-        color = color * trunks.w + trunks.rgb;
-        half4 rock = computeRock(dir);
-        color = color * rock.w + rock.rgb;
-        half4 panes = computePanes(dir);
-        color = color * panes.w + panes.rgb;
-        half4 pipe = computePipe(dir);
-        color = color * pipe.w + pipe.rgb;
-        half4 stand = computeStand(dir);
-        color = color * stand.w + stand.rgb;
-        half4 page = computePage(dir);
-        color = color * page.w + page.rgb;
-        half4 arches = computeArches(dir);
-        color = color * arches.w + arches.rgb;
-        half4 shelves = computeShelves(dir);
-        color = color * shelves.w + shelves.rgb;
-        half4 wheels = computeWheels(dir, time);
-        color = color * wheels.w + wheels.rgb;
-        half4 grass = computeGrass(dir, time);
-        color = color * grass.w + grass.rgb;
-        half4 canvas = computeCanvas(dir);
-        color = color * canvas.w + canvas.rgb;
-        half4 drapes = computeDrapes(dir);
-        color = color * drapes.w + drapes.rgb;
+        lay(computeGlobe(dir), color, open);
+        #endif
+        #if defined(_SKY_LAND)
+        lay(computeRidges(dir), color, open);
+        #endif
+        #if defined(_SKY_HEAVENS)
+        lay(computeClouds(dir), color, open);
+        #endif
+        #if defined(_SKY_SEA)
+        lay(computeSea(dir), color, open);
+        #endif
+        #if defined(_SKY_LAND)
+        lay(computeTown(dir), color, open);
+        lay(computeTrunks(dir), color, open);
+        lay(computeRock(dir), color, open);
+        #endif
+        #if defined(_SKY_ROOMS)
+        lay(computePanes(dir), color, open);
+        lay(computePipe(dir), color, open);
+        #endif
+        #if defined(SKY_STAND_PART)
+        lay(computeStand(dir), color, open);
+        #endif
+        #if defined(_SKY_ROOMS)
+        lay(computePage(dir), color, open);
+        lay(computeArches(dir), color, open);
+        lay(computeShelves(dir), color, open);
+        #endif
+        #if defined(_SKY_LAND)
+        lay(computeWheels(dir, time), color, open);
+        lay(computeGrass(dir, time), color, open);
+        #endif
+        #if defined(_SKY_ROOMS)
+        lay(computeCanvas(dir), color, open);
+        lay(computeDrapes(dir), color, open);
+        #endif
 
+        if (open > 0.0) color += computeOpenSky(dir, time) * open;
         return half4(color, 1.0);
     }
 
@@ -7596,6 +7693,13 @@ Shader "CosmicShore/HyperSeaSkybox"
             #pragma vertex vert
             #pragma fragment frag
             #pragma target 3.0
+            // What this sky is made of. shader_feature: a build holds only what some material asks for.
+            #pragma shader_feature_local_fragment _ _SKY_HEAVENS
+            #pragma shader_feature_local_fragment _ _SKY_LAND
+            #pragma shader_feature_local_fragment _ _SKY_SEA
+            #pragma shader_feature_local_fragment _ _SKY_ROOMS
+            #pragma shader_feature_local_fragment _ _SKY_STAND_0 _SKY_STAND_1 _SKY_STAND_2 _SKY_STAND_3 _SKY_STAND_4 _SKY_STAND_5 _SKY_STAND_6 _SKY_STAND_7 _SKY_STAND_8 _SKY_STAND_9 _SKY_STAND_10 _SKY_STAND_11 _SKY_STAND_12 _SKY_STAND_13 _SKY_STAND_14 _SKY_STAND_15 _SKY_STAND_16 _SKY_STAND_17 _SKY_STAND_18 _SKY_STAND_19
+            #pragma shader_feature_local_fragment _ _SKY_SLOT_1 _SKY_SLOT_2 _SKY_SLOT_3 _SKY_SLOT_4 _SKY_SLOT_5 _SKY_SLOT_6 _SKY_SLOT_7 _SKY_SLOT_8 _SKY_SLOT_9 _SKY_SLOT_10 _SKY_SLOT_11 _SKY_SLOT_12 _SKY_SLOT_13 _SKY_SLOT_14 _SKY_SLOT_15
 
             v2f vert(appdata v)
             {

@@ -65,6 +65,23 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The sky compiles again, and costs less (`Ys-work`, 2026-12-28, Yash) — NOT OPENED IN UNITY, NOT PLAYED, FRAME RATE NOT MEASURED
+**What landed.** `HyperSeaSkybox.shader` had grown to 724 KB in one program and Unity's compiler timed out: every sky magenta (Bug
+Ledger E-94e0ca354f). Each sky now compiles only its own scenery, picked by keywords on its material (431 materials). The open sky
+(stars, nebulae, net) is no longer worked out behind ground, hills or walls. `SkyPassage`: scenery only one of two worlds has waits
+for the dark half way of a corridor.
+**Proven without Unity.** Microsoft's `d3dcompiler_47` compiles all 324 variants (median 3.5 s, the busiest 24 s); every sky drawn by the old and the
+new code on a CPU and compared pixel by pixel (`Docs/CELL_PARTS.md`). `check_sky_shader.py` is a ship gate.
+- [ ] Open the project. No "Compiler timed out" and no magenta sky in the menu, Skim Race or a voyage. The first time a sky is seen
+  the editor may show a flat placeholder for a few seconds while it compiles.
+- [ ] Test Runner, Edit Mode: `CellPartsTests`, `SkyCubeBakeTests`.
+- [ ] Toy Box, Cell Selector: about ten worlds, among them one with things on the horizon, one with a sea, one inside a room or pipe.
+  Each has its scenery.
+- [ ] A voyage between two worlds with different skies: the sky dims and comes up as the next one, nothing pops.
+- [ ] Bidipta's laptop, Skim Race I2, preset High: console `sky once`, then `sky live`, a minute each. Note both frame rates.
+- [ ] A PC with a graphics card, same race: frame rate no lower than before the merge.
+- [ ] A Windows or Android build: the skies have their scenery in the build too (their variants were not stripped).
+
 ### 🔴 B66: a one-way invite after a long freeze (`Ys-work`, 2026-12-28, Yash) — NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** `PresenceLobbyService.RefreshAsync` checks, after each server read of the presence lobby, that the read still

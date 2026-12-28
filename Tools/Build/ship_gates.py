@@ -55,6 +55,8 @@ STATIC = [
     # 573 worlds and 1,111 creatures by reference stopped the loading bar at "creating session", 2026-12-28). The
     # catalog check fails when a freestyle scene's Cell lists configs by reference again, or a listing has drifted
     # from its config; the handles check fails when a key has no handle to load it through.
+    ('sky_shader', 'Tools/Build/check_sky_shader.py', []),
+    ('sky_shader_self_test', 'Tools/Build/check_sky_shader.py', ['--self-test']),
     ('cell_catalog', 'Tools/Build/author_cell_catalog.py', ['--check']),
     ('cell_catalog_self_test', 'Tools/Build/author_cell_catalog.py', ['--self-test']),
     ('on_demand_handles', 'Tools/Build/on_demand.py', ['--check']),

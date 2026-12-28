@@ -16,6 +16,9 @@ namespace CosmicShore.Core
         /// <summary>The passage lasts this many membrane radii, so it is over well inside the wall.</summary>
         public const float Length = 0.4f;
 
+        /// <summary>Below this the sky's shader does not draw a thing at all.</summary>
+        const float Drawn = 0.001f;
+
         /// <summary>One thing the sky draws: how bright it is, and the numbers that say where and how it is laid.</summary>
         readonly struct Feature
         {
@@ -29,8 +32,11 @@ namespace CosmicShore.Core
                 _directions = System.Array.ConvertAll(directions, Shader.PropertyToID);
             }
 
+            /// <summary>Both skies lay this the same way. A thing only one of them draws is never alike: the passage is
+            /// drawn with one sky's compiled variant at a time, and the other's scenery is not in it.</summary>
             public bool LaidAlike(Material a, Material b)
             {
+                if (_numbers.Length > 0 && (a.GetFloat(Strength) < Drawn) != (b.GetFloat(Strength) < Drawn)) return false;
                 foreach (int id in _numbers)
                     if (!Mathf.Approximately(a.GetFloat(id), b.GetFloat(id))) return false;
                 foreach (int id in _directions)
@@ -98,6 +104,7 @@ namespace CosmicShore.Core
         {
             var near = arrival < 0.5f ? from : to;
             if (into.shader != near.shader) into.shader = near.shader;
+            // The keywords come with them: they say which scenery this sky's variant holds.
             into.CopyPropertiesFromMaterial(near);
             // A scene may author some other kind of sky: it changes half way, with nothing to dim.
             if (from.shader != to.shader) return;
