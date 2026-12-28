@@ -17,7 +17,7 @@ SEED = 1794
 NAME = "There Is Only the One Biscuit"
 DESCRIPTION = "There's a farm in Devon and they do pig racing at three o'clock. They've got a little track with sawdust on, and jumps, and there's five of them, in coats, with a number. And you've picked one. You've got a ticket. I had number two, he's called Hamlet. They're all called something like that. And there's a feller with a microphone, he's giving it everything, and the trap's gone up. And they've gone. You've never seen anything like it, they're like bullets. They go over the jumps with their ears out. Well, two of them do. And there's one that's gone the other way, and there's one that's just stood there and looked at a lady's bag. It's not for a cup. It's for a custard cream. And they get there, and there's only one custard cream. So it all starts again."
 SUBJECT = "piglets racing round a farm track for a biscuit"
-PARTS = {"nucleus": "Anyminutenow", "membrane": "Fairsfair", "cytoplasm": ("Grain", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Anyminutenow", "membrane": "Fairsfair", "cytoplasm": ("Grain", "even"), "sky": "Notoverinthestalls"}
 ORIGIN = {
     "maker": "five living piglets in coats",
     "today": "a feller with a microphone",

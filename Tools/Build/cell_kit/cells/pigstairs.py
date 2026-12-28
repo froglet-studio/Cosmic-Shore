@@ -17,7 +17,7 @@ SEED = 1950
 NAME = "It Can Do Up and Nobody Has Told It About Down"
 DESCRIPTION = "There's a pig and it was a little one when they got it, they said it'd stay little. And it's heard somebody open a packet of biscuits upstairs. So it's gone up. It's thirteen stairs and it's done them one at a time. And it's had the biscuits. And now it's stood at the top and it's looked down. And it's put one foot out. And it's took it back. And he's at the bottom with an apple, and he's said, come on. And it's looked at the apple. It weighs the same as a piano. So he's rung the fire brigade, and the lady's said, is it stuck. And he's said, no, it's just not coming. And they've put all the cushions down. And it's gone in the bedroom. And it's got in, and it's got the covers over it."
 SUBJECT = "pet pig stuck at the top of the stairs, pig that will not come down stairs"
-PARTS = {"nucleus": "Roomforonemore", "membrane": "Agoodlikeness", "cytoplasm": ("Leaf", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Roomforonemore", "membrane": "Agoodlikeness", "cytoplasm": ("Leaf", "even"), "sky": "Notoverinthestalls"}
 ORIGIN = {
     "maker": "a living pig who was going to stay little",
     "today": "a man with an apple",

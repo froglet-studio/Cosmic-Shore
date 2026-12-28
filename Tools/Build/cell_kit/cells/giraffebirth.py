@@ -17,7 +17,7 @@ SEED = 1407
 NAME = "It Is Six Feet Down and That Wakes It Up"
 DESCRIPTION = "She's been carrying it for fifteen months. She hasn't lain down, that isn't how it's done. Two feet came out this morning, and then a nose, and she walked about for a bit with it looking round. Any minute now it's going to drop six feet on its head, and that breaks the cord and starts it breathing, and nobody has ever thought of a better way. It weighs as much as a man. It'll lie there steaming, and she will turn round and look at it, and her tongue will come down from a great height. In half an hour it's going to stand up, on legs that it's never seen before, in the wrong order. By teatime it can run. There are some others watching over the trees. You'd think they were pretending not to."
 SUBJECT = "A giraffe giving birth to a calf standing up."
-PARTS = {"nucleus": "Pram", "membrane": "Youmissedthecorner", "cytoplasm": ("Treetops", "even"), "sky": "Savanna"}
+PARTS = {"nucleus": "Pram", "membrane": "Youmissedthecorner", "cytoplasm": ("Treetops", "even"), "sky": "Loweryet"}
 ORIGIN = {
     "maker": "living giraffes, and grass that's soft to land on",
     "today": "somebody arriving from a height",

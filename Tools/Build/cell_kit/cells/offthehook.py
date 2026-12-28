@@ -363,7 +363,7 @@ SHOTS = {
     "engine": look(at(B0 + 1.25, 0.12, 680), at(B0 + 0.66, 0.0, 555), 104, at(B0 + 0.9)),
     "far": look(at(B0 - 1.1, 0.72, 1130), at(B0 - 0.7, 0.0, 480), 104, at(B0 - 0.8)),
 }
-PARTS = {"nucleus": "Railway", "membrane": "Lostproperty", "cytoplasm": ("Mailroom", "streams"), "sky": "Longviaduct"}
+PARTS = {"nucleus": "Railway", "membrane": "Lostproperty", "cytoplasm": ("Mailroom", "streams"), "sky": "Thatisabigone"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

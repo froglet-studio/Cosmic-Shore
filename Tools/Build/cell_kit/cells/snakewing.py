@@ -17,7 +17,7 @@ SEED = 1635
 NAME = "There Is Somebody on the Wing"
 DESCRIPTION = "There's a man in a window seat, he's got his knees up, he's looking out. It's an hour and three quarters. There's the wing, and there's the engine, and there's a bit of a something. He thinks it's a strap. He thinks somebody ought to have done that strap up. And it looks at him. Well. He's told the lady. She's had a look and she's gone very quiet and she's fetched the other one. It's three yards long. It had gone up in there in the night, where it's warm, and now it's doing two hundred and fifty miles an hour. It's holding on. It's trying to get back in, it's pulling itself along a bit, and then the wind has it. Everybody's come over to that side. They've all stopped being frightened of it, they're all saying, come on, come on. The captain came on, and he said, ladies and gentlemen. And he couldn't think what came next. It held on all the way to Port Moresby. It had its eyes shut, he said. He'd do it too."
 SUBJECT = "A living scrub python wrapped round an aeroplane engine and wing in flight."
-PARTS = {"nucleus": "Turbine", "membrane": "Airport", "cytoplasm": ("Assemblyline", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "Turbine", "membrane": "Airport", "cytoplasm": ("Assemblyline", "streams"), "sky": "Slowlyatfirst"}
 ORIGIN = {
     "maker": "a living python, and nobody checking",
     "today": "a man in a window seat",

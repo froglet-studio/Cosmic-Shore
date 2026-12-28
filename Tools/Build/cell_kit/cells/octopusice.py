@@ -17,7 +17,7 @@ SEED = 1885
 NAME = "It Is Good Luck, Apart From for That One"
 DESCRIPTION = "There's an ice hockey team, and you had to win eight matches to get the cup. And there's two brothers had a fish shop, and they've thought, eight, that's an octopus. So they've took one. Under a coat. And they've thrown it on the ice. And the team won all eight. So now everybody does it. And there's a man there and he does the ice, he drives the machine, and he has to go and get them. He gets it by the head and he swings it round, and everybody cheers. And there was one night there was thirty-six. And there's a feller at the fish counter, he won't sell you one till you've said it's for that. He gives you a talk. He says, boil it first, it's got no bounce if it's not been boiled. And this one's not been boiled. This one's sat up. And it's got hold of the puck. And they've blown the whistle, and nobody's going to go and get it."
 SUBJECT = "octopus thrown on the ice at an ice hockey match for luck, eight arms for eight wins"
-PARTS = {"nucleus": "Fromthetop", "membrane": "Cilia", "cytoplasm": ("Snowflake", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Fromthetop", "membrane": "Cilia", "cytoplasm": ("Snowflake", "even"), "sky": "Rightthroughthemiddle"}
 ORIGIN = {
     "maker": "a living octopus who has not been boiled",
     "today": "two brothers with a fish shop",

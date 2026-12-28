@@ -17,7 +17,7 @@ SEED = 1782
 NAME = "It Is Coming Down When It Is Ready"
 DESCRIPTION = "There's a cat gone up a telegraph pole. Nobody saw it go. And it's got to the top, and there's a bit that goes across, and it's stood on that. And it's been there since dinner time. They've had a tin of tuna out, they've been tapping it with a fork. They've had the lady from number nine, she does a voice. So they've sent for the fire engine. They've not got a big one, it's a small place. And there's a lad gone up in a hat with his arm out, and he's saying come on, come on then. And it's blown itself up. It's gone twice the size. Its tail's like a bottle brush. And he's looked down. And he's held on. And the cat's walked down his back, and down the ladder, one at a time, it's gone past everybody and in at the gate. They've still got to get him."
 SUBJECT = "a cat stuck on the crossarm of a telegraph pole and a fireman on a ladder"
-PARTS = {"nucleus": "Itfits", "membrane": "Thereismoreofhim", "cytoplasm": ("Leaf", "even"), "sky": "Callboxes"}
+PARTS = {"nucleus": "Itfits", "membrane": "Thereismoreofhim", "cytoplasm": ("Leaf", "even"), "sky": "Askingforafriend"}
 ORIGIN = {
     "maker": "a living cat who went up on its own",
     "today": "a fireman who looked down",

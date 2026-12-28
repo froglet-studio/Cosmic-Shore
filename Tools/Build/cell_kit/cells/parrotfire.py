@@ -17,7 +17,7 @@ SEED = 1655
 NAME = "It Says That All Day, Normally"
 DESCRIPTION = "He's called Eric. He's got about nine things he can say, there's hello, there's a rude one, and he can do the microwave. And it's three in the morning. There's a man in bed and there's his little boy down the passage, and he's shouting, Eric is, Anton, Anton, Anton. That's the man. So he says, go to sleep. And he's still going. He's never said it like that before. So he's come down in his pants to put the cloth over him. And he's opened the door and there's an orange light under the kitchen. Well. They all got out. They were stood on the grass in a blanket with the man from next door, watching it go through the roof, and there's him, and there's the boy, and there's Eric on his shoulder, black as anything. And he looks at it for a bit. And he does the microwave. They got a new kitchen. He doesn't go in it. He's got a medal hung up in the cage, and he's had most of the ribbon."
 SUBJECT = "A living parrot raising the alarm in a burning house."
-PARTS = {"nucleus": "Itisawoodenone", "membrane": "Dollshouse", "cytoplasm": ("Repeatafterme", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Itisawoodenone", "membrane": "Dollshouse", "cytoplasm": ("Repeatafterme", "even"), "sky": "Doyouneedahand"}
 ORIGIN = {
     "maker": "a living parrot, and nobody listening",
     "today": "a man in his pants",

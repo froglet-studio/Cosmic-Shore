@@ -17,7 +17,7 @@ SEED = 1930
 NAME = "He Said It Was Flat and He Did Not Say What Was"
 DESCRIPTION = "There's a lady in Queensland and she's got a piano. And there's a note and it doesn't go. It goes, mmf. So she's had the man out. And he's sat down and he's played it and he's gone all the way along. It's gone plink, plink, plink, mmf. And he's said, it's damp. And he's got up and he's put the lid up. And he's put the lid down. And she's said, is it the felt. And he's said, it's not the felt. And he's stood on the stool. And it's six foot, and it's been in there since the summer, because it likes the G. It's warm when somebody plays it. So he's tuned it round the snake. And he's wrote on the bill, do not play anything with a lot of G in."
 SUBJECT = "carpet python found inside a grand piano by the piano tuner"
-PARTS = {"nucleus": "Fromthetop", "membrane": "Halfofhimishome", "cytoplasm": ("Ring", "even"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Fromthetop", "membrane": "Halfofhimishome", "cytoplasm": ("Ring", "even"), "sky": "Slowlyatfirst"}
 ORIGIN = {
     "maker": "a living python who likes a G",
     "today": "a man who has come to tune it",

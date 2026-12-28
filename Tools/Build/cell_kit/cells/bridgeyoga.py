@@ -472,7 +472,7 @@ SHOTS = {
     "ping": look(at_(0.34, 260, 470)[0], at_(-0.2, 0, 250)[0], 106, UP),
     "stone": look(at_(-1.86, 90, 230)[0], at_(-1.1, 0, 170)[0], 106, at_(-1.5)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Itisallintheneck", "cytoplasm": ("Birdsong", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Peel", "membrane": "Itisallintheneck", "cytoplasm": ("Birdsong", "even"), "sky": "Loweryet"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -17,7 +17,7 @@ SEED = 1575
 NAME = "He Goes In Backwards"
 DESCRIPTION = "You'd think he wouldn't. He's a cat. But it's forty-one degrees and he's got a coat on, and there's a pool, and he turns round and he goes in bottom first. He lets himself down. That's so he can see who's coming, and it's so he doesn't get it in his eyes, he can't be doing with that. And he stops when it's up to his neck. He lies there like somebody's uncle. He'll be in there till five. And something's come down the river, it's a coconut, and he puts out a paw, and it goes under. It comes up again. He gives it another. He weighs as much as three of you and he's eaten a buffalo, and he's got both arms round it and he's on his back. He's looked up. There's a deer on the bank that'd come down for a drink, and it's seen all of that. He's put it down. He's looking at something in the other direction."
 SUBJECT = "Bengal tiger bathing in a pool backwards in the heat, playing with a floating coconut, Sundarbans."
-PARTS = {"nucleus": "Itfits", "membrane": "Swimmingbaths", "cytoplasm": ("Bubbles", "even"), "sky": "Sundown"}
+PARTS = {"nucleus": "Itfits", "membrane": "Swimmingbaths", "cytoplasm": ("Bubbles", "even"), "sky": "Backbackhesaid"}
 ORIGIN = {
     "maker": "living tigers, and a coconut",
     "today": "somebody with a coat on in May",

@@ -554,7 +554,7 @@ SHOTS = {
     "draw": look(spot(0.80, 20, 150)[0], spot(1.3, 0, 150)[0], 106, at_(1.1)[1]),
     "try": look(spot(1.94, -190, 260)[0], spot(2.3, 0, 80)[0], 104, at_(2.2)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Hewasinvited", "cytoplasm": ("Birdsong", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Hewasinvited", "cytoplasm": ("Birdsong", "streams"), "sky": "Doyouneedahand"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
