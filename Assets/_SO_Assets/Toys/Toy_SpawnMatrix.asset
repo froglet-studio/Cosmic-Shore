@@ -34357,6 +34357,90 @@ MonoBehaviour:
     - shelf: NobodySweepingFlora
       config: NobodySweeping Flora Time
       id: 48f863d6590330a878a853d200d873f5
+  - Name: WhiteMostOfTheYear
+    configs:
+    - shelf: WhiteMostOfTheYearFlora
+      config: WhiteMostOfTheYear Flora Charge
+      id: cbe164714bc05a96fb3ffe26c1384a1d
+    - shelf: WhiteMostOfTheYearFlora
+      config: WhiteMostOfTheYear Flora Mass
+      id: bfcd0fc33b975a5af95ba5d41744f1f7
+    - shelf: WhiteMostOfTheYearFlora
+      config: WhiteMostOfTheYear Flora Space
+      id: b244e73d9ab7ff1c80d8038a38af408a
+    - shelf: WhiteMostOfTheYearFlora
+      config: WhiteMostOfTheYear Flora Time
+      id: a8d0623500f30ad5a98271c699637192
+  - Name: NeverHeardOfRain
+    configs:
+    - shelf: NeverHeardOfRainFlora
+      config: NeverHeardOfRain Flora Charge
+      id: d39f9ed09548bbdc0dab91841b71afad
+    - shelf: NeverHeardOfRainFlora
+      config: NeverHeardOfRain Flora Mass
+      id: 55b8d01a8c229f535c93a0fbebe22bd0
+    - shelf: NeverHeardOfRainFlora
+      config: NeverHeardOfRain Flora Space
+      id: 01d2c7a72336251a7109be87e9b75a99
+    - shelf: NeverHeardOfRainFlora
+      config: NeverHeardOfRain Flora Time
+      id: c841c02997bfa6d30ce3791cc786f5d3
+  - Name: UpBeforeTheSun
+    configs:
+    - shelf: UpBeforeTheSunFlora
+      config: UpBeforeTheSun Flora Charge
+      id: c5a4005630d846b95b7b3d32cfbe50f2
+    - shelf: UpBeforeTheSunFlora
+      config: UpBeforeTheSun Flora Mass
+      id: e4d63a1918fecd3f6584c3b48fda4166
+    - shelf: UpBeforeTheSunFlora
+      config: UpBeforeTheSun Flora Space
+      id: c1df2c908edc461b0d4f61770421546a
+    - shelf: UpBeforeTheSunFlora
+      config: UpBeforeTheSun Flora Time
+      id: e5670ab9bbd138e67d851cf47a174ae2
+  - Name: RoomInFront
+    configs:
+    - shelf: RoomInFrontFlora
+      config: RoomInFront Flora Charge
+      id: e12ab053a34ea5eee56f7a55423273fa
+    - shelf: RoomInFrontFlora
+      config: RoomInFront Flora Mass
+      id: 4b9958f53f2e8e0bb60e77f75ef1e27a
+    - shelf: RoomInFrontFlora
+      config: RoomInFront Flora Space
+      id: 3667ec0e997c44a6b4cd9361623b7114
+    - shelf: RoomInFrontFlora
+      config: RoomInFront Flora Time
+      id: 2b94d450beebf6a66443daa6951b040c
+  - Name: NotComingBack
+    configs:
+    - shelf: NotComingBackFlora
+      config: NotComingBack Flora Charge
+      id: 9b3bf3d5b08c41d75383bd141d0adbe5
+    - shelf: NotComingBackFlora
+      config: NotComingBack Flora Mass
+      id: d8269ef9cc65a48de79305c1e7cdb98b
+    - shelf: NotComingBackFlora
+      config: NotComingBack Flora Space
+      id: b539d1796835ba423932b9fcc1c6ddf6
+    - shelf: NotComingBackFlora
+      config: NotComingBack Flora Time
+      id: b27f8d14bd75a12f7d6c02aee69ce8ea
+  - Name: EverybodySeesEverybody
+    configs:
+    - shelf: EverybodySeesEverybodyFlora
+      config: EverybodySeesEverybody Flora Charge
+      id: 191c94dd56ad070c78c91ef4845b0af4
+    - shelf: EverybodySeesEverybodyFlora
+      config: EverybodySeesEverybody Flora Mass
+      id: fe3f6c37ed36efc86ba5d7e5b1568d8f
+    - shelf: EverybodySeesEverybodyFlora
+      config: EverybodySeesEverybody Flora Space
+      id: 87bda27ca704ce187a4e13e8dcaeacf5
+    - shelf: EverybodySeesEverybodyFlora
+      config: EverybodySeesEverybody Flora Time
+      id: fb58915c4dcc3b3efd386735a068ab31
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -39324,6 +39408,18 @@ MonoBehaviour:
     Description: "None of them has brakes. Each element is its own plant."
   - Species: NobodySweeping
     Description: "Some of it is dust, and all of it is late. Each element is its own plant."
+  - Species: WhiteMostOfTheYear
+    Description: "One of them wears the snow, and one wears a tooth. Each element is its own plant."
+  - Species: NeverHeardOfRain
+    Description: "Two of them have never had a drink. Each element is its own plant."
+  - Species: UpBeforeTheSun
+    Description: "One of them is why the rest are awake. Each element is its own plant."
+  - Species: RoomInFront
+    Description: "One of them forgot the pocket, and does not like it mentioned. Each element is its own plant."
+  - Species: NotComingBack
+    Description: "Each was common until it met us. Each element is its own plant."
+  - Species: EverybodySeesEverybody
+    Description: "It is very flat there, and everyone is polite until evening. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

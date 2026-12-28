@@ -1444,6 +1444,10 @@ Each of these was wrong in the first picture and right after the change named.
 * A rolled-up animal needs one thing sticking out to say who it is: two feelers made the ball a pill bug.
 * A thin tail streamer that hangs from a bird on a branch is a leg. Give the set a peacock or a pheasant and the eye goes to the tails.
 * The spikes of one round ball say virus; three other grains beside it say pollen.
+* Four whole animals from one place, each on its own strip of ground, are named without fail: the certain ones (giraffe, camel, toucan, walrus) carry the weak ones (wombat, moa, great auk). Put at least two certain ones in a set.
+* A curled-up animal is a loaf and an owl from in front at this size is a person in a hood: use the side view.
+* Two horns side by side say cow; one long horn says antelope. A beak drawn as a filled shape touching the face beats a chain of tiles, which floats away.
+* Stripes may be gaps between bars, but a body made only of bars is a rib cage: keep the shoulders solid.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 NeverHeardOfRain, UpBeforeTheSun, EverybodySeesEverybody, RoomInFront, NotComingBack, WhiteMostOfTheYear (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NeverHeardOfRain**: is the scorpion's ring of a tail too big?
+2. **UpBeforeTheSun**: does the cow read as a cow, with its horns and udder?
+3. **EverybodySeesEverybody**: is the lion's mane a mane, or a flower?
+4. **RoomInFront**: is the joey seen in the pouch? Is the last one a numbat?
+5. **NotComingBack**: is it understood that all four are gone?
+6. **WhiteMostOfTheYear**: is the bear a bear, beside its three neighbours?
+
 ## 🔴 SidewaysClub, MostlyWater, DownhillFromHere, SomethingToSneezeAt, LongStoryBehind, NobodySweeping (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
