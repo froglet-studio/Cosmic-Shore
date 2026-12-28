@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, There Is a Way of Doing It and He Was Shown and He Did Not to There Is One in the Straw and It Has Been in There an Hour (2026-12-27, `claude/forest-cells-165`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{mangowood,pricklypearwood,laurelwreathwood,ashkeywood,tarowood,woadwood,leekwood,courgettewood,indigowood,treetubewood,woodenchainwood,cassavawood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] There Is a Way of Doing It and He Was Shown and He Did Not: in between the blocks, along one row and back down the next, and come out sticky.
+- [ ] He Sells Balloons and He Has Turned Down the Wrong Road: in and out between the pads and keep your elbows in.
+- [ ] He Came Second and It Was a Good Second and He Is Fine: in through the gap at the top, down the one side among the leaves, and up the other.
+- [ ] One of Them Is the Key and He Is on His Sixty Third: round the ring and in and out of the keys, and see if you can hear one that is iron.
+- [ ] He Has Counted His Ears Again and It Still Comes to Eleven: up between the stalks, and round under the ears, and do not say anything that you do not want heard.
+- [ ] He Has Done His Own Back and Nobody Has Liked to Tell Him: in along the one spiral, round the middle, and out along another.
+- [ ] He Has Slept in the Shed with It Since the End of August: down through the fan at the top and between the skins, round the core, and out under the roots.
+- [ ] It Was a Courgette on Friday and They Were Back on Sunday: into the flower and round the core, and then go out along the back of the marrow from end to end.
+- [ ] It Does Not Come off and She Has Shaken All Their Hands: round between the sheets and through the gaps, and do not touch anything that is still green.
+- [ ] There Is One in Every One of Them and They Can Hear You: low along the rows and knock on one.
+- [ ] He Will Do the Dishes When He Gets to the End of the Tree: in through one link and out through the next, all the way round to the log.
+- [ ] There Is One in the Straw and It Has Been in There an Hour: down past the straw to the bottom, in among the pearls, and come up on the other side.
+
 ## 🔴 Twelve forests, It Has Got All Its Thorns up for Somebody Who Has Gone to There Was a Meeting and It Has Been Called That Ever Since (2026-12-27, `claude/forest-cells-164`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{honeylocustwood,seabuckthornwood,stringofpearlswood,toadlilywood,telegraphplantwood,clockvinewood,larkspurwood,treeofheavenwood,jutewood,tworoadswood,sweetgumwood,tamarillowood}.py`.
