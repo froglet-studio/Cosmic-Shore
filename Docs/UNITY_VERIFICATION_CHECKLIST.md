@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 ExtraPetal, CountTheLegs, SeeingRed, PayMeTomorrow, NoSweat, SavedForLater (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ExtraPetal**: does the crystal in front of the fangs leave the spider whole?
+2. **CountTheLegs**: can the four small legs under the wing be told from the bird's own two?
+3. **SeeingRed**: is the stream of drops seen from both sides?
+4. **PayMeTomorrow**: do the bats read from behind?
+5. **NoSweat**: do the flat tiles round the pig read as mud?
+6. **SavedForLater**: does the web behind the spider clutter it?
+
 ## 🔴 UpTheStairs, DrinksTheFog, Foretold, OneRoomEach, MindYourNose, SecondHelping (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

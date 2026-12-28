@@ -1259,6 +1259,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **A fin or a sail is laid in courses along the body, each shorter than the last.** A row of upright sticks is a comb.
 * **A young one doing the same as its mother says learned, not found**: a dolphin with a sponge was a fish biting an urchin until the calf wore one too.
 * **Check that the species name is free as well as the module name**: one landed over an older plant of the same name (the landing script now looks).
+* **A spider needs its small head with eyes and fangs below the round belly and four full pairs of legs**; with three pairs it was a beetle to one judge of two.
+* **An animal on a flower: the flower side on, the animal upright above it.** On the petals, seen from above, it vanished into them.
+* **A flat animal is drawn flat**: a horned lizard as tall as it was long was a stegosaurus.
+* **The strange true detail named it**: four small legs under a jacana's wing, blood from a lizard's eye. Both judges knew the story at once.
+* **A web can stand behind an animal** when its threads are under 3 units wide and the animal's tiles over 6.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

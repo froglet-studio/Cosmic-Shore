@@ -29219,6 +29219,90 @@ MonoBehaviour:
     - shelf: MindYourNoseFlora
       config: MindYourNose Flora Time
       id: 56bc4dd7524ac41648ddeb2c416a4bae
+  - Name: ExtraPetal
+    configs:
+    - shelf: ExtraPetalFlora
+      config: ExtraPetal Flora Charge
+      id: 6bb043ea2e95fda0d7200da5b1f47b20
+    - shelf: ExtraPetalFlora
+      config: ExtraPetal Flora Mass
+      id: d6cf428cf3d0a8aba48516c4205cf821
+    - shelf: ExtraPetalFlora
+      config: ExtraPetal Flora Space
+      id: b4e6e8d7ec37d7fa93fe2aac01910236
+    - shelf: ExtraPetalFlora
+      config: ExtraPetal Flora Time
+      id: 495fb87bcf5c999a7f2f676c171e584c
+  - Name: PayMeTomorrow
+    configs:
+    - shelf: PayMeTomorrowFlora
+      config: PayMeTomorrow Flora Charge
+      id: 0865d87330f63d7d6efd278c2cff4cde
+    - shelf: PayMeTomorrowFlora
+      config: PayMeTomorrow Flora Mass
+      id: a7b00cd33828853d974df95adc2fa073
+    - shelf: PayMeTomorrowFlora
+      config: PayMeTomorrow Flora Space
+      id: ca7643e513013b961c50254ab751d6f9
+    - shelf: PayMeTomorrowFlora
+      config: PayMeTomorrow Flora Time
+      id: 3a845222ac1d9b2efe8f5ccaf67a1d7a
+  - Name: SavedForLater
+    configs:
+    - shelf: SavedForLaterFlora
+      config: SavedForLater Flora Charge
+      id: febb01f5c239a7f3ba761333445f5a4a
+    - shelf: SavedForLaterFlora
+      config: SavedForLater Flora Mass
+      id: 645e52f9bef8d0c41f3733cae0f81366
+    - shelf: SavedForLaterFlora
+      config: SavedForLater Flora Space
+      id: 8567ae73dbca22a3648014116507c26d
+    - shelf: SavedForLaterFlora
+      config: SavedForLater Flora Time
+      id: c18ac34551ff15be9e42d73bcf7f9852
+  - Name: CountTheLegs
+    configs:
+    - shelf: CountTheLegsFlora
+      config: CountTheLegs Flora Charge
+      id: 49dd628318fd85ca76dd35f34a52086c
+    - shelf: CountTheLegsFlora
+      config: CountTheLegs Flora Mass
+      id: 5074e1cfb8152153722bccc50c351512
+    - shelf: CountTheLegsFlora
+      config: CountTheLegs Flora Space
+      id: e8a66a62ac9aafeaf2146383104d71e1
+    - shelf: CountTheLegsFlora
+      config: CountTheLegs Flora Time
+      id: 0d9813e612b7425a7c6624f2025f3069
+  - Name: NoSweat
+    configs:
+    - shelf: NoSweatFlora
+      config: NoSweat Flora Charge
+      id: 7197b5cb8eaf3402c5a82d749eaf466a
+    - shelf: NoSweatFlora
+      config: NoSweat Flora Mass
+      id: e4ea4e016954e4d7588caf508415ddd3
+    - shelf: NoSweatFlora
+      config: NoSweat Flora Space
+      id: fe1b3e88e5e6ab6e03a5a3a136942f9b
+    - shelf: NoSweatFlora
+      config: NoSweat Flora Time
+      id: 553941ecd5f6a7924e2c71c1375068a3
+  - Name: SeeingRed
+    configs:
+    - shelf: SeeingRedFlora
+      config: SeeingRed Flora Charge
+      id: e6925bf312675f7a0b52fd12bc0bc5a5
+    - shelf: SeeingRedFlora
+      config: SeeingRed Flora Mass
+      id: 3acd4778233c2f07871e62fd99678462
+    - shelf: SeeingRedFlora
+      config: SeeingRed Flora Space
+      id: e245482ff3307f691614d8f1e2017a98
+    - shelf: SeeingRedFlora
+      config: SeeingRed Flora Time
+      id: 9fed86475cde1c3c1fe28cc7b1ed262a
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -33452,6 +33536,18 @@ MonoBehaviour:
     Description: "Somebody saw the flower and said there must be a tongue that long. It took forty years to turn up. Each element is its own plant."
   - Species: MindYourNose
     Description: "Her mother showed her which one to wear. Each element is its own plant."
+  - Species: ExtraPetal
+    Description: "The bee counted the petals and got it wrong. Each element is its own plant."
+  - Species: PayMeTomorrow
+    Description: "It remembers who paid. Each element is its own plant."
+  - Species: SavedForLater
+    Description: "It comes with its own cupboard and its own string. Each element is its own plant."
+  - Species: CountTheLegs
+    Description: "Ten legs, one bird, and nobody else home. Each element is its own plant."
+  - Species: NoSweat
+    Description: "It cannot sweat, so it bought a coat. Each element is its own plant."
+  - Species: SeeingRed
+    Description: "It had tried looking frightening. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
