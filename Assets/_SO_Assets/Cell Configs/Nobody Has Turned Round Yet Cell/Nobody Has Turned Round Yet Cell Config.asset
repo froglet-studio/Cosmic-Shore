@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Turned Round Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Turned Round Yet
+  Description: The core is who is it. He is a big one. He has his face to the wall, and he has to count up to ten and turn round, and if he sees you move then you are out. And he is very good at most things, but he had never been much of a counter. He has got as far as six. So they are all still waiting. There are a hundred and thirty of them, all the way up. They are on one leg. They have got their arms out. There is one that was just about to sneeze. And nobody has moved, not for ninety million years, not even when it all went dark, and not when the sea came, because he has not turned round yet, and he might. And then on Monday somebody took the front off. It was Professor Tiggs, with a lamp and a very small brush. And she has started on the little one by the door. She is doing its ribs. She is ever so careful, she goes in and out, and in between. And it has not laughed. It has got its teeth together. But there is dust coming off the ceiling. And she wrote down in her book, left leg up, and she went to get her tea. And she has come back, and she has looked at it, and she has crossed that out, and she has put, right leg up. She thinks that she may need a holiday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd937528b686c54b41b0e8882c8d015a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16b43748645e16828eafd2f64bf54f5c, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 40d1df0535d57eae33556514b7881792, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b2c4f625f9178ec8ebb1fb1f91944031, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11900
+    RestlessExit: 11700
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 169584200
+    RestlessExitVolume: 169581000
+    FrenzyEnterVolume: 169637600
+    FrenzyExitVolume: 169628000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have Arrived Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have Arrived
+  Description: The core is the thing in the front of the coach that tells you where to go. It is round, and it has got an arrow on it, and it has never once been sorry. It said turn left at the goat. It said carry on up the river. The driver did say that it did not look like Bournemouth. And it said, in a very nice voice, you have arrived. So here they all are. There are fifty-two of them, and they have got buckets. The hermit has not seen anybody since the spring of 1988, and he came up here for that. He has had a look at them. He has gone in and come out again. Then he went and got his kettle, and he has got one cup. A lady called Maureen has asked him what time is dinner. They are putting up the windbreaks. The road goes back down round and round the mountain, and there is another coach on it. There are nine. They have all got the same thing in the front, and it is talking to all of them, very nicely, and it is telling them that there is a car park.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d2bf04289f06ee58b34912531010d5c7, type: 3}
+  Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 436d0e018cd0cfe46f30eea5139d1df6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5b19362f01761d51fb2e046dddcd08e8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 75984200
+    RestlessExitVolume: 75981000
+    FrenzyEnterVolume: 76039600
+    FrenzyExitVolume: 76030000

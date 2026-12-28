@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That He Hoped There Would Be a Really Big One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That He Hoped There Would Be a Really Big One
+  Description: There was a rock, and ships used to bang into it, and nobody had ever put anything on it, because it was fourteen miles out and the sea went right over the top. And there was a man who did jokes. He had a house, and if you sat in one chair then it went down the cellar, and if you sat in another chair then it held on to you. And he said, I will do it. And everybody said, oh dear. And he was half way through and some French people came in a boat and they pinched him. And their king said, put him back, I am only at war with the English, I am not at war with everybody. So he finished it. And it had got a balcony, and it had got a weathercock, and it had got a bedroom with gold on the ceiling. And it had flags on it, and it had some writing. And it had a crane out of the window for the shopping. And it had sixty candles. And it looked like a birthday cake. And people said that it would not last. And he said, I would like to be in it when there is the worst storm that there ever was. And there was one. And it was that November. And he was in it. And in the morning there was just a bit of chain, and it was stuck in a crack.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13576aa3603b3465161c540189ede60c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8fdf6f52b9eb0b436b631652364da385, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 36d2772bd9cf36e341a6f022cc97cbec, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3e8f2a7b3dcd6c3cf029775f98721ba4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c30b3d251fb848dbdcf309d78938dec6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 97994200
+    RestlessExitVolume: 97991000
+    FrenzyEnterVolume: 98040600
+    FrenzyExitVolume: 98031000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said He Had Not Even Told Them the Half of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said He Had Not Even Told Them the Half of It
+  Description: He had been away for twenty four years, and when he got home nobody knew who he was. And then there was a war, and he was on the wrong boat, and they put him in prison. And there was a man in there already, and he wrote books, and he had not got anything to write about. And he said, where have you been then. And he told him. And he said that there was some black stone, and that they set fire to it. And he said that they had money and it was only paper. And he said that there was a city with twelve thousand bridges. And there was a nut as big as your head and it had got a drink in it. And there was a dog as big as a donkey. And there was a bridge with lions on, and they were all different. And there was a desert, and it talked to you at night, and it knew your name. And the man wrote it all down as fast as he could. And the guards used to come in and sit on the bed. And he got let out, and there was the book, and everybody read it. And they did not believe a word. And they called him Mister Million. And there were children who ran after him. And he was an old man and he was in bed, and somebody said, go on, you made it up. And he said, no. He said, I have not told you the half of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6c2bccd366376116ba30a4022d1b7bd1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 62b3039a643b1c8a2046a1f8063775c8, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b8b239a719b61c481510a1f419480ac2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c45caba494a3c20b1987678ac8318f60, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 68930200
+    RestlessExitVolume: 68927000
+    FrenzyEnterVolume: 68976600
+    FrenzyExitVolume: 68967000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Still Too Hot Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Still Too Hot
+  Description: The core is the spoonful. It has been up here for a minute and a half. They sail by it. When she blows on it the whole of the fleet goes out, and when she stops to breathe in they all come back again. There is a man on the harbour wall with a flag for each. The big ones wait for a yawn. It is two hundred and four fathoms down to the pattern on the plate, and it is boiling all the way. Everybody knows that it is too hot. You can see the steam. Everybody has burnt their tongue on it before, on a Tuesday, on this soup. The old hands say to give it five minutes, and to go in from the edge, and no one has ever given it five minutes. She says that it is fine now. She says it in a very odd voice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 89fedabd079aa7025dd938f9f9c22329, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2d8f42adc20eb4efe615f83b3c7e983d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 709eb8db21600c36d9ca806faf782ef8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 163810200
+    RestlessExitVolume: 163807000
+    FrenzyEnterVolume: 163863600
+    FrenzyExitVolume: 163854000

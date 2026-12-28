@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Taking the Tent Down With Us In It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Taking the Tent Down With Us In It
+  Description: The circus is over, the king pole is coming out, and the striped roof is sinking slowly over everybody who stayed for the last bow.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: dff8439f318c54b0f3891c966da833c9, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c2f9742da2e9c06d2c024f8c1a8b8643, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 722cfb9140393f38b130a49982880410, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 96066200
+    RestlessExitVolume: 96063000
+    FrenzyEnterVolume: 96113600
+    FrenzyExitVolume: 96104000

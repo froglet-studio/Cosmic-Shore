@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -182,6 +183,7 @@ def build(w):
     sheet(w, 0.0, 1.0, LEDGES * 3, "ledge", lambda h, i: W.BLUE if h % 3 != 1 else A if h % 6 < 3 else B)
     sheet(w, 1.0, 1.45, 4, "desert", lambda h, i: W.BLUE if h != 1 else B)
     core(w)
+    air.fill(w, "cactus", "trail", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="star")
     land.first(w, "people", "stick", "fire", "rig", "car", "tent", "ledge", "desert", "core")
     room.open_starts(w)
 
@@ -214,7 +216,7 @@ SHOTS = {
     "camp": look(eye(0.05, 790, 520), eye(0.4, 930, 420), 98, Y),
     "up": look(eye(3.9, 470, -330), eye(4.4, 800, 200), 108, Y),
 }
-PARTS = {"nucleus": "Chairs", "membrane": "Mudflat", "cytoplasm": ("Kindling", "streams"), "sky": "Cameltrain"}
+PARTS = {"nucleus": "Chairs", "membrane": "Onlysomuch", "cytoplasm": ("Kindling", "streams"), "sky": "Threeriddles"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

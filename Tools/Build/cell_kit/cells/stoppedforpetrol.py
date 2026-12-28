@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -393,6 +394,7 @@ def build(w):
     looking(w)
     country(w)
     core(w)
+    air.fill(w, "bottle", "road", (W.TEAMS[0], W.TEAMS[2], W.TEAMS[1]), SHOTS, SEED, second="car")
     land.first(w, "eye", "string", "feeler", "luggage", "wheel", "car", "caravan", "ribbon", "crown", "tail", "leg", "face", "door", "hole", "front", "neck", "guitar", "stalk", "prawn", "pineapple", "wool", "banana", "potato", "sign", "bush", "road", "dirt", "core")
     room.open_starts(w)
 
@@ -425,7 +427,7 @@ SHOTS = {
     "sheep": look(at(LEAD + 1.72, 0.06, 640), at(LEAD + 2.09, -0.48, 600), 104, at(LEAD + 2.0)),
     "far": look(at(LEAD + 3.7, 0.42, 1130), at(LEAD + 3.65, 0.0, 520), 104, at(LEAD + 3.2)),
 }
-PARTS = {"nucleus": "Fruitbowl", "membrane": "Cactusrow", "cytoplasm": ("Tropics", "even"), "sky": "Saguaro"}
+PARTS = {"nucleus": "Fruitbowl", "membrane": "Middleoftheroad", "cytoplasm": ("Tropics", "even"), "sky": "Saguaro"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

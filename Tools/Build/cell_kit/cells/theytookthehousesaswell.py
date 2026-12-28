@@ -231,7 +231,7 @@ SHOTS = {
     "inside": eye([560, 420, -620], [0, -420, 0], 96),
     "tree": eye([-900, 160, -760], [-300, 0, 0], 84),
 }
-PARTS = {"nucleus": "Signposts", "membrane": "Script", "cytoplasm": ("Leaf", "even"), "sky": "Woodland"}
+PARTS = {"nucleus": "Threeofus", "membrane": "Script", "cytoplasm": ("Leaf", "even"), "sky": "Woodland"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

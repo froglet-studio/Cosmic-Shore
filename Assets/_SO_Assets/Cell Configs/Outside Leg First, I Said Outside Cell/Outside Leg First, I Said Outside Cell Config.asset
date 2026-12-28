@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Outside Leg First, I Said Outside Cell Config
+  m_EditorClassIdentifier:
+  CellName: Outside Leg First, I Said Outside
+  Description: It is ever so easy. You have got your outside leg and you have got your inside leg, and the inside one is his as well. And you say, on three. And he says, on three, or after three. And there is a bang. And there is a big fir and a very little birch, and he is just carrying her, she has not touched the ground, she is waving. And there are two poplars who have been married for sixty years, and they are not speaking, there was something about a gate, and they are miles in front. Out, in, out, in. They have not looked at each other once. And there are two brothers, and they are both going the way that they think. And there is a pair down. They are lying there on their backs with three legs in the air, and they can not stop laughing, and they have been lapped. And there is one on his own who has not got anybody, he has tied his leg to his other leg. And at the end of it somebody comes with the scissors, and she says, there you are, you can go now. And the poplars look at the scissors. And he says, well, it does seem a shame, now that we have got going. Fly along the track in between them, over the ones who have fallen down, right round the light, and out, in, out, in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b1bd56871b173e20a5ddd816fb5e837f, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6c6b5c64a36927b93d7677b18d898976, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c822d344cfc80f52b912cb47f436eb6f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 6885200
+    RestlessExitVolume: 6882000
+    FrenzyEnterVolume: 6932600
+    FrenzyExitVolume: 6923000

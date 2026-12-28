@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -487,6 +488,7 @@ def build(w):
     yachts(w)
     sea(w)
     core(w)
+    air.fill(w, "star", "trail", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="boat")
     land.first(w, "hat", "head", "arm", "man", "pelican", "string", "cross", "bell", "net", "fin", "leg", "body", "wreck", "half", "silk", "fire", "box", "deck", "hull", "planks", "bridge", "side", "mast", "sail", "steam", "smoke", "sea", "core", "core")
     room.open_starts(w)
 

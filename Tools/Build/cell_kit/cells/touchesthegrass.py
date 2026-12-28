@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -310,6 +311,7 @@ def build(w):
     dancers(w)
     gardens(w)
     core(w)
+    air.fill(w, "tree", "rope", (W.TEAMS[0], W.TEAMS[1], W.TEAMS[2]), SHOTS, SEED, second="leaf")
     land.first(w, "man", "vine", "plank", "pole", "rung", "stick", "brace", "skirt", "soft", "thatch", "frond", "trunk", "green", "bush", "core")
     room.open_starts(w)
 

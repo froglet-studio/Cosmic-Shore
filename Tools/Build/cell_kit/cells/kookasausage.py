@@ -17,7 +17,7 @@ SEED = 1608
 NAME = "It Only Wanted the End One"
 DESCRIPTION = "You've got to keep moving. That's what he tells people. You stand there with your tongs and you keep looking round. So he's got the onions on, and he's got a beer, and somebody says something to him about the cricket. That's all it took. It doesn't make a noise, it comes in from behind, it's got a run at it from the gum tree. And it's gone. And he looks down, and there's a gap. It's up on the branch, it's got hold of the end one. Well, he'd not cut them up. So there's nine of them, they're all coming out of its mouth, they go right round and down, one's still on the grill. And it bangs it on the branch. It does that with a snake, it thinks it's a snake, it's making sure. It's giving it a proper whack. And everybody's stood there with a bit of bread. And then it starts laughing. And there's another one across the road starts, and there's one on the roof. He says, that's not at me, it's territorial."
 SUBJECT = "Kookaburra stealing sausages from a barbecue, string of sausages in its bill, gum tree, Australia."
-PARTS = {"nucleus": "Suds", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Threeofus", "membrane": "Elevenofthem", "cytoplasm": ("Leaf", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "a living kookaburra, and somebody who looked round",
     "today": "a man with some tongs",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were a Hundred and Thirty Ships and It Was His Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were a Hundred and Thirty Ships and It Was His Go
+  Description: It was a nice evening, and it was on the grass, and you could see the sea from there. And he had got two left. And he was winning, or he said that he was. And a man came running up the hill, and he was called Fleming, and he could not talk. He put his hands on his knees. And then he said, it is them. And they all looked, and it was a line, and it was seven miles long, and it was Spain. And it had got castles on it. And everybody dropped what they had got. And somebody said, run. And he did not run. He had a look at the grass, and he had a look at the little white one down at the end, and he licked his finger and he held it up. And he said, there is plenty of time to finish the game and beat them as well. And some people think that he was ever so brave. And some people say that the tide was coming in, and you could not have got a boat out for hours if you had gone down there and pushed. And he knew that, and he did not say it. And he bent down, and he let go, and it went ever so slowly, and it curled round. And everybody watched it, and there were a hundred and thirty ships and nobody was looking at them. And there were bonfires all the way to Scotland by then. And nobody wrote down who won.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0f4f4bfd2af3693ccc9a40046aed6c10, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 36d2772bd9cf36e341a6f022cc97cbec, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5ed7b0a4419a92c3c6fc7a099365a1e0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d701c67b06e2befa883d0c02e48b9c90, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 48847200
+    RestlessExitVolume: 48844000
+    FrenzyEnterVolume: 48893600
+    FrenzyExitVolume: 48884000

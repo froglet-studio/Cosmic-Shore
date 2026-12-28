@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Told Him That It Was Going to Rain a Lot Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Told Him That It Was Going to Rain a Lot
+  Description: He was a carpenter, and he was old, and he had got a lodger. And the lodger was very keen on his wife. And he had a book about the stars, and he said that he had been reading it. And he said, do not tell anybody, but it is going to rain on Monday. And it is going to be as bad as the one with the ark. And the old man was so upset. And he said, what about my wife. And the lodger said, you want three tubs, and you want to hang them up in the roof, and we will each get in one. And put a sandwich in. And have an axe, and when the water gets up to you then you can cut the string, and we will float out through the gable, and I will say good morning. So he did it. And they got up the ladders, and they got in. And he was tired out, and he went to sleep. And the other two got out again. And there was a man outside, and he had been kissed by the wrong thing, and he had gone and got a hot poker. And somebody shouted, water, water. And the old man woke up. And he thought, here it is. And he got his axe.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1d96bf7ea8a3cc744f61e587caf049b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 31e64ef62f035f46cf84104a51594e47, type: 3}
+  Sky: {fileID: 2100000, guid: c723a4910bbf38c01f15a9c44bafbf92, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f909a4969e476df2198b04ca272dacb0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 178647e9be944e926ffa4b92e2977e40, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 65197200
+    RestlessExitVolume: 65194000
+    FrenzyEnterVolume: 65243600
+    FrenzyExitVolume: 65234000

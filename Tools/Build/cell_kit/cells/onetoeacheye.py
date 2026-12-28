@@ -190,7 +190,7 @@ SHOTS = {
     "deep": eye([180, 130, 1160], [-120, -120, 560], 108),
     "nose": eye([420, -120, -1080], [-60, -420, -300], 96),
 }
-PARTS = {"nucleus": "Iris", "membrane": "Watchers", "cytoplasm": ("Ladybird", "even"), "sky": "Sierra"}
+PARTS = {"nucleus": "Iris", "membrane": "Watchers", "cytoplasm": ("Ladybird", "even"), "sky": "Tenpaces"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Lotus", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.55},

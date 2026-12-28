@@ -220,7 +220,7 @@ SHOTS = {
     "above": {"pos": P(200, 1040, 360).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(120, -560, 930).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Spacewalk", "membrane": "Dandelions", "cytoplasm": ("Overhead", "even"), "sky": "Nearmoon"}
+PARTS = {"nucleus": "Catinfront", "membrane": "Cleanover", "cytoplasm": ("Overhead", "even"), "sky": "Goingover"}
 FLORA = [
     {"species": "Conifer", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.6},
     {"species": "Clubmoss", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

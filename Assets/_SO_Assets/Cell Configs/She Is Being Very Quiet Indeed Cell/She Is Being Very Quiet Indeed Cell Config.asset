@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is Being Very Quiet Indeed Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is Being Very Quiet Indeed
+  Description: The core is the light on the landing. It has not gone on yet. She has got her shoes in her hand. She did the key like a safe breaker, and she did the door like somebody carrying soup. Now it is only the stairs. She knows which ones they are. It is the third, and the seventh, and the one at the turn, and you have to go right over that one on the rail. The cat has come down to say hello. It has got its bell on. The umbrella stand has been in that hall for forty years and it has only ever wanted one thing. She has got as far as the eleventh. She has not breathed since the gate. There is somebody sitting at the top in the dark, in his dressing gown, with his arms folded. He heard the bus. He heard her laugh at the corner. He thinks that she is doing it very well, and he is going to let her get to the top.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 019803b1f6a9b8bd1822db4b81f5a7ab, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 18ca9fb4531e5065cc101b704a59f111, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 946a46cd89600ee47d3734e2645e20fd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 118f02b06a098ee1694753d7cd134bc7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 143175200
+    RestlessExitVolume: 143172000
+    FrenzyEnterVolume: 143238600
+    FrenzyExitVolume: 143229000

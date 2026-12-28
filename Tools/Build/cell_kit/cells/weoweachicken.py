@@ -219,7 +219,7 @@ SHOTS = {
     "chicken": eye([1040, -360, -1000], [420, -480, 0], 82),
     "above": eye([520, 860, -900], [0, 0, 0], 90),
 }
-PARTS = {"nucleus": "Fruitbowl", "membrane": "Arches", "cytoplasm": ("Leaf", "even"), "sky": "Cloister"}
+PARTS = {"nucleus": "Weathervane", "membrane": "Arches", "cytoplasm": ("Leaf", "even"), "sky": "Cloister"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

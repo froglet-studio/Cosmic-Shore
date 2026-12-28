@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Thought That It Was a Bit of Fluff and Then It Fired Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Thought That It Was a Bit of Fluff and Then It Fired
+  Description: He was from a long way off, and he was twenty miles tall, and he was only about four hundred and fifty, so he was still at school. And he had got a friend from the next planet along, and his friend was small, he was only one mile. And they got a lift on a comet. And they came down here, and they walked round it, and it took them a day and a half, and the sea came up to his ankle. And they said, well, there is nobody in. And he had a necklace on, and it was diamonds, and it broke. And he picked one up, and he looked through it. And there was something in the water. And he thought it was a very little whale. And he picked it up, ever so carefully, with two fingers, and he put it on his thumbnail. And it was a ship. And it was full of people who had been to measure the top of the world. And they had fallen over. And he made himself a thing to hear with, out of a bit of his nail. And they told him how tall he was, they had worked it out. And he said, how clever you are, you must be so happy. And they said, no.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 43d2c94503f8f0d9293041e7011c1815, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1eccf646c05b309fc5807f12411a4fa9, type: 3}
+  Sky: {fileID: 2100000, guid: fdf763ce6a05fd8b83cc2eeffd95928c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fc69c13d7b945f428f3e460b4eb1739d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 19cc750283e4442f70626d778dc4b5e8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 48855200
+    RestlessExitVolume: 48852000
+    FrenzyEnterVolume: 48902600
+    FrenzyExitVolume: 48893000

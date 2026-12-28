@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Good Deal of It Is Chocolate Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Good Deal of It Is Chocolate
+  Description: The core is a coin. It is off the bottom, and she has got her thumb nail under the edge of it, and it is coming off. It is for the insurance. Miss Philpott has got a clip board and good shoes, and she has been at it since nine, and he has got off it so that she can count. He has sat himself in the corner with his tail round his feet. He has slept on that for four hundred years. He got it all in one go, the first time that he ever went out, he was only a hundred and six, and he had come home with a whole shop. He had been so pleased. He had had to have three goes at the door. She looked at the coin, and she had a sniff at it. She looked at him. He has not got any fire, he has always thought that it was a bit late coming, and that is how it had not melted. And he said, is it all right. Nobody had been in there before to say. Well, she had a think. She got her pencil and she put, gold, one heap, very fine. She put it all in capitals. And he went as red as anything. He said that she must have one to take home with her, he would not hear a no, he picked it out for her himself. She ate it on the bus. It was still quite nice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bfb9cc7daf66a99da8268fc60ae2df1c, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e6eef0669222039788dc0d14188fa536, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 555e6af12996ba588f6bfaac289e023c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13800
+    RestlessExit: 13600
+    FrenzyEnter: 24800
+    FrenzyExit: 24200
+    RestlessEnterVolume: 175259200
+    RestlessExitVolume: 175256000
+    FrenzyEnterVolume: 175319600
+    FrenzyExitVolume: 175310000

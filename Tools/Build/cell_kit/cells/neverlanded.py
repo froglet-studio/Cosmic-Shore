@@ -138,7 +138,7 @@ SHOTS = {
     "between": eye([-1080, 165, -160], [0, 120, 200], 106),
     "speck": eye([-900, 640, 260], [-300, 380, 480], 100),
 }
-PARTS = {"nucleus": "Biplanes", "membrane": "Circuit", "cytoplasm": ("Gull", "rings"), "sky": "Horizon"}
+PARTS = {"nucleus": "Biplanes", "membrane": "Circuit", "cytoplasm": ("Gull", "rings"), "sky": "Somebodywillbethere"}
 FLORA = [
     {"species": "Asterionella", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "PaperLantern", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

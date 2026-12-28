@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Put On Factor Nine Hundred Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Put On Factor Nine Hundred
+  Description: The core is his ice cream. He has wanted to go ever since he was a boy. That is six hundred years. He read about it, and he sent off, and he got a week. And he came down on the night train in a box. And there it was, and it was all going on out there, there was a donkey. He got as far as the front of the cave. He put a toe out. It went, tss. So he has got a towel down, just inside, and he has got the hat, and he has got the cream on, it is up to here, you could write your name in him. And there was a little boy came in to get changed, and he looked at him, and he said, are you not hot. He is called Dimitri. He said that he would like to know what it is like. Well, that boy went out, and he came in again with a shell. He has been going in and out for six days. He has brought him the sea, in a bucket. He has brought him a crab to look at, and he took it back. He brought him a bit of sun once, on the end of a spade, it had gone off by the time he got there. And on the last night they went down together, at one in the morning, with a lamp. There was nobody. It was still warm. He went in right up to his knees, in his cape, and he screamed, just like you are supposed to.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d784f956f6684f8d0611f41751355f28, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: dd9db0307472e752a81fd43bd3ed9874, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4aabd1d90d18c6f8d966adfee39052f3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eeefa5a68c0979f253bd40bfb3edbb81, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 177451200
+    RestlessExitVolume: 177448000
+    FrenzyEnterVolume: 177511600
+    FrenzyExitVolume: 177502000

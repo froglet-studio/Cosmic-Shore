@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Asked Them If They Were Sure and They Said They Were Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Asked Them If They Were Sure and They Said They Were
+  Description: It came from Italy. It was very polite. And it got to October, and they all began to take their things off. And it said, is it not a bit early. And they said, no, no, this is what we do here. And off it all came, all over the grass. They were laughing. They said, come on, you will feel the benefit. And it said, I think that I will just keep mine on, if it is all the same to you. And they looked at each other. They said, suit yourself. And it was dark green, and it was thick, and it went right down to the ground, and it had a sort of a felt lining. And it is January now. It is minus four, and there is a wind. And they are standing there with nothing on, and they have got their arms round themselves, and one of them has gone blue, and nobody is saying anything. And there are eleven pigeons and a fox gone in to stand under the big one. There is a dry patch, it is quite cosy. And it could have said something. It had been told, in October, in front of everybody, that it was soft. And it leaned over a bit. And it lifted up one of the low branches, about as much as you would lift a blanket. And it did not look round. It said, there is room on this side. Fly in under the coat, where it is warm, right round the light and out between the ones with nothing on, and see who has moved up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 71c94e2ceb4b5b4bc34657cbb6771e7a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4e2a57abefd5a7a9cabe86f498a69606, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 13516200
+    RestlessExitVolume: 13513000
+    FrenzyEnterVolume: 13564600
+    FrenzyExitVolume: 13555000

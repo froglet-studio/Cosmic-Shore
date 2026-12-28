@@ -88,3 +88,34 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   Two walls of sea with a road at the bottom (`onlyuntilfouroclock`), a street with a rainbow hung over rails (`hangthemupbycolour`), a street of umbrellas (`noteventheshopkeepers`).
   Draw the sheet from one side view: eight or nine (distance, height) points joined by a smooth curve, swept across. Its underside is what the pilot sees, so put the patches and the lamps there.
 - **A real hall is seen down its length and a tower from the floor, straight up** (`fourmilesofbeds`, `sixtyfeetofsilk`, `seventeenthfloorweather`). From one corner either is only a box.
+- **A coil, a pail or a jar round the core needs its front left empty** (`hegaveittwotapsandawhistle`, `shehadgotasfarasthedress`). Take the passage from one loop to the next behind the core, and turn the mouth of the pail to the camera.
+- **A window that is nowhere to be seen is at the back.** A hollow laid in rows along X has its third axis along -Z, so the front is the plus side of it. Look from behind before moving anything else.
+- **Big furniture makes a frame that is not a ring** (`theyallsaidhowillhelooked`, `shecoughedandhestillstayedthere`, `hewasverypoliteaboutit`): a four-poster, a tablecloth lifted like a curtain, a window embrasure, an envelope. The core stands where the person would be.
+- **A jaw is a harp, a mouth is a country** (`theyhadrunintoafish`, `helivedinthereforsixmonths`). Lips in one team, teeth pale, the tongue running out towards the camera as the ground that everybody stands on.
+- **A box wants a low front, high sides and its lid standing behind** (`hehadsaidthatmolewastheworst`). Let the sides step up from front to back; the front lip stays under y -300.
+- **A fall of three hundred loose things needs a frame** (`hehadlettheceilingdownonthem`, rose petals). Two tall columns at the sides, open panels above, a deep drift below,
+  and nothing at all within 330 of the line to the core. One team and a pale tip for every petal, or it is confetti.
+- **A broken window reads by its leading** (`hehadonlywantedthenoisetostop`). Lay the diamonds, leave them out near the core with a ragged edge, point the splinters inwards, and bring one arm through the hole.
+- **Bars or stems in front**: leave a gap of about 500 in the middle, stand them nearly straight, and give the floor other
+  teams than the bars. Nine wavy ones at even steps were a tangle (`itwasthepatternthatdidit`).
+- **Things that stand on a road round the core** need another team than the wall behind them, not only than the road
+  (`hehadgotridofthebitaboutthetea`).
+- **One great object bent or opened round the core** reads at once, because its own shape is the frame: an ear, an open trunk, a cage,
+  two boots with a man asleep across the tops, a wooden leg bent at the knee (`shewasverygoodaboutit`). Close the gap at each joint, or it is three pieces.
+- **A machine seen from the side** can use the core as the hub of its largest wheel (`theothershadstoppedforarest`). Put the rest above and
+  to the sides, and nothing of the machine in front.
+- **Nobody stands in front of a low wall.** A row of people before a hedge or a tomb hid both. Stand one person on top of it, or at its end
+  (`theyhadforgottenaboutthetop`).
+- **What goes round a head makes the core a face** (`itcameoffatbedtime`, `hewassayingitandhewaswritingitdown`, `itwasallinthechin`): a striped headdress, a wig with
+  its curls, a collar. Leave the front of it open and put the shoulders below, and nobody has to draw the face.
+- **A mouth wide open round the core** needs lips in one team and teeth in another, and one tooth that is wrong (`peopletriednottolookatit`).
+- **One huge body needs thinner plates.** A figure that fills the cell in one team weighs too much; take its plates down to 7 to 10 before recolouring anything.
+- **Hair is long locks, not plates.** Short plates set round a head turn to confetti. Lay each lock as one `tube` from the root to the tip, bent a little,
+  and put a second row behind it in another team (`itwentthroughthefloorandthemandownstairscameup`). A beard in water runs along its own strands (`therewasalwaysalittleboytocarrythetrousers`).
+- **An animal bent over the core needs a head of its own.** An arch with the same width all along is a bridge or a snake. Give a horse a jaw wider than its neck, a blaze and ears,
+  with the mane 90 clear of it (`hewenthomeandhemovedintothestable`); turn a caiman's head outwards, in profile, with its jaws open (`hehadnotgotasaddleandhehadnotgotareason`).
+- **An eye is the best place for the core** (`hehadtogiveitbackandhehadgoneoffitanyway`): one ring of another team round it, the head round that, and the beak to one side.
+- **A flock is rings that face the camera, one team to a ring** (`therewasahorseintheloungeandithadabiscuit`). Tilted rings with the birds edge-on were a cloud of plates;
+  turn each bird so that the camera sees both its wings.
+- **A row of the same thing makes a ring with the front left open** (twelve suits on a rail, `andtherewereahundredumbrellasandhehadnotusedthem`). Any that hang in front hide all the others.
+- **A chair for a giant** (`itisveryhardtogetcomfyandthatwasnotthepoint`): seat below the core, an arm at each side, the back behind in another team. The core has sat down in it.

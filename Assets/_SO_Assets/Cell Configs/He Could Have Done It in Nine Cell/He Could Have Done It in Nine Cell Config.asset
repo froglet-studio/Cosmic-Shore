@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Could Have Done It in Nine Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Could Have Done It in Nine
+  Description: The core is the big one, in the middle, that they are most proud of. They only wanted somebody to do the hall. He came at ten, with a ladder, and he stood in the doorway, and he looked up. And he sucked his teeth. He put his hand on the wall, and he took it off, and he smelled it. He said, who did this for you. And they said, well, water. And he said, cowboys. He said, you see that, that is damp, that is, that has come right through. They have not rubbed it down. They have just gone over the top, and over the top, there is eleven million coats on there. And look at that ceiling. It is all runs. They never came back and caught their drips. He said, how long were they at it. They said that it was about eleven million years. He laughed. He had to hold on to the ladder. He said that he could have done it in nine. He could start a week on Monday. He can do them it in magnolia. There is a very small drip, up at the back, that has not been so upset since the ice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 344c7056f301935a45b4d209d717be6b, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 83ed828f6e50f1c37aab0f753d41b8fc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 14e22529aa2ccda3e5f5615f3c484ae9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 129514200
+    RestlessExitVolume: 129511000
+    FrenzyEnterVolume: 129574600
+    FrenzyExitVolume: 129565000

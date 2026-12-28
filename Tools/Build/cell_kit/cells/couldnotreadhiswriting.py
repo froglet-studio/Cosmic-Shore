@@ -199,7 +199,7 @@ SHOTS = {
     "note": eye([60, -330, -1100], [0, -700, -400], 88),
     "beds": eye([200, 260, 1120], [0, -360, 200], 108),
 }
-PARTS = {"nucleus": "Countingsheep", "membrane": "Bulrushes", "cytoplasm": ("Tadpole", "even"), "sky": "Bedroom"}
+PARTS = {"nucleus": "Countingsheep", "membrane": "Bulrushes", "cytoplasm": ("Tadpole", "even"), "sky": "Windowopen"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

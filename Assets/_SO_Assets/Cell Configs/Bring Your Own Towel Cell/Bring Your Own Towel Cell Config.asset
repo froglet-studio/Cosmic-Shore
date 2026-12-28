@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Bring Your Own Towel Cell Config
+  m_EditorClassIdentifier:
+  CellName: Bring Your Own Towel
+  Description: The core is the beach ball. It is a hundred and fourteen in the shade, and there is not any shade. It has not rained since a year last March. The river is a road now. And there is a cactus as high as a church, and it had never said anything about it, but it drinks all it can when it can get it, and it holds its breath, and it had got nine thousand gallons in there. The woodpecker found it. He was only putting in a door. He put his head through and he did not say anything for a bit. And he could have kept quiet. He went and got everybody. It is a dollar, if you have got one, and nobody has. There is no running, and there is no bombing, and there is a shallow end for the mice. The rattlesnake has got arm bands, and he has not got any arms. The coyote and the rabbit have come at the same time, and they have both decided that they did not see each other. And the cactus is ever so pleased. It has been stood out there for two hundred years with its arms up. Nobody has ever come close to it before, and it is holding quite still, so that it does not make a wave.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e636b9a1818b5025e150fb64a9313dd1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 35185a1c2725eefc10647e53f7efcac3, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 770a36a3c2d7706458a405c7102ba623, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e028e2d65dc4333d92716206e80431fe, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 136838200
+    RestlessExitVolume: 136835000
+    FrenzyEnterVolume: 136900600
+    FrenzyExitVolume: 136891000

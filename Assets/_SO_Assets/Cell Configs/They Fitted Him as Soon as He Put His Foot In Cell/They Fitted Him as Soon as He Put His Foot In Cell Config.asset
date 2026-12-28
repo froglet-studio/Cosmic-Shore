@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Fitted Him as Soon as He Put His Foot In Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Fitted Him as Soon as He Put His Foot In
+  Description: There were seven of them, and he was the littlest, and he was as big as a thumb. And there was not any dinner. So their mum and dad took them for a walk, and they came home without them. And he had dropped some white stones, so that was all right. And they did it again, and it was bread that time, and the birds had it. And it was raining. And he went up a tree and he saw a light. And a lady came to the door, and she said, you can not come in here, he eats them. And he was a giant. And he had seven little girls, and they were in one big bed, and they had all got a crown on. And the boys were in the other bed, and they had their nightcaps. So in the night he got up, and he swapped them. And I do not want to say what that did. And they ran. And the giant put his boots on, and they went seven leagues, and he went over a river as if it was a puddle. And he got tired, and he had a sit down, and it was on the very rock that they were under. And he snored. And the littlest one came out. And he got hold of the boots and he pulled.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 88f0652b35352e775415ca001ff283fc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a78de6ac03d77f2a05dd352f34433963, type: 3}
+  Sky: {fileID: 2100000, guid: be93bf65fef1b76eac767be9d314eb24, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 16cc20cf56408c3a973d0d4789be504e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e872d51f35e29406f8e8231703fcdd2c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 70140200
+    RestlessExitVolume: 70137000
+    FrenzyEnterVolume: 70187600
+    FrenzyExitVolume: 70178000

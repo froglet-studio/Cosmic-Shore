@@ -277,7 +277,7 @@ SHOTS = {
     "dove": eye([420, 880, -780], [-60, 640, -100], 92),
     "target": eye([-900, -120, -860], [300, -260, -200], 90),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Owls", "cytoplasm": ("Arrow", "streams"), "sky": "Redwoods"}
+PARTS = {"nucleus": "Fortuneteller", "membrane": "Owls", "cytoplasm": ("Arrow", "streams"), "sky": "Redwoods"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

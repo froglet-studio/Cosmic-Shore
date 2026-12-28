@@ -16,7 +16,7 @@ KEY = "harvestman"
 SEED = 1229
 NAME = "If You Come In They All Bounce"
 DESCRIPTION = "In the day they hang up together in the dark corner under the bank, two or three hundred of them, with their legs hooked through each other's legs until nobody could say whose is whose. If anything touches one of them, that one starts to bounce, and then the next one does, and in a moment the whole crowd is going up and down like one large animal that nobody would care to eat. Come up through the feet into the middle, round the core, and out through a gap in the knees. You will set them off."
-PARTS = {"nucleus": "Magnifier", "membrane": "Roots", "cytoplasm": ("Spore", "even"), "sky": "Scarecrows"}
+PARTS = {"nucleus": "Besideher", "membrane": "Bazaar", "cytoplasm": ("Nonet", "even"), "sky": "Scarecrows"}
 ORIGIN = {
     "maker": "a crowd of living harvestmen under a bank",
     "today": "a creature looks after itself",

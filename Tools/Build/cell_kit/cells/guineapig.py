@@ -17,7 +17,7 @@ SEED = 1327
 NAME = "Was That the Fridge"
 DESCRIPTION = "It was asleep. It was asleep in its little house with its feet out, and somebody downstairs opened the fridge. It has never seen the fridge. It doesn't know what a fridge is, or what stairs are. It knows that noise, and then the rustle, and then a cucumber. So it shouts. It is not a noise you would think could come out of something that size. It only does it for people. They don't do it to each other, and the wild ones don't do it at all. They worked out that it is a thing that you say to a fridge."
 SUBJECT = "The face of a pet guinea pig, cavy, wheeking for cucumber at the sound of the fridge."
-PARTS = {"nucleus": "Pollen", "membrane": "Foam", "cytoplasm": ("Sty", "even"), "sky": "Wildflowers"}
+PARTS = {"nucleus": "Mammoth", "membrane": "Foam", "cytoplasm": ("Sty", "even"), "sky": "Pigsmight"}
 ORIGIN = {
     "maker": "a living guinea pig and somebody with a cucumber",
     "today": "a creature with a word that it only says to you",

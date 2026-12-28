@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -140,6 +141,7 @@ def build(w):
     for k, x in enumerate(RINGS):
         ring(w, k, *x)
     core(w)
+    air.fill(w, "button", "river", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="boat")
     land.first(w, "people", "rope", "table", "knot", *("ring%d" % k for k in range(6)), "core")
     room.open_starts(w)
 
@@ -172,7 +174,7 @@ SHOTS = {
     "table": look(at(2.7, 640, 0.42), at(3.1, 520, 0.2), 98, at(3.0, 1, 0.2)),
     "between": look(at(4.2, 780, -0.4), at(3.4, 760, 0.1), 108, Y),
 }
-PARTS = {"nucleus": "Chessmen", "membrane": "Spacestation", "cytoplasm": ("Lastpiece", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Chessmen", "membrane": "Spacestation", "cytoplasm": ("Lastpiece", "even"), "sky": "Threehumps"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

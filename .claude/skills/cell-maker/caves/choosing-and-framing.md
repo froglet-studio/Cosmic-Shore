@@ -229,3 +229,138 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **Rays, ears and hats in front of the core, not beside it.** At z 295 they start at 494 from the axis and show all round. At z 40 the core covers them up to 585.
 - **Words on a wall** hide behind the core past an angle of about 1.95. Split them, half on each side.
 - **A shop needs walls.** Shelves floating in the dark did not read as a room until boards stood behind them.
+
+## Nineteen small habits (2026-12-27, batches 470 to 479)
+
+- **The best vein so far: a small thing everybody does and nobody talks about.** Clapping too soon, the goodbye that takes two hours, looking at the numbers in a lift, the queue that is always quicker. Everyone knows the joke before the first line is read.
+- **Make the habit an institution.** Packed lunches get a stock exchange, a knee gets a weather office, a bedroom gets a stadium. The scale is the joke and it also fills the cell.
+- **The core is the object the habit is about** (bun, door knob, lift light, pouffe), in one plain team with one bold mark.
+- **People who all look at one thing** make the whole ring of the cell point at the core. One who looks the other way (the small girl in the lift) is the detail people remember.
+- **The one who does not know is the punch line, so keep them in view.** The dog in the lava lay below the frame at z 835; at z 655 he is the first thing seen.
+- **Search for the object as well as the habit.** "Oh No, You Have It" was finished before "Nobody Likes to Take the Last One" turned up at 0.18: the same biscuit and the same words. Read the first three answers whatever they score.
+
+## Twenty-two more small habits (2026-12-27, batches 480 to 490)
+
+- **A core with one picture-book mark is read before the name is.** A smile on the bag of bags, four holes in a button, a heart on the tin, a half that is hot and a half that is cold. If the mark needs the name to explain it, draw a plainer one.
+- **Wrinkles do not say cloth, a gathered edge does.** The fitted sheet was a ball with lines on it until it got a ring of elastic with folds running out from it.
+- **Half a core for each side of the choice** (hot and cold, soup and spoon) is quicker to read than any mark.
+- **One thing that goes all the way round** (a sheet held up by forty people, a receipt, a coat with its buttons) ties the cell together better than forty things that each stand alone.
+- **Hang something from the core to the person in front** (a string of bags, a curly cord). It leads the eye from the way in to the middle.
+
+## Twenty more small habits (2026-12-27, batches 491 to 500)
+
+- **Put the people who make the habit happen on show.** The laces do not come undone, forty-eight men with ropes undo them. The tap does not drip, an orchestra waits for it. The joke is then something the pilot can see all the way round, and not only in the words.
+- **Give two hands or two halves to a core about two people** (the two who went for the same piece of popcorn). One hand alone is only a hand.
+- **A soft or lumpy thing needs its lobes in the outline.** Popcorn was a plain ball until it got round lumps that stand out past the edge.
+- **Leather, quilts and padding** read as squares turned by 45 degrees with a button at each corner. Upright squares read as tiles.
+- **Letters and figures are seen from the front, and +x is on the left of the screen.** Lay a figure four or a Z out on paper as the pilot sees it, then change the sign of every x.
+
+## Eighteen more small habits (2026-12-27, batches 501 to 510)
+
+- **A figure or a letter on the core is a block of small squares, five rows by three, each about a tenth of the core's radius.** Seven long strokes with gaps can be read offline and break up in the flight. Gold on violet reads best.
+- **Blue on violet is one colour from a distance.** Every mark that has to be read goes gold on violet, violet on gold, or gold on blue. A roll of blanket striped blue and violet was a plain ball until it was gold with one violet line.
+- **Look at every flight again beside its offline picture**, not only at the flight: a mark that has broken up is only seen in the pair.
+- **The last search reads the first answer as a story, not as a score.** A gymnasium in January with coats on the bicycles and a room at the top of the stairs where nobody remembers were both there already, at 0.27 and 0.34, in cells with quite other names. Two flown caves went. Search for the place and the time of year as well as for the joke.
+- **When a word in the story names an animal (he sounds like a mouse), put that animal on the core.** It says the joke before anybody reads it.
+
+## Twenty-five more small habits (2026-12-27, batches 511 to 523)
+
+- **Before you draw a mark, name its two teams out loud.** Gold on violet, violet on gold and gold on white-blue were read in every flight. White-blue dots on violet, a violet print on blue glass and a jade ribbon on a blue towel were all there in the offline picture and gone in the flight. Five cores were recoloured for this, and no shape was changed.
+- **Letters and digits are drawn from the pilot's side: positive x is on the LEFT of the screen.** HAM was right the first time only because it was checked; a question mark came out backwards.
+- **A word or a number on the core tells the joke fastest** when it is the wrong one (Pam's cup says HAM). Three letters is the most that reads.
+- **A small thing that touches a person is crushed**: a towel round a neck, a purse in a hand, a hat brim under an arm, an iron held out. Give the front pair one big object that stands clear beside them.
+- **When the three teams are out of balance, move a big quiet surface** (the floor, the curtains, the inside of a wall), never the core or its mark.
+
+## Thirty-eight more small habits (2026-12-27, batches 524 to 542)
+
+- **Search for the thing as well as for the story.** The story search passed a smoke alarm and an orange peeled in one piece, because each told the same joke in other words. One look through the list of cells for the plain word (alarm, orange, picnic) found both, but only after they were drawn. Do it before.
+- **"TAKEN" beside your key means that somebody has made that very subject.** Open that cell and read it before you pick another key.
+- **One big digit or one sign fills a core better than a drawing** (a seven, a seventy, a tick, a question mark, a per cent sign). Two digits one over the other do not fit: the lower one runs under the ball.
+- **Let the thing that will not stop go right round the room**: the list that he agreed to, the spaghetti, a scarf, a queue. A ribbon that leaves a gap at the way in shows its whole length at one look.
+- **Look for a face you did not mean.** Two round marks over a third one is a face, whatever they are meant to be.
+
+## Twenty-four more small habits, and twenty-three real caves (2026-12-27, batches 543 to 566)
+
+- **A real cave with one small human joke in it is the freshest vein so far**: the shop that you come out through, a post box a mile down, two boots in a hole, a party frozen in a lost cave. The banded stone gives a cell its depth all round for nothing, and the joke needs only one big thing at the heart and one person in front of it.
+- **Search the finished draft too** (`mynear.py --fresh` in the caves' tools). The story search misses a double that uses other words. It passed a cave of stone likenesses with the very joke of one that was there already; the draft search found it, before it was flown.
+- **Do not end three neighbours in the same way.** One more person than there should be, and it is a bear, is a good joke once. Read the last lines of a whole batch one after the other.
+- **Keep a drawing of small squares within about 0.55 of the core's middle.** Past that the squares run round the side of the ball and the outline is lost.
+- **Keep what hangs down out of the way between the way in and the core.** A cord, a drip or a curl of smoke over the face costs the whole joke. Leave the front third of any spiral out.
+
+## Forty-one real caves (2026-12-27, batches 567 to 587)
+
+- **Small squares on the core: make them about 24 thick, not 46.** Thick ones run into each other on the curve (two vanished from a figure nine) and their sides hide the gaps.
+- **A figure on top of the core has to be about one and three quarter times life size**, with nothing hanging down round it. At life size it is a speck, and the joke goes with it.
+- **Thin rods do not make a wing.** At the size of a flying thing a wing is a panel, with a rib or two in another colour.
+- **A gesture that goes all the way round is worth more than another object in front**: a queue, a hose, a line of lamps, a staircase, a train.
+- **Search the finished drafts in parts, and not while the list of known cells is being written**: two runs that started together read half a file and stopped.
+
+## Forty-one more real caves (2026-12-27, batches 588 to 608)
+
+- **A word on the core works with five letters, and no more.** Write it in tall narrow squares (0.047 of the radius wide, 1.8 times as high) in a band of one other colour, and leave a whole column between the letters.
+- **+x is on the LEFT from the way in.** Lay a drawing out with `(middle - i)`, or letters come out backwards.
+- **Give a collection one long shelf that winds up the cave**, not rings of shelves: it reads as one thing, and it takes the eye all the way round.
+- **A curl of wire, a strap or a string on a round thing soon turns into a face.** If it does, use fewer bends and more straight pieces.
+- **Two jokes with the same first line are a double, whatever the score says.** A second first wheel that nobody could see the use of was dropped here.
+- **Search the finished drafts with one fresh list and then without `--fresh`**: every `--fresh` run reads GitHub again, and three at once are slower than one.
+- **Fly eight cells to one start of the player.** Forty-one took seventeen minutes.
+
+## Forty-two more real caves (2026-12-27, batches 609 to 629)
+
+- **Draw a figure on the core in squares, not in slanted bars.** A falling man made of bars came apart; the same man in a grid of squares read at once.
+- **Earlier prisms win.** Where two marks cross, draw the one that must stay whole first, or it is cut to pieces without a word.
+- **Vary the big gesture round the core.** Ledges with people on them are the easy answer. Tubes coming out of it, roots gripping it, crystals pointing in, a snake or a kite's tail wound round it were each fresher.
+- **One warm plain disc with one violet mark reads best in flight**, from the furthest away.
+- **The word search does not know that a glove and a boot are the same joke.** Look for the object's relations by hand as well: glove, mitten, boot, sock.
+- **A story ends better on what somebody does than on what somebody says about it.**
+
+## Fifty more caves (2026-12-27, batches 630 to 654)
+
+- **Walls that close in all round the core beat ledges.** You are inside a nose, a cello, a loaf, a telephone. Bring the wall right up to the way in, leave only the front open, and give the place one resident and one small joke.
+- **Keep the wall's radius inside the shell at every height**: `min(R, sqrt(1080**2 - (abs(y) + 60)**2) - 30)`, so a tower or a tube never pokes out at the top.
+- **Line a wall in a regular lattice, not a scatter.** Quilting, bales, knitting and tiles read at once. A scatter is only for what is lumpy: dough, crystals, a walnut.
+- **Keep every mark on the core within six tenths of its middle.** Eyes and rays further out land on the rim and are lost in flight.
+- **A number of one or two figures reads on the core. A word does not.**
+- **Things that point in, squeeze or wind round the core** (crystals aimed at a cake, roots that hold a house, tubes that meet) are fresher than things that stand about it.
+- **When a mark on the core has a piece missing, a start place has taken it.** `room.open_starts` clears the prisms nearest to where the vessels start, and a thick mark that stands out from the core is the nearest. Lay marks thin and close, about 18 thick at 498 from the middle, and they stay whole.
+- **Read the last line of `cell.py write`.** A cell whose teams differ too much, or whose name is taken, is left out, and nothing else says so.
+
+## Fifty more caves (2026-12-27, batches 655 to 680)
+
+- **The inside of a small everyday thing is the richest vein so far** (a tooth paste tube, a lipstick, a lamp post, a policeman's helmet). Everybody knows it from outside and nobody has stood in it. Give it one resident who has got the wrong idea of it.
+- **End the story with a kindness or a twist that somebody outside does without knowing.** The best of these turn in the last two sentences.
+- **Plus x is LEFT on the screen, for marks on the core and for boards that face the viewer too.** A clock said eight for four, and MISC came out backwards. Draw the letters from +x to -x and look.
+- **Two tall things in front beat anything behind the core.** The core hides nearly all that stands behind it. Put the resident at one side from behind and the thing that explains the joke at the other.
+- **Draw pictures on the core as a grid of squares** (0.104 apart, 51 wide, 16 thick, 496 from the middle). Slanted plates that overlap lose pieces.
+- **Walls worth using again:** a lattice net with sky through it (a veil), a slanting stair that winds up a round wall (a lipstick), a sheet of paper with slots that comes over the roof (a pianola), curling cables on flat iron sides (a lamp post), two half shells with a gap (a spectacle case), rows of leaning rods under a flat roof (a broom), rings of rooms with deep walls (an ice tray).
+- **Keep (560, 0, 480) clear.** That is where the camera and the player come in, and one mint or one tower there fills the view.
+- **Search the place by every plain name it has**, not only the joke: froth as well as cuckoo spit, wind sock as well as sock. Four of these were drawn twice before the search found the first one, two of them in the same week.
+
+## Fifty more caves (2026-12-27, batches 681 to 706)
+
+- **On the core, the third size of a mark runs along the direction it is given.** For a ring give the angle plus a quarter turn, for a line give the line's own direction. With the wrong one a ring comes out as loose dashes, like spokes. At the rim, close together, the dashes pass for a beaded edge; in the middle of the core they do not.
+- **Round hollows with bright rims make the best cave wall so far** (the toffee). Pack circles of three sizes on the sphere, draw each one as rings that get deeper, and only then tile what is left between them. Colouring the squares of an even wall by the nearest hollow gives a muddle.
+- **Other walls worth using again:** a tube that runs away from you along the way in (a gun, a clarinet, a trouser leg); thin wavy layers one over the other, with a thick one now and then (pastry); one wall that winds round more than twice (a swiss roll); hoops and tapes in front of folds of cloth (a skirt); tiers of small pictures (a post card rack); a net in diamonds; two shells, one on each side.
+- **A round roof is easier along the way the cloth runs.** Count the rows up the curve, not by height, and there are no steps and no gaps at the top.
+- **Petals and letters:** petals want to be nearly as wide as the gap between them, in rows of two colours. A word can be nineteen squares wide, no more.
+- **Read the whole story of every cell in the same place, not only its name.** A stapler, a salon hair dryer, a globe, a snooker pocket, a wind sock and a duck were all given up because one was there. The search score of the worst of them was 0.21.
+
+## Fifty more caves (2026-12-28, batches 707 to 731)
+
+- **A real cave with one human joke in it is the best subject so far.** Take somebody who has a job or a habit (a man who feeds the cat, a troll with a new kitchen, a queue that is too polite), and put it in a cave. Rock closes in all round the core, also near the way in; the resident stands at the front left with their back to you; one thing that explains the joke stands at the front right, and one small thing between them.
+- **Fill the walls with one kind of thing that belongs to the joke, repeated more than a hundred times:** portraits in gold frames, pigeon holes of letters, pies with steam, bunks, deposit boxes, the ends of rolls, scallops that a cow has licked. That is what makes the cave intricate; a plain rock wall with a few extras looks empty.
+- **A picture on the core is drawn in filled squares, about seventeen across, over the middle half of the ball.** Wider and it runs off the sides, scattered strokes cannot be read, and anything above y 0.45 is cut off from the way in.
+- **A word on a board is four or five letters, on a board of another team's colour.** DUCK and BEIGE can be read. Three lines of small letters cannot. The viewer sees +x on the left, so letters run from +x to -x.
+- **If the three teams come out uneven, recolour a few tiles of the floor and roof, never the subject.** `cell.py write` refuses an uneven cell and writes nothing.
+- **Read a finished cell against the others once more before it is written.** Painted animals that get down at night were given up at that point, because a cave had them already; the search of the idea alone had let it through.
+
+## Fifty-one more caves (2026-12-28, batches 732 to 757)
+
+- **Leave 134 to 160 units between the things on the ledges.** Closer than that, or smaller than about 100 units, a hundred and fifty things read as litter. At that spacing you can tell a wolf from a bridge from a parcel all the way to the back of the cave.
+- **Walls need not be shelves.** Shields on hooks, notices with one short word, tracks of feet that walk right round, music on a wavy stave, flames in rows, honeycomb that grows in patches: each of these gives the cave a pattern of its own. Honeycomb with bare rock left between the patches, and shields in five patterns, were the best of the batch.
+- **A wall word is curved letter by letter.** Give each letter its own direction from the middle. One flat plane wider than about 300 units cuts through the rock behind it and leaves holes.
+- **A shape made of flat pieces needs a real taper.** Flames drawn as six even pieces read as bacon; at 66, 90, 82, 58, 35 and 15 wide they read as fire.
+- **The things on the wall take the three team colours, never the rock's blue.** A blue wolf on blue rock is not there. The same goes for the resident: if the wall is blue, the person at the front is not.
+- **A mark on the core needs the other team, not a darker shade.** Gold on violet, violet on gold and gold on cyan read from the way in. Blue on cyan does not.
+- **A belt or a waistcoat drawn as a ring over a body ring is crushed and refused.** Recolour a ring of the body, or put flat plates on the front.
+- **When the search gives a cave with the same place or the same animal, read its whole story.** The score says little: a double can score 0.21 and a harmless neighbour 0.36. Compare the joke and the last line.

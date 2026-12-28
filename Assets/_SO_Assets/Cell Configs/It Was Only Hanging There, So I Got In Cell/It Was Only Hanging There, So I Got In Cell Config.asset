@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Hanging There, So I Got In Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Hanging There, So I Got In
+  Description: It is a coat. You have to go in June, and you ask, and you make a cut from the top to the bottom and you get your fingers under. And it says, oof, and it comes off, all in one go, and it is as big as a bed. And then it is a boat. You turn it inside out. And you put the ribs in and you sew it up with some roots and you put gum on the holes. And it does not weigh anything, he can carry it on his head, and it looks like a boat with legs going for a walk. And there is a lake, and then there is a wood, and then there is another lake, and that is the whole of the map. And now it is snowing, and it is upside down on two logs, and there is a family of mice in the front end, and there is somebody asleep in the middle. And there is a hedgehog who thinks that it is the sky. And it is quite warm. It was a coat. And it says, some nights, that it can feel its arms. Fly in under the edge, along the ribs, up one side and down the other, right round the light, in at the front and out at the back, and wipe your feet, there are people asleep.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4e6f141f3c9f850abbf5582d8d9d9f6a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bfcf10feb2db16fefd43edfe5bca459b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 24620200
+    RestlessExitVolume: 24617000
+    FrenzyEnterVolume: 24669600
+    FrenzyExitVolume: 24660000

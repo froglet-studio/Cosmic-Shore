@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Kicked the Stone and He Said, There, That Is How I Know Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Kicked the Stone and He Said, There, That Is How I Know
+  Description: He was enormous, and he was very untidy, and he had written a dictionary, and it was all of the words, and he had done it on his own. And his wig was burnt down the front, because he read in bed with a candle, and he could not see. And there was a young man, and he thought that he was the best person in the world. And he went to a shop where he might come in, and he did come in. And he was very rude to him, and the young man was thrilled. And after that he went everywhere he went. And if he said anything at dinner then he ran round the corner and he wrote it down. And it was twenty years. And he wrote down that he had to touch every post in the street, and that if he missed one then he went back. And he wrote down that he kept orange peel in his pocket, and he would not say why. And he wrote down that he had a cat called Hodge, and that he went out himself to buy it oysters. And he wrote down what he had for his tea, and it was sixteen cups of tea. And people said, are you not sick of him. And the big man said, sir, you have only got two things to talk about, and they are you and me, and I am sick of both.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3a5de24d42ad40e63e6e664ac332b089, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: bc5fc59bebd40dd6cc77c0c393031e40, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b261eba5cff8732cabd15197d3f340a6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 47880fd11eb0556ec909702a362c189f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 43268200
+    RestlessExitVolume: 43265000
+    FrenzyEnterVolume: 43315600
+    FrenzyExitVolume: 43306000

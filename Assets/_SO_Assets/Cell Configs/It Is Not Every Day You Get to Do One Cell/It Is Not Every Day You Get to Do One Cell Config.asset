@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Every Day You Get to Do One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Every Day You Get to Do One
+  Description: He had been bad, so he had to paint the fence. And it was a Saturday, and it was thirty yards long, and it was taller than he was. And he did one bit, and he looked at the bit that he had done, and he looked at the rest of it, and he sat down on a box. And then his friend came past being a steamboat, and he had an apple. And he said, you have got to work, have you. And he did not say anything. He did a bit, and he stood back, and he put his head on one side, and he did a bit more. And his friend stopped being a steamboat. And he said, can I have a go. And he said, no, I do not think so, it has got to be done very careful, there is not one boy in a thousand who could do it. And he said, I will give you some of my apple. I will give you all of it. And there was another one behind him, and he had a kite. And there was one with a dead rat and a string to swing it on. And by the afternoon he had got twelve marbles, and a key that did not open anything, and a tin soldier, and a cat with one eye, and the handle of a knife. And the fence had been done three times. And it would have been four, but they ran out of paint.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b1bc7078bead6b6e6fe20e4d1aef660c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c03b713cab96f0b4aa8dc6386eb0a979, type: 3}
+  Sky: {fileID: 2100000, guid: 699c0a50054e82f58daa16c1dd31419b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d3113b8d8b4ab1832137b6a7ab087e58, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ede24278e1190827e88345ab9db967f5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 70748200
+    RestlessExitVolume: 70745000
+    FrenzyEnterVolume: 70795600
+    FrenzyExitVolume: 70786000

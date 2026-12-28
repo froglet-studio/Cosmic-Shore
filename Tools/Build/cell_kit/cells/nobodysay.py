@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -330,6 +331,7 @@ def build(w):
     bunting(w)
     lawn(w)
     core(w)
+    air.fill(w, "chair", "steps", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="cup")
     land.first(w, "dog", "bearer", "guest", "couple", "icing", "pillar", "cake", "board", "bunch", "table", "picture", "carpet", "step", "rail", "wall", "post", "flag", "lawn", "core")
     room.open_starts(w)
 
@@ -362,7 +364,7 @@ SHOTS = {
     "under": look(spot(-0.72) * 610, spot(0.2) * 570, 106, spot(-0.2)),
     "far": look(-S1 * 760 + UP * 700 - S2 * 600, UP * 480, 104, UP),
 }
-PARTS = {"nucleus": "Gramophones", "membrane": "Keys", "cytoplasm": ("Valentine", "even"), "sky": "Steeples"}
+PARTS = {"nucleus": "Gramophones", "membrane": "Teacupstorm", "cytoplasm": ("Valentine", "even"), "sky": "Steeples"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

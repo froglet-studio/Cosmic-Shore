@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Touch the Cake Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Touch the Cake Yet
+  Description: The sky is paper and it has been cut out with very small scissors. There is a daisy of light on the church. A cake is up there, and it is somebody else's. They have been told that they can have the crumbs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6a2058a8103020b352085a7d87e27c20, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cc3a06f226cb194f251830d56f05d082, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f7f567432aefc5fb2806bf945c9fb60b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12800
+    RestlessExit: 12600
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 73698200
+    RestlessExitVolume: 73695000
+    FrenzyEnterVolume: 73744600
+    FrenzyExitVolume: 73735000

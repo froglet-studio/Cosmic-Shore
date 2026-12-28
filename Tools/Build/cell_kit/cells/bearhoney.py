@@ -17,7 +17,7 @@ SEED = 1650
 NAME = "It Did Not Finish the Second One"
 DESCRIPTION = "He'd got two hundred hives and he'd got a bear. Every night. He'd put up a fence, he'd put up a light, he'd put the honey in a hut and it took the side off the hut. So he thought, all right. He put a table out in the garden with a cloth on it, and he put four bowls on it, and he put up a camera. And it came. It came over the wall and it looked at the table. It had a sniff of all of them, all along, and it went back to the one off the high meadows, the one that's two hundred pounds a jar, and it had the lot. It had a bit of the chestnut. It never touched the cherry blossom, it put its nose in and it looked away. So he did it again and he moved them round, and it went straight to the high meadow one. He's never lost a hive since. He puts it on the label. He'd had a man come from the city with a little spoon, and he'd charged him, and he'd got them the wrong way round."
 SUBJECT = "A living brown bear as honey taster choosing between jars of honey for a beekeeper in Trabzon."
-PARTS = {"nucleus": "Agate", "membrane": "Roots", "cytoplasm": ("Bee", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Agate", "membrane": "Chocolateworks", "cytoplasm": ("Bee", "even"), "sky": "Bambootime"}
 ORIGIN = {
     "maker": "a living brown bear, and somebody at the end of his tether",
     "today": "a man with a pencil",

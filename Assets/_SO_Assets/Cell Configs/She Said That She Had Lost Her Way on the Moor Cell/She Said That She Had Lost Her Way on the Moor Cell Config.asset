@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said That She Had Lost Her Way on the Moor Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said That She Had Lost Her Way on the Moor
+  Description: It was snowing, and he could not get home, so they had to let him stop there. And nobody was nice about it, and the dogs were not either. And they put him in a room that he was not supposed to be in, and there was a bed like a cupboard, and it had a window in it. And somebody had been scratching a name in the paint, all over. And he read a bit of a book. And he went to sleep. And there was a branch, and it was a fir tree, and it was tapping on the glass. And it went on and on. And he thought, I will have to go and stop that. And the catch was stuck, so he put his fist through, and he reached out to get the branch. And he got hold of some fingers. And they were little, and they were as cold as ice. And they held on. And there was a voice, and it said, let me in. And he said, who are you. And she said, I have come home, I had lost my way on the moor. And she had been doing it for twenty years. And he piled all of the books up against it, and he yelled. And the man whose house it was came running in. And he looked at the window. And he got it open, and it was only snow. And he said, come in, oh do come in. And he was crying.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 033b00fa33c202254c71baf326e997d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5ed105e1fee7d76997d3159479af46af, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a4c35322b91c22e12086d89956b392f1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 44329200
+    RestlessExitVolume: 44326000
+    FrenzyEnterVolume: 44375600
+    FrenzyExitVolume: 44366000

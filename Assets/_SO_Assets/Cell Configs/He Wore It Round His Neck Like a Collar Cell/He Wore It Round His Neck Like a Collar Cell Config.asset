@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Wore It Round His Neck Like a Collar Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Wore It Round His Neck Like a Collar
+  Description: There was a boy, and his mum was under the tree in the garden. And his dad got another wife, and she did not like him. And one day he was not there any more, and she said that he had gone to stay with his uncle. And his little sister knew that he had not. So she got her best scarf, and she got what there was of him, and she put it under the tree. And the tree moved about, like somebody clapping. And there was a mist, and there was a fire in the mist, and a bird came out of it, and it was the most beautiful bird that you ever saw. And it sang. And it sang on top of the man who does gold, and he ran out with one slipper on. And he said, sing that again. And it said, I do not do it twice for nothing. So he gave it a gold chain. And it sang on top of the shoe man, and it got some red shoes. And it went to the mill. And there were twenty men there, cutting a stone, and they went click, clack. And it sang, and one of them stopped, and two of them stopped, and then they all did. And they said, again. And it said, give me the stone then. And they all got hold of it, and they said, heave. And the bird put its head through the hole. And it flew home, with a chain in this foot and the shoes in that foot. And his dad went out, and he got the chain. And his sister went out, and she got the shoes. And she went out as well. And then they all went in and had their dinner, and there were three of them, and he was one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 88f0652b35352e775415ca001ff283fc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 5a09aaa87577ed8e5a8a2c687049990a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 77943f21c33c5217edb1bf1ff45ef317, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e7d8f3468279b9b92dc4f649a4cd094d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 37917200
+    RestlessExitVolume: 37914000
+    FrenzyEnterVolume: 37964600
+    FrenzyExitVolume: 37955000

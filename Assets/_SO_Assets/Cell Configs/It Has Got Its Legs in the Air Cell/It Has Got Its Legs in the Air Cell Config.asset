@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got Its Legs in the Air Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got Its Legs in the Air
+  Description: The core is the wall. It is seventeen thousand years old, and it has never been out before. It took four lorries and a letter from a minister. They have put a rope round it, and a light on it, and everybody has come in their good shoes, and there is a glass each and something on a stick. And there is the deer. Oh, they say. The professor has got his hand up. He says that you must look at the legs. He says that they reach up, and up, they reach for the sky, it is a deer who has let go of the world. A lady has gone home to think about it. And there is Ben. He is the one who hung it. He is by the door with the ladder. He has just had another look at the paper that came with it, and there is an arrow on it, and there is a word by the arrow, and the word is up. There are nine men and a crane, and they have all gone home. He looks at the deer. The deer looks at him. It would like to say that it is all going to its head.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 70cc30e87dc9d5f4a7637e281149692e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cdd676acba5911c0d0fab1c2e4541b83, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 165208200
+    RestlessExitVolume: 165205000
+    FrenzyEnterVolume: 165270600
+    FrenzyExitVolume: 165261000

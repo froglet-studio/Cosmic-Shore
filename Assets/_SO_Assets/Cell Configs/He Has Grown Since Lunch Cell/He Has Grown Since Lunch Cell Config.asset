@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Grown Since Lunch Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Grown Since Lunch
+  Description: The core is the tape measure. It has been called for. They were done on Sunday, and it is Tuesday, but he can feel it. Stand up straight, they say, and he does, and he gets a bit taller, and then a bit taller than that. Heels down. He says that they are down. There is a whole country on the side of this door. There is Ruth at three, by the hinge, and Ruth at four, and Ruth the week that she had the big shoes on. There is a dog. There is Uncle Len, who asked if he could. The tape goes round and round it all, looking for the top. They have put a book on his head, and a pencil on the book. It is a very thin book. Well, says his father, and he looks at it for a long time. It is about as much as a hair, but it is a thick hair. He goes out to tell next door, and he bends down a little to go under the frame.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 542d3f7357a384012e1bc9f704a484e4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c1d62647309a68f5a3c352db4a68a12, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1628ac5d26571b8ba60d432d66bc1d8b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a7d89f2b29344682bad633e036f9b40c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 77718200
+    RestlessExitVolume: 77715000
+    FrenzyEnterVolume: 77773600
+    FrenzyExitVolume: 77764000

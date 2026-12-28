@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Sat Down for Five Minutes and He Was Nearly Home Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Sat Down for Five Minutes and He Was Nearly Home
+  Description: There were three of them, and they had been walking since November, and one of them could not walk any more. And they had put him on the sledge, and he said, leave me, and they said, no. And then they could not pull it any more either. And it was thirty five miles. And somebody had to go and somebody had to stay. And he said, I will go. And he was the biggest, and he was the one who sang. And there was not a tent for him, and there was not a stove, and there was not anything to sleep in. And he had got three biscuits and two sticks of chocolate, and that was it. And he sang a bit. And he went in up to his knees, and then he went in up to the top of his legs. And he had a sit down, and he had two of the biscuits, and he put the other one back in his pocket. And there was ice at the end, and he had not got his spikes, and he did a lot of it on his bottom. And he could see a snow storm coming up behind him. And he got to the hut, and he fell in the door. And the storm came half an hour after that. And a doctor was in, and there were some dogs. And they went and got them both.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 741ebc0170bd4d10d17faed0f4207330, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: a9354e6d13b960714b930b13403d34b3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d61f582c3eabaad8e55dbc59411c11de, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 60bd4e3642113219328610cad21b964a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 43081200
+    RestlessExitVolume: 43078000
+    FrenzyEnterVolume: 43128600
+    FrenzyExitVolume: 43119000

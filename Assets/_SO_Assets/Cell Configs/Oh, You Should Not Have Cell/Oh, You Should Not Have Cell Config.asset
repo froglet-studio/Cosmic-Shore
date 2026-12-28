@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Oh, You Should Not Have Cell Config
+  m_EditorClassIdentifier:
+  CellName: Oh, You Should Not Have
+  Description: The core is the present. It is a lamp in the shape of a duck. She knows that it is, because she can see a bit of the beak, and because there is one behind the door. There is one in the hall as well. It is a very good lamp, that is the trouble, everybody who sees it thinks of her. Now there are nine people looking at her face, and it has got to do something. It has got about a second. They are working on it as fast as they can, up behind the eyes, with ropes, and one of them has got the eyebrows, and he is pulling. Up a bit. Hold it there. Oh, she says, and it comes out a bit high. You should not have. She means it more than she has ever meant anything. Somebody has gone to put their coat behind the door. That is all of the ducks, going on one at a time, all down the hall.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59cd606cff93e2e7fa89cf65357010b6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f70ee8bdfafc6a1bd8bfaf7b8f218e8d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4d574a869f7be1933b4df8a608d72094, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 91719200
+    RestlessExitVolume: 91716000
+    FrenzyEnterVolume: 91780600
+    FrenzyExitVolume: 91771000

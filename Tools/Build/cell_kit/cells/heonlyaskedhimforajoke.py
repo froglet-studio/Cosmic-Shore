@@ -129,7 +129,7 @@ def tube(w, pts, radii, dom, part, n=12, step=46.0, bands=None):
         for e in range(n):
             g = math.tau * (e + 0.5 * (k % 2)) / n
             o = x * math.cos(g) + y * math.sin(g)
-            fill(w, p + o * r, o, ax, (math.tau * r / n * 0.88, 16, L[-1] / m * 0.88), dom if bands is None else bands(u, e), part, 448.0, 1150.0)
+            fill(w, p + o * r, o, ax, (math.tau * r / n * 0.88, 14, L[-1] / m * 0.88), dom if bands is None else bands(u / (len(P) - 1), e), part, 448.0, 1150.0)
 
 
 def sit(w, c, f, dom, k, arms, part, face=True):
@@ -189,7 +189,7 @@ def build(w):
     ball(hd, (124, 146, 128), STONE, "and the statue nodded", 38, 20, lambda q: W.BLUE if q[1] < -0.3 and q[2] < -0.3 else STONE, lambda q: q[1] > -0.86 and not (abs(abs(q[0]) - 0.34) < 0.15 and 0.0 < q[1] < 0.30 and q[2] < 0))
     for g in (-1, 1): fill(w, hd + P(42 * g, 20, -100), -Z, X, (34, 18, 30), FIRE, "and the statue nodded", 446, 1130)
     for i in range(20): a = math.tau * i / 20; fill(w, hd + P(math.cos(a) * 146, 72, math.sin(a) * 146), UP + P(math.cos(a), 0, math.sin(a)) * 0.3, P(-math.sin(a), 0, math.cos(a)), (76, 22, 43), W.BLUE if i % 5 == 0 else STONE, "and the statue nodded", 446, 1130)
-    for m in range(8): fill(w, hd + P(0, 176 + 26 * math.sin(m * 0.45), -130 + 40 * m), UP, Z, (26, 84, 38), STONE if m % 3 else W.BLUE, "and the statue nodded", 446, 1130)
+    for m in range(8): fill(w, hd + P(0, 176 + 26 * math.sin(m * 0.45), -130 + 40 * m), UP, Z, (16, 84, 38), STONE if m % 3 else W.BLUE, "and the statue nodded", 446, 1130)
     for m in range(5): [fill(w, hd + P(q * (30 - 4 * m), -110 - 34 * m, -126 - 4 * m), -Z, UP, (27 - 3 * m, 18, 32), W.BLUE if m % 2 else STONE, "and the statue nodded", 446, 1130) for q in (-1, 0, 1)]
     tube(w, [P(420, 350, 0), P(600, 200, -210), P(570, 60, -450), P(420, -40, -640)], [128, 112, 88, 74], STONE, "give me your hand", 12, 52, lambda t, k: W.BLUE if k in (5, 6) and t > 0.4 else STONE)
     hn = P(350, -90, -720); [fill(w, hn + P(-34 + 0, 36 - 30 * j, -10) + W.unit(P(-0.9, -0.35, -0.1)) * 44 * m, UP * 0.4 - Z, W.unit(P(-0.9, -0.35, -0.1)), (27, 42, 42), W.BLUE if m == 2 else STONE, "give me your hand", 446, 1130) for j in range(4) for m in range(3)]; [fill(w, hn + P(10 - 30 * m, 70 + 10 * m, -30), -Z, P(-1, 0.3, 0), (34, 40, 36), STONE, "give me your hand", 446, 1130) for m in range(3)]

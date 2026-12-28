@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Always Said That He Had a Wonderful Line Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Always Said That He Had a Wonderful Line
+  Description: The core is the big bison. It is only the edge, he never did the middles. There is a cave with four hundred animals on the walls, and one man did all of them, and it was fifteen thousand years ago. People cry when they come in. They say that there was never such a line, it goes all the way round and he never once took his hand off. And there is a Professor Latimer, and she has written four books on it. The third one is called The Wonderful Line. And it was a Tuesday, and she had leaned on a stone at the back, and it moved. And they were all in there. There was a horse and there was a deer and there was a bison, and they were quite flat. Somebody had cut them out of hide. They had been stood up very neatly in order of size. She looked at them, and she looked at the wall. She picked up the deer, and she got up her ladder and she held it against one. It fitted. It fitted the next one as well. He could not draw. He drew round them. And there was one more thing at the back, it was a bit of bone, and he had had a go at one on his own. It has got five legs, and it is smiling. She sat there for a good while. She put them all back in order, and she rolled the stone over, and she has not told anybody. But she kept the bit of bone. She has got it up over her desk. She says that it is the best one he did.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 679cd0c02455a89d1edc883c2a17fcf1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ad72cb96d37794ed3746eda6fea55e78, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: be30550b530677b6df0094455286ad60, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6f5294c20799373da0e9000ff49f8283, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 138660200
+    RestlessExitVolume: 138657000
+    FrenzyEnterVolume: 138712600
+    FrenzyExitVolume: 138703000

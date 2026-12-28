@@ -17,7 +17,7 @@ SEED = 1323
 NAME = "It Was Here Before There Was a River"
 DESCRIPTION = "It has five rows of armour down it, and a tail off a shark, and a mouth underneath that comes out like a drawer. It has been swimming up here in the spring since before there were birds. It saw the dinosaurs come and it saw them off. This one is about ninety, and it weighs as much as a piano, and it hasn't got a single tooth. It goes along the bottom with its four whiskers down, very gently, to see if there's a snail. Every so often it jumps right out of the water, all of it. They've been asked why. They have been doing it for so long that it may only be a habit."
 SUBJECT = "A sturgeon, Acipenser, an armoured fish with scutes and barbels, feeding on the bottom of a river."
-PARTS = {"nucleus": "Snakecharmer", "membrane": "Riverbank", "cytoplasm": ("Bubbles", "even"), "sky": "Trench"}
+PARTS = {"nucleus": "Bootcaught", "membrane": "Riverbank", "cytoplasm": ("Waxed", "even"), "sky": "Anglers"}
 ORIGIN = {
     "maker": "living sturgeon and a river with a floor to it",
     "today": "a creature that outlives everything else that lives in the round",

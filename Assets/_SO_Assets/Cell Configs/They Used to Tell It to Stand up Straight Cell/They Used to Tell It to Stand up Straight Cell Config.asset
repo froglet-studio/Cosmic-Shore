@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Used to Tell It to Stand up Straight Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Used to Tell It to Stand up Straight
+  Description: It gets so high. And then it has a look. And then it bends over, very nicely, all the way along, as if somebody had come in. And its aunt used to do a thing with a ruler. And she said, shoulders. And it did try, there was a whole year when it had a cane, and it was miserable. And then somebody stopped worrying about it. And it let go. And over it went. And oh, that is what they are for. There are bells, there are bells all along underneath, two by two, and you can not ring a bell if you have got it stuck up in the air. It is no good at all. And they were there all the time and nobody had known. And there are seven of them now, all bending over the same way, and then the other way, and it is a church. It has got an aisle. There was a mouse got married in it. And there is a bee that goes along from the front to the back, and she does every one, ding, ding, ding, ding, and out over the top. And the aunt came to see it. And she went in, and she had to duck. And she did not say anything about shoulders. Fly in at the front, down the aisle, in and out of the bells, right round the light, and out over the leaves, and slouch.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5c50fb2bc5273d1636546953ef0fa924, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c37e711d1849c538f0211ba5b4e24fcf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 5702200
+    RestlessExitVolume: 5699000
+    FrenzyEnterVolume: 5750600
+    FrenzyExitVolume: 5741000

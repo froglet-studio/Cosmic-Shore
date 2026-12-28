@@ -17,7 +17,7 @@ SEED = 1643
 NAME = "It Has Got the Rings"
 DESCRIPTION = "They'd seen it in a magazine. You stand there, and there's a bit of music, and it comes in from the back, white, it doesn't make a sound, and it's got the rings tied on its leg, and it lands on the best man's glove. Everybody goes ah. So there's a man at the back with a box, he's done it a hundred times, and he lets it go. And it comes up over all the hats. It's lovely. It's like somebody shaking out a sheet. And the best man's got his arm out, he's shut his eyes. And it goes over him. It goes up. There's a beam. So it's on the beam. It's had a turn round, it's done its feathers, it's got its eyes closed. The vicar's looked at his watch. They've tried a mouse. They've tried a longer mouse. Somebody's gone for a ladder. It was an hour. They all sat down in the end and somebody passed the sandwiches along, and the bride had her shoes off, and she said, well, I'm not going anywhere."
 SUBJECT = "A living barn owl as ring bearer carrying the wedding ring up the aisle."
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Petal", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Catinfront", "membrane": "Weddingday", "cytoplasm": ("Petal", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a living barn owl, and a glove",
     "today": "a man at the back with a box",

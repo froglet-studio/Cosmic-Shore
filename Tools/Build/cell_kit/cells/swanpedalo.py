@@ -17,7 +17,7 @@ SEED = 1566
 NAME = "He Does Not Say Much"
 DESCRIPTION = "She'd been on that lake on her own, and one May there he was. He was very white. He was twice the size of anybody else, he was tied up at the end of the jetty, and he looked straight ahead. They called her Petra. She went round him and round him, and she put her neck out, and she sang to him, and if anybody hired him by the hour she went with them, all the way round, looking at the people. He'd got a steering wheel. She didn't mind that. And it was winter and all the others went south, and he didn't go, so she didn't go. The zoo had to have them both, they towed him up there with her swimming alongside. There was a real one, for a bit, in the spring. He was all right. He didn't come back. And the boat was there, where she'd left him, looking straight ahead. He'd waited."
 SUBJECT = "Petra the black swan in love with a swan shaped pedal boat, Munster, Cygnus atratus"
-PARTS = {"nucleus": "Swings", "membrane": "Marshdawn", "cytoplasm": ("Swanlake", "even"), "sky": "Cygnets"}
+PARTS = {"nucleus": "Abitofftheside", "membrane": "Marshdawn", "cytoplasm": ("Swanlake", "even"), "sky": "Cygnets"}
 ORIGIN = {
     "maker": "a living black swan, and a pedal boat",
     "today": "somebody who's met somebody",

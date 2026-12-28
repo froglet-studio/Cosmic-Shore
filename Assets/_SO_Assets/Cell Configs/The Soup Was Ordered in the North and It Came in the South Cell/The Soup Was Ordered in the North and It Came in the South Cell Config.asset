@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Soup Was Ordered in the North and It Came in the South Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Soup Was Ordered in the North and It Came in the South
+  Description: You book it for the view. And it is a very good view, it is trees. And you sit down and there is a hill, and you have a look at the menu, and you look up, and there is not a hill. And the lady says, did we move. And he says, it goes round. He says it as if he had thought of it. And there is a waiter. He is a stork. And he comes out of the kitchen, and the kitchen is in the middle, the kitchen does not go round. And he has got a tray, and he has got a soup on it. And he looks. And there is a man with a beard. And he says, soup. And the man says, no. And he goes back in, and he waits, and he comes out again. And there is a wedding. He has been walking round with that soup since the spring. He goes one way and they go the other. And they have met twice. And she waved, and she said, over here, and he bowed, and it had gone by. Fly round with the tables, once, the slow way, and if you see a soup, say that it is for seven.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f271b144c29ce70eef8ed2b7a4cd6451, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aacd513bacd9ec1f96d766414565a526, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 6700
+    FrenzyExit: 6100
+    RestlessEnterVolume: 51106200
+    RestlessExitVolume: 51103000
+    FrenzyEnterVolume: 51153600
+    FrenzyExitVolume: 51144000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Very Kind About It and They Said He Had to Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Very Kind About It and They Said He Had to Go
+  Description: He got off a boat and he did not know where he was, and there were some things up a tree, and they were horrid, and they threw things. And then two horses came along. And they looked at him all over, and they looked at his shoes, and they had a talk about his gloves. And one of them said a word, and he said it back. And they were so surprised. And they took him home, and there were some horses in there, and they were sitting down, and they were threading needles. And he stayed for three years. And they had milk, and they had oats, and he had to make his own bread. And they did not have a word for lying, they said that it was the thing which is not. And he told them about where he lived, and he said that we have horses. And they said, oh, lovely, and what do they do. And he told them. And nobody said anything for a bit. And the ones up the tree, they were called Yahoos. And they had got two hands and they had got a nose, and he did not like to look at them, because he had seen himself in a pond. And the horses had a meeting. And they said, he is very nice but he is one of those. And so he had to go home, and he kissed the hoof. And he got home and his wife gave him a cuddle and he fainted. And he bought two horses, and he goes out and he talks to them for four hours every day, and he thinks that they understand him quite well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 02c6e521461acd15da2247839ae0587f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e8f2706cc7440103fa280515248de50d, type: 3}
+  Sky: {fileID: 2100000, guid: c476947d9f6a02603b8cb26a3843845e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bdeda04446ac0b9a1a6f2eb96e1bb0bc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 80835709078d8b86b350e8def4c3f95b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 36511200
+    RestlessExitVolume: 36508000
+    FrenzyEnterVolume: 36558600
+    FrenzyExitVolume: 36549000

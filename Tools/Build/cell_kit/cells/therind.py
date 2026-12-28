@@ -181,7 +181,7 @@ SHOTS = {
     "wood": eye([-640, 700, -480], [240, 330, 160], 104),
     "mite": eye([560, 560, -700], [760, 400, -270], 92),
 }
-PARTS = {"nucleus": "Mousetrap", "membrane": "Lace", "cytoplasm": ("Tadpole", "layers"), "sky": "Colony"}
+PARTS = {"nucleus": "Tyreswing", "membrane": "Lace", "cytoplasm": ("Tadpole", "layers"), "sky": "Colony"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

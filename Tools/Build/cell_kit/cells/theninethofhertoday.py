@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -401,6 +402,7 @@ def build(w):
     shops(w)
     floor_(w)
     core(w)
+    air.fill(w, "page", "washing", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="bucket")
     land.first(w, "hat", "head", "arm", "man", "brush", "palette", "skin", "dress", "hair", "sky", "frame", "easel", "line", "post", "window", "house", "roof", "land", "core", "core")
     room.open_starts(w)
 
@@ -433,7 +435,7 @@ SHOTS = {
     "other": look((UP * math.cos(math.tau / 3) + F * math.sin(math.tau / 3)) * (R + 200) + S * 360, (UP * math.cos(math.tau / 3) + F * math.sin(math.tau / 3)) * (R + 170), 104, UP * math.cos(math.tau / 3) + F * math.sin(math.tau / 3)),
     "far": look(-F * 860 - S * 760 + UP * 420, UP * 260, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Stitches", "cytoplasm": ("Leaf", "layers"), "sky": "Lattice"}
+PARTS = {"nucleus": "Peel", "membrane": "Stitches", "cytoplasm": ("Nohurry", "layers"), "sky": "Holdstill"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

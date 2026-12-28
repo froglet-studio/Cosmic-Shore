@@ -17,7 +17,7 @@ SEED = 1644
 NAME = "Nobody Has Ever Got Past Them"
 DESCRIPTION = "There's acres of it. There's a shed as long as a street, and it's all barrels, and it's just sitting there in the dark getting better. So they'd got to have somebody. They'd a dog, and people were nice to the dog. And there was a brigadier, he kept birds, and he said, what you want is geese. They got six. They ended up with a hundred. And they walk round, they walk round all night in a line, and they've got very good eyes and they don't like anybody. They don't like the brigadier. There was a man got over the wall. He'd a sack and he'd a torch, he'd got it all planned. He'd got his wife outside with the engine running. And it's pitch black, and there's a sort of a hiss. And he shone the torch. He went back over that wall like a boy of nine. She said, did you get any. He said, drive. They got a medal, from the company. They tried to eat it. They did fifty-three years and there wasn't a bottle gone."
 SUBJECT = "Living geese guarding a Scotch whisky warehouse and its barrels at Dumbuck."
-PARTS = {"nucleus": "Suds", "membrane": "Foam", "cytoplasm": ("Grain", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Suds", "membrane": "Vineyard", "cytoplasm": ("Onduty", "even"), "sky": "Coal"}
 ORIGIN = {
     "maker": "living geese, and something worth pinching",
     "today": "a man with a sack",

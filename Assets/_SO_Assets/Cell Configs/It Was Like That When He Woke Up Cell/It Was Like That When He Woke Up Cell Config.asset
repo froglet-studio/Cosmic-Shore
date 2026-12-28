@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Like That When He Woke Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Like That When He Woke Up
+  Description: The core is the knot. That is only a drawing of it, it is a good deal worse than that. His name is Tarquin, he is a sea serpent, he is about as long as a street, and he went to sleep on Friday perfectly straight. He says that he did not do anything. It was like that when he woke up. He has pulled it, and he was told not to pull it. So they have sent for Captain Blanche, who was fifty years at sea, and has got every knot that there is up on the wall, on a card, with the name under it. There are a hundred and sixty. It has been held up against all of them. It is not a bowline and it is not a sheepshank. For a minute they thought that it was a granny, but there is a bit that goes round again. And Captain Blanche has walked along him with a piece of chalk, twice, and come back to where it started. There is one more end than there should be. And it has gone very quiet in the middle of the knot. And somebody in there has said, I am ever so sorry, is this your elbow. There are two of them. She had only come in to get out of the wind. She has been in there since Friday too, and neither of them had liked to say.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2a43d177ec1ddd572ab12f655c73bbd0, type: 3}
+  Sky: {fileID: 2100000, guid: 9f961114f734a94b134f5561c2270b58, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7724aecfdb72ef522dfa3db57dd147cd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 33dca1763e274ff64e6c0f0d8fb810a6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13800
+    RestlessExit: 13600
+    FrenzyEnter: 25400
+    FrenzyExit: 24800
+    RestlessEnterVolume: 158177200
+    RestlessExitVolume: 158174000
+    FrenzyEnterVolume: 158238600
+    FrenzyExitVolume: 158229000

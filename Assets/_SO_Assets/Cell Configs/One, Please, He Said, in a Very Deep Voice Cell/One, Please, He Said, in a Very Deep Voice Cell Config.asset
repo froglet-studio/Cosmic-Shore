@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One, Please, He Said, in a Very Deep Voice Cell Config
+  m_EditorClassIdentifier:
+  CellName: One, Please, He Said, in a Very Deep Voice
+  Description: The core is a tall gentleman. He came up to the window, and he had to hold on to it. It is Basil at the top, in the hat. Then it is Ferdinand, he does the buttons. And Small is at the bottom, and he does the walking, and he goes on what he is told. They had only got the money for one. They practised it all week with a broom. The lady looked at him for a good while. She said, are you quite well, sir. And Basil said that he had been in the navy. They have got a seat on the end. Basil can see it. He says that there is a castle, and there is a lady with a lamp. And Ferdinand can hear it, through the wool, and he does not know about any castle, he says that it is all doors. And Small has got the pop corn. It comes down by itself, there is always some on the floor, and he can see four hundred pairs of shoes, and somebody has taken theirs off. And on the way home they tell it to each other. They all three had a different one. They have put them together and it is a good deal better than the one that was on. And it will be Small on the top next week. The lady has got it ready, there is a cushion now on the seat at the end. She never tears the ticket across. She does it in three.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59cd606cff93e2e7fa89cf65357010b6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 701ba75a4e6748b177d667dec80848e0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 62154e5f59776a969307191746ba834f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 24800
+    FrenzyExit: 24200
+    RestlessEnterVolume: 202239200
+    RestlessExitVolume: 202236000
+    FrenzyEnterVolume: 202294600
+    FrenzyExitVolume: 202285000

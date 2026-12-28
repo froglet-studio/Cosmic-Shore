@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was a Hen by Then and She Had Got Him in the End Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was a Hen by Then and She Had Got Him in the End
+  Description: She had got a boy, and he was not very pretty, and so she thought that he had better be clever. And she made him something. And it had to be stirred for a year and a day. And it was only the first three drops that did it, and the rest would kill you. And she got a boy from the village to do the stirring. And it was the last day, and it spat. And it went on his thumb, and it was hot, so he put it in his mouth. And then he knew everything. And he knew that he had better run. And he was a hare. And she came after him, and she was a dog. And he got to the river and he was a fish. And she was an otter. And he went up, and he was a little bird, and she was a hawk. And she had nearly got him. And there was a barn, and there was a big heap of corn on the floor. And he thought, she will never find me in there, and he was a grain of corn. And she had a look at it. And she was a black hen, with a red comb. And she scratched about. And she ate him. And that ought to have been that. And nine months after that she had a baby, and she looked at it, and it knew everything. And she put it in a bag.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0f373538864c438b8f7e89880bb17f64, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e8f2706cc7440103fa280515248de50d, type: 3}
+  Sky: {fileID: 2100000, guid: 44e12caf6a37434f084d17d205df5ab3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 20bcef833baf3da36da3f8cac6c491d7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 45fb0fd88f98ddda79468dbe3104d3bf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 49938200
+    RestlessExitVolume: 49935000
+    FrenzyEnterVolume: 49984600
+    FrenzyExitVolume: 49975000

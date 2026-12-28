@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Goes from Low to High as a Rule Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Goes from Low to High as a Rule
+  Description: The core is Mortimer. He plays the xylophone, and he does it on himself, he has got a pair of sticks and he just looks down. He goes from low to high, as a rule. It saves carrying it. And on Saturday they were doing the fast one, and he had got to the twiddly bit, and he went everywhere. They were very good about it. They got the lights on, and everybody looked under their chairs, and they had him back up in twenty minutes. And then the drummer went one, two, and Mortimer came in, and it was not that one. It was the same sticks, and he hit all of the same places. But it was slow, and it went down at the end where you thought that it was going to go up. Nobody had ever heard it before. And they all stopped, and then a gentleman at the back asked a lady if she would like to, and they have been coming in from three valleys to hear it since. He has had a look in the mirror. He has got the big one at the top, and there are two in upside down. He whistles a bit when he turns left. They have asked him if he would like it seen to, and he has said, do not touch a thing. And there was one left over. It is only little. They did not like to say, so the drummer has got it, in an envelope. He took it out on Sunday to have a look at it. And then he took his glove off, and he counted.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2ec52d87b8cb902e399b7700c557b5d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 821aa55e6b5dbef5bd372efadf0d9a52, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fae9a19d4de902951ed4f74107aec7d7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 877a351898dc1b72295adab2827d1299, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 23000
+    FrenzyExit: 22400
+    RestlessEnterVolume: 186739200
+    RestlessExitVolume: 186736000
+    FrenzyEnterVolume: 186797600
+    FrenzyExitVolume: 186788000

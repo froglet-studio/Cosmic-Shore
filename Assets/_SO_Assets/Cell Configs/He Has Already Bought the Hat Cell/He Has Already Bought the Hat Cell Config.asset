@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Already Bought the Hat Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Already Bought the Hat
+  Description: The core is Gordon, and he is the stairs. He goes back and forth, right up to the seventh floor, and everybody walks up him, and they wipe their feet. He has a hundred and ninety boots on and he has never put one wrong. He has been trodden on since he was a small caterpillar. He does not mind it. He likes to hear them talk. But he has had a think, and he would like to be a lift. He has not told anybody. He has only bought the hat. And in March there was a notice up, and it said, no stairs, gone in. There was a thing like a sleeping bag, hung up by the coats. They had to do it with a rope. And you do not know what you have got until you have got to go up a rope. It was five weeks. And there was a Mrs Oram, who is ninety one, and she lives on the first floor, and she had not been up to the top since she was a girl. She could remember that there was a window. And it was a Monday, and there was a sort of a rustle, and it was as if somebody had put up all of the curtains in the world. And nobody could think what to say. And he was a bit shy. He had got the hat on. He put one wing down on the floor, flat, just by her slippers. And he said, going up. She did not say anything at all until the fourth. And then she said, well, there you are, Gordon, I always thought that you had it in you. There is a window. You can see right over to the sea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5659e04a9eb885bef0b4ea763d2cbbdd, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1cd1db4f3070b2e9e14b27b731caaa8e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e895748eb6df817538e97f778661a179, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12300
+    RestlessExit: 12100
+    FrenzyEnter: 25400
+    FrenzyExit: 24800
+    RestlessEnterVolume: 159139200
+    RestlessExitVolume: 159136000
+    FrenzyEnterVolume: 159193600
+    FrenzyExitVolume: 159184000

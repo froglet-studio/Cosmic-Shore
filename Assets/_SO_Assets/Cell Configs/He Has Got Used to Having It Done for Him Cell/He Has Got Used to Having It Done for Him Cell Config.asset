@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got Used to Having It Done for Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got Used to Having It Done for Him
+  Description: The core is the fire. You can see it down the spout. It is a small house, and it is all leather, and it breathes. It goes in and it goes out. He is a Mr Lovelace, and he took it for the winter. There was nothing about it in the advertisement. He will be sitting there, and all of the walls come in, and he goes up to the one end with his table and his chair and his soup, and there is a great big whoosh, and then all of the walls go out, and he goes back. It is only an old lady trying to get her kettle hot. He has been trying to light his pipe since the clocks went back. He has got through eleven boxes. And tonight she stopped. It had caught, it was going lovely, and she sat back and shut her eyes. And it was still. The chair stood there. He had never heard the clock. He got out a match, and it stayed lit, and he lit his pipe, and he put his feet up. And he sat there. And he thought that something was the matter. And it was that he had not breathed. He had to do it himself. He did one in, and he did one out. He did not care for it at all. He has gone down to the spout, and he is blowing on the fire, to see if she will wake up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2b038a6faaa70e618224c73be78fc583, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c0ec2fd4358e1bee0b187c8aa1310d00, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d6ed2f13e19ba8648d2f3d25f7d50038, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 144988200
+    RestlessExitVolume: 144985000
+    FrenzyEnterVolume: 145043600
+    FrenzyExitVolume: 145034000

@@ -223,7 +223,7 @@ SHOTS = {
     "above": {"pos": P(200, 900, 560).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(480, -400, 880).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Hermitcrab", "membrane": "Terminus", "cytoplasm": ("Samara", "streams"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Itislovelyout", "membrane": "Terminus", "cytoplasm": ("Samara", "streams"), "sky": "Moosemorning"}
 FLORA = [
     {"species": "Conifer", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.6},
     {"species": "Fiddlehead", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.6},

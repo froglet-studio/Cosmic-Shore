@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Did Not Go Out but the Gingerbread Did Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Did Not Go Out but the Gingerbread Did
+  Description: There was a lady and she lived in the big house, and she only had one dress on, and it was white. And she did not come down. If you went round to see her dad then she would talk to you, but she would be behind the door. And she stopped going past the gate, and then she stopped going past the hedge. But she did the baking. And if you were in the garden and you were little, and you were being pirates, then a window went up. And there was a basket on a string. And it came down very slowly, and it bumped, and there was gingerbread in it, and it was the flat sort with a flower on it, and it was still warm. And you had to look out for the cook, because the cook did not like it. And you put a daisy in, and it went up again. And you never saw her, you saw a hand. And she wrote on the backs of things, on envelopes, and on the paper off the chocolate. And they were all about bees and what it is like when you are dead. And she sewed them up into little books and she put them in a drawer. And there were nearly one thousand eight hundred, and nobody knew, and it was her sister who opened the drawer.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6a42a160ef90e3303f7511022de0f1f6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b28c8efd6e8c4d23692bcce24e2d1352, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e4cf4f1135f5c144a571fa5fd1d2bda0, type: 3}
+  Sky: {fileID: 2100000, guid: 7989283c7acc96e7d9981d2717a813dc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1fcca7c7fc2f0869026f8aee82f95fcb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a5bfd56606a5ef4900646b65ebc90b4b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 59836200
+    RestlessExitVolume: 59833000
+    FrenzyEnterVolume: 59883600
+    FrenzyExitVolume: 59874000

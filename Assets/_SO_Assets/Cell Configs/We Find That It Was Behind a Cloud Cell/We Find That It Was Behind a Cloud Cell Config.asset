@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: We Find That It Was Behind a Cloud Cell Config
+  m_EditorClassIdentifier:
+  CellName: We Find That It Was Behind a Cloud
+  Description: They have been sent for from all the planets round here. One is not all there, it is only a quarter. The question is who was meant to be shining last Thursday. There is a poacher who fell over something. The lamp has been in the box all morning and keeps going out. A dog is a witness. Jupiter has sent eleven and they talk among themselves. The judge is an old comet who can only come every seventy six years. He would like it done today. Fly in past the box with the lamp, along the row of moons, up in front of the comet, and out where the dog is waiting.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e3e0d3f3bd4b0c6865186574f8c2d4a, type: 3}
+  Sky: {fileID: 2100000, guid: cf6df654e3ece3cb71a731db8241329e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: be059507b77f6905e26aeccf5c5bf369, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b32e465dcdf86ffe4cf71f4bf41734e1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 99169200
+    RestlessExitVolume: 99166000
+    FrenzyEnterVolume: 99216600
+    FrenzyExitVolume: 99207000

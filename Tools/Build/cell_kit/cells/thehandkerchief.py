@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -303,6 +304,7 @@ def build(w):
     fete(w)
     fields(w)
     core(w)
+    air.fill(w, "boot", "rope", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="hat")
     land.first(w, "handkerchief", "wet", "rope", "team", "heel", "flag", "crowd", "church", "roof", "house", "tent", "leaf", "trunk", "mud", "water", "field", "core")
     room.open_starts(w)
 

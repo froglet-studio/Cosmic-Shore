@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Three Fights at a Party and She Sang on the Friday Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Three Fights at a Party and She Sang on the Friday
+  Description: Her dad taught the pages to fight, and she was the only girl, so he taught her as well. And she was better than they were. And she ran away with a man who did fencing, and they did it in the street, and people paid. And somebody in the crowd said, that is never a woman. And she put her sword down, and she undid her shirt, and she said, have a look then. And she could sing. Nobody had taught her that one. And it was very low, and it was lovely, and she got a job at the opera. And she could not read the music but she only had to hear it. And there was a girl who was put in a convent so that they would not meet. So she went and she joined, and she was a nun for a bit. And then there was a fire, and they were both out of the window. And there was a ball, and it was the king's brother, and she went in trousers. And she kissed a lady in the middle of the floor. And there were three men, and they said, outside. And she went outside. And there was snow, and there was a moon, and it did not take long. And she came back in, and she had got a bit of snow on her, and she said to the king's brother, you might want to send a doctor. And you were not allowed to fight. And the king thought about it, and he said, well, the law says men. And she sang on the Friday. And one that she had put a hole in, she went to see him, and they were friends for ever.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1baec7624dcfd53e785d6f62f8117f30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9c641843c13513a6d151fa807afed30a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d8c2162dcb721e551217322b32ae5a88, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 34374200
+    RestlessExitVolume: 34371000
+    FrenzyEnterVolume: 34420600
+    FrenzyExitVolume: 34411000

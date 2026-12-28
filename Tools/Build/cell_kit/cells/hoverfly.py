@@ -16,7 +16,7 @@ KEY = "hoverfly"
 SEED = 1225
 NAME = "It Is Not a Wasp"
 DESCRIPTION = "It has the stripes and the waist and the bad reputation, and it has no sting at all. What it does have is the best flying anybody has ever done. It can stand still in the air, and go backwards, and be somewhere else without having been in between, and it does all that with two wings where a wasp needs four, and two small knobs on sticks that tell it which way is up. Come up over the petals, round the core, between the feet, and through a wing, which is going too fast to be in the way."
-PARTS = {"nucleus": "Sunheads", "membrane": "Dandelions", "cytoplasm": ("Daisychain", "even"), "sky": "Wildflowers"}
+PARTS = {"nucleus": "Holdmyscarf", "membrane": "Dandelions", "cytoplasm": ("Daisychain", "even"), "sky": "Countingonit"}
 ORIGIN = {
     "maker": "a living hoverfly in a meadow",
     "today": "a creature is as dangerous as it looks",

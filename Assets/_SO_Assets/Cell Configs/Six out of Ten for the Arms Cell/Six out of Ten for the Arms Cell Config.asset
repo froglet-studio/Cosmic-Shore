@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Six out of Ten for the Arms Cell Config
+  m_EditorClassIdentifier:
+  CellName: Six out of Ten for the Arms
+  Description: The core is his coat, going past. He put a foot on it, and the foot went, and the other foot went to see what was the matter. He has got two arms as a rule. At the moment he has got about twelve. They are going round like something for getting water up. He has not fallen. He has been not falling for quite some way now, he has not fallen past the bank, and he has not fallen past the shoe shop. People have come out. Somebody has held up a card with a six on it. His hat has stayed exactly where it was, back there in the air. Then there is a dry bit, and it stops, all at once, and he is standing up. There is not a sound. He looks at his watch. He walks away with his hands in his pockets, with small steps, like a man who does it every morning. He meant to do that. Nobody will ever be able to say that he did not, and it is the finest thing he has done.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 9e480a544232303944ba6d6f6977a968, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6872f51f21ab154f1ea5634cc291877b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a80f08412c2b034f6b3ec64f7af4f2b7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 85873200
+    RestlessExitVolume: 85870000
+    FrenzyEnterVolume: 85924600
+    FrenzyExitVolume: 85915000

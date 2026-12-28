@@ -77,3 +77,6 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   and no floor (`redcarpet`, `toadstools`, `treeherding`). A few big figures beat many small ones.
 - **Draw a picture by leaving the plates out, and let the core light it.** The ship scratched on the whale's tooth (`threeyearsatsea`) was a purple blob until its sails were holes.
   The far wall has to be open as well, or the holes show more of the same wall and read as nothing.
+- **Fire is a few tall tongues, not many small plates** (`hehadneverseenoneofthosebefore`). A hundred and forty small leaning plates in three colours were rubble. Seventeen tongues of one team, each two plates wide,
+  widest a little above the foot and narrowing to a point, upright and only just swaying, read as fire. Shorter ones in front, so that they do not hide the middle.
+- **Count the length before the number.** A scarf laid as 170 plates of 74 along a path with a step of 37 (`itwasthegypsywhogaveittohim`) lost nearly all of itself, because each plate was laid inside the last. The step is never shorter than the plate.

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said What Twice and Then He Laughed Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said What Twice and Then He Laughed
+  Description: The core is the loudspeaker. She has told him something. He put his head down, and he said what, and she said it again, right in his ear, and it tickled. He said what. You are allowed two. After that it is rude, and you have got to pick a face. He looked at hers. It could be a good thing. He laughed. He has laughed for rather a long time. It was about her uncle. All the way round the room they are at it, with a hand behind one ear, and nodding, and saying I know, and saying no, really. Nobody has heard a word in here since nine o'clock, and they will tell you that it was a wonderful evening. Two of them got engaged. He thought that she had asked him to hold her coat. He has got it over his arm still, and that was eleven years ago, and he has never liked to ask.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f64383545a83f2cb2ec2895c9f2eb93a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ecb598da41bd8531c0f3879b9373479e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 84e38e84588aff650429ac7f8ee3bc06, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 114436200
+    RestlessExitVolume: 114433000
+    FrenzyEnterVolume: 114496600
+    FrenzyExitVolume: 114487000

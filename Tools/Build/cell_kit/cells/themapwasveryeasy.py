@@ -284,7 +284,7 @@ SHOTS = {
     "rock": eye([260, 160, -1160], [640, -60, -160], 92),
     "back": eye([-420, 460, 980], [0, 0, 0], 104),
 }
-PARTS = {"nucleus": "Tumblers", "membrane": "Compasses", "cytoplasm": ("Spoon", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Sidecar", "membrane": "Compasses", "cytoplasm": ("Spoon", "even"), "sky": "Pencil"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

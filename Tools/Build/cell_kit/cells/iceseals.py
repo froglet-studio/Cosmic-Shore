@@ -17,7 +17,7 @@ SEED = 1405
 NAME = "Is That You or the Wireless"
 DESCRIPTION = "There's six feet of ice, and under that it's green, and they're down there making a noise like a spaceship. It goes chirp, and then it goes peeow, and there's one that starts at the top and falls all the way to the bottom like somebody dropping a planet. The people who live in the hut upstairs lie in bed and listen to it coming through the floor. A band borrowed some of it once. He's got one hole, and it's his, he's scraped it open with his front teeth every day since May, and when his teeth are gone that'll be that. He's telling somebody. She's half a mile off and it might be next door. She's thought about it, and gone wheep. He's so pleased that he's upside down."
 SUBJECT = "A pair of Weddell seals calling to each other under the ice by a breathing hole."
-PARTS = {"nucleus": "Pod", "membrane": "Icebergtall", "cytoplasm": ("Birdsong", "even"), "sky": "Icecave"}
+PARTS = {"nucleus": "Anyonein", "membrane": "Icebergtall", "cytoplasm": ("Hauledout", "even"), "sky": "Icecave"}
 ORIGIN = {
     "maker": "living seals, and ice thick enough to walk on",
     "today": "two creatures who are keeping in touch",

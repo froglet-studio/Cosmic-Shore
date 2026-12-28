@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They All Want It Like the Picture Cell Config
+  m_EditorClassIdentifier:
+  CellName: They All Want It Like the Picture
+  Description: The core is the sign outside. It goes round. There is one barber in here, and he does the crystals. They come in about once every ten thousand years, when they feel that they are getting a bit long. They sit up very straight, with a sheet round them, and they do not say much. He asks them if they have been anywhere nice. They have all got the same picture. They have cut it out of something, and it has gone soft at the folds, and it is of a very handsome crystal with six sides and a point on the top. He has a look at it, and he has a look at them. He says that he will see what he can do. He goes round and round with the comb. He does the back. He holds the mirror up behind, and they turn their heads a bit, and they have got six sides and a point on the top. They are always so pleased. Some of them cry. They came in with it. He has never told a single one of them. He has swept up a small one who fell asleep on the floor, and he has said sorry, and he has put it in a chair.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 739a1f2ffca5bda6d9b316c3d3677a76, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7417b49b3b885b8dd49b016825f897ea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 231155884d24a43e3643a756dce48280, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 120026200
+    RestlessExitVolume: 120023000
+    FrenzyEnterVolume: 120085600
+    FrenzyExitVolume: 120076000

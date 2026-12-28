@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Ones in the Hedge Have Had to Hold on to Each Other Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Ones in the Hedge Have Had to Hold on to Each Other
+  Description: He was in charge of the house, and he did not like singing, and he did not like cakes, and he told everybody to go to bed. So they wrote him a letter, and they did it in her writing, and they dropped it on the path. And they got in the hedge. And he came along, and he was practising being important. And he picked it up. And he said, that is how she does her C. And it did not say who it was for. And he thought about it, and he thought, it is me. And it said, some people have got it and some people get it given to them. And it said, I would like you to smile a lot, and I have always liked you in yellow stockings, with the garters going across. And she hated yellow. And she hated garters going across, and her brother had just died. And the hedge was shaking. And he went off and he got them. And he came down the stairs like that, and he was smiling, and he could not feel his feet. And she said, are you not well. And he kissed his hand at her. And they put him in a cupboard in the dark.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ff1508d09cb59acefe68dde962bbb27a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a598a4212a504a2194ff54c7ceb733d4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5498633f148b16cb689f862851acf3ac, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 81fd355a2c90a7592e4d16545630469d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 83015200
+    RestlessExitVolume: 83012000
+    FrenzyEnterVolume: 83061600
+    FrenzyExitVolume: 83052000

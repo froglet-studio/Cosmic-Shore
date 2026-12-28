@@ -157,7 +157,7 @@ SHOTS = {
     "tortoise": eye([160, -480, -960], [330, -660, -560], 84),
     "over": eye([620, 760, -560], [-40, -60, 0], 104),
 }
-PARTS = {"nucleus": "Swings", "membrane": "Ripples", "cytoplasm": ("Whelk", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Swings", "membrane": "Ripples", "cytoplasm": ("Whelk", "even"), "sky": "Nodangeratall"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Lotus", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.55},

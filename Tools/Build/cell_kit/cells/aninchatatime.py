@@ -198,7 +198,7 @@ SHOTS = {
     "below": eye([1060, -260, -330], [0, -60, 0], 108),
     "above": eye([-760, 780, -460], [0, -60, 0], 108),
 }
-PARTS = {"nucleus": "MusicBox", "membrane": "Score", "cytoplasm": ("Milking", "even"), "sky": "Edge"}
+PARTS = {"nucleus": "MusicBox", "membrane": "Wildwest", "cytoplasm": ("Milking", "even"), "sky": "Edge"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

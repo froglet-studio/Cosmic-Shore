@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Not It, It Was Never It, It Was Next Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Not It, It Was Never It, It Was Next Door
+  Description: He came up the lane, and he stopped. And there it was, all gold, it was right along the ditch, it was waving. And he said, oh no. And he went, ah. He went, ah, ah. And he pointed at it. He went, ah, it is that stuff. And everybody looked. It has had this every September since it was planted. It would like to say something. It has got big sticky pollen, it is like toffee, a bee has to carry it, it could not get up your nose if you asked it. And next door to it there is a small green thing with no flowers to speak of. It is called ragweed. And it is stood there with its hands behind its back. And it is going puff. And it is going puff. And there is a whole cloud of it going down the lane. And it says, I know, it is dreadful, it wants pulling up. And the goldenrod does not say anything. It just goes a bit more gold. Fly in over the man with the hanky, go up the middle of the fountain, and come down along the gold on whichever side you like.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1f970c40a55c352033e285f371098222, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 84ed860927a7be654e7a8147f986c7f4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 16833200
+    RestlessExitVolume: 16830000
+    FrenzyEnterVolume: 16879600
+    FrenzyExitVolume: 16870000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Only Had to Press the Lock and It Went Up the Chimney Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Only Had to Press the Lock and It Went Up the Chimney
+  Description: His dad had been so rich that he could have done the whole street in silver. And he had got it all, and he made kites out of the money, and he skimmed it on the pond. And then there was not any. And he had a dressing gown and a pair of slippers. And somebody gave him a trunk, and they said, pack your things. And he had not got any things. So he got in it. And it was a funny one, and if you pressed the lock then it flew. And it went up the chimney, and it went over the clouds, and the bottom was creaking. And he got to Turkey, and it was all right there about the dressing gown, because everybody had one on. And there was a tower, and there was a princess in it, and he went in at the window and he said that he was a god. And he told her a story about some matches. And her mum and dad liked it. And they were going to be married. So the night before he got some fireworks, and he took them up, and he let them all off. And everybody jumped so high that their slippers went round their ears. And he came down to ask if it had been good. And there had been one spark left. And it was in the trunk.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 109f659c2fc85a6e922dddf8aaaa7990, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ac14dee692bca253c08dda96d8e530e5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fc6ed4dae8b91c53a15747f22b3aecdf, type: 3}
+  Sky: {fileID: 2100000, guid: 699c0a50054e82f58daa16c1dd31419b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7871deb355401f41b36d6d3303e3b513, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6327b4b9c3260f0ae9cc200c15c457f7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 31481200
+    RestlessExitVolume: 31478000
+    FrenzyEnterVolume: 31527600
+    FrenzyExitVolume: 31518000

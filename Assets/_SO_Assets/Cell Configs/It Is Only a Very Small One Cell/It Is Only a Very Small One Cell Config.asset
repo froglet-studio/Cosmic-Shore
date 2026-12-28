@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only a Very Small One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only a Very Small One
+  Description: The core is the stone. It got in at the gate. He knows that it is there. He could stop, and sit on the wall, and it would take him half a minute, but the others are walking very fast, and it is only a small one. So he gives his foot a shake, and it goes along under the toes, and he says ah. Then he puts the foot down, and it has come back. Down here it is a different thing. Down here there is a ceiling, and it has got five toes on it, and it comes down once a second. It is all right in the arch. There is quite a nice place in the arch. They have got a camp there, two crumbs and an ant and a bit of a leaf, and they put the kettle on between steps. The stone has never hurt anybody before. It was on a beach for eleven thousand years. It would like to say that it is sorry, but it does not know which one is the ear.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7f243a68a9c6132886245a43c313f7e6, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f0dd1d1c93a2d03da64b24e3136022ce, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 58a713ad45e38f6a35094af146cf61c3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 114731200
+    RestlessExitVolume: 114728000
+    FrenzyEnterVolume: 114790600
+    FrenzyExitVolume: 114781000
