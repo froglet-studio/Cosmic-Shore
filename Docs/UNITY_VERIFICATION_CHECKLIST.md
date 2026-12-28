@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Cost Forty Pounds and She Liked the Box It Came in to She Was the Bridge and She Never Saw the Other Side (2026-12-27, `claude/forest-cells-183`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{scratchingpostwood,hayrakewood,hurdygurdywood,guirowood,mancalawood,cabledrumwood,quarterstaffwood,ziplinewood,oystershroomwood,honeyfunguswood,winepresswood,armyantwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Cost Forty Pounds and She Liked the Box It Came in: in round the rope, over the shelf, round the core, and go for the ball.
+- [ ] She Had Lost One Earring and So They Had to Do It Again: in along the row, over the pegs, round the core, and look where you are treading.
+- [ ] The Monkey Did the Accounts and He Turned the Handle: in under the lid, round with the wheel, round the core, and mind the dog.
+- [ ] There Was a Frog on the Phone for It by the Second Verse: in down the cuts, over the sill, round the core, and tik tik.
+- [ ] He Said It Was Only Counting and He Picked Them All Up: in over the holes, one and one and one, round the core, and it is only counting.
+- [ ] They Left It by the Road and It Was a Table by the Evening: in between the two wheels, round the drum, round the core, and there is room for one more.
+- [ ] There Was a Perfectly Good Bridge Just Round the Corner: in under the log, up between the poles, round the core, and after you.
+- [ ] There Was Nobody Behind Him Now Except for a Toucan: in down the wire, over the tops, round the core, and knees up.
+- [ ] They Were Ears and They Had Heard What You Said About Them: in under the shelves, past the gills, round the core, and be nice.
+- [ ] It Was Two and a Half Miles Wide and It Had Only Come Up: in along the laces, up under the caps, round the core, and it is behind you as well.
+- [ ] He Had Walked to Rome and Back Without Leaving the Barn: in between the planks, up round the screw, round the core, and one more turn.
+- [ ] She Was the Bridge and She Never Saw the Other Side: in under the bridge, over the bridge, round the core, and wipe your feet.
+
 ## 🔴 Twelve forests, The Cat Had Known It Was Him Since the First Bar to You Can Put Your Hand Down Through Nine Autumns (2026-12-27, `claude/forest-cells-182`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{zitherwood,seedvaultwood,wishingtreewood,balalaikawood,pottingshedwood,tentpegwood,swiftboxwood,stumpgrinderwood,butterpatwood,seedbombwood,spokeshavewood,leafmouldwood}.py`.

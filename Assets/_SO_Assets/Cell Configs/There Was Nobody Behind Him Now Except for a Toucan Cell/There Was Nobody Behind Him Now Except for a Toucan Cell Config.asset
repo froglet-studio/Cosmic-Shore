@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Nobody Behind Him Now Except for a Toucan Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Nobody Behind Him Now Except for a Toucan
+  Description: There was a forest, and somebody had put a wire in it. It was from the top of that tree to the top of that one. And there was a platform. And there was a young man in shorts and he had said it so many times that he did not hear it. He said, sit back, knees up, and do not put your hand on the wire. And they had all gone. There was a lady of eighty, she had gone with her arms out. There were twins. And there was a man, he had said that he would go last. And he had let some other people go in front of him from the next group. And there was nobody now. And he had looked down. There was a parrot flying along down there and he was looking at the top of it. And he had said, how often do you check it. And the young man had said, what. And he had stood there with his toes over. And there was a toucan come and sat on the rail. And it looked at him. And it had looked down, and then it had looked at him again. It had an enormous face. And it went. It had just stepped off. And he said, oh for goodness sake. And he had gone, he had not meant to, he had only leaned. And there were flowers up there that nobody knows about. There was a sloth who had turned his head. And you could hear him all the way to the river. And he had got to the other side. And he said, again. Fly in down the wire, over the tops, round the core, and knees up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a8c46d8e4b94258f1f076331a794c22f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 37568a3080eb7dac69b924513f5bdfff, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 24936200
+    RestlessExitVolume: 24933000
+    FrenzyEnterVolume: 24983600
+    FrenzyExitVolume: 24974000
