@@ -18311,6 +18311,21 @@ And ten more, from a boar with a laptop bag to two emus barred from a pub:
 
 They ask for a lake in a wood on a hot day, a gallery with nobody in, a yard after rain, a hospital for elephants, a warm outfall in January, a field with a wire fence, a farm in a flood, a hospital corridor, a train, and a pub in a very small town.
 
+And ten more, from a cat in the bathroom sink to a big horse pulling the beer:
+
+- **He Has Been to Work With One Side Done**: looking straight down on a cat asleep in the bathroom sink, right round the core, which is the plughole.
+- **It Took a Left at the Beach**: a seal sat up round the core in the middle of a road, with a cone on its head.
+- **It Has Got Nothing Against Anybody**: a squirrel sat behind the core with its nest in its lap, and flags all round it.
+- **It Has Not Pressed Anything**: a gull stood in a lift over the core, facing the front, with a lady.
+- **They Wiped Their Feet**: three sheep in a front hall, one of them stood right over the core.
+- **He Was Here Before the Railway and He Will Tell You**: a badger looking out of a railway bank, with the core in the hole and a train stopped on the top.
+- **Is There Somebody It Can Speak To**: a bull in a bank, face on, right over the core, with the queue ropes in front.
+- **It Went In With the Lemonade**: a coyote curled up in a shop fridge, round the core, with the drinks.
+- **They Have Tried It With Cabbages**: looking straight down on a hippo in a round tank at a sewage works, going round the core.
+- **He Knows All the Pubs and They Know Him**: a very big horse stood over the core, which is a barrel, with three more barrels in front.
+
+They ask for a bathroom at ten to eight, a road near the sea, a big tree in a quiet place, a lift in a big shop, a farmhouse hall, a railway bank in a wood, a bank in the high street, a sandwich shop, a sewage works, and a brewery yard.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

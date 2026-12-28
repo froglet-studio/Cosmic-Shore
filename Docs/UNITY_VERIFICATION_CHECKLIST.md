@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 He Has Been to Work With One Side Done, It Took a Left at the Beach, It Has Got Nothing Against Anybody, It Has Not Pressed Anything, They Wiped Their Feet, He Was Here Before the Railway and He Will Tell You, Is There Somebody It Can Speak To, It Went In With the Lemonade, They Have Tried It With Cabbages, He Knows All the Pubs and They Know Him (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **He Has Been to Work With One Side Done**: does it read as a cat, and do you see the sink and the taps?
+2. **It Took a Left at the Beach**: does it read as a seal, and do you see the road and the cones?
+3. **It Has Got Nothing Against Anybody**: does it read as a squirrel, and do you see the flags?
+4. **It Has Not Pressed Anything**: does it read as a gull, and do you see the lift?
+5. **They Wiped Their Feet**: do they read as sheep, and do you see the hall?
+6. **He Was Here Before the Railway and He Will Tell You**: does it read as a badger, and do you see the train?
+7. **Is There Somebody It Can Speak To**: does it read as a bull, and do you see the queue ropes?
+8. **It Went In With the Lemonade**: does it read as a coyote, and do you see the fridge?
+9. **They Have Tried It With Cabbages**: does it read as a hippo, and do you see the tank?
+10. **He Knows All the Pubs and They Know Him**: does it read as a horse, and do you see the barrels?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Thought There Was a Pizza In It, They Did Not Think Much of the Monet, The New One Squeaks, That Is Her Ninth, She Keeps Growing, It Is January and Somebody Has Left the Hot Tap On, It Is the Same Grass, There Was Nothing on the Telly Anyway, It Has Been Told Somebody Will Be With It Shortly, It Has Never Been on a Pavement in Its Life, They Are Barred and They Know They Are (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
