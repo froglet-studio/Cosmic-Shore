@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Asked Him to Go Round by the Park Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Asked Him to Go Round by the Park
+  Description: A llama in the back of a taxi, with its neck up through the sun roof, and the core on the seat next to it. It put its foot out at the lights. And he's stopped, he said he'd have stopped for anybody. He's said where to. And it's looked at the road, and he's said, station, is it. He's been doing this for thirty-one years, you get a feeling. And it's been very good. It's leaned on the corners. It hums. And he's told it about his knee, and he's told it about his daughter's extension. And it's had the air freshener. And there's a low bridge on Canal Street, and he's thought about it. And he's gone round by the park. It's one pound forty more. And it's not said anything, but it did look at the meter.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: bc5fc59bebd40dd6cc77c0c393031e40, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dddbdc2694489c3b51028941565d3419, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1ffd5adabfc39f3c3ef5ea7fce08dfd8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 79898200
+    RestlessExitVolume: 79895000
+    FrenzyEnterVolume: 79946600
+    FrenzyExitVolume: 79937000
