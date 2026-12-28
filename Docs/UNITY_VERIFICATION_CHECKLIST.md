@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Best of Three, Number Forty-One, Do Not Look at Me, It Has Applied for a Lighthouse, You Are Nearly There, Shut That Pass (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Best of Three, Number Forty-One, Do Not Look at Me, It Has Applied for a Lighthouse, You Are Nearly There, Shut That Pass". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Best of Three**: Past everything it has missed, and stand by the tree
+2. **Number Forty-One**: Along the queue to the desk, and mind the ones that are swelling up
+3. **Do Not Look at Me**: Up between the pews, and whatever you do keep a straight face
+4. **It Has Applied for a Lighthouse**: Round the lighthouse, along the pier, and hold on when the bus comes
+5. **You Are Nearly There**: Low across the lake to the corner that will not go down
+6. **Shut That Pass**: Up the valley with the wind behind you, and over the dog
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Eyes on Your Own Sky, It Said Back in Ten Minutes, You Will Be Finding It in August, They Will Be Held Up, With a Big Loop on the F, Is That Where We Are Going (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Eyes on Your Own Sky, It Said Back in Ten Minutes, You Will Be Finding It in August, They Will Be Held Up, With a Big Loop on the F, Is That Where We Are Going". Never run in Unity. Toy Box, Cell Selector.

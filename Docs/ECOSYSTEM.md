@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Best of Three, Number Forty-One, Do Not Look at Me, It Has Applied for a Lighthouse, You Are Nearly There, Shut That Pass** (2026-12-25), six cells:
+
+- **Best of Three**: They said it couldn't. It's got its tongue out. It's missed by a shed, it's missed by a duck, and there's an old tree stood there saying left a bit.
+- **Number Forty-One**: They've all took a ticket. There's a board. You can't just come in when you like, there's a gull on the desk, and forty-one's gone to the toilet and they're all backing up.
+- **Do Not Look at Me**: It's at the back. It's got its hanky in. It was all right till he dropped the ring, and it's gone red right up, and there's a bit coming out of the top.
+- **It Has Applied for a Lighthouse**: It's outside the post office. It's got a pier. It's got a lighthouse about so high, it does a tide if a bus goes past, and Saturday there was a wreck.
+- **You Are Nearly There**: It's got it all smooth but the corner. It goes flat there and it comes up here. There's a man with a level in a boat, and don't breathe, and then a duck.
+- **Shut That Pass**: It comes straight up from the coast. It gets you round the ankles. They've put a long hill across the bottom, stuffed, with ears on.
+
 **Eyes on Your Own Sky, It Said Back in Ten Minutes, You Will Be Finding It in August, They Will Be Held Up, With a Big Loop on the F, Is That Where We Are Going** (2026-12-25), six cells:
 
 - **Eyes on Your Own Sky**: There's forty of them in rows. They've to do a sheep. There's one's looking at the next one's, and it's done a rabbit, and now they've both done a rabbit.
