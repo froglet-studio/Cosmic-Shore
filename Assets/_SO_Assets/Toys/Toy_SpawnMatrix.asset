@@ -30577,6 +30577,90 @@ MonoBehaviour:
     - shelf: TwoWetRopesFlora
       config: TwoWetRopes Flora Time
       id: ca632ef6c5166e47416b072ee7629ffa
+  - Name: FourOfTheSame
+    configs:
+    - shelf: FourOfTheSameFlora
+      config: FourOfTheSame Flora Charge
+      id: 4ee1171797b27a22dbd00bfaa5c99ef7
+    - shelf: FourOfTheSameFlora
+      config: FourOfTheSame Flora Mass
+      id: f11462f8ed9b2ecfe86acee264b18607
+    - shelf: FourOfTheSameFlora
+      config: FourOfTheSame Flora Space
+      id: 9e7c98a1e3a616815f0a5672493b6dd8
+    - shelf: FourOfTheSameFlora
+      config: FourOfTheSame Flora Time
+      id: b3ea119a1379387ce931e04bfe9aaffb
+  - Name: ThroughTheSkull
+    configs:
+    - shelf: ThroughTheSkullFlora
+      config: ThroughTheSkull Flora Charge
+      id: 851070dcaa11bc1c1996073a8979f4e2
+    - shelf: ThroughTheSkullFlora
+      config: ThroughTheSkull Flora Mass
+      id: 3835c4aa0488cfb52536f0a367d894d4
+    - shelf: ThroughTheSkullFlora
+      config: ThroughTheSkull Flora Space
+      id: 8b433485d78c398e9b1d73a9c2143e8e
+    - shelf: ThroughTheSkullFlora
+      config: ThroughTheSkull Flora Time
+      id: 6f32f463a4732670793f612e795033f6
+  - Name: GuardsItsKiller
+    configs:
+    - shelf: GuardsItsKillerFlora
+      config: GuardsItsKiller Flora Charge
+      id: 8dfe8be2cc48a550ab48550932a1f934
+    - shelf: GuardsItsKillerFlora
+      config: GuardsItsKiller Flora Mass
+      id: d1ba3a613f3d8dd4ba91e317cac0fb30
+    - shelf: GuardsItsKillerFlora
+      config: GuardsItsKiller Flora Space
+      id: d66cf44a0103d63dd44659a4d37e2b6e
+    - shelf: GuardsItsKillerFlora
+      config: GuardsItsKiller Flora Time
+      id: 28e0496bccaf74a616364ac06651633f
+  - Name: SingsThroughAHorn
+    configs:
+    - shelf: SingsThroughAHornFlora
+      config: SingsThroughAHorn Flora Charge
+      id: 59f23abb7c9afce375522ee59d726b9e
+    - shelf: SingsThroughAHornFlora
+      config: SingsThroughAHorn Flora Mass
+      id: 7fbbd7615bf210cb694bde32dd00a19b
+    - shelf: SingsThroughAHornFlora
+      config: SingsThroughAHorn Flora Space
+      id: 668fdf59c54b9be11cab23a14d8e37b0
+    - shelf: SingsThroughAHornFlora
+      config: SingsThroughAHorn Flora Time
+      id: 13bc05e7739588259342c69e0feffaf3
+  - Name: NobodyMindsHim
+    configs:
+    - shelf: NobodyMindsHimFlora
+      config: NobodyMindsHim Flora Charge
+      id: 55530d5a14c574f6301e309bc314b812
+    - shelf: NobodyMindsHimFlora
+      config: NobodyMindsHim Flora Mass
+      id: b51cfeb0748a5372ded31ce018f60737
+    - shelf: NobodyMindsHimFlora
+      config: NobodyMindsHim Flora Space
+      id: e0b399670eda25c769e8b9abb48c1b0a
+    - shelf: NobodyMindsHimFlora
+      config: NobodyMindsHim Flora Time
+      id: 89ce279492e9d1dc0d1f7a9fa30ef871
+  - Name: TakesItInTheAir
+    configs:
+    - shelf: TakesItInTheAirFlora
+      config: TakesItInTheAir Flora Charge
+      id: 53492f2f8cf11ca852f479d036f42fc1
+    - shelf: TakesItInTheAirFlora
+      config: TakesItInTheAir Flora Mass
+      id: f0a04f3aa0b6217332c5f680e4577f84
+    - shelf: TakesItInTheAirFlora
+      config: TakesItInTheAir Flora Space
+      id: 08d21ae97a9577e80da44c6c6b748342
+    - shelf: TakesItInTheAirFlora
+      config: TakesItInTheAir Flora Time
+      id: a9465552906795420da6b3d6d01d8cdb
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -35004,6 +35088,18 @@ MonoBehaviour:
     Description: "The whole cocoon is one thread, the best part of a mile of it, and it was put on from the inside. Each element is its own plant."
   - Species: TwoWetRopes
     Description: "It is soft, slow and half blind, and it lassoes its supper from a foot away. Each element is its own plant."
+  - Species: FourOfTheSame
+    Description: "She lays by one egg and has four of whoever is in it, every single time. Each element is its own plant."
+  - Species: ThroughTheSkull
+    Description: "Other cats go for the throat. This one goes for the lid. Each element is its own plant."
+  - Species: GuardsItsKiller
+    Description: "Somebody else is doing the thinking. Some of them even get better afterwards. Each element is its own plant."
+  - Species: SingsThroughAHorn
+    Description: "It dug the instrument before it learned the tune, and it can be heard a third of a mile away. Each element is its own plant."
+  - Species: NobodyMindsHim
+    Description: "It comes home at dawn, knocks at the wrong end, and backs in tail first. Each element is its own plant."
+  - Species: TakesItInTheAir
+    Description: "Its feathers are not waterproof, so it lets somebody else do the getting wet. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

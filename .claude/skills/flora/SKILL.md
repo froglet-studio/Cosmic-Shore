@@ -1317,6 +1317,9 @@ Each of these was wrong in the first picture and right after the change named.
 * A mark on a back (a skull, an eye spot) is a flat shape with big holes, and nothing may stand behind the holes: start wings and legs outside it.
 * A hunter that shoots something faces its prey with a gap between, the shot straight across the gap and tangled only where it lands.
 * An animal known for what it builds with is best drawn four times, each with another stuff.
+* Young in a line nose to tail are a shrew caravan to a stranger; stand them in pairs, nose to nose, with a gap between.
+* Marks for movement (a few loose strokes) mean nothing to anybody in this style: leave them out and let the pose tell it.
+* A cat over its prey needs a head of its own outline; a body with a face drawn on reads as a pig.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
