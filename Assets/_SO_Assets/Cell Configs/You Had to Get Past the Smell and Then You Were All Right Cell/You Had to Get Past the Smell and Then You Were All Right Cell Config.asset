@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Had to Get Past the Smell and Then You Were All Right Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Had to Get Past the Smell and Then You Were All Right
+  Description: There was a tree and it had toes. They hung down off it, they were brown, they were as long as your hand and they had got a nail on the end. And when there was a wind they all knocked. And there was a boy and he was with his gran, she was over from the big town, and she had her good shoes on. And he had picked one up. And he had cracked it on the kerb. And she had said, who is that. And she had looked behind her. And she had looked at the bottom of her shoe. And it was the toe. It was like a boot that somebody has been a long way in, and then they have put it by the fire. And he had got it right up to his face. And he was eating it. It was all yellow dust in there, it stuck to your teeth, it stuck to the roof of your mouth and you could not say anything until dinner. And his gran had not said anything for a while. And then she had said, give it here. She had not had one since she was seven, she used to run the whole way from the school for it. And she had shut her eyes and she had held her nose. And there were the two of them on the kerb and they had yellow all down them, and neither one could say a word. And a dog had come along and it had smelled them, and it had gone home. Fly in past the nails, down between the toes, round the core, and hold your nose until you get there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5b40a94eda8881c3d97e2142cc012cdc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 05397027420dbbd07567f97681bd2081, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 13400
+    FrenzyExit: 12800
+    RestlessEnterVolume: 32070200
+    RestlessExitVolume: 32067000
+    FrenzyEnterVolume: 32119600
+    FrenzyExitVolume: 32110000

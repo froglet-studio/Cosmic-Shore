@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Smelled of a Dead Horse and Somebody Had Loved It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Smelled of a Dead Horse and Somebody Had Loved It
+  Description: There was a star and it was on the ground, and it was as big as a plate and it had fur on. And it was the colour of ham. And it had a smell on it. And there was a lady who had bought it, it was in a pot, it had been ever so cheap. And it had opened in the night. And they had had the floorboards up. They had had a man round for the drains. And the dog had been sent to live with her sister. And there was a fly, he had only been out for a walk. He had come in at the window and he had stopped dead in the air. And he had taken his hat off. And he had never. There was all of it, there was the fur, there were the stripes, it was still a bit warm. And he had gone out again and he had come back in a suit. And he had said, I have not got much. I have a bin. And it had never been asked before. It had thought that it was only the smell that people noticed. And he had said, oh, no. And he had gone a bit red. He had said, it is mainly the smell. And there was a bit of a wind and the curtains had moved, and all down the street they were shutting the windows, one after another, and you could hear it go. And they had thought that that was clapping. Fly in along the stripes, over the fur, round the core, and hold your nose if you are not in love.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c76c4135f038019c61c4f95e2fcf6f36, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a2b8a4169dc7ceff959b051ec42b2bc5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7a44ed2abadeb604926d510b4f9d0165, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 17000
+    FrenzyExit: 16400
+    RestlessEnterVolume: 16160200
+    RestlessExitVolume: 16157000
+    FrenzyEnterVolume: 16209600
+    FrenzyExitVolume: 16200000

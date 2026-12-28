@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were All Going to Come In on Three Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were All Going to Come In on Three
+  Description: There was a bush and it had trumpets on, and there were hundreds, and it was in the evening. And it was very quiet. And they were all pointing the same way. And you could tell that they were going to do it. You know when somebody has breathed in. And there was a man who had gone to sleep underneath, it was his garden, he had only sat down with the paper. And there was an angel. It had a case with it. And it had gone along the row, and it had said, right, from the top, and we are not going to rush it. And there was one at the back and he had said that he had not had the music. And there was a moth as big as a tea towel. And it had started. It was not a sound, it was a smell, but it was a very loud one, it went up the road like a band. And the man had sat up, and he had been a goat. He was only a goat for about ten minutes, it was quite nice, and then he had been a sort of a harbour. And his wife had come out and she had said, have you done the bins. And he had said, there are ships in. And the angel had tapped on the side of the pot, and they had all breathed in again. And number twelve had shut their window. And she had sat down next to him with a coat on to wait until he was finished. Fly in at the mouth, down the long white throat, round the core, and come in on three.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: abef46c8c2ad7cf869ea801e98cda025, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7b3cd25fdea3620c41e9b0059f695aba, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 13800
+    FrenzyExit: 13200
+    RestlessEnterVolume: 13930200
+    RestlessExitVolume: 13927000
+    FrenzyEnterVolume: 13979600
+    FrenzyExitVolume: 13970000

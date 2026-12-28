@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Been to the Shop Twice to Ask If They Did a Handle Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Been to the Shop Twice to Ask If They Did a Handle
+  Description: There was a stick and it was as tall as a house, and it had spikes on, it had them all the way up, it had them in rings. And there was a name on the label, and it was his. And he had gone round to see. He had a bad hip, he had had it since the fall. And he had said, I believe you have got something of mine. And the man in the shop had said, that is it there, sir. And he had looked at it. And he had gone to get hold of it, and he had thought about where. And he had tried it with a glove. And he had said, does it come with a handle. And the man had said, we were told that you would like it. And they do that to him. They give him the horns, and the matches, and all the bad coastguards, and there is a big cold bowl in the hills with his name on, it is always damp. And nobody has ever once named him a cushion. And he had taken it. He had not liked to make a fuss. And he had gone up the road with it, ow, and there was a little girl, and she had said, why do you not turn it upside down. And there it was, it was all leaves at that end, it was as soft as anything. And he had stood there. And he had had it nine hundred years. Fly in between the sticks, under the big umbrellas, round the core, and mind where you hold it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e6bb9b0fa11903ec0dc9aee076e139c5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eec58e94472fdeceeb3ad197c0b54cf9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 14700
+    FrenzyExit: 14100
+    RestlessEnterVolume: 25504200
+    RestlessExitVolume: 25501000
+    FrenzyEnterVolume: 25553600
+    FrenzyExitVolume: 25544000

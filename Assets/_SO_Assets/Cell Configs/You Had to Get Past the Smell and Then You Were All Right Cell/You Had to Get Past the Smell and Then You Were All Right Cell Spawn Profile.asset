@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: You Had to Get Past the Smell and Then You Were All Right Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 018dc8b1272f3cbb74ec4e11fcd7a627, type: 2}
+  - {fileID: 11400000, guid: 82e1c355f58bb1403acabe1ca7eae013, type: 2}
+  - {fileID: 11400000, guid: 7136bc3927179d645fc51e70df9f0b03, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 9b2a15c5939f4c654e3be96e8b720b78, type: 2}
+  - {fileID: 11400000, guid: 02f598ac4e58381060e5553d86d72769, type: 2}
+  - {fileID: 11400000, guid: a6d1b8f48dbd553143369c3802bca0c9, type: 2}
+  - {fileID: 11400000, guid: d8ce06be16da088c39dbe260c5e62a4b, type: 2}
+  - {fileID: 11400000, guid: 575a7ba7b5de0c56e54d14fabb6f917d, type: 2}
+  - {fileID: 11400000, guid: 84b1ce7ab5a7192ab36b03ac13a7a35e, type: 2}

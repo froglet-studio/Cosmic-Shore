@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Whatever You Do He Said Do Not Throw Me in There Cell Config
+  m_EditorClassIdentifier:
+  CellName: Whatever You Do He Said Do Not Throw Me in There
+  Description: There was a rabbit and he had been caught, he was upside down, somebody had him by the ears. And there was a fox, and he was thinking about gravy. And there was a big heap of thorns. It was all green wire, it was all hooks, it went round and round itself like a drawer with string in. It took the coat off a man once and he had been stood next to it. And the rabbit had said, boil me. He had said, boil me, that would be nice, or you could do me with onions. Only whatever you do. And he had put his paw over his eyes. And he had said, I cannot even look at it. And the fox had looked at it. And he had thought, well now. And there is a kind of person who only wants to do the one thing that you would not like. And it had been a lovely throw. He had gone up over the top with his arms out, and he had gone in. And there had been nothing, there had been no sound at all. And then there was a kettle. And there was a door that shut, and there was somebody in there humming. And his mum had said, wipe your feet. And the fox had stood there, he had put his arm in up to the shoulder, and he had got it back in the end with not very much on it. Fly in through the hooks, round and round the wire, in to the core, and say that you would hate it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c85a20478945a95b735df65d0497267e, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 678c6ed3198e347da67cd6292004dacd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 700bf1e29e884e557acceae5f2b3b365, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 16100
+    FrenzyExit: 15500
+    RestlessEnterVolume: 27104200
+    RestlessExitVolume: 27101000
+    FrenzyEnterVolume: 27152600
+    FrenzyExitVolume: 27143000

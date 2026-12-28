@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Not in the Book and It Had Stopped Expecting To Be Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Not in the Book and It Had Stopped Expecting To Be
+  Description: There was a lady and she had a book, and it was all the trees, it had a key in the front. And there was a tree. And she had put her glasses on. And the book had said, is it an oak. And it was not an oak. And it had said, is the leaf lopsided. And it was a bit. And she had said, then you are an elm. And the tree had said that it was often told that. And she had put her hand on the bark. And there were hills on it. It was all little cliffs, one on the top of another like when you have spilled a lot of plates, there were whole valleys, there was a beetle going along the bottom of one with a bag. And she had said, well, that is not in here. And it had been by the garage for eighty years. There were four sorts of butterfly that would not live anywhere else. And the birds had the berries all through the snow. And it had been used to hold up a clothes line, and a sign for tyres, and once a horse. And it had stopped mentioning it. And she had got to the last page, and it was the index. And she had taken out a pencil. And she had said, how do you spell it. And it was quiet. And the tree had said, nobody has ever got that far. Fly in along the valleys, up under the cliffs, round the core, and bring a pencil.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4e2ed9120aaa157ceed31d262c5b7a92, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9db8e39a6ca1ba8ddd1d0c0d9695e3c2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 14500
+    FrenzyExit: 13900
+    RestlessEnterVolume: 32267200
+    RestlessExitVolume: 32264000
+    FrenzyEnterVolume: 32317600
+    FrenzyExitVolume: 32308000

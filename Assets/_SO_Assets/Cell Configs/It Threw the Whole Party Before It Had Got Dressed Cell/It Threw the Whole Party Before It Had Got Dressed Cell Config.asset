@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Threw the Whole Party Before It Had Got Dressed Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Threw the Whole Party Before It Had Got Dressed
+  Description: There was an elm and it was in March, and it was cold, and it had got nothing on. And everybody else was still in bed. There was an ash and he was not going to be up until May. And the elm had thought, now, before anybody is looking. And it had made some confetti. It had made it out of the last of the sugar, and every bit was as thin as your ear and it had one pip in. And it had thrown the lot. It had thrown it out of the window with both hands. And there was a man with a broom and he had just done that street. He had got to the end and he had turned round to have a look at it, because it is nice to have a look. And there was a wedding. They had come out of the wrong door, they were at the back by the bins, and there was nobody there because everybody had gone round the front. And she had looked up. And it was coming down, it was green and gold and it was coming down like anything. And the man was stood there with his broom up in it. And he had not got it in him to be cross. And he had taken his cap off. And he had said, many congratulations. And he had swept a path. And there was one that had gone down between two stones and it was not coming out. Fly in through the nick, across the paper, round the core, and throw it with both hands.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: db4e4240a5bed9d9f972f09ff6d155c5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8df888bd48e9e6e6f562b3e51d42bc40, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 15200
+    FrenzyExit: 14600
+    RestlessEnterVolume: 26080200
+    RestlessExitVolume: 26077000
+    FrenzyEnterVolume: 26129600
+    FrenzyExitVolume: 26120000

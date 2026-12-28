@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Had Four Hundred Tails and the Cat Wanted a Word to He Had Been to the Shop Twice to Ask If They Did a Handle (2026-12-27, `claude/forest-cells-206`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{chenillewood,elephantapplewood,carrionflowerwood,nuxvomicawood,elmseedwood,butchersbroomwood,norfolkpinewood,stinkingtoewood,greenbrierwood,hackberrywood,angelstrumpetwood,devilswalkwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Had Four Hundred Tails and the Cat Wanted a Word: in along the big one, round and round the core, through the little ones, and count your own on the way out.
+- [ ] It Shut the Door on Itself and Then It Put a Coat On: in between the blankets, round the thin white walls, in to the core, and shut it after you.
+- [ ] It Smelled of a Dead Horse and Somebody Had Loved It: in along the stripes, over the fur, round the core, and hold your nose if you are not in love.
+- [ ] It Had Been in Every Library and It Had Never Read a Book: in through the peel, round the buttons, round the core, and have the toast dry.
+- [ ] It Threw the Whole Party Before It Had Got Dressed: in through the nick, across the paper, round the core, and throw it with both hands.
+- [ ] Excuse Me but You Have Something on Your Leaf: in between the points, over the berries, round the core, and mind your own leaf.
+- [ ] It Was Only for Christmas and That Was Nine Years Ago: in at reception, up from star to star, round the core, and do not take it down until Friday.
+- [ ] You Had to Get Past the Smell and Then You Were All Right: in past the nails, down between the toes, round the core, and hold your nose until you get there.
+- [ ] Whatever You Do He Said Do Not Throw Me in There: in through the hooks, round and round the wire, in to the core, and say that you would hate it.
+- [ ] It Was Not in the Book and It Had Stopped Expecting To Be: in along the valleys, up under the cliffs, round the core, and bring a pencil.
+- [ ] They Were All Going to Come In on Three: in at the mouth, down the long white throat, round the core, and come in on three.
+- [ ] He Had Been to the Shop Twice to Ask If They Did a Handle: in between the sticks, under the big umbrellas, round the core, and mind where you hold it.
+
 ## 🔴 Twelve forests, The Rent Was Free but You Had to Bite Anybody Who Came to There Was One on the Dashboard and It Did the Whole Street (2026-12-27, `claude/forest-cells-205`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{cecropiawood,upaswood,poisonivywood,skunkcabbagewood,ghostplantwood,wintersweetwood,jerichowood,lithopswood,cypresskneewood,ensetewood,buckeyewood,champakwood}.py`.

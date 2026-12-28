@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only for Christmas and That Was Nine Years Ago Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only for Christmas and That Was Nine Years Ago
+  Description: There was an office and there was a plant in reception, and it was in a gold pot, and it had come in for the Christmas. It was about up to your knee. And they had put a star on it, and it had been quite pleased. And then it was January, and the lady had come round with a box, and she had taken the star, and she had looked at it. And it was so neat. It had six arms and then it had another six. And she had said, it can stop there until Friday. And it was going to be two hundred feet. Nobody had said. It comes off an island, they used to look at them and think that they would do for masts. And it was nine years. And they had moved the sofa. And they had taken out a ceiling tile, and then they had taken out the one above that. And there was a man from the fourth floor and he had written a memo. He had said, there is a tree in my meeting. And it had put another six out, one after another, going round, and it was so neat. And there was a bird on the fifth floor. And it was on the letterhead by then. And every Christmas the lady had come up in the lift with the one little star, and she had got off at whichever floor it was, and she had put it on. Fly in at reception, up from star to star, round the core, and do not take it down until Friday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 87d5dce9bf0c5e5180d98d8293ec1e0a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 94287f8e19eb7b83a27f6d12e081f458, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 41816200
+    RestlessExitVolume: 41813000
+    FrenzyEnterVolume: 41863600
+    FrenzyExitVolume: 41854000

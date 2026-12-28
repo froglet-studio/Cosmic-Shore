@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Shut the Door on Itself and Then It Put a Coat On Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Shut the Door on Itself and Then It Put a Coat On
+  Description: There was a flower and it was a big white one, and it had been out for the one day and it had been a lot. There had been bees. There had been a bat, and the bat had stayed until four. And it had said, that is quite enough of that. And most of them go to bits then, they drop it all on the floor and there is somebody comes round with a broom. And this one had gone in. It had pulled the blanket up. It had pulled up the next one over the top of that, and it had tucked it in, and there were five of them, and they were thick. And it had put the light out. And it had got fatter in there. Nobody knew what it was having. And it hung there on the bough like somebody who is not answering the door. And they had all come round. There was a monkey and he had knocked. There was a man with a knife, and he had wanted it for a chutney. And then there was a tap on the side and it was quite gentle. And it was a nose. And it had said, who is it. And there was a bit of breathing. And it had said, it is only me. And it is the one person who has got the key. And it had sighed, and it had undone the top blanket. Fly in between the blankets, round the thin white walls, in to the core, and shut it after you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3ff4deefd99888e77c59389ef9abc6b3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 547ba1ac061ee08dbaf52339333e4395, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 11500
+    FrenzyExit: 10900
+    RestlessEnterVolume: 52353200
+    RestlessExitVolume: 52350000
+    FrenzyEnterVolume: 52402600
+    FrenzyExitVolume: 52393000
