@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Proper Path and Nobody Had Ever Been On It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Proper Path and Nobody Had Ever Been On It
+  Description: There was a wood and the council had put in a path. It was a very good path. It went along, and it turned, and it went along, it had got a rail. And nobody had ever been on it. They went across. They had all gone across, one at a time, over the grass and between the two birches and round by the puddle, and there was a line there now, as brown as a belt. And there was a man from the council and he had a plan, and he had put up a sign. And they had gone round the sign. And there was a line round the sign. And he had put a fence, and there was a badger. And he had sat down on the proper path, there was plenty of room. And he had watched them. There was a woman with a cello. There was a boy who was late, he had always been late, he was the one who had started it. And there was an old man who went very slowly and he had put his feet just where the feet were. And he had looked at the plan. And it had been raining and it was a long day, and he had got to get home. And he had stood up and he had looked at the corner, and he had looked at the line. And there was nobody about. And it was soft. It went just where you would have gone. It was like being told something by about nine hundred people, very quietly, and all of them were right. Fly in between the two birches, over the brown line, round the core, and mind the cello.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2656d314f41ccb1dc4b27b8201e4218, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1fa5357c750c3822cfecd602575c48e1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ddd85fdccd585383e53da90b9d493a17, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 31545200
+    RestlessExitVolume: 31542000
+    FrenzyEnterVolume: 31592600
+    FrenzyExitVolume: 31583000

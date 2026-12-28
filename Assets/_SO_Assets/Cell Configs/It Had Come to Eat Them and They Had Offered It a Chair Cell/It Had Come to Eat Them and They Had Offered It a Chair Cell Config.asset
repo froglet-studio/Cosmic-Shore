@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Come to Eat Them and They Had Offered It a Chair Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Come to Eat Them and They Had Offered It a Chair
+  Description: There was an ant hill up a tree, and there was a knock. And there was a very long nose, and there was a waistcoat behind it. And everybody had stopped. There were about ninety thousand of them. And there was one called Doris and she did the teas. And she had looked at it, and she had thought, it has come a long way, that. And she had gone up to the front with a tray. And she had said, would you like to sit down. And it had not known what to do. Nobody had ever asked. They ran about, as a rule. And it had said, thank you, I have come to eat you all. And she had said, yes, I expect you have, but would you like to sit down first. And it had sat down. It had put its tail round the branch. And it was a bit tired, now it came to it. It had been up since six. And she had asked it about its mother. And it had told her, it had told them all, and there was not a sound but the tea. And they had thought that it was very hard on it, having a nose like that. And it had got quite late. And it had said, I had better be off. And it had got to the door, and it had remembered, and it had stopped, and it had looked at its feet. And it had had one, a very old one, he had put his hand up. And it comes on Thursdays now. It brings its own cup. Fly in along the tail, once round the tree, up the waistcoat, round the core, and sit down first.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ccbb6c302f891adcbfb8bcfda24865d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6978a53e5e4af0d45b5c7e922138bb5d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 14100
+    FrenzyExit: 13500
+    RestlessEnterVolume: 19940200
+    RestlessExitVolume: 19937000
+    FrenzyEnterVolume: 19987600
+    FrenzyExitVolume: 19978000

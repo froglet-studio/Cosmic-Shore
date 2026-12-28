@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Looked Like a Potato and It Tasted Like Being Forgiven Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Looked Like a Potato and It Tasted Like Being Forgiven
+  Description: There was a fruit and it looked like a potato. It was brown, and it was a bit rough, and it had been left on the side of the plate at every party it had ever been to. And it had got used to it. It stood by the coats. And there was a bat who was called Winifred, and she did not see very well, and she had put her hand out for a potato. And she had cut it in half. And there was a smell, it was brown sugar, and it was pears, and it was the inside of a tin where there has been a cake. And there was a star. It was all black pips, they were as shiny as shoes, and somebody had laid them out, it was five and it was perfectly even. And nobody had known. And it had said, I did not like to say. And she had eaten a bit. And she had sat down on the floor. And she had thought about a thing that she had said to her sister in nineteen sixty one, and she had never put it right, and it was all right. She had just known that it was. And she had got up and she had telephoned. And it was the other one who had cried. And there were a lot of people round the plate by then, and somebody had got a spoon. And there was a potato, over by the coats, and it was looking hopeful. Fly in between the pips, round the star, round the core, and ring your sister.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 92693bf1d9ce43d3ca4480c39330ee79, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: edc8a3fe86e675ce663f79d318b72906, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 12500
+    FrenzyExit: 11900
+    RestlessEnterVolume: 26829200
+    RestlessExitVolume: 26826000
+    FrenzyEnterVolume: 26876600
+    FrenzyExitVolume: 26867000

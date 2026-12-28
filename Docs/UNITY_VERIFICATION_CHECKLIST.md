@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, There Was Hardly Anything in It and It Was the Best One to He Had Sawn It Through and There It Was and He Sat Down (2026-12-27, `claude/forest-cells-211`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{roseapplewood,sapodillawood,bittersweetwood,dipterocarpwood,airpotatowood,cobnutwood,desirepathwood,lekwood,tamanduawood,woodwarblerwood,hophornbeamwood,greenheartwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] There Was Hardly Anything in It and It Was the Best One: in up the bell, into the room with nobody in it, round the core, and say hush.
+- [ ] It Looked Like a Potato and It Tasted Like Being Forgiven: in between the pips, round the star, round the core, and ring your sister.
+- [ ] It Had Two Things to Say and It Had Said Them Both at Once: in between the yellow boxes, round the vine, round the core, and say them both at once.
+- [ ] It Had Waited Seven Years and It Was Down in Forty Seconds: in under the two wings, round the way it is going, round the core, and let go.
+- [ ] The Potatoes Were Up the Tree and Nobody Told the Mole: in up the vine, round the hearts, round the core, and try looking up.
+- [ ] It Had Been in the Play Since August and It Knew It All: in over the collar, down into the frill, round the core, and say who is there.
+- [ ] There Was a Proper Path and Nobody Had Ever Been On It: in between the two birches, over the brown line, round the core, and mind the cello.
+- [ ] They Had Danced Since Four and She Was Doing the Crossword: in over the top of the harp, round the ring, round the core, and say it out of the side of your beak.
+- [ ] It Had Come to Eat Them and They Had Offered It a Chair: in along the tail, once round the tree, up the waistcoat, round the core, and sit down first.
+- [ ] It Looked Like an Oven and Somebody Had Put a Pie In: in over the leaves, in at the oven door, round the core, and shut it very quietly.
+- [ ] Twenty Paper Bags and One of Them Had a Sandwich In: in up under the bags, round the lamp, round the core, and look before you bite.
+- [ ] He Had Sawn It Through and There It Was and He Sat Down: in at the bark, over the rings, round the heart, round the core, and put the saw down.
+
 ## 🔴 Twelve forests, Everybody Had Gone Over It and Nobody Had Ever Gone Under to It Always Came Back to the Same Twig and It Never Knew Why (2026-12-27, `claude/forest-cells-210`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{clapperbridgewood,deerrutwood,wildswimwood,woodlandburialwood,partridgeberrywood,winterhazelwood,coralrootwood,redstartwood,shovehapennywood,mahjongwood,ludowood,flycatcherwood}.py`.

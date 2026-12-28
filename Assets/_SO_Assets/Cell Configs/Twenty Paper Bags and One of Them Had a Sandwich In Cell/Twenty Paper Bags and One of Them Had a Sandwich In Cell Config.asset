@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Twenty Paper Bags and One of Them Had a Sandwich In Cell Config
+  m_EditorClassIdentifier:
+  CellName: Twenty Paper Bags and One of Them Had a Sandwich In
+  Description: There was a tree that did packed lunches. It did them all summer. It had a lot of little paper bags and it hung them up in a bunch, one over another like tiles, and it put one seed in each and it folded the top. And it was very neat about it. And there was a hedgehog who was called Ronald, and he was on the bins, and he had put his sandwich down on the wall. And you can see how it happened. And the wind had got up in October and they had gone off, all twenty, over the wood, like people going to work. And Ronald had opened his bag. And there was a seed. And it was cheese that he had been looking forward to. And he had looked at it. And he had thought, well, somebody has gone to some trouble over that. And he had dug a bit of a hole. And over on the other side of the hill there was a small patch of earth by a gate, and a bag had come down on it, and the rain had got in. And it had done its best. It had put out what it could. And there is a tree by the gate now and nobody knows what to call it. It is a bit bent. It has got a sort of a crust. And in the autumn it is all over little bags, and there is a queue, it goes right back to the road. And Ronald is at the front, he has got his own cloth. Fly in up under the bags, round the lamp, round the core, and look before you bite.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 96871c3df1a0fbbe31052ff5d80c8a1b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b344bae77a8a45c148546b1c252090f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 30863200
+    RestlessExitVolume: 30860000
+    FrenzyEnterVolume: 30911600
+    FrenzyExitVolume: 30902000

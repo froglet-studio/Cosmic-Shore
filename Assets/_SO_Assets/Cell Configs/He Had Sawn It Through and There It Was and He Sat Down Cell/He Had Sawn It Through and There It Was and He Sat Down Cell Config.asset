@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Sawn It Through and There It Was and He Sat Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Sawn It Through and There It Was and He Sat Down
+  Description: There was a man and he cut wood. He had cut wood since he was eleven, he had cut up most of Hampshire. And he had never thought about it. It was wood. And there was a big old thing that had come down across the road and they had sent for him, and he had got his saw out, and he had gone through it like a cake. And it had fallen open. And there was a heart. It was right in the middle, it was as big as his hand, and it had got a line round it, and another line round that, and they were all the same, they were all hearts, they went on right out to the bark. It was three hundred years of it. It had been a heart every year. It had been one in the war. And he had put the saw down. And there was a bus stood there, and there was a man in it shouting. And he had thought about when that one was, there, that ring, with the bit of a dent, that was when he was a boy, and he had been a bit of a so and so. And it had just gone round it. And he had taken his hat off. And somebody had said, is it dead, then. And he had said that he did not know. He had said that he would want to ask somebody. And he had gone home and he had not said much, and he had looked at his wife across the potatoes. And he had said, you have never said a word, have you. Fly in at the bark, over the rings, round the heart, round the core, and put the saw down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4760be62b461247807f21f0700a96f18, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e275c0e870672d7034a6e800e34cc3f7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 12200
+    FrenzyExit: 11600
+    RestlessEnterVolume: 19517200
+    RestlessExitVolume: 19514000
+    FrenzyEnterVolume: 19566600
+    FrenzyExitVolume: 19557000

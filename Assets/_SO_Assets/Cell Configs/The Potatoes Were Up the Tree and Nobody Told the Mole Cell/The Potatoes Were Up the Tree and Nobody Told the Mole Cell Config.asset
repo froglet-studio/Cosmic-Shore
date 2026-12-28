@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Potatoes Were Up the Tree and Nobody Told the Mole Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Potatoes Were Up the Tree and Nobody Told the Mole
+  Description: There was a mole and he had been digging for a potato. He had been at it since the Monday. And he had found a boot. And he had thought, that is odd, there is a leaf up there, there is a whole vine, there ought to be a potato. And he had dug a bit deeper. And there was a worm and it had said, have you tried looking up. And he had not known that there was an up. Nobody had said. And he had put his head out and he had put his helmet on, and he had looked, he had not seen a thing, but he had felt it, there was a wind, and it was full of potatoes. They were hanging about. There was one at every leaf, they were just sitting there, in the air, and the leaves were like hearts and they were as big as a tray. And he had gone up. He went up it like a tunnel. And he had got to the top one. And it was warm, it had had the sun on it all day, he had not known that they could be warm. And he had sat with his back to it. And he had thought about them all at home with their spades. And he had shouted down. And it is a long way down to a mole. And it was a very quiet sort of a night, and there was a hole, and then there was another hole, there were about forty of them, and there was a small pink nose in every one. Fly in up the vine, round the hearts, round the core, and try looking up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 188baf6ff4660f7b289f4cf7009f8f7a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 14643ad69c9f4a6a1242f6a8eb7921dd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 23526200
+    RestlessExitVolume: 23523000
+    FrenzyEnterVolume: 23575600
+    FrenzyExitVolume: 23566000

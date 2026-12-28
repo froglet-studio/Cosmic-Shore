@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Been in the Play Since August and It Knew It All Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Been in the Play Since August and It Knew It All
+  Description: There was a nut and it had a frill. It was a very big frill, it was all torn at the edge as if somebody had been in a hurry, and the nut sat in the middle of it and looked out like an earl. And it had thought that it was in a play. You would. And it had been waiting since August for the curtain to go up. And there was a squirrel and he did the lot, he did kings, and he had come along the branch to eat it. And he had opened his mouth. And it had said, who is there. And he had stopped. And he had said, nay, answer me. He could not help it. And they had looked at one another. And it knew the whole thing. It had got nobody to do it with, that was all, it had been doing both sides. And they had started at the top. And there was a wood pigeon, she was the ghost. And it had got colder. And every day the nut was a bit browner and it was a bit looser in its collar, and they both of them knew what comes at the end of that one. And it was October. And it had said, the rest is silence. And it had dropped. And the squirrel had stood there on the branch in his ruff. And he had gone down and he had dug a hole and he had put it in, and he had never gone back for it. He does not forget where things are. He just goes and stands there in the spring, and he says the first line. Fly in over the collar, down into the frill, round the core, and say who is there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2bd3322e8a58a27eff68fce16dbe5598, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6b8744e09b5bac6694005cb471baeddb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 19823200
+    RestlessExitVolume: 19820000
+    FrenzyEnterVolume: 19871600
+    FrenzyExitVolume: 19862000

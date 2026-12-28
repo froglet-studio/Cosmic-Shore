@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Waited Seven Years and It Was Down in Forty Seconds Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Waited Seven Years and It Was Down in Forty Seconds
+  Description: There was a wood where the trees do nothing for seven years. You would think they had forgotten. And then one of them says something, it is a dry sort of a week, and they all do it, all at once, for two hundred miles. And there was a seed and it was right at the top. And it had got two wings. They were as long as your arm, they were pink, and they had lines down them like a school book. And it had been told what to do. It had been told for months. You let go, and you go round. And it was looking over the edge. And it had said, how far is it. And the one next to it had said, I would not look at that. And there was a wind. And it had gone. And it had gone round and round, and it was a blur, and there was a gibbon going past upwards, and there was a whole wood going round it like a skirt. And it was forty seconds. And it had thought about that a good deal since. It was in the dark now, it was in the mud, it had a pig sitting on it. And it had got nothing to do but grow, and it would be about two hundred years. And there would be days when it was not easy. And it would shut its eyes. And round it went, round and round, with all that light in it, and everybody shouting. Fly in under the two wings, round the way it is going, round the core, and let go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 28c803953425499fa4593bb2b4f41168, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 53744e18415639f7c83a249a9d7ccea0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 20600200
+    RestlessExitVolume: 20597000
+    FrenzyEnterVolume: 20647600
+    FrenzyExitVolume: 20638000
