@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**And Once More for Luck, It Shut Its Eyes and Everything, It Is Only Eleven Yards, Can Anybody Swap Me Tuesday, Swallow First, There Is One Going Mm** (2026-12-25), six cells:
+
+- **And Once More for Luck**: It's having its picture taken. It's stood lovely, it's been stood lovely since the ice went. And it blinks. That's the twelfth one. There's cloud in its eyes in all of them.
+- **It Shut Its Eyes and Everything**: It saw one. It went right across the field with a torch, ever so quick. You've to wish before it goes in the house, and it won't say what for.
+- **It Is Only Eleven Yards**: They know each other. They were at school together. They're both looking up the river, ever so interested, and there's a ferry goes across twenty times a day and nobody will say.
+- **Can Anybody Swap Me Tuesday**: There's a rota on the back of the door. It's half off by Monday. There's a new one started and it's only thin, it's on afternoons till it fills out.
+- **Swallow First**: It's the estuary. It's got half the hills in there. It's trying to tell the sea something, and there's sandbanks going everywhere, and the sea's got a napkin up.
+- **There Is One Going Mm**: It's told them this one. It's told them every day for nine hundred years. They've got their eyes shut, and there's one going mm, and there's one that's worn right away.
+
 **I Saw You Move, They All Look the Same on the Bed, You Were On About the Sea, It Will Grow Into It, It Fell Out in the Gale, It Does Not Know What Came Over It** (2026-12-25), six cells:
 
 - **I Saw You Move**: They all stop when you look. That's why. And there's one was on one leg. It's gone right across, it's knocked two over, and nobody's saying anything.

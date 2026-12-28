@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 And Once More for Luck, It Shut Its Eyes and Everything, It Is Only Eleven Yards, Can Anybody Swap Me Tuesday, Swallow First, There Is One Going Mm (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "And Once More for Luck, It Shut Its Eyes and Everything, It Is Only Eleven Yards, Can Anybody Swap Me Tuesday, Swallow First, There Is One Going Mm". Never run in Unity. Toy Box, Cell Selector.
+
+1. **And Once More for Luck**: Round the ring of photographs, then past the camera to the mountain
+2. **It Shut Its Eyes and Everything**: Along the tail to the star, and get to the house first
+3. **It Is Only Eleven Yards**: Up the river between the two of them, and do not take sides
+4. **Can Anybody Swap Me Tuesday**: Past all eight of them in order, then read the back of the door
+5. **Swallow First**: Down the river, over its head, and mind out for the sand
+6. **There Is One Going Mm**: Up the brook between the stones, under everything it is saying
+7. Frame rate in each with the plants grown.
+
 ## 🔴 I Saw You Move, They All Look the Same on the Bed, You Were On About the Sea, It Will Grow Into It, It Fell Out in the Gale, It Does Not Know What Came Over It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "I Saw You Move, They All Look the Same on the Bed, You Were On About the Sea, It Will Grow Into It, It Fell Out in the Gale, It Does Not Know What Came Over It". Never run in Unity. Toy Box, Cell Selector.
