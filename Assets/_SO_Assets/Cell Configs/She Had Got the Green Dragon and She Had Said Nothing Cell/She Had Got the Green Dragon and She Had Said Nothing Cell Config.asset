@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Got the Green Dragon and She Had Said Nothing Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Got the Green Dragon and She Had Said Nothing
+  Description: There were four of them and they met on a Thursday under the big tree. They had been doing it since before there was a road. And they built a wall. They built it all the way round, it went click click click, it was like a lot of small birds on a tin roof. And then they took it down. And that was the game. And there was a crane and she had pearls, and she never said what she had got. There was a tortoise and he hummed. And there was a monkey, and you always knew. And she had picked one up off the end one night and she had looked at it, and it was the green dragon. And it had looked at her. And it had put its claw up to its lips. And she had stood it at the end of her row with the others. And she had gone on. She had a bamboo, and she had put down a bird, and the monkey had said, ha. And they had gone on for eleven years. And every Thursday it was there. It would be at the end. It was only a little bone tile with a dragon on. And in the winter it was warm to sit by. And the tortoise had said, you have been one short of a hand since I had hair. And she had not said a thing. And she had built the wall up again, click, click. And there was a bit of smoke coming out from behind it. Fly in between two tiles, round the wall, round the core, and do not say what you have got.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b1bd56871b173e20a5ddd816fb5e837f, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4938fbfc5a42188c96dd4e4589524c54, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a5d6cb2f725cfec0b513fb563e9ca28f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 26719200
+    RestlessExitVolume: 26716000
+    FrenzyEnterVolume: 26768600
+    FrenzyExitVolume: 26759000

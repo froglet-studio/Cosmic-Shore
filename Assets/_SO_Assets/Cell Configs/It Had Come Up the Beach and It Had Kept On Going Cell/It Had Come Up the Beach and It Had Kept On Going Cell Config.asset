@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Come Up the Beach and It Had Kept On Going Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Come Up the Beach and It Had Kept On Going
+  Description: There was a crab and he was on his holidays. And he had gone up the beach for a look, and there was a wall, and there was a road, and there was a wood. And he had kept going. And he had thought that he would just see what was at the bottom of it. And he had gone down a hole. And there was some coral. And he had put his bucket down. It was all white, it was knobbly, it went off in all directions with a round bit on the ends. And he had looked up for the sea. And there was a mole. And he had said, excuse me, where has it gone. And the mole had said that it was a flower. And he had said, it is not. And she had said that it was, it was up there for about a week in June, it was about as big as a match, and nobody had ever looked at it. It had got no leaves. It did not do anything. It lived on what it was given. And the crab had thought about that. And there was a drip coming in, and it was very quiet, and it was dark, and it did not smell of chips. And he had got his shell off. And they had written to him from the beach, and there was a card, and it had said, the sea is still here. And he had put it on a knob. And there is a sign up now, it is in the leaf mould, and it is about as big as a stamp. And it has got an arrow, and it says, to the beach. It points down. Fly in between the knobs, down to the bottom of it, round the core, and look up for the sea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 37646cd10039e9563dedf4403af22c35, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bc5acfa33494c9160aee14cb2ff4bcc3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 53366200
+    RestlessExitVolume: 53363000
+    FrenzyEnterVolume: 53415600
+    FrenzyExitVolume: 53406000

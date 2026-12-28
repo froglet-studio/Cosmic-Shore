@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Got Stuck and They Had Got to Know One Another Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Got Stuck and They Had Got to Know One Another
+  Description: There were two stags and it was October. And they had each said that it was his wood. And they had walked up and down side by side for a while, to see who was the longest, and then the one had put his head down, and the other one had, and there was a bang and you could hear it in the next county. And that was that. They were stuck. They had got every bit of it hooked round every other bit, like two people who have both gone for the same coat. And they had pushed. And they had pulled, and they had gone round and round, and there was a tree down. And it had got dark. And they had their faces about an inch apart. And after a bit the one had said, have you come far. And the other one had said, over by the reservoir. And it had turned out that they knew the same badger. And they had talked, there was not much else to do. The one had got a bad hoof. The other had never really wanted to do this, he had wanted to go to the sea. And it was snowing, and they had got through it, side by side, well, front to front. And then it was March. And their horns had come off. They do, they come off in March. And there they were. They were just two deer with nothing on their heads, standing very close. And neither of them had moved. And there was a card at Christmas with a boat on it. Fly in between the two noses, under the horns, round the core, and say that you know the badger.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1be66b2e66028e934a4259d219e686e0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 790ea755c0c3d17bd5dfef51d0447d2c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 25345200
+    RestlessExitVolume: 25342000
+    FrenzyEnterVolume: 25393600
+    FrenzyExitVolume: 25384000

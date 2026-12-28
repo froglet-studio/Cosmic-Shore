@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Everybody Had Gone Over It and Nobody Had Ever Gone Under Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 96ead7aa083974caacbebbb19de9a198, type: 2}
+  - {fileID: 11400000, guid: 40204e7e11d49ae01ba802709186b3e0, type: 2}
+  - {fileID: 11400000, guid: ba5b64d1ad401aa3f5638f417fbaf49d, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 244eb853e9fcbaae28a83105d1a2e306, type: 2}
+  - {fileID: 11400000, guid: 5167fbbaa04b0ad79efde677288e5b0f, type: 2}
+  - {fileID: 11400000, guid: 080e47c98f958608382cb44cfe49eade, type: 2}
+  - {fileID: 11400000, guid: c763324b799c7ec6b919ae6f55ea353f, type: 2}
+  - {fileID: 11400000, guid: 68e208b9511d922a405d50e7e0412526, type: 2}
+  - {fileID: 11400000, guid: 7083cbd070129e278fc868b1a36b4369, type: 2}

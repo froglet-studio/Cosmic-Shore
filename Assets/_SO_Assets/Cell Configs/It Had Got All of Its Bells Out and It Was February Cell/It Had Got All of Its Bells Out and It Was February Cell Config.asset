@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Got All of Its Bells Out and It Was February Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Got All of Its Bells Out and It Was February
+  Description: There was a bush and it was looking forward to the spring. It had been looking forward to it since the spring. And it had got all its bells in a box and it had been polishing them. And it was February. And the oak had said, go back to sleep. And there was some sun, there was about ten minutes of it, it was on a Tuesday. And it had gone. It had put the whole lot out. They were hanging down in strings, they were yellow, there was not a leaf in the wood, there was not a thing in the wood, and there it stood like somebody who has come to a party in a hat and it is the wrong day. And it had snowed. And the oak had not said anything. It had said it very loudly. And there was a bee. She had got up in the night for a glass of water and she had seen a light on. And she had come across the snow in a cardigan. And she had said, are you open. And the bush had said that it was. And it had said, sit down, sit down, and it had rung every bell it had. And she had had the lot. She was the only one there. And there was dancing. And in April it was all out, the whole wood was, there were bells everywhere. And there was a bee and she had gone straight past the lot of them, and she had stopped at a bush with nothing on it. And she had knocked. Fly in between the strings, up inside a bell, round the core, and knock.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 719c7221945231406120c361a2121193, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fba5907ef56c209dc4ab37f9c8d84254, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 15900
+    FrenzyExit: 15300
+    RestlessEnterVolume: 23304200
+    RestlessExitVolume: 23301000
+    FrenzyEnterVolume: 23353600
+    FrenzyExitVolume: 23344000

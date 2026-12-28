@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Cold Until You Could Not Feel It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Cold Until You Could Not Feel It
+  Description: There was a pool in a wood and it was as black as a hat. And there was a lady called Joan, and she was seventy one, and she had got a towel. And she had never done a thing like it. And there was a sign, and it had said no swimming, and she had hung her cardigan on it. And she had put one toe in. And she had said a word. She had not said it since the war. And there was a heron and it had written it down. And she had gone in as far as her knees and she had stood there for about as long as it takes to boil an egg. And she had thought about all the times that she had said, no, you go, I will mind the bags. And there was a tree that leaned out over it. And she had climbed up. And there were four ducks and they had moved over. And she had held her nose. And there was not a sound in the whole wood. And she had come up in the middle of it, with her hair flat, and she had shouted. And it had gone out in rings. They went right out to the edge, and they went up the bank, and they went off through the trees, and there was a man in an office, seven miles off, and he had looked up. And he had put his pen down. And he could not have told you why. And the next morning there was a queue. And she was minding the bags. Fly in along the branch, down through the rings, round the core, and hang your cardigan on the sign.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8623da542280d785418b5a99e7da7661, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 981ca9bfc11b7403d1fd69b6dc5924b4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 14200
+    FrenzyExit: 13600
+    RestlessEnterVolume: 32229200
+    RestlessExitVolume: 32226000
+    FrenzyEnterVolume: 32279600
+    FrenzyExitVolume: 32270000

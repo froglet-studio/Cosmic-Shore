@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Been Two Flowers and There Was Only One Berry Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Been Two Flowers and There Was Only One Berry
+  Description: There were two flowers and they were side by side on the one stalk. They had fur on the inside like a glove. And they had never got on. One of them had liked the window open. And they had known from the start that there was only the one berry. It was how it was done, it was in the leaflet. And they had each said that they would have it at weekends. And they had started, one from the left and one from the right, and they had not looked up, they had each done their own half. And one of them was doing it in red. And there was a bang and it was the other one, they had met in the middle. And there was not a wall there. They had each thought that the other one was doing the wall. And it was all the one room. And there they were in it with nothing on but the paint. And one had said, you have got it on your nose. And the other one had said that it was nice and warm in here. And it was winter by then, and there was snow on it, and there it was, it was as red as anything, and it had got two little eyes. And it looked at you. And there was a partridge and she had come by for her dinner. And she had looked at it, and it had looked at her, both of it. And she had said, oh, I am sorry, I did not know that there was somebody in. Fly in where the wall is not, between the two eyes, round the core, and say which half you did.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3e8c586c9660685fd03702048d7e3289, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 56df261291c3ad8d900e14cf83119d7b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 12700
+    FrenzyExit: 12100
+    RestlessEnterVolume: 27114200
+    RestlessExitVolume: 27111000
+    FrenzyEnterVolume: 27163600
+    FrenzyExitVolume: 27154000

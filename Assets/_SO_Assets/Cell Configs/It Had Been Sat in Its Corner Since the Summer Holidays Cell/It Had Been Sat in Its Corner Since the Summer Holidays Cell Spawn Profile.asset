@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Had Been Sat in Its Corner Since the Summer Holidays Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 82585d9f755e1a6d8e7ad79854df2379, type: 2}
+  - {fileID: 11400000, guid: d88733cb6aec73538fcf72dfab3e23b7, type: 2}
+  - {fileID: 11400000, guid: 32f56316ddfe01344fd475f8e2b06961, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: fd08292190eef39a312efaf46b44d2c5, type: 2}
+  - {fileID: 11400000, guid: 435f147bfbfa751ef33fd32878a1e2c3, type: 2}
+  - {fileID: 11400000, guid: 4778bd0aa6d07a9d5e9b4871f9319d10, type: 2}
+  - {fileID: 11400000, guid: 24c1c488366788e2f3a9418bb4a57d3b, type: 2}
+  - {fileID: 11400000, guid: aff428adb1e59ff62ad4b7978da76e45, type: 2}
+  - {fileID: 11400000, guid: 23f9b2324e89305a0327fb1d926b47d8, type: 2}

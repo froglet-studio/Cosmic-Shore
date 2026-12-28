@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Had Gone Over It and Nobody Had Ever Gone Under Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Had Gone Over It and Nobody Had Ever Gone Under
+  Description: There was a bridge and it was four stones, and they were as big as a bed. And nobody knew who had put them there. And it went over the river in the wood and everybody had been on it. The Romans had. They had said that it was not straight. There was a queen, and there was a man with some cheeses, and there were about nine hundred years of sheep. And there was a troll under it. He had been there since it was built, he had come with it. And he was supposed to jump out. That was the job. And he had jumped out the once, on the first day, and it was a goat, and she had been very nice about it, and she had said that he had got something in his teeth. And he had not felt like it after that. He had just sat there. And he had listened to them go over. And he could tell you who anybody was by the feet. There was a girl who ran. And there was a girl who walked, and then there were two of them, walking, and there was a pram. And there was an old lady with a stick and she had stopped in the middle. And she had said, I know you are down there. And he had held his breath. And there was a hand, it had come down over the side, and it had got a bun in it. She had been bringing it since she was a girl. He had thought it was the river. Fly in under the big stone, along the water, round the core, and sign the book.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f22031b30c1606a1c7865181af4e082c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 756c57c8609686eb709bd0d09474a90a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 48226200
+    RestlessExitVolume: 48223000
+    FrenzyEnterVolume: 48274600
+    FrenzyExitVolume: 48265000

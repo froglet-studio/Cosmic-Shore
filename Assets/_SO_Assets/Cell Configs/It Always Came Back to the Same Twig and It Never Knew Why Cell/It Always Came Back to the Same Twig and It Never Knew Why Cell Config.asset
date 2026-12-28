@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Always Came Back to the Same Twig and It Never Knew Why Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Always Came Back to the Same Twig and It Never Knew Why
+  Description: There was a flycatcher and it had a twig. It would sit on the twig, and there would be a fly, and it would go out and round and there would be a click, and it would be back on the twig. And it did that about nine hundred times a day. And there was a spider at the other end of it. And she had been putting a web up since Tuesday. She would do a bit of the edge and there would be a click. And she had said, do you mind. And it had said, sorry, was that yours. And it had gone off again, out and round. And it had been to Africa and it had come back to the same twig. There were a lot of others. She had pointed that out. She had said, there are about four thousand twigs in this tree. And it had said that it knew. It had said that it had thought about that, over the sea. It was a nice twig, it was not anything special, it had a bend in it. And she had gone on with her web. And it was very quiet that August, and then it was the September and it had got its bag. And it had said, well. And she had said, well. And she had put a thread round the end of the twig, it was only the one, you could not see it, and she had gone on holding the other end all winter. And in the May there was a tug on it. Fly in along the first loop, out and round, back by the core, and sit on the same twig.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c76c4135f038019c61c4f95e2fcf6f36, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 41551743989e0c17894f0d9955451557, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b65a3083f738f2682e816a17114bec7a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 24744200
+    RestlessExitVolume: 24741000
+    FrenzyEnterVolume: 24793600
+    FrenzyExitVolume: 24784000

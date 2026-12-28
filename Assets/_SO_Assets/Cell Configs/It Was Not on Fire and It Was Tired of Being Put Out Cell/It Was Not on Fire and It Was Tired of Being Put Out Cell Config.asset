@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Not on Fire and It Was Tired of Being Put Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Not on Fire and It Was Tired of Being Put Out
+  Description: There was a bird and it had got a red tail. It was very red, it went up and down, it would sit on a post and it would shake it. And there was an old lady across the way and she had rung them. And they had come with a ladder. And they had put it out. And it had said, excuse me. And it was all wet. And they had said, that was a close one, madam. And that was the Tuesday. And it had gone on for most of the summer. It would sit down to its tea and there would be a bell. And there was a fireman called Kevin and he had only just started, he was very keen, he had got it with a blanket. And it had said to him, look at it. And he had looked at it. It was orange and it was a bit gold at the edge, and it was going like a match in a draught. And he had said, does it hurt. And it had said that it did not, it was just how it was. And it said that nobody had ever asked. And he had sat down on the bucket. And they had looked at the view. And it was a cold sort of a night. And after a bit he had taken off his gloves and he had held out his hands to it. And it was lovely. You would not think it. And there was a queue by the end of the week, and there was the old lady in it, and she had brought some chestnuts. Fly in over the tail, between the wings, round the core, and mind the bucket.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4b98ccdcdc267429f29a1cfe690edfcc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2a55f31753e345215eee4d3eb7e6aa27, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 26559200
+    RestlessExitVolume: 26556000
+    FrenzyEnterVolume: 26607600
+    FrenzyExitVolume: 26598000
