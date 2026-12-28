@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 HuntsInCompany, WearsItsLunch, FreeSticks, StumpWithAnOwner, EggOpener, CarriesTheFire (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HuntsInCompany**: do the four read as one team, and are the feet of the lowest seen?
+2. **WearsItsLunch**: does the heap of ants sit on the bug or float over it?
+3. **FreeSticks**: do the sticks read as sticks, not an open jaw, from the side?
+4. **StumpWithAnOwner**: is the day bird found on its stump at the second look?
+5. **EggOpener**: is the stone seen in the bill?
+6. **CarriesTheFire**: do the ground flames read as fire in the game's colours?
+
 ## 🔴 OneOfUs, BringsAFriend, SameDress, WrongEnd, ThornsWithLegs, TrustedDoctor (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

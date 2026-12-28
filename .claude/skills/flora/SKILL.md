@@ -1277,6 +1277,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Two pairs over each other tell honest from cheat**: the same big fish twice, the little one at its lip above and at its tail below. Move the little fish, not the big one.
 * **An animal that carries something must touch it**: a gap between holder and load reads as two things, or as a sun over a beach. Run the holding legs right up beside the load.
 * **A small striped body made of two halves with a dark gap reads as a pair of tongs**: make it solid and raise the stripe.
+* **ANIMALS THAT USE TOOLS are as sure as copycats** (four of four, story and all): a stone over an egg, sticks on a snout, a burning stick in the feet. Draw the tool large and well clear of the body, and show its purpose at the far end.
+* **Let the judges name it when they agree on something truer**: four soaring birds over a rabbit, meant as a hawk among vultures, were Harris's hawks to both, so they became Harris's hawks.
+* **An eye on a solid head needs a hole round it**: a raised round eye vanishes in one colour. Cut a socket with `shape(..., holes=...)` and set a smaller disc in it.
+* **The same shape twice explains itself**: a flame on the stick was understood only because the same flames stand on the ground.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

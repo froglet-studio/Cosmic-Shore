@@ -29555,6 +29555,90 @@ MonoBehaviour:
     - shelf: WrongEndFlora
       config: WrongEnd Flora Time
       id: 386b90cb0c49e0326e0d130a7298a90a
+  - Name: WearsItsLunch
+    configs:
+    - shelf: WearsItsLunchFlora
+      config: WearsItsLunch Flora Charge
+      id: eda120ca7ee6a335601d35f8d041f7c2
+    - shelf: WearsItsLunchFlora
+      config: WearsItsLunch Flora Mass
+      id: 0a7069011cd0a731c78ec3d62dc30638
+    - shelf: WearsItsLunchFlora
+      config: WearsItsLunch Flora Space
+      id: eded5bbfd148f8a4853c5fefa6dfd3bd
+    - shelf: WearsItsLunchFlora
+      config: WearsItsLunch Flora Time
+      id: c67cb2fc7f86b743a61282d9eaf6a52f
+  - Name: EggOpener
+    configs:
+    - shelf: EggOpenerFlora
+      config: EggOpener Flora Charge
+      id: 9edc0bde7f7154909ecef9c3d6dea364
+    - shelf: EggOpenerFlora
+      config: EggOpener Flora Mass
+      id: 4434f3ee011e1e972acf39b0f2263ffe
+    - shelf: EggOpenerFlora
+      config: EggOpener Flora Space
+      id: d60df7ad641f89e63b80c6ef4eb82057
+    - shelf: EggOpenerFlora
+      config: EggOpener Flora Time
+      id: 0740229b7d43e92d0611904f0ff3d1ce
+  - Name: CarriesTheFire
+    configs:
+    - shelf: CarriesTheFireFlora
+      config: CarriesTheFire Flora Charge
+      id: 389e6af0303678728a15c7cee4048e8b
+    - shelf: CarriesTheFireFlora
+      config: CarriesTheFire Flora Mass
+      id: bb58f0aab1dba837fcdeb1e5085469cf
+    - shelf: CarriesTheFireFlora
+      config: CarriesTheFire Flora Space
+      id: 173ef1478d09f347b2ea1f0ca58cc18b
+    - shelf: CarriesTheFireFlora
+      config: CarriesTheFire Flora Time
+      id: 5a87e62cc473aa912c29b4996be0d644
+  - Name: FreeSticks
+    configs:
+    - shelf: FreeSticksFlora
+      config: FreeSticks Flora Charge
+      id: bbc3dffde7178652fb983d6737df00b1
+    - shelf: FreeSticksFlora
+      config: FreeSticks Flora Mass
+      id: 0aafe6130ef632a3541a9f55169a4a8c
+    - shelf: FreeSticksFlora
+      config: FreeSticks Flora Space
+      id: f196408a3d4ee054e834873f039233c8
+    - shelf: FreeSticksFlora
+      config: FreeSticks Flora Time
+      id: e16b6d983145654158b702ec85702a2a
+  - Name: HuntsInCompany
+    configs:
+    - shelf: HuntsInCompanyFlora
+      config: HuntsInCompany Flora Charge
+      id: b2639a8637e271d482781ac81a2a0ee8
+    - shelf: HuntsInCompanyFlora
+      config: HuntsInCompany Flora Mass
+      id: 205aceb267b9da6f8ca90d69dd70ddce
+    - shelf: HuntsInCompanyFlora
+      config: HuntsInCompany Flora Space
+      id: 670cf58b8676967ec19dd1c74ad573d2
+    - shelf: HuntsInCompanyFlora
+      config: HuntsInCompany Flora Time
+      id: 3c2be46285a6cc15b8f48b013953b503
+  - Name: StumpWithAnOwner
+    configs:
+    - shelf: StumpWithAnOwnerFlora
+      config: StumpWithAnOwner Flora Charge
+      id: 8f22494e2c3b8ed41a4d5a1549736345
+    - shelf: StumpWithAnOwnerFlora
+      config: StumpWithAnOwner Flora Mass
+      id: a2822c493c7a4b6dea370f2626466060
+    - shelf: StumpWithAnOwnerFlora
+      config: StumpWithAnOwner Flora Space
+      id: ddfb1e3915d5a1431ef52f3978e84cd3
+    - shelf: StumpWithAnOwnerFlora
+      config: StumpWithAnOwner Flora Time
+      id: f5110281af743e01077b38c4b7251009
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -33836,6 +33920,18 @@ MonoBehaviour:
     Description: "Count the thorns. Come back later and count again. Each element is its own plant."
   - Species: WrongEnd
     Description: "The bird went for the face. The butterfly keeps its face at the other end. Each element is its own plant."
+  - Species: WearsItsLunch
+    Description: "It smells of ants and looks like ants. Dinner lets it straight in. Each element is its own plant."
+  - Species: EggOpener
+    Description: "The shell is thick and the bill is thin. There are plenty of stones. Each element is its own plant."
+  - Species: CarriesTheFire
+    Description: "Fire drives lunch out into the open. When it stops, somebody has to give it a lift. Each element is its own plant."
+  - Species: FreeSticks
+    Description: "Nesting season. Sticks are scarce. There is a very good offer by the water. Each element is its own plant."
+  - Species: HuntsInCompany
+    Description: "Most hawks dine alone. These ones bring the family and somebody has to flush. Each element is its own plant."
+  - Species: StumpWithAnOwner
+    Description: "By day the stump is a little taller than it should be. By night it has opinions about moths. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
