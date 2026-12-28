@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Is This One Taken, It Was a Field, She Only Wants to See Where I Work, Go On, You Can Walk on It, Well, This Is Nice, You Could Bounce a Boat Off It, It Doesn't Even Look Like Me (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Is This One Taken, It Was a Field, She Only Wants to See Where I Work, Go On, You Can Walk on It, Well, This Is Nice, You Could Bounce a Boat Off It, It Doesn't Even Look Like Me". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Is This One Taken, It Was a Field**: Along the front of them, end to end, and don't sit down
+2. **She Only Wants to See Where I Work**: Up the tail from the back, and say hello to her
+3. **Go On, You Can Walk on It**: Low over it, but don't stop, whatever it says
+4. **Well, This Is Nice**: In between the pair of them, and don't look at the clock
+5. **You Could Bounce a Boat Off It**: Round it, please, not over it
+6. **It Doesn't Even Look Like Me**: Between the two pages, and don't say anything
+7. Frame rate in each with the plants grown.
+
 ## 🔴 You Did Not Say When, It Is Right Back Up at the Top, I Thought That They Were Pinching, I Have Not Said a Word, It Was All Right When I Looked, I Did Not Know That It Was Shut (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "You Did Not Say When, It Is Right Back Up at the Top, I Thought That They Were Pinching, I Have Not Said a Word, It Was All Right When I Looked, I Did Not Know That It Was Shut". Never run in Unity. Toy Box, Cell Selector.

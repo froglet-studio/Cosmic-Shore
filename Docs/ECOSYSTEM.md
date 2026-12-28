@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Is This One Taken, It Was a Field, She Only Wants to See Where I Work, Go On, You Can Walk on It, Well, This Is Nice, You Could Bounce a Boat Off It, It Doesn't Even Look Like Me** (2026-12-25), six cells:
+
+- **Is This One Taken, It Was a Field**: There was one more lake to get in. They've all moved up. They've had to breathe in and put their elbows down, and there's one on the end that's half on the grass. The little one's ever so pleased. It's got its bucket.
+- **She Only Wants to See Where I Work**: It said she could come the once. She's sat on the back of the tail with a bag on her knee. She's told it to slow down and she's told it to sit up, and she's waved at every single planet. It's gone bright red. It isn't going past the observatory.
+- **Go On, You Can Walk on It**: It's got itself all green and flat. It's got a sundial. It's put out two deck chairs and a jug. There's one croquet hoop left that you can still see the top of, and there's a hat, and it says come on, come on, take your shoes off.
+- **Well, This Is Nice**: They've known each other for two hundred million years. They've done the weather. They've done the sheep. There's a clock on the church, and that's ever so loud all of a sudden. One of them has started to say so, and stopped, because the other one did.
+- **You Could Bounce a Boat Off It**: It got up at five and it did it properly. It's turned the blanket down along the one side. It's plumped the island. It's stood out in the field now in its nightshirt, with nowhere to go, and it doesn't like to get back in and crease it.
+- **It Doesn't Even Look Like Me**: They said don't smile, so it didn't. It had just had some weather. It's gone on the front of the map now, and that's it for ten years. It's got the lighthouse held up over the bit it doesn't like.
+
 **You Did Not Say When, It Is Right Back Up at the Top, I Thought That They Were Pinching, I Have Not Said a Word, It Was All Right When I Looked, I Did Not Know That It Was Shut** (2026-12-25), six cells:
 
 - **You Did Not Say When**: They were pouring the lake into it and they said say when. It was looking out of the window. It's as big as a county now and it's gone black, and there's a drip on the end of its chin, and nobody dares to touch it.
