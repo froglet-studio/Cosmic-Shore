@@ -17,7 +17,7 @@ SEED = 1904
 NAME = "It Is Not Getting In That, It Looks Wet"
 DESCRIPTION = "It's rained in Queensland. It's rained for nine days and the road's gone, there's just the signs sticking up. And there's two men in a boat. And there's a sign that says how fast you can go, and there's a koala on it. It was crossing the road, and then there was more of it than there had been. And it's got both arms round the sign. And they've come up ever so slowly and one of them's said, come on then mate. And it's looked at the boat. And it's looked at him. And it's shut its eyes. They're not built for deciding. So they've turned the engine off, and got the sandwiches out. They'll wait."
 SUBJECT = "koala clinging to a road sign in a flood"
-PARTS = {"nucleus": "Splash", "membrane": "Fronds", "cytoplasm": ("Rain", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Allofyou", "membrane": "Fronds", "cytoplasm": ("Rain", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living koala who is not built for deciding",
     "today": "two men in a boat with the engine off",

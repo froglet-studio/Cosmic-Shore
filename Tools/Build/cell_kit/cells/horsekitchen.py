@@ -17,7 +17,7 @@ SEED = 2006
 NAME = "It Has Had the Sponge and It Is Looking at the Scourer"
 DESCRIPTION = "A horse with its head in at the kitchen door, right over the core, and the core's the washing up. It's one of them doors that's cut in half. She likes the top half open, for the air. And the horse likes it open for the kitchen. It's had the bread. It's had a tea towel with Cornwall on. And today it's had the sponge out of the bowl, and it's stood there chewing it, and there's bubbles coming out. And she's turned round. And it's stopped chewing. And they've looked at each other. And a bubble's come out of its nose, and gone up, and gone pop."
 SUBJECT = "A horse looking in over the half door of a farmhouse kitchen and eating the washing up sponge."
-PARTS = {"nucleus": "Suds", "membrane": "Roots", "cytoplasm": ("Bubbles", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Pagefour", "membrane": "Roots", "cytoplasm": ("Bubbles", "even"), "sky": "Window"}
 ORIGIN = {
     "maker": "a living horse who likes a kitchen",
     "today": "a lady in rubber gloves",

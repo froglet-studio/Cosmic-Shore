@@ -17,7 +17,7 @@ SEED = 1998
 NAME = "It Has Cut the Crusts Off"
 DESCRIPTION = "A black bear sat down at a picnic table with the core on it, having somebody's sandwiches. They'd got it all laid out. And they've gone, oh, is that a bear, and it was. And they've got in the car. And it's come up, and it's looked at the table, and it's sat on the bench. With its legs under. Like a person. And it's had the egg ones, and it's had a scotch egg, and it's moved the salad out of the way. And the man's wound his window down a bit. He's said, that's my wife's quiche. And it's looked at him. And it's looked at the quiche. And it's put a bit on a plate, and it's pushed it across."
 SUBJECT = "A black bear sitting at a picnic table eating a family's lunch from plates."
-PARTS = {"nucleus": "SeedHead", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Shafts"}
+PARTS = {"nucleus": "Justtheone", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Shafts"}
 ORIGIN = {
     "maker": "a living bear with very good manners",
     "today": "a man who's staying in the car",

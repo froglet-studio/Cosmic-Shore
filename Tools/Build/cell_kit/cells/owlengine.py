@@ -17,7 +17,7 @@ SEED = 1896
 NAME = "It Has Been Put on the Rota"
 DESCRIPTION = "There's a fire station and it's next to a wood. And they've had a shout, it's three in the morning, and they've got their trousers on and they've gone down the pole. And they've come out with the light going round. And they've got to the fire, it's a shed, and there's an owl on the front. It's stood on the bumper. It's got its eyes shut. It must have had seventy mile an hour in its face, its feathers were all flat back. And they've put the shed out. And it's watched. And they've gone home and it's come with them. And the next night the bell's gone, and they've run out, and it's there already. It's on. And it won't get off for the ladder. And there's a mouse, sometimes, at a fire. They all come out. That's what it's worked out. And they've got it a little coat peg."
 SUBJECT = "owl riding on the front of a fire engine to a fire, firemen and mice"
-PARTS = {"nucleus": "Zoetrope", "membrane": "Roots", "cytoplasm": ("Spark", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Inthirtyminutes", "membrane": "Roots", "cytoplasm": ("Spark", "even"), "sky": "Beacon"}
 ORIGIN = {
     "maker": "a living owl who has worked out about the mice",
     "today": "six men who came down a pole",

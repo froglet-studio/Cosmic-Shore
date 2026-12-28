@@ -17,7 +17,7 @@ SEED = 1884
 NAME = "It Is Nearer Than Either of Theirs"
 DESCRIPTION = "There's a bowling green and it's ninety years old. You're not allowed on it in shoes. And there's a man called Dennis does the grass, and he does it with a special machine, and he goes over it after with a cane to knock the dew off. And it's the final. And there's three of them bent down looking at it with a bit of string, to see whose is nearest. And it's moved. The grass has moved. And it's gone up, very slow, like a loaf. And there's two hands come out. And there's a mole. And it's got hold of one of the bowls and it's had a feel of it, it can't see, it's turned it round. And it's not a worm. So it's put it down. And it's gone. And one of them's got the string on it. And it's nearest. And they've had to look in the book. And Dennis has gone to sit in the hut."
 SUBJECT = "mole coming up in the middle of a bowling green during the bowls final"
-PARTS = {"nucleus": "Agate", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Thatsafoul", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "a living mole who thought that it was a worm",
     "today": "a man called Dennis with a cane",

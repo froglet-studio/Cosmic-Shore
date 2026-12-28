@@ -17,7 +17,7 @@ SEED = 2018
 NAME = "He Did Not Say It Could and He Did Not Say It Could Not"
 DESCRIPTION = "A bear stood nose to nose with a snowman, and the core's the snowman's middle. It's woken up early. It's come out for a look, and there's a man in the garden. And it's stopped, and he's stopped. And it's stood up, to look big, and he's not bothered. And they've been like that a quarter of an hour. And then it's had a sniff of him, and he's got a carrot. So it's had the carrot. And it's waited. And he's not said a word. And it's backed off, all the way to the trees, very polite. It's told the others there's a fella down there you don't want to mess with."
 SUBJECT = "A brown bear nose to nose with a snowman, eating its carrot nose."
-PARTS = {"nucleus": "Suds", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Roomforonemore", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Moonrise"}
 ORIGIN = {
     "maker": "a living bear who has got up too early",
     "today": "some children who have gone in for their tea",

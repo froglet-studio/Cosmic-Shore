@@ -17,7 +17,7 @@ SEED = 1858
 NAME = "It Did Not Have the Right Money"
 DESCRIPTION = "It was five in the morning on the Sydney Harbour Bridge, and there's a wallaby. It's come from the golf club, they think. And it's got on the bridge and it's going over it, and there's eight lanes, and it's in lane eight. And it's keeping to it. And there's a police car's come up behind with the lights on. And it's looked round, and it's put a bit on. And there's two policemen in it and one of them's on the radio. He's said, we are following a wallaby. And they've said, say again. And it's gone right over the water with all the lights on, and the sun's just coming up, and there's the opera house. And it's come off at the other end and it's gone down by the music school. And they caught up with it and it was fine. And they've got the photograph from the camera. It's doing twenty in a forty. It's looking straight at you."
 SUBJECT = "wallaby hopping over Sydney Harbour Bridge with a police car behind it, steel arch and opera house"
-PARTS = {"nucleus": "Scaffold", "membrane": "Veins", "cytoplasm": ("Spark", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Anythingtodeclare", "membrane": "Veins", "cytoplasm": ("Spark", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living wallaby who kept to its lane",
     "today": "two policemen, one of them on the radio",

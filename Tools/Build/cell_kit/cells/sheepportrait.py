@@ -17,7 +17,7 @@ SEED = 1996
 NAME = "It Never Forgets a Face and It Has Not Forgotten Yours"
 DESCRIPTION = "A sheep having its eyes tested, with the core under its chin and two pictures of people to choose from. It's at a university. They put two up, and one's somebody off the telly, and if it goes to the right one it gets a biscuit. And it's had nine out of ten. And they've put different hair on him, and it still got him. And then for a control they've put a picture up of the man who does the feed. And it's gone straight over. It's never been so pleased to see anybody. And there's a professor in the corner, and she's been in there with it for two years. And she's written that down. And she's not said anything."
 SUBJECT = "The Cambridge experiment in which sheep learned to recognise celebrities' faces from photographs."
-PARTS = {"nucleus": "Iris", "membrane": "Fronds", "cytoplasm": ("Paw", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Eyesopenplease", "membrane": "Fronds", "cytoplasm": ("Paw", "even"), "sky": "Pencil"}
 ORIGIN = {
     "maker": "a living sheep who knows who you are",
     "today": "a professor with a clipboard",

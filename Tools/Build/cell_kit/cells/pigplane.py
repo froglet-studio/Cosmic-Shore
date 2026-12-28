@@ -17,7 +17,7 @@ SEED = 1877
 NAME = "It Had Asked for the Aisle"
 DESCRIPTION = "There was a woman in Connecticut and she's got on an aeroplane, and she's got a pig. It's for her nerves. And they've let her on. And it weighs five and a half stone. And she's put it in the seat. And there's a feller in the next one, he's come round the curtain and he's thought it was a duffel bag. And he's gone to sit down. And it's turned round and it's looked at him. And they've done the thing about the exits. And it's listened. It's the only one that did. And they've come with the trolley, and it's had his nuts, and it's had the packet. And then it's got down and it's gone up the aisle to have a look round, and it's done what pigs do. By first class. And the captain's come on. And they've both been asked to get off. And she's said, it's not usually like this. And the feller said, no, I bet. It was the pig's nerves, if anything."
 SUBJECT = "emotional support pig in an aeroplane seat, taken off the flight before it left"
-PARTS = {"nucleus": "Turbine", "membrane": "Foam", "cytoplasm": ("Pappus", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Anythingtodeclare", "membrane": "Foam", "cytoplasm": ("Pappus", "even"), "sky": "Window"}
 ORIGIN = {
     "maker": "a living pig who listened to the bit about the exits",
     "today": "a feller who thought it was a duffel bag",

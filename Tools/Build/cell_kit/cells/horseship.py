@@ -17,7 +17,7 @@ SEED = 1964
 NAME = "It Had Been Told It Was Going Somewhere Nice"
 DESCRIPTION = "There's a harbour and there's a big ship in, and there's a horse going on it. It's going to run in a race in America. And they can't get it up the plank. It's put one foot on the plank and it's gone, no. So they've put a big piece of canvas under its tummy, with a hook, and there's a man with a lever. And it's gone up. And its legs have just gone straight down. All four. And it's not said anything. It's gone up past the windows and there's people having their tea and it's looked in. And there's a lad down there who looks after it and he's shouting, you're all right, you're all right. And it came third. But when it got home it walked straight up the plank by itself before anybody could get the thing out."
 SUBJECT = "A racehorse hoisted aboard a ship by crane in a canvas sling at a dock."
-PARTS = {"nucleus": "Swings", "membrane": "Geese", "cytoplasm": ("Drop", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Visitinghours", "membrane": "Geese", "cytoplasm": ("Drop", "even"), "sky": "Beacon"}
 ORIGIN = {
     "maker": "a living horse, thinking",
     "today": "a lad who looks after it",

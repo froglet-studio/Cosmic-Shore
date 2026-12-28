@@ -17,7 +17,7 @@ SEED = 2017
 NAME = "It Does Its Own Neck Afterwards"
 DESCRIPTION = "A swan that's the harp as well, with the strings going down past the core from its neck to its back. They'd sent off for a harp. And it's come, and it's got feet. And he's looked at the box and he's looked at it, and he's thought, well, it's the right shape. And they've strung it. It holds its head just so. And it's lovely in the slow bits. And then in the interval it's had the brass section's sandwiches, all of them, and nobody has said anything, because there is a second half and it's got a solo in it."
 SUBJECT = "A swan whose neck is the frame of a concert harp, in an orchestra pit."
-PARTS = {"nucleus": "MusicBox", "membrane": "Cilia", "cytoplasm": ("Feather", "even"), "sky": "Pleats"}
+PARTS = {"nucleus": "Fromthetop", "membrane": "Cilia", "cytoplasm": ("Feather", "even"), "sky": "Pleats"}
 ORIGIN = {
     "maker": "a living swan who is also the harp",
     "today": "a man in tails who turns the pages",

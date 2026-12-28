@@ -17,7 +17,7 @@ SEED = 1973
 NAME = "They Did Not Think Much of the Monet"
 DESCRIPTION = "There's an art gallery and it's shut, there's nobody been in for months. And there's a zoo, and that's shut as well. And there's three penguins and they've got nobody to look at. So somebody's rung somebody. And they've come in through the front, on their own feet, and they've been let have a walk round. And there's a fellow with a cloth. And they've gone past the Monet. It's water, and it's got flowers on, and there's no fish in it. And they've come round the corner and there's a Caravaggio. And they've all stopped. They've stood there with their heads on one side. And it's gone quite quiet. And the fellow with the cloth's stood behind them, and he's had a look at it as well. And he's been there eleven years and he'd never seen the foot."
 SUBJECT = "Humboldt penguins from Kansas City Zoo visiting the closed Nelson-Atkins art museum, looking at a Monet and a Caravaggio."
-PARTS = {"nucleus": "Iris", "membrane": "Geese", "cytoplasm": ("Petal", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Eyesopenplease", "membrane": "Geese", "cytoplasm": ("Petal", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "seven living penguins",
     "today": "a fellow with a cloth",

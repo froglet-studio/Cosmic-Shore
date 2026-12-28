@@ -17,7 +17,7 @@ SEED = 1862
 NAME = "You Can Tell Nobody Taught It"
 DESCRIPTION = "There's a woman in Colorado, she's got back to her house and there's all flour on the floor. And there's a window out. So she's rung them up. And they've had a look at the camera. And it's come in at four in the morning. It's a bear. It's had what's in the fridge. It's had a bag of icing sugar. And then it's gone in the front room, and there's a piano. And it's stood there. And it's put one foot on it. And it's gone, bong. And it's had a look round. And it's put the other one on. And you can hear it on the film, it goes on for a bit. It's not bad. It's not anything. But you can tell it's thinking about it. And then it's stopped, and it's waited. Like you would. And there's nobody. So it's gone back out the same window. And she's had it tuned, and the man said, what have you been doing to this. And she said there'd been a bear. He said it's the bottom end, mostly."
 SUBJECT = "bear that broke into a house in Colorado at night and played the piano, caught on camera"
-PARTS = {"nucleus": "MusicBox", "membrane": "Foam", "cytoplasm": ("Spark", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Fromthetop", "membrane": "Foam", "cytoplasm": ("Spark", "even"), "sky": "Vigil"}
 ORIGIN = {
     "maker": "a living bear who put one foot on it",
     "today": "a woman who has had to have it tuned",

@@ -17,7 +17,7 @@ SEED = 1942
 NAME = "It Went Down There Thinner Than That"
 DESCRIPTION = "There's a drain in the road, and there's a lid on it with holes in. And there's a raccoon come up through one of the holes. Its head's come up, and its arms have come up. And its tummy hasn't. It's had a very good winter. And there's a lady stopped with her shopping. And she's rung the fire brigade, and they've sent nine. And one's got it by the hands and he's pulled, and it's just got longer. And one's said, butter. And there's one gone down the next drain along, and he's walked up underneath and he's pushed. And it's gone, pop. And it's sat there in the road with its fur all up. And it's looked round at the hole. And it's gone straight back down it."
 SUBJECT = "fat raccoon stuck in a drain cover grate, rescued by firefighters"
-PARTS = {"nucleus": "Bronchi", "membrane": "Cilia", "cytoplasm": ("Sherd", "even"), "sky": "Streetlamps"}
+PARTS = {"nucleus": "Thatsafoul", "membrane": "Cilia", "cytoplasm": ("Sherd", "even"), "sky": "Streetlamps"}
 ORIGIN = {
     "maker": "a living raccoon who has had a very good winter",
     "today": "nine firemen",

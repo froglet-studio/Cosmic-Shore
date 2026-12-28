@@ -17,7 +17,7 @@ SEED = 1972
 NAME = "It Thought There Was a Pizza In It"
 DESCRIPTION = "There's a lake in Berlin and people go and lie down by it with nothing on. And there's a man having a sleep. And there's a pig come out of the wood, a wild one, and she's got two little ones with her. And she's had somebody's pizza. And she's seen a yellow bag. And she's thought, that'll be another. And she's picked it up and she's off. And it's got his computer in. So he's up, and he's after her, and he's got nothing on, and he's running. And everybody's sat up to look. And he's followed her right into the trees. And she's stopped and she's had a look in it, and it's all wires. So she's dropped it. And he's come back out with it, holding it in front of him. And they've all clapped."
 SUBJECT = "A wild boar with two piglets stealing a yellow laptop bag from a naked sunbather at the Teufelssee lake in Berlin, 2020."
-PARTS = {"nucleus": "Rootball", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Shafts"}
+PARTS = {"nucleus": "Anythingtodeclare", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Shafts"}
 ORIGIN = {
     "maker": "a living boar with two little ones",
     "today": "a man who was having a sleep",

@@ -17,7 +17,7 @@ SEED = 1915
 NAME = "It Has Rung Twice, They Must Be Out"
 DESCRIPTION = "There's a man in Florida and he's in the back watching the television. And the bell's gone. And he's not expecting anybody. And he's got a little camera on the door, you can look at it on your telephone. And he's looked and it's just green. And it's moved back a bit and it's got teeth. It's stood up. It's got one hand on the wall and it's six foot. And he's thought, I'll just leave it. And it's rung again. And it's got down, and it's had a look at the mat. And it's gone next door. And he's heard her open the door, and she's a bit short-sighted, and she's said, oh hello, is it about the gutters."
 SUBJECT = "alligator standing up at a front door and ringing the doorbell, seen on the doorbell camera"
-PARTS = {"nucleus": "Moire", "membrane": "Veins", "cytoplasm": ("Tooth", "even"), "sky": "Streetlamps"}
+PARTS = {"nucleus": "Inthirtyminutes", "membrane": "Veins", "cytoplasm": ("Tooth", "even"), "sky": "Streetlamps"}
 ORIGIN = {
     "maker": "a living alligator who has all afternoon",
     "today": "a man looking at his telephone",

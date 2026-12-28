@@ -17,7 +17,7 @@ SEED = 2014
 NAME = "It Says It Came the Pretty Way"
 DESCRIPTION = "A racing pigeon come home, right over the core, and the man's still got the clock. They let them go in France, and it's five hours. And they'd all come back but one. And he'd stood out there while it was dark, with a tin of corn, rattling it. And that was ten years since. He's got a different kitchen now. And he's come out this morning with his tea, and it's sat on the board. And it's walked in, and it's gone to its own box, and there's another one in it, and it's just looked at it till it's got out. And he's put it down in the book. He's put, wind."
 SUBJECT = "A racing pigeon that came home to its loft ten years after the race."
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Inthirtyminutes", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living pigeon who took his time",
     "today": "a man with a clock and a tin of corn",

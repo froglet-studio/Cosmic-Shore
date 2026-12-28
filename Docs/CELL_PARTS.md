@@ -540,6 +540,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Andtheyreoff | a snail at the races, with a jockey up | races, shells, spirals, slow things |
 | Lastoneleft | an elephant on the last chair, and everybody who is out | music, dancing, seats |
 | Holdthedoor | a moose in a revolving door | doors, gates, bridges, things that turn |
+| Visitinghours | a giraffe in a hospital bed with its neck in plaster | long necks, beds, being poorly, waiting |
+| Bigwednesday | a lion under the dryer with his mane in rollers | manes, wool, water, vanity |
+| Anythingtodeclare | a kangaroo at the customs desk, and what looks out of her pouch | journeys, bags, bridges, borders |
+| Eyesopenplease | a hippopotamus having her photograph taken in a booth | faces, portraits, big things in small rooms |
+| Thatsafoul | a mole who has come up through a snooker table | games, lawns, digging, holes |
+| Pagefour | a horse on a bench with the paper | horses, benches, mornings, fences |
+| Allofyou | a duck who sees everybody across the road | roads, birds, families, traffic |
+| Onlylooking | a cat in a diving mask at the goldfish bowl | fish, water, glass, patience |
+| Fromthetop | an octopus conducting, and the band | music, pianos, dances, many arms |
+| Justtheone | a gull with somebody's chips, and the somebody | birds, meals, benches, thieves |
+| Inthirtyminutes | a hen on a scooter with a delivery, some of it on the road | hens, wheels, speed, errands |
+| Roomforonemore | a very large dog in a lift, and everybody else | lifts, buses, crowds, large friends |
 | Itislovelyout | a snowman in a deckchair with a tall drink | snow, ice, beaches, hot days |
 | Heisallours | a very big cuckoo in a small nest, and the two who feed it | nests, reeds, eggs, birds |
 | Whoiswalkingwho | one man being walked by eight dogs | dogs, parks, ropes, anything that pulls |

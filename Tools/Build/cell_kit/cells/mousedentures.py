@@ -17,7 +17,7 @@ SEED = 1851
 NAME = "It Has Had to Go On to Soup"
 DESCRIPTION = "There was a feller and he put his teeth by the bed. And he woke up and there was only the top ones. And he's looked under the bed, he's looked in the bed. He's asked her. And he heard something in the wall. And it's a scraping, it's going along behind the skirting board. And he thought, that's never my teeth. And he's got his crowbar and he's had the board off. And there's a mouse. It's got them all set up, it's got a bit of carpet down. And he's got them back, and he's had them in some hot water. And he's put them in. And they were on the telly, the both of them, him and the teeth. And he said they'd never felt better. And they put them back by the bed that night, and he's put a flower pot on them. And in the morning there's a bit of cheese been left. It was next to the pot. It was a swap."
 SUBJECT = "mouse that stole a set of false teeth, dentures, and hid them in the wall, sitting on top of the upper jaw"
-PARTS = {"nucleus": "Suds", "membrane": "Foam", "cytoplasm": ("Tooth", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Visitinghours", "membrane": "Foam", "cytoplasm": ("Tooth", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living mouse who thought it was a fair swap",
     "today": "a feller with a crowbar",

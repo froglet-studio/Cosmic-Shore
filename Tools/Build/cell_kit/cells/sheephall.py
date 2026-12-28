@@ -17,7 +17,7 @@ SEED = 1986
 NAME = "They Wiped Their Feet"
 DESCRIPTION = "Three sheep in somebody's front hall, one of them stood right over the core. She'd only gone to put the bin out. And she's come back in and there's a sheep by the coats, and there's one with its foot on the stairs, and there's one looking at itself in the mirror. And they've not made a noise. They've not touched anything. They're just stood there, like people who've come about the gas. And she's said, can I help you. She didn't know what else to say. And they've all looked at the one by the stairs. And it's coughed. And her husband's shouted down, who is it. And she's said, it's for you."
 SUBJECT = "Three sheep that walked into a farmhouse through the open front door and stood in the hallway."
-PARTS = {"nucleus": "Swings", "membrane": "Fronds", "cytoplasm": ("Paw", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Roomforonemore", "membrane": "Fronds", "cytoplasm": ("Paw", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "three living sheep who have come about something",
     "today": "a lady who only put the bin out",

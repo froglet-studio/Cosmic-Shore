@@ -17,7 +17,7 @@ SEED = 1913
 NAME = "It Has Got an Appointment with Itself"
 DESCRIPTION = "There's an office in South Africa and it's on the fourth floor. And there's a man and he's got a telephone and he's trying to sell somebody some insurance. And it's gone, tock. And he's looked up and there's a hornbill. It's got a beak on it like a banana that's been to university. And it's looking at the window, and there's one in the window. It's been coming since March. It goes, tock tock tock. And the woman on the telephone's said, do you want to get that. And he's said, it's not for me. So he's put a bit of paper up on the glass so it can't see. And it's gone round to the next window, and it's in there as well."
 SUBJECT = "ground hornbill attacking its own reflection in an office window"
-PARTS = {"nucleus": "Kusudama", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Justtheone", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Window"}
 ORIGIN = {
     "maker": "a living hornbill who has found somebody rude",
     "today": "a man on the telephone",

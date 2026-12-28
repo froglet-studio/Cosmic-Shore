@@ -17,7 +17,7 @@ SEED = 1902
 NAME = "It Will Just Feel a Bit Numb Down the One Side"
 DESCRIPTION = "There's a woman and she does horses. Teeth. She's got a light on her head and she's got a file, it's as long as her arm. Because they don't stop. They keep coming up, a horse's teeth, all its life, and it's to grind them down on something. And this one's been leaving its carrots. So they've put a thing on it to keep its mouth open. And she's gone in, right up to the elbow. And you can hear it going, it's like somebody sawing a step. And it's stood there. It's got one eye on her and one eye on the bucket. She says, any trouble with the hot and cold."
 SUBJECT = "horse having its teeth rasped by an equine dentist"
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Tooth", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Visitinghours", "membrane": "Foam", "cytoplasm": ("Tooth", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living horse who has been leaving its carrots",
     "today": "a woman with a light on her head",

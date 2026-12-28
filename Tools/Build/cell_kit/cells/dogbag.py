@@ -17,7 +17,7 @@ SEED = 1980
 NAME = "It Has Never Been on a Pavement in Its Life"
 DESCRIPTION = "There's a lady on a train and she's got a handbag, and it's looking at you. And it's about that big. And its ears are bigger than it is, they've got the light coming through. And it's shaking. It's not frightened, it's just got the engine running. And there's a big dog got on, it's a wolf, near enough, it's with a man. And the big dog's sat down very good. And the handbag's gone, rrrr. And everybody's looked at the handbag. And the big dog's looked at the man. And it's gone round behind his legs. And the lady's said, stop it, Brian. And she's put her hand in, and she's got her ticket out from underneath it, and a mint. And it's gone back down. There's just the ears. And it's still going, rrrr, very quiet, all the way to Crewe."
 SUBJECT = "A chihuahua carried in a handbag on a train."
-PARTS = {"nucleus": "Knot", "membrane": "Foam", "cytoplasm": ("Star", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Anythingtodeclare", "membrane": "Foam", "cytoplasm": ("Star", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living dog in a handbag",
     "today": "a lady with a mint",

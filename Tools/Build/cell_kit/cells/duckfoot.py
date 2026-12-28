@@ -17,7 +17,7 @@ SEED = 1974
 NAME = "The New One Squeaks"
 DESCRIPTION = "There's a duck and it was hatched with one foot on back to front. And it couldn't walk, it just went round. And there's a lady took it in. And there's a man who does things on a computer, he's never met a duck. And they've took a picture of its sister's foot, because she'd got a good one. And there's a machine in his shed and it's gone, zzz, zzz, all night. And there's a foot come out. And it's rubber. And it's got a sock with it. And they've put it on, and it's stood there. It's looked at it. It's looked at the other one. And it's put it down, and it's gone, squeak. And it's gone, pat, squeak, pat, squeak, right across the kitchen. And it's found it can go in a straight line. So it's gone out the door. And it's not turned round."
 SUBJECT = "Buttercup, a duck hatched with a backwards foot, given a 3D printed prosthetic foot."
-PARTS = {"nucleus": "Linked", "membrane": "Cilia", "cytoplasm": ("Drop", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Allofyou", "membrane": "Cilia", "cytoplasm": ("Drop", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living duck with a new foot",
     "today": "a man with a machine in his shed",

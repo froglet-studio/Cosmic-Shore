@@ -17,7 +17,7 @@ SEED = 1861
 NAME = "It Was Only After a Worm"
 DESCRIPTION = "There'd been a lot of snow in Spain and there was nothing to eat. And there's a badger, and it's gone in a crack in a rock, looking for a worm or a berry or anything. And it's dug. And it's come up with a coin. Well you can't eat that. So it's put that behind it. And it's dug a bit more and there's another one. And there's another. It's getting right fed up. It's got ninety of them. And it's left them in a heap outside its door, and it's gone to bed hungry. And there's a feller come past in the morning. And they were from London, some of them. Two thousand year old, and there's an emperor on them. And they've all come, they've come from the university with little brushes. And they've dug it all out proper and there's two hundred and nine. And there's a museum had them in a case with a light on. And it doesn't say on the card about the badger. They never got it a worm."
 SUBJECT = "badger that dug up a hoard of Roman coins in a cave in Spain while looking for food in the snow"
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Spark", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Thatsafoul", "membrane": "Roots", "cytoplasm": ("Spark", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living badger who was looking for a worm",
     "today": "a Roman who meant to come back for it",

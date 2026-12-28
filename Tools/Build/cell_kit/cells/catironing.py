@@ -17,7 +17,7 @@ SEED = 1999
 NAME = "She Has Done Four Shirts and It Has Done Them Again"
 DESCRIPTION = "A cat having a very big stretch on the ironing board, over the core, and everybody's shirts underneath it. They're warm, that's what it is. She does them on a Sunday night with the telly on. And she's gone to see who was at the door. And it's got up there, and it's walked round and round on the blue one, and laid down. And it's black, this cat. And they're white, the shirts. She's come back in, and it's got up. It's gone all the way up in the middle, like they do. And it's yawned at her. And she's said, get down. And it's got down. It's got down in the basket with the ones she'd already done."
 SUBJECT = "A black cat arching its back and stretching on an ironing board, on clean white shirts."
-PARTS = {"nucleus": "Windings", "membrane": "Cilia", "cytoplasm": ("Feather", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Onlylooking", "membrane": "Cilia", "cytoplasm": ("Feather", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living cat who likes them warm",
     "today": "a lady with an iron",

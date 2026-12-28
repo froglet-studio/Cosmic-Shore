@@ -17,7 +17,7 @@ SEED = 1956
 NAME = "It Has Not Got a Ticket and It Is Not Moving"
 DESCRIPTION = "There's a car park and it's a Saturday, and there's one space left. And a man's gone round three times and he's seen it and he's put his indicator on. And there's a goose in it. It's sat down in the middle, right between the lines. And he's gone, peep. And it's stood up. And it's got an egg. And it's come over to the car, and it's looked at him through the window from about that far off. And he's reversed. So they've put some cones round it. And there's somebody from the council come with a sign. It's twenty eight days. And there's people been going up to the roof and walking down. And on the last day there's six of them come out in a line. And it's took them out through the barrier. And it's gone up for them."
 SUBJECT = "A Canada goose nesting in a car park space, with traffic cones put round it."
-PARTS = {"nucleus": "Pumice", "membrane": "Geese", "cytoplasm": ("Burr", "even"), "sky": "Streetlamps"}
+PARTS = {"nucleus": "Allofyou", "membrane": "Geese", "cytoplasm": ("Burr", "even"), "sky": "Streetlamps"}
 ORIGIN = {
     "maker": "a living goose with an egg",
     "today": "a man from the council",

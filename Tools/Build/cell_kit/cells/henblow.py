@@ -17,7 +17,7 @@ SEED = 1924
 NAME = "Do Not Do the Back, It Likes to Do Its Own Back"
 DESCRIPTION = "There's a show on Saturday and there's a hen. And it's a white one, it's one of those that looks like a cushion. So it's had a bath. It's had it in the kitchen sink, with the good shampoo. And she's got the hairdryer. She's put it on the cool one and it's looked at her, so she's put it on the warm one. And it's shut its eyes. And its whole front's gone over to one side. And her husband's come in with wet hair, and he's said, are you going to be long. And she's said, there's an order. And they've done its toenails. And on the Saturday it's come second. There was a duck. And it's not said anything. It's just sat a long time looking out of the car window."
 SUBJECT = "white silkie hen being blow-dried before a poultry show"
-PARTS = {"nucleus": "Turbine", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Bigwednesday", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a living hen who has had a bath",
     "today": "a woman with a hairdryer",

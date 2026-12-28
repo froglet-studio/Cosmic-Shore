@@ -17,7 +17,7 @@ SEED = 1890
 NAME = "He Has Paid for the Wax"
 DESCRIPTION = "There's a feller in the desert and he's got a camel, and it's dusty. You can't tell what colour it is. And they've opened a car wash, on the main road, with the brushes. And he's thought, well. And he's gone up to the lad in the hut and he's said, how much for that. And the lad's looked. And he's said, is it a saloon. So it's gone in. And it's stood there. And the thing's come over the top with the water, and it's shut its nose, they can do that. And it's shut its eyes, it's got two lots of eyelashes. And the brushes have started, and they've come up one side of it and they've gone round. And it's gone, oh. It's leaned on it. And it's come out the other end, and it's a different colour. It's about four foot wide. It's gone all fluffy. And he's took hold of the rope, and it's turned round and it's gone back in."
 SUBJECT = "camel going through an automatic car wash with rotating brushes"
-PARTS = {"nucleus": "Turbine", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Neighbour"}
+PARTS = {"nucleus": "Bigwednesday", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Neighbour"}
 ORIGIN = {
     "maker": "a living camel who has turned round and gone back in",
     "today": "a lad in a hut who has asked if it's a saloon",
