@@ -1388,6 +1388,10 @@ Each of these was wrong in the first picture and right after the change named.
 * A bushy tail is one filled outline; a chain of wide bars reads as a ringed tail.
 * A drinker over its hunter: give the hunter its whole long head and a ridge, two eyes alone are not seen.
 * Splashes and feathers are the same strokes: keep the drops small and further out than the wing.
+* Breath drawn as lines from a muzzle is whiskers: leave it out and make the tongue long.
+* A plume is one filled leaf shape; two rows of barbs are a butterfly.
+* A nose under a tail needs air between the two bodies, or the pair is one long animal.
+* A dome built in straight courses is a beehive: for a shell use an outline and three great scutes.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

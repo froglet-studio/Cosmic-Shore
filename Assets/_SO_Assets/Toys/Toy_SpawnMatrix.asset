@@ -32929,6 +32929,90 @@ MonoBehaviour:
     - shelf: FourWinterPlansFlora
       config: FourWinterPlans Flora Time
       id: 56b7cb21ea06ef18e5214ecd2a211ac7
+  - Name: LeaveMeAlone
+    configs:
+    - shelf: LeaveMeAloneFlora
+      config: LeaveMeAlone Flora Charge
+      id: c71a8d700864b667c95a936ce0e64837
+    - shelf: LeaveMeAloneFlora
+      config: LeaveMeAlone Flora Mass
+      id: 0d1650dee0008f06c3f7916a4a285fea
+    - shelf: LeaveMeAloneFlora
+      config: LeaveMeAlone Flora Space
+      id: 67a7dd8de263615c205fbd6b1c9fbcbf
+    - shelf: LeaveMeAloneFlora
+      config: LeaveMeAlone Flora Time
+      id: 1150a03002603e6f1230b32be99ad55d
+  - Name: TooHotToday
+    configs:
+    - shelf: TooHotTodayFlora
+      config: TooHotToday Flora Charge
+      id: 4c96bdf09b5012c7e80f79a5ee783de4
+    - shelf: TooHotTodayFlora
+      config: TooHotToday Flora Mass
+      id: b1a8e90e2dc01872f1e3f3e040c02247
+    - shelf: TooHotTodayFlora
+      config: TooHotToday Flora Space
+      id: 4f76ad3f1510d714238faf6e43946ed1
+    - shelf: TooHotTodayFlora
+      config: TooHotToday Flora Time
+      id: 036eb3c4e0e816f24ee558b94b464a6a
+  - Name: AskYourFather
+    configs:
+    - shelf: AskYourFatherFlora
+      config: AskYourFather Flora Charge
+      id: 4077674cc079942bb61493e86a575ef0
+    - shelf: AskYourFatherFlora
+      config: AskYourFather Flora Mass
+      id: 3fe1ef9fe342fc3cf19495c670bce05c
+    - shelf: AskYourFatherFlora
+      config: AskYourFather Flora Space
+      id: 3cca23baaa966650b4558eee6f7b350a
+    - shelf: AskYourFatherFlora
+      config: AskYourFather Flora Time
+      id: 6bea13156f8d7a11931db1bb9b0be4a7
+  - Name: HelloInFourWays
+    configs:
+    - shelf: HelloInFourWaysFlora
+      config: HelloInFourWays Flora Charge
+      id: b9041ff3c10bba747c6510daafc571db
+    - shelf: HelloInFourWaysFlora
+      config: HelloInFourWays Flora Mass
+      id: baa42e045edfca7720f9bb03a9c1832f
+    - shelf: HelloInFourWaysFlora
+      config: HelloInFourWays Flora Space
+      id: fa814240da5d670ab1339ff8b9954b3d
+    - shelf: HelloInFourWaysFlora
+      config: HelloInFourWays Flora Time
+      id: 49abf26a272868caafde25e77b86ddfb
+  - Name: NoHandsNeeded
+    configs:
+    - shelf: NoHandsNeededFlora
+      config: NoHandsNeeded Flora Charge
+      id: 511dcd4511e081b1ed7c77da2c8d41c7
+    - shelf: NoHandsNeededFlora
+      config: NoHandsNeeded Flora Mass
+      id: 707419c7d5522593be3936027031df51
+    - shelf: NoHandsNeededFlora
+      config: NoHandsNeeded Flora Space
+      id: 2d92e8db0e440d65eb055f0c47d0798a
+    - shelf: NoHandsNeededFlora
+      config: NoHandsNeeded Flora Time
+      id: c8f40a0393cdffe6f265734be76eb367
+  - Name: OverNotThrough
+    configs:
+    - shelf: OverNotThroughFlora
+      config: OverNotThrough Flora Charge
+      id: a03555aca3587e384a9e577d2110abb5
+    - shelf: OverNotThroughFlora
+      config: OverNotThrough Flora Mass
+      id: b464922ffbd084668ca4fe8322691d36
+    - shelf: OverNotThroughFlora
+      config: OverNotThrough Flora Space
+      id: 7940ea119e17c0359c4ffc64fe4028bd
+    - shelf: OverNotThroughFlora
+      config: OverNotThrough Flora Time
+      id: 3031bd83dd9299a391b63838eaa99662
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -37692,6 +37776,18 @@ MonoBehaviour:
     Description: "All four are saying the same thing: mine. Each element is its own plant."
   - Species: FourWinterPlans
     Description: "All four work. Each element is its own plant."
+  - Species: LeaveMeAlone
+    Description: "None of them has to win a fight. Each element is its own plant."
+  - Species: TooHotToday
+    Description: "Shade, water, ears or tongue. Each element is its own plant."
+  - Species: AskYourFather
+    Description: "Mother is out. Each element is its own plant."
+  - Species: HelloInFourWays
+    Description: "Only one of these would do at work. Each element is its own plant."
+  - Species: NoHandsNeeded
+    Description: "Every one of these builders has two feet and one tool. Each element is its own plant."
+  - Species: OverNotThrough
+    Description: "Three of them get wet feet if they stop. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

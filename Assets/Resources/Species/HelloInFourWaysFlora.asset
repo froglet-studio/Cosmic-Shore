@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: HelloInFourWaysFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 49abf26a272868caafde25e77b86ddfb, type: 2}
+  - {fileID: 11400000, guid: b9041ff3c10bba747c6510daafc571db, type: 2}
+  - {fileID: 11400000, guid: baa42e045edfca7720f9bb03a9c1832f, type: 2}
+  - {fileID: 11400000, guid: fa814240da5d670ab1339ff8b9954b3d, type: 2}
