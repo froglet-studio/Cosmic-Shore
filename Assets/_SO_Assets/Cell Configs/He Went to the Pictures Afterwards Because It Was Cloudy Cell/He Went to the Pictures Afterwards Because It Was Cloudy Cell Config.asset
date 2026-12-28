@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went to the Pictures Afterwards Because It Was Cloudy Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went to the Pictures Afterwards Because It Was Cloudy
+  Description: He was off a farm, and he had made a telescope out of a bit of his dad's car and a cream machine, and the hail had got the wheat. So he wrote to them, and he sent his drawings, and they gave him a job. And there was a planet missing. And everybody was sure that it was out there, and nobody had time to look. So he had to look. And you took a photograph of a bit of the sky. And six days later you took another one of the same bit. And you put them in a machine, and you looked down it, and it showed you one and then the other one, tick, tick. And there were four hundred thousand stars on some of them. And they all kept still. Because a star does not move, and a planet does. And he did it all day, and he had a coat on because it was not heated. And he did it for ten months. And it was a Tuesday, and it was after his dinner. And there was a little dot. And it jumped. And it jumped back. And he said, that's it. And he went down the corridor, and he put his tie straight, and he knocked. And they all came and they looked, and nobody spoke. And that night he could not look for it because it was cloudy, so he went to the pictures. And a girl of eleven thought of what to call it, at breakfast. And they have said since that it is not one. And he is on his way there, some of him, in a tin.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ebf0f2d461281e219502b3c9d05befdf, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ed63d5c9ed1da0d654e081fc94064b89, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 09f7989478150d661497904a9e3ace67, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 24650200
+    RestlessExitVolume: 24647000
+    FrenzyEnterVolume: 24696600
+    FrenzyExitVolume: 24687000
