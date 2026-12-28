@@ -1169,6 +1169,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **A curled-up animal is a thick C, a head and a tail, each with a dark line round it.** A filled disc was nothing.
 * **Small things on a big one: leave the big one hollow and set them in ONE layer** against the sky. Over a filled body they were scribble.
 * **A trick told in two pictures** (the wing dragged, the wing whole) names the bird, though the bird alone would not be named.
+* **Three things in a line need two gaps.** Octopus, ink and shark touching read as a fight; a hand of dark sky on each side of the cloud told the story.
+* **Show the thing twice at two sizes**: a hailstone small on its way through the cloud and large cut in half names both.
+* **Cut the hiding place open and put the seeker on top** (a wasp, its drill, the wood, the grub): both judges sure 5, down to the kind of wasp.
+* **A snake from above needs a wedge of a head, a forked tongue and a tail that ends in something.** With a round head it was a kidney tubule.
+* **Few ripples, broken.** Nine full rows were water or skin.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

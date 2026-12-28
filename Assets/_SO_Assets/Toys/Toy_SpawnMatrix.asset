@@ -27455,6 +27455,76 @@ MonoBehaviour:
     - shelf: SlowlyThenAtOnceFlora
       config: SlowlyThenAtOnce Flora Time
       id: 5d579ca8acbd6d7b0696504d9e5b5096
+  - Name: StraightThroughTheWood
+    configs:
+    - shelf: StraightThroughTheWoodFlora
+      config: StraightThroughTheWood Flora Charge
+      id: 2e7f8002b1ff76865e35095f1a3a8899
+    - shelf: StraightThroughTheWoodFlora
+      config: StraightThroughTheWood Flora Mass
+      id: 09aafd08f3c8deb522cfeb0e405de0e6
+    - shelf: StraightThroughTheWoodFlora
+      config: StraightThroughTheWood Flora Space
+      id: a0bfcabf2c860c334e422fa55035d940
+    - shelf: StraightThroughTheWoodFlora
+      config: StraightThroughTheWood Flora Time
+      id: d2eb913e50e7ce527962ff27606bffb9
+  - Name: NothingTouchesButTwice
+    configs:
+    - shelf: NothingTouchesButTwiceFlora
+      config: NothingTouchesButTwice Flora Charge
+      id: dd202853aa82b6f636b0d1fff52f468f
+    - shelf: NothingTouchesButTwiceFlora
+      config: NothingTouchesButTwice Flora Mass
+      id: 862dfbe211e8192efb52dd7d3c30aebc
+    - shelf: NothingTouchesButTwiceFlora
+      config: NothingTouchesButTwice Flora Space
+      id: 77209d32f10c316908aa87389e222663
+    - shelf: NothingTouchesButTwiceFlora
+      config: NothingTouchesButTwice Flora Time
+      id: 6e337f85e3e3d3ce39604598f34f9181
+  - Name: AStepBackEveryYear
+    configs:
+    - shelf: AStepBackEveryYearFlora
+      config: AStepBackEveryYear Flora Charge
+      id: 44af8b3ab668dd207be9c3a61f419477
+    - shelf: AStepBackEveryYearFlora
+      config: AStepBackEveryYear Flora Mass
+      id: b58ddcd7191c2bc080e01795f3834866
+    - shelf: AStepBackEveryYearFlora
+      config: AStepBackEveryYear Flora Space
+      id: 86914502fc3421abf2cac605e1a8bdbc
+    - shelf: AStepBackEveryYearFlora
+      config: AStepBackEveryYear Flora Time
+      id: ee744987940bb28338d6dc8f185a6359
+  - Name: NobodyHereButInk
+    configs:
+    - shelf: NobodyHereButInkFlora
+      config: NobodyHereButInk Flora Charge
+      id: 83298d756176a8a92a5242731bfcfd75
+    - shelf: NobodyHereButInkFlora
+      config: NobodyHereButInk Flora Mass
+      id: 65cb7311be862c476885dae74f54844e
+    - shelf: NobodyHereButInkFlora
+      config: NobodyHereButInk Flora Space
+      id: 14d68bdbcb7bd5c15b880650cb1f1488
+    - shelf: NobodyHereButInkFlora
+      config: NobodyHereButInk Flora Time
+      id: 4ea7eb9068b937079a5ee257132351af
+  - Name: RoundAndRoundInside
+    configs:
+    - shelf: RoundAndRoundInsideFlora
+      config: RoundAndRoundInside Flora Charge
+      id: a18644af5e92ea3af76f09012a1c125c
+    - shelf: RoundAndRoundInsideFlora
+      config: RoundAndRoundInside Flora Mass
+      id: 85b5d1ac0d09d3a9707c0b4b03c213d0
+    - shelf: RoundAndRoundInsideFlora
+      config: RoundAndRoundInside Flora Space
+      id: 9e13e18d358bf6ee16559ad934134c36
+    - shelf: RoundAndRoundInsideFlora
+      config: RoundAndRoundInside Flora Time
+      id: cf9a64f40246a42ff9450a4e2089c811
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -31436,6 +31506,16 @@ MonoBehaviour:
     Description: "Do not wake before the hazels do. Each element is its own plant."
   - Species: SlowlyThenAtOnce
     Description: "All winter to gather, a minute to go. Each element is its own plant."
+  - Species: StraightThroughTheWood
+    Description: "It heard somebody chewing. Each element is its own plant."
+  - Species: NothingTouchesButTwice
+    Description: "The sand is hot, so it writes and moves on. Each element is its own plant."
+  - Species: AStepBackEveryYear
+    Description: "In a great hurry, going nowhere fast. Each element is its own plant."
+  - Species: NobodyHereButInk
+    Description: "It left you something to look at. Each element is its own plant."
+  - Species: RoundAndRoundInside
+    Description: "It went round again for one more coat. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
