@@ -249,6 +249,7 @@ Legendary, 300 s matches (or to the target), one match a rung, strikes a seat a 
 | aiOvershoot 120 | 1 | 0.48 | 0.55 | 0.10 | 0.65 | 0.45 | 0.495 | 0.30 | 1 of 4 | dropped: below shipped on this seed |
 | aiPassRange 70 | 1 | 0.45 | 0.35 | 0.60 | 0.40 | 0.45 | 0.624 | 0.26 | 1 of 4 | dropped: below shipped on this seed |
 | aiPassRange 200 | 1 | 0.53 | 0.60 | 0.55 | 0.50 | 0.54 | 0.794 | 0.36 | 1 of 4 | dropped: below shipped on this seed |
+| aiRetargetSeconds 0.2 | 1 | 0.31 | 0.20 | 0.20 | 0.30 | 0.25 | 0.353 | 0.14 | 1 of 4 | dropped: below shipped on this seed |
 <!-- jackstraw-campaign:end -->
 
 **To continue** (with the three `DOTNET_` variables above on a 16 GB machine, one worker; or more workers on a bigger one):
