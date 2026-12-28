@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 I Saw You Move, They All Look the Same on the Bed, You Were On About the Sea, It Will Grow Into It, It Fell Out in the Gale, It Does Not Know What Came Over It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "I Saw You Move, They All Look the Same on the Bed, You Were On About the Sea, It Will Grow Into It, It Fell Out in the Gale, It Does Not Know What Came Over It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **I Saw You Move**: Round the ring of stars, and keep very still past the one on its face
+2. **They All Look the Same on the Bed**: Up the coat to the collar, then round the back to the hall
+3. **You Were On About the Sea**: Down the river, into the reeds, and round and round
+4. **It Will Grow Into It**: Up under the hem and round the little one inside
+5. **It Fell Out in the Gale**: In through the gap where the tooth was, and round the pillow
+6. **It Does Not Know What Came Over It**: Round the room past the pictures, then down by the dustpan
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Was Outside When I Went to Bed, Not That Stair, If That Is the Sea I Am Not In, Get Down Off That, The Other Left, No Shoes (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Was Outside When I Went to Bed, Not That Stair, If That Is the Sea I Am Not In, Get Down Off That, The Other Left, No Shoes". Never run in Unity. Toy Box, Cell Selector.

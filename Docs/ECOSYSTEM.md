@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**I Saw You Move, They All Look the Same on the Bed, You Were On About the Sea, It Will Grow Into It, It Fell Out in the Gale, It Does Not Know What Came Over It** (2026-12-25), six cells:
+
+- **I Saw You Move**: They all stop when you look. That's why. And there's one was on one leg. It's gone right across, it's knocked two over, and nobody's saying anything.
+- **They All Look the Same on the Bed**: They were all on the bed. It's got snow in the pockets. It's gone all the way up the hill in it, and there's lambs, and December's stood in the hall in a little cardigan with daisies on.
+- **You Were On About the Sea**: It was going along lovely. It got to the flat bit and it's stopped. It's spread out. It's gone round and round, there's reeds, and somebody says you were on about the sea.
+- **It Will Grow Into It**: It was its brother's. It's come right down over its hands. It's raining in the next field, that's how big it is, and they've turned the cuffs up.
+- **It Fell Out in the Gale**: It's all rocks, right round, like teeth. There's one gone. It whistles when the wind's in the west, and they've put the rock under a pillow, and that's the headland.
+- **It Does Not Know What Came Over It**: It's ever so sorry. It's going round with a dustpan. It's got everybody's pictures straight, and then it hiccups.
+
 **It Was Outside When I Went to Bed, Not That Stair, If That Is the Sea I Am Not In, Get Down Off That, The Other Left, No Shoes** (2026-12-25), six cells:
 
 - **It Was Outside When I Went to Bed**: It all goes there. There's a man come about a shed. There's nine hundred hats, and half a caravan, and a cow that nobody's asked for, and she's got a ticket on.
