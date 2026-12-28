@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 You Have Not Changed, Tell Him to Pass the Salt, It Has Lost Its Elastic, It Can't Quite Reach, Anywhere Warm, You Have to Screw It Right Down (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Have Not Changed, Tell Him to Pass the Salt, It Has Lost Its Elastic, It Can't Quite Reach, Anywhere Warm, You Have to Screw It Right Down". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Have Not Changed**: Between the two of them, and then right down into the one that is not there any more
+2. **Tell Him to Pass the Salt**: Down the river to the duck, pick a side, and go in at that mouth
+3. **It Has Lost Its Elastic**: Down one side of Sunday, through the roast, and see if you can get up the other
+4. **It Can't Quite Reach**: Between the chair legs, up past the moon and along the top shelf
+5. **Anywhere Warm**: In under its thumb, over the sign, and out among the ships that did not stop
+6. **You Have to Screw It Right Down**: Flat across the lake under the boats, over the rim and through the people rolling the lid
+7. Frame rate in each with the plants grown.
+
 ## 🔴 We Said the Post Office, Somebody Has Got to Point at Something, It Has Left Its Key, It Is Across Two Bays, Half Past Four Until Six, You Can See All the Stitching (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "We Said the Post Office, Somebody Has Got to Point at Something, It Has Left Its Key, It Is Across Two Bays, Half Past Four Until Six, You Can See All the Stitching". Never run in Unity. Toy Box, Cell Selector.

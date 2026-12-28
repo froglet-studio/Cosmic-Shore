@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**You Have Not Changed, Tell Him to Pass the Salt, It Has Lost Its Elastic, It Can't Quite Reach, Anywhere Warm, You Have to Screw It Right Down** (2026-12-25), six cells:
+
+- **You Have Not Changed**: They have not seen each other for sixty million years. That is the mountain. And that is the hole that it came out of. They have met at a station. They have both brought flowers. It says you have not changed, and the hole says you have got so tall. They have tried it, just to see. It does not fit any more. It has got a cafe on. And they are both looking at the floor.
+- **Tell Him to Pass the Salt**: It is a river, and it has got two mouths. And they are not speaking. It was about a ferry. That one goes to the sea on that side, and that one goes to the sea on that side, and there is a very quiet bit with ducks. It says tell him, and the duck goes over. And it has started to rain up at the top, and they have both got their mouths full.
+- **It Has Lost Its Elastic**: It has gone in the middle. Sunday. It has been round and round, every week, it has lost its elastic. It goes right down. There is everybody in the bottom of it, about ten past three. They cannot get up the other side. There is a roast, there is somebody asleep with a hat on. You can see Monday, up there, on the edge. And it is looking at its watch.
+- **It Can't Quite Reach**: The moon, standing on a kitchen chair on tiptoe, feeling about for something on the top shelf of the sky, and everybody holding the chair.
+- **Anywhere Warm**: An island with its thumb out. It's got a cardboard sign and a palm tree in a bag, and ships keep slowing down and then thinking better of it.
+- **You Have to Screw It Right Down**: Somebody left the lid off the lake and it's gone flat. There used to be ripples. There's a very big lid and everybody is rolling it back.
+
 **We Said the Post Office, Somebody Has Got to Point at Something, It Has Left Its Key, It Is Across Two Bays, Half Past Four Until Six, You Can See All the Stitching** (2026-12-25), six cells:
 
 - **We Said the Post Office**: They started one from each side. They were going to meet in the middle. It was all worked out. And they have missed. That one is up there, and that one is down there, and there is a man on each. They are both looking at the plan. It has been held up the wrong way. And they have shaken hands anyway, he had to lie down, and somebody has gone to get a ladder.
