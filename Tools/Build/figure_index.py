@@ -54,8 +54,13 @@ them their side left right top below above who how why his her itself all every 
 round great like has or are""".split())
 
 
+OPENING = 7      # a docstring says what the thing IS in its first few words and spends the rest on its parts
+
+
 def words(text: str) -> collections.Counter:
-    return collections.Counter(re.sub(r"(ing|es|s|ed)$", "", w) for w in re.findall(r"[a-z]+", text.lower()) if w not in LAYOUT)
+    """How often each telling word is said; one said in the opening counts three times."""
+    said = [re.sub(r"(ing|es|s|ed)$", "", w) for w in re.findall(r"[a-z]+", text.lower()) if w not in LAYOUT]
+    return collections.Counter(said + 2 * said[:OPENING])
 
 
 def alike(rows: list[tuple], sentence: str = "") -> list[tuple[float, str, str]]:
@@ -73,6 +78,11 @@ def alike(rows: list[tuple], sentence: str = "") -> list[tuple[float, str, str]]
         vectors.append({w: x / length for w, x in v.items()})
     firsts = [len(counts) - 1] if sentence else range(len(counts))
     pairs = [(sum(x * vectors[j].get(w, 0.0) for w, x in vectors[i].items()), lines[i], lines[j]) for i in firsts for j in range(i)]
+    if sentence:                                                         # a short sentence against a long text: how much of it is there?
+        asked = vectors[-1]
+        whole = sum(asked.values()) or 1.0
+        pairs = [(0.5 * score + 0.5 * sum(x for w, x in asked.items() if w in counts[j]) / whole, one, other)
+                 for j, (score, one, other) in enumerate(pairs)]
     return sorted(pairs, reverse=True)
 
 
