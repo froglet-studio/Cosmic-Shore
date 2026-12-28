@@ -32593,6 +32593,90 @@ MonoBehaviour:
     - shelf: BornSwimmingFlora
       config: BornSwimming Flora Time
       id: 3ee3c377fd5a1178d854159beaf1a6e2
+  - Name: StandsOnItsHead
+    configs:
+    - shelf: StandsOnItsHeadFlora
+      config: StandsOnItsHead Flora Charge
+      id: e1bd62fecbd5a9f8e8e694376fa06fb8
+    - shelf: StandsOnItsHeadFlora
+      config: StandsOnItsHead Flora Mass
+      id: 8b578ac70053b3b08db213e245f6f5b8
+    - shelf: StandsOnItsHeadFlora
+      config: StandsOnItsHead Flora Space
+      id: 10cc9f515c3676c1782e3cdc3a2e3e8d
+    - shelf: StandsOnItsHeadFlora
+      config: StandsOnItsHead Flora Time
+      id: f3974dbfc77a75d6fcf5680b5776a65b
+  - Name: TwoRoomsToFour
+    configs:
+    - shelf: TwoRoomsToFourFlora
+      config: TwoRoomsToFour Flora Charge
+      id: af2a4dfff001fb435919c3542d290cb2
+    - shelf: TwoRoomsToFourFlora
+      config: TwoRoomsToFour Flora Mass
+      id: 6f10e621b61239ce3f6b26a57db91305
+    - shelf: TwoRoomsToFourFlora
+      config: TwoRoomsToFour Flora Space
+      id: 8d49d327e866f2fff99648b6096ecf1d
+    - shelf: TwoRoomsToFourFlora
+      config: TwoRoomsToFour Flora Time
+      id: 493c218d299715b7ee527ee501709801
+  - Name: OneADay
+    configs:
+    - shelf: OneADayFlora
+      config: OneADay Flora Charge
+      id: d695050889e269c49b23c2dce776c37e
+    - shelf: OneADayFlora
+      config: OneADay Flora Mass
+      id: 4fd93bf0474a2d8359103899cc04265e
+    - shelf: OneADayFlora
+      config: OneADay Flora Space
+      id: 4b537507e3254c397f61ae2aacb424ad
+    - shelf: OneADayFlora
+      config: OneADay Flora Time
+      id: b5d307f105a9bf5825abfbdf1540d075
+  - Name: BarkToCore
+    configs:
+    - shelf: BarkToCoreFlora
+      config: BarkToCore Flora Charge
+      id: 032751b84cd288895d0dee7d74a71bb6
+    - shelf: BarkToCoreFlora
+      config: BarkToCore Flora Mass
+      id: 3858317ffd2e8e80da94f6f6d7b56041
+    - shelf: BarkToCoreFlora
+      config: BarkToCore Flora Space
+      id: 1fa2a5401971e1eb95e8d4e4ab68a53a
+    - shelf: BarkToCoreFlora
+      config: BarkToCore Flora Time
+      id: 29149e6027de98310df3f44fc84fb19d
+  - Name: OneLungIsEnough
+    configs:
+    - shelf: OneLungIsEnoughFlora
+      config: OneLungIsEnough Flora Charge
+      id: a5088b64b1a5d45214b877884be7b240
+    - shelf: OneLungIsEnoughFlora
+      config: OneLungIsEnough Flora Mass
+      id: 5c9010b7663842504f341f4510c40144
+    - shelf: OneLungIsEnoughFlora
+      config: OneLungIsEnough Flora Space
+      id: 5fc26e1cf5d62fa933b9b7d3dec3fc53
+    - shelf: OneLungIsEnoughFlora
+      config: OneLungIsEnough Flora Time
+      id: 8e28e0fa7dd117fd50fbe316cdba2241
+  - Name: TeethInALantern
+    configs:
+    - shelf: TeethInALanternFlora
+      config: TeethInALantern Flora Charge
+      id: e3c7f8996fd72bc7c0caf0b40163f3a6
+    - shelf: TeethInALanternFlora
+      config: TeethInALantern Flora Mass
+      id: 067cb959f4dbc6c5cd1f34c11815c47e
+    - shelf: TeethInALanternFlora
+      config: TeethInALantern Flora Space
+      id: b176531e162921b303968be299728923
+    - shelf: TeethInALanternFlora
+      config: TeethInALantern Flora Time
+      id: 599330810ea0d5e843dda79315a7dc0d
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -37308,6 +37392,18 @@ MonoBehaviour:
     Description: "The tallest one has the fewest bones in it. Each element is its own plant."
   - Species: BornSwimming
     Description: "Not every fish lays eggs. Each element is its own plant."
+  - Species: StandsOnItsHead
+    Description: "It glued its own head to the floor and eats with its feet. Each element is its own plant."
+  - Species: TwoRoomsToFour
+    Description: "Each new wall buys a warmer animal. Each element is its own plant."
+  - Species: OneADay
+    Description: "Tomorrow's is already in the queue. Each element is its own plant."
+  - Species: BarkToCore
+    Description: "Every line is one summer. Each element is its own plant."
+  - Species: OneLungIsEnough
+    Description: "It eats first and makes room afterwards. Each element is its own plant."
+  - Species: TeethInALantern
+    Description: "It holds a lantern and has never seen a light. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

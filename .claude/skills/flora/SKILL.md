@@ -1379,6 +1379,8 @@ Each of these was wrong in the first picture and right after the change named.
 * An outlined bird needs its feathers: a fan for a tail and a row hung from the front edge of the wing, or it reads as an insect.
 * Two round things over a row of bars read as a grinning face: move one of them to the edge or leave it open.
 * A bend near the tip of a feeler reads as an ant's elbow: a thread is one smooth curve.
+* Two round rooms over a wide one is a goggle-eyed face: put the animal it belongs to above it and give it space.
+* A cut trunk needs its wedge to meet at a solid core and one branch stub, or it is an arena or a cable.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

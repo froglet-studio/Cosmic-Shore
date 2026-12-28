@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: OneLungIsEnoughFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 5c9010b7663842504f341f4510c40144, type: 2}
+  - {fileID: 11400000, guid: 5fc26e1cf5d62fa933b9b7d3dec3fc53, type: 2}
+  - {fileID: 11400000, guid: 8e28e0fa7dd117fd50fbe316cdba2241, type: 2}
+  - {fileID: 11400000, guid: a5088b64b1a5d45214b877884be7b240, type: 2}

@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 TeethInALantern, StandsOnItsHead, OneLungIsEnough, TwoRoomsToFour, OneADay, BarkToCore (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TeethInALantern**: does the lantern read as jaws?
+2. **StandsOnItsHead**: a barnacle, or a geyser?
+3. **OneLungIsEnough**: is the mouse in its stomach plain?
+4. **TwoRoomsToFour**: hearts, or four masks?
+5. **OneADay**: can you follow the yolk to the egg?
+6. **BarkToCore**: a tree trunk, or a cable?
+
 ## 🔴 NosesOnStalks, SevenBonesOrTwentyFive, BornSwimming, HouseWithASnorkel, ChewsItTwice, CarriesItsBallast (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
