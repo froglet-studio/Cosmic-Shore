@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were a Present and They Have Not Stopped Since Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were a Present and They Have Not Stopped Since
+  Description: They had been in a drawer. There was a man had carved them for a duke, and the duke had put them in for the King. And you had got to hold them shut, that is the thing with it, there is a spring. And if you stop thinking about it then they go. And the King had asked him how he did. And they had gone right across the carpet. And they had been in a drawer for two hundred years. And there was a hippo and it was his birthday, he had only got the four and they pointed all ways. And his wife had seen them in a window. And he had put them in. And she had said, say something. And he was a quiet sort of a man. And they had said, the thing about that duke. And his hands had gone to his mouth. And they had said, he had a wig with a mouse in it. And they had said about the King. And they had said about the cook, and what was in the pie, and who had been behind the curtain. And it was gone two in the morning. And she had not laughed like that since she was a girl. And he had looked at her over the top of them. And he had not known about any of it. And he had waited until they stopped for a breath. And he had got one in. He had said, you look nice. And they did not know what to say. Fly in between the rows, past the springs, over the tongue, round the core, and do not cough.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7aad5065b6dda4f73ef3816afb5074a5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9154ac2317b713886459fe316f45d26d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9f7cba431a747dde18b7629b07fb8ce4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 22758200
+    RestlessExitVolume: 22755000
+    FrenzyEnterVolume: 22805600
+    FrenzyExitVolume: 22796000

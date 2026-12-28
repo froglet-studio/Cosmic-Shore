@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Sold It From Under Him at the Sea and He Walked Home Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: b3cc0d563ee9892aee9ccf9d5eacbf9f, type: 2}
+  - {fileID: 11400000, guid: 1c3eca942d9be52d0e85ca2e9100b1f1, type: 2}
+  - {fileID: 11400000, guid: 8ef502a392ea441a0d4acd1e2a87e610, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: dc0a40aa3e7e6e7bedea994e0e127268, type: 2}
+  - {fileID: 11400000, guid: ca3b4637fdd8f151fafb8f0ee984e616, type: 2}
+  - {fileID: 11400000, guid: 97cd79693df0c7895e194907c4a316c4, type: 2}
+  - {fileID: 11400000, guid: b454a36cb43f6bc9860f483de00ba94d, type: 2}
+  - {fileID: 11400000, guid: da61470cd7dab99bfa0d7948905c77e4, type: 2}
+  - {fileID: 11400000, guid: 64e75a3c5220d0fa16e086ebbe480268, type: 2}

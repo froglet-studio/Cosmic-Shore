@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Held Up a Rose and a Boy and It Will Hold Up You Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Held Up a Rose and a Boy and It Will Hold Up You
+  Description: There was a girl called Ines and there was a window and there was a trellis under it. And there was a boy used to come up that of a Friday. And he had got the rose in him all up the arms. And her father had been down in the kitchen, he was doing the crossword. And there was a creak. And he had put his pen down. And he had gone out there in his slippers, and it was dark, and there was a foot. And he had looked at it. And it was a good shoe. And there was somebody up there going, Ines. And her father had thought about what you say. He had thought of three things. And he had put his hand on the wood to steady himself, and it was still loose there, it was the fourth one up on the left. It had always been loose. And he had come up here in 1961 with a bag of plums. And he had stood there a bit. And he had looked up. And there was a light went on, it was not her window. It was the one along. And there was his wife with her hair down. And she had said, are you coming up, or are you going to stand there. And it held the both of them. There was a boy on the way down and he had moved over. Fly in between the slats, past the roses, mind the fourth one up on the left, round the core, and bring some plums.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d56f3438a2ff62f292619fd639157f33, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 46bb827f74373c93389dcf03658272a4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 11500
+    FrenzyExit: 10900
+    RestlessEnterVolume: 23524200
+    RestlessExitVolume: 23521000
+    FrenzyEnterVolume: 23571600
+    FrenzyExitVolume: 23562000

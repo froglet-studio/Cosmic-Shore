@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was a Farmer Before You Were and She Has Got a Pocket Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was a Farmer Before You Were and She Has Got a Pocket
+  Description: She had got it from her mother. It is a pocket, it is about where your collar bone is, and there is a bit of the farm in that. And you do not open it. And she had flown for a mile and a half with it, and she had never flown before, and she had come down on a dead oak. And she had started. And it was dark and it was sawdust, she did it all with her face. And she went in about as far as your thumb, and it opened out. And she had sat there and got her breath. And she had opened the pocket. And it was not much, it was a bit of a grey thing, it looked like the inside of a coat. And she had thought, it has died. And she had put it on the wall. And she had talked to it, she had not got anybody else. And she had gone to sleep up against it. And there was a smell in the morning. It was like a cellar and it was like bread. And it had gone all the way down the one side, it was white, it was as thick as a towel. And they have been at it for sixty million years. There are a lot of them in there now, there is one for the weeding. And there is a girl by the door with her hat on. And her mother is doing the pocket up. Fly in at the hole, along the main road, past the cots, round the core, and wipe your feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 94105d937d422672968fe9651cf0c49c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3a260b6a334f39ebc3f7f53e8e812983, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a1cf838190009e620fdd08dcb945e2d9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 16158200
+    RestlessExitVolume: 16155000
+    FrenzyEnterVolume: 16207600
+    FrenzyExitVolume: 16198000

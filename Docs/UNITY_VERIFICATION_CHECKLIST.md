@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Have Been About to Fall Over for Four Hundred Years to It Tries to Shut It Every Summer and It Gets a Bit Nearer (2026-12-27, `claude/forest-cells-220`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{krummholzwood,peglegwood,sayahwood,trelliswood,stickinthemudwood,coathangerwood,woodenteethwood,workbenchwood,timberraftwood,ambrosiabeetlewood,barbetwood,cankerwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Have Been About to Fall Over for Four Hundred Years: in with the wind behind you, under the one that curls, along the ground, round the core, and keep down.
+- [ ] He Had Eleven Legs and He Could Stand on Any Two of Them: in over the rim, under the strap, down the turning, round the core, and go knock.
+- [ ] He Has Got the Coat and He Has Not Eaten One of Them Yet: in over the teeth, along the stick, past the loose one, round the core, and say ah.
+- [ ] It Has Held Up a Rose and a Boy and It Will Hold Up You: in between the slats, past the roses, mind the fourth one up on the left, round the core, and bring some plums.
+- [ ] They Had All Gone In and She Was Still Very Good at It: in under an arm, through the legs, over the mud, round the core, and let somebody go.
+- [ ] It Has Never Been Anywhere and It Has Always Worn the Coat: in at the front, past the buttons, up to the hook, round the core, and mind the moth.
+- [ ] They Were a Present and They Have Not Stopped Since: in between the rows, past the springs, over the tongue, round the core, and do not cough.
+- [ ] Every Tool Has Got Its Own Shape and There Is One Missing: in between the jaws, along the bench, past the empty one, round the core, and put it back when you have done.
+- [ ] They Sold It From Under Him at the Sea and He Walked Home: in under the washing, over the logs, past the onions, round the core, and keep it straight.
+- [ ] She Was a Farmer Before You Were and She Has Got a Pocket: in at the hole, along the main road, past the cots, round the core, and wipe your feet.
+- [ ] He Does the First Half of It and She Does the Other Half: in under the beak, over the yellow, along the wing, round the core, and come in on the edge of it.
+- [ ] It Tries to Shut It Every Summer and It Gets a Bit Nearer: in over the lips, down the steps, one and then the next, round the core, and get in out of the wind.
+
 ## 🔴 Twelve forests, They Rubbed Each Other Up the Wrong Way for Forty Years to She Has Been Blowing It Since Tuesday and Do Not Point (2026-12-27, `claude/forest-cells-219`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{huggingtreeswood,spiralgrainwood,eatensignwood,dewwebwood,stagheadwood,treeringwood,bambooflutewood,tungnutwood,sweetgalewood,jicamawood,bearberrywood,jelutongwood}.py`.

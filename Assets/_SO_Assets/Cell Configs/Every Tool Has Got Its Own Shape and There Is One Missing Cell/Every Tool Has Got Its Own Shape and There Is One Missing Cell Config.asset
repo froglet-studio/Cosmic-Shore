@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Every Tool Has Got Its Own Shape and There Is One Missing Cell Config
+  m_EditorClassIdentifier:
+  CellName: Every Tool Has Got Its Own Shape and There Is One Missing
+  Description: He had drawn round them. He had done it in pencil and then he had gone over it, there was the saw and there was the square and there was the little hammer. And you could tell what was out. And there was one shape up there that did not have anything in it. It was right in the middle. And they used to say, what goes there. And he would say, it is out. And there were two boys and they used to talk about it in bed. It was a bit like a spoon, and it was a bit like a hand. And he was in there every night until ten. He had got a thing in the vice, he used to put a cloth on it when the door went. And there were shavings came out from under. And there was a night in the February when the light was on and it was very quiet. And they had gone down in their bare feet. And he was asleep on the stool with his glasses up. And the cloth was off. And it was the older one had picked it up. And it went right round his hand, it was as if it had been waiting for it. It was warm. And it went up on the board, and it was the shape. And there were two of them, there was one behind it, it was a bit smaller. It had got a nine on it. Fly in between the jaws, along the bench, past the empty one, round the core, and put it back when you have done.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 291efc2bc775b5ba31ae2c7f9caac63b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f422b90b67e141ff7c70c5171862587b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 34211200
+    RestlessExitVolume: 34208000
+    FrenzyEnterVolume: 34258600
+    FrenzyExitVolume: 34249000

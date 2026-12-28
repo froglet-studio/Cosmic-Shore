@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Tries to Shut It Every Summer and It Gets a Bit Nearer Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Tries to Shut It Every Summer and It Gets a Bit Nearer
+  Description: It was a twig that had come off in the wind. It was nothing, it was about as big as a button. And something had got in. And in the spring the tree had put a lip round it, it had nearly had it shut, and in the winter that had gone black. And so it did it again. It put another one outside of that. And it had been fifty years. And you could count them, they went in and in, like steps going down to a pond. And the other trees did not like to bring it up. They would look at its leaves, they would say, that is a nice green. And there was a hare used to sit out of the wind in there. It was just the right size. And she had her young ones in it, there were three. And the tree had held ever so still. And it had not minded about the winter, that year. It had thought, if I shut it then where will they go. And it was the spring. And it had started to put the lip out, you can not help it, it is what you do. And it had put it out the other way. It had made it a bit wider. It had made it so that the rain went round. And there have been a lot of hares. And they say to it, does it hurt. And it says, it has got a use. Fly in over the lips, down the steps, one and then the next, round the core, and get in out of the wind.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0f0ac3c5b1c8a9147f79daeaf4a2621b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 87b7a0f547e147dff935dbd69ee6f5e1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 11500
+    FrenzyExit: 10900
+    RestlessEnterVolume: 39799200
+    RestlessExitVolume: 39796000
+    FrenzyEnterVolume: 39848600
+    FrenzyExitVolume: 39839000

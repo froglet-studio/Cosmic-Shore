@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Never Been Anywhere and It Has Always Worn the Coat Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Never Been Anywhere and It Has Always Worn the Coat
+  Description: There is a rail in a dark wardrobe and there is a hanger on that. And there was a good coat, it was camel, it was for funerals and for the theatre. And there would be the light, and there would be a hand, and the coat would go off out. And the hanger used to swing for a bit. And it would be there with its shoulders. And the coat would come back, and it was cold, and there would be a smell on it of oranges, or of rain. And it used to have a ticket in the pocket. And the hanger used to hold it. It had never been further than the door. And it had said to it one night, where is it that you go. And the coat had said, there is a place with a red curtain. And there is this woman, and she thinks that everybody is dead. And I was damp all down the one side, he had cried. And the hanger had not said anything. And then there was the time that the light went on and it was somebody else. And they had been crying. And they had taken all of it, there were the shirts. And they had got to the coat. And they had put their face in it. And they had put it back. And it has not been out since. And the hanger has got its arms right in there. It says, tell me the one with the curtain. Fly in at the front, past the buttons, up to the hook, round the core, and mind the moth.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3b6ff13d4fa657c19420e2f89d31084e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3ce73af4a8246035630c3763d476e0ea, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 12400
+    FrenzyExit: 11800
+    RestlessEnterVolume: 17496200
+    RestlessExitVolume: 17493000
+    FrenzyEnterVolume: 17544600
+    FrenzyExitVolume: 17535000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Been About to Fall Over for Four Hundred Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Been About to Fall Over for Four Hundred Years
+  Description: There is a line on a hill and the trees stop at it. And there was one who had not. And he had put a foot over. And the wind had said, no. And he had got down. And it had gone over the top of him, and he had thought, oh, is that all it is. And he had gone along a bit on his front. And there was another one had come up behind him and she had got down as well. And there were about thirty of them went up like that, it took four hundred years, they went on their elbows. And the ones at the bottom used to talk about it. They were all very straight, they had got nice tops on. They used to say, what do they think they look like. And there was the big one, it was in the January, it came in from the west and it went on for three days. And it was like somebody going along a shelf with an arm. And in the morning it had stopped, and it was quite pink. And there was not one of them standing up down there. And up on the hill there was somebody had put his head up. And there was a bit of snow slid off it. And he had looked. And he had said, keep down, it is only Wednesday. Fly in with the wind behind you, under the one that curls, along the ground, round the core, and keep down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2e83c9be23900fb4a7e68e42ac53114e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7c01faa1fa58252c4c7b6fb6c4c28fc0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 16886200
+    RestlessExitVolume: 16883000
+    FrenzyEnterVolume: 16935600
+    FrenzyExitVolume: 16926000

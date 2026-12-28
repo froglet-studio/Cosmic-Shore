@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Eleven Legs and He Could Stand on Any Two of Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Eleven Legs and He Could Stand on Any Two of Them
+  Description: There was an old captain in a house with a view and he had a leg for every day. There was the ash, that was for best. There was one with a bit of a spring, that was for dancing. There was one with a drawer in it. And there was a parrot, and he had been with him since the accident. He had seen it. He used to do the noise. And the captain had got to be ninety, and he did not go down to the front any more, he had a chair. And the parrot used to walk up and down on the rail with his two good feet. And there was a night, and he had heard him get up. He had been going along the row of them in the dark, he was putting his hand on each. And he had got to the end. And he had said, there is one here that I do not know. It was about as long as a match. It had got a very small strap. And the parrot had looked at the ceiling. And he had said, how long have you had this. And the parrot had said, I did not like you to be the only one. And it was very quiet and you could hear the sea. And there were two of them came down the stairs in the morning. It went knock, and then it went tick. Fly in over the rim, under the strap, down the turning, round the core, and go knock.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6182bcf8fe74bebe29fddfd03ebac3e4, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a12a0b31b6e86f40d7a99fb38895c2c8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 101f267ff1920c8230c39eaf5f75b835, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 44399200
+    RestlessExitVolume: 44396000
+    FrenzyEnterVolume: 44447600
+    FrenzyExitVolume: 44438000
