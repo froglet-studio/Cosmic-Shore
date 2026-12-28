@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Minding Them, It Is Quite Nice Down Here, They Forgot to Get In, There Is a Ship in It, It Is Lovely Up There Apparently, He Only Wanted Some Air (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Minding Them, It Is Quite Nice Down Here, They Forgot to Get In, There Is a Ship in It, It Is Lovely Up There Apparently, He Only Wanted Some Air". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Minding Them**: Round the tin, quietly, with one ear to it.
+2. **It Is Quite Nice Down Here**: In under the sand with them, and do not tell them.
+3. **They Forgot to Get In**: Along the side, over the cake, and back to tell them.
+4. **There Is a Ship in It**: Once round the rim, under the cloud, and mind the spoon.
+5. **It Is Lovely Up There Apparently**: Up past the buttons, into the cloud, and say hello from us.
+6. **He Only Wanted Some Air**: Up with the train, over the top, and tell him where the grass is.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 They Said Do Both, Do Not Give It to Brian, He Was Only on It Five Minutes, Nobody Is to Tell Him, The Dog Has Been Very Good About It, That Is One (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Said Do Both, Do Not Give It to Brian, He Was Only on It Five Minutes, Nobody Is to Tell Him, The Dog Has Been Very Good About It, That Is One". Never run in Unity. Toy Box, Cell Selector.

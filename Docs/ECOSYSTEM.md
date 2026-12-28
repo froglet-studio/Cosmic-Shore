@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Minding Them, It Is Quite Nice Down Here, They Forgot to Get In, There Is a Ship in It, It Is Lovely Up There Apparently, He Only Wanted Some Air** (2026-12-25), six cells:
+
+- **It Is Minding Them**: The cat has got your tongue. It has got his as well. It has got them all, in a tin. It is a very quiet town. They go past on their bicycles and nod. The cat is sat on the lid. And at night, if you go right up close, they are all in there going on about the weather.
+- **It Is Quite Nice Down Here**: They have all got their heads in the sand. You can see the other ends of them, all along the beach, in deck chairs. But if you go under, there they all are, the right way up as far as they are concerned, with a little table. They have got cards out. One says is it still going on up there, and they say do not look.
+- **They Forgot to Get In**: They have pushed the boat out. It took forty of them. It has got lights on, and a cake, and a man with a trumpet painted on the side. And it has gone lovely, look at it go. And they are all stood in the sea up to their waists in their good clothes, and nobody has said it yet.
+- **There Is a Ship in It**: It was only a storm in a teacup. Well, there it is. It has gone black over the handle. There is a ship in there, with its lights on. The spoon has been struck twice. She has got her finger out, and she says is there sugar in this, and it thunders.
+- **It Is Lovely Up There Apparently**: She has got her head in the clouds. You can see her as far as the scarf. They have got to do everything for her down here. They have done her laces. They have put a flag on, for the aeroplanes. Now and then something comes down, a bit of a song, or a sandwich crust, and they all look up.
+- **He Only Wanted Some Air**: They have made a mountain out of a molehill. It has got snow on it. There is a railway, and a cafe that does soup. It took them a fortnight. And he has come up at the top of it with his little hands and his eyes shut, and he has felt about for the grass, and there is no grass.
+
 **They Said Do Both, Do Not Give It to Brian, He Was Only on It Five Minutes, Nobody Is to Tell Him, The Dog Has Been Very Good About It, That Is One** (2026-12-25), six cells:
 
 - **They Said Do Both**: Grin and bear it, they said. So he has got the grin on, and they have brought the bear. It is a very big bear. It is sat on him. It has got a grin as well, it saw his and thought that is nice. They are having their photograph done. He says out of the side of it, how long.
