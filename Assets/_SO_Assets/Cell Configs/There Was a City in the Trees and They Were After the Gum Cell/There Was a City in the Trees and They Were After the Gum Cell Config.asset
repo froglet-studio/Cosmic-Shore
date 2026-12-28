@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a City in the Trees and They Were After the Gum Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a City in the Trees and They Were After the Gum
+  Description: There was a tree and it had a coat on that was as rough as a road. And there was a man came up it with a rope round him and a big knife. And he had cut it in a zigzag from the top to the bottom, like the lacing on a boot. And it ran white. It came down all the corners one after the other, and it went in a bag. And they had boiled it on a fire until it went thick, and it was a lump. And you could chew that. You could chew it all day and there was still just as much. And the men went further and further in to look for the trees. And there was one had climbed up, and there was a hill next to him with a door in it. And it was a city. It had been there for a thousand years with the roots over it, there was a king on the wall with his mouth full. And the man had looked at that. He thought, I have not got time for this. And he went on up. And it all went off to a factory, and they had put mint in it. And there was a boy sat in a lesson about cities. And his cheeks were going. And the teacher had said, what have you got in there. And he had it as big as his head, it was pink. He could see her through it. And he had stuck it under the seat. There was one there already. It was hard. It had been there a thousand years. Fly in at the bubble, down the zigzag, round the core, and do not swallow.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dc534d980dfc08947fe37b2a72297507, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 41ab1d8b8444185da9fd7489c9bcad92, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 45856200
+    RestlessExitVolume: 45853000
+    FrenzyEnterVolume: 45904600
+    FrenzyExitVolume: 45895000

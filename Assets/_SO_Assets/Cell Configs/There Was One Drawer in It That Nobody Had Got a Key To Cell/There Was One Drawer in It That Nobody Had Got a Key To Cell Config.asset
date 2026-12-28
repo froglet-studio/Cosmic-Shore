@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was One Drawer in It That Nobody Had Got a Key To Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was One Drawer in It That Nobody Had Got a Key To
+  Description: There was a desk and it had come up the stairs in the year they put the stairs in. It would not go down them. And it had a lid of slats and it went over with a noise like a horse on a bridge. And there were forty little holes in there. There was one for string and there was one for bits of string. There was one for letters that he was not going to answer. And they had all got a label. And there was a clerk and he had it off his uncle, and he had it off somebody. And there was a drawer. It was right down in the middle at the back, it was no bigger than a sandwich. And it would not open. And his uncle said, do not worry about that. And he had worried about that. He had tried it with a hairpin and he had tried it with a spoon, he had talked to it. And it was forty years. And he was going to retire on the Friday. They had got him a clock. And he had pulled the lid over for the last time, and it went, it went all the way. It had never gone all the way. And there was a click. And he put it up again. And it was open. It was about an inch. And there was a small bit of paper in it. It was his uncle's writing. It said, now you have got something to do on Monday. And there was another key. Fly in under the slats, past the holes, round the core, and try the spoon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 406ad36a67053584a5ea9220348147ce, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d5ecc0908a10176ff5c5758ead5c903d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 26913200
+    RestlessExitVolume: 26910000
+    FrenzyEnterVolume: 26960600
+    FrenzyExitVolume: 26951000

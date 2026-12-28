@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Snake Had Come to See It and They Both Said How Alike Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Snake Had Come to See It and They Both Said How Alike
+  Description: There was a maple and it was green, and it had white lines on it all the way up as if somebody had pulled a comb down it. And it was in the snow, there was nothing else out. And people would come round the corner on that and they would go back round the corner. And it had got a bit proud. It had thought, how does the back look. And it had gone round to see. And it went round again. It took a hundred years, and it was in coils. And there was a snake had been told about it. He had heard that there was one of the family up there who had done well. And he came a long way and it was cold, and he had a scarf on. He had a cake. And he saw it. It went right up out of the ground, it went all the way up and it had leaves on. He had never known a cousin with leaves on. And he had taken his hat off. And he said, I am Leonard. And it did not say anything. He thought, that is breeding. And he had sat down next to it, he went round twice to be polite. And they were very alike. And it got dark, and there was more snow. And there was a bit of a wind, and the leaves went, sss. It was not much. It was the first thing it had said. And he had tears in his eyes. He said, well how is your mother. Fly in under the coils, along the stripes, round the core, and have some cake.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 03d2df92744f8469bbde007bc89335f5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0e2cbd26407dce70c46e067a4bbd8096, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 40734200
+    RestlessExitVolume: 40731000
+    FrenzyEnterVolume: 40781600
+    FrenzyExitVolume: 40772000

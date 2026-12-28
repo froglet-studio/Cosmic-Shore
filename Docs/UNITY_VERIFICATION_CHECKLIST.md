@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, There Was a City in the Trees and They Were After the Gum to A Snake Had Come to See It and They Both Said How Alike (2026-12-27, `claude/forest-cells-186`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{chiclewood,guaranawood,auriculawood,backgammonwood,rolltopwood,ouijawood,cribbagewood,woodwaspwood,noniwood,dollypegwood,tonkawood,snakebarkwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] There Was a City in the Trees and They Were After the Gum: in at the bubble, down the zigzag, round the core, and do not swallow.
+- [ ] It Was a Drink to Keep You Awake and It Never Blinked: in between the bunches, past the lids, round the core, and look it in the eye.
+- [ ] They Did Nothing at All for a Week and He Came Every Night: in under the curtain, along the shelves, round the core, and mind the flour.
+- [ ] They Were Both Going Home and It Was the Same Road: in between the points, over the bar, round the core, and throw a six.
+- [ ] There Was One Drawer in It That Nobody Had Got a Key To: in under the slats, past the holes, round the core, and try the spoon.
+- [ ] They Asked if Anybody Was There and It Said Who Is Asking: in over the letters, past the no, round the core, and do say goodbye.
+- [ ] Fifteen Two and Fifteen Four and the Rest Do Not Score: in at the first hole, up one side, round the core, and it is your box.
+- [ ] It Had Been in the Table for Three Years and It Came Out: in down the drill, along the hole, round the core, and pass the sprouts.
+- [ ] It Was Good for Everything and You Had to Get It Down: in by the ants, between the eyes, round the core, and breathe through your mouth.
+- [ ] It Was a Stool on a Stick and It Had Danced Every Monday: in over the rim, between the legs, round the core, and mind the drawers.
+- [ ] It Was Against the Law and It Had Been in the Custard: in at the pod, along the wrinkles, round the core, and say it is buttons.
+- [ ] A Snake Had Come to See It and They Both Said How Alike: in under the coils, along the stripes, round the core, and have some cake.
+
 ## 🔴 Twelve forests, It Was a Leaf and Then It Had Another Leaf on the End to She Had a Cup of It Every Day to Annoy the Family (2026-12-27, `claude/forest-cells-185`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{makrutwood,cocodemerwood,sisalwood,tormentilwood,costmarywood,harpywood,duckingstoolwood,musicstandwood,paddlewood,willowtunnelwood,sliderulewood,motherwortwood}.py`.
