@@ -122,6 +122,35 @@ stinger reads `SelectedIntensity`, presses an input or stops routing through `Ga
 **Not an offline race model.** Corona has no offline sim of the Manta's flight, so a compute search cannot train its
 AI yet. The `charge-arcade` step of `Docs/AI_SYSTEM/AI_PLAN.md` is where a trained Manta genome would come from.
 
+## AI (step 3), 2026-12-28
+
+Plan step `charge-arcade`. A hand search of the AI numbers in `CoronaSettings.asset` (the ten ladders at their
+Legendary entry and the three shared numbers `aiGateApproach`, `aiSkimLookahead`, `aiBandClearance`; `aiHumanFocus`
+is never searched), flown in the real game headless (Amoebius, `Tools/Compute/evaluators/charge_ai_search.py`).
+Nothing here was flown in Unity. The Manta is one of the nine vessels flagged for redesign
+(`Docs/Reports/AI_TRAINING_BEYOND_TIME_2026-12-27.md`); Yash asked for this search knowing that.
+
+**Found first: the stingers were never armed.** Corona's first match in the judge logged `no SpawnableCorona in the
+scene; the AI stingers are not armed`. The cell lays the shells by calling `Spawn` on its config's environment
+PREFAB (`Cell.SpawnEnvironment`), so no `SpawnableCorona` is ever instantiated and the controller's two scene lookups
+find nothing. This is the game's own code path, not the judge's, so it very likely holds in Unity too (not checked
+there): every AI Manta in Corona has been flying the platform's own steering, and no `ai*` number has ever been read.
+Fixed on this branch: `CoronaController` takes the cell config's `EnvironmentPrefab` as the geometry and the cell's
+transform as the frame (`CoronaStinger.Arm` takes the frame). `StandoffController` looks its arena up the same way
+and was not touched.
+
+- **The match:** four Mantas, 2v2 (Jade against Ruby), every seat the mode's own AI at Legendary, 300 s or the game's
+  own 15-point team target, on I1 to I4, three seeds a candidate (1, 2, 3).
+- **The score:** points a seat a minute, pooled over a rung's seeds. Composite = mean of I1-I4 + half the worst rung.
+  Petals taken a seat a minute are logged beside it.
+- **What it measures:** both teams fly the same numbers, so the score is how much combat the AI produces, not who
+  wins and not whether it is a better opponent for a person.
+- **`shipped` below is the shipped numbers WITH the stingers armed** (the fix above). The game as it ships today flies
+  them unarmed.
+
+<!-- ai-step3-table:start -->
+<!-- ai-step3-table:end -->
+
 ## Known limits, to confirm in the editor
 
 - **The platform autopilot's own obstacle handling** decides whether an AI hull grazes a tile on its way through a

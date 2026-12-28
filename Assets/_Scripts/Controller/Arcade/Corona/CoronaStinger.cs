@@ -61,15 +61,17 @@ namespace CosmicShore.Gameplay
 
         public bool IsArmed => _stingers.Count > 0;
 
-        /// <summary>Arms every AI Manta on the roster round <paramref name="arena"/>.</summary>
-        public void Arm(GameDataSO gameData, CoronaSettingsSO settings, SpawnableCorona arena)
+        /// <summary>Arms every AI Manta on the roster round <paramref name="arena"/> (its geometry), whose shells
+        /// stand in <paramref name="frame"/>: the cell's transform when the arena is the cell config's prefab asset
+        /// (the cell lays the shells from the prefab, with no instance in the scene).</summary>
+        public void Arm(GameDataSO gameData, CoronaSettingsSO settings, SpawnableCorona arena, Transform frame)
         {
             Disarm();
-            if (gameData == null || settings == null || !arena) return;
+            if (gameData == null || settings == null || !arena || !frame) return;
             _gameData = gameData;
             _settings = settings;
             _arena = arena;
-            _frame = arena.transform;
+            _frame = frame;
 
             var players = gameData.Players;
             for (int i = 0; i < players.Count; i++)
