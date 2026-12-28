@@ -187,7 +187,7 @@ SHOTS = {
     "hunter": by(2, 60, -80, 540, 960, 84),
     "scorpion": by(3, 0, -70, 540, 940, 84),
 }
-PARTS = {"nucleus": "Stargazers", "membrane": "Moonfisher", "cytoplasm": ("Stargazing", "layers"), "sky": "Goingover"}
+PARTS = {"nucleus": "Stargazers", "membrane": "Straightenthestar", "cytoplasm": ("Stargazing", "layers"), "sky": "Goingover"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.6},
     {"species": "Blowball", "element": "Space", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.6},

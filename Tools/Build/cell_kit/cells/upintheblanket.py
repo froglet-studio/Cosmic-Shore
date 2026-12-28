@@ -190,7 +190,7 @@ SHOTS = {
     "down": eye([330, 1010, 460], [0, -100, 0], 108),
     "low": eye([-820, -330, -800], [0, -40, 0], 110),
 }
-PARTS = {"nucleus": "Nodding", "membrane": "Whales", "cytoplasm": ("Confetti", "even"), "sky": "Asagreed"}
+PARTS = {"nucleus": "Nodding", "membrane": "Nineintheair", "cytoplasm": ("Confetti", "even"), "sky": "Asagreed"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

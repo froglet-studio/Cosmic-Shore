@@ -199,7 +199,7 @@ SHOTS = {
     "man": eye([500, 640, -980], [800, 470, -200], 84),
     "behind": eye([300, -380, 1060], [-60, 0, 0], 106),
 }
-PARTS = {"nucleus": "Bearfishing", "membrane": "Bulrushes", "cytoplasm": ("Minnow", "streams"), "sky": "Heardaboutyou"}
+PARTS = {"nucleus": "Bearfishing", "membrane": "Bothends", "cytoplasm": ("Minnow", "streams"), "sky": "Heardaboutyou"}
 FLORA = [
     {"species": "WaterHyacinth", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.6},
     {"species": "Horsetail", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

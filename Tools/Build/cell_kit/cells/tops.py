@@ -139,7 +139,7 @@ SHOTS = {
     "fallen": by(5, 120, 420, 180, -20, 86),
     "above": by(4, -170, -220, 520, 40, 88),
 }
-PARTS = {"nucleus": "Seesaw", "membrane": "Houseofcards", "cytoplasm": ("Schoolroom", "streams"), "sky": "Jugglers"}
+PARTS = {"nucleus": "Seesaw", "membrane": "Stillgoinground", "cytoplasm": ("Schoolroom", "streams"), "sky": "Jugglers"}
 FLORA = [
     {"species": "Clover", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "Allium", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.7},

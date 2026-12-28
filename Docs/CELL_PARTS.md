@@ -954,6 +954,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Somebodythere | a keyhole with somebody at it | still | eyes, doors, windows, things that stare |
 | Guestsfordinner | a spider with the table laid | still | webs, traps, nets, flies |
 | Crewoftwelve | a robot and everybody who works in it | still | works, engines, scrap, levers |
+| Stillgoinground | a gramophone with dancers on the record | still | music, dancing, horns, things that turn |
+| Roundandup | an elephant sitting on a ball, and a mouse on top of that | still | circuses, trunks, balls, balance |
+| Notscared | a scarecrow having the crows to tea | still | fields, corn, crows, straw |
+| Headinthesand | an ostrich with its head in the sand, and the room it has come into | still | deserts, burrows, holes, long necks |
+| Nineintheair | a juggler on one wheel with nine things up, one an aunt | still | wheels, circuses, thrown things, hands |
+| Bothends | a strong man with a village on one end and an elephant on the other | still | heavy things, scales, loads, beams |
+| Straightenthestar | a Christmas tree with the star going on | still | firs, winter, candles, stars |
+| Cleanover | the cow going over the moon, and the dish and the spoon on their way | still | the moon, cows, fields, nursery things |
+| Matsatthebottom | a helter-skelter, and the pile at the bottom | still | spirals, towers, coils, the seaside |
+| Throughtheeye | a camel half way through the eye of a needle | still | needles, thread, deserts, narrow places |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

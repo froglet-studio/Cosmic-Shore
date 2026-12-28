@@ -210,7 +210,7 @@ SHOTS = {
     "below": look(at(2.3, 560, -0.38), at(1.7, 760, 0.0), 106, at(2.0, 1, 0)),
     "bath": look(at(3.35, 1010, 0.36), at(3.14, 800, 0.0), 96, at(3.2, 1, 0)),
 }
-PARTS = {"nucleus": "Seesaw", "membrane": "Captainsbeard", "cytoplasm": ("Cleanandjerk", "even"), "sky": "Likeitnoted"}
+PARTS = {"nucleus": "Seesaw", "membrane": "Bothends", "cytoplasm": ("Cleanandjerk", "even"), "sky": "Likeitnoted"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
