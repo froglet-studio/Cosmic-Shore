@@ -318,7 +318,7 @@ SHOTS = {
     "path": look(at(LEAD + 0.62, 0.17, R + 116), at(LEAD, 0.20, R + 120), 104, at(LEAD + 0.3)),
     "far": look(at(LEAD + 1.4, -0.75, 1150), at(LEAD + 0.6, 0.0, 560), 104, at(LEAD + 0.9)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Stitches", "cytoplasm": ("Snowflake", "layers"), "sky": "Pleats"}
+PARTS = {"nucleus": "Bismuth", "membrane": "Itisforyou", "cytoplasm": ("Kitchengarden", "layers"), "sky": "Dockside"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

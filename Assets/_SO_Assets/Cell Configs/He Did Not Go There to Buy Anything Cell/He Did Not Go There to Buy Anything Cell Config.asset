@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Not Go There to Buy Anything Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Not Go There to Buy Anything
+  Description: This one went to market. And this one stayed at home, and that one had roast beef, and this one had not got any. And the last one went wee wee wee all the way home, and that is where you get tickled, it goes right up to your arm. And I always thought that he had a basket. I thought that he went to the market and he got some apples. And my cousin has got a farm and she said, why do you think a pig goes to market. And I did not like it after that. And I do not know why that one is having beef either. And you have to have somebody else to do it. It does not work if you do it to yourself, your head knows that it is coming and it turns it down. And you do not know which toe it is, not really. They did it with grown ups. They had to shut their eyes, and somebody touched one toe with a pencil and they said which. And they got the big one right, and they got the little one right. And in the middle they were hopeless. They said it was the next one along. And some of them were sure that they had got a toe missing! They had to look. So he is not the only one who does not know what is going on. You have had them for your whole life, and there are three of them in the middle and you could not say who had the beef.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3ab50f031ef207e18d5064f1e45dbd09, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 800a255e852a8d86462d538016dea92e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6da1eaa76d7ee98c2709cf8b6d2185e4, type: 3}
+  Sky: {fileID: 2100000, guid: 82041f72f425f81cdd2b4c0b5dab9494, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6f4bc18b1b3b332b32564a6ba5f083ae, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 91aff11567cea045061242916e84267e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 10317200
+    RestlessExitVolume: 10314000
+    FrenzyEnterVolume: 10363600
+    FrenzyExitVolume: 10354000

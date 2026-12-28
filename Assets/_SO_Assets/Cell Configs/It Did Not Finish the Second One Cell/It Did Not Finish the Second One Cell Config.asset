@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Did Not Finish the Second One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Did Not Finish the Second One
+  Description: He'd got two hundred hives and he'd got a bear. Every night. He'd put up a fence, he'd put up a light, he'd put the honey in a hut and it took the side off the hut. So he thought, all right. He put a table out in the garden with a cloth on it, and he put four bowls on it, and he put up a camera. And it came. It came over the wall and it looked at the table. It had a sniff of all of them, all along, and it went back to the one off the high meadows, the one that's two hundred pounds a jar, and it had the lot. It had a bit of the chestnut. It never touched the cherry blossom, it put its nose in and it looked away. So he did it again and he moved them round, and it went straight to the high meadow one. He's never lost a hive since. He puts it on the label. He'd had a man come from the city with a little spoon, and he'd charged him, and he'd got them the wrong way round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c35a355036c63cd4a24072f128c64105, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: f82e815d09b2deb248bc8520d65c377b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8810ede24c549f93147a8eacf864ba74, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ce488a21961695bdb7d574fa843383e4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 71763200
+    RestlessExitVolume: 71760000
+    FrenzyEnterVolume: 71811600
+    FrenzyExitVolume: 71802000

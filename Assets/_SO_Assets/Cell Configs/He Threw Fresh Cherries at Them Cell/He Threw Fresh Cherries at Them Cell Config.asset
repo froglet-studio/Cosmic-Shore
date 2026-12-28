@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Threw Fresh Cherries at Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Threw Fresh Cherries at Them
+  Description: His name was Erazem and he was a robber, but he was a knight as well, so it was all done very politely. The emperor had sent an army to get him. The castle was built into the mouth of a cave, half way up a cliff, and there was only one way in, and the army was sitting on it. So the army sat and waited for him to get hungry. That is how you do it. They waited all winter. They had turnips. Then one morning something soft came over the wall and hit the captain on the hat, and it was a cherry. It was a fresh one. There was not a cherry tree inside the castle, or a tree of any kind, and the captain had to sit down. What nobody had told them was that the cave went on. It went on at the back, in the dark, right through the hill, and came out in a wood on the other side, and Erazem had been going out that way to do the shopping. He threw them half an ox as well. It went on for a year and a day, and he would be up there still, but somebody in the kitchen told the army which was the smallest room, and which was the time of day. The core is the cherry. It is on its way down and it is a very good one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1baec7624dcfd53e785d6f62f8117f30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81da83a8882ec1ed1890bfe936a1fab5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 068197258c79e1d395578f92e2bc730d, type: 3}
+  Sky: {fileID: 2100000, guid: f97be16be7d998e0f7a6922433678ed4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2de4164f16addacd8f2bf55e12936690, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aeb38a1c7df5ddf2a8909ae3dcff78fb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 25300
+    FrenzyExit: 24700
+    RestlessEnterVolume: 146251200
+    RestlessExitVolume: 146248000
+    FrenzyEnterVolume: 146305600
+    FrenzyExitVolume: 146296000

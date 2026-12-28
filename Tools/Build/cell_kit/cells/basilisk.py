@@ -16,7 +16,7 @@ KEY = "basilisk"
 SEED = 1033
 NAME = "Whatever You Do Do Not Stop"
 DESCRIPTION = "A basilisk gets away from things by running over water. It slaps a foot down, pushes against the hole it has made, and is gone before the hole fills in. This only works if nobody stops to think about it. The core is the next step. Fly along behind through the rings it has left, under its feet, and up past its chin."
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Mummycase", "membrane": "Hurdles", "cytoplasm": ("Reedbed", "streams"), "sky": "Rushes"}
 ORIGIN = {
     "maker": "a living basilisk and the skin on still water",
     "today": "a creature either swims, walks or flies",
@@ -152,7 +152,7 @@ SHOTS = {
 FLORA = [
     {"species": "WaterHyacinth", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Papyrus", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "Lotus", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Lotus", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Heliconia", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (

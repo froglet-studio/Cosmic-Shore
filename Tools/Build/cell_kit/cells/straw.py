@@ -277,7 +277,7 @@ SHOTS = {
     "kneel": look(at(0.02, FAR - 0.22, 560), at(0.13, FAR + 0.10, 530), 104, at(0.1, FAR)),
     "far": look(S2 * 1080 - UP * 260 + S1 * 380, S2 * 200, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Grain", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Sheaves", "membrane": "Notscared", "cytoplasm": ("Threshing", "layers"), "sky": "Foothills"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

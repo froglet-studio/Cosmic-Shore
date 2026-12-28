@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got a Feeling About the Summer Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got a Feeling About the Summer
+  Description: There is a man on the television and he has got a map. He has got a satellite. He says that there will be some sun and some cloud and there is a chance of rain. And the tree has got its flowers out. And everybody down the road has a look at the tree, and they go and get the hats out. And he says, well, the computer says. And it does not rain for eleven weeks. And the year after that it did not do a thing, it just stood there with its arms down, and they all bought a boat. And nobody knows how it does it. They sent somebody with a clipboard. They said, what is it that you go on. And it said, it is more of a feeling. It said, in the knees. And the pigeons come for the berries, and they eat until they can not stand up, and then one of them falls off, and it does not wake up. And the man on the television has got a daughter, and she has got a cabbage tree. It is in a pot, it is only this big. And he has a look at it every morning before he goes in. Fly in round the forks, between the tufts, up out of the flowers, right round the light, and take a hat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1690e4bff4b4aea2e2eb8de2f8dbf4dd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c458e91509b2b82af3b4427905fc638d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 12300
+    FrenzyExit: 11700
+    RestlessEnterVolume: 9298200
+    RestlessExitVolume: 9295000
+    FrenzyEnterVolume: 9346600
+    FrenzyExitVolume: 9337000

@@ -490,7 +490,7 @@ SHOTS = {
     "feet": look(W.unit(UP + F * 0.36 + S * 0.10) * (R + 74), W.unit(UP + F * 0.04 - S * 0.05) * (R + 40), 104, UP),
     "far": look(-F * 900 - S * 700 + UP * 460, UP * 160, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Tussock", "cytoplasm": ("Leaf", "even"), "sky": "Currents"}
+PARTS = {"nucleus": "Peel", "membrane": "Tussock", "cytoplasm": ("Leaf", "even"), "sky": "Holdstill"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

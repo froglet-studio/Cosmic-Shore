@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can See Everything and It Can All See You Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can See Everything and It Can All See You
+  Description: It is a boat, only it is a ball, and it is all window. There is no inside to it. You sit in a chair, in a bubble, and then somebody unhooks you and you go down. And first it is blue. And then it is a blue that you have not got a name for. And then he turns the lights off, and it is not dark! It is all going off out there, like fireworks with no bang, and all of it is somebody. Green ones, and one like a train with all of its windows lit. And every single one of them is saying either come here or go away. And it is hard to tell which. And there was a big squid, and they had waited forty years to see it, and they had tried big lights, and engines, and it did not come. And then a lady made a little ring of blue lights that go round and round, like a jellyfish who is being eaten. And it came straight away. It was not hungry for the jellyfish. It wanted who was eating it. And it looked in at them, with an eye as big as a plate, all silver. And nobody said anything at all. They just forgot to.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 90dfc51f7ba34b3a55db6b130cd74d9b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3af32e02b32289829e3fc20d433c57c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3e713316f0c8ff6971e5eab7aa025ec2, type: 3}
+  Sky: {fileID: 2100000, guid: c2e1362e8a1c77ac5b539fd0c6242819, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 98bafd06e2ca307ccefe92a0999db071, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ac3e37d7d3725f95cf4cb2a84b8567b6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 23094200
+    RestlessExitVolume: 23091000
+    FrenzyEnterVolume: 23141600
+    FrenzyExitVolume: 23132000

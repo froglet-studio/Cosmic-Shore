@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Hold On to the Rope Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Hold On to the Rope
+  Description: You want about two hundred people. You start at the bottom of the mountain before it's light and you get a rope that's a mile long, with ribbons tied on, and everybody takes a bit, and you walk. That's all it is. You walk up, and you keep in line, and you shout a bit, and they go up ahead of you, they're like deer with better coats. And you come round in a ring and it gets smaller, and there's somebody's gran on that side and the schoolteacher on this side, and there they are in the middle. They used to shoot them. There were six thousand left. And now they get one haircut every two years, off the back, and somebody says thank you, and everybody lets go of the rope. They run off up the hill. They look a bit thin. It's the softest thing there is, and it was the king's, nobody else could wear it, and there's enough there for about half a sock.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 59d0a6fffa80b3ef40d5a6216544df78, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c8e49f58fb2a87d303cffb4bb4d97027, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ba95682653cf5188b7f3031891fd081c, type: 3}
+  Sky: {fileID: 2100000, guid: eda5ebc4e8f5630c2a27f0bbf03fee47, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f8bf9d674db4457dfc3965b1be7bf94f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 476e1a7438d8d37e5f2b03c4113cf0e6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12800
+    RestlessExit: 12600
+    FrenzyEnter: 24600
+    FrenzyExit: 24000
+    RestlessEnterVolume: 49823200
+    RestlessExitVolume: 49820000
+    FrenzyEnterVolume: 49874600
+    FrenzyExitVolume: 49865000

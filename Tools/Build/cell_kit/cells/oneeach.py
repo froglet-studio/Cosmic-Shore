@@ -304,7 +304,7 @@ SHOTS = {
     "one": look(PITS[88] * 700 + W.unit(np.cross(UP, PITS[88])) * 80, PITS[88] * 480, 104, UP),
     "far": look(-S1 * 780 + UP * 480 - S2 * 700, UP * 100, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Scales", "cytoplasm": ("Ash", "layers"), "sky": "Smoke"}
+PARTS = {"nucleus": "Peaks", "membrane": "Grapes", "cytoplasm": ("Bullseye", "layers"), "sky": "Notyetthought"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

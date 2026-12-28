@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Not Taken Their Snow Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Not Taken Their Snow Off
+  Description: They came on Saturday. They have saved up. It is minus forty where they live, and there is nothing on in the evenings. And somebody had a leaflet, and it was all sort of yellow, and they passed it down the hill, it took nineteen years. And here they are. And you have never seen anything as happy as a spruce with its feet in warm sand. He has got the glasses on. He has got a paper umbrella in his drink. He does not know what it is for but he has put a beetle under it. And the palm trees are looking at them. They do that all the time, that is only what they do. And one of them has burnt. You can tell because he has gone a bit brown on the one side, and he says it does not hurt, and nobody is allowed to touch him. And it is going round, that they could just not go back. Fly along the beach, over the towels, in and out of the deck chairs, under the parasols, and once round the light. And his snow has just gone. All in one go. He is a good deal thinner than anybody thought.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9434c7f59a69e71422e4787241b702bf, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b937ef554d482dddcc37b01a8ff0dc34, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3213cb67325897ff42168a229ba02e6d, type: 3}
+  Sky: {fileID: 2100000, guid: 376374b5422086b2365c0cc9cc754e08, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4c3a9c0299d6549d67aa37280e1b2a1e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 34192e26f1f2b78475e587f3dc26f73a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 25825200
+    RestlessExitVolume: 25822000
+    FrenzyEnterVolume: 25874600
+    FrenzyExitVolume: 25865000

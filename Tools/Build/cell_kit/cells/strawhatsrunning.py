@@ -321,7 +321,7 @@ SHOTS = {
     "chase": look(on(-0.504, 0.02) * 575, on(-0.504, -0.5) * 510, 104, on(-0.5, -0.2)),
     "far": look(F * -760 - S * 700 + UP * 380, UP * 330, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Masonry", "cytoplasm": ("Leaf", "streams"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Agate", "membrane": "Geniescloud", "cytoplasm": ("Milking", "streams"), "sky": "Rooftops"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

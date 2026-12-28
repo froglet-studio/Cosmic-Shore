@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is Everybody Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is Everybody Here
+  Description: It's September. They've started coming down in the evenings and sitting on the wires, with the same gap between each of them, about one swallow wide. Some of them have never been anywhere. They came out of a mud cup in a cowshed in June, and they're going to Africa, and nobody has told them where that is, and it's all right, they know. They shuffle up. One flies off and they all go, and then they all come back again and sit down in a different order. There are five wires, and if you look at it with your head on one side it's music. A man did that once, he wrote them down and played it, and it was quite good. In the morning you'll look out and it'll be only wires.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9f0e34d2df85b755a6ff52b9de33850, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dec13d7ad9282a82ada5f0d08a536cf3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 506ab1b3bd6fd3d74e92bdbf6ea2a2e5, type: 3}
+  Sky: {fileID: 2100000, guid: d059b3376584f04aee00786401e50ec7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9edd1921cb16f1f0b70930c00cb8f07f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8b1fa5db58e6fcfdc39e9d5779c31fd3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 20600
+    FrenzyExit: 20000
+    RestlessEnterVolume: 37784200
+    RestlessExitVolume: 37781000
+    FrenzyEnterVolume: 37832600
+    FrenzyExitVolume: 37823000

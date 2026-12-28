@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Only Eats the Good Ones Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 8a2ac3759f20830cc9d40e2d0f09828f, type: 2}
+  - {fileID: 11400000, guid: 28f6f4b3d7b66c626fa69d7f68eccf90, type: 2}
+  - {fileID: 11400000, guid: 8018ae4b6edeb3ba28111b36fc011ba2, type: 2}
+  - {fileID: 11400000, guid: a04ef6de0c4257c89f148b021dcbd1db, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 50ed612364e6b83fee5b6c648cb8b7de, type: 2}
+  - {fileID: 11400000, guid: a4d72134cb2a27e2f22b463007e51025, type: 2}
+  - {fileID: 11400000, guid: 9848c728c886254c289b9e5a4d9c27fa, type: 2}
+  - {fileID: 11400000, guid: 184a13bddd7dadd9a986119a0558fc50, type: 2}

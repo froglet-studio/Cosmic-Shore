@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Very Good Song, Everybody Says So Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Very Good Song, Everybody Says So
+  Description: It is a big river and it goes round a corner, and there is a rock there, and it goes straight up. And at the bottom it is narrow and there are more rocks, and you can not see those. And the man in the boat had been down it a hundred times. He knew where all of the stones were. He could have done it with his eyes shut. And it was getting dark, and the top of the rock was still in the sun. And there was a lady up there. And she was doing her hair. And it was gold, and the comb was gold, and there was a very great deal of it, and it came all of the way down. And she was singing while she did it. And it was not even to him. And he thought, I will just listen to the end of this bit. And his boat went round a little, and it went round a little more. And his friend on the bank was shouting something, and he was waving both of his arms. And he thought, I wish that he would be quiet. And they say that it was her fault. And she has read that, and she has thought about it. And she would like to know where else you are meant to dry it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 876d441b57bfc4dacac0ee05afb37da8, type: 3}
+  Sky: {fileID: 2100000, guid: 65be894ebbbdbb2879a2ddb6417931c1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6149efbe3cfa543f65856ddec1a28755, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9ee1be55a42814b782afaa928f861e07, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 30928200
+    RestlessExitVolume: 30925000
+    FrenzyEnterVolume: 30974600
+    FrenzyExitVolume: 30965000

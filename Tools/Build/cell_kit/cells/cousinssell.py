@@ -426,7 +426,7 @@ SHOTS = {
     "slippers": look(pt(1, -520, 0, 110)[0], pt(1, -160, 0, 130)[0], 104, pt(1, -520, 0, 0)[1]),
     "far": look(F * 820 + S * 620 + UP * 560, UP * 300, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Beads", "cytoplasm": ("Drop", "layers"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Luggage", "membrane": "Trams", "cytoplasm": ("Lamplight", "layers"), "sky": "Holdeverything"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

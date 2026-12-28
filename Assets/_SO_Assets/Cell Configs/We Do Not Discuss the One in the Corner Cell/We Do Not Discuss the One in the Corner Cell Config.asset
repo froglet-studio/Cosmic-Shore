@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: We Do Not Discuss the One in the Corner Cell Config
+  m_EditorClassIdentifier:
+  CellName: We Do Not Discuss the One in the Corner
+  Description: The core is a body that did not go into anything. It is a perfectly good body. They could never agree on the legs. It has had six on it, and it has had wings, and on a Friday, when nobody was looking, it had wheels. The rest is on the racks. There are necks by length, and there is a bin of beaks, and there are more tails than you would think. The giraffe was a bet. The duck and the beaver came back in the same bag, and they had to send out something. There is one in the corner, with a sheet on it. It was made on a very hot day. It is quite friendly. It would like to be told what it is, and every so often it lifts up the sheet a bit and it asks.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc40fc7676ed85ecc74df9cbc5d0b9a1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f88fbadf79f87505b374b2642930136, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4207bc415ad5c6aec97bb12812bee62, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3ed84e76750666c4544ac2ab27836005, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 53db9156b4b2422ddcf5559687ab8070, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 62379200
+    RestlessExitVolume: 62376000
+    FrenzyEnterVolume: 62439600
+    FrenzyExitVolume: 62430000

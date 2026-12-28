@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Remembered It for About a Day Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Remembered It for About a Day
+  Description: There was a man called Hanno who would have liked to be a god. He had looked into it, and it seemed to be mostly a matter of who said so. So he bought a great many birds that could learn to talk, and kept them in the dark where they could not hear anybody else, and every day he said the same thing to them, until they could all say it. Hanno is a god. Then one morning he carried the cage up on to the roof, and opened the door. They went off in all directions, to Africa and to Spain and over the sea, and he sat down to wait for the news to come round. The birds were very pleased to be out. They said it to each other once or twice. Then one of them heard another bird, a proper one, in a tree, and tried that instead, and it was much nicer. After that there was nobody in the world who said it, apart from Hanno. The core is the cage. One of them has come back, and it would like some seed.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f0e46e0eaa73bbfe00c47b24a75246, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 71b7f570add11af30d8e93f6ca4775b2, type: 3}
+  Sky: {fileID: 2100000, guid: 4da1e48da39d417188efcf6190424db1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 01e508bd6fa9ffc2d3996a685c3183d4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 33b92b335af4c120d0b795305cd84a9a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 67705200
+    RestlessExitVolume: 67702000
+    FrenzyEnterVolume: 67777600
+    FrenzyExitVolume: 67768000

@@ -442,7 +442,7 @@ SHOTS = {
     "shoe": look(lane(-0.25, 62, 170)[0], lane(0.10, 80, 40)[0], 104, lane(0)[1]),
     "far": look(-S * 820 - F * 560 + UP * 520, UP * 140, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Blossom", "cytoplasm": ("Orchard", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Peel", "membrane": "Houseofcards", "cytoplasm": ("Orchard", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have Only Ever Seen the Other End Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have Only Ever Seen the Other End
+  Description: You know the squiggles on the beach. Everybody has stepped over one. There is somebody at the bottom of it. It lives in a tunnel the shape of a U, and it eats the sand at one end, all of it, keeps what is any good, and comes backwards up the other end every forty minutes to put the rest outside in a neat heap. Then the tide takes that away, so it does it again. The whole beach has been through a worm, several times. It is very clean sand. You're welcome.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 39cdec9c11e3cb6f7b7596e07fdfa30a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8117b8fc578433e57929ec15c4be18c1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c065621aab8d33594f34a6959307f1ed, type: 3}
+  Sky: {fileID: 2100000, guid: 7a08236f1fbd4e46a321a9e8bd24e1da, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7c811b260feac2f01273b31a426795d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 091d94f5cc474be6fc2812b2e487f16a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 49297200
+    RestlessExitVolume: 49294000
+    FrenzyEnterVolume: 49344600
+    FrenzyExitVolume: 49335000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Still Finding Them in the River Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Still Finding Them in the River
+  Description: There was an army all the way round Paris and nobody could get a letter in. Out was easy, you went up in a balloon and hoped. So three men had an idea. They made a ball out of zinc, hollow, with little fins round it, and it held six hundred letters, and they soldered it shut. You dropped it in the river a long way upstream, at night, and the water caught the fins, and it rolled along the bottom under the noses of the whole army. There was a net waiting in Paris. People had paid a franc for it. They dropped fifty-five balls. The men with the net went and looked every morning, and there was ice in the river, and there was mud, and there was one night when the net broke. Not one of them came. Then the war was over, and they started to turn up. A fisherman got one that spring. Somebody got one in 1910. A man who was digging gravel out of the river in 1968 heard something go clang, and it was full of letters, and they were all quite dry. The post office went and found the families. There are still about two dozen down there. The core is one of them. It is getting there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dfb1731973556f511fd6938b71344f04, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2f7e259a19ca0efa7ff762770251496c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 71802cfefd86d60931cea52b2a936e6d, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 75ce3098e145f51b52dc90e879c1399d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 30bd4c9e9694934c439d6eb2151a6ed5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 93220200
+    RestlessExitVolume: 93217000
+    FrenzyEnterVolume: 93272600
+    FrenzyExitVolume: 93263000

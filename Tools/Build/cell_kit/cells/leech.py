@@ -16,7 +16,7 @@ KEY = "leech"
 SEED = 1181
 NAME = "You Will Not Feel a Thing"
 DESCRIPTION = "It is quite true, you will not. It puts something in first so that it does not hurt, and something else so that it does not stop, and it is so polite about the whole business that people used to keep them in a jar by the bed. It has three jaws with a hundred teeth on each, and it leaves a mark like the badge on an expensive car. Go in between two of the jaws, once round the core, and down the inside until it gets tight."
-PARTS = {"nucleus": "Bud", "membrane": "Kelp", "cytoplasm": ("Spore", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Snailhouse", "membrane": "Kelp", "cytoplasm": ("Feeding", "streams"), "sky": "Lookouts"}
 ORIGIN = {
     "maker": "a living leech in a pond",
     "today": "you know when something has bitten you",
@@ -161,7 +161,7 @@ FLORA = [
     {"species": "Salvinia", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Bladderwrack", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Cattail", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
-    {"species": "Lotus", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.4},
+    {"species": "Lotus", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Matamata", "Mass"), ("Daphne", "Charge"), ("Tadpole", "Time"), ("Heron", "Space"))]

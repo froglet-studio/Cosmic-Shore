@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Some Wool Left Over Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Some Wool Left Over
+  Description: It doesn't need one. It lives on a rock in the North Sea and it's got two coats on already, one for the wind and one under that. It's about as high as a table. But somebody was asked, for the visitors, and she did two, she used the wool from the sheep in the same field and it's got the right pattern on, the one that her mother did. It took four sleeves. He stood there. He let her pull it over his head, his forelock came up through the top like somebody getting out of bed, and he's looking at the camera out from under it with an expression. They pulled coal, these did, they never saw the daylight. This one's been on a tea towel. When she'd gone in he ate a cuff.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711669f83440ef70eb63358793faf8a2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f238f70d08ef733d73139a7b265b4dbe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 71d9c9103c16634a2850151c43a0e26b, type: 3}
+  Sky: {fileID: 2100000, guid: 5e831e78e39662408cf6a014ecae882a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1b9772a5571c4934f735b77eb16cc8cc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 045744407bebeca168862c8db86496f1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 40775200
+    RestlessExitVolume: 40772000
+    FrenzyEnterVolume: 40823600
+    FrenzyExitVolume: 40814000

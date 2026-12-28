@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Wants the Fish Paste Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Wants the Fish Paste
+  Description: The core is the bun. It has got icing on it, and a cherry, and it came with Marjorie. Nobody can afford the bun. It opened at two bags of crisps, and by four minutes past it was a week of everybody's puddings and a go on a scooter. They all shout, and they all hold up their fingers, and there is paper everywhere. Cheese is steady. Somebody has got hold of a rumour about the plums. A very small boy has bought all of the raisins that there are, and he will not say why, and people have started to watch him. There is a new girl in the corner with a thing in a leaf, and nobody knows what it is, and the price of it has just gone through the roof. And there is Colin. Colin is standing by himself with it held out in front of him. It is fish paste. It has been fish paste since September. He says that he will throw in the box.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 365975b65c182a5c9a64bc812fac55d1, type: 3}
+  Sky: {fileID: 2100000, guid: 9e480a544232303944ba6d6f6977a968, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 730478c27db802d0a0aa9c386261e5a4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0c1d309a784fae41ca8325980958c0eb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 106331200
+    RestlessExitVolume: 106328000
+    FrenzyEnterVolume: 106391600
+    FrenzyExitVolume: 106382000

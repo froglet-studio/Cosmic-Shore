@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got Six Legs and It Is Lost Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got Six Legs and It Is Lost
+  Description: It was a lovely morning. You all got in, and you had some sandwiches, and there was a kingfisher. And then the river went over the edge of something. And the book says, carry it round. So you turn it over, and you all get underneath, and you put it on your head, and it goes dark. It smells of feet. And you can hear people talking, but they have all got the voice you have when you are in a bucket. Left, says the front one. Whose left, says the back one. And you walk into a tree. And then you turn round, to see what you walked into, and that is a very long boat. There is a moose watching. It has seen some things. It has not seen this. It thinks it is a sort of cow. And it was only supposed to be six hundred yards, and that was before lunch. Fly in at the front, under the boat, where the light is, in and out of all the legs, once round it, and out at the back. There is some water over there. It is the same water.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c994e9e747b37653e4610ab1545a9e48, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a03e98aae6cb2232ff5abdf8fe2ac88a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 92f1f71a1ab32dfd8e0ddaa85d3b21ad, type: 3}
+  Sky: {fileID: 2100000, guid: a47dbfe1e54dee3555fef923bf911802, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5a5132181619e18f1ba3ca848ba1aeb7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b5cbf671814ce3e182b9bf266170b77a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 32039200
+    RestlessExitVolume: 32036000
+    FrenzyEnterVolume: 32086600
+    FrenzyExitVolume: 32077000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Thirty Foot High and He Did Ever So Much Carrying Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Thirty Foot High and He Did Ever So Much Carrying
+  Description: He was a giant, and he was thirty foot high, and the other giants used to laugh at him because he was so small. So he had left. And he had got a foot between his eyes. And he was told to go and get a knight and bring him back. And he had a go at him, and he missed, and he fell over. And the lady said, do not chop his head off, he can come with us and he can help. So he did. And he was ever so good at it. They got to the sea and there was a boat, and he was too big for the plank. So he picked the knight up, and he had him under one arm. And he had the lady under the other one. And he had got the horse as well, and it was called Arundel, and it was cross. And he got in with all of them, and it went right down at one end. And then there was a bishop, and he was going to christen him, and they had made a special big bath. And he had a look at it. And he jumped out and he said, you are trying to drown me. And he said that he was too big to be a Christian. And off he went with his club.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9142c2a05d74d773ade06e6b10a2d272, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 99af48b3595b3e55cc338e98b35bf982, type: 3}
+  Sky: {fileID: 2100000, guid: 81a1e79d758360cfcb7b05c8f4758f4c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 630b33c75f0f7b76da3b45e624c8a1d1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b38ccc702c90bec205068ab54a199918, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 61552200
+    RestlessExitVolume: 61549000
+    FrenzyEnterVolume: 61599600
+    FrenzyExitVolume: 61590000

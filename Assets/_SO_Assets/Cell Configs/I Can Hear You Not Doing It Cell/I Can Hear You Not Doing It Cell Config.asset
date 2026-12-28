@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Can Hear You Not Doing It Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Can Hear You Not Doing It
+  Description: There are two seats, and there are two lots of pedals, and there is only one of the things that you steer with. The one at the back has got one as well, and it does not do anything. It is only so that she has got something to hold. So he can see where they are going, and she can see his jumper. And their feet go round together, because there is a chain from his to hers, so she has to. Even if she is not pushing. And he says, are you pushing? And she says yes! And you can not tell. There is no way of finding out! He has been thinking about it all the way from Dorking. And down the hill they go faster than anybody, because it is two people, and there is only one lot of wind. The front one gets all of it. She has got a bun out of the basket. He says, what are you eating? And she says, nothing. They have been married for forty years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 93864a45af71e6b691f9cfd0c6e14cce, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c15ec57eef81602937e43c013fd63e63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 304f600f51d420fba7cb176a30b44a3f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b82f47794aa658243d4d6f249d8bf425, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 25610200
+    RestlessExitVolume: 25607000
+    FrenzyEnterVolume: 25656600
+    FrenzyExitVolume: 25647000

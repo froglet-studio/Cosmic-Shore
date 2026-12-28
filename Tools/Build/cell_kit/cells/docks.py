@@ -240,12 +240,12 @@ SHOTS = {
     "ship": shot(2, 330, -170, 200, -60, 0, 70, 88),
     "stack": shot(3, 230, 360, 90, -100, 360, 70, 96),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Rails", "cytoplasm": ("Grain", "layers"), "sky": "Neighbour"}
+PARTS = {"nucleus": "Trawler", "membrane": "Arkworks", "cytoplasm": ("Quayside", "layers"), "sky": "Downtown"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.5},
     {"species": "RockJasmine", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 1.2},
-    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
     ("Gull", "Space", 6), ("Crab", "Mass", 5), ("Swift", "Charge", 4), ("Swallow", "Time", 4))]

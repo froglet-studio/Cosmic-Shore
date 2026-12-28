@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is All Buttons and There Is Nobody Inside the Coat Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is All Buttons and There Is Nobody Inside the Coat
+  Description: There was a colonel. He had a coat. It had got forty eight buttons on it, and he had a man who did nothing else. And there was a war somewhere, and he went, and he said, look after that. And he did not say for how long. And the man hung it up in the garden, to air. And he went out every day, and he did them with a rag. And there was a letter. And he put the letter behind the clock. And he went out, and he did the buttons. And it was the damp that got it, in the end, it was the arms went first, and then it was the collar. And there was only a sort of green rag, on a stick. And he went out one morning, in July, with his cloth. And they were all there. They had come up. There were hundreds of them, they were on stalks, they were as bright as a tune. And he did not say anything. He did the first one. He breathed on it. He is out there now. Fly in at the neck, and go down by the buttons, and out at a sleeve, and do not leave a mark.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a02d29d13f7922db2579e0d60d2d7a61, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e489f6fda7d975a25e8a7bcb4d92e94b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 16701200
+    RestlessExitVolume: 16698000
+    FrenzyEnterVolume: 16748600
+    FrenzyExitVolume: 16739000

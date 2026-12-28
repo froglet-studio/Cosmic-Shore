@@ -352,7 +352,7 @@ SHOTS = {
     "balcony": look(at(4.6, -0.27, 640), at(4.95, 0.03, 530), 104, at(4.8)),
     "far": look(at(5.4, -0.9, 1120), at(5.4, -0.1, 440), 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Webs", "cytoplasm": ("Ash", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Luggage", "membrane": "Casements", "cytoplasm": ("Zipalong", "layers"), "sky": "Upstairsatthefront"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

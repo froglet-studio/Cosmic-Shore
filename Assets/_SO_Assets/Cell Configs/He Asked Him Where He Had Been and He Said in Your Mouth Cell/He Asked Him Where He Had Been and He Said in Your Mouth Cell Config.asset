@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Asked Him Where He Had Been and He Said in Your Mouth Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Asked Him Where He Had Been and He Said in Your Mouth
+  Description: It was raining, and everybody had got wet, and the giant said, get under here. And he put his tongue out. And it was only about half of it, and the whole army got under. And there was one of them who could not get in, so he climbed up on top. And he had a walk along it, and it was about six miles, and he went in. And there were some big rocks, and those were the teeth. And there were fields. And there was a man, and he was putting cabbages in. And he said, what are you doing. And the man said, I am putting cabbages in. And he said, is this a new world, then. And the man said, no, there is supposed to be a new one, outside, they have got a sun and everything, but this one is older. And there were pigeons coming in, and the man had a net. And there were two towns, and you had to go past the back teeth, and there were robbers there. And he stopped in there for six months, and they paid him to go to sleep, and he got more if he snored. And then he came out by the beard. And the giant said, where have you been. And he said, in your mouth. And he said, what did you have to eat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 109f659c2fc85a6e922dddf8aaaa7990, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c1fef4264ee5b3cfadeb56428ae74afa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 43156b94eb6e890d67976a8ed43c932a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 571b39b1052ba87f82004fd03006affa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c9d165852783cb9a111f10a599d248cf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 87815200
+    RestlessExitVolume: 87812000
+    FrenzyEnterVolume: 87862600
+    FrenzyExitVolume: 87853000

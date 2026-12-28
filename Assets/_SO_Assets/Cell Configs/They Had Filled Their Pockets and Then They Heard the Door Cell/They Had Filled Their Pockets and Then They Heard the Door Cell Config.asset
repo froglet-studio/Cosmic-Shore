@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Filled Their Pockets and Then They Heard the Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Filled Their Pockets and Then They Heard the Door
+  Description: There were three of them, and one had got an eyeglass and false teeth, and he was in his shirt. And they had got a map, and it was three hundred years old, and it was done in blood. And they went across a desert and they went over a mountain. And there was an old woman, and she was as old as anything, and she was like a monkey, and she had got a lamp. And she showed them round. And there was a big long table, and there were dead kings sitting at it, and they had been dripped on for so long that they had gone to stone. And there was a skeleton at the end, and it was fifteen foot, and it was giving them out a spear. And she pressed something, and a bit of the wall went up. And there was a room, and there were boxes. And they were full of diamonds, and some of them were as big as an egg. And they had their hands in it up to the elbow. And they were laughing. And she went off very quietly. And then there was a sort of a rumble. And it was the door, and it was rock, and it was as thick as a bus, and it was coming down. And they had got all of the diamonds in the world, and they had got one bottle of water.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cccdd3d0ec765a5055f07b2d0cf39717, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d651a5157fc29f53db09f3900fb2ca80, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e19efc8e3762e602b1e1016ae045a8ef, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 74950200
+    RestlessExitVolume: 74947000
+    FrenzyEnterVolume: 74996600
+    FrenzyExitVolume: 74987000

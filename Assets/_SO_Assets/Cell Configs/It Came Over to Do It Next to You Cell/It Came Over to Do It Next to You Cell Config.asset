@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came Over to Do It Next to You Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came Over to Do It Next to You
+  Description: There was a whole beach. There's a mile and a half of it, and nobody on it. It's been in the sea, and it's come out, and it's walked past all of that to where you are, and you've got a sandwich. It starts with the nose. It goes along the dog from there, one end's going left while the other's still going right, and the skin goes right round, a good deal further than the dog does. It does it four times a second. A mouse has to do it thirty times. A bear's in no hurry. Somebody measured all of them, he had a hose. It gets half of the water off in the time that it takes you to say its name. Then it's you that's got it. It's looking very pleased. It's found a stick.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fefbd29e419f452866a4269374464d7b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 0a44a4bd4e5abc14ababfd527f85654f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f0c699ffee9c4252c9ca99b8c7dfa591, type: 3}
+  Sky: {fileID: 2100000, guid: 3a3eda96430e3c4cdb88fd478a5fad87, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3061f5d39797cc50b3fe1e7f5ad7326f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7bbbbe04509d6ea95bea8d623874cce0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 17300
+    FrenzyExit: 16700
+    RestlessEnterVolume: 32277200
+    RestlessExitVolume: 32274000
+    FrenzyEnterVolume: 32324600
+    FrenzyExitVolume: 32315000

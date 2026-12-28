@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Pressed It as Well Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Pressed It as Well
+  Description: The core is the button. It says wait. The first man pressed it, and it lit up, and he waited. Then a lady came, and she looked at the button, and she looked at him, and she pressed it. She was only making sure. There are two hundred of them here now, and every one of them has pressed it, and they have all thought the same thing about the one before. A boy did it nineteen times with his elbow. There has not been a car since quarter past two. You could go over. You could just go, there is nobody coming from here to the river, but there is a small child on the kerb and it is watching them. So they stand there. It has not been joined on to anything since 1981. The man who comes to mend it has got a key, and he opens the back, and it is full of leaves. He shuts it again, and he presses it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5bf11e4a530490e4d36414d1ebc03a1a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b356087ddb617965ee3234eacba5fdc7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 171806200
+    RestlessExitVolume: 171803000
+    FrenzyEnterVolume: 171861600
+    FrenzyExitVolume: 171852000

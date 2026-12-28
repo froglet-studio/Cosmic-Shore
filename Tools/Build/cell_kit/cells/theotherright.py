@@ -359,7 +359,7 @@ SHOTS = {
     "lane": look(L(0.62, 0.60, 120), L(1.25, 0.60, 20), 104, W.unit(L(0.9, 0.6))),
     "far": look(-S * 860 + F * 480 + UP * 400, UP * 200, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Grain", "layers"), "sky": "Dawn"}
+PARTS = {"nucleus": "Signposts", "membrane": "Signals", "cytoplasm": ("Commuters", "layers"), "sky": "Holdeverything"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

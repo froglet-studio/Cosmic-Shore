@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Dreadful Trade but You Cannot Beat the View Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Dreadful Trade but You Cannot Beat the View
+  Description: People come to the top, and they look over, and they say, oh, I could not do that. They hold on to each other. And it makes you feel funny. The boats look like shoes and the crows look like beetles. And half way down there is this man. He is about as big as his own head. He is on a rope, he has got a basket on, and he is leaning out for a bit of green. And they say, what a dreadful trade. It is in a play. And he can hear them. It comes down very clear. And he looks at the rope, and he looks at the sea, and there is a gull going by underneath him. And there is a light out there, it is just the height that he is, it is not up and it is not down. And there is the smell of the samphire, it is like pencils, it is like the sea and a lemon. And he thinks, it is not that. He thinks, it is the stairs home. Fly in under the man, go along the green bunches as close as you like, and come out over the sea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e14a0931a4ded76b4926811d92e7d636, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 86a26791e49d1c937538bd386b5e45c7, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bc599008f33526fb67fdfb8f9e88c1d1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7d41490ba6bb179bf14ceb325e3a9ae1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 19459200
+    RestlessExitVolume: 19456000
+    FrenzyEnterVolume: 19505600
+    FrenzyExitVolume: 19496000

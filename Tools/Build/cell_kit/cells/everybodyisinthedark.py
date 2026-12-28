@@ -500,7 +500,7 @@ SHOTS = {
     "hedgehog": look(road(-0.76, -86, 60), road(-0.48, -50, 16), 104, ways(-0.6)[0]),
     "far": look(F * 860 - S * 860 + UP * 300, UP * 60, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "CityLights", "cytoplasm": ("Midnight", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Peel", "membrane": "CityLights", "cytoplasm": ("Midnight", "even"), "sky": "Knockingoff"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

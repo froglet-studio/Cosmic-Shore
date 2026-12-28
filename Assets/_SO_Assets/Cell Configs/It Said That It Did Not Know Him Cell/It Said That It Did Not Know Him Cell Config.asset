@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Said That It Did Not Know Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Said That It Did Not Know Him
+  Description: A barber was having his breakfast, and it was hot bread and an onion, and he cut the roll in half and there was a nose in it. And he knew whose it was. He shaves it on Wednesdays and Sundays. So he wrapped it up in a rag and he dropped it off a bridge, and a policeman saw him. And across the town a major woke up and he wanted to look at a spot, and he looked in the mirror, and there was nothing there. It was just flat, like a pancake. And he went out with a hanky over it. And a carriage stopped, and somebody jumped out in a gold uniform with a sword and a hat with a feather. And it was his nose. And it was more important than he was. And he found it in church, and he said, excuse me, but you are my nose. And it said, you are mistaken, I am myself. And then it went off. And he tried to put a notice in the newspaper, and the man offered him some snuff. And a policeman brought it back in a bit of paper. And it would not stick. It kept going plop on the table. And then one morning he woke up and it was back on. And nobody knows why. And he bought himself a medal.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a7b086df4368481a454145b176112965, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 524b1035ae979ec5ba0da23dffe2d37b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 96df0cf645a53a9c1a1e20d8c8494d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9f8fac9f9fe4c72e0e957eda89232f0b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2935cab5068bb19d757c1d9ccc969cac, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 60235200
+    RestlessExitVolume: 60232000
+    FrenzyEnterVolume: 60282600
+    FrenzyExitVolume: 60273000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was the First One On It and He Was Made of Wood Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was the First One On It and He Was Made of Wood
+  Description: There was a man, and he had cold feet, and he had already tried to make some special socks. And he had tried to make a glass razor. And he had tried to make diamonds, and all of the lights went out. And then he had a really good idea. And he had not got any money. So he had a tea chest, and he had a hat box, and he had some darning needles, and a biscuit tin, and there were some lenses off a bicycle shop, and it was all stuck down with glue and string. And there was a big round piece of card with holes in, and it went round ever so fast. And if a bit came off then it went through the wall. And he had a dummy, and it was off a man who did a funny voice, and it was called Stooky Bill. And it had to be a dummy, because the light was so hot that nobody could sit in it. And its hair got burnt. And one day he turned it on, and he went in the next room. And there was a face. And it was as big as a stamp, and it was pink, and it was all stripes. And it was him. So he ran downstairs, and there was a boy who did the post, and he got him by the arm. And he said, sit there. And the boy did not like it. So he gave him half a crown.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1d96bf7ea8a3cc744f61e587caf049b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 891a89d5adc6efa44fc964cc69e6a26a, type: 3}
+  Sky: {fileID: 2100000, guid: c723a4910bbf38c01f15a9c44bafbf92, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b136d3ce28fe0d8ca1fac5aead982cfb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d5586126bb53a171b2f19585962cd04c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 59169200
+    RestlessExitVolume: 59166000
+    FrenzyEnterVolume: 59215600
+    FrenzyExitVolume: 59206000

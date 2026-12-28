@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got One Bar Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got One Bar
+  Description: The core is the thing that you look at in the corner of your telephone. It has got four bars. Three of them are empty. There is nothing at all in this cave, and there is nothing in the valley, and there is one bar, if you stand on the tall rock, on your left leg, with your right arm out and your chin up. A man called Pieter found it in 2009. He was only stretching. So now there is a queue. It goes all the way round the cave, four times, and it is very well behaved. It is mostly people who want to say that they are going to be late. You get two minutes. You are not allowed to change legs. A lady called Joan got up there this morning after three hours, and she got her arm just right, and she had one bar, and she rang her sister. And her sister said, I can't talk now, I am in a queue. She could hear a drip at the other end. It was the same drip. She had a look down. She waved, with the wrong arm, and she lost it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e1c1e444757fd1bc6142a24d80da92b0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd6cccf7ac0b1e7baaaac21a2dd464e6, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2d285c8319503d80f6c4bcce1c18237a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 175e22111fe72e5fd90e6a3137c27fe6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 99786200
+    RestlessExitVolume: 99783000
+    FrenzyEnterVolume: 99838600
+    FrenzyExitVolume: 99829000

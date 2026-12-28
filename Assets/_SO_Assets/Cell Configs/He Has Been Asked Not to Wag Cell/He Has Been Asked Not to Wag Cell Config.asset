@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Asked Not to Wag Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Asked Not to Wag
+  Description: The core is a very large dog. Nobody has ever let him come in before. They had the bull round last week, and he was no trouble at all, and he bought a gravy boat. The dog has put his feet exactly where he was told. He is holding his breath. He has seen a plate with a picture of a dog on it. The lady who has the shop has got her eyes shut and is holding on to her best teapot, and the bull has come over with his cup and his saucer to tell him that it is only a matter of thinking about something sad. He has tried to think about something sad. He has thought about the time when they were out all day, and then he thought about how they came back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deeb31c205de14f443b39515387ede69, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 25e5938288ef0c1fbcd3c0d2a57cc246, type: 3}
+  Sky: {fileID: 2100000, guid: bfaca3c73cb0ea912a0432d7dd717bd8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c8ceba39dfad0a8fe19f0d572edd7fe0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cc94817f55783303044f5ede054c4031, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13000
+    RestlessExit: 12800
+    FrenzyEnter: 26400
+    FrenzyExit: 25800
+    RestlessEnterVolume: 61117200
+    RestlessExitVolume: 61114000
+    FrenzyEnterVolume: 61171600
+    FrenzyExitVolume: 61162000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got All of the Shopkeepers on the Second Shelf Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got All of the Shopkeepers on the Second Shelf
+  Description: He burnt wood for a living, and he was black all day, and he did not like it. And there were two people in the forest that you could ask. And one of them was small, and he was made of glass, and he smoked a glass pipe. And the other one was as big as a tree, and he had got boots on that came up to here. And he asked the glass one, and he asked for the wrong things. So then he went and asked the big one. And the big one lived down a hole, and it was a nice room. And he said, it is your heart that is the trouble, it keeps jumping about. And he opened a cupboard. And there were shelves, and there were jars on them, and there was a heart in every one, and they had all got names on. And there was the judge, and there was the fat man from the inn. And they were all going, some of them were a bit quick. And he said, I can do you a stone one. It is nice and cool in the summer. And there is some money. And so he had it. And he went all round the world, and he saw all of it, and he did not think anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 896f3a11ba7b8757042d2efbe864881e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcb4a3916158c90b57964f6c7d078b43, type: 3}
+  Sky: {fileID: 2100000, guid: 386f0b31224988a25262d670cb478091, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a0a706716a0deb717007daa7420179f8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3f8fb0450b91bbb870359e3ba3338c65, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 12400
+    FrenzyExit: 11800
+    RestlessEnterVolume: 57376200
+    RestlessExitVolume: 57373000
+    FrenzyEnterVolume: 57423600
+    FrenzyExitVolume: 57414000

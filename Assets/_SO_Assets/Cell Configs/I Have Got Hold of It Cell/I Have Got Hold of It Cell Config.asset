@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Have Got Hold of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Have Got Hold of It
+  Description: They cannot see. And somebody has brought an elephant, and they have never had one before. And one of them has got the leg and he says it is a tree. And one has got the tail and he says it is a rope. And there is one with the ear, and he says it is a fan, and one with the side says that it is a wall. And one has got the tusk and he says that it is a spear. And one of them has got the trunk, and he let go. And then they had a fight. And they were all right! They were all right about the bit that they had got. And my mum says that people tell it as if they are the one who can see the elephant. And nobody ever says, I am the one with the tail. And in science they did it on purpose. There is a thing that is a wave if you do it like this, and it is a lot of little bits if you do it like that. And it is not that it changes. It is that we have only got hands. And you could walk round. That is what I would do. I would say to the man with the rope, swap. And the elephant has got its eye open. And it has got six men on it, and they all smell different, and it knows exactly what they are.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12827fc1fc9c9975b50c4b5eb9c02096, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 415883093b524b6ea28e42a0537b273f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 61896cab83615431acc2aeb42c826554, type: 3}
+  Sky: {fileID: 2100000, guid: 731eb6afb7341dc3d00f501f2ce5710d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0b56afbb0b4d4f4324e47daf2b2cb6a6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0249ca02043782c5ea25bed172d6d06f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 29187200
+    RestlessExitVolume: 29184000
+    FrenzyEnterVolume: 29233600
+    FrenzyExitVolume: 29224000

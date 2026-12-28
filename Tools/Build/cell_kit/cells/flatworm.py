@@ -16,7 +16,7 @@ KEY = "flatworm"
 SEED = 1134
 NAME = "Cut It in Half If You Like"
 DESCRIPTION = "You can cut it in two and there are two of it. You can cut it in two hundred. The piece with the tail grows a head and the piece with the head grows a tail, and if you only slit it part of the way you get both, side by side, and they do not always agree. It has crossed eyes and means no harm. The core is where the student left it. Fly in between two heads, round under the skirts, and say good morning to each."
-PARTS = {"nucleus": "Bud", "membrane": "Cilia", "cytoplasm": ("Spore", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Snailhouse", "membrane": "Germs", "cytoplasm": ("Spore", "even"), "sky": "Allfrill"}
 ORIGIN = {
     "maker": "a living flatworm under a stone in a clean stream",
     "today": "a creature that loses a piece has lost it",
@@ -146,7 +146,7 @@ FLORA = [
     {"species": "Liverwort", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Clubmoss", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
-    {"species": "Diatom", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
+    {"species": "Diatom", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Isopod", "Mass"), ("Hydra", "Charge"), ("Mayfly", "Time"), ("Minnow", "Space"))]

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Rude Not to Shake Hands When Somebody Has Come Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Rude Not to Shake Hands When Somebody Has Come
+  Description: He has had a thousand and three girlfriends just in Spain, and his servant has got them all in a book, and it folds out. And one night there was a dad, and he came down in his nightshirt with a sword, and he got killed. So they put up a big statue of him. And the two of them were hiding in the graveyard and they were laughing. And somebody said, you will have finished laughing before the morning. And there was nobody there. There was only the statue. So he said to his servant, go on, ask him if he wants to come to supper. And the servant asked him. And the statue nodded. And that night there was a table with a pheasant on it, and there was a band, and it was playing one of their own tunes. And there was a knock, and it was a really slow one. Ta. Ta. Ta. Ta. And the servant got under the table. And he was as white as anything and he shook the floor. And he said, you asked me and I have come. Now you have to come to mine. Give me your hand. And he did. And it was so cold. And he would not let go. And he said, say that you are sorry. And he said no. And he said it again. And he said no. And then the floor opened. And everybody else went and had their supper.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7dccf0f9e07cb5d6c432359f8ed1b4ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 6fdf0ba78b02b258fa95098ed2d14135, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 078a49c2b0bc193f50d569f9d97ba4cd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f3396ae6f1e1b5813a2b09e8fd85dfbc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 43530200
+    RestlessExitVolume: 43527000
+    FrenzyEnterVolume: 43576600
+    FrenzyExitVolume: 43567000

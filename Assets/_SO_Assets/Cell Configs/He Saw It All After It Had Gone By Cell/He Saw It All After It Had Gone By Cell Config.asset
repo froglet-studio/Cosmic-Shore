@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Saw It All After It Had Gone By Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Saw It All After It Had Gone By
+  Description: This is true. Everybody had done everything. They had flown the ocean, and sat on poles, and gone over the falls in a barrel. The core is the world, and nobody had yet gone round it backwards. So he had some spectacles made with a little mirror at each side, and he set out from Texas with his hat on, looking at where he had been. He did fifteen miles a day. He went out of America that way, and through Germany, and into a town where they put him in prison for a bit, because they could not think what else to do. His shoes wore out at the wrong end. People who met him said that he was very easy to talk to, once he had got past. He never saw a place until he was leaving it. He never bumped into anything that he had not already missed. In Istanbul they would not let him go any further. He turned round, and there it all was in front of him, and he said that it made him feel quite giddy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1f76d40429292d4492b0ab93cc0030b2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d9fad907af1e3ab435b4c0be85a5e106, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 264c5485b0eb60862281c15338ceee70, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9bea016a11262c4a8cc10289eebe7b53, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a1a273b2dc378ef87f78670e642c5d4b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 19140200
+    RestlessExitVolume: 19137000
+    FrenzyEnterVolume: 19195600
+    FrenzyExitVolume: 19186000

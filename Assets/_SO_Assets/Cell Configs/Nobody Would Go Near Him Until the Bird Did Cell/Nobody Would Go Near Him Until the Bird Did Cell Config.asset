@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Would Go Near Him Until the Bird Did Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Would Go Near Him Until the Bird Did
+  Description: He was seven when he got his name, because he had killed a man's dog, and he said, I will be your dog until there is another one. And when he got cross he went wrong. One eye went in and one eye came out, and his hair stood up, and there was a spark on the end of each one, and he turned round inside his own skin. And they had to put him in three tubs of cold water, and the first one burst. And he held a ford all by himself for a whole winter, because everybody else in Ulster was in bed with a tummy ache. And he had to fight his best friend there, and it took four days, and at night they sent each other their medicine. And he is not allowed to eat dog. And he is not allowed to say no to a dinner. And there were three old ladies by the road, and guess what they were having. And that did it. So then there was a spear. And he picked it all up and he tucked it in, and he went down to the lake and he had a drink. And he said, I am not lying down. And he got his belt and he tied himself to a big stone, so he would still be stood up. And he had his sword out. And they all waited. And it was three days, and nobody dared. And then a raven came down, and it had a think, and it sat on his shoulder.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 32aac2ce351020e1739d8c22959041ce, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 12e78b35e47d2436d4e885fedb3f3c14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9cf2d943e44e7536107f50bd694d1fb4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1411cb4ed6699649abd5c29ea2789f09, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 44288200
+    RestlessExitVolume: 44285000
+    FrenzyEnterVolume: 44335600
+    FrenzyExitVolume: 44326000

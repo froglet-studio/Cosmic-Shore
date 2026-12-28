@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Only Gone to Fill the Jug and They Liked His Face Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Only Gone to Fill the Jug and They Liked His Face
+  Description: They had stopped for the night, and somebody had got to go and get the water. And he was only a boy, and he was very good looking, and he did not know that he was. And he had got the big jug, it was the bronze one. And he went through some trees, and there was a pond, and it had got rushes all round it and there was not a sound. And he knelt down. And he put the jug in, and it went glug. And there was a hand. And it had got hold of his wrist. And he looked, and there was a girl, and she was under the water, and she was smiling at him. And there was another one. And then there were lots, and they all came up through the lilies, and they had got flowers in their hair. And they were not horrible. They only wanted to keep him. And he said oh. And there was a splash, and the water went flat again. And his friend was enormous, and he had got a club, and he had been to look for a tree. And he heard it. And he ran up and down and he shouted, and he shouted his name three times. And somebody did answer. And it was ever so faint, and it sounded as if it was a long way off. And it was right by his foot. And the boat went without him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3506d642a07f5d7a13709b012a0a286b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: c476947d9f6a02603b8cb26a3843845e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c9e78928c7534f661cf75de4faf835de, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d3ae380ee0c02a79c02b677411ac4f40, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 28971200
+    RestlessExitVolume: 28968000
+    FrenzyEnterVolume: 29017600
+    FrenzyExitVolume: 29008000

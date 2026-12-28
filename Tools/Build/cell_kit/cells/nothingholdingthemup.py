@@ -351,7 +351,7 @@ SHOTS = {
     "between": look(spot(0.6, 0.55) * 700, spot(2.0, 0.6) * 690, 104, UP),
     "far": look(-F * 960 - S * 420 + UP * 420, UP * 180, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Minnow", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Flotilla", "membrane": "Ripples", "cytoplasm": ("Reef", "even"), "sky": "Nothingbutagull"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

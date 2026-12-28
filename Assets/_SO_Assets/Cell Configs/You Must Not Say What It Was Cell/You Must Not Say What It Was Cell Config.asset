@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Must Not Say What It Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Must Not Say What It Was
+  Description: It has been on the window sill for three days, to dry. You have to let it dry. It was on a saucer, by the washing up liquid, and everybody has had a look at it. And then it is time. And they both take hold, down at the end, with the little finger. That is the rule, you may only use the little finger. A tree has got a very strong little finger. And they shut their eyes, and nobody says anything, and you can hear the clock. And you pull. It does not go straight away. It bends. You would not believe how much a bone bends. And the oak is thinking about rain. It has not told anybody. It is not for itself, it is for a small one by the gate, it is not looking very well. And the ash has got its eyes shut so tight that it is dropping leaves, and it is thinking, please can it rain, there is a small one down by the gate. And neither of them is ever going to know that. It is going to go off like a gun. And there will be a long bit and a short bit, and one of them is going to have to say, oh well, never mind. Fly under it, right round the light, quickly, before it goes, and do not tell them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5b8e6ef23481e5f50154b77a4bbdf06f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bd1c3915c2c6c52acd24ca94a13bdc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 19a4a6d8114c0448d6cebb22b9d5fdb8, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c38254a66740ef7d8529e5a28ff6896d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 75c3189e3194b834f7d027489390e88c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 11665200
+    RestlessExitVolume: 11662000
+    FrenzyEnterVolume: 11712600
+    FrenzyExitVolume: 11703000

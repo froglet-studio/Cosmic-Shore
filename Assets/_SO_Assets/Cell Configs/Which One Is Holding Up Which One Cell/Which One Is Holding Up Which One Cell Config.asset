@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Which One Is Holding Up Which One Cell Config
+  m_EditorClassIdentifier:
+  CellName: Which One Is Holding Up Which One
+  Description: It was only the one night. It came in from the sea at about eleven, and they say it sounded like a train that did not go past. And in the morning they opened the curtains, and there was a view. There had not been a view before. There was a wood. And all of the wood was still there, that was the thing, there was just as much of it, only it was on its side. Millions. And they were all leaning on each other, and they were all bent like a bow, and you can not tell who is on top. So you go very quietly. You say, that one is loose. And you put your hand on it. And something about half a mile away goes tick. And everybody stands on one leg. He has been a feller for thirty years, and he says that he would rather have a bull. Fly in through the gaps, under and over, once round the light, and out where you came in, and keep your elbows to yourself. And if one of them moves it was moving anyway.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 858c0df8fbbe73339515b095cea1dd81, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: 23d8fb2588af594d25fc50df74a1bffc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ae7be804e52d4400d5981e8b9758ef11, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 53242d57a4bf661233b56c2ac8be5d26, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 13100
+    FrenzyExit: 12500
+    RestlessEnterVolume: 24846200
+    RestlessExitVolume: 24843000
+    FrenzyEnterVolume: 24893600
+    FrenzyExitVolume: 24884000

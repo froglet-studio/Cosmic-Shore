@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only One Glass and It Had Cost Her a Kingdom Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only One Glass and It Had Cost Her a Kingdom
+  Description: He was always giving dinners. And he had an ox on every spit, and people under the table, and he thought that he was the best at it. And she said that it was all right. She said, I could spend more than that on one dinner, I could spend ten million. And he said that nobody could eat that much. So they had a bet, and they got a man to be the judge. And it was the next night. And it was just an ordinary dinner, and he had a good look, and he was laughing, and he said so where is it then. And she said, that was only the starter. And they put one cup down in front of her, and it had got vinegar in it. And she had got her earrings on. And they were the two biggest pearls that there had ever been, and some king had had them. And she took one out. And she looked at him, and she dropped it in. And it fizzed. And she gave it a swirl, and then she drank it. And she had got her hand on the other one. And the judge put his hand over it and he said, no, no, you have won. And they cut that one in half, after, and they put it on a statue, for her ears. So she only ever got half a dinner on each side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3705914d53e1e5c944daa6f867221051, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c219e3f125a29b28269a8c137290def1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 19a4784be3da92fa2b5e7c4a34d20536, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 97fc068f4cc47bf90eebaf6584c5abdf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 56d119f01a0e9274fe9aa42a85a4e1ab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 59872200
+    RestlessExitVolume: 59869000
+    FrenzyEnterVolume: 59919600
+    FrenzyExitVolume: 59910000

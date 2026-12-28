@@ -343,7 +343,7 @@ SHOTS = {
     "harbour": look(at(HARB + 0.85, 0.16, 610), at(HARB - 0.3, 0.0, 590), 104, at(HARB + 0.4)),
     "far": look(HILL * 700 + S2 * 860, HILL * 260 + UP * 60, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Ash", "streams"), "sky": "Smoke"}
+PARTS = {"nucleus": "Peaks", "membrane": "Foam", "cytoplasm": ("Noongun", "streams"), "sky": "Knockingoff"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

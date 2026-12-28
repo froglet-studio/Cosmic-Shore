@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is Everybody In Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is Everybody In
+  Description: It is about ten past eight. There is one. And you say, there is one, and somebody says where. And there are six. And then you look over that way and there is a sort of a smoke, and it is them. They have come from all over. They have been up all day, they have not sat down, they can not sit down, their feet do not do that, their feet are only for hanging on. And they start to go round. And there is a hole. It was a big fir, once, and the top came off, and it went soft in the middle, and there is not very much of it now but the outside. And one goes in. It just stops flying. It is up, and it puts its arms in, and it is down. And then they all go. It is like when you pull the plug out, it is like watching it go backwards, all that sky, down a pipe. There are two thousand, and they all hang on to the inside, on top of one another, like tiles. And the hawk has got one, and nobody says anything. And then there is only one left, and it has got it wrong again, it has gone round. Everybody on the grass has stopped breathing. And they clap. Fly round with them, round and round the light, and when you get over the hole just stop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b527ed723a89fc72922cb387bd1b2094, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20ce737ed441f2e2b27d101f7abb5a59, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 43554249fb45b5fa74bb8eaf7c7d601d, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5f5a2fc45166b3803df486d1a266df77, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: caca593dbf6f2231cd9089b7a66341e3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 8798200
+    RestlessExitVolume: 8795000
+    FrenzyEnterVolume: 8845600
+    FrenzyExitVolume: 8836000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Sorry, Could We Just Get This Wood Past Cell Config
+  m_EditorClassIdentifier:
+  CellName: Sorry, Could We Just Get This Wood Past
+  Description: There were a thousand of them. Oak, and ash, and birch, and a walnut who took two people. And they had all been put in wheelbarrows, and the people of the town came out, and got hold of the handles, and said, right. And they walked. It took them a hundred days to do two miles. They did one street a week. So you would wake up, and pull the curtain, and there was a wood. It was outside the bank. It was very quiet. There were birds in it. And on the Monday they came and they pushed it round the corner. And the thing is, that where it had been looked wrong. You had walked down that street for thirty years and never thought, what this wants is a wood. And it did want one. Everybody stood there looking at the gap. Fly in over the road, go along with them between the leaves, once round, and up out of it by the walnut. If you are in a hurry, you will have to wait. It is only a wood.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0713423573afbb45fc2c582b0cb6a1bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8a3495b9165c6e5875b0a7dd950de63d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f55ad460f4e6aee5b080c2dd676abf51, type: 3}
+  Sky: {fileID: 2100000, guid: 36afd5a3e40680d15b5eaa9ae089496a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a21f4c0c2c887d317045d32bf92bac93, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f38b8f3f3d15e9a65c0e09e61097712e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 13262200
+    RestlessExitVolume: 13259000
+    FrenzyEnterVolume: 13310600
+    FrenzyExitVolume: 13301000

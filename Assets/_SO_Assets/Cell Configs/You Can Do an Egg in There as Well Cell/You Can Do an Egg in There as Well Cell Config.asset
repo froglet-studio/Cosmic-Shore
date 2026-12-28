@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Do an Egg in There as Well Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Do an Egg in There as Well
+  Description: It saves a pan. He worked it out in his second week. You put your egg in, you put your water in, you press it down, and when it goes off by itself you have got a boiled egg and a cup of tea, and you have only got one thing to wash up, and you do not wash it up. The core is the egg. It has cracked a little. It does that if you are in a hurry, and there is a bit of white coming out, that is going up like a scarf. The bubbles come off the ring at the bottom, small at first, and they join up. All the walls have gone white and rough with the chalk that is in the water. It is like a cave in here. There are people who go on holiday to see that. It is singing. It always sings the same one, but it goes flat in the middle. He has forgotten to put a tea bag in the cup. He has not found that out yet. He is looking for a sock.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dd7afeb8f525860ec5dd09eba4e9289e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f88fbadf79f87505b374b2642930136, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8aba489478b10f7fa9b8fba0d82550ce, type: 3}
+  Sky: {fileID: 2100000, guid: 5b8a33301d3ed74a57b57a2d13e22952, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 895e9e0ab60d421c5c9ff7b07cbc7c84, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6fcb6f01c676cd44594e71344f50c46e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 95024200
+    RestlessExitVolume: 95021000
+    FrenzyEnterVolume: 95080600
+    FrenzyExitVolume: 95071000

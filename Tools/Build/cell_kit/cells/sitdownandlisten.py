@@ -479,7 +479,7 @@ SHOTS = {
     "roofs": look(place(1.9, 740)[0] * (R + 260), place(1.0, 200)[0] * (R + 60), 104, place(1.7, 560)[0]),
     "far": look(-F * 760 + S * 760 + UP * 560, UP * 240, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lampions", "cytoplasm": ("Ash", "streams"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Peel", "membrane": "Chimneytops", "cytoplasm": ("Charmed", "streams"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Been Told That It Would Only Stop Her Flying Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Been Told That It Would Only Stop Her Flying
+  Description: It was the morning of his wedding and he had gone to sleep in the chair with his kilt on. And he woke up, and there was somebody by the fire, and she had got little wings. And she kissed him on the head and she went up the chimney. And he looked up the chimney. And he had got a mother, and he had got Effie, and there was a cake. And there was an old lady in the corner, warming her hands. And he said, I am not having her in here. And he threw her out in the rain. And you should not do that. And they were all dancing, and he had got the ring in his hand, and she came in at the window, and nobody else could see her. And she took it off him and she ran. And he left his own wedding. And he went up into the wood after her, and it was full of them. And every time he put his hand out, she was somewhere else. She went up a tree. She brought him some water in her hands, and an egg. And he said, I only want to hold on to you for a minute. And there was the old lady again, and she had a pot on, and there was a lot of green smoke. And she had made him a scarf. And it was pink and it was very fine. And she said, put it round her shoulders and she will not be able to go. So he did. And she was so pleased with it. And then her wings came off, first one and then the other one, on the grass. And they make them come off with a hairpin and a bit of thread, and you still jump. And there is a wedding going by at the back. It is Effie, and it is his friend.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 88f0652b35352e775415ca001ff283fc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 417ffd1a3002c0349a75010044ccd80b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: be93bf65fef1b76eac767be9d314eb24, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 88396b3c94ad4caae83e2f5540e732df, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3dff37eae992f7cb87cab9f3596d8ba8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 32652200
+    RestlessExitVolume: 32649000
+    FrenzyEnterVolume: 32698600
+    FrenzyExitVolume: 32689000

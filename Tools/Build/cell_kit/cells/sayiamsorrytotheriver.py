@@ -367,7 +367,7 @@ SHOTS = {
     "temples": look(L(0.7, 0.66, 210), L(1.3, 0.75, 90), 104, W.unit(L(1.0, 0.7))),
     "far": look(-F * 900 + S * 520 + UP * 340, -F * 160 + UP * 120, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Spore", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Paperlamps", "membrane": "Lampions", "cytoplasm": ("Procession", "even"), "sky": "Windowopen"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

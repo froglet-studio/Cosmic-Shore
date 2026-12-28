@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Only Ever Wanted the Left One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Only Ever Wanted the Left One
+  Description: It started with a sandal. You leave your shoes on the step, you've been in the garden, and in the morning you've got one. And you think, well, I must have. And then there's the lady at number nine, she's got one. There's a man lost a running shoe that he'd just bought and he put a notice on the lamp post, and somebody wrote on it, and me. It was all down the road. They thought it was a person. Well, it was a fox. They found it at the back of the allotments, it's a hundred and twenty shoes, it's got them all laid out. There's some crocs. It'd been carrying them home one at a time at night in its mouth, for months, ever so carefully, there wasn't a mark on them. Nobody's got any idea what it's for. It was asleep in the middle. And people came down with a carrier bag and they had a look, and they talked to each other, and there was a good few that said, no, it's all right, it can keep it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3b14cc07b8ccaf1994a40aea01c7a0c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 471f429577fa4eaed93b1a8913a21963, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ae85475f82d8c4b112cfc1a124643a51, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ced36ad8dbd2cd8ef6cf36609750acf7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 16600
+    FrenzyExit: 16000
+    RestlessEnterVolume: 50380200
+    RestlessExitVolume: 50377000
+    FrenzyEnterVolume: 50428600
+    FrenzyExitVolume: 50419000

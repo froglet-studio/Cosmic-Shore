@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: We Put It up on Tuesday and It Has Come Into Leaf Cell Config
+  m_EditorClassIdentifier:
+  CellName: We Put It up on Tuesday and It Has Come Into Leaf
+  Description: It takes an hour. You stand the wall up, and it is like a gate for a baby, it pulls out. And you go round, and there is a door, always at the south. And then somebody tall stands in the middle and holds up the wheel. And everybody else runs round with a pole each, and they stick one end in the wheel and one end on the wall. And then he can put his arms down. And then it is the felt, and that is some sheep. And there is a stove. And it is so warm, and there is a wind out there that has come four thousand miles without meeting anybody. And they had cut it a bit green. She did say. And on the Wednesday there was one leaf. And they said, oh, that is pretty. And it is Friday, and nobody can shut the door. And it does not want to fold up, now, it has got its feet in. And the camel has been stood there with his face on for two days, waiting to go. And he has eaten the porch. Fly in at the door, right foot first, and round by the wall, and up the poles, and out of the hole with the smoke, and say hello to the camel, and do not lean on anything, it is growing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6cecced999bc8e3a5621d74960b5c047, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 002c42936e49924904da40bf03865d0c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 24069200
+    RestlessExitVolume: 24066000
+    FrenzyEnterVolume: 24116600
+    FrenzyExitVolume: 24107000

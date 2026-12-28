@@ -309,7 +309,7 @@ SHOTS = {
     "spring": eye(_x * 560 + _y * 330 + AXIS * -330, _x * -330 + _y * 600 + AXIS * -330, AXIS, 92),
     "wires": eye(_x * 330 + _y * -330 + AXIS * -330, _x * 838 + _y * 60 + AXIS * -60, AXIS, 100),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Ash", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bakes", "cytoplasm": ("Crumbs", "clumps"), "sky": "Bothsides"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "Cholla", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are Nine of Them and One Hose Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are Nine of Them and One Hose
+  Description: The core is a caver. That is Colin, under there. They go in clean at ten, all nine of them, and it is a quarter to five now and they have come out as one thing. It is mud. It is up their sleeves and it is in their sandwiches. Nobody can tell who is who, and Mrs Pike will not have them in the van. She has got a hose. She has got a line up between two trees and round the back of the cave and round again, with nine boiler suits on it by the legs, and nine pairs of socks, and she does them one at a time, turn round, arms up. A nose comes out. Oh, it is you, she says. She did eight, and then there was one left, and a nose came out, and she had never seen that nose before. He was ever so polite. He had gone in in the March, with a club from Rotherham, and he had stopped to do up his boot. He had a cup of tea and he asked who had won the cup. And he got in the van. So that is eight of hers, and one of somebody else's, and that was when she turned round and looked at the hole.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 479e4b8ca2cda98c9e71426b4d656d70, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6c2e4d0d00b070ecb3795a122a133390, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 85179200
+    RestlessExitVolume: 85176000
+    FrenzyEnterVolume: 85232600
+    FrenzyExitVolume: 85223000

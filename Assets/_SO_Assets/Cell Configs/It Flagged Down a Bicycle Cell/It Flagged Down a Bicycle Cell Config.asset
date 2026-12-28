@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Flagged Down a Bicycle Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Flagged Down a Bicycle
+  Description: They don't drink. That's what it means, the name, somebody told me, it means no drink. They get it all out of the leaves. But it was forty-four degrees that week, and there wasn't any in the leaves. And there's some people coming down the hill on bicycles, and there's one sat in the middle of the road. So they stopped. They thought it'd go away, that's what they do, they go up a tree. It came towards them. It walked up to the first bicycle and it put its hand on the wheel and it climbed up the front of it, and it looked her in the face. She'd got a bottle. She tipped it up, and it took hold of it. It took hold of her hand as well. It had the lot. It had his too. They're all just stood there in the sun with their helmets on and nobody's saying a word. You could hear it swallowing. And then it got down and it went off into the trees, and nobody's going to believe them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18b8dab26244b71db5a197d8473928ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2d3251beb35cf44bc8d4c0b2169c603c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 42d3489d65b24485282a6341d507fb53, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 645f8d4dbd053ebf97b7ffcaecac42e2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7a7f7cb5fb4a49046f484a2815382336, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 34202200
+    RestlessExitVolume: 34199000
+    FrenzyEnterVolume: 34254600
+    FrenzyExitVolume: 34245000

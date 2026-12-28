@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Much Too Hot to Get Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Much Too Hot to Get Up
+  Description: They jump. Everybody knows that, it's on the coins and the aeroplanes, thirty feet at a go. You've come nine thousand miles to have a look at it. And there's one under a tree, and it's lying on its side with its head propped on its hand and one leg up, like somebody's uncle at the beach. It's got muscles. It's scratching its stomach. It looks at you, and then it looks a bit to one side of you. It's been licking its arms, it's dug a hole down to where it's cool and got its hip in it, and it's going to be there till about six. There's nineteen of them, there's one under every tree there is, and they're all doing that. There's a fly on its nose. It'll move when the shade does. It's about a foot an hour. It doesn't get up for that either.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fc5f50c8211894c51344c597b60c0d3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8117b8fc578433e57929ec15c4be18c1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56302392f73a38c9d8032f568b534f88, type: 3}
+  Sky: {fileID: 2100000, guid: 018e30275ed0fde76aa0a0e49f38dc2b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d64dc5c49e2d9107e8f7685959947a20, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 873bfc1e7dbc0cd519315e1af5617c32, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 23600
+    FrenzyExit: 23000
+    RestlessEnterVolume: 17532200
+    RestlessExitVolume: 17529000
+    FrenzyEnterVolume: 17583600
+    FrenzyExitVolume: 17574000

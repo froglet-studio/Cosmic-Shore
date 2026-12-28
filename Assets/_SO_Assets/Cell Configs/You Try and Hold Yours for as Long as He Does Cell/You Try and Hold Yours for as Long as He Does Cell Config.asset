@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Try and Hold Yours for as Long as He Does Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Try and Hold Yours for as Long as He Does
+  Description: It was a box, and it was glass at the front, so that you could see. And they filled it up with water, right up to the top, with buckets. And they locked his feet into the lid, and then they picked up the lid, with him on it, and they turned him over and they put him in on his head. And they did up all of the padlocks. And he said, take a breath when I do. So everybody did, the whole theatre, thousands of them. And there was a man standing next to it with an axe, just in case. And they pulled the curtains, and the band played a song about the bottom of the sea. And after a minute everybody had breathed out. And it went on. And there were people standing on their seats. And the man with the axe picked it up. It was two minutes, and there was a lady who had fainted. And then he came out from the curtains and he was dripping wet, and he was smiling. And they looked at the box, and it was still full, and it was still locked. He never told anybody. He said that it was easy to get out. The hard bit was making it look hard.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 67c82534d6782b2986c83754a8f6e59f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f2f138a815e23ec7bf41302b52dccc2d, type: 3}
+  Sky: {fileID: 2100000, guid: c3729d0a65e045d09c0c23f1d0e6820e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9493700ad4af1b07ddd60a3153b1467f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fdfa0bf44ecf642261f4cb05734d863c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 116886200
+    RestlessExitVolume: 116883000
+    FrenzyEnterVolume: 116932600
+    FrenzyExitVolume: 116923000

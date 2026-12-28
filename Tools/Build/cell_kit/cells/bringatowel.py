@@ -344,7 +344,7 @@ SHOTS = {
     "bottle": look(at(-0.70, -0.24, 700), at(-0.2, 0.05, 620), 104, at(-0.5, -0.1)),
     "far": look(at(0.75, 0.62, 1120), at(0.0, 0.3, 480), 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bunting", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Signposts", "membrane": "Arkworks", "cytoplasm": ("Joinery", "even"), "sky": "Rightout"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

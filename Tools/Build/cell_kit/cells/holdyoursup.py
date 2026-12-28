@@ -310,7 +310,7 @@ SHOTS = {
     "row": look(bowl(300, 2.0, 66)[0], bowl(300, 2.9, 62)[0], 104, bowl(300, 2.4)[1]),
     "far": look(E * 900 - N * 420 + UP * 420, UP * 520, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bunting", "cytoplasm": ("Petal", "clumps"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Signposts", "membrane": "Hands", "cytoplasm": ("Fireworks", "clumps"), "sky": "Holdstill"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

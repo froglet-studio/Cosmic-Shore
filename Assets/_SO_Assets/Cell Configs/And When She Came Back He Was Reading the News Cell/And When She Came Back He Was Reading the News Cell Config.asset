@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: And When She Came Back He Was Reading the News Cell Config
+  m_EditorClassIdentifier:
+  CellName: And When She Came Back He Was Reading the News
+  Description: It is a lady, and she has gone to the cupboard, and she has opened it. And there is nothing in it at all. There is a hook. And there is a dog, and he is sitting very nicely. So she went out to get him some bread, and when she came back he was dead. And she went out to get him a coffin, and when she came back he was laughing! And every time that she goes out he does something else. He was standing on his head. He was playing the flute. He was riding a goat, and he was feeding the cat, and he was dressed in his clothes. And he always stops just when she gets there and he looks at her. And I think that it is not about the bone. I think that he does it because she keeps coming back. If you had a cupboard with a bone in it, then she would give him the bone, and that would be the end, and he would go to sleep. But it was empty, so there are fourteen more bits. And my dad says that is what he told my mum about the shed. And our dog knows when we are coming. He is at the door before the car. And I said, how? And it is because the house smells less and less of you all day, and when there is only that much left, it is nearly time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a6cdd55768322207ed8ef3049f065cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd937528b686c54b41b0e8882c8d015a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5fd6f84eaf9a18fbecabda32886e8db3, type: 3}
+  Sky: {fileID: 2100000, guid: 2217f417c8ea791c16e56cf90291eede, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b81e16c7b4166065cef23d52205cc044, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 738d5bedd140a5edb84ef23a1782197f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 20348200
+    RestlessExitVolume: 20345000
+    FrenzyEnterVolume: 20394600
+    FrenzyExitVolume: 20385000

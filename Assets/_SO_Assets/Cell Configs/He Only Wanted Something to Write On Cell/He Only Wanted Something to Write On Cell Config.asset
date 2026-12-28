@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Wanted Something to Write On Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Wanted Something to Write On
+  Description: He was a monk, and he had got to make a prayer book, and there was not any paper. There was only skin, off a goat, and it cost a lot. So he got an old book, that nobody was reading. It was only sums. And he scraped it. He got some milk, or it might have been some orange, and he rubbed it, and he scraped it with a stone, until all of the words had gone. And he cut the pages in half, and he turned them round, and he wrote his prayers going the other way. It was a very good prayer book. It had candle wax on it, and it went mouldy at one end, and somebody painted some saints in it, to make it look dearer. That was eight hundred years. And then somebody looked at it sideways, and he could see something. There was a circle. It was the sums. It was the only one that there was, in all the world. It was the cleverest man that there has ever been, telling his friend how he had done it, and he had never told anybody else. Some of it was behind the saints, where nobody could get at it. So they took it to a place with a machine as big as a football ground, and they shone a light on it that was not a light. And it can see the iron, in the ink. And the words came up, one line at a time. He says, I am writing this down because I think that somebody who is not born yet will want it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1a2bd896a6499edeaee8b01400c77a7a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5a520b291883a1ab8060b3634fcf7f80, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2e292db7206f721f4de07ff8f6d47097, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 412a6c7d31d8d2e610e2cf9614224acf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 24f1266538daecfee1d0bed2af36862f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 21818200
+    RestlessExitVolume: 21815000
+    FrenzyEnterVolume: 21865600
+    FrenzyExitVolume: 21856000

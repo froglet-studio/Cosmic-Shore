@@ -16,7 +16,7 @@ KEY = "argus"
 SEED = 1080
 NAME = "Well, What Do You Think"
 DESCRIPTION = "He is a brown pheasant until he opens his wings, and then he is a funnel, as wide as he is long, lined with rows of golden balls that look solid and are painted on. She is standing in front of it. She has seen three of these today. His head is at the back, and he is looking round the edge to find out what she thinks. Fly down the funnel to the core."
-PARTS = {"nucleus": "Bud", "membrane": "Foam", "cytoplasm": ("Feather", "clumps"), "sky": "Spiral"}
+PARTS = {"nucleus": "Donotlook", "membrane": "Templesteps", "cytoplasm": ("Feather", "clumps"), "sky": "Domes"}
 ORIGIN = {
     "maker": "a living argus and the patch of forest floor that he sweeps every morning",
     "today": "what is shown on a surface is flat",
@@ -181,7 +181,7 @@ SHOTS = {
 }
 FLORA = [
     {"species": "FanPalm", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Monstera", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Orchid", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]

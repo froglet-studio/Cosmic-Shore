@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Weed That Came up Round a Shopping Basket Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Weed That Came up Round a Shopping Basket
+  Description: It is on the bank. It is on the post office, and the museum, and it is on the back of a lot of money. And everybody thinks that somebody must have sat down and thought of it. And it was a basket. It was a small basket, with some cups in, and somebody had put it down on the hill, and they had put a tile on the top to keep the rain out. And it had got put down on a weed. And nobody was cross with it. And it came up in the spring, and it could not go up, so it went out, and it went round. And it got as far as the tile. And it did not know what to do about that, so it curled over at the corners, like you do if you are waiting. And there was a man. He was on his way back from something else. And he stopped. And he said, nobody move. And it is two and a half thousand years, and it has been holding up banks. And the weed is still there. It is at the back of the car park, and it has got as far as a bucket. Fly in between the leaves, up the inside of the basket, and round the light, and out under the tile by the curly corner, and if you see something nice behind the bins, stop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 07fb15012143c5fd987c032b922aea61, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e7ad1950c0170306ae36df7199296780, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: df3554f9c3f5ef9bcaa3e79c97581bd9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 22191200
+    RestlessExitVolume: 22188000
+    FrenzyEnterVolume: 22239600
+    FrenzyExitVolume: 22230000

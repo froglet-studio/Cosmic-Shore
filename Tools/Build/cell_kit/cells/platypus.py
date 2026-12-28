@@ -15,7 +15,7 @@ KEY = "platypus"
 SEED = 599
 NAME = "Somebody Sewed This Together"
 DESCRIPTION = "A platypus is curled round the core. It has the bill of one animal, the coat of another, the tail of a third, and you can see where they were sewn. There is a label. Fly along the stitches at the neck, down the middle of the back, over the tail, and read what the label says, which is nothing."
-PARTS = {"nucleus": "Cone", "membrane": "Ripples", "cytoplasm": ("Spore", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Ark", "membrane": "Twobytwo", "cytoplasm": ("Hatchery", "even"), "sky": "Overgrown"}
 ORIGIN = {
     "maker": "a needle, a good deal of thread, and three animals",
     "today": "a creature is one species from nose to tail",
@@ -202,7 +202,7 @@ SHOTS = {
     "tail": {"pos": at(820, -100, 740).tolist(), "target": at(460, -60, 0).tolist(), "fov": 100},
 }
 FLORA = [
-    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "TreeFern", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Banksia", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Horsetail", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},

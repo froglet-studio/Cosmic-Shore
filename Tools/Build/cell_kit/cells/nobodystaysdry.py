@@ -467,7 +467,7 @@ SHOTS = {
     "temple": look(at_(2.9, 20, 300)[0], at_(3.5, 60, 60)[0], 104, at_(2.9, 0)[1]),
     "far": look(-F * 800 + S * 660 + UP * 660, UP * 60, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Drizzle", "cytoplasm": ("Orchard", "clumps"), "sky": "Dawn"}
+PARTS = {"nucleus": "Peel", "membrane": "Waterpark", "cytoplasm": ("Orchard", "clumps"), "sky": "Dawn"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

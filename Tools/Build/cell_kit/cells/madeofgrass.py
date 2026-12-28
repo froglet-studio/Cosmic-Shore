@@ -359,7 +359,7 @@ SHOTS = {
     "carry": look(spot(0.75, 0.80, 850), spot(1.4, 0.55, 670), 104, spot(1.1, 0.7, 1.0)),
     "old": look(spot(3.6, 0.30, 790), spot(2.85, 0.0, 520), 104, spot(3.1, 0.2, 1.0)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Leaf", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "Viaducts", "membrane": "Frogs", "cytoplasm": ("Leaf", "streams"), "sky": "Somewhereelse"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

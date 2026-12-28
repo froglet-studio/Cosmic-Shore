@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Your Call Is Important to Us Cell Config
+  m_EditorClassIdentifier:
+  CellName: Your Call Is Important to Us
+  Description: The core is the telephone. He is in a queue, it says, and somebody will be with him shortly, and here is some music. It is the pan pipes. He only wanted to ask what day they come for the bins. He was number forty and now he is number thirty eight, and then a lady came on and said thank you for waiting, and he said hello, hello, yes, and it was not a lady. He has done the washing up with it under his chin. He has got the lead round the table twice and once round the cat. There are all the others in the queue, you can see them, they go right round, and the ones who are near the front have got beards. By eleven he had begun to hum it. By twelve he had put in a bit of his own for the left hand. And then it stops, and a real voice says hello, how can I help. He asks her if she could put him back on for a minute. It was just coming up to the good part.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5d5e9e47473bcd2d78aacb01d14cd439, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: adc8d94e74099b2f6a4642ca7f3c453c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 62637200
+    RestlessExitVolume: 62634000
+    FrenzyEnterVolume: 62691600
+    FrenzyExitVolume: 62682000

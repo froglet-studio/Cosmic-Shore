@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Asked If He Could Do One More Before He Went Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Asked If He Could Do One More Before He Went
+  Description: He played the harp and he sang, and he was the best there was. And he went to a competition over the sea and he won all of it. And he came home on a ship with all of his prizes in a box. And the sailors looked at the box, and they looked at each other. And they said, you can jump off or we can push you off. And he said, can I do a song first. And they had never heard him, and it was usually a lot of money. So they all went down to the back end of the ship and they sat in a row. And he put on his best things, the long one with the gold edge. And he stood up at the front and he did a very high one. And then he jumped, in all of it, with the harp. And there had been some dolphins going along beside, and they had come up to hear. And one of them went under him and it came up, and he was sitting on it. And it took him all the way home. And he got there before the ship did. And the sailors came in and they said, he is very well, he liked it there, he is stopping on. And he came out from behind the curtain.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13576aa3603b3465161c540189ede60c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 906277f51d3ec2700d0694a4849e9e71, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eee7e37acbac7e1d3b0a32ae73316783, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 65048200
+    RestlessExitVolume: 65045000
+    FrenzyEnterVolume: 65095600
+    FrenzyExitVolume: 65086000

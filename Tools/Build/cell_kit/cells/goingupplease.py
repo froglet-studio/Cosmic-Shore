@@ -523,7 +523,7 @@ SHOTS = {
     "church": look(G(334, 420, 20), G(334, 420, 300), 108, UP),
     "far": look(F * 760 - S * 660 + UP * 860, UP * 640, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Filings", "cytoplasm": ("Workbench", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Grandhotel", "cytoplasm": ("Workbench", "layers"), "sky": "Lunchbreak"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

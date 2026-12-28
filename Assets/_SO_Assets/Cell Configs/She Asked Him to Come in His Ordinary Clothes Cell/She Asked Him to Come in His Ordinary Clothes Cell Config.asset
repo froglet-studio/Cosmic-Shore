@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Asked Him to Come in His Ordinary Clothes Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Asked Him to Come in His Ordinary Clothes
+  Description: He used to come and see her in the evening, and he was very nice, and he was quite ordinary. And he had told her who he was. And she said to her old nurse, he is only the king of the gods. And it was not her old nurse, it was his wife, and she had got a wig on. And she said, that is what they all say, dear. She said, I would ask him to prove it. I would ask him to come as he is when he is at home. And so she thought about it. And he came, and she said, will you give me something. And he said, anything, I promise, and he did it on the river, and that is the one that you cannot break. And she said, I want to see you how you really are. And he said, oh no. And he put his hand over her mouth, but it was out. So he went up, and he got the smallest one that he had. He had got big ones and he had got a little one, and he left the big ones. And he put the rain on, and he came back down, and he was as quiet as he could be. And it was the roof first. And there was a baby, and it had not been born yet, and he got it out just in time. And he had nowhere to put it. So he sewed it in his leg.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1977655252302819d2b5992e059bf4a0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 84977fba3fa3e3bf0f6541e94327dc7b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6f248cc2987b356f1506327703c741ec, type: 3}
+  Sky: {fileID: 2100000, guid: 185e3cb9b0b24d7275212c15724f5fdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c35726b8bc3a715d76957aa0ac7866c1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aa42b1804fdf32d8480fac1eedb9ca41, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 63653200
+    RestlessExitVolume: 63650000
+    FrenzyEnterVolume: 63700600
+    FrenzyExitVolume: 63691000

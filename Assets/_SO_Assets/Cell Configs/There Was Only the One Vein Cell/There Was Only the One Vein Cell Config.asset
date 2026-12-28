@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Only the One Vein Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Only the One Vein
+  Description: He was as tall as the cliffs and he was bronze all the way through. And he had one job. He had to go round the island three times every day, and if there was a boat he threw a rock at it. And if they got off the boat then he got into a fire until he was red hot and he gave them a cuddle. That is what it says. And nobody could hurt him because there was nothing to hurt. Only he did have one vein. It went from his neck right down to his foot, and it was not blood in it, it was sort of gold. And there was a nail in his ankle to keep it all in. Like a plug. And a boat came, and there was a lady on it, and she did not throw anything. She just talked to him. She said, you could live for ever, and I know how to do it, and I only need to have a look at that nail. And he let her. And it all ran out on the beach like hot lead and he stood there for a bit. And then he did not. And I said to my mum, why did he let her. And she said that nobody had ever talked to him before. And there is a bath at my nan's, and I always hold the plug in with my foot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 33e1f0066aa9ed77c8ccc724779eba3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5294bc4dc884191deafe2ee5a176206d, type: 3}
+  Sky: {fileID: 2100000, guid: 3a3eda96430e3c4cdb88fd478a5fad87, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4d040db37f0cc4fce5e9b7af4f3aed36, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b9dc3848e32a311df93eb6cfd1f84341, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 34683200
+    RestlessExitVolume: 34680000
+    FrenzyEnterVolume: 34729600
+    FrenzyExitVolume: 34720000

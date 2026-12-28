@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Second Violins, That Was a Leaf Cell Config
+  m_EditorClassIdentifier:
+  CellName: Second Violins, That Was a Leaf
+  Description: The core is the big drum, which is a puffball, and it must on no account be hit hard. There are nine beetles and a cricket, and the cricket is the only one who was born with an instrument, and he does go on about it. The conductor is a stick insect. Nobody has ever been able to tell when she has started. The woodlouse on the triangle has got one note to play in the whole evening, and he has been counting since the interval, and he rolls up into a ball if anybody looks at him. It is raining outside, on the bark, in a different time altogether, and it is putting the second violins off. They are doing the slow movement. It is about a leaf. Half way through, a real one came down the hole in the roof and landed on the music, and they played it, and it was the best that it has ever gone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d74ed672379a2012992adba64a5f6334, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 87d55e4c1bb6e12a7ba88b033f209ba9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6312d3dd7e27d1b4a5762b48fcb7c2a5, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1603ebef9817c0b423c78e5b4e6f626a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ec9d40d3f473de462cddbf9c10e991df, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 23600
+    FrenzyExit: 23000
+    RestlessEnterVolume: 117711200
+    RestlessExitVolume: 117708000
+    FrenzyEnterVolume: 117763600
+    FrenzyExitVolume: 117754000

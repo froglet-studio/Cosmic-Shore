@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Gave Three Gallons, and They Dropped It Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Gave Three Gallons, and They Dropped It
+  Description: Nobody knew what a cow would do in an aeroplane. So they got one. She was a good one, she had to be done three times a day, and they put her in, and it was only a small aeroplane, and she had her own bit of straw. And they went up. And a man milked her. He was the first man that ever did. And they put it in paper cartons, and they let it out, on little parachutes, over the town, and everybody ran about underneath with their arms up. There is a song about her now, and they do it every year, in February. She was called something else, but after that she was called Sky Queen.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df59abaf5c2c934f50ca6f5a9e0680c5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5fdddf6e477ffea2c9cd52330945c2df, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: 699c0a50054e82f58daa16c1dd31419b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 773bc98cc04d974fc85a8cfdde4db151, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c6d5382d73f66fedfa8e807fc81e13b1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 20163200
+    RestlessExitVolume: 20160000
+    FrenzyEnterVolume: 20210600
+    FrenzyExitVolume: 20201000

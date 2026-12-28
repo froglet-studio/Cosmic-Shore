@@ -16,7 +16,7 @@ KEY = "cormorant"
 SEED = 1160
 NAME = "Nobody Told Its Feathers"
 DESCRIPTION = "It dives all day, for a living, and it is very good at it, and it gets soaked to the skin. A duck does not. A duck has oil. So in between it has to stand on a post with its arms out until it is dry, like somebody waiting to be measured for a coat, and everyone who goes by has a look. The core is warm, so it has come to stand behind that. Come in over the water, up under one wing, between its chest and the core, and out over the other. Do not drip."
-PARTS = {"nucleus": "SeedHead", "membrane": "Wicker", "cytoplasm": ("Drop", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Pelicanpost", "membrane": "Baobab", "cytoplasm": ("Quayside", "layers"), "sky": "Sunburst"}
 ORIGIN = {
     "maker": "a living cormorant on a harbour post",
     "today": "a creature is made right for what it does",
@@ -156,7 +156,7 @@ SHOTS = {
 }
 FLORA = [
     {"species": "Bladderwrack", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
-    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 1.0},
     {"species": "SeaHolly", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Marram", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.4},
 ]

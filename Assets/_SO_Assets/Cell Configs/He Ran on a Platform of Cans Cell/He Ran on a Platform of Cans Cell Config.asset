@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Ran on a Platform of Cans Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Ran on a Platform of Cans
+  Description: It's a very small town, it's in Texas, it's mostly a shop. And there's a man wants to be mayor, and he's not from there. And they've said, well, if he can be mayor, the goat can be mayor. So they've had a vote. It's Clay Henry. He lives outside the shop in a pen, and people bring him a beer. He doesn't need a glass. He gets hold of it by the neck and he tips it up, glug glug glug, and he puts the empty down with the other empties. And he's got in. He got in by miles. And he's done all right. He's not put anything up. He's not shut anything. You go and see him about your drains, and he looks at you, sideways, and he has a think, and you feel better. The other man's still in the shop, most days, going on about it. And after him his lad was mayor. And after him, his lad. You can say what you like about it but they've never had a scandal. They had one. It was over a cabbage.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0f549fa32a6ac50c679154c7562394d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2886ea4267522cd4f8619d2f4ad32a23, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 48728200
+    RestlessExitVolume: 48725000
+    FrenzyEnterVolume: 48777600
+    FrenzyExitVolume: 48768000

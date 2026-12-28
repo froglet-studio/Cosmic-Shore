@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Worried About the One in the Red Hat Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Worried About the One in the Red Hat
+  Description: The core is his head. He is a grouper, and he comes on Thursdays. He has a ticket for the season. He likes to get there when it is quiet, and settle down by the glass, and see what they have got in. They have a lot of small ones, that go about in twos with a big one at each end. He is fond of those. There is an attendant, who sleeps with his eyes open. And there is the one in the red hat. She comes and she sits on the bench, and she looks at him, and he does not think that she is well. She has stopped having a sandwich. He has not got a way to ask. So he comes up very close, and he does the thing with his mouth, and she always laughs at that. He would not miss a Thursday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2ec52d87b8cb902e399b7700c557b5d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd937528b686c54b41b0e8882c8d015a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0605de5e7dbf45b1db7e14582b0469f6, type: 3}
+  Sky: {fileID: 2100000, guid: 511c50d8d5edc91165c08bd9e3686750, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 963b26065a6bf3b4ff86cdedc4b2ed05, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 014bdf518f66192ad837eae3ef2e5a0e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 47909200
+    RestlessExitVolume: 47906000
+    FrenzyEnterVolume: 47961600
+    FrenzyExitVolume: 47952000

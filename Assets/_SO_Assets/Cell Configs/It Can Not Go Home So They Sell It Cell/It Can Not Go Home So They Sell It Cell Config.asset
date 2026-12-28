@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Can Not Go Home So They Sell It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Can Not Go Home So They Sell It
+  Description: It is a boat, and it is as round as a bowl, and it is made of sticks with some skins stretched on, and they put it in at the top of the river. And it is full of wine. And there is a man on each side with a stick, and one of them pulls and the other one pushes, and it goes round and round, and it does not matter, it is a river, it knows where to go. And there is a donkey in it. He is standing up in the middle, with the jars. And he looks quite pleased. And I said, what is he for? And it goes all the way down to a great big city, for weeks and weeks. And they sell the wine. And then they sell the boat! They sell all of the sticks, and the straw. Because you can not go back up. It is a very strong river, and it is a round boat. There is not a front to it. So they take the skins off, and they fold them up, and they put them on the donkey. And they walk home. And the donkey carries the boat. So he had a ride, and then the boat has a ride. And a man came from Greece, and he saw that, and he had seen everything, and he said that after the city itself, it was the best thing in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8560d9a93bc7a833c93af2144efbb26, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: a47dbfe1e54dee3555fef923bf911802, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8c11acac948fc5997ce11e61768f4771, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4313c3f087b26eb2295cd79ddcafc697, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 60368200
+    RestlessExitVolume: 60365000
+    FrenzyEnterVolume: 60415600
+    FrenzyExitVolume: 60406000

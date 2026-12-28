@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Says Exit and Then It Says What Is After Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Says Exit and Then It Says What Is After Him
+  Description: He had got it into his head that his wife liked his friend better. And she did not. And everybody told him, and he sent somebody off to ask a god, and the god wrote back, and it said, she did not. And he said, well, that is wrong. And then there was a boy who was ill. And then she fell down, and a lady came out and she said, she is dead, are you happy now. And there was a baby, and he had sent her away on a ship. And the man who took her put her down on a beach, with some gold, in a storm. And then a bear came. And it is the only thing that it says about it. It says that he goes out, and that a bear goes out after him. And a shepherd had the baby. And it was sixteen years. And somebody comes on with an hourglass and tells you, so that you do not have to sit there. And the king had been sorry every single day. And his girl came home and he did not know her, and then he did. And the lady said, I have got a statue of your wife, it is only just finished, do not touch it, it is wet. And she pulled the curtain. And it was very good. And he said, but she had not got all of those lines by her eyes. And she said, he has done her how she would be now. And nobody said anything for a bit. And she said, music. And there was some. And it put its foot down off the box. And it took hold of his hand. And he said, oh, she is warm.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 77674c4a4dd31a21fd3b41119e64581b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2bbd601911dc534e61312e249baa7ca5, type: 3}
+  Sky: {fileID: 2100000, guid: 15c60c8c544d4d3fcee2eb505bec554d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3349a50d2aebc7c60bbb7b6901069b3d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ebcd870fd91fad543151f6d0a37c8bde, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 57697200
+    RestlessExitVolume: 57694000
+    FrenzyEnterVolume: 57743600
+    FrenzyExitVolume: 57734000

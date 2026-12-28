@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: What Is It, It Is a Dog, They Are All Dogs Cell Config
+  m_EditorClassIdentifier:
+  CellName: What Is It, It Is a Dog, They Are All Dogs
+  Description: It is somebody's birthday and he is three. And they got a tree in. He was reasonable. And he comes in, and he does not say anything, he just gets it out of his pocket and he blows. And it goes on for ever. It goes round the lights. And then he starts to twist it, and it screams, it is a horrible noise, everybody has got their shoulders up by their ears. And that is a nose, and that is an ear, and that is an ear. And he says, what would you like. And one says, a dragon. And he goes, squeak, squeak, squeak, and he gives it to him. And it is a dog. And one says, a digger. Squeak, squeak. And that is quite a good dog. And there is a very small one at the back with her finger in her mouth. And he bends down, and he is a long way up. And she says, a tree. And he has to think. And he gives her the whole balloon, just as it is, he does not twist it at all. And she holds it. And it stands up. Fly along the sausages, round and over and round, and mind the gorse, and what is it, it is a dog, they are all dogs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9f2369a00b4a930e4a6e0165a8212974, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5105092809e2048c0148d0f98efd81b7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 520937d80043eee5b89955005cb0c536, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 10827200
+    RestlessExitVolume: 10824000
+    FrenzyEnterVolume: 10874600
+    FrenzyExitVolume: 10865000

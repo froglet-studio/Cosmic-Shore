@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Still Quite a Long Way Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Still Quite a Long Way Off
+  Description: The core is the door knob. He has got his hand on it. He looked back, the way that you do, and there was somebody coming, and so he held the door. That was before he saw how far off it was. The other man is a dot. He is on the far side of the park. He had been having a nice walk. Now he has got to run, and he is not a man who runs, and he has got a large fern. He puts his hand up to say you are very kind. The first man shakes his head and he smiles, to say no, no, take your time. All the heat is going out of the library. A page has blown right across the reading room, and there is a leaf on the desk. They have both thought the same thing. If I had been two seconds quicker. He is at the pond. He has done the sort of run that is only a walk with the arms going. He is not even coming to the library.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c02ca24b48bd9056b3d14ff4d13ea1f0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 74e25ae882c4f4ff7753180b921c33a8, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2e0ff36229a395cbabba8864c9f0eed6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3ef2c57cafdc5c8dfa1bb2114e565b69, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 154897200
+    RestlessExitVolume: 154894000
+    FrenzyEnterVolume: 154952600
+    FrenzyExitVolume: 154943000

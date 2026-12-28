@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Fell Asleep Because It Went on So Long Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Fell Asleep Because It Went on So Long
+  Description: It was all grey. The grass was grey and the house was grey, and her aunt had gone grey, and she never laughed. And there was a trapdoor in the floor for when it came. And her aunt got in, and the dog went under the bed, and so she had to go and get him. And the house went round two or three times and then it went up. It went up like a balloon. And it was in the very middle, where there is no wind. And it went for miles. And the dog fell down the hole, and she saw his ear sticking up! It was holding him up, the air was. And she pulled him in by the ear and she shut the lid. And she thought that they were going to be all smashed up. But hours and hours went past, and it did not happen. And you can only be frightened for so long. So she got into bed and the dog got in as well, and she went to sleep. And I like that bit best. And after that it was all colours. And they are not red shoes, they are silver. They were only red for the film, because it was new to have colours and red looked better. And a real one did do it to somebody. He was called Matt and he was nineteen and he was in a caravan. And it threw him further than anybody has ever gone, it was nearly a quarter of a mile, and he landed in a field, and he only had a cut on his head. And it was from the lamp.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 524017838af02d17fe980772f6ff4e96, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 88f8b9ecd06d16fb2e9187f6e2afbdde, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: beb194675d52c6daad289e7144cadb55, type: 3}
+  Sky: {fileID: 2100000, guid: 185e3cb9b0b24d7275212c15724f5fdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: caea380e25b7cc629be19e0ee984c418, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fc10041e9ed2675a17a1a6325a2ed589, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 31998200
+    RestlessExitVolume: 31995000
+    FrenzyEnterVolume: 32045600
+    FrenzyExitVolume: 32036000

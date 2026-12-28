@@ -384,7 +384,7 @@ SHOTS = {
     "river": look(W.unit(F + S * 0.75 + UP * 0.35) * (R + 330), W.unit(F * 0.8 + UP * 0.6) * (R + 60), 104, UP + S * 0.5),
     "far": look(F * 1000 + S * 120 + UP * 260, UP * 40, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Drop", "layers"), "sky": "Smoke"}
+PARTS = {"nucleus": "Showers", "membrane": "Rainclouds", "cytoplasm": ("Downpour", "layers"), "sky": "Fourthattempt"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

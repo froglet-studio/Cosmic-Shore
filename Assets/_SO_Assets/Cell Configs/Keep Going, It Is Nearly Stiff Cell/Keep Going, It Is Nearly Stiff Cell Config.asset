@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Keep Going, It Is Nearly Stiff Cell Config
+  m_EditorClassIdentifier:
+  CellName: Keep Going, It Is Nearly Stiff
+  Description: It hasn't rained since April. It rained today. They've all come to one branch, over what's going to be a pond, and she's got a cup of something out of herself and she is kicking it. She's got her back legs going like a whisk. The others have come to help, she didn't ask them, they just climbed on and started. It takes all night. If you stop it goes flat. By the morning it's as big as a football and it's gone hard outside, like a meringue, and there are a thousand eggs in the soft part. Four days later the bottom gives way and everybody falls out, into the pond, if there is one. You've got to get it over the pond. That's the thing to remember. One of them last year did it over a road.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fe015be4f21ab70cac0975957a72a7d0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2584b874309e0e6c6947656f5508b834, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d56ed12f49d5f1f261ba4964ad7f2777, type: 3}
+  Sky: {fileID: 2100000, guid: bf0861c1c4a9aa3275977819e805a53d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f93f9f5a27f428831f7fdd4e1b75f2ff, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cebe2d1bd8d261fc952e6fdd450cb713, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 17700
+    FrenzyExit: 17100
+    RestlessEnterVolume: 31089200
+    RestlessExitVolume: 31086000
+    FrenzyEnterVolume: 31139600
+    FrenzyExitVolume: 31130000

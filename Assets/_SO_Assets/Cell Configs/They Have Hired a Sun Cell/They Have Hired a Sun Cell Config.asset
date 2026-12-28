@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Hired a Sun Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Hired a Sun
+  Description: The core is the sun. It is hired. It comes on a lorry, and there is a man called Barry who comes with it, and you get it from the Saturday to the Saturday. They are moles. They do not see very well, and they have never been to the real one, because it is too bright and there are owls. But they do like to get away. So they all come down here, a hundred and twelve of them, with towels, and somebody has got a windbreak, and Barry switches it on at ten. They cannot see it. They can feel it on their fronts. They lie there in rows with dark glasses on, and every so often a whistle goes, and they all turn over. There is sand. There is a small sea, and it is a puddle, and it has got a deckchair attendant. Grandfather has gone in up to his knees with his trousers rolled up. He says that it is bracing. The little ones have dug a hole. Nobody can get them out of it. They have dug all the way to Tuesday, and they have come up in somebody's lawn, and it was raining, and they have gone straight back down to tell everybody how lucky they are.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9946d22160351c5b818f597e8d6fc296, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a67b50646fb2b92c646dd7f0bf24589a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a49cecb75a2778c5f8f4ec9c569bd16c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 23400
+    FrenzyExit: 22800
+    RestlessEnterVolume: 155006200
+    RestlessExitVolume: 155003000
+    FrenzyEnterVolume: 155060600
+    FrenzyExitVolume: 155051000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Cow Had Been Up a Ladder Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Cow Had Been Up a Ladder
+  Description: It was against the law to make whisky, or to sell it, or to carry it about, and so a good many people had taken up walking in the woods at night. They were not hard to follow. They went the same way each time and the grass was flat. Then for a while the officers could not find any footprints at all. There were only cows. There was one cow in particular, who went out at about eleven every evening, on her own, in a hurry, straight into the thickest part of the wood, and came back at four walking much more slowly. One of the officers got down and looked at it with a lantern. She had only got two feet. After a bit she had gone over a gate, and then she had stopped and struck a match. What they found was a shoe. It had a strip of metal on the bottom, and on that there were two blocks of wood, cut to look like a cow. It had come out of a detective story, where the man does it with a horse. The core is the still, and it is copper, and there is somebody's supper keeping warm on the top of it. The real cow is over by the tree. They have asked her, and she did not see anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cd895433b7a9438ee89b903cf3edbed2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2e3a14f85b9e3f4d8986a7409e11dce8, type: 3}
+  Sky: {fileID: 2100000, guid: 20d8f5cb0706728aafac4bbe1a34e44d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f9b964da85310c3f14e93e00aec9213d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6a9d14764a1c67b1e2b8370c95d7bc16, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 82183200
+    RestlessExitVolume: 82180000
+    FrenzyEnterVolume: 82235600
+    FrenzyExitVolume: 82226000

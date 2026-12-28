@@ -211,7 +211,7 @@ SHOTS = {
     "base": {"pos": _near(PLACES[2][0] * 930 + PLACES[2][1] * 330 + PLACES[2][2] * 320), "target": _near(PLACES[2][0] * 740), "fov": 78},
     "ground": {"pos": _near(PLACES[0][0] * 560 + PLACES[0][2] * 150), "target": _near(PLACES[0][0] * 440 - PLACES[0][2] * 200), "fov": 84},
 }
-PARTS = {"nucleus": "Windcups", "membrane": "Foam", "cytoplasm": ("Parade", "streams"), "sky": "Aurora"}
+PARTS = {"nucleus": "Windcups", "membrane": "Cranesover", "cytoplasm": ("Parade", "streams"), "sky": "Pagodas"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 1.0},
     {"species": "BeardLichen", "element": "Time", "count": 8, "cap": 12, "sites": W.WATER, "scale": 0.7},

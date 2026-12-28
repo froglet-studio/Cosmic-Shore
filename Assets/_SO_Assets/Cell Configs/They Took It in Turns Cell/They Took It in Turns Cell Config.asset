@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Took It in Turns Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Took It in Turns
+  Description: There were millions of them once. They stood up straight like people at a bus stop, and couldn't fly, and weren't afraid of anybody, which was the trouble. By the end there was one rock, off Iceland, too steep to land on. It's June in 1844 and there are two of them and an egg. Every egg had its own scribble on it, no two the same, so that you'd know it was yours. She has just come back from the sea to do her turn. We don't know what they said. So here they have got it back, and it is still warm, and nobody else can land.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fa6c6921a1504aababc688ad89a5db0e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 11d8de13e1a83d3d7278247684c3bba0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1572d1265f919846661f0ae059f87578, type: 3}
+  Sky: {fileID: 2100000, guid: ea5809cef41413fa6cf9cf2ef54ab8b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d87034d5184e79d63035afc1a457ce08, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1926743ab41264787879d979dbfaf506, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 42706200
+    RestlessExitVolume: 42703000
+    FrenzyEnterVolume: 42755600
+    FrenzyExitVolume: 42746000

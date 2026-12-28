@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Clock Stopped at Eight Minutes to Four Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Clock Stopped at Eight Minutes to Four
+  Description: He liked to be on time. It was all he was known for. And it was not even his turn, somebody was poorly. And it was raining, and they were an hour and a half late when they started. And he said to the man with the shovel, we are going to have a good one. And they went so fast that they made it all up, nearly every minute, and they were only two behind. And the man with the shovel was called Sim. And there was a bend. And there was another train that was too long to fit in the side, so the end of it was sticking out on the line. And there was a man with a lamp. And Sim saw two red lights. And he shouted, there is something on the line. And the driver said, jump, Sim. And Sim jumped. And he could have jumped as well. And he pulled the brake on and he held on to it, and he held on to the whistle, so that they would hear him. And it went right through one with hay in it, and one with corn. And it had been going seventy-five, and he got it down to thirty-five. And everybody on the train woke up on the floor, and they were all right. All of them. And it was only him. And they found his watch. And they say that corn came up along by the track there, for years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e8f2706cc7440103fa280515248de50d, type: 3}
+  Sky: {fileID: 2100000, guid: 9be25f7ef5bdc6daf077e4bd6ac8a6fc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 61ca8a909daa74373d96256a17879c55, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8767e9c7af57cee58701b26f24410708, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 31449200
+    RestlessExitVolume: 31446000
+    FrenzyEnterVolume: 31495600
+    FrenzyExitVolume: 31486000

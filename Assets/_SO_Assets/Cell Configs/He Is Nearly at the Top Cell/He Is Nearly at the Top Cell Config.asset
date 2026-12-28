@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Nearly at the Top Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Nearly at the Top
+  Description: It is the one that comes down. He got on to it at the bottom on a Tuesday in 1974, because there was nobody else on it and it looked quicker. He has been going up it ever since. The core is Mr Bewley, and his hat. He is very fit. He has not got any higher, and he has not got any lower, and he has seen a great many people go by. Some of them have grown up and gone by again. There was a little boy in a sailor suit who used to wave, and he is the station master now. They bring him sandwiches. There is a pigeon who comes to be near him because he is so steady. He is not a silly man. He knows perfectly well that he could turn round. But he can see the top from here, and there is daylight in it, and there is a lady up there with a red umbrella who said that she would wait. She is still there. She is on the one that goes up, and she has been walking down it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 75d90f64bea70d594fbe038c9ef2b2ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aa10d661d0a1201a520b49d86039eae6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f6387f95d138aa58cf94bfd4566a81b5, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6cac0947e4e1839dc9d8532a95e88fd4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ef26edd13a30e9e65e698d040280a422, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 35960200
+    RestlessExitVolume: 35957000
+    FrenzyEnterVolume: 36015600
+    FrenzyExitVolume: 36006000

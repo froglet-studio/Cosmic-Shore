@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Can Have the Small Hill Until Wednesday Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Can Have the Small Hill Until Wednesday
+  Description: The core is the sun. It is the second best one, and it is on its hook, with a label. Nearly everything that you have ever seen out of a train came from here. The mountains are kept rolled. The sea is on rollers, and it wants oiling. There is a rack for sunsets, and there are eleven left, and there is one that they do not lend out any more since the business at Whitby. You fill in the form. The man in the brown coat goes and has a look, and he comes back, and he says that he can do you a small hill until Wednesday, and there is a sheep that goes with it. You must bring it back dry. If you look at the back of a view you can see the number on it, in chalk, and the bit of wood that it leans on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e14a0931a4ded76b4926811d92e7d636, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1db1704592dea5bc71b225fbd2da4461, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 81f06577e5de187cb99ed01fa4359c50, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b8ba094298cd27cdc991be5a57fa8d77, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 60033200
+    RestlessExitVolume: 60030000
+    FrenzyEnterVolume: 60088600
+    FrenzyExitVolume: 60079000

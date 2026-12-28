@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Only Come for the Salt Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Only Come for the Salt
+  Description: There is no salt here. The sea is two thousand miles off and the rain has had all the rest of it. But a turtle has some, and it keeps it in its eyes. So when it climbs out on a log to get warm they come down out of the trees, yellow and orange, and sit all over its face, and drink. It can't see a thing. It puts up with it for an hour or so. Then it gets back in, and everybody has to go and find another one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4fc2b62fc93874e59f38a8d0b6efee10, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3fa9174b8645221cf676901475db13d7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ab9fd3e6979f516152b10b8596047ac6, type: 3}
+  Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 571803b64dab3d5224dbcac8658f0580, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6fd680d0bf99f1bc233df1c767ac3e05, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 15100
+    FrenzyExit: 14500
+    RestlessEnterVolume: 56518200
+    RestlessExitVolume: 56515000
+    FrenzyEnterVolume: 56567600
+    FrenzyExitVolume: 56558000

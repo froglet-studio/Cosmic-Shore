@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Such a Pretty Colour Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Such a Pretty Colour
+  Description: They had got a shed with a glass roof that let the rain in. And there were sacks and sacks of brown dirt, and it had got pine needles in it. And she boiled it in a big pot and she stirred it with a pole that was as tall as she was. And she did that for four years. And at the end of all of the sacks there was just a little bit, like a bit of salt. And they went back in the night, and he said, do not put the lamp on. And it was glowing. All the little dishes on the shelves were glowing blue, and they just stood there. And she kept some in her pocket, and she kept some next to her bed because it was nice to look at. And nobody knew. And her fingers got sore. And her notebooks are in a box that is made out of lead, and you have to wear a special suit to read them, and it is going to be like that for one thousand six hundred years. And one of them has got a recipe in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f868ca542224382dbce8c5b0e3220931, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 823d4bd86f61d99510602a5faa6f6c4e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 39bd5564c6d480b6ba8b34c670330acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4b826777c4a861757c69ea84ff277a79, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: beeb86da33f6d2ffc994db3808e57a83, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 37363200
+    RestlessExitVolume: 37360000
+    FrenzyEnterVolume: 37410600
+    FrenzyExitVolume: 37401000

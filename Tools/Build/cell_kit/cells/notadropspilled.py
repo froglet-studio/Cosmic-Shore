@@ -323,7 +323,7 @@ SHOTS = {
     "table": look(at(LEAD - 0.95, 0.25, 535), at(LEAD - 0.6, 0.02, 550), 104, at(LEAD - 0.8)),
     "far": look(at(LEAD - 1.2, -0.62, 1150), at(LEAD - 1.0, 0.0, 480), 104, at(LEAD - 1.1)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Honeycomb", "cytoplasm": ("Spore", "streams"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Crockery", "membrane": "Popped", "cytoplasm": ("Uncorked", "streams"), "sky": "Rooftops"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

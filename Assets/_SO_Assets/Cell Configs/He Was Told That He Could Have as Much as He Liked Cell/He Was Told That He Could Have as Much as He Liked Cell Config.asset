@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Told That He Could Have as Much as He Liked Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Told That He Could Have as Much as He Liked
+  Description: The king was a lion, and he wanted the fox to come in and say sorry. And nobody would go and get him. So they sent the bear. And they said, do not let him trick you. And the bear said, I am not stupid. And the fox came to the door, and he was holding his tummy. And he said, I would have come before, but I have had so much honey that I can not walk. And the bear said, how much. And the fox said, there is a man just down the lane who has got some more of it than he knows what to do with. And there was a big log in the yard. And the man had started to split it, and he had gone in for his dinner, and he had left the wedges in. And the fox said, it is right down inside, mind you do not have too much. And the bear put his head in up to the ears, and both of his front feet. And the fox pulled the wedges out. And you could hear him from the church. And they all came out, with the rakes, and the priest came with the cross, and the priest's housekeeper had got a broom. And he left his ears.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f9e5777bcea4279abba99e6276496219, type: 3}
+  Sky: {fileID: 2100000, guid: 904e11b4eddf523906362c864caedfe9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 832ebe3c4fb5054a9743408ddf13d54d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9c8ab9fdf18473e58610baf4fee52107, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 51722200
+    RestlessExitVolume: 51719000
+    FrenzyEnterVolume: 51768600
+    FrenzyExitVolume: 51759000

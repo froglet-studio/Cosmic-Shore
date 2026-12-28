@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Can You Hear Me, Over Cell Config
+  m_EditorClassIdentifier:
+  CellName: Can You Hear Me, Over
+  Description: He said, over. And there was a long wait. And then very small, down the string, a voice said, over what. And that is how they do it. They have found out about it, the scientists, they said that the trees are all talking to one another, and they put it in a magazine. And they dug, and they looked for the wires. And nobody looked up. It is peaches, mostly, and some beans. And you have got to keep it tight. And one of them says, there is a beetle at number four. And it goes round. And by the time that it has got to the far side it is, there is a beautiful lady at the door. And they have all had a comb. And an old one wants to know what the weather is like where you are, and you are four yards away, and you tell her, and she says, ooh, it is the same here. And two of them have been engaged since the summer, and they do not say a thing, they just listen to each other rustle. And there is one string that goes to a goat. He is a very good listener. He has eaten the other tin. Fly in under the strings, over and under and through the star, right round the light, and do not lean on anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 214d06542c990334533e40432cdc38bf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 492d5fd64c7c808ebad935b6e122806a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 6946200
+    RestlessExitVolume: 6943000
+    FrenzyEnterVolume: 6994600
+    FrenzyExitVolume: 6985000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Asked the Corn Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Asked the Corn
+  Description: You know that corn that is all different colours, the spotty sort. She wanted to know why it had got spots. Everybody else thought it was all written down in a row, in a plant, like beads on a string, and that the beads stay where they are. And she grew some, and she walked up and down in it every day, and she knew every single one of them. And she looked at the seeds. And there was one that was meant to be purple, and it was not, and then it had got purple freckles. And she worked it out. One of the beads had jumped. It had got out of its place and it had gone and sat down in the middle of a different one, and that turned it off, and when it jumped out again it came back on. And she told everybody, and there was no noise at all, and one of them laughed. So she stopped telling them. She carried on doing it. And it was thirty years, and then they rang up, and it was the prize.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1b5c23cc8f7b00d5ccc47996bea83328, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 715c37dda904dcd7d49c728596489181, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6581cac00d6cecb078637740b28d8a9d, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 45e65df56050d3ae20cbc37cd953dd29, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0b081e601e2f1bf34ac0eb942fc49bbd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 98084200
+    RestlessExitVolume: 98081000
+    FrenzyEnterVolume: 98130600
+    FrenzyExitVolume: 98121000

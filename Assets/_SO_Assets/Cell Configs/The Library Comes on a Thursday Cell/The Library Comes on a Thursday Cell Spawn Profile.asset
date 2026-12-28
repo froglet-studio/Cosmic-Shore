@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Library Comes on a Thursday Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: b04deec843794bcb61be8d01a64137b8, type: 2}
+  - {fileID: 11400000, guid: a5e60f0ee19fa9d927e92c1509fb158e, type: 2}
+  - {fileID: 11400000, guid: 27aa9514b17ddf5f0d88c90b92a4786b, type: 2}
+  - {fileID: 11400000, guid: e03ad76e104809910c6f05f300fa099c, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 8d4b8e8c805b8a8125889cfbf43d7421, type: 2}
+  - {fileID: 11400000, guid: eee8122eda3c74e59fe9b7a156084b3f, type: 2}
+  - {fileID: 11400000, guid: 57f3acdfe660783417d4e45576e1bfe3, type: 2}
+  - {fileID: 11400000, guid: 878167290b73eb9f1dd53ed5af83bfe1, type: 2}

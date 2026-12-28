@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Asked Them to the Dinner Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Asked Them to the Dinner
+  Description: There was a room, and the walls of it were a machine. It went all the way round, and it was as heavy as five elephants, and it had eighteen thousand little lamps in, and it was so hot that they had to have fans. And it could do a sum that took somebody all week, and it did it while you sneezed. But it did not know what sum you wanted. You had to tell it with wires. You had to take the wires out of there and put them in over here, and turn all the knobs, there were three thousand. And nobody knew how. So they fetched six ladies, who were good at sums, and they gave them the drawings, and they said, work it out. They were not even let in the room at first. So they worked it out from the drawings. They crawled about inside it. They could tell which lamp had gone by only thinking. And then it was the big day, and all the newspapers came, and the machine did a sum about a bullet, and it had finished before the bullet got there. And everybody clapped. And the men all shook hands, and they went to a dinner, with candles. And the ladies went home on the bus, and it was snowing. Somebody found the photograph, forty years after. And she said, who are those ladies. And they said, oh, those are only models, to stand in front of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed3e3cd625d59672af66b017807279db, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6d9c1fde336ca6bc608fc0670b77b272, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6de3b4a7088d04dfdd3858bb1a1514c7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3172924167f59cd0de4334a82c5f99f5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 11500
+    FrenzyExit: 10900
+    RestlessEnterVolume: 73655200
+    RestlessExitVolume: 73652000
+    FrenzyEnterVolume: 73702600
+    FrenzyExitVolume: 73693000

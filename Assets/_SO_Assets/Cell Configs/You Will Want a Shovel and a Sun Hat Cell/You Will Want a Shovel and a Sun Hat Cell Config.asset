@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Will Want a Shovel and a Sun Hat Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Will Want a Shovel and a Sun Hat
+  Description: It is thirty eight degrees. The dog is lying on the kitchen floor like a rug. And mum looks out of the window and she says, oh. And it is snowing. It is coming down in great big flakes and it is not in a hurry, and some of it is going up. And there is a man in shorts looking for his car. And it is up over the step. And they have shut the school. They have, they had to, somebody opened a window and now it is up to the blackboard. And the little ones have all gone out in their bathing costumes and made a snowman, and he has got a carrot, and he is standing out there in the blazing sun with a big grin on. He can not believe it. He has been hearing about today his whole life. And he looks up at the sun, and he waits. And nothing happens. And he says to the tree, is this it. And the tree says, that is it. And he says, well, that is lovely, that is. Fly up in the fluff, right round the light, in and out of the branches, and do not breathe in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: af347e264043ba1ba91a5a363291d369, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fca18745bdc7fa9d4a307de37ccb90f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7abbe2a353849f58aeee047fcdd1988f, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9e350ce4a9d8e5614ad8613db5ebeaaa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 70457bbec9a07d36da9a57a261396169, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 12700
+    FrenzyExit: 12100
+    RestlessEnterVolume: 15570200
+    RestlessExitVolume: 15567000
+    FrenzyEnterVolume: 15617600
+    FrenzyExitVolume: 15608000
