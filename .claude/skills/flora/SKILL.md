@@ -1208,6 +1208,12 @@ Each of these was wrong in the first picture and right after the change named.
 * **A snail is a solid disc of upright strips with a coil laid on its near side.** An open coil in the air is a flower or a gear.
 * **Blades that all stream one way are a kelp in a current;** blades on both sides, crossing, are a muddle.
 * **Two birds on one trunk are told apart by bill and tail alone**: curved and long, straight and short.
+* **Two scenes of one place, before and after, stacked**, are read as such at once: a stream with and without beavers, a desert before and after rain.
+* **A tall block that leans is a falling building**, whatever it is meant to be. A calving glacier was dropped for it, twice: courses are bricks, stepped tips are towers. Do not draw leaning blocks.
+* **A head in side view is upright strips along its profile**, two pieces to a strip at most. Rows of tiles are a brick wall.
+* **A soaring bird shows its wings to you**, never edge on, each time turned another way.
+* **Cut the nest open.** A bird at a hole in a trunk is always a woodpecker; the same trunk cut away, with hen and chick inside, is a sure 5.
+* **Star trails**: rings of arcs with gaps round one still star, over a line of firs, is sure 5.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

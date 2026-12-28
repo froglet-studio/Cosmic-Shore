@@ -28239,6 +28239,104 @@ MonoBehaviour:
     - shelf: OneUpOneDownFlora
       config: OneUpOneDown Flora Time
       id: b4a4efb09910693842aa2ea07580be1d
+  - Name: OneStandsStill
+    configs:
+    - shelf: OneStandsStillFlora
+      config: OneStandsStill Flora Charge
+      id: 4ad2225322a82a2ee085d48c7d3a8fb3
+    - shelf: OneStandsStillFlora
+      config: OneStandsStill Flora Mass
+      id: c08df2937c199a691450518378c07929
+    - shelf: OneStandsStillFlora
+      config: OneStandsStill Flora Space
+      id: 56333abf7b09171e7a7df60b993ccccd
+    - shelf: OneStandsStillFlora
+      config: OneStandsStill Flora Time
+      id: 73ef1941fa220f46b2b36678343034c4
+  - Name: ShutInUntilSpring
+    configs:
+    - shelf: ShutInUntilSpringFlora
+      config: ShutInUntilSpring Flora Charge
+      id: 0d1a8c5a1f5e60f6d5dd21cff44254eb
+    - shelf: ShutInUntilSpringFlora
+      config: ShutInUntilSpring Flora Mass
+      id: 952c301a62a247b211aa021b22f2b588
+    - shelf: ShutInUntilSpringFlora
+      config: ShutInUntilSpring Flora Space
+      id: c4c71f09f0448b279bceb0d1e1b2eef7
+    - shelf: ShutInUntilSpringFlora
+      config: ShutInUntilSpring Flora Time
+      id: 4428c76c493a8a360fdcb0f7fc3d7e75
+  - Name: BackwardsSpoon
+    configs:
+    - shelf: BackwardsSpoonFlora
+      config: BackwardsSpoon Flora Charge
+      id: 3aa99a3a741539a04a1f55ad902e047f
+    - shelf: BackwardsSpoonFlora
+      config: BackwardsSpoon Flora Mass
+      id: 1b1c785e58c3fde18d91d7ab2b7ec083
+    - shelf: BackwardsSpoonFlora
+      config: BackwardsSpoon Flora Space
+      id: 5fc6f4724799afe06393d2019d25863a
+    - shelf: BackwardsSpoonFlora
+      config: BackwardsSpoon Flora Time
+      id: 4d5c85e9e5cee78f5b394754fd9b5c0e
+  - Name: GrowsWhereItWasWiped
+    configs:
+    - shelf: GrowsWhereItWasWipedFlora
+      config: GrowsWhereItWasWiped Flora Charge
+      id: a47b095e45a5dd3d2f128c2af8f4c860
+    - shelf: GrowsWhereItWasWipedFlora
+      config: GrowsWhereItWasWiped Flora Mass
+      id: 4637aabb1823c2577b36ea583b3c4949
+    - shelf: GrowsWhereItWasWipedFlora
+      config: GrowsWhereItWasWiped Flora Space
+      id: 6004cae7fdf6d7f69893ebfee64d6612
+    - shelf: GrowsWhereItWasWipedFlora
+      config: GrowsWhereItWasWiped Flora Time
+      id: 444965dfc61f7d2ba3af4d22f73dce01
+  - Name: GoesUpForNothing
+    configs:
+    - shelf: GoesUpForNothingFlora
+      config: GoesUpForNothing Flora Charge
+      id: bcd2300d0b7c24bba40dec2728f5d6bc
+    - shelf: GoesUpForNothingFlora
+      config: GoesUpForNothing Flora Mass
+      id: d55dfb9cf26605eaa7c36503121f0449
+    - shelf: GoesUpForNothingFlora
+      config: GoesUpForNothing Flora Space
+      id: 888dd878029768907140bb495550d63b
+    - shelf: GoesUpForNothingFlora
+      config: GoesUpForNothing Flora Time
+      id: 3823bccf3f55ea5a38975a853c54b6e9
+  - Name: OnceInTenYears
+    configs:
+    - shelf: OnceInTenYearsFlora
+      config: OnceInTenYears Flora Charge
+      id: bb5505ae7deb5388172c2f409e36f6ae
+    - shelf: OnceInTenYearsFlora
+      config: OnceInTenYears Flora Mass
+      id: 92abd5635d09fec1508676d528e51f8e
+    - shelf: OnceInTenYearsFlora
+      config: OnceInTenYears Flora Space
+      id: 854d4c6a7d379d9ffdfdb70ea36a9525
+    - shelf: OnceInTenYearsFlora
+      config: OnceInTenYears Flora Time
+      id: 12688355fdde6cb7f90a8227fc327588
+  - Name: LeavesItWetter
+    configs:
+    - shelf: LeavesItWetterFlora
+      config: LeavesItWetter Flora Charge
+      id: 51878af0b3287d5dae0901948d906c8d
+    - shelf: LeavesItWetterFlora
+      config: LeavesItWetter Flora Mass
+      id: 889532dd9218900718108ad8a5e2de14
+    - shelf: LeavesItWetterFlora
+      config: LeavesItWetter Flora Space
+      id: bba288a476003dba5bdfa7e5da3287cc
+    - shelf: LeavesItWetterFlora
+      config: LeavesItWetter Flora Time
+      id: e2049d8c2d687667cd13bad90f125dbd
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -32332,6 +32430,20 @@ MonoBehaviour:
     Description: "It keeps one favourite stone. Each element is its own plant."
   - Species: OneUpOneDown
     Description: "Neither has ever seen what the other finds. Each element is its own plant."
+  - Species: OneStandsStill
+    Description: "Everybody else is late for something. Each element is its own plant."
+  - Species: ShutInUntilSpring
+    Description: "She built the wall herself. Each element is its own plant."
+  - Species: BackwardsSpoon
+    Description: "Four laps a second and a dry chin. Each element is its own plant."
+  - Species: GrowsWhereItWasWiped
+    Description: "The sticky part is the whole plan. Each element is its own plant."
+  - Species: GoesUpForNothing
+    Description: "It has not flapped since breakfast. Each element is its own plant."
+  - Species: OnceInTenYears
+    Description: "They were there the whole time. Each element is its own plant."
+  - Species: LeavesItWetter
+    Description: "One small builder, no plans. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
