@@ -3840,10 +3840,10 @@ unfocused one is 27 s. That phase is where the main thread first waits on worker
 suspended stops. Proof is on that laptop only: Windows Event Viewer, System log, `Kernel-Power` and `Power-Troubleshooter`
 events at 04:11:44 and 04:30:15 IST on 28 Dec. 
 
-**Kept awake in a party (2026-12-28, Yash's call; not compiled in Unity, not played).** `PartyStayAwake` holds the PC and its
-display awake on Windows while Netcode shows other pilots depend on this machine: a host with a second client, or a client of
-somebody else's host. A pilot alone in the menu is not kept awake, so the freeze of this record (a solo host) can still
-happen; the rejoin above covers it. Held by `PartyStayAwakeTests`.
+**Kept awake while played (2026-12-28, Yash: "PC / laptop should always be awake when the game is played"; not compiled in
+Unity, not played).** `PartyStayAwake` holds the PC and its display awake on Windows from the first scene until Play ends,
+alone in the menu included, so the freeze of this record (a solo host whose laptop slept) is covered too. The first version
+held it only in a party with others; that rule and its test are gone.
 
 **Hand test.** Two instances on one PC, both in the menu and listing each other. Leave one unfocused until it has frozen for
 over two minutes, then click back into it. Expect: within about 15 s each lists the other again with Invite, and the Invite
