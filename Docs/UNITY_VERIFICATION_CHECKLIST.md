@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 HatsOn, BuiltForIt, Distinguished, FourUsesForAFeather, PressedAndKept, NineTenthsLostOnTheStairs (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HatsOn**: cockatoo, hoopoe, cassowary, crowned crane: is the helmet a helmet?
+2. **BuiltForIt**: do the four birds stay apart?
+3. **Distinguished**: does the monkey's moustache read as hair, not arms?
+4. **FourUsesForAFeather**: is the down soft enough?
+5. **PressedAndKept**: do the four edges read as slabs of stone?
+6. **NineTenthsLostOnTheStairs**: grass, rabbits, fox: is the fox a fox?
+
 ## 🔴 ThreeFromAbove, SixLegsFourIdeas, AllTheBetter, LivingJars, SaidWithFeeling, SmallWolf (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

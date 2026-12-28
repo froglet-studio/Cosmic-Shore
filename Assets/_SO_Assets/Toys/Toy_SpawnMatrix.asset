@@ -32257,6 +32257,90 @@ MonoBehaviour:
     - shelf: SaidWithFeelingFlora
       config: SaidWithFeeling Flora Time
       id: de8e444a84913339f7d9294cb9271770
+  - Name: HatsOn
+    configs:
+    - shelf: HatsOnFlora
+      config: HatsOn Flora Charge
+      id: 5f830956adeafc36004b2e5593725a3b
+    - shelf: HatsOnFlora
+      config: HatsOn Flora Mass
+      id: 8fb85ce46feade8d82b0de6df652b35a
+    - shelf: HatsOnFlora
+      config: HatsOn Flora Space
+      id: f7f290432373d404cc8502b76729fc00
+    - shelf: HatsOnFlora
+      config: HatsOn Flora Time
+      id: 72b38991af9b71bf97be8ab8c25e08f7
+  - Name: NineTenthsLostOnTheStairs
+    configs:
+    - shelf: NineTenthsLostOnTheStairsFlora
+      config: NineTenthsLostOnTheStairs Flora Charge
+      id: ea5db2b5d9f115c4fb651dfe90658a30
+    - shelf: NineTenthsLostOnTheStairsFlora
+      config: NineTenthsLostOnTheStairs Flora Mass
+      id: 07a37f6b77fba63db4693f64c445a846
+    - shelf: NineTenthsLostOnTheStairsFlora
+      config: NineTenthsLostOnTheStairs Flora Space
+      id: b10bbdb76d7610dc3a3b749dc59093c7
+    - shelf: NineTenthsLostOnTheStairsFlora
+      config: NineTenthsLostOnTheStairs Flora Time
+      id: 3c8567e8b51be48c0c51d6e22d9a35b1
+  - Name: FourUsesForAFeather
+    configs:
+    - shelf: FourUsesForAFeatherFlora
+      config: FourUsesForAFeather Flora Charge
+      id: 2e528675e66942b250aef86812243e0b
+    - shelf: FourUsesForAFeatherFlora
+      config: FourUsesForAFeather Flora Mass
+      id: afebf20157165c8e5d37451c4c93977a
+    - shelf: FourUsesForAFeatherFlora
+      config: FourUsesForAFeather Flora Space
+      id: 76ba92fbfb6273b1b175fcb52db1ca70
+    - shelf: FourUsesForAFeatherFlora
+      config: FourUsesForAFeather Flora Time
+      id: 0619debd8e5a8c506fbb28c6b4799bc8
+  - Name: PressedAndKept
+    configs:
+    - shelf: PressedAndKeptFlora
+      config: PressedAndKept Flora Charge
+      id: ac8c0c51a867a0031ce92b00ac326e8c
+    - shelf: PressedAndKeptFlora
+      config: PressedAndKept Flora Mass
+      id: 53739280deb35dec50439e71d3e150fa
+    - shelf: PressedAndKeptFlora
+      config: PressedAndKept Flora Space
+      id: 2cff4592638b76e983cbf81340ccc2f5
+    - shelf: PressedAndKeptFlora
+      config: PressedAndKept Flora Time
+      id: b00871b7c7a6de644a011e1febac974d
+  - Name: Distinguished
+    configs:
+    - shelf: DistinguishedFlora
+      config: Distinguished Flora Charge
+      id: 92e50270ce1b2d6fe3af5290a8946376
+    - shelf: DistinguishedFlora
+      config: Distinguished Flora Mass
+      id: bb3cf4a2d494fae71fc08183d9d51fb1
+    - shelf: DistinguishedFlora
+      config: Distinguished Flora Space
+      id: 2957f4cf6044e2b5e572ba632d9ee403
+    - shelf: DistinguishedFlora
+      config: Distinguished Flora Time
+      id: 1f502b2e7674dff99092573e6122fedd
+  - Name: BuiltForIt
+    configs:
+    - shelf: BuiltForItFlora
+      config: BuiltForIt Flora Charge
+      id: acc278de68c7608a242c6c40fbef40ab
+    - shelf: BuiltForItFlora
+      config: BuiltForIt Flora Mass
+      id: 340e301ed1856ac0a11fd0ef902ac2a3
+    - shelf: BuiltForItFlora
+      config: BuiltForIt Flora Space
+      id: 556684433c12d8abfd0590399ace4444
+    - shelf: BuiltForItFlora
+      config: BuiltForIt Flora Time
+      id: effedea075c4ec1b14587efd878feeb1
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -36924,6 +37008,18 @@ MonoBehaviour:
     Description: "One brought a hammer, one drinks soup, one has a reputation. Each element is its own plant."
   - Species: SaidWithFeeling
     Description: "One shoots, one curls, one smells, one sticks. Nobody asked them to talk. Each element is its own plant."
+  - Species: HatsOn
+    Description: "Feathers, feathers, a helmet, a firework. Each element is its own plant."
+  - Species: NineTenthsLostOnTheStairs
+    Description: "All that grass, for one fox. Each element is its own plant."
+  - Species: FourUsesForAFeather
+    Description: "To lift, to dazzle, to keep warm, and to be difficult about. Each element is its own plant."
+  - Species: PressedAndKept
+    Description: "The oldest post there is. It arrived. Each element is its own plant."
+  - Species: Distinguished
+    Description: "Three feel for their dinner with it. One just likes how it looks. Each element is its own plant."
+  - Species: BuiltForIt
+    Description: "One crosses oceans, one climbs warm air, one never lands, one leaves in a hurry. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
