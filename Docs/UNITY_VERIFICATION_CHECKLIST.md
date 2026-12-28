@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 There Was Room In It Last Year, It Has Been On Four Times, We Will Have the Hill, Then, It Did Not Look Either Way, Is This Your Church, They Are Meant to Be in Bed by Seven (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Was Room In It Last Year, It Has Been On Four Times, We Will Have the Hill, Then, It Did Not Look Either Way, Is This Your Church, They Are Meant to Be in Bed by Seven". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Was Room In It Last Year**: In at the back, where it's open, and out before it isn't
+2. **It Has Been On Four Times**: Up the middle of the stalls and take a bow
+3. **We Will Have the Hill, Then**: There's a bit of room by the left post
+4. **It Did Not Look Either Way**: Follow the water back the way it came, mind the cones
+5. **Is This Your Church**: Through the cards, and take one if you like
+6. **They Are Meant to Be in Bed by Seven**: Round the big chair, quietly
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Not Been an Hour, Leave It to Soak, Mine, Mine, Mine, It Is Behind the Coats, It Says Ten, It Says It Is Very Blue There (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Not Been an Hour, Leave It to Soak, Mine, Mine, Mine, It Is Behind the Coats, It Says Ten, It Says It Is Very Blue There". Never run in Unity. Toy Box, Cell Selector.

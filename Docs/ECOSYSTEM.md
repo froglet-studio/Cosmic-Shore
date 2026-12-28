@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There Was Room In It Last Year, It Has Been On Four Times, We Will Have the Hill, Then, It Did Not Look Either Way, Is This Your Church, They Are Meant to Be in Bed by Seven** (2026-12-25), six cells:
+
+- **There Was Room In It Last Year**: The night is trying to do itself up at the back and the zip has stuck half way. There is a bit of daylight showing. Two people on a ladder have got hold of it and somebody is fetching some soap.
+- **It Has Been On Four Times**: A cloud did a shower and it went very well. It is on the stage with its arms out and somebody is throwing flowers. It has come back on four times and people have got trains.
+- **We Will Have the Hill, Then**: They are picking teams and there is only a hill left. It has got its shorts on. One of the captains is looking at the sky and the other one says it can go in goal, and nobody has scored since.
+- **It Did Not Look Either Way**: A river is taking its driving test and there is a man in it with a clipboard holding on to his hat. It has got L plates on. It went the wrong way round an island and it has never once stopped at the bottom.
+- **Is This Your Church**: A fog is doing the magic at a birthday party. It made the church go, and everybody clapped, and it does not know where it put it. It has got a hat with a town in and it is feeling about.
+- **They Are Meant to Be in Bed by Seven**: A thunderstorm is babysitting. There are five small clouds and none of them are in bed. One is on its head and one has rained on the carpet. It has read them the one about the drought twice.
+
 **It Has Not Been an Hour, Leave It to Soak, Mine, Mine, Mine, It Is Behind the Coats, It Says Ten, It Says It Is Very Blue There** (2026-12-25), six cells:
 
 - **It Has Not Been an Hour**: The sun and the rain have to share the sky and they have got a sand timer. It has not been an hour, says the rain. The sand is stuck. The sun has got its fingers through the gate. There is a man on the grass with his chairs under his arm, and he has been out and in again eleven times.

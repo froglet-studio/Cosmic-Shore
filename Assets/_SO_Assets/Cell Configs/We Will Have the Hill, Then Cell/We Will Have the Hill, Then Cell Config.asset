@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: We Will Have the Hill, Then Cell Config
+  m_EditorClassIdentifier:
+  CellName: We Will Have the Hill, Then
+  Description: They are picking teams and there is only a hill left. It has got its shorts on. One of the captains is looking at the sky and the other one says it can go in goal, and nobody has scored since.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ad4b371b5b00d990aba4f83b74f76c0a, type: 3}
+  Sky: {fileID: 2100000, guid: 0781795002ca59c11523af5e64a0d283, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f1d65ee103f9ef6e5d6b68dedeebec45, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4760d7e31fa1e2bc7fd3935585ee0603, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 55395200
+    RestlessExitVolume: 55392000
+    FrenzyEnterVolume: 55442600
+    FrenzyExitVolume: 55433000
