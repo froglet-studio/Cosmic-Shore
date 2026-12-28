@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -220,10 +221,7 @@ def build(w):
     for i in range(12): a = math.radians(10 + 160 * (i % 6) / 5); R = 800 + 100 * (i // 6); c = P(math.cos(a) * R, FY + 40 + 130 * (i // 6), math.sin(a) * R); f = W.unit(P(-math.cos(a), 0, -math.sin(a))); sit(w, c + UP * 60, f, (PIG, BENCH)[i % 2], 1.4, ((0.3, 0.4), (0.5, 0.6)), PJ); hd(c + UP * 231, 37, f, W.BLUE, (CHAIR, PIG)[i // 6], PJ, i % 2 == 0)
     c = P(-720, FY + 230, -200); f = W.unit(P(0.75, 0, -0.5)); [fill(w, c - UP * (40 + 62 * m) + P(-f[2], 0, f[0]) * (g - 1) * 84, f, UP, (79, 20, 57), W.BLUE if m == 0 else BENCH, PJ, 446, 1130) for m in range(3) for g in range(3)]; sit(w, c - f * 50, f, PIG, 1.8, ((0.8, 1.6), (0.4, 0.4)), PJ); hd(c - f * 50 + UP * 220, 48, f, W.BLUE, W.BLUE, PJ, True)
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (i + j_) % 7 == 0 else PIG if abs(i - 11) < 3 and j_ % 2 else BENCH if (i + j_) % 2 else CHAIR if j_ % 2 else PIG, "that is the town and everybody was looking", 446, 1130)
+    floors.lay(w, "star", FY - 6, "that is the town and everybody was looking", PIG, BENCH)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "they had not had a row for a year and a day", "and that is the pig and it goes in front", "eight men picked them up and they carried them all through the town")
@@ -242,9 +240,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Heartbeat", "membrane": "Bunting", "cytoplasm": ("Button", "streams"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Houseleek", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "StranglerFig", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Monstera", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.7},
+    {"species": "Clubmoss", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.43},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Tiger", "Space", 2), ("Greyhound", "Time", 4), ("Weta", "Mass", 4), ("Leopard", "Charge", 1), ("Styracosaurus", "Charge", 2))]
 HIVES = []

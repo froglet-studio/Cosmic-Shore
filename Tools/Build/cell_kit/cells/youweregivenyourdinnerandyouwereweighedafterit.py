@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -217,10 +218,7 @@ def build(w):
         for r in range(3): R = 660 + 84 * r; q = P(math.cos(a) * R, tb, math.sin(a) * R); fill(w, q, UP, W.unit(P(math.cos(a), 0, math.sin(a))), (math.radians(13) * R * 0.92, 18, 80), W.BLUE if (i + r) % 2 else GUEST, PD, 446, 1130)
         q = P(math.cos(a) * 740, tb + 62, math.sin(a) * 740); (ball(q, P(50, 46, 50), (KING, GUEST, SCALES)[i % 3], PD, 26, 13, lambda d: W.BLUE if d[1] > 0.5 else (KING, SCALES)[0]) if i % 2 else [fill(w, q + UP * (30 * m - 30), UP, X, (100 - 26 * m, 27, 100 - 26 * m), W.BLUE if m % 2 else KING, PD, 446, 1130) for m in range(4)])
     for m in range(8): R = 230 - 26 * m; k = max(5, round(math.tau * R / 66)); [fill(w, q, W.unit(P(math.cos(b), 0.7, math.sin(b))), W.unit(P(-0.7 * math.cos(b), 1, -0.7 * math.sin(b))), (math.tau * R / k * 0.85, 13, 84), W.BLUE if (n + m) % 5 == 0 else GUEST if (n * 2 + m) % 7 == 0 else SCALES, "that is the tree and it had candles on it and nobody was worried", 446, 1130) for n in range(k) for b in [math.tau * (n + 0.5 * (m % 2)) / k] for q in [P(-420 + math.cos(b) * R, FY + 120 + 82 * m, 520 + math.sin(b) * R)] if 500 < np.linalg.norm(q) < 1085]
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (i + j_) % 6 == 0 else GUEST if (i - j_) % 6 == 0 else KING if (i // 2 + j_ // 2) % 2 else GUEST, "that is the hall and there is a pair of antlers looking", 446, 1130)
+    floors.lay(w, "steps", FY - 6, "that is the hall and there is a pair of antlers looking", GUEST, KING)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "you had to be fatter when you went home than when you came", "he was a king and he was ever so pleased about it", "they were the scales for jockeys and they were in the hall")
@@ -239,9 +237,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Fruitbowl", "membrane": "Chandeliers", "cytoplasm": ("Grain", "streams"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Peanut", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Pomegranate", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.58},
+    {"species": "Lemon", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Pineapple", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.46},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Swift", "Space", 3), ("Moth", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Raccoon", "Mass", 1), ("Raphus", "Time", 4), ("Gallus", "Space", 4), ("Helix", "Charge", 4), ("Myrmecobius", "Mass", 4))]
 HIVES = []

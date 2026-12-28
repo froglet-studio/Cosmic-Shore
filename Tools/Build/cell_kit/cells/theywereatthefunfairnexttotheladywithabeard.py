@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -218,10 +219,7 @@ def build(w):
     PW = "it was a funfair and they were next to the big wheel"; C0 = P(0, 80, 60)
     for (R, k) in ((880, 62), (740, 52)): [fill(w, q, P(math.cos(b), math.sin(b), 0), P(-math.sin(b), math.cos(b), 0), (24, 22, math.tau * R / k * 0.93), W.BLUE if n % 6 == 0 else WHEEL, PW, 446, 1130) for n in range(k) for b in [math.tau * n / k] for q in [C0 + P(math.cos(b) * R, math.sin(b) * R, 0)] if 500 < np.linalg.norm(q) < 1090]
     for g in range(12): b = math.tau * g / 12; d = P(math.cos(b), math.sin(b), 0); [fill(w, C0 + d * (60 + 88 * m), Z, d, (18, 18, 82), WHEEL, PW, 446, 1130) for m in range(7, 9) if 500 < np.linalg.norm(C0 + d * (60 + 88 * m)) < 1085]; q = C0 + d * 850 - UP * 60 - Z * 40; [fill(w, q + P(math.cos(a) * 40, 0, math.sin(a) * 40), P(math.cos(a), 0, math.sin(a)), UP, (44, 13, 50), W.BLUE if n == 0 else (NURSE, WHEEL)[g % 2], PW, 446, 1130) for n in range(5) for a in [math.tau * n / 5]] if 520 < np.linalg.norm(q) < 1020 else None
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (3 * i + 5 * j_) % 13 == 0 else NURSE if (i // 2 + j_ // 2) % 2 else WHEEL if (i + j_) % 3 else BOX, "it was a funfair and they were next to the big wheel", 446, 1130)
+    floors.lay(w, "bricks", FY - 6, "it was a funfair and they were next to the big wheel", NURSE, WHEEL)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "there was one in every box and they were ever so little", "her ring went right over the whole of its hand", "it was a funfair and they were next to the big wheel")
@@ -240,9 +238,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Heartbeat", "membrane": "Bunting", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "AngelTrumpet", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},
+    {"species": "Elkhorn", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "TableCoral", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 1},
+    {"species": "MushroomCoral", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.54},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Heterocentrotus", "Charge", 4), ("Brittlestar", "Time", 4), ("MantisShrimp", "Mass", 4), ("Enhydra", "Space", 4), ("Torpedo", "Mass", 4))]
 HIVES = []

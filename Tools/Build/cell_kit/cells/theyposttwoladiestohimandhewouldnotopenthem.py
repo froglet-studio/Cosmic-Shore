@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -218,10 +219,7 @@ def build(w):
     c = P(20, FY + 12, -770); f = W.unit(P(0, 0, 1)); man(w, c, UP, f, DOOR, 1.45, ((0.4, 2.0), (0.9, 1.1)), 0.1, part="that is the boy and he needs somebody to sign his book"); hd(c + UP * 284, 40, f, W.BLUE, SASH, "that is the boy and he needs somebody to sign his book", False); c = P(-700, FY + 12, -330); f = W.unit(P(0.7, 0, -0.5)); man(w, c, UP, f, DOOR, 1.85, ((0.2, 0.3), (0.2, 0.3)), 0.0, part="and that is a policeman and he is looking the other way"); [fill(w, c + UP * (410 + 34 * g), f, UP, (84 - 18 * g, 76 - 18 * g, 31), DOOR if g else W.BLUE, "and that is a policeman and he is looking the other way", 446, 1130) for g in range(4)]; ball(c + UP * 366, P(48, 48, 48), W.BLUE, "and that is a policeman and he is looking the other way", 26, 12)
     for i in range(25):
         a = math.radians(6 + 168 * i / 24); [fill(w, q, W.unit(P(-math.cos(a), 0, -math.sin(a))), UP, (112, 13, 85), W.BLUE if (i + m // 3) % 4 == 0 and m % 4 in (1, 2) else CLERK if (i + m) % 2 else DOOR, "that is the rest of the street and it is all very important", 446, 1130) for m in range(12) for q in [P(math.cos(a) * 930, FY + 54 + 90 * m, math.sin(a) * 930)] if np.linalg.norm(q) < 1085]
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (i + 2 * j_) % 11 == 0 else SASH if (i // 2 + j_ // 2) % 2 else CLERK if i % 2 else SASH, "that is the step and they waited on it for ages", 446, 1130)
+    floors.lay(w, "steps", FY - 6, "that is the step and they waited on it for ages", SASH, DOOR)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "those are the ladies and they are the post", "he was looking out and he thought they could not see him", "that is the boy and he needs somebody to sign his book")
@@ -240,9 +238,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Heartbeat", "membrane": "Gaslights", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Hollyhock", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "StranglerFig", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Cherry", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.49},
+    {"species": "Monstera", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.7},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Silverfish", "Space", 5), ("Earwig", "Time", 4), ("Harvestman", "Charge", 4), ("Dachshund", "Mass", 4), ("Dryocopus", "Time", 4))]
 HIVES = []

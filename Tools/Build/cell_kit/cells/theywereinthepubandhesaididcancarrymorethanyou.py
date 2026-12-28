@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -219,10 +220,7 @@ def build(w):
     PC = "that is all the coal and you can not keep it"
     for i in range(70): a = i * W.GOLDEN; t = i / 70; r = 340 * math.sqrt(t); q = P(math.cos(a) * r - 60, FY + 40 + 250 * (1 - r / 340), math.sin(a) * r + 160); d = W.unit(P(math.cos(a), 1.2, math.sin(a))); fill(w, q, d, W.unit(P(math.sin(3 * i), 0, math.cos(3 * i)) - d * float(np.dot(P(math.sin(3 * i), 0, math.cos(3 * i)), d))), (64, 34, 64), W.BLUE if i % 9 == 0 else COAL, PC, 446, 1130) if np.linalg.norm(q) > 530 else None
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (3 * i + 5 * j_) % 17 == 0 else COAL if (i + j_) % 2 else POLE, "that is Yorkshire and it is all like that", 446, 1130)
+    floors.lay(w, "furrows", FY - 6, "that is Yorkshire and it is all like that", POLE, COAL)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "he said I am as fit as you are and he was not", "and that is the other one and he had got a whole sack", "that is the maypole and you have to touch it with your bag")
@@ -241,9 +239,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Heartbeat", "membrane": "Climbers", "cytoplasm": ("Ash", "streams"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "MonkeyPuzzle", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Gentian", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.9},
+    {"species": "MossCampion", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.7},
+    {"species": "PixieCup", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 1.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Platypus", "Mass", 1), ("Pachycephalosaurus", "Time", 2), ("Manis", "Charge", 4), ("Tiger", "Space", 2), ("Dimetrodon", "Time", 2))]
 HIVES = []

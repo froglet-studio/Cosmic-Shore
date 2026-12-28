@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -210,10 +211,7 @@ def build(w):
     for (x, z, s_) in ((-430, -640, 1.0), (430, -660, 1.0), (-690, -300, 1.1), (700, -320, 1.1), (-250, -860 + 60, 0.8)):
         c = P(x, FY + 110 * s_, z); f = W.unit(P(-0.25 * np.sign(x), 0, -1)); ball(c, P(84, 72, 84) * s_, PIG, PP, 48, 14, lambda d: W.BLUE if d[1] < -0.6 else PIG); tube(w, [c + f * 60 * s_, c + f * 150 * s_ + UP * 20], [58 * s_, 46 * s_], PIG, PP, 8, 52, th=13); disc(c + f * 172 * s_ + UP * 16, f, 34 * s_, W.BLUE, PP, 20, 12); sd = P(-f[2], 0, f[0]); [fill(w, c + f * 104 * s_ + UP * 78 * s_ + sd * e * 40 * s_, W.unit(f + UP * 0.3), W.unit(UP + sd * e * 0.5), (38 * s_, 12, 46 * s_), JEMMY, PP, 446, 1130) for e in (-1, 1)]; [fill(w, c + f * a_ * 46 * s_ + sd * e * 42 * s_ - UP * 84 * s_, f, UP, (24, 22, 50 * s_), PIG, PP, 446, 1130) for a_ in (-1, 1) for e in (-1, 1)]
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (3 * i + 5 * j_) % 19 == 0 else JEMMY if (i // 2 + j_ // 2) % 2 else PIG if (i + j_) % 4 < 3 else BULL, "that is the field and the fox had gone home", 446, 1130)
+    floors.lay(w, "plots", FY - 6, "that is the field and the fox had gone home", JEMMY, PIG)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "those are not dogs those are pigs and they knew the way", "that is Jemmy and his hat is as wide as a cartwheel", "he was a bull and he was called Jupiter and he was in a hurry")
@@ -232,9 +230,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Bells", "membrane": "Signals", "cytoplasm": ("Leaf", "streams"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Bottlebrush", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "CobraLily", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.7},
+    {"species": "SpiderLily", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
+    {"species": "PowderPuff", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("PeacockSpider", "Time", 4), ("Toucan", "Charge", 4), ("ViolinBeetle", "Space", 4), ("Carnotaurus", "Mass", 2), ("Flyingfish", "Charge", 5))]
 HIVES = []
