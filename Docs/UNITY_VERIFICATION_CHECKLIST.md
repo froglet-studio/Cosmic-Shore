@@ -5293,6 +5293,21 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Nobody at the Front Has Said Which Way It Is, It Can Get Out, It Just Likes to Have the Choice, It Has Asked If You Could Do the Beans With a Jug, There Is a Hole in All of Them and It Is the Same Hole, She Thinks It Is Somebody She Knows, It Wants a Bit More of Something and It Is Not Telling, It Is Not Stuck, It Is Doing the Middle, It Was Meant to Be a Lady but She Had Got the Bus Wrong, It Runs Down Into Its Ears but It Is Worth It (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Nobody at the Front Has Said Which Way It Is**: does it read as a slice of melon, and do you see the ants under it?
+2. **It Can Get Out, It Just Likes to Have the Choice**: does it read as an octopus in a bottle, and do you see the arm with the cork?
+3. **It Has Asked If You Could Do the Beans With a Jug**: does it read as a toad's face in a watering can, and do you see the handle and the spout?
+4. **There Is a Hole in All of Them and It Is the Same Hole**: does it read as a slice of bread, and do you see the mouse and its tail?
+5. **She Thinks It Is Somebody She Knows**: does it read as an egg in a pan, and do you see the hen?
+6. **It Wants a Bit More of Something and It Is Not Telling**: does it read as a pig in a chef's hat, and do you see the spoon?
+7. **It Is Not Stuck, It Is Doing the Middle**: does it read as a doughnut, and do you see the hamster and its four hands?
+8. **It Was Meant to Be a Lady but She Had Got the Bus Wrong**: does it read as a wedding cake, and do you see the rat with its arms up?
+9. **It Runs Down Into Its Ears but It Is Worth It**: does it read as a bat upside down, and do you see that its wings go right round?
+10. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Would Have Liked You to Knock, She Has Counted You and Got a Different Number, It Can Undo That and It Is Just Being Polite, It Says Next Day and It Did Not Say Next to What, It Has Missed Two and It Would Like to Know What Happened (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

@@ -19638,6 +19638,20 @@ And five more, five callers, from a grub in an apple to a moth at the window:
 
 They ask for a kitchen with cheese in it, a bank with bins behind it, a village with its televisions on, a garden path with a front door at the end of it, and a front room with one lamp on.
 
+And nine more, nine found in the kitchen, from ants with a melon to a bat with a mango:
+
+- **Nobody at the Front Has Said Which Way It Is**: a slice of watermelon with the core in the red of it, being carried home by eleven ants.
+- **It Can Get Out, It Just Likes to Have the Choice**: an octopus in a bottle with the cork in its hand, and the core's its head.
+- **It Has Asked If You Could Do the Beans With a Jug**: the whole face of a toad looking up out of a watering can, and the core's in its mouth.
+- **There Is a Hole in All of Them and It Is the Same Hole**: a loaf with a hole right through it, the core in the hole, and a mouse looking over the top.
+- **She Thinks It Is Somebody She Knows**: a fried egg from above with the core for the yolk, and a hen looking in over the side of the pan.
+- **It Wants a Bit More of Something and It Is Not Telling**: the whole face of a pig in a chef's hat with a spoon, and the core's the nose.
+- **It Is Not Stuck, It Is Doing the Middle**: a hamster in the hole of a doughnut, and the core's its tummy.
+- **It Was Meant to Be a Lady but She Had Got the Bus Wrong**: a wedding cake with the core for the middle layer, and a rat come out of the top with its arms up.
+- **It Runs Down Into Its Ears but It Is Worth It**: a fruit bat upside down with both its wings round a mango, and the core's the mango.
+
+They ask for a field with a rug down, a sandy bottom with bottles on it, a row of beans with slugs in it, a kitchen with jam in it and one with a shelf of painted eggs, a kitchen garden with a yard, a kitchen with a cat in it, a room with a dance floor, and a hot hill with mango trees all in a line.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
