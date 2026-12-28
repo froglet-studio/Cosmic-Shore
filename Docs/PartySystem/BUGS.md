@@ -54,7 +54,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B42 | Pressing REJOIN right after a bounce does nothing ("Already transitioning - ignoring rejoin"), and a host loss reported during a recovery is dropped, leaving the player in a dead party that reads `InParty` (Garrett's re-host died "server didn't answer any BIND message" inside his bounce) | Fixed 2026-10-31: the Rejoin offer waits for the bounce to end, a join pressed during a transition waits for it (20 s), and a host loss during a transition is acted on when it ends if the link is still down (at most 3 recoveries in 90 s) | 🟡 |
 | B43 | A HOST with others in its party who presses Join or Spectate ends the party for all of them without a word (Caleb's spectate bounced Shombith; his join bounced Yash and Shombith) | Fixed 2026-10-31: refused before teardown with an authored toast (`PartyInviteController.leavePartyFirstToast`); accepting an invite is unchanged | 🟡 |
 | B44 | `NullReferenceException` in `PartyMemberService.SyncFromSession` 0.1 s after a join starts (belac x2, 2026-10-30) | Fixed 2026-10-31: the refresh reads the session after its await and stops when a transition has let it go | 🟡 |
-| B45 | The host's machine freezes long enough for Relay to drop it: one 82.6 s frame in a Maelstrom cell swap to Skein, one 39.6 s freeze on the menu after Regatta and a 14.6 s one during the re-host (all Garrett's machine; the other three did the same swap in 1.2-2.4 s) | Investigated 2026-10-31 (section below): not the prism lay's own work and not its clone watchdog; the frames are spent outside anything the game measures. Each stall now records focus, memory against RAM and async clones in flight (`stallContext`), so the next one names its cause. Open | 🔴 |
+| B45 | The host's machine freezes long enough for Relay to drop it: one 82.6 s frame in a Maelstrom cell swap to Skein, one 39.6 s freeze on the menu after Regatta and a 14.6 s one during the re-host (all Garrett's machine; the other three did the same swap in 1.2-2.4 s) | Investigated 2026-10-31 (section below): not the prism lay's own work and not its clone watchdog; the frames are spent outside anything the game measures. Each stall now records focus, memory against RAM and async clones in flight (`stallContext`), so the next one names its cause. Open. 2026-12-22: two frames of 82.5 s and 142.2 s in Tollway on Soncub's editor, both in `EarlyUpdate.UpdateAsyncReadbackManager` while the editor filmed the match with Unity Recorder; both dropped Relay. 2026-12-28: a filmed match that runs under 20 fps now stops its film (`LiveVideoFrameFloor`), and each stall says whether a film was running (section below). Not proven on a GPU; the scene-load frames are 3-7 s on current logs. Open | 🔴 |
 | B46 | `ArgumentNullException` (Dictionary key) every time a match HUD rebuilds its domain panels while a seat has no name yet: 1,636 times on Garrett's client after Yash rejoined a Serpent match (2026-10-31, `gradi+shombith+yskha-20261031_173835`; Bug Ledger `E-376e5a6f8d`) | Fixed 2026-11-01: `MiniGameHUD.ResolveAIAvatarSprite` answers null for an empty name. Why the reclaimed seat had no name on another client is open (B47) | 🟡 |
 | B47 | A rejoin reclaims the seat (`clientApproved 4 rejoin`, `seatReclaimed ys1`) but the rejoining client logs `Double initialization not allowed!` from `VesselController.Initialize`, and another client sees that seat with no name (B46); the rejoiner left again 35 s later (same test) | Double init root-caused and fixed 2026-11-01 (`claude/mp-rejoin-b47`, section below): the seat claim re-ran `Initialize` on a vessel the roster had already initialised, so the rejoiner got no input, camera or HUD; the claim now hands the live hull over with `ChangePlayer`, as the pilot swap does. Not editor-verified. The missing name is NOT explained: it is `Player.Name` null on Garrett's machine, which pilot is unknown; a one-line warning now names it next time | 🟡 |
 | B48 | After the party lobby drops a host (`Party session gone server-side ... auto-recovering to solo session`), the menu's spawner logs `FindUnprocessedPlayerByOwnerClientId(0) returned NULL` and the pilot is never paired again; the next match seated a pilot who picked Jade on Gold, with no Jade column on the scoreboard (Yash, Thresher Time, 2026-11-07) | Fixed 2026-11-07 (section below): the session-gone recovery restarted the host IN PLACE on the live menu; it now takes the same teardown + Menu_Main reload + solo session as every other route back to a solo menu. Not editor-verified | 🟡 |
@@ -3101,6 +3101,58 @@ session now also records each script's `Update()`, `FixedUpdate()`, `LateUpdate(
 markers (`StallFrameMarkers.IncludeScriptMarkers`, previously only the automatic multiplayer run), and tops the set up
 3 s after each scene opens (`StallFrameMarkers.Rescan`), so the next Cleave freeze on a tester's editor names its
 script. Built players are unchanged.
+
+### B45 in Tollway (2026-12-22): two frames of 82.5 s and 142.2 s in the GPU read-back, while the editor filmed the match
+
+**What happened.** Soncub's editor (`owner`, bleeding-edge `064af1c440`, test `owner-20261222_040543`, hosting alone
+with AI) froze twice in MinigameTollway, **82.5 s** and **142.2 s**, and Relay dropped the session both times
+(`relayDrop after a 82.5 s freeze 0.3 s earlier`, `player timed out due to inactivity`, `Bouncing to solo menu:
+Connection lost`). Both marks say the same thing and nothing else: `PlayerLoop 82593 ms;
+EarlyUpdate.UpdateAsyncReadbackManager 82359 ms` and `PlayerLoop 142261 ms; EarlyUpdate.UpdateAsyncReadbackManager
+142126 ms`. That is the engine step that finishes asynchronous GPU read-backs; no earlier B45 frame named it. Every
+other freeze of that session is a scene load of 3.2-6.9 s (`Application.LoadLevelAsync Integrate`), under the 9 s that
+drops Relay. The machine was focused, memory flat (8.4-8.6 GB reserved of 32 GB), no async prism clones waiting.
+
+**What was reading the GPU back.** No script under `Assets/_Scripts` calls `AsyncGPUReadback`. Unity Recorder does, on
+every frame it films, and from 2026-12-16 (`5eb0b744d4c`, "record a real MP4 while you play in the editor") to
+2026-12-23 **every** editor filmed **every** match: `ReplayLiveRecorder` started Recorder on
+`ReplayService.RecordingStarted` with `recordVideoWhilePlaying` defaulting to true. In this log the console line
+`[Replay] recording Tollway` is that moment, and the two freezes began **10.7 s** and **15.0 s** after it. Tollway
+was already limited by the GPU on that machine: the diagnostics captures taken just before read 71.0 and 86.6 ms a
+frame on the main thread, 56.5 and 47 ms of it `GfxDeviceD3D12.WaitForLastPresentation.WaitForGPU`.
+
+**The lengths.** 82.5 s and 142.2 s are 22.5 s and 22.2 s plus one and two minutes: the wait looks like a 60 s
+timeout hit once, then twice. Garrett's first B45 frame (2026-10-30, a Maelstrom cell swap to Skein, "outside anything
+the game measures") was **82.6 s**. That one predates the live film, so it is not the same reader; whether it is the
+same engine wait is not known.
+
+**Not proven.** No capture of the frozen frames exists (the Tollway captures of that session were not pushed), and
+it was not reproduced: this needs a GPU. What stands is the marker, the only read-back user in the editor's Play
+path, and the timing against the film's start.
+
+**What already changed (2026-12-23, `e44d1386bb6`).** A match is filmed live only on an editor with the upload server
+and key set, and not on a built-in GPU (`ReplayLiveRecorder.RecordsLive`). An editor that was never set up no longer
+films at all, which removes this for most testers. A set-up editor with its own GPU still films.
+
+**Fix (2026-12-28, `claude/awesome-edison-92t0hw`; ref-compiled, not compiled in Unity, not played).**
+- `LiveVideoFrameFloor` (new, `Editor/ReplayUploads/`): while a match is filmed, the frame rate is averaged over 3 s
+  windows after a 2 s grace; a window under the floor stands the film down. `ReplayLiveRecorder.StandDown` stops
+  Recorder, throws the part away and reports it, so the replay has no video and is rendered after Play like any replay
+  that was not filmed. A paused editor is not a slow match. At Tollway's 13 fps the film stops 5 s in; the freezes came
+  at 11 and 15 s.
+- The floor is `ReplayUploaderSettings.LiveVideoMinFps` (20, 0 = never stop), on the Replay Uploader window as "Stop
+  live video under (fps)".
+- Every stall's `stallContext` now ends `match video filming yes|no` (`FrameStallWatch.VideoCaptureRunning`, set by
+  the recorder), so the next frame in `UpdateAsyncReadbackManager` proves or clears the film.
+- Held by four tests in `ReplayUploaderAutoRenderTests` (a slow match stops before the freeze, a match that holds its
+  frame rate keeps its film, one slow frame and the load decide nothing, a floor of 0 and a pause) and one in
+  `FrameStallWatchTests`.
+
+**Hand test.** A set-up editor (server and key), "Record video while I play" on, a match that runs under 20 fps
+(Tollway at intensity 3 with eight AI on a slow GPU, or the floor raised to 60): within about 5 s the Replay Uploader
+says "live video stopped", no part is left in `Recordings/Videos`, and the replay is rendered after Play. A match
+above the floor keeps its film. To prove the cause: the same slow match with the floor at 0; a freeze in
+`UpdateAsyncReadbackManager` whose `stallContext` says `match video filming yes` settles it.
 
 ## B51 - three simultaneous joins hang in `JoiningParty` for good (2026-12-01)
 

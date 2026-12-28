@@ -65,6 +65,26 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 B45 in Tollway: a filmed match that runs under 20 fps stops its live video (`claude/awesome-edison-92t0hw`, 2026-12-28, Yash) — REF-COMPILED (player and editor, 0 errors in project code), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, CAUSE NOT PROVEN ON A GPU
+
+**What landed.** `LiveVideoFrameFloor` (new) and `ReplayLiveRecorder.StandDown`: while Unity Recorder films a match in
+the editor, a 3 s window under `ReplayUploaderSettings.LiveVideoMinFps` (20; "Stop live video under (fps)" on the
+Replay Uploader) stops the film and discards the part; the replay is rendered after Play. `stallContext` now ends
+`match video filming yes|no`. Why: two frames of 82.5 s and 142.2 s in `EarlyUpdate.UpdateAsyncReadbackManager` in
+Tollway on 2026-12-22, each a Relay drop. Full entry: `Docs/PartySystem/BUGS.md`, "B45 in Tollway".
+
+**Verify in editor.**
+1. Test Runner, EditMode: `ReplayUploaderAutoRenderTests` and `FrameStallWatchTests` pass.
+2. A set-up editor (server and key), "Record video while I play" on, floor at 60: start any match. Within about 5 s
+   the Replay Uploader says "live video stopped", `Recordings/Videos` holds no `_live_*.mp4`, and after Play the
+   replay's video is rendered.
+3. Floor back at 20, a match above 20 fps: the film runs to the end and sits beside the replay, as before.
+4. To prove the cause (Soncub's machine, or any slow GPU): floor at 0, Tollway at intensity 3 with eight AI, filmed. A
+   freeze whose mark names `UpdateAsyncReadbackManager` and whose `stallContext` says `match video filming yes`
+   settles it; the same match with the film off and no freeze confirms it.
+
+---
+
 ### 🔴 Ninety-six more caves, from Somebody Has Put a Towel On It to He Threw It Up and It Has Not Come Down (2026-12-28)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what the core is, can you fly right round between the core and the walls, and are the plants and creatures alive?
