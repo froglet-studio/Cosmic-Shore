@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Seen Some Smoke at Last Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Seen Some Smoke at Last
+  Description: The core is the pie. It is steak, and it has got a very good crust on it. And a bell went. So forty men are on their way down forty poles, with their hats on and their boots in their teeth, and they will be on that engine in nineteen seconds. They are the fastest there are. They will be out of the door, and down the hill, and half way over the bridge, before somebody asks where it is that they are going. It was the bell on the oven. It has got the same ring to it. They have been out four times this week. They stop at the cross roads, and they all stand up on the engine, and have a good look round for some smoke. And there it is. It is quite a lot. It is coming from the fire station. And they are back up that hill in eleven seconds, and it is out before you can say knife, and they shake hands. They do love it here. It is only that they have not had their supper since Monday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d8411d64e12004026dca974b35f10ce8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b4f5abcb26fb11064f7cd331f34478e1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 332212200
+    RestlessExitVolume: 332209000
+    FrenzyEnterVolume: 332267600
+    FrenzyExitVolume: 332258000
