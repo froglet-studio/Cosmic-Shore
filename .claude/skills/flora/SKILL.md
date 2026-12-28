@@ -1287,6 +1287,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **A cut-up thing needs three rows: whole, in pieces, whole again.** With only pieces above and new worms below, the dashes that marked the cuts were taken for legs and the cut worm for a lizard; with the whole worm on top both judges named the experiment at once.
 * **A tool in line with a beak is a tongue.** Slant it and let its near end stick out past the grip.
 * **Cut a tunnel by drawing its edges** (an outer ground and an island of roof as two outlines), not by punching round holes: the holes leave an outline running across the doors.
+* **A dead or sleeping animal must still show its own outline**: a mouse on its back was a hull or a heart; the same mouse on its belly, with its nose, round ear and tail, was a mouse.
+* **Let both animals of a scene touch**: a rat's feet on a snake's snout, a beetle's feelers over the mouse. One of two dolphins hung in the air above the first and was taken out; the scene lost nothing.
+* **A round eye in this kit is a dark hole with a ring of eight small plates in it**, the ring no wider than two thirds of the hole and no deeper than the head: it worked for an owl and for a spider.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

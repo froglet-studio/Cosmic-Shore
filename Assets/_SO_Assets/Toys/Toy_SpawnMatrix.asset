@@ -29807,6 +29807,90 @@ MonoBehaviour:
     - shelf: FrontDoorBackDoorFlora
       config: FrontDoorBackDoor Flora Time
       id: 813385e4790e4fcda7a16ee513adc757
+  - Name: Gravediggers
+    configs:
+    - shelf: GravediggersFlora
+      config: Gravediggers Flora Charge
+      id: d8dd35d4db5ad4845d513abcf2270d4c
+    - shelf: GravediggersFlora
+      config: Gravediggers Flora Mass
+      id: f8bf49af79764367f0a80b205b11256d
+    - shelf: GravediggersFlora
+      config: Gravediggers Flora Space
+      id: bd2e51b886b4193951b984a543cfc724
+    - shelf: GravediggersFlora
+      config: Gravediggers Flora Time
+      id: b43ddac9981fa7c4080cfd22882e3143
+  - Name: OneGoodKick
+    configs:
+    - shelf: OneGoodKickFlora
+      config: OneGoodKick Flora Charge
+      id: 8f1ab912f4e6ac4568ca1656240a24bb
+    - shelf: OneGoodKickFlora
+      config: OneGoodKick Flora Mass
+      id: 21caf14f4d7eaa4170023996f3649c20
+    - shelf: OneGoodKickFlora
+      config: OneGoodKick Flora Space
+      id: 48954df5f932699c48b486eb53fc2a16
+    - shelf: OneGoodKickFlora
+      config: OneGoodKick Flora Time
+      id: f16285e07e5e6d4317fab617d66061ce
+  - Name: WaitingForRain
+    configs:
+    - shelf: WaitingForRainFlora
+      config: WaitingForRain Flora Charge
+      id: fa32b9ef5a5ebc85ee994f41cf6d9527
+    - shelf: WaitingForRainFlora
+      config: WaitingForRain Flora Mass
+      id: befa38e270ad84f4442aaedb85295907
+    - shelf: WaitingForRainFlora
+      config: WaitingForRain Flora Space
+      id: 3843ebd86f7e8234338a0b1d6713ec68
+    - shelf: WaitingForRainFlora
+      config: WaitingForRain Flora Time
+      id: c10c310d5e96b5a7f5ed6c2670534567
+  - Name: LookAtMe
+    configs:
+    - shelf: LookAtMeFlora
+      config: LookAtMe Flora Charge
+      id: 524177a7db5703a19b519293b48a201e
+    - shelf: LookAtMeFlora
+      config: LookAtMe Flora Mass
+      id: 03f72eff9bbdfecb26ecfc028122bdb5
+    - shelf: LookAtMeFlora
+      config: LookAtMe Flora Space
+      id: e9a15a90be3ecd919d369d7f4d2b0b5f
+    - shelf: LookAtMeFlora
+      config: LookAtMe Flora Time
+      id: 7c5b7f9ae18e93b848f64a3be4098580
+  - Name: EyesBehind
+    configs:
+    - shelf: EyesBehindFlora
+      config: EyesBehind Flora Charge
+      id: 635bb5248f4a6f8a81b4579b8b7e102f
+    - shelf: EyesBehindFlora
+      config: EyesBehind Flora Mass
+      id: 7d1dbcd78921df78b67059e9ad79616c
+    - shelf: EyesBehindFlora
+      config: EyesBehind Flora Space
+      id: ce583277a0da7920e83f115a68b0d46a
+    - shelf: EyesBehindFlora
+      config: EyesBehind Flora Time
+      id: d5c08843da770a69f0acfa3a2ae88c0a
+  - Name: SupperOnTheBeach
+    configs:
+    - shelf: SupperOnTheBeachFlora
+      config: SupperOnTheBeach Flora Charge
+      id: f1fcc3f12e1d2c3f42b64d89f8416206
+    - shelf: SupperOnTheBeachFlora
+      config: SupperOnTheBeach Flora Mass
+      id: de798bc3d8a996b3fbd8602561ae423f
+    - shelf: SupperOnTheBeachFlora
+      config: SupperOnTheBeach Flora Space
+      id: 8f81f1afcc2534ebd5afec0faa7aa7df
+    - shelf: SupperOnTheBeachFlora
+      config: SupperOnTheBeach Flora Time
+      id: 9c0ac45c26b816bff61c85ecb06219e5
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -34124,6 +34208,18 @@ MonoBehaviour:
     Description: "Its beak was too short, so it went and got a longer one. Each element is its own plant."
   - Species: FrontDoorBackDoor
     Description: "One of us digs. One of us waits. We have never once discussed it. Each element is its own plant."
+  - Species: Gravediggers
+    Description: "They ask nothing for the funeral. They have a family coming, and it will be hungry. Each element is its own plant."
+  - Species: OneGoodKick
+    Description: "It heard the strike coming, and it answered the door with both feet. Each element is its own plant."
+  - Species: WaitingForRain
+    Description: "The lake went away. It left a note on the door, breathed slowly, and did not worry. Each element is its own plant."
+  - Species: LookAtMe
+    Description: "Four millimetres long, and it has hired an orchestra. Each element is its own plant."
+  - Species: EyesBehind
+    Description: "Come up behind me, by all means. I'll be watching. Each element is its own plant."
+  - Species: SupperOnTheBeach
+    Description: "The fish left the sea to get away from it. It followed, just this once, and just far enough. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

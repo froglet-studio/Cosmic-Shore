@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 Gravediggers, EyesBehind, WaitingForRain, OneGoodKick, LookAtMe, SupperOnTheBeach (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Gravediggers**: is the mouse known for a mouse, and do the beetles stand on the ground?
+2. **EyesBehind**: is the right-hand owl seen from behind, with false eyes, at the second look?
+3. **WaitingForRain**: is the curled fish seen inside its hole?
+4. **OneGoodKick**: do the feet meet the snake's face from the side?
+5. **LookAtMe**: do the dark arcs on the fan read as a pattern, not a sad face?
+6. **SupperOnTheBeach**: does the bank read as mud, not stairs?
+
 ## 🔴 OpenArms, TakesAPlug, NoBoatNeeded, BorrowedBeak, ThreeForOne, FrontDoorBackDoor (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
