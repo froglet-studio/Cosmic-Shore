@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round things: a planet cut open, the moon's month in one arch, and a sun in a temper (FigureFlora).
+"""Round things: a planet cut open, and a sun in a temper (FigureFlora).
 
     python3 Tools/Build/sphere_figures.py [Species ...] [--elements]    # draw them
 """
@@ -55,49 +55,6 @@ def cut_planet():
     return f.finish(13.0, heart=ROOM)
 
 
-def month_of_moons():
-    """The moon's month: seven moons in an arch, a thin sliver at one foot, filling to a full round moon at the top and thinning to a sliver again at the other, with the crystal below the full one."""
-    f = Figure()
-    F = W.unit(NEAR * 0.98 + UP * 0.10)
-    X = W.unit(RIGHT - F * float(RIGHT @ F))
-    Y = np.cross(F, X)
-    if float(Y @ UP) < 0:
-        Y = -Y
-    n = 7
-    for i in range(n):
-        th = math.pi * (1.0 - (i + 0.35) / (n - 0.3))
-        c = X * 96.0 * math.cos(th) + Y * (96.0 * math.sin(th) - 42.0)
-        r = 20.0 + (4.5 if i == n // 2 else 0.0)
-        lit = 1.0 - abs(i - n // 2) / (n // 2 + 0.55)          # how much of the face is lit
-        side = 1 if i <= n // 2 else -1
-        m = 24          # the round of it, all the way for the full moon and thin where it is dark
-        for k in range(m):
-            a = k * TAU / m
-            s = X * math.cos(a) + Y * math.sin(a)
-            bright = i == n // 2 or math.cos(a) * side > -0.05
-            f.plate(c + s * r, s, np.cross(F, s), ((8.0 if bright else 2.2), (3.4 if bright else 2.0), TAU * r / m * 0.94), "limb" if bright else "dark", root=(i == n // 2 and k == 18))
-        g = 7.2
-        for iy in range(-3, 4):          # the lit part of the face
-            y = iy * g
-            if abs(y) > r - 4.0:
-                continue
-            half = math.sqrt(r * r - y * y) - 3.0
-            inner = half * (1.0 - 2.0 * lit)          # where the shadow's edge crosses this row
-            w = half - inner
-            if w < 3.0:
-                continue
-            q = max(1, round(w / 8.4))
-            for k in range(q):
-                x = (inner + w * (k + 0.5) / q) * side
-                f.plate(c + X * x + Y * y + F * 2.0, F, X, (g * 0.92, 3.0, w / q * 0.92), "face")
-    for i in range(n - 1):          # a fine thread strings them together
-        ths = [math.pi * (1.0 - (j + 0.35) / (n - 0.3)) for j in (i, i + 1)]
-        ps = [X * 96.0 * math.cos(t) + Y * (96.0 * math.sin(t) - 42.0) for t in ths]
-        d = W.unit(ps[1] - ps[0])
-        cord(f, [ps[0] + (ps[1] - ps[0]) * v for v in np.linspace(0.40, 0.60, 60)], 2.4, 2.2, "thread", step=4.5, toward=lambda p: F)
-    return f.finish(13.0, heart=ROOM)
-
-
 def angry_sun():
     """A sun in a temper: a round tiled ball with tall loops of fire standing on its rim, one great one arching right over a gap, and a torn tongue flung off to one side."""
     f = Figure()
@@ -131,8 +88,6 @@ def angry_sun():
 SPECIES = {
     "CutPlanet": (cut_planet, "a great ball of crust with a quarter of it taken away, and the layers standing one inside another down to a small bright core",
         "Now you know what was holding it up. Each element is its own plant."),
-    "MonthOfMoons": (month_of_moons, "seven moons in an arch, a sliver at one foot, filling to a full round one at the top and thinning to a sliver again",
-        "It does this whether or not anybody is looking. Each element is its own plant."),
     "AngrySun": (angry_sun, "a round tiled sun with tall loops of fire standing on its rim, short flames between them and one torn tongue flung off",
         "It will calm down in eleven years or so. Each element is its own plant."),
 }

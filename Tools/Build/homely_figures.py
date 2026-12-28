@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Things that live in the ground or come out of it: a rabbit warren cut open, an acorn sprouting, a bowerbird's bower (FigureFlora).
+"""Things that live in the ground or come out of it: a rabbit warren cut open and an acorn sprouting (FigureFlora).
 
     python3 Tools/Build/homely_figures.py [Species ...] [--elements]    # draw them
 """
@@ -170,61 +170,11 @@ def sprouting_acorn():
     return f.finish(32.0, heart=ROOM)
 
 
-def bower():
-    """A bowerbird's bower: two walls of thin upright sticks that lean in and nearly meet overhead, an avenue between them just wide enough for a bird, a mat of sticks under it, and in front of the door his collection, round berries, shells and flower heads laid out on the ground, with the bird himself bowing to it, one berry in his bill."""
-    f = Figure()
-    ax = W.unit(NEAR * 0.97 + RIGHT * 0.24)                          # along the avenue, toward the door
-    s = W.unit(np.cross(UP, ax)); s = s if float(np.dot(s, RIGHT)) > 0 else -s
-    g = -62.0
-    c = ax * -12.0
-    for e in (-1.0, 1.0):
-        for j in range(2):
-            for i in range(15):
-                q = (i + 0.5 * (j % 2)) / 14.5 * 2.0 - 1.0
-                b = c + ax * q * 62.0 + s * e * (43.0 + 8.0 * j) + UP * g
-                H = 150.0 - 11.0 * j + 12.0 * math.sin(i * 2.3 + j + e)
-                sway = 0.10 * math.sin(i * 1.7 + j * 2.0 + e)
-                pts = [b, b + UP * H * 0.36 + s * e * 5.0 + ax * sway * 20.0, b + UP * H * 0.72 - s * e * 6.0 + ax * sway * 60.0, b + UP * H - s * e * (31.0 + 5.0 * j) + ax * sway * 110.0]
-                string(f, pts, [5.0, 4.8, 4.4, 3.2], 0.95, "stick", step=25.0, root=(i == 7 and j == 0 and e < 0))
-    for k in range(56):                                          # the mat
-        a = k * W.GOLDEN
-        r = math.sqrt((k + 0.5) / 56)
-        p = c + ax * (r * math.cos(a) * 112.0 + 20.0) + s * r * math.sin(a) * (82.0 if math.cos(a) < 0.3 else 62.0) + UP * (g - 3.0 + (k % 3))
-        o = W.unit(ax * math.cos(k * 1.9) + s * math.sin(k * 1.9))
-        f.plate(p, UP, o, (4.4, 4.0, 27.0), "mat")
-    front = c + ax * 104.0 + s * 22.0 + UP * g
-    for k in range(8):                                          # the collection
-        a = k * W.GOLDEN
-        r = 46.0 * math.sqrt((k + 0.6) / 8)
-        p = front + ax * r * math.cos(a) * 0.7 + s * (r * math.sin(a) * 1.15) + UP * 6.0
-        if k % 3 == 2:
-            for i in range(5):
-                o = s * math.cos(TAU * i / 5) + ax * math.sin(TAU * i / 5)
-                f.plate(p + o * 6.0 - UP * 2.0, W.unit(UP - o * 0.4), o, (6.0, 2.6, 8.0), "blossom")
-        else:
-            shell(f, p, s, UP, ax, 8.0, 7.4, 8.0, 3, 6, "berry", thick=2.4)
-    b = front - s * 160.0 - ax * 44.0 + UP * 34.0                    # the bird, facing the hoard
-    d = W.unit(s + UP * 0.25)
-    shell(f, b, d, np.cross(ax, d) * (1.0 if np.cross(ax, d)[1] > 0 else -1.0), ax, 25.0, 13.0, 12.0, 5, 11, "bird", thick=3.0)
-    h = b + d * 27.0 + UP * 7.0
-    shell(f, h, d, UP, ax, 10.0, 9.0, 8.6, 4, 8, "bird", thick=2.6)
-    f.plate(h + d * 14.0 - UP * 2.0, ax, W.unit(d - UP * 0.2), (5.0, 5.0, 10.0), "bill")
-    shell(f, h + d * 23.0 - UP * 4.0, s, UP, ax, 5.4, 5.4, 5.4, 3, 6, "berry", thick=2.4)
-    for k in (-1, 0, 1):
-        for i in range(3):
-            f.plate(b - d * (26.0 + 9.0 * i) + UP * (5.0 + 3.6 * i) + ax * k * (3.0 + 2.0 * i), W.unit(UP + d * 0.4), W.unit(-d + UP * 0.4 + ax * k * 0.25), (6.0, 2.8, 10.0), "tail")
-    for k in (-1.0, 1.0):
-        string(f, [b - UP * 12.0 + ax * k * 5.0, b - UP * 32.0 + ax * k * 5.0 + s * 2.0], [3.4, 3.2], 0.9, "leg", step=6.0)
-    return f.finish(32.0, heart=ROOM)
-
-
 SPECIES = {
     "Warren": (warren, "a slab of earth sliced open to show the tunnels and rooms of a rabbit warren, one rabbit asleep below and one up on the grass",
         "There is always a second way out. Each element is its own plant."),
     "SproutingAcorn": (sprouting_acorn, "an acorn split open, a root going down and a shoot with the first oak leaves going up",
         "Give it three hundred years. Each element is its own plant."),
-    "Bower": (bower, "two leaning walls of upright sticks with an avenue between, a hoard of berries at the door and a bird bowing to it",
-        "Swept twice this morning. Each element is its own plant."),
 }
 
 if __name__ == "__main__":

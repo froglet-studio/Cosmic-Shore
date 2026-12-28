@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A row of islands made one at a time, and the long way round inside a kidney (FigureFlora).
+"""The long way round inside a kidney (FigureFlora).
 
     python3 Tools/Build/passing_figures.py [Species ...] [--elements]    # draw them
 """
@@ -33,31 +33,6 @@ def turned(f, line, axis, start, part, thick=3.2, tile=10.2, root=None):
             f.plate((p + q) / 2, W.unit(o - d * float(o @ d)), d, (TAU * r / n * 0.93, thick, float(np.linalg.norm(q - p)) * 0.95), part, root=k == root and i % 4 == 0)
 
 
-def one_at_a_time():
-    """How a row of islands is made: a column of heat stands still and rises from far below, the floor of the sea slides over it, and it burns through again and again. The island above it now is tall and smoking; the ones it made before are lower the farther they have gone. The crystal is in the hot column."""
-    f = Figure()
-    lean = W.unit(Y * 0.93 + F * 0.37)
-    back = W.unit(np.cross(X, lean))
-    floor = 40.0
-    for u in np.arange(-126.0, 62.0, 11.6):          # the plate, open above the column
-        for v in np.arange(-29.0, 30.0, 11.6):
-            for deep, part in ((0.0, "floor"), (-11.0, "plate")):
-                if deep and abs(abs(v) - 29.0) > 1.0 and u > -125.0 and u < 48.0:
-                    continue
-                if math.hypot(u, v) < 9.0:
-                    continue
-                f.plate(X * u + back * v + lean * (floor + deep), lean, X, (11.0, 3.6 if deep == 0.0 else 8.0, 11.0), part)
-    for u, tall, wide in ((0.0, 42.0, 27.0), (-46.0, 23.0, 19.0), (-80.0, 14.0, 14.0), (-108.0, 7.0, 10.0)):          # the islands
-        n = max(1, round(tall / 8.0))
-        line = [(tall * k / n, wide - (wide - (7.0 if u == 0.0 else 4.0)) * (k / n) ** 0.9) for k in range(n + 1)]
-        turned(f, line, lean, X * u + lean * (floor + 4.0), "island", tile=9.4)
-    for k in range(4):          # smoke
-        f.plate(X * (-4.0 * k * (1 + 0.2 * k)) + lean * (floor + 49.5 + 9.0 * k), F, W.unit(X + lean), (6.0 + 1.6 * k,) * 3, "smoke")
-    line = [(-112.0 + 9.6 * k, 17.0 + 9.0 * math.exp(-k / 1.6)) for k in range(13)] + [(12.0, 20.0), (20.0, 28.0), (24.0, 38.0)]
-    turned(f, line, lean, X * 0.0, "heat", tile=9.6, root=11)
-    return f.finish(13.0, heart=ROOM)
-
-
 def long_way_round():
     """What a kidney is made of a million times over: a ball of fine vessels held in a cup, a pipe that leaves the cup and wriggles, runs straight down in a long hairpin and back up, wriggles again, and empties into a wide drain that takes from many. The crystal is in the hairpin."""
     f = Figure()
@@ -79,8 +54,6 @@ def long_way_round():
 
 
 SPECIES = {
-    "OneAtATime": (one_at_a_time, "a column rising from below through a flat floor into a tall smoking cone, with a row of lower and lower cones leading away",
-        "The fire stays where it is. Everything else moves on. Each element is its own plant."),
     "LongWayRound": (long_way_round, "a ball in a cup, a pipe that wriggles, runs down in a long hairpin and back, wriggles again and joins a wide drain",
         "Nothing is let go until it has been all the way down and back. Each element is its own plant."),
 }

@@ -19307,20 +19307,6 @@ MonoBehaviour:
     - shelf: AppleFlora
       config: Apple Flora Time
       id: 9b54ee2828a2fe252702bd519b1a86c7
-  - Name: OneAtATime
-    configs:
-    - shelf: OneAtATimeFlora
-      config: OneAtATime Flora Charge
-      id: 284fe2f8bd63ac8a6239a0dca1b7c05a
-    - shelf: OneAtATimeFlora
-      config: OneAtATime Flora Mass
-      id: 7bc480d7d673f5b2dbf0fa817f3ed2cc
-    - shelf: OneAtATimeFlora
-      config: OneAtATime Flora Space
-      id: a57613123827a215553b5dfea0e355da
-    - shelf: OneAtATimeFlora
-      config: OneAtATime Flora Time
-      id: 4c373b932a81ccab024d1d5fc9cbd176
   - Name: LongWayRound
     configs:
     - shelf: LongWayRoundFlora
@@ -19685,20 +19671,6 @@ MonoBehaviour:
     - shelf: OneStringFlora
       config: OneString Flora Time
       id: d9bf4bb9d2323a273141d3e52afb8296
-  - Name: FourLeans
-    configs:
-    - shelf: FourLeansFlora
-      config: FourLeans Flora Charge
-      id: d082dd19d795456489e4c7b1406c3748
-    - shelf: FourLeansFlora
-      config: FourLeans Flora Mass
-      id: af608de3e27ef9f28683381b5ca86820
-    - shelf: FourLeansFlora
-      config: FourLeans Flora Space
-      id: 4a6e81136a320861046eb58b61047762
-    - shelf: FourLeansFlora
-      config: FourLeans Flora Time
-      id: 17dea07cbb41846755fba154ce21200b
   - Name: EqualShares
     configs:
     - shelf: EqualSharesFlora
@@ -19853,20 +19825,6 @@ MonoBehaviour:
     - shelf: WindShadowFlora
       config: WindShadow Flora Time
       id: 86407d77ea988706636cda753b43c567
-  - Name: NoonGoesOut
-    configs:
-    - shelf: NoonGoesOutFlora
-      config: NoonGoesOut Flora Charge
-      id: 78c33752ec0926d5e3388a221edf22bb
-    - shelf: NoonGoesOutFlora
-      config: NoonGoesOut Flora Mass
-      id: 164f84e9b2dc31223e3f3f1998767b1c
-    - shelf: NoonGoesOutFlora
-      config: NoonGoesOut Flora Space
-      id: 0132432104cf0ebaaa4596263c60a291
-    - shelf: NoonGoesOutFlora
-      config: NoonGoesOut Flora Time
-      id: 02e25e766929f048c26931db2f529bd6
   - Name: WhereDinnerGoes
     configs:
     - shelf: WhereDinnerGoesFlora
@@ -20119,20 +20077,6 @@ MonoBehaviour:
     - shelf: CutPlanetFlora
       config: CutPlanet Flora Time
       id: 8f2556707e1d7b8d7e09e975fa7cbdfa
-  - Name: MonthOfMoons
-    configs:
-    - shelf: MonthOfMoonsFlora
-      config: MonthOfMoons Flora Charge
-      id: 4bc06c1b921d27c01170c3a3c3377853
-    - shelf: MonthOfMoonsFlora
-      config: MonthOfMoons Flora Mass
-      id: 6193e0fd045eb853babf6034cb6a50cd
-    - shelf: MonthOfMoonsFlora
-      config: MonthOfMoons Flora Space
-      id: 2b7d013a122c53117553f8288b415895
-    - shelf: MonthOfMoonsFlora
-      config: MonthOfMoons Flora Time
-      id: 5dee2c4cc022a0dcc8b098e94eb024cb
   - Name: AngrySun
     configs:
     - shelf: AngrySunFlora
@@ -21575,20 +21519,6 @@ MonoBehaviour:
     - shelf: SproutingAcornFlora
       config: SproutingAcorn Flora Time
       id: 4f3fcce731f40f9d1646da2d0dcd6889
-  - Name: Bower
-    configs:
-    - shelf: BowerFlora
-      config: Bower Flora Charge
-      id: ff836c69e7b93e4c24f1d26bc909ae7e
-    - shelf: BowerFlora
-      config: Bower Flora Mass
-      id: c71e487b79326c7aa2bccaf75530f9c8
-    - shelf: BowerFlora
-      config: Bower Flora Space
-      id: 1f77dd65dbf5e2d9c88d0977922ac0c9
-    - shelf: BowerFlora
-      config: Bower Flora Time
-      id: 4972f25d1731573da444094bbbc54d9a
   - Name: MonkeyOrchid
     configs:
     - shelf: MonkeyOrchidFlora
@@ -25747,20 +25677,6 @@ MonoBehaviour:
     - shelf: FoodFromLightFlora
       config: FoodFromLight Flora Time
       id: b5249b6f4afaa838c67993e874980614
-  - Name: DeepShrug
-    configs:
-    - shelf: DeepShrugFlora
-      config: DeepShrug Flora Charge
-      id: aee7ad9ef60ec45e15668d37aff4ec4b
-    - shelf: DeepShrugFlora
-      config: DeepShrug Flora Mass
-      id: b1153537d37f68e82990c36cdde8c45c
-    - shelf: DeepShrugFlora
-      config: DeepShrug Flora Space
-      id: ff653dea20c98d9f2fe26dbd1846e3ed
-    - shelf: DeepShrugFlora
-      config: DeepShrug Flora Time
-      id: 8773fe2bcaaceafbd7c0f7bf6a2bf3a8
   - Name: GroundOpens
     configs:
     - shelf: GroundOpensFlora
@@ -30202,8 +30118,6 @@ MonoBehaviour:
     Description: "Every knob is a flower that was picked the week before it opened. Leave it a few days and the whole head turns yellow and hums with bees. Each element is its own plant."
   - Species: Apple
     Description: "Plant the pips and you will never get the same apple back. Every one you know by name is a cutting of a cutting of one tree. Each element is its own plant."
-  - Species: OneAtATime
-    Description: "The fire stays where it is. Everything else moves on. Each element is its own plant."
   - Species: LongWayRound
     Description: "Nothing is let go until it has been all the way down and back. Each element is its own plant."
   - Species: Blueberry
@@ -30256,8 +30170,6 @@ MonoBehaviour:
     Description: "Every flag you ever saw was doing this. Each element is its own plant."
   - Species: OneString
     Description: "One string, and every note it has. Each element is its own plant."
-  - Species: FourLeans
-    Description: "It never straightens up. That is all a summer is. Each element is its own plant."
   - Species: EqualShares
     Description: "Hurry when you are near, dawdle when you are far, and it comes out even. Each element is its own plant."
   - Species: ToAPoint
@@ -30280,8 +30192,6 @@ MonoBehaviour:
     Description: "Keep two arms' lengths between you. Each element is its own plant."
   - Species: WindShadow
     Description: "You would never know there was a wind, from in here. Each element is its own plant."
-  - Species: NoonGoesOut
-    Description: "Something small stood in exactly the right place. Each element is its own plant."
   - Species: WhereDinnerGoes
     Description: "Nobody thanks it. It speaks up about once a day. Each element is its own plant."
   - Species: BendHere
@@ -30318,8 +30228,6 @@ MonoBehaviour:
     Description: "The small one is eating. It has been for some time. Each element is its own plant."
   - Species: CutPlanet
     Description: "Now you know what was holding it up. Each element is its own plant."
-  - Species: MonthOfMoons
-    Description: "It does this whether or not anybody is looking. Each element is its own plant."
   - Species: AngrySun
     Description: "It will calm down in eleven years or so. Each element is its own plant."
   - Species: Fennel
@@ -30526,8 +30434,6 @@ MonoBehaviour:
     Description: "There is always a second way out. Each element is its own plant."
   - Species: SproutingAcorn
     Description: "Give it three hundred years. Each element is its own plant."
-  - Species: Bower
-    Description: "Swept twice this morning. Each element is its own plant."
   - Species: MonkeyOrchid
     Description: "It was here before the monkey was. Each element is its own plant."
   - Species: DoveOrchid
@@ -31122,8 +31028,6 @@ MonoBehaviour:
     Description: "Every one of them has it easier because of the one in front, and they take turns. Each element is its own plant."
   - Species: FoodFromLight
     Description: "It eats what falls on it from very far away. Each element is its own plant."
-  - Species: DeepShrug
-    Description: "Out where it began, no one so much as spilled a drink. Each element is its own plant."
   - Species: GroundOpens
     Description: "The field was hollow for a thousand years before anyone heard it. Each element is its own plant."
   - Species: SeaChimney

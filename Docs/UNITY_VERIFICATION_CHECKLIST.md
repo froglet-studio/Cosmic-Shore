@@ -5793,7 +5793,7 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 5. **MountainFloors**: do the five floors make one mountain?
 6. **AskingTheDark**: do the bows of sound go out from the dolphin's brow?
 
-## 🔴 GroundOpens, SeaChimney, SkyFloors, GeeseSouth, FoodFromLight, DeepShrug (2026-12-28)
+## 🔴 GroundOpens, SeaChimney, SkyFloors, GeeseSouth, FoodFromLight (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
 
@@ -5802,7 +5802,6 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **SkyFloors**: do the five floors stay apart, and is the curtain more than a row of posts?
 4. **GeeseSouth**: is it a flight of geese from below as well as from in front?
 5. **FoodFromLight**: do the arrows read as arrows from the side the player comes from?
-6. **DeepShrug**: can you fly under the curl of the last wave?
 
 ## 🔴 StoneMemory, RockToForest, IslandSinks, TwoPulls, HighLowLoudSoft, IceRiver (2026-12-28)
 
@@ -6214,7 +6213,7 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 5. **FlamingoNest, KoalaFork, SlothBough, SquirrelOak, GiraffeAcacia, SwanCygnets**: does each still read at once in the Mass form, where the prisms are smallest?
 6. **ElephantShower, PandaBamboo**: does the spray read as water, and do the panda's dark eyes show from 250 units?
 
-## 🔴 Soursop, Sequoia, GrassTree, GhostPipe, NurseLog, Puffball, CoralFungus, HoneyFungus, DuckOrchid, EgretOrchid, CoconutSprout, GnawedTree, WeaverNests, BoulderPine, KissingTrees, BeaverLodge, StillWater, TermiteMound, OwlHollow, EatenLeaf, MonkeyOrchid, DoveOrchid, SquirtingCucumber, Warren, SproutingAcorn, Bower, SwallowNest, FunnelWeb, ReedNest, AnemoneFish, WoodpeckerHole, HatchingSpawn, StorkNest, BatRoost, MouseNest, Leafcutters, CuckooInTheNest, TrapdoorSpider, SnowDen, HummingbirdNest, TurtleNest (2026-12-27)
+## 🔴 Soursop, Sequoia, GrassTree, GhostPipe, NurseLog, Puffball, CoralFungus, HoneyFungus, DuckOrchid, EgretOrchid, CoconutSprout, GnawedTree, WeaverNests, BoulderPine, KissingTrees, BeaverLodge, StillWater, TermiteMound, OwlHollow, EatenLeaf, MonkeyOrchid, DoveOrchid, SquirtingCucumber, Warren, SproutingAcorn, SwallowNest, FunnelWeb, ReedNest, AnemoneFish, WoodpeckerHole, HatchingSpawn, StorkNest, BatRoost, MouseNest, Leafcutters, CuckooInTheNest, TrapdoorSpider, SnowDen, HummingbirdNest, TurtleNest (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
 
@@ -6225,7 +6224,7 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 5. **StillWater**: does the lower tree read as a reflection, not as roots?
 6. **MonkeyOrchid**: does the face look back at you from the dark opening, and does it still in the Mass form?
 7. **Warren**: fly in at one hole and out at the other. Are the tunnels wide enough to read as tunnels from 250 units?
-8. **GhostPipe, NurseLog, GrassTree, CoralFungus, HoneyFungus, DuckOrchid, EgretOrchid, CoconutSprout, GnawedTree, WeaverNests, BoulderPine, KissingTrees, BeaverLodge, TermiteMound, EatenLeaf, DoveOrchid, SquirtingCucumber, SproutingAcorn, Bower, SwallowNest, FunnelWeb, ReedNest, AnemoneFish, WoodpeckerHole, HatchingSpawn, StorkNest, BatRoost, MouseNest, Leafcutters, CuckooInTheNest, TrapdoorSpider, SnowDen, HummingbirdNest, TurtleNest**: sow each in all four elements. Does every one grow whole and hold together?
+8. **GhostPipe, NurseLog, GrassTree, CoralFungus, HoneyFungus, DuckOrchid, EgretOrchid, CoconutSprout, GnawedTree, WeaverNests, BoulderPine, KissingTrees, BeaverLodge, TermiteMound, EatenLeaf, DoveOrchid, SquirtingCucumber, SproutingAcorn, SwallowNest, FunnelWeb, ReedNest, AnemoneFish, WoodpeckerHole, HatchingSpawn, StorkNest, BatRoost, MouseNest, Leafcutters, CuckooInTheNest, TrapdoorSpider, SnowDen, HummingbirdNest, TurtleNest**: sow each in all four elements. Does every one grow whole and hold together?
 9. **Cedar**, **Banana** and **InkCap** were redrawn at their old size with finer pieces. Fly a cell that holds one (abbeywood, canoe): do they still sit well where they stand?
 
 ## 🔴 SweetPotato, Taro, Elderberry, PanicleHydrangea (2026-12-27)
@@ -6297,11 +6296,10 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 1. RoundAgain: the crystal hangs in the middle, over the shore, with the cloud, the sun and the arrows round it
 2. ReadsTheTape: the crystal is in the gap between the two halves, between the two carriers
 
-## 🔴 NoonGoesOut, WhereDinnerGoes, BendHere (2026-12-26)
+## 🔴 WhereDinnerGoes, BendHere (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
 
-1. NoonGoesOut: the crystal hangs between the two lines of light, on the sun's side of the moon
 2. WhereDinnerGoes: the crystal is in the bag, clear of the folds, and a ship can fly in at the top and out at the gate
 3. BendHere: the crystal is in the joint, between the two knuckles above and the flat top below
 
@@ -6321,18 +6319,16 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. TwoFourEight: the crystal hangs in the middle of the ring of five
 3. MostlyEmpty: the crystal is inside the small ball that turns the paths
 
-## 🔴 OneAtATime, LongWayRound (2026-12-26)
+## 🔴 LongWayRound (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
 
-1. OneAtATime: the crystal hangs inside the hot column, under the tall cone; fly in from below
 2. LongWayRound: the crystal hangs in the hairpin
 
-## 🔴 FourLeans, EqualShares, ToAPoint (2026-12-26)
+## 🔴 EqualShares, ToAPoint (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
 
-1. FourLeans: the crystal hangs inside the sun
 2. EqualShares: the crystal hangs over the long thin slice, inside the ring
 3. ToAPoint: the crystal hangs where the rays cross; nothing else may stand in that gap
 
@@ -6515,12 +6511,11 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **WoundRing**: fly through the inside of the winding, all the way round.
 3. **FlowerOfCircles**: it is nearly flat. Is it good to look at edge-on?
 
-## 🔴 CutPlanet, MonthOfMoons, AngrySun (2026-12-26)
+## 🔴 CutPlanet, AngrySun (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
 
 1. **CutPlanet**: 850 prisms or so, a nearly closed ball. Fly into the cut. Do the layers read as layers in the game's light?
-2. **MonthOfMoons**: does the arch still read when it is turned away from you?
 3. **AngrySun**: is the crystal reachable through the opening in the ball?
 
 ## 🔴 Chromosome, CutShell, RobberStar (2026-12-26)

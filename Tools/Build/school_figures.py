@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A leaning world at four times of its year, a world that takes equal shares of its ring in equal times, and light brought to a point (FigureFlora).
+"""A world that takes equal shares of its ring in equal times, and light brought to a point (FigureFlora).
 
     python3 Tools/Build/school_figures.py [Species ...] [--elements]    # draw them
 """
@@ -31,34 +31,6 @@ def hoop(f, c, axis, r, wide, thick, part, step=9.0, root=False, skip=None):
         if skip and skip(p):
             continue
         f.plate(p, o, np.cross(axis, o), (wide, thick, TAU * r / n * 0.93), part, root=root and i % 4 == 0)
-
-
-def four_leans():
-    """Why there is a summer: a sun in the middle and one world drawn at four places round its ring, always leaning the same way, so that one end of it is toward the sun here and away from it there. Each has its belt and a pole through it. The crystal is in the sun."""
-    f = Figure()
-    up = W.unit(Y * 0.80 + F * 0.60)
-    e2 = W.unit(np.cross(X, up))
-    globe(f, up * 0.0, 21.0, "sun", up, skip=lambda d: float(d @ F) > 0.86, root=True)
-    lean = W.unit(up * math.cos(0.44) + X * math.sin(0.44))
-    long, short, r = 104.0, 92.0, 15.0
-    places = [X * long * math.cos(a) + e2 * short * math.sin(a) for a in (0.0, TAU / 4, TAU / 2, 3 * TAU / 4)]
-    n = 66
-    for i in range(n):          # the ring they ride
-        a = (i + 0.5) * TAU / n
-        p = X * long * math.cos(a) + e2 * short * math.sin(a)
-        if min(float(np.linalg.norm(p - c)) for c in places) < r + 5.5:
-            continue
-        f.plate(p, up, W.unit(-X * long * math.sin(a) + e2 * short * math.cos(a)), (3.4, 2.6, 8.8), "ring")
-    for k, c in enumerate(places):
-        globe(f, c, r, "world", lean)
-        hoop(f, c, lean, r + 4.4, 4.0, 2.6, "belt", step=8.8)
-        for s in (-1.0, 1.0):
-            bar(f, c + lean * s * (r + 3.0), c + lean * s * (r + 20.0), 3.8, 3.8, "pole", step=8.5, face=F)
-        d = W.unit(c)          # a line of light, which also holds the ring
-        gap = float(np.linalg.norm(c))
-        for q in np.arange(28.0, gap - r - 4.0, 10.5):
-            f.plate(d * q, W.unit(np.cross(d, up)), d, (2.0, 2.0, 5.0), "light")
-    return f.finish(13.0, heart=ROOM)
 
 
 def equal_shares():
@@ -134,8 +106,6 @@ def to_a_point():
 
 
 SPECIES = {
-    "FourLeans": (four_leans, "a sun in the middle of a ring with one small world at each quarter of it, each with a pole through it and every pole leaning the same way",
-        "It never straightens up. That is all a summer is. Each element is its own plant."),
     "EqualShares": (equal_shares, "a long ring with a sun set off its middle, and two slices filled in from the sun to the ring, one short and fat and one long and thin",
         "Hurry when you are near, dawdle when you are far, and it comes out even. Each element is its own plant."),
     "ToAPoint": (to_a_point, "five straight rays side by side, a glass bulging on both faces, and the rays leaning together beyond it, crossing and parting",

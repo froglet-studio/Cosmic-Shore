@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Great moves: geese going south, a leaf making its food, a wave from the deep."""
+"""Great moves: geese going south and a leaf making its food."""
 from __future__ import annotations
 
 import math
@@ -134,81 +134,9 @@ def food_from_light():
     return f.finish(38.0, heart=8.0)
 
 
-def deep_shrug():
-    """How a great wave comes ashore, cut open from the deep sea to the beach: on the left the sea floor broken by a crack with one side heaved up, over it a swell so low and long nobody would see it, then the floor climbing and the waves drawing together and growing taller, and the last one standing high over a beach with two palms."""
-    f = Figure()
-
-    def floor(x):
-        if x < -52.0:
-            return -78.0
-        if x < 40.0:
-            return -70.0 + 62.0 * ((x + 52.0) / 92.0) ** 1.4 * 0.72
-        return -25.0 + 7.0 * min(1.0, (x - 40.0) / 14.0)
-    n = 27
-    for i in range(n):
-        x = -96.0 + 192.0 * (i + 0.5) / n
-        t = floor(x)
-        m = max(2, round((t + 104.0) / 7.2))
-        if abs(x + 52.0) < 4.0:                                  # the crack
-            continue
-        for j in range(m):
-            f.plate(at(x, -104.0 + (t + 104.0) * (j + 0.5) / m), NEAR, RIGHT, ((t + 104.0) / m * 0.90, 5.0, 192.0 / n * 0.92), "rock")
-        for g in range(3):
-            f.plate(at(x, t + 1.6, -8.0 - 7.4 * g), UP, RIGHT, (6.8, 2.6, 192.0 / n * 0.92), "bed")
-    for x, y in ((-42.0, -58.0), (-26.0, -46.0)):                # which way it moved
-        arrow(f, at(x, y), at(x, y + 24.0), "heave", 4.0)
-
-    def top(x):
-        y = 14.0
-        for c, h, w in ((-66.0, 5.0, 19.0), (-19.0, 11.0, 11.0), (12.0, 21.0, 8.4)):
-            y += h * math.exp(-((x - c) / w) ** 2)
-        return y
-    m = 40
-    for i in range(m):
-        x0, x1 = -96.0 + 122.0 * i / m, -96.0 + 122.0 * (i + 1) / m
-        a, b = at(x0, top(x0)), at(x1, top(x1))
-        L = float(np.linalg.norm(b - a))
-        k = max(1, round(L / 6.4))
-        for j in range(k):
-            for g in range(3):
-                f.plate(a + (b - a) * (j + 0.5) / k + NEAR * (4.0 - 7.4 * g), W.unit(np.cross(NEAR, b - a)), NEAR, (L / k * 0.90, 2.8, 6.8), "sea")
-    # the last wave: a hill of water with a hollow front and a lip thrown over
-    skin = [(26.0, 14.0), (32.0, 21.0), (37.0, 31.0), (41.0, 42.0), (47.0, 52.0), (56.0, 58.0), (66.0, 58.0), (74.0, 52.0), (78.0, 43.0)]
-    front = [(71.0, 42.0), (66.0, 48.0), (59.0, 46.0), (54.0, 37.0), (52.0, 25.0), (53.0, 12.0), (57.0, 0.0), (64.0, -10.0), (72.0, -14.0)]
-    for way, side in ((skin, 1.0), (front, 1.0)):
-        for (x0, y0), (x1, y1) in zip(way, way[1:]):
-            a, b = at(x0, y0), at(x1, y1)
-            L = float(np.linalg.norm(b - a))
-            k = max(1, round(L / 6.6))
-            for j in range(k):
-                for g in range(4):
-                    f.plate(a + (b - a) * (j + 0.5) / k + NEAR * (6.0 - 7.4 * g), W.unit(np.cross(NEAR, b - a)) * side, NEAR, (L / k * 0.90, 2.8, 6.8), "sea")
-    for j in range(9):                                           # its cut side
-        y = -10.0 + 6.8 * j
-        lo = 40.0 if y < 14.0 else float(np.interp(y, [14.0, 31.0, 42.0, 52.0], [27.0, 37.0, 41.0, 47.0]))
-        lo = max(lo, 32.0 if y < 14.0 else lo) + 3.6
-        hi = float(np.interp(y, [-10.0, 0.0, 12.0, 25.0, 37.0, 46.0], [62.0, 55.0, 51.0, 50.0, 52.0, 57.0])) - 3.0
-        n = max(1, round((hi - lo) / 6.6))
-        for i in range(n):
-            if hi - lo > 3.0:
-                f.plate(at(lo + (hi - lo) * (i + 0.5) / n, y, 10.6), NEAR, RIGHT, (6.2, 2.4, (hi - lo) / n * 0.92), "sea")
-    for x, tall, lean, z in ((82.0, 26.0, 0.10, 2.0), (92.0, 33.0, 0.16, -16.0)):    # palms
-        p = [at(x + lean * tall * q * q, -17.0 + tall * q, z) for q in [i / 5 for i in range(6)]]
-        for a, b in zip(p, p[1:]):
-            f.plate((a + b) * 0.5, NEAR, W.unit(b - a), (3.0, 3.0, float(np.linalg.norm(b - a)) * 0.92), "palm")
-        for k in range(7):
-            q = TAU * k / 7 + 0.3
-            d = at(math.cos(q), 0.0, math.sin(q))
-            f.plate(p[-1] + d * 4.4 + UP * 1.6, W.unit(UP - d * 0.2), W.unit(d + UP * 0.25), (3.4, 1.8, 7.0), "frond")
-            f.plate(p[-1] + d * 10.4 - UP * 0.6, W.unit(UP + d * 0.6), W.unit(d - UP * 0.75), (2.8, 1.8, 6.4), "frond")
-    lit(f, clear=11.0, far=170.0)
-    return f.finish(38.0, heart=8.0)
-
-
 SPECIES = {
     "GeeseSouth": (geese_south, "Seven wild geese going over in an arrowhead, long necks out ahead, each a little behind and to the side of the next", "Every one of them has it easier because of the one in front, and they take turns. Each element is its own plant."),
     "FoodFromLight": (food_from_light, "How a green leaf makes its food: sunlight down, water up from the roots, one gas in and another out", "It eats what falls on it from very far away. Each element is its own plant."),
-    "DeepShrug": (deep_shrug, "How a tsunami comes ashore: the sea floor heaved up, a low long swell in deep water, waves drawing together and growing over the rising floor, a wall of water over a beach with palms", "Out where it began, no one so much as spilled a drink. Each element is its own plant."),
 }
 
 if __name__ == "__main__":

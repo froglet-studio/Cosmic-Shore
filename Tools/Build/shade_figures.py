@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How the day is put out, where dinner goes and the place where a leg bends (FigureFlora).
+"""Where dinner goes and the place where a leg bends (FigureFlora).
 
     python3 Tools/Build/shade_figures.py [Species ...] [--elements]    # draw them
 """
@@ -18,36 +18,6 @@ from wild_figures import ROOM
 import world as W
 
 np = W.np
-
-
-def noon_goes_out():
-    """How the day is put out: a very large light, a very small moon and a world, all in one line, and the lines of light that graze the moon on both sides and run together to a point which just reaches the ground. Whoever stands on that point has night at noon. The crystal is in the light, between the sun and the moon."""
-    f = Figure()
-    sun, moon, home = -100.0, 34.0, 102.0
-    big, small, mid = 36.0, 9.5, 21.0
-    globe(f, X * sun, big, "sun", Y)
-    for k in range(12):          # its rays
-        a = (k + 0.5) * TAU / 12
-        if abs(math.sin(a)) < 0.45 and math.cos(a) > 0:
-            continue
-        d = X * math.cos(a) + Y * math.sin(a)
-        f.plate(X * sun + d * (big + 11.0), F, d, (5.0, 4.0, 13.0), "sun")
-    globe(f, X * moon, small, "moon", Y)
-    globe(f, X * home, mid, "world", Y)
-    for s in (-1.0, 1.0):
-        up = lambda x: s * (big + (small - big) * (x - sun) / (moon - sun))          # grazes the moon and comes to a point
-        bar(f, spot(sun + 8.0, up(sun + 8.0), 0.0), spot(-6.0, up(-6.0), 0.0), 4.6, 4.0, "light", step=10.0)
-        bar(f, spot(-5.0, up(-5.0), 0.0), spot(home - mid + 1.0, up(home - mid + 1.0), 0.0), 4.6, 4.0, "light", step=10.0, root=True)
-        out = lambda x: s * (small + (big + small) / (moon - sun) * (x - moon))          # the half shade
-        bar(f, spot(moon + 3.0, out(moon + 3.0), 0.0), spot(home + 10.0, out(home + 10.0), 0.0), 4.0, 4.0, "half shade", step=10.0)
-    lean = W.unit(Y * 0.30 + F * 0.95)
-    side = W.unit(np.cross(lean, X))
-    r = home - moon
-    for i in range(1, 9):          # the way the moon goes
-        for s in (-1.0, 1.0):
-            a = math.pi + s * (i + 0.35) * 9.8 / r
-            f.plate(X * home + (X * math.cos(a) + side * math.sin(a)) * r, lean, X * -math.sin(a) + side * math.cos(a), (3.6, 3.6, 7.0), "way")
-    return f.finish(13.0, heart=ROOM)
 
 
 def where_dinner_goes():
@@ -90,8 +60,6 @@ def bend_here():
 
 
 SPECIES = {
-    "NoonGoesOut": (noon_goes_out, "a great ball with rays, a small ball and a middling ball in one line, with straight lines grazing the small one and closing to a point on the last",
-        "Something small stood in exactly the right place. Each element is its own plant."),
     "WhereDinnerGoes": (where_dinner_goes, "a bent bag with thick walls hanging from a pipe, wavy folds along the inside, and a narrow gate into a curling tube",
         "Nobody thanks it. It speaks up about once a day. Each element is its own plant."),
     "BendHere": (bend_here, "a long bone ending in two round knuckles, a flat-topped one below with a thin one beside it, and a small round one in front held by a strap",
