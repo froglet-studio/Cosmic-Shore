@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Heavier Than It Looks, There Is a Fair on Down There, He Has Found Some Interesting Clay, So Have You Come Far, You Must Be No Taller Than This, They Share a Fence** (2026-12-25), six cells:
+
+- **It Is Heavier Than It Looks**: Everybody turns over a new leaf on the first of January. It is one leaf, it is about the size of a county. They all get hold of the edge and somebody says three. Underneath it is exactly the same as the top, but it has got a slug on it.
+- **There Is a Fair on Down There**: This is the straight and narrow. It is one plank. You are supposed to stay on it. There is a fair on the left and a lake with boats on the right and somebody is frying onions. There are nineteen people on the plank, looking straight in front, and every one of them can smell it.
+- **He Has Found Some Interesting Clay**: When you are in a hole you are meant to stop digging. He knows that. He is about ninety feet down. He has put some stairs in, and a lamp, and there is a woman halfway with sandwiches who has started a little one of her own off to the side.
+- **So Have You Come Far**: It is a party and nobody knows anybody, so there is ice. It is about a foot thick. They stand on it in good shoes with a drink. Somebody has been given a little hammer. He says, so have you come far, and it goes tink.
+- **You Must Be No Taller Than This**: The sky is the limit. This is it here, it is a bar across, and it has got a sign on, with a bear holding his paw out. Kites are all right. Steeples have to duck. A man in a cap has got a giraffe in front of him and he is getting the book out.
+- **They Share a Fence**: That is the long of it, and next door is the short of it. The long of it has a ladder to do his own hat. The short of it goes in through the cat flap with the shopping. They get on very well. They share a fence, and one of them has never seen it and the other one has never seen anything else.
+
 **Somebody Has Got To, Well, We Have Come to It, Four Hundred and Something, Have You Got a Ticket for Nine, It Has Got Round the Corner, It Says Something About Thursday** (2026-12-25), six cells:
 
 - **Somebody Has Got To**: Mind the gap, they say, all day, and somebody has got to. There are six of us. We do four hours on. You sit at the edge with your flask and you look at it, and it looks at you, and trains go over the top with everybody's feet in them.

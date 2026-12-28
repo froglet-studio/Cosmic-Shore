@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Heavier Than It Looks, There Is a Fair on Down There, He Has Found Some Interesting Clay, So Have You Come Far, You Must Be No Taller Than This, They Share a Fence (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Heavier Than It Looks, There Is a Fair on Down There, He Has Found Some Interesting Clay, So Have You Come Far, You Must Be No Taller Than This, They Share a Fence". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Heavier Than It Looks**: Go in where it folds over, and out along the top, and mind the slug.
+2. **There Is a Fair on Down There**: Stay on the plank all the way round, or do not.
+3. **He Has Found Some Interesting Clay**: Down the stairs, have a sandwich, and see what he has found.
+4. **So Have You Come Far**: Come up through the crack and say something, anything.
+5. **You Must Be No Taller Than This**: Up to the bar and no further, and say excuse me to the giraffe.
+6. **They Share a Fence**: Weave between his things on one side, and skim over his on the other.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Somebody Has Got To, Well, We Have Come to It, Four Hundred and Something, Have You Got a Ticket for Nine, It Has Got Round the Corner, It Says Something About Thursday (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Somebody Has Got To, Well, We Have Come to It, Four Hundred and Something, Have You Got a Ticket for Nine, It Has Got Round the Corner, It Says Something About Thursday". Never run in Unity. Toy Box, Cell Selector.
