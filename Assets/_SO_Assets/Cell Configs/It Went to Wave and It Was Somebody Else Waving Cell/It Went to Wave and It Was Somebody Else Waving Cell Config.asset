@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went to Wave and It Was Somebody Else Waving Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went to Wave and It Was Somebody Else Waving
+  Description: There was a puppet and it was made of pear and it had eleven strings. And it could walk, and it could bow, and it could be very sorry about something with the back of its hand. And it was good. They had all said it was good. And it had thought so. And there was a night and it was doing the sad part. And there was a baby in the front row, and it had waved at it. And the puppet had gone to wave. And it did not go up. And it had tried again. It looked at the arm. And then it had looked at where the string went. And it went up. It went a long way up, and there were two hands at the top of it, and there was a face, and it had its tongue out. It was doing its best. And the puppet had thought about the last eleven years. And there was the sad part still going on. And they had never seen it done like that. There was a man in the front row and he had to go out. And the baby had its arm up yet. And there was the hand up there, and it had an itch. It was only on the nose. And it had let go of one of them to do it. And there was the arm, it went up, and it went from side to side. And there was nobody holding it. And the baby had gone back to sleep. Fly in under the cross, down by the strings, round the core, and wave.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 96434c095e586ead0328a61b7eb3ea4d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 87dc0ee19ed23a33ea3c02f5741d6465, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 23639200
+    RestlessExitVolume: 23636000
+    FrenzyEnterVolume: 23686600
+    FrenzyExitVolume: 23677000

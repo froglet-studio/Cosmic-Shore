@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Been Built to Look out of and Nobody Had Looked In Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Been Built to Look out of and Nobody Had Looked In
+  Description: There was a gazebo and it was at the end of the garden. It had eight sides and it had not got anything in any of them. And it was for looking out of. And there had been a man who built it, and he had stood in it, and he had looked out. And he had said, there. And he went in for his dinner. And that was in the June. And it had a roof like a hat, and a ball on the top. And there was a rose had gone up one leg. And it had looked out by itself then, it was good at it. It had seen the whole of the lawn. And there were spiders, they had put up some net curtains. And there was a couple had come out of the big house at a party and they had said things, and they had gone back in one at a time. And it had not listened. It had listened a bit. And there was a day it had rained. And there was an old lady came down over the grass with a tray, and there were two cups on it. And she had sat down. And she did not look out. She had looked up, at how it had been done, at all the little struts. And she had said, he did that with a bad back. And she had poured the other cup out and she put it on the rail. And the rain had gone all round it on eight sides. Fly in between the posts, under the roof, round the core, and sit down for a bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d9d9d730d13c8435dc8baad785af25b6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 11dc9b6e3b2c16368457a889b46027e3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 58972200
+    RestlessExitVolume: 58969000
+    FrenzyEnterVolume: 59018600
+    FrenzyExitVolume: 59009000

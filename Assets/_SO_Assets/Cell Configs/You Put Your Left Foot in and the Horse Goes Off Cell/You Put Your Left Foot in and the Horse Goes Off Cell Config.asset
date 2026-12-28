@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Put Your Left Foot in and the Horse Goes Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Put Your Left Foot in and the Horse Goes Off
+  Description: There was a bit of ash and it had been bent round till its two ends met. And there was a strap on the top and there was a flat bit for your foot. And it was a stirrup. And there was a man and he had been told about horses. And he had put his left foot in. And the horse had been waiting for that. It went off. And the man had gone with it. He was not on it. He had one leg going along with the horse and he had one leg of his own, and he went by the church like that, and he went by the school. He had raised his hat to the priest. And the stirrup had held on. It was what it was for. And it had thought that there must be a bit more to come, there was usually a leg over. And they had gone round the pond. And there were the ducks. And he had said, whoa. And he had said some others. And the horse had seen a bit of grass that it liked. And it had stopped. And there was the man, and he was still up on one leg, he was quite good at it by then. And he had looked at the saddle. It was a long way off. And he took his foot out. And he had walked home. And the horse had walked home behind him. It had liked him. Fly in through the arch, over the tread, round the core, and hold on to something.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a74d1880527a23faebca9bae0b785c5b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e0bc5f33c48c038d312db77641749f58, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 50854200
+    RestlessExitVolume: 50851000
+    FrenzyEnterVolume: 50901600
+    FrenzyExitVolume: 50892000

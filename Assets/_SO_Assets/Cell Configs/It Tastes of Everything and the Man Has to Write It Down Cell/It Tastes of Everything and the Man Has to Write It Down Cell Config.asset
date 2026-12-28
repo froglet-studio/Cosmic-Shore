@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Tastes of Everything and the Man Has to Write It Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Tastes of Everything and the Man Has to Write It Down
+  Description: There was a fruit and it was as big as a melon and it was brown and it had fur on it like a bear. And it had come down off the tree by itself, because you must not pick it, you have to wait for it to come to you. And there was a man in a tie and he had been sent to write down what it tasted of. And they had broken it open. And there was the smell. It had gone out over the river. And there was a monkey fell off something. And he had tasted it. And he wrote down, chocolate. And he had some more, and he had crossed it out. He put pineapple. And then it had been a pear, and then there was a bit of a lemon. And he had put his pencil down. And it was the shop at the end of his road when he was seven. It had a bell on the door. And there was a lady called Mrs Dunn, and she used to give him the broken ones. And the fruit had waited for him. It was a patient sort of a fruit. And he had sat there on a box with it all down his tie. And the boat was hooting. And they had said, what have you got. And he had looked at the paper. And he had put, it is very nice. And he had underlined it. Fly in between the halves, over the white, round the core, and write it down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ed4e4cc5812a135bf5313e398ac804c6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f1538a5987ef837abc051fe0a1f2bcb9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 73857200
+    RestlessExitVolume: 73854000
+    FrenzyEnterVolume: 73904600
+    FrenzyExitVolume: 73895000

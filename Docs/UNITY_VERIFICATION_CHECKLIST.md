@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, She Had Said a Hundred Years and It Had Been Ninety-Nine to It Tastes of Everything and the Man Has to Write It Down (2026-12-27, `claude/forest-cells-189`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{thorncastlewood,confessionwood,gazebowood,squashcourtwood,marionettewood,gingerbreadwood,rapunzelwood,rickshawwood,babeswood,stirrupwood,bobbinlacewood,cupuacuwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] She Had Said a Hundred Years and It Had Been Ninety-Nine: in through the briars, round by the towers, past the core, and do not kiss anybody.
+- [ ] It Had Been an Oak and It Was Told Things for a Living: in at the middle, past the window with holes in, round the core, and say it quietly.
+- [ ] It Had Been Built to Look out of and Nobody Had Looked In: in between the posts, under the roof, round the core, and sit down for a bit.
+- [ ] It Is Only the Two of You and the Wall and the Wall Wins: in at the back, along the red line, round the core, and it is your serve.
+- [ ] It Went to Wave and It Was Somebody Else Waving: in under the cross, down by the strings, round the core, and wave.
+- [ ] It Was a Very Nice House and They Had Eaten the Shed: in at the front, under the icing, round the core, and leave her the chimney.
+- [ ] There Were Stairs but Nobody Had Asked Her That: in at the window, down the plait, round the core, and use the stairs.
+- [ ] He Had Never Sat in It and He Did Not Know Where to Go: in between the wheels, under the hood, round the core, and pay the man.
+- [ ] The Robins Had Put Leaves on Them and Then Some More: in under the leaves, up by the robins, round the core, and tuck it in.
+- [ ] You Put Your Left Foot in and the Horse Goes Off: in through the arch, over the tread, round the core, and hold on to something.
+- [ ] She Had Got as Far as the Neck of the Swan: in under the threads, up through the bobbins, round the core, and shut the door.
+- [ ] It Tastes of Everything and the Man Has to Write It Down: in between the halves, over the white, round the core, and write it down.
+
 ## 🔴 Twelve forests, You Had to Go Fast or You Slid Down Into the Middle to The Doors Had Been Swinging Since a Week Last Tuesday (2026-12-27, `claude/forest-cells-188`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{velodromewood,shoetreewood,mugtreewood,branchlinewood,slingshotwood,decisiontreewood,moneytreewood,longnosewood,redcloakwood,robinhoodwood,outriggerwood,saloonwood}.py`.
