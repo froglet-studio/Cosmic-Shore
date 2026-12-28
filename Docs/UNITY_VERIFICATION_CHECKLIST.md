@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Which One's Your Red, It's Only Tacked, It Tickles, It Wakes Everybody Up Before It's There, Nobody Touch That, There's One Bit Left Over (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Which One's Your Red, It's Only Tacked, It Tickles, It Wakes Everybody Up Before It's There, Nobody Touch That, There's One Bit Left Over". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Which One's Your Red**: Over one rainbow, through the knot, and down the other to its pot
+2. **It's Only Tacked**: Along the stitches to the needle, and then in underneath where the sea has come away
+3. **It Tickles**: Straight up the path between the two of them, over the cow
+4. **It Wakes Everybody Up Before It's There**: Up the lift shaft past the sun, out over the wheel, and down by the landings
+5. **Nobody Touch That**: Up past the three men to the nail and once round under the night
+6. **There's One Bit Left Over**: Round inside the sky to the gap where the last bit goes
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Went Out Without Its Snow On, It Was Only There Five Minutes, That's Not What I Said, You Go Up, and Then You Go Down, It Had Them a Minute Ago, They Always Come Up Long in the Evening (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Went Out Without Its Snow On, It Was Only There Five Minutes, That's Not What I Said, You Go Up, and Then You Go Down, It Had Them a Minute Ago, They Always Come Up Long in the Evening". Never run in Unity. Toy Box, Cell Selector.

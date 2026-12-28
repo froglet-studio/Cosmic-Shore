@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Which One's Your Red, It's Only Tacked, It Tickles, It Wakes Everybody Up Before It's There, Nobody Touch That, There's One Bit Left Over** (2026-12-25), six cells:
+
+- **Which One's Your Red**: Two rainbows came down in the same field and now they're knitted. Each one says it was there first. There's a man with a comb.
+- **It's Only Tacked**: The sea has come away from the beach, all down one side. She's sewing it back on. You can see the thread, and there's a crab stopping her place.
+- **It Tickles**: Two hills, holding their breath. There's a man going through with a cow, and it tickles. They've gone a bit red. He's stopped to do his boot up.
+- **It Wakes Everybody Up Before It's There**: The sun comes up in a cage lift, and it squeaks. There are eleven men with an oil can. It's on the third floor and it's stopped.
+- **Nobody Touch That**: The night's hung up on one nail. It goes round on it. It's worked a bit loose, and there's a man on another man with a hammer.
+- **There's One Bit Left Over**: The sky came flat, in a box. They've put it together from the picture and it looks all right, but there's a piece left over, and it's quite a big one.
+
 **It Went Out Without Its Snow On, It Was Only There Five Minutes, That's Not What I Said, You Go Up, and Then You Go Down, It Had Them a Minute Ago, They Always Come Up Long in the Evening** (2026-12-25), six cells:
 
 - **It Went Out Without Its Snow On**: A hill with a cold. It's in bed with the covers up to its tree line and everybody has been told to walk quietly on it.
