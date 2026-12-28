@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Crying, It Is Just That Sort of a Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Crying, It Is Just That Sort of a Tree
+  Description: There was a beach and there were trees along the top of it, and at night there was somebody crying. And it was not loud. It was that sort where they do not want you to come in. And there was a woman and she had a guest house, and there was a man in number four and he had come on his own. And she had stood outside number four with a cup of tea. And he had opened the door, and he had said, I thought it was you. And they had both listened to it. And it was coming from down there. And they had gone out in their dressing gowns with a torch and a blanket. And there was nobody. There was the sea. And there was a great big soggy tree with no leaves on, it was all green string. And the wind had come up the beach and it had gone through it. And it had gone, ohh. And the woman had said, there, there. She had done it before she had thought. And he was laughing. And he had picked up one of the strings, and he had pulled it, and it had come to bits, it was all little pieces like a tent pole, and he had tried to put it back together. And it was one o'clock. And it was three o'clock and they were sitting on the blanket. And it had gone ohh. And he had said, she left in March. And the tree had said, ohh. Fly in through the strings, past the cones, round the core, and say there, there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f64383545a83f2cb2ec2895c9f2eb93a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3213cb67325897ff42168a229ba02e6d, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d97c90f7d7aa90c94776bb53dec1a91c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 39befad3424b7d6e419aa7daf010a7eb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 14700
+    FrenzyExit: 14100
+    RestlessEnterVolume: 50745200
+    RestlessExitVolume: 50742000
+    FrenzyEnterVolume: 50794600
+    FrenzyExitVolume: 50785000

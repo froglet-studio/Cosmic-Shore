@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, You Have to Lie Down for It and Then You Do Not Get Up to It Is for Somebody Who Has Not Been In Since the Ice (2026-12-27, `claude/forest-cells-204`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{snowbellwood,frankliniawood,zelkovawood,casuarinawood,hakeawood,gumnutwood,raintreewood,flametreewood,bauhiniawood,bodhiwood,spindletreewood,osageorangewood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] You Have to Lie Down for It and Then You Do Not Get Up: in underneath, up past the petals, round the core, and move over.
+- [ ] It Is Every One of Them Off the One Handful: in at the gold, out along the petals, round the core, and check your pockets.
+- [ ] He Was Only There Because the Elm Was Poorly: in between the arms, up to the top, round the core, and use your elbows.
+- [ ] It Is Not Crying, It Is Just That Sort of a Tree: in through the strings, past the cones, round the core, and say there, there.
+- [ ] It Had Kept Its Mouth Shut for Eleven Years: in at the beak, between the two halves, round the core, and tick.
+- [ ] It Went Pop and It Was Only a Hat but He Had Been Asleep: in over the rim, between the red strings, round the core, and mind your nose.
+- [ ] It Folds Itself Up at Five and It Has Never Been Wrong: in under the boughs, round the trunk, round the core, and watch the leaves.
+- [ ] There Were Four Red Ones and There Was Bernadette: in over the spots, down the stripes, round the core, and move along.
+- [ ] Four Hundred Camels Went That Way and One of Them Jumped: in at the nick, down the middle, round the core, and do not look behind you.
+- [ ] He Had Sat Down Under It and He Said He Would Not Be Long: in at the tail, up the middle of a heart, round the core, and do that bit again.
+- [ ] Nobody Had Told It That Pink Does Not Go With Orange: in between the corners, past the orange, round the core, and go out like that.
+- [ ] It Is for Somebody Who Has Not Been In Since the Ice: in at the bite, over the wrinkles, round the core, and tell it that he is late.
+
 ## 🔴 Twelve forests, His Pony Was Better at It and Everybody Knew to The Red One Goes Up and Round and Everybody Stops Coughing (2026-12-27, `claude/forest-cells-203`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{polowood,shieldwallwood,cheeseboardwood,burrpuzzlewood,newleafwood,barkworsewood,chipoffblockwood,leafrollerwood,sapsuckerwood,frozenfrogwood,corkboardwood,beadmazewood}.py`.

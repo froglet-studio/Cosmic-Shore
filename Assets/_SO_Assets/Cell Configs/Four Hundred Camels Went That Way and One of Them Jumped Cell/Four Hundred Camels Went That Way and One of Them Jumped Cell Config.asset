@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Four Hundred Camels Went That Way and One of Them Jumped Cell Config
+  m_EditorClassIdentifier:
+  CellName: Four Hundred Camels Went That Way and One of Them Jumped
+  Description: There was a tree and it dropped its leaves on the path, and they were in two halves with a nick in the top, and there was a man following a camel. And he was very good. He could tell you what it had for breakfast. And he had got down on his knees and he had said that there were four hundred camels. And they had gone that way. And they had gone that way as well. And some of them had gone up the wall. And his boy was there and he had a bit of bread, and he had said, dad. And the man had put his hand up. And he was working it out, he had his eyes shut, and he said that one of them had jumped. And a bit of wind had come. And they had all got up, all four hundred, and they had gone over the other side of the road and lain down. And it was the first time that anybody had seen him with nothing to say. And there was a camel. It was only the one. It was behind them, it had been behind them since the well. And it had put its foot down very carefully next to a leaf. And it had looked at that. And it had moved the foot a bit so they matched. And it was evening, and up on the tree they were all shutting, two halves together, like somebody saying grace. And the boy had given it the bread. Fly in at the nick, down the middle, round the core, and do not look behind you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 976f2f4523a12b4e671f988907f355f6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7a7d9314ebcd40b4793d4614da409f31, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 13100
+    FrenzyExit: 12500
+    RestlessEnterVolume: 16774200
+    RestlessExitVolume: 16771000
+    FrenzyEnterVolume: 16823600
+    FrenzyExitVolume: 16814000

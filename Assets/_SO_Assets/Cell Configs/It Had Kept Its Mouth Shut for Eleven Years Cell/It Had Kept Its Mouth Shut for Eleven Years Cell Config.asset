@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Kept Its Mouth Shut for Eleven Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Kept Its Mouth Shut for Eleven Years
+  Description: There was a bush and it was all needles, and there was a lump on it, and it was as hard as a door knob. And it had a face, it was a sort of a frog. And there was a parrot who had worked at it all one morning, and he had gone off with his beak ringing. And there was a boy, he had a hammer. And there was his dad and he had a vice. And it had gone up on the mantelpiece and it was there for eleven years with its mouth shut, and people used to say, what is that, and they would say, we do not know, it is a lump. And there was a fire. It was that summer, it had come over the ridge like a train, and they had got in the car with the dog. And they had come back up the road after. And there was the chimney. It was only the chimney. And they had stood there and nobody had anything to say, and the dog had sat down. And there was a tick. And it was on the mantelpiece. It was opening. It went very slowly, and it was all pale and clean inside, and there were two seeds in there with a black wing each. And they had looked at it. And the wind had come up a bit. And the boy was twenty by then and he was crying, and he had said, oh, now you talk. Fly in at the beak, between the two halves, round the core, and tick.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1e3a49b027d647bfa12c5284f66038b4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dd208a83c76c45261ba4c1ff36c3bd02, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 30762200
+    RestlessExitVolume: 30759000
+    FrenzyEnterVolume: 30811600
+    FrenzyExitVolume: 30802000

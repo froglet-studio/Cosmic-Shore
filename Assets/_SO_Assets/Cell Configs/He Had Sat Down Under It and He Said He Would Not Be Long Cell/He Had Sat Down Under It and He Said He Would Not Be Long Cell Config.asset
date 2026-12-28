@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Sat Down Under It and He Said He Would Not Be Long Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Sat Down Under It and He Said He Would Not Be Long
+  Description: There was a tree and it never kept still. There was no wind and it was still going, all of it, because the leaves have got long thin necks, and they tremble. And there was a man had sat down under it. And he had said to them that he was only going to sit here until he had got it. And it was forty nine days. And that was a long time ago, and there was a bit of that tree and somebody had carried it over the sea in a gold pot, and it is still there and it has got a wall round it. It is two thousand three hundred years old, and there is a rota. And there was a man with a broom, and he was sweeping up the leaves. And they were coming down behind him. And there was a woman with a phone and she had come from Leeds. And she had said, does it not get you down. And he had looked round. There was one on his shoulder, and there were six on the bit that he had done. And he had thought about it. He was not in a hurry. And there was a leaf on its way down, it was going this way and then it was going that way, with its tail out. And they were both watching it. And it had taken about a week. And it had landed. And he had said, that one was good. And she had put her phone in her bag. Fly in at the tail, up the middle of a heart, round the core, and do that bit again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8b8a2d83499eaece12a90fe6afd2ab83, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 389d717c6f2968098e88461e4cffa7c7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 12351200
+    RestlessExitVolume: 12348000
+    FrenzyEnterVolume: 12401600
+    FrenzyExitVolume: 12392000

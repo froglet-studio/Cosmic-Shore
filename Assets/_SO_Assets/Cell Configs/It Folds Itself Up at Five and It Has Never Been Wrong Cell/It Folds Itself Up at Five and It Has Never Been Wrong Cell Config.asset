@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Folds Itself Up at Five and It Has Never Been Wrong Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Folds Itself Up at Five and It Has Never Been Wrong
+  Description: There was a tree and it was in the middle of the square, and it was as wide as the square was, and you could get a school under it. And they had. And there were little leaves on it, thousands of them, and they were in pairs. And at five o'clock they all shut. It was like somebody shutting a lot of very small books. And they shut when it was going to rain as well. And there was a man underneath with a box, he sold umbrellas. And he was watching the tree. And there was a woman with a big hat on and she was from the ministry, and there was a band, and there was not a cloud. And there was one leaf up there and it had gone, snip. And the man had put his prices up. And there was another one. And then it had gone through the whole tree like somebody had told it something, and it was all string then and you could see the sky through it. And the woman had got to the word progress. And he was taking off the lid. And there was a drop and it was the size of an egg, it had gone on the trombone. And there were two hundred people with their hands out. And there was a small girl and she had not got any money. And she was dry. She was sitting up against the trunk where it is always dry. He had got one eye on her. He had not told anybody. Fly in under the boughs, round the trunk, round the core, and watch the leaves.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bb0d7e43ae44db6d95d8cb0b86223151, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 896734fcecd3bb6d0b87982b9bc9a92e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 14200
+    FrenzyExit: 13600
+    RestlessEnterVolume: 15020200
+    RestlessExitVolume: 15017000
+    FrenzyEnterVolume: 15070600
+    FrenzyExitVolume: 15061000

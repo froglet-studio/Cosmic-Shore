@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went Pop and It Was Only a Hat but He Had Been Asleep Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went Pop and It Was Only a Hat but He Had Been Asleep
+  Description: There was a gum tree and it had buds on it, and every one of them had a hat. It was a little pointed one, it was wood. And you could not see how it was on. And there was a koala underneath and he was asleep. He was asleep for twenty two hours, and for the other two he was thinking about it. And there was a flower in there, under the hat, and it was all folded up, and it was a hundred and forty bits of red string. And it was getting on for the summer. And it had pushed. And there was a line had come, right round. And it had pushed again. And you must have been in a jumper that is too tight. And it had gone pop. And the hat had gone up, and it had gone over, and it was glad to be out of it. And it had come down through the leaves, tick, tick, and it had got him just there, on the nose. And he had opened one eye. And there was this great red thing over him with its arms out. And it had said, ta da. And there was a parrot there before it had finished saying it. And the koala had looked at it. And he had looked at the next one along and it had a line round it. And there were nine thousand. And he had picked the hat up, and he had put it on his nose, and he had shut the eye. Fly in over the rim, between the red strings, round the core, and mind your nose.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8e1d6026a65968a2a0ff2d325361d54a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ccc86338e6388601042eeb74fec01ccd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3098d70c7f63fb62cd31aff352cc1ced, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 12500
+    FrenzyExit: 11900
+    RestlessEnterVolume: 26235200
+    RestlessExitVolume: 26232000
+    FrenzyEnterVolume: 26284600
+    FrenzyExitVolume: 26275000

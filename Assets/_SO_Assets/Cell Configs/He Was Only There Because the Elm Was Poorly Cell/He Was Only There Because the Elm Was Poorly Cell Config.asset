@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Only There Because the Elm Was Poorly Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Only There Because the Elm Was Poorly
+  Description: There was a street and it had elms down it, and they went up and they met in the middle, and it was like being in a church with cars in. And there was a beetle. And it was three summers, and there were stumps. And somebody at the council had said, what looks like an elm. And there was a tree from Japan and nobody had heard of it. And it went up like a vase and it had a little leaf with teeth. And it had been told that it was only until they had got something sorted out. And it had stood there. And there was a woman and she had come out on her step, and she had said it is not the same. And it had not said anything. It had done its best with its elbows. And there was a boy who had been sick on it. And there was a dog. And it was a year and then it was forty. And the woman's granddaughter was out there on the step and she was looking up. And it had met in the middle by then. And there was the light coming down in bits, and there was a car going through it slowly with its window open. And there was a man with a clip board, and he had said they had got an elm now that does not catch it. They could have the elms back. And she had looked at him. And she had said, who. Fly in between the arms, up to the top, round the core, and use your elbows.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5e385f03fcc31357cad61eecddd452ba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 99137aa0cb4776cf3b46542b41ff3c60, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 15300
+    FrenzyExit: 14700
+    RestlessEnterVolume: 17700200
+    RestlessExitVolume: 17697000
+    FrenzyEnterVolume: 17749600
+    FrenzyExitVolume: 17740000
