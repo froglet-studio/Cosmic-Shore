@@ -1269,6 +1269,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Two animals large and apart beat five crowded**: overlapping sheep hid each other's faces.
 * **What is hidden under the ground is shown in a gap cut right through**, right under the nose that smells it.
 * **A face in the moon on a ring round the Earth was six masks or an atom**: tidal locking failed; try it only with a really different idea.
+* **COPYCATS ARE THE SUREST OF ALL** (seven of seven named at first sight, species and story): the copy beside its model, or the one false thing among three real ones, or the bait at the end of the hunter. The likeness does the work, so one colour is no handicap.
+* **The false one keeps one honest part**: legs on the twig, a head on the leaf, no waist on the fly. That part is what the judges named.
+* **A long animal is drawn flat to the eye, all of it seen from above.** The viper coiled on a ledge in depth was a ring of stones; laid out in two curves it was named to the species.
+* **An eye must stand clear of the head tiles** (its middle at least half the head's depth plus 3): overlapping, it is silently dropped.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

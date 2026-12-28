@@ -29387,6 +29387,90 @@ MonoBehaviour:
     - shelf: UpYouGoFlora
       config: UpYouGo Flora Time
       id: 624a02d100e4948520d784f58cf5221d
+  - Name: AutumnWheneverItLikes
+    configs:
+    - shelf: AutumnWheneverItLikesFlora
+      config: AutumnWheneverItLikes Flora Charge
+      id: fec7ba77bdbb8ccc8a273780362e50b4
+    - shelf: AutumnWheneverItLikesFlora
+      config: AutumnWheneverItLikes Flora Mass
+      id: a10e70b21db41698f10b394959cd9901
+    - shelf: AutumnWheneverItLikesFlora
+      config: AutumnWheneverItLikes Flora Space
+      id: e33f9ecef000a6a562f3db778fb587eb
+    - shelf: AutumnWheneverItLikesFlora
+      config: AutumnWheneverItLikes Flora Time
+      id: 10b50075ba4d1c521d7eacc0a8702a8f
+  - Name: FreeWorm
+    configs:
+    - shelf: FreeWormFlora
+      config: FreeWorm Flora Charge
+      id: 4277d7ca9e03057dfdb2bfae4ee17ff1
+    - shelf: FreeWormFlora
+      config: FreeWorm Flora Mass
+      id: 3cc70ee6126aa95ff844c1907a268e2e
+    - shelf: FreeWormFlora
+      config: FreeWorm Flora Space
+      id: 926163007d1f01eb35d32ec7450fc649
+    - shelf: FreeWormFlora
+      config: FreeWorm Flora Time
+      id: 9a09fe4b44120ff0c8b462c6b42c938c
+  - Name: OneOfThemStings
+    configs:
+    - shelf: OneOfThemStingsFlora
+      config: OneOfThemStings Flora Charge
+      id: 89c344b2f618942b7c32c12bd3f2228c
+    - shelf: OneOfThemStingsFlora
+      config: OneOfThemStings Flora Mass
+      id: 1768d6b0a915cb9640b656281ae1c0a1
+    - shelf: OneOfThemStingsFlora
+      config: OneOfThemStings Flora Space
+      id: 4089e58a7e335c213b3286c6ccb472a5
+    - shelf: OneOfThemStingsFlora
+      config: OneOfThemStings Flora Time
+      id: eed7d0ab34770d50afac3e1dede64a7f
+  - Name: OneTwigTooMany
+    configs:
+    - shelf: OneTwigTooManyFlora
+      config: OneTwigTooMany Flora Charge
+      id: ecc886457166eb75e82580391d439f57
+    - shelf: OneTwigTooManyFlora
+      config: OneTwigTooMany Flora Mass
+      id: 38a6c2f37a3eacb416df48ff41f1884a
+    - shelf: OneTwigTooManyFlora
+      config: OneTwigTooMany Flora Space
+      id: 22aa2351f8d379c9236a3ae8730fa7cf
+    - shelf: OneTwigTooManyFlora
+      config: OneTwigTooMany Flora Time
+      id: 712b0ff2f8ab9e6a48b1c726aab43de2
+  - Name: NotASpider
+    configs:
+    - shelf: NotASpiderFlora
+      config: NotASpider Flora Charge
+      id: 031df8bc153cd975bbecc6abc271c4f2
+    - shelf: NotASpiderFlora
+      config: NotASpider Flora Mass
+      id: e6fc40aa2afbcc6c15d2729b99048076
+    - shelf: NotASpiderFlora
+      config: NotASpider Flora Space
+      id: 8fe00a1ba3fe30e39d8a1aa08d1e4ae4
+    - shelf: NotASpiderFlora
+      config: NotASpider Flora Time
+      id: bd4ea5b5bfb0c777623fd161af4eea9e
+  - Name: WholeCastOfOne
+    configs:
+    - shelf: WholeCastOfOneFlora
+      config: WholeCastOfOne Flora Charge
+      id: 30f69209d96625dac5359baabc5524c1
+    - shelf: WholeCastOfOneFlora
+      config: WholeCastOfOne Flora Mass
+      id: 05528876a0559b6604e5ac0c5556020e
+    - shelf: WholeCastOfOneFlora
+      config: WholeCastOfOne Flora Space
+      id: 512d6e7d055866479efba0bf00037981
+    - shelf: WholeCastOfOneFlora
+      config: WholeCastOfOne Flora Time
+      id: 9a6ec1c088d2e45e68b916eefe85181b
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -33644,6 +33728,18 @@ MonoBehaviour:
     Description: "It finds them. Somebody else has the omelette. Each element is its own plant."
   - Species: UpYouGo
     Description: "The way down is not mentioned until later. Each element is its own plant."
+  - Species: AutumnWheneverItLikes
+    Description: "Open, it is a party. Shut, the party was last year. Each element is its own plant."
+  - Species: FreeWorm
+    Description: "There is no such thing. The fish is about to be told. Each element is its own plant."
+  - Species: OneOfThemStings
+    Description: "Count the wings before you scream. Each element is its own plant."
+  - Species: OneTwigTooMany
+    Description: "Count them again tomorrow. Each element is its own plant."
+  - Species: NotASpider
+    Description: "The bird was sure it had seen a spider. That is all it was ever sure of. Each element is its own plant."
+  - Species: WholeCastOfOne
+    Description: "It has read for every part except the oyster. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
