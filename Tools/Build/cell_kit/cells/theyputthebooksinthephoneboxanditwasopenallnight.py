@@ -5,6 +5,7 @@ import math
 import numpy as np
 
 from figures import fill, man, on, UP, Z
+import floors
 import land
 import room
 import things as T
@@ -59,10 +60,7 @@ def build(w):
         if i % 3 == 0: [fill(w, c + UP * (k * 262 + 18 * math.cos(math.tau * n / 9)) * 1 + P(math.cos(math.tau * n / 9), 0, math.sin(math.tau * n / 9)) * 76, W.unit(P(math.cos(math.tau * n / 9), 1.6, math.sin(math.tau * n / 9))), P(-math.sin(math.tau * n / 9), 0, math.cos(math.tau * n / 9)), (88, 12, 50), W.BLUE if n % 3 == 0 else RAIN, PQ, 446, 1130) for n in range(9)]
     [fill(w, P(math.cos(i * W.GOLDEN) * R, y, math.sin(i * W.GOLDEN) * R), W.unit(P(math.cos(i), 0, math.sin(i))), W.unit(P(0.12, 1, 0)), (13, 13, 82), W.BLUE if i % 4 == 0 else RAIN, "and it is raining", 446, 1130) for i in range(150) for R in [770 + 280 * ((i * 0.7549) % 1)] for y in [-620 + 1300 * ((i * 0.5698) % 1)] if 780 < np.hypot(R, y) < 1090]
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (i * i + 3 * j_) % 8 == 0 else RAIN if (i + j_) % 2 else BOOK if i % 2 else RAIN, "that is the pavement and it is all puddles", 446, 1130)
+    floors.lay(w, "stones", FY - 6, "that is the pavement and it is all puddles", BOOK, RAIN)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "those are the people and they are reading in the queue", "those are the books and there is one about cowboys")
@@ -81,9 +79,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Lightship", "membrane": "Gaslights", "cytoplasm": ("Drop", "streams"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Chilli", "element": "Charge", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.45},
+    {"species": "Peanut", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Grapevine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.46},
+    {"species": "Cabbage", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.55},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Swift", "Space", 3), ("Moth", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Goose", "Mass", 3), ("Raccoon", "Time", 2), ("Mouse", "Mass", 4), ("Squirrel", "Space", 2), ("Gallus", "Charge", 4))]
 HIVES = []
