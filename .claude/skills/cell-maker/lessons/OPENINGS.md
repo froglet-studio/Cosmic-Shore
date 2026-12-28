@@ -204,3 +204,7 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **The big round thing goes round the core, not behind it.** A wheel, target or sun behind the core is hidden by whatever stands in front; put it at z 60 to 120 with its hole a little wider than the core.
 - **A head as large as a room is built in bands of latitude**, one row of plates to a band. Scattered plates leave it patchy, and the face disappears (`theywereonthepayrollandtheyweretoldtheywerelazy`).
 - **A true story told already can score only 0.20.** After `near` on the full story, read every line it marks `READ` and look for the same person, not only the same words.
+- **A road, coil or queue that rises round the core sweeps at most 320 degrees** (`theywereinthepubandhesaididcancarrymorethanyou`): the last bit of a full turn crosses in front of the core.
+- **A ring through a nose, a hoop on a barrel or a collar is laid in seven or more pieces, over 220 degrees only** (`hehadabulltorideandhehadpigsforhishounds`): the part inside the body is taken away, and a ring of few long pieces goes with it.
+- **When one team is too heavy, give the floor or the stripes to the lightest team first,** and only then thin the big plates of the heavy one (to 6 to 11). Thinning alone leaves the lightest team hard to find.
+- **Free subjects are in odd customs, silly championships and small-town eccentrics**: about half are untold, against one in five of the famous tales.

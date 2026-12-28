@@ -46631,3 +46631,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **They Had Got a Job at the Post Office and They Had Paws**: does the big cat read?
 31. **It Was Going to Be Fair and Then He Told the Groom**: does the horse read against the rising sun?
 32. **He Is a Dog Made of Metal and His Nose Is Bright Gold**: does the dog read, with his shiny nose?
+
+## 🔴 Thirty-two more small worlds: a man in the pillory to a sack of coal (2026-12-28, `claude/small-worlds-74`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Had Flowers on a Stick and He Had an Orange for You**: does the pole with its flowers and orange read?
+2. **He Talked to It for Ages and It Was a Very Old Oak**: does the branch read as a hand?
+3. **It Is for the Whole World and It Is in a Village Hall**: does the pea shooter read?
+4. **He Shaved Half of His Head So That He Would Not Go Out**: does the mouth full of stones read?
+5. **It Has Been Eleven Hundred Years and He Has Not Missed One**: does the big horn read?
+6. **He Did Not Have a Desk and So He Had a Tall Hat**: does the hat read, with letters in it?
+7. **He Got In Three Times and After That They Built a Wall**: can you find the boy under the sofa?
+8. **He Posted Himself and His Mum Had to Sign for Him**: does the postbox read?
+9. **He Took His Teeth Out Specially and He Swallowed His Nose**: does the pulled face read?
+10. **He Danced and He Fell Down and Then They Sang Him Up Again**: does the round black skirt read as the Oss?
+11. **There Is a Man in It and It Takes Five Men to Do Him Up**: does the bear read as straw?
+12. **He Has a Drink Through a Straw and You Must Not Hug Him**: does he read as covered in burrs?
+13. **They Were Meant to Throw Eggs and They Brought Him Flowers**: is it told gently enough?
+14. **It Fell Off Its Perch and They Shut It In and Turned a Tap**: does the round cage read?
+15. **It Was Only for the Floor and They Made a Fuss**: does the rush cart read, with the man on top?
+16. **He Said Until It Goes Out and She Went Ever So Fast**: is it told gently enough?
+17. **He Kept His Coffin in the Front Room With the Drinks In**: does the bull read, with the core between its horns?
+18. **They Hit Each Other With Paper and the Winter Went Away**: does the church read, with the children running?
+19. **It Has Been Going Since Dinner and It Has Moved One Hedge**: does the heap of people read?
+20. **They Took the Bomb Out and They Put the Post In**: does the missile read?
+21. **They Were in a Chair and There Was a Pig on a Stick**: does the chair on the shoulders read?
+22. **They Had Boards on All of the Windows and Then They Let Go**: does the great ball in the street read?
+23. **He Was the Champion and He Had Never Won With His Left One**: do the two feet read?
+24. **They Were Not Looking for Gold and They Took His Cookbook**: do the walls of scrolls read?
+25. **They Had All Got Beards and They Were Plumbers Really**: does the galley read, on fire?
+26. **It Came in the Post and There Were Eighty Thousand of Them**: do the parcels read?
+27. **They Were for the Prime Minister and He Sent Them Back**: does the door read?
+28. **It Was the Queen and So Everybody Had to Have a Bun**: do the buns read?
+29. **It Was the Wars of the Roses and It Was Lunch**: does the pile of puddings up on its ledge read?
+30. **He Said Mine Is Longer and If It Is Not I Will Eat It**: do the tall nettles read?
+31. **You Must Not Put It Down, Not Even to Be Sick**: does the hill road read, with a sack on every back?
+32. **You Had to Be Heavier When You Went or He Was Upset**: do the scales read?
