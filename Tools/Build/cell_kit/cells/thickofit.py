@@ -689,6 +689,7 @@ def rest(w):
             hs(w, c1 + d * 6, W.unit(d + turned(d, UP + F * 0.02) * 0.45), turned(W.unit(d + turned(d, UP + F * 0.02) * 0.45), F), (A, W.BLUE, B)[m // 2 % 3], (C, B, A)[m // 2 % 3], 1 + m % 2, 1.0)
         else:
             prop("chairs" if m % 2 else "lamp", c1, W.unit(d + turned(d, UP + F * 0.02) * 0.45), turned(W.unit(d + turned(d, UP + F * 0.02) * 0.45), HM), m, 0.95 + 0.12 * (m % 3))
+    clear_of = lambda p, r: all(np.linalg.norm(p - np.asarray(q["pos"])) > r for q in SHOTS.values())
     GROUND.scatter(w, clear_of)
     ground(w, rise, 48, GROUND.paint, S)
 

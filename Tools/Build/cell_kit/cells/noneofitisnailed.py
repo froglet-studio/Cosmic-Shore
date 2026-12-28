@@ -371,5 +371,5 @@ FLORA = [
     {"species": "BubbleCoral", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Gallus", "Charge", 4), ("Goose", "Mass", 3), ("Porpita", "Time", 4), ("Haliclystus", "Space", 4), ("SpanishDancer", "Mass", 4))]
+    ("Goose", "Mass", 3), ("Gallus", "Charge", 4), ("Haliclystus", "Time", 4), ("SeaDragon", "Space", 4), ("EagleRay", "Mass", 2))]
 HIVES = []

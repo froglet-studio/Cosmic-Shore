@@ -352,10 +352,10 @@ SHOTS = {
 PARTS = {"nucleus": "Chessmen", "membrane": "Treasuremap", "cytoplasm": ("Endgame", "layers"), "sky": "Twilight"}
 FLORA = [
     {"species": "SeaPalm", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.42},
+    {"species": "Halimeda", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "BubbleCoral", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "TableCoral", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "Mangrove", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Wobbegong", "Time", 4), ("SpanishDancer", "Space", 4), ("AngelShark", "Mass", 4), ("Torpedo", "Charge", 4), ("Thunnus", "Charge", 4))]
+    ("Wobbegong", "Time", 4), ("Thunnus", "Charge", 4), ("Hapalochlaena", "Space", 4), ("Cowfish", "Mass", 4), ("Megaptera", "Charge", 2))]
 HIVES = []

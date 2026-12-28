@@ -405,11 +405,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Chairs", "membrane": "Whales", "cytoplasm": ("Overboard", "streams"), "sky": "Comeforsomebody"}
 FLORA = [
-    {"species": "Aubergine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.49},
     {"species": "Flytrap", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},
-    {"species": "DevilsFingers", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.7},
-    {"species": "Elkhorn", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "BubbleCoral", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Fig", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Elkhorn", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("SpanishDancer", "Space", 4), ("Scallop", "Charge", 4), ("Chiton", "Time", 4), ("CombJelly", "Mass", 4), ("Euprymna", "Charge", 4))]
+    ("Porpita", "Space", 4), ("CombJelly", "Mass", 4), ("Euprymna", "Charge", 4), ("Chiton", "Charge", 4), ("Scallop", "Time", 4))]
 HIVES = []

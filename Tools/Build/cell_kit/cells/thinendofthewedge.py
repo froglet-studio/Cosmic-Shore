@@ -473,6 +473,7 @@ def rest(w):
             w.plate(c + s * (24 * (q - 1.5)) + t1 * (84 + 7 * (q in (1, 2))), -d, t1, (19, 18, 54), (C, B, A)[m % 3])
         w.plate(c - s * 62 + t1 * 24, -d, W.unit(t1 - s * 0.8), (19, 18, 46), (C, B, A)[m % 3])
         w.plate(c - t1 * 40, -d, s, (30, 34, 92), W.BLUE)
+    clear_of = lambda p, r: all(np.linalg.norm(p - np.asarray(q["pos"])) > r for q in SHOTS.values())
     GROUND.scatter(w, clear_of)
     ground(w, rise, 48, GROUND.paint, S)
 

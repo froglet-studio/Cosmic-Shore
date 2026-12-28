@@ -450,6 +450,7 @@ def rest(w):
         if abs(d @ W.unit(np.cross(F, d) + F * 1e-6)) > 2:
             continue
         person(w, d * (rise(d) + 16), d, turned(d, F if m % 2 else -F), (B, A, C)[m % 3], (C, B, A)[m % 3], (0.9, 0.9), 1.45)
+    clear_of = lambda p, r: all(np.linalg.norm(p - np.asarray(q["pos"])) > r for q in SHOTS.values())
     GROUND.scatter(w, clear_of)
     ground(w, rise, 48, GROUND.paint, S)
 

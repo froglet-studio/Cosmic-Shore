@@ -311,11 +311,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Flotilla", "membrane": "Guestsfordinner", "cytoplasm": ("Puddle", "layers"), "sky": "Dockside"}
 FLORA = [
-    {"species": "Gentian", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.5},
+    {"species": "Halimeda", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "TubeSponge", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "SeaLily", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "VenusBasket", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "SeaLily", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
-    {"species": "TubeSponge", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Balistoides", "Time", 4), ("Tridacna", "Space", 4), ("SpanishDancer", "Mass", 4), ("Zalophus", "Charge", 2), ("Octopus", "Time", 4))]
+    ("Balistoides", "Time", 4), ("Tridacna", "Space", 4), ("Torpedo", "Charge", 4), ("Uca", "Mass", 4), ("Lybia", "Mass", 4))]
 HIVES = []

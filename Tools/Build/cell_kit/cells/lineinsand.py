@@ -542,5 +542,5 @@ FLORA = [
     {"species": "SeaSquirt", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Shark", "Time", 2), ("SpanishDancer", "Space", 4), ("Hapalochlaena", "Mass", 4), ("Guitarfish", "Charge", 4), ("Delphinapterus", "Space", 2))]
+    ("Hapalochlaena", "Mass", 4), ("Tursiops", "Time", 2), ("Cucumaria", "Space", 4), ("Gurnard", "Charge", 4), ("Shark", "Time", 2))]
 HIVES = []

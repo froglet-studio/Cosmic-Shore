@@ -665,6 +665,7 @@ def rest(w):
                 L(P(0, 0, 56), f, v, 7, 7, 78, W.BLUE)
             L(P(0, 0, 56), f, u, 19, 24, 19, h2)
 
+    clear_of = lambda p, r: all(np.linalg.norm(p - np.asarray(q["pos"])) > r for q in SHOTS.values())
     GROUND.scatter(w, clear_of)
     def near(c):                                                  # keep the street out of every picture's way
         for q in SHOTS.values():

@@ -490,6 +490,7 @@ def rest(w):
                 w.plate(c + f * 42 * (q - 2) + d * 26, s, f, (52 + 8 * (q % 2), 34, 40), (A, B)[m % 2])
         else:
             hs(w, c, d, f, (B, A, W.BLUE)[m % 3 if m % 2 else 0], (C, B, A)[m // 3 % 3], 1, 1.05)
+    clear_of = lambda p, r: all(np.linalg.norm(p - np.asarray(q["pos"])) > r for q in SHOTS.values())
     GROUND.scatter(w, clear_of)
     ground(w, rise, 48, GROUND.paint, S)
 

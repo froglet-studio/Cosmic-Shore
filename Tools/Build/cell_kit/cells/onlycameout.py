@@ -315,5 +315,5 @@ FLORA = [
     {"species": "Rambutan", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Albatross", "Space", 2), ("Tursiops", "Charge", 2), ("WhaleShark", "Mass", 2), ("SpanishDancer", "Time", 4), ("Eunice", "Charge", 4))]
+    ("Albatross", "Space", 2), ("Tursiops", "Charge", 2), ("WhaleShark", "Time", 2), ("BlanketOctopus", "Mass", 4), ("Murex", "Mass", 4))]
 HIVES = []

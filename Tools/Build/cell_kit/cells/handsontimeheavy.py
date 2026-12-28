@@ -400,7 +400,7 @@ def rest(w):
             d = UP * math.cos(b) + o1 * math.sin(b)
             v = -UP * math.sin(b) + o1 * math.cos(b)
             w.part = "beam"
-            w.plate(d * 1035, d, v, (38, 30, math.tau * 1035 / n * 0.95), W.BLUE if g % 6 == 0 else B)
+            w.plate(d * 1035, d, v, (38, 30, math.tau * 1035 / n * 0.95), W.BLUE if g % 3 == 0 else B)
     for h in range(-3, 4):
         y = h * 0.36
         n = round(math.tau * 1005 * math.cos(y) / 78)
@@ -408,7 +408,7 @@ def rest(w):
             a = math.tau * (g + 0.5) / n
             d = (F * math.cos(a) + S * math.sin(a)) * math.cos(y) + UP * math.sin(y)
             w.part = "beam"
-            w.plate(d * 1000, d, S * math.cos(a) - F * math.sin(a), (26, 20, math.tau * 1000 * math.cos(y) / n * 0.95), B if g % 5 else W.BLUE)
+            w.plate(d * 1000, d, S * math.cos(a) - F * math.sin(a), (26, 20, math.tau * 1000 * math.cos(y) / n * 0.95), B if g % 3 else W.BLUE)
     M = 28
     for m in range(M):                                            # Tuesday afternoon. Tuesday afternoon. Sunday. SUNDAY. don't stand under Sunday
         z = 1 - 2 * (m + 0.5) / M

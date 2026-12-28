@@ -451,6 +451,7 @@ def rest(w):
             odd(m % 6, c1 + d * 92 + f * 52, d, f, C if m % 2 else A, 0.62)
         else:
             hs(w, c1, d, turned(d, F), (A, W.BLUE, B)[m % 3], (C, B, A)[m % 3], 1, 0.98 + 0.11 * (m % 3))
+    clear_of = lambda p, r: all(np.linalg.norm(p - np.asarray(q["pos"])) > r for q in SHOTS.values())
     GROUND.scatter(w, clear_of)
     ground(w, rise, 48, GROUND.paint, S)
 

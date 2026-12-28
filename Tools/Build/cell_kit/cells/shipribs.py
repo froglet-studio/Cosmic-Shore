@@ -425,7 +425,7 @@ def rest(w):
             nrm = np.cross(F, al)
             for e in (-1, 1):                                     # they go on in twos. it's so they've got somebody
                 w.part = "rib"
-                w.plate(p + F * 17 * e, nrm, al, (31, 46, ln[-1] / n * 0.97), (C if (j + (e > 0)) % 6 else W.BLUE) if i % 4 else (B if j % 5 else W.BLUE))
+                w.plate(p + F * 17 * e, nrm, al, (25, 40, ln[-1] / n * 0.97), (C if (j + (e > 0)) % 6 else W.BLUE) if i % 4 else (B if j % 5 else W.BLUE))
     for k in range(9):                                            # those are only to hold it. they come off, he says
         t0 = 0.07 + 0.86 * k / 8
         for g in range(17):
