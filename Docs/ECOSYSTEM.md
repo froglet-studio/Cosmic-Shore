@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Can See What We Are Having, You Wanted the Green One, It Was Coming Off the Bed, Can You Do It a Bit More, They Have Sent for a Bun, It Is a Nice Day, I Can See Some of It** (2026-12-25), six cells:
+
+- **They Can See What We Are Having**: The moon opened in two halves like a box, with a street of houses round each edge and washing strung across from one to the other.
+- **You Wanted the Green One**: A motorway junction made of rainbows, bent over the top of the world: two roads, four loops, and forty cars in the wrong colour.
+- **It Was Coming Off the Bed**: The sea sewn down with a button every mile, fat in between, with a hem at the bottom and boats that cannot get over into the next bit.
+- **Can You Do It a Bit More**: Fifteen fields one over another on strings, all the way round the world like a blind: flat open on one side, tipped shut on the other, and stuck at one end.
+- **They Have Sent for a Bun**: A pair of scales as big as the sky, with a town in one pan and a hill in the other, and a bun on the hill that somebody has bitten.
+- **It Is a Nice Day, I Can See Some of It**: A country up the inside of a well: five shelves of houses and gardens, ladders between them, a bucket going by, and a small round bit of sky.
+
 **Has It Stopped, You Were Told to Bend Your Knees, We Were a Dozen, Not All on the One Leaf, It Went Quite Well, Considering, Mind Your Fingers** (2026-12-25), six cells:
 
 - **Has It Stopped**: A whole country stood up on its edge like a coin, with towns on both faces and people who hold on to the furniture when it rolls.

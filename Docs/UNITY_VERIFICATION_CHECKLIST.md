@@ -8775,6 +8775,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Can See What We Are Having, You Wanted the Green One, It Was Coming Off the Bed, Can You Do It a Bit More, They Have Sent for a Bun, It Is a Nice Day, I Can See Some of It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Can See What We Are Having, You Wanted the Green One, It Was Coming Off the Bed, Can You Do It a Bit More, They Have Sent for a Bun, It Is a Nice Day, I Can See Some of It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Can See What We Are Having**: Round the street between the two edges, then into a half and out again
+2. **You Wanted the Green One**: Up one loop and down the next until you're back at the first
+3. **It Was Coming Off the Bed**: Over the fat of it from button to button, then up underneath the hem
+4. **Can You Do It a Bit More**: Round between two fields from the open side to the shut one
+5. **They Have Sent for a Bun**: Along the beam, down the chains and once round the town
+6. **It Is a Nice Day, I Can See Some of It**: Up the inside past every shelf and out of the top
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Has It Stopped, You Were Told to Bend Your Knees, We Were a Dozen, Not All on the One Leaf, It Went Quite Well, Considering, Mind Your Fingers (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Has It Stopped, You Were Told to Bend Your Knees, We Were a Dozen, Not All on the One Leaf, It Went Quite Well, Considering, Mind Your Fingers". Never run in Unity. Toy Box, Cell Selector.
