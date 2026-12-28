@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Been Holding It Since the Slow Bit, It Was That One Back There, That Will Leave a Ring, No, Honestly, I Am Fine, It Was Only One Sock, I Thought That You Were a Sarah (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Been Holding It Since the Slow Bit, It Was That One Back There, That Will Leave a Ring, No, Honestly, I Am Fine, It Was Only One Sock, I Thought That You Were a Sarah". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Been Holding It Since the Slow Bit**: Low along the rows, saying sorry, sorry, sorry
+2. **It Was That One Back There**: With the river, all four times, and then take the turning
+3. **That Will Leave a Ring**: Round the outside of the ring, and in under the table
+4. **No, Honestly, I Am Fine**: Under its chin and round the glass, and do not mention it
+5. **It Was Only One Sock**: Along the line, and round the back where the sock is
+6. **I Thought That You Were a Sarah**: In past the banner, and mind the hat
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Anyway, We Must Let You Get On, Is That Everybody, I Have Put It in Writing, Up a Bit on Your Side, It Will Not Go With You All Standing There, My Feet Are Out (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Anyway, We Must Let You Get On, Is That Everybody, I Have Put It in Writing, Up a Bit on Your Side, It Will Not Go With You All Standing There, My Feet Are Out". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Been Holding It Since the Slow Bit, It Was That One Back There, That Will Leave a Ring, No, Honestly, I Am Fine, It Was Only One Sock, I Thought That You Were a Sarah** (2026-12-25), six cells:
+
+- **It Has Been Holding It Since the Slow Bit**: There's a concert on and the thunder's got a tickle in its throat. It's gone purple. It's waiting for a loud bit and it's all flutes. The whole row has turned round, and an old lady is passing it a mint the size of a house.
+- **It Was That One Back There**: It wants to go to the sea. It was left at the oak and it's talking, and now it's gone past it again. It's been round the hill four times. There's a big sign. The bridge has started waving.
+- **That Will Leave a Ring**: It's put itself down on the plain with nothing under it. There's a ring a mile across now. She's come out with a cloth and a coaster with a picture of a castle on it, and she's not cross. She only said there was one there.
+- **No, Honestly, I Am Fine**: They've brought it a glass of water. It's a very big glass. It says no, no, it's fine, it had some in March. It's looking at it, though. Everybody has stopped talking, and the whole of one side of it has started to lean over.
+- **It Was Only One Sock**: It went in white. There was one sock in there with it, a little one, and nobody saw. Now it's come out pink and it's got to go to work like that, over the cricket, and the sock's still stuck on the back.
+- **I Thought That You Were a Sarah**: It's been here an hour. It's had some cake, it's blown the candles out for them, a bit hard, and it's danced with the uncle. Now it's read the banner. It's brought a very nice present and it doesn't know anybody called Neil.
+
 **Anyway, We Must Let You Get On, Is That Everybody, I Have Put It in Writing, Up a Bit on Your Side, It Will Not Go With You All Standing There, My Feet Are Out** (2026-12-25), six cells:
 
 - **Anyway, We Must Let You Get On**: Two hills are saying goodbye on a doorstep and have been for an hour and a half. One has its coat on. The other is holding the door. Every time that one of them turns to go the other one remembers something about its sister, and a small car has been waiting with its lamps on since ten.
