@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Run It under the Hot Tap, Is It All Your Friends, Don't Flap, It Can Smell It, I Can See Right Through You, I've Brought Your Shed, It Was Only Resting (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Run It under the Hot Tap, Is It All Your Friends, Don't Flap, It Can Smell It, I Can See Right Through You, I've Brought Your Shed, It Was Only Resting". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Run It under the Hot Tap**: Round the jar, and round, and round, it's lefty loosey
+2. **Is It All Your Friends**: Up to the door, slowly, and look at something else
+3. **Don't Flap, It Can Smell It**: Past its nose, and whatever you do, don't flap
+4. **I Can See Right Through You**: Right up to its nose, it still won't see you
+5. **I've Brought Your Shed**: Round it, and see if you can see your chimney
+6. **It Was Only Resting**: Down the middle, dead straight, and don't slouch
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It's Only Till You're Dry, There Was Nobody Driving, Two Minutes, Down in Front, Give Us a Hand, It Was in Here a Minute Ago (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It's Only Till You're Dry, There Was Nobody Driving, Two Minutes, Down in Front, Give Us a Hand, It Was in Here a Minute Ago". Never run in Unity. Toy Box, Cell Selector.

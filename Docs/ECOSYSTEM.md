@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Run It under the Hot Tap, Is It All Your Friends, Don't Flap, It Can Smell It, I Can See Right Through You, I've Brought Your Shed, It Was Only Resting** (2026-12-25), six cells:
+
+- **Run It under the Hot Tap**: It froze over in November and nobody can get it off. They've all had a go. There's one mountain got it held against its chest with a tea towel round it, and it's gone purple. The fish can hear them. The fish loosened it for you.
+- **Is It All Your Friends**: They've come all this way to look at it. It's got one eye round the edge. It's holding on to the frame with about forty branches. The hills say it's never normally like this, it's usually ever so chatty, go on, show them your bluebells.
+- **Don't Flap, It Can Smell It**: It's stood dead still with its arms up. It's got a picnic all down its front. Everybody's telling it something different. It went under the hat. The wasp's as big as a church and it's only after the jam, and it's having a walk about on the top of the hill's nose.
+- **I Can See Right Through You**: It's picked up the lake's by mistake. Everything's ever so close and it's all got fish in. It's holding on to a wood. It's waved at Norway for ten minutes and it was a gasworks. And the lake's got the mountain's on, and it's been looking at one ant since lunch.
+- **I've Brought Your Shed**: It's stood on the step with its hat in its hands. It's got a bunch of flowers, they're ours, they were out the front. It's got the shed under its arm. It's not all there. It says it doesn't know what came over it. It's trying ever so hard not to breathe.
+- **It Was Only Resting**: Its grandmother's come. It's gone dead straight from the hills to the sea with its elbows in, and it's got a parting. You can hear it breathing. It's had to put all of its bends in the cupboard, and the cupboard is starting to open.
+
 **It's Only Till You're Dry, There Was Nobody Driving, Two Minutes, Down in Front, Give Us a Hand, It Was in Here a Minute Ago** (2026-12-25), six cells:
 
 - **It's Only Till You're Dry**: It got caught out in it with no coat on. It's got one of Wales's on. It comes down over its hands and there's a dragon on the front. It's sat by the volcano with its feet in a lake, and its own snow is going round and round on the line.
