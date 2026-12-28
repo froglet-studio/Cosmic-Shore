@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Is Eating Its Way out and It Has Never Seen the Outside to There Is No Glue in It and There Is No Nail and He Dances (2026-12-27, `claude/forest-cells-169`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{leafminerwood,cuckoospitwood,pincushionwood,treecorewood,mosscapsulewood,sorghumwood,sphagnumwood,fernsporewood,logflumewood,woodenshoewood,tarspotwood,cooperwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Is Eating Its Way out and It Has Never Seen the Outside: in along the road from the thin end, round the bends, and out to the core.
+- [ ] He Is Having a Bath and Everybody Thinks That It Is Spit: in where it is thin, between the bubbles, round the core, and out, and do not look.
+- [ ] Everybody Said That It Was His So He Has Learned to Sew: in between the threads, round the core on tiptoe, and out along a long one.
+- [ ] It Has Written Down the Weather Every Year Since Year Six: in at the bark end, along the years, three times round, and in to the very first one.
+- [ ] It Has Sixteen Teeth and It Only Uses Them for the Weather: up out of the jar between the teeth, over the rim, and round.
+- [ ] It Was a Whole Field Once and Now It Does the Kitchen: in up the bristles, through the stitching, round the core, and out along the sweep.
+- [ ] He Thought It Was a Cushion and It Had Been Saving Up Rain: in between the arms, low, over the drops, round the core and out wet.
+- [ ] They Have Been Told to Keep Their Arms in and Not Look: in under the ring of springs, hold still in the cup with the core, and go when it goes.
+- [ ] You Must Be as Tall as the Squirrel to Go on This Tree: in at the top, along the trough, round the core, and hold on to your hat.
+- [ ] There Was Only Ever One of Them and It Was for the Left: in at the heel, down round the core to the toe, and out over the point.
+- [ ] He Had a Brush in His Hand and a Great Deal of Tar: in along a vein, from spot to spot, round the core and off the point of the leaf.
+- [ ] There Is No Glue in It and There Is No Nail and He Dances: in between the staves at the bottom where they are wide, up round the fire, and out at the top through the hoop.
+
 ## 🔴 Twelve forests, She Kept a Scarf over It and It Was the Best Part of Her to It Has Never Once Come Out Straight and He Has a Level (2026-12-27, `claude/forest-cells-168`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{burlwood,logjamwood,bogoakwood,buckwheatwood,barkrubbingwood,salakwood,waterwheelplantwood,radicchiowood,sweetflagwood,quandongwood,rosellawood,wychelmwood}.py`.
