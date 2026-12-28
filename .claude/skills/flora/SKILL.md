@@ -1427,6 +1427,11 @@ Each of these was wrong in the first picture and right after the change named.
 * Two wings filled side by side with a small head between them are a pair of eyes. Build a soaring bird from rows of long feathers and give it a real head and neck.
 * When the crystal falls inside a body, move the whole drawing sideways or up; do not leave a hole in the animal.
 * A thin thing by itself under a face (whiskers) is a hand or a twig: leave it off.
+* A track eaten through a leaf must also cut the midrib, or it breaks into holes.
+* A bite out of an edge moves the edge itself: build the outline with the bite in it.
+* Before drawing, read the list of what is still waiting to land as well as the index: a second set of insect-eating plants was drawn and thrown away.
+* Fans of sight beside a plain round head are taken for wings. Give the hunter its own wings and tail first.
+* A hole for an eye in a filled shape needs a radius of about 6 at a tile step of 3.6; at 4 the tile in it closes it.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

@@ -33937,6 +33937,90 @@ MonoBehaviour:
     - shelf: ThreeSunsTodayFlora
       config: ThreeSunsToday Flora Time
       id: a478ed0932f1b23546f5670e76ca2d23
+  - Name: FourOnTheirWay
+    configs:
+    - shelf: FourOnTheirWayFlora
+      config: FourOnTheirWay Flora Charge
+      id: e11c7cdadd71484559bbb6c57262587f
+    - shelf: FourOnTheirWayFlora
+      config: FourOnTheirWay Flora Mass
+      id: a2a0dfa3ef77d6c77bf542eaa6fd4eb4
+    - shelf: FourOnTheirWayFlora
+      config: FourOnTheirWay Flora Space
+      id: e9a3de9cb0e3d05f3961581f69bfd907
+    - shelf: FourOnTheirWayFlora
+      config: FourOnTheirWay Flora Time
+      id: f8ce799892309b1d80d0c99d4d8aa183
+  - Name: UnderTheLid
+    configs:
+    - shelf: UnderTheLidFlora
+      config: UnderTheLid Flora Charge
+      id: add0944630c529d0094e57de38a225a0
+    - shelf: UnderTheLidFlora
+      config: UnderTheLid Flora Mass
+      id: a96392475ce5f4f81bb0080e7f0ea0dd
+    - shelf: UnderTheLidFlora
+      config: UnderTheLid Flora Space
+      id: 82d792eedf95dc3d2bc27deb5948cd77
+    - shelf: UnderTheLidFlora
+      config: UnderTheLid Flora Time
+      id: 5715fe6d4941a57eb5537e2533f593c5
+  - Name: FullHouse
+    configs:
+    - shelf: FullHouseFlora
+      config: FullHouse Flora Charge
+      id: 267d3952c7dbed3efdaabe70b582eaf2
+    - shelf: FullHouseFlora
+      config: FullHouse Flora Mass
+      id: 626926f7ab7394c866ebd6308b00bea5
+    - shelf: FullHouseFlora
+      config: FullHouse Flora Space
+      id: ab252d74a88e406ff527757fcf840908
+    - shelf: FullHouseFlora
+      config: FullHouse Flora Time
+      id: 03aee5a2a36e21a816705533e3ae21fc
+  - Name: WhoAteThis
+    configs:
+    - shelf: WhoAteThisFlora
+      config: WhoAteThis Flora Charge
+      id: d5354853bde864b2482f8a12b82bb1f3
+    - shelf: WhoAteThisFlora
+      config: WhoAteThis Flora Mass
+      id: 5bbb3faef746a3dfeb2a3621d7e5c801
+    - shelf: WhoAteThisFlora
+      config: WhoAteThis Flora Space
+      id: 9c1d3c1bd5b64111c19b7593f2eae931
+    - shelf: WhoAteThisFlora
+      config: WhoAteThis Flora Time
+      id: edac07b99f5b4c9cd9810340c91669bd
+  - Name: LovesMeLovesMeNot
+    configs:
+    - shelf: LovesMeLovesMeNotFlora
+      config: LovesMeLovesMeNot Flora Charge
+      id: dc73a9568d0deacd488040d299a60778
+    - shelf: LovesMeLovesMeNotFlora
+      config: LovesMeLovesMeNot Flora Mass
+      id: e7888109f520b07624f5f79da85015a1
+    - shelf: LovesMeLovesMeNotFlora
+      config: LovesMeLovesMeNot Flora Space
+      id: 8ecfb0856a793935be7900c40ab62eb1
+    - shelf: LovesMeLovesMeNotFlora
+      config: LovesMeLovesMeNot Flora Time
+      id: db36af6bebc70fbb9f0d33a4787e1ad7
+  - Name: OneLooksOneLooksOut
+    configs:
+    - shelf: OneLooksOneLooksOutFlora
+      config: OneLooksOneLooksOut Flora Charge
+      id: fe0526f7f4669e732aeb3d7d758992f6
+    - shelf: OneLooksOneLooksOutFlora
+      config: OneLooksOneLooksOut Flora Mass
+      id: 9bb1b2943972136beb8bc028a2613444
+    - shelf: OneLooksOneLooksOutFlora
+      config: OneLooksOneLooksOut Flora Space
+      id: d13836fef3366809e228fa03d8d2ad44
+    - shelf: OneLooksOneLooksOutFlora
+      config: OneLooksOneLooksOut Flora Time
+      id: fe0345fc4a0e13aeb69ace4c1f514883
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -38844,6 +38928,18 @@ MonoBehaviour:
     Description: "It is neither, and has stopped explaining. Each element is its own plant."
   - Species: ThreeSunsToday
     Description: "Only one of them is warm, and not very. Each element is its own plant."
+  - Species: FourOnTheirWay
+    Description: "None of them has seen the wings yet. Each element is its own plant."
+  - Species: UnderTheLid
+    Description: "It has no idea which way is forward either. Each element is its own plant."
+  - Species: FullHouse
+    Description: "It has never been so lively. Each element is its own plant."
+  - Species: WhoAteThis
+    Description: "All four have signed their work. Each element is its own plant."
+  - Species: LovesMeLovesMeNot
+    Description: "Check before you start. Each element is its own plant."
+  - Species: OneLooksOneLooksOut
+    Description: "Only one of them sleeps well. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
