@@ -497,7 +497,7 @@ SHOTS = {
     "moon": look(rung(800) + N * 210 - F * 130, MOON, 104, UP),
     "milk": look(MOON - S * 420 + UP * 60 + F * 120, MOON, 90, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Rigging", "cytoplasm": ("Midnight", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Peel", "membrane": "Rigging", "cytoplasm": ("Midnight", "streams"), "sky": "Thelastoneup"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

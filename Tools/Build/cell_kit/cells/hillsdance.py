@@ -495,7 +495,7 @@ SHOTS = {
     "round": look(about(1.2, 0.98) * 820, about(2.3, 0.74) * 640, 106, about(1.6, 0.8)),
     "sheep": look(about(4.2, 1.34) * 540, about(4.9, 1.2) * 530, 106, about(4.5, 1.25)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Swirl", "cytoplasm": ("Meadow", "even"), "sky": "Colony"}
+PARTS = {"nucleus": "Peel", "membrane": "Swirl", "cytoplasm": ("Meadow", "even"), "sky": "Thelastoneup"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

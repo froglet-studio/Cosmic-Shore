@@ -664,6 +664,16 @@ SKIES.update({
     "Hedoeswave": {**OUT, "_StandKind": 251.0, "_StandCount": 7, "_StandTall": 0.82, "_StandWarm": 0.1, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Itisntmine": {**OUT, "_StandKind": 252.0, "_StandCount": 7, "_StandTall": 0.78, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Hewentthatway": {**OUT, "_StandKind": 253.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Thatsnotoneofus": {**OUT, "_StandKind": 254.0, "_StandCount": 7, "_StandTall": 0.76, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Onthree": {**OUT, "_StandKind": 255.0, "_StandCount": 7, "_StandTall": 0.82, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Afteryounow": {**OUT, "_StandKind": 256.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Thelastoneup": {**OUT, "_StandKind": 257.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Itsnottheweight": {**OUT, "_StandKind": 258.0, "_StandCount": 7, "_StandTall": 0.76, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Didyouhearthat": {**OUT, "_StandKind": 259.0, "_StandCount": 7, "_StandTall": 0.76, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Fifteenlove": {**OUT, "_StandKind": 260.0, "_StandCount": 7, "_StandTall": 0.78, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Hornsforeverything": {**OUT, "_StandKind": 261.0, "_StandCount": 7, "_StandTall": 0.82, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Firstprizeagain": {**OUT, "_StandKind": 262.0, "_StandCount": 7, "_StandTall": 0.72, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Notrealatall": {**OUT, "_StandKind": 263.0, "_StandCount": 7, "_StandTall": 0.74, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
 })
 
 

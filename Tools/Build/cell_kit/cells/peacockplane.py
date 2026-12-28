@@ -17,7 +17,7 @@ SEED = 1738
 NAME = "They Have Said It Can Go in Two Halves"
 DESCRIPTION = "There's a lady and she's going to Los Angeles, and she's got a peacock. He's called Dexter. He's for her nerves. And she's bought him a ticket and everything. And they've come in with the trolley, and he's stood on the top of the cases like he owns it. And the lady on the desk has looked, and she's said, is he under the seat or in the lockers. And he's put his tail up. It's six foot across. He's taken out a stand of perfume. And they've had a manager, and they've had another manager. They've said it's his weight, and it's his size, and it's the noise. And she's said, what noise. And he's done the noise. So they've gone by car. It took them six days. He had his head out of the window, and he's been in every photograph."
 SUBJECT = "Dexter the emotional support peacock at Newark airport, refused boarding, standing on a luggage trolley"
-PARTS = {"nucleus": "Kusudama", "membrane": "Foam", "cytoplasm": ("Petal", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Kusudama", "membrane": "Foam", "cytoplasm": ("Petal", "even"), "sky": "Notrealatall"}
 ORIGIN = {
     "maker": "a living peacock called Dexter, with a boarding card",
     "today": "a lady on a desk, and two managers",

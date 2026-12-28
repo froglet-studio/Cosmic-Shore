@@ -225,7 +225,7 @@ SHOTS = {
     "giant": eye([1040, 300, -1140], [440, 60, 0], 82),
     "prow": eye([-1100, 420, -960], [-460, 0, 0], 82),
 }
-PARTS = {"nucleus": "Shields", "membrane": "Seaserpent", "cytoplasm": ("Shaving", "even"), "sky": "Heavysea"}
+PARTS = {"nucleus": "Shields", "membrane": "Seaserpent", "cytoplasm": ("Shaving", "even"), "sky": "Hornsforeverything"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

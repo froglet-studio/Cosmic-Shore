@@ -17,7 +17,7 @@ SEED = 1690
 NAME = "They Have Had to Stop the Match"
 DESCRIPTION = "It's the second half. It's quite a good match. And something's come over the stand, and the goalie's gone, what's that, and it's hung itself up on the crossbar. It's a bat. It's as big as a cat. It's got a little fox's face and it's upside down, and it's looking at him. And he's looking at the referee. There's nothing in the book. If it was a dog you'd run after it. So they've all come over, both lots, they've all got their hands on their hips. And one of them says, get a stick, and one of them says, you get a stick. And the bat's opened one wing and had a bit of a wash. There's eleven thousand people there and you could hear it washing. And after nine minutes it's let go, and it's dropped, like they do, and gone right down the middle of the pitch and out over the car park. And everybody clapped. It was the best run of the night. It didn't finish nil nil either, but nobody remembers."
 SUBJECT = "A flying fox, Pteropus fruit bat, hanging upside down from the crossbar of a goal and holding up a football match while the referee and players wait."
-PARTS = {"nucleus": "Shields", "membrane": "Cilia", "cytoplasm": ("Grain", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Shields", "membrane": "Cilia", "cytoplasm": ("Grain", "even"), "sky": "Thelastoneup"}
 ORIGIN = {
     "maker": "a living fruit bat, and a goal",
     "today": "a referee with nothing in the book",

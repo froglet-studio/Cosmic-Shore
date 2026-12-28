@@ -17,7 +17,7 @@ SEED = 1732
 NAME = "He Has Got a Pass with His Photo On"
 DESCRIPTION = "It's the tennis, it's the posh one, and it's five in the morning. There's nobody there. There's just the grass. And the pigeons love it, because there's seed in it. And they'll walk on when there's a man serving, they're not bothered who he is. So they've got a hawk. He's called Rufus. He comes to work at five, before the people. And he goes round the top of the roof, and then he comes down the middle, over the net. He doesn't get one. He's just got to be seen. And they've gone, they've all gone up at once. He's got a pass, for the gate. It's got his picture on it, and it says his job, it says bird scarer. And somebody pinched him once, out of a car. And he was in the papers, and they brought him back."
 SUBJECT = "Rufus the Harris hawk on patrol over the grass courts at Wimbledon, scaring pigeons off the tennis"
-PARTS = {"nucleus": "Moire", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Moire", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Thelastoneup"}
 ORIGIN = {
     "maker": "a living hawk, on his way to work",
     "today": "a man in a green jumper with a glove on",

@@ -463,7 +463,7 @@ SHOTS = {
     "curtains": look(G(150, 200, 420), G(-120, 130, 200), 104, UP),
     "chimney": look(G(260, 640, 230), G(26, 420, 0), 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Swirl", "cytoplasm": ("Leaf", "streams"), "sky": "Tissue"}
+PARTS = {"nucleus": "Peel", "membrane": "Swirl", "cytoplasm": ("Leaf", "streams"), "sky": "Notrealatall"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

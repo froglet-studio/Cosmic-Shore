@@ -507,7 +507,7 @@ SHOTS = {
     "hall": look(at_(-2.4, 0, 210)[0], at_(-1.5, 0, 90)[0], 108, at_(-2.0)[1]),
     "down": look(at_(0.45, 60, UPST + 210)[0], at_(-0.7, 0, 60)[0], 108, at_(0.0)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Labyrinths", "cytoplasm": ("Puddle", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Peel", "membrane": "Labyrinths", "cytoplasm": ("Puddle", "streams"), "sky": "Hornsforeverything"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -508,7 +508,7 @@ SHOTS = {
     "canal": look(at_(-2.75, 20, 170)[0], at_(-1.7, 0, 40)[0], 106, at_(-2.2)[1]),
     "face": look(P(-430, -240, 330), P(-60, 0, 230), 100, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bulrushes", "cytoplasm": ("Pond", "layers"), "sky": "Well"}
+PARTS = {"nucleus": "Peel", "membrane": "Bulrushes", "cytoplasm": ("Pond", "layers"), "sky": "Onthree"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
