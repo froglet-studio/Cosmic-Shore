@@ -5562,6 +5562,16 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 ClosesTheDoor, TwiceTheSize, OneLongBreath, LiftsTheCurtain, FoldsIntoAnArrow (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ClosesTheDoor**: does the walking one read as a hedgehog, or as an echidna?
+2. **TwiceTheSize**: is the lizard with its frill folded a lizard?
+3. **OneLongBreath**: can you see an eye on the round fish?
+4. **LiftsTheCurtain**: does the full fan run into the half-open bird?
+5. **FoldsIntoAnArrow**: can you fly in through the hole in the water?
+
 ## 🔴 SixWaysAtOnce, ThirdTouch, OutOfTheCase, OneDrop, RunsOutOfFloor, SqueezeAndGlide (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

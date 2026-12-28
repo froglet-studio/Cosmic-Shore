@@ -1091,6 +1091,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **Fill the cut side of water in columns, each cut to the height the water has there.** A square grid under a curve makes a city skyline.
 * **The crystal eats what stands within 8 units of the origin.** A whole limb can go missing on one side only: move the figure, not the limb. If all three root prisms sit that close, nothing is joined and every prism is 'out of the body's reach': raise `clear` in `lit`.
 * **A six-sided plate wants rings of six-sided tiles**, not a square grid.
+* **An animal changing shape names itself.** Rolled up, swollen or fanned out, the last picture explains the first: a hedgehog, a pufferfish and a peacock were each named by both judges.
+* **Draw the small parts first.** When two tiles touch, the later one gives way, so ears, eyes, fins and tails go in before the body.
+* **A round body wants spines leaning, short and thick**, on about 130 evenly spread points; long thin ones on small bodies tangle with the neighbours.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

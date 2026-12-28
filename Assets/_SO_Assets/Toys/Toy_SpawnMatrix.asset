@@ -26097,6 +26097,76 @@ MonoBehaviour:
     - shelf: SqueezeAndGlideFlora
       config: SqueezeAndGlide Flora Time
       id: c0e00900d0a91f9f89cceea24a590435
+  - Name: ClosesTheDoor
+    configs:
+    - shelf: ClosesTheDoorFlora
+      config: ClosesTheDoor Flora Charge
+      id: 409a358e1fd52a242c86dbf38e35b738
+    - shelf: ClosesTheDoorFlora
+      config: ClosesTheDoor Flora Mass
+      id: a7fb310aaebbbeb77e1e7dbe5fdb8908
+    - shelf: ClosesTheDoorFlora
+      config: ClosesTheDoor Flora Space
+      id: 848d25f5e592e0e7b9ccda37eb7d96a5
+    - shelf: ClosesTheDoorFlora
+      config: ClosesTheDoor Flora Time
+      id: 26fec5844db8f19ed4798dc923d893f1
+  - Name: TwiceTheSize
+    configs:
+    - shelf: TwiceTheSizeFlora
+      config: TwiceTheSize Flora Charge
+      id: c05ced957052fbb9fcdb4795bfb73f02
+    - shelf: TwiceTheSizeFlora
+      config: TwiceTheSize Flora Mass
+      id: 0264a90e00ad76460d38c28593adb3f1
+    - shelf: TwiceTheSizeFlora
+      config: TwiceTheSize Flora Space
+      id: 1cd57cafdc1c56e7d5f5968b4b2755d3
+    - shelf: TwiceTheSizeFlora
+      config: TwiceTheSize Flora Time
+      id: ab5e172cd108ce5e84cab9bc0ebf7083
+  - Name: OneLongBreath
+    configs:
+    - shelf: OneLongBreathFlora
+      config: OneLongBreath Flora Charge
+      id: 40d062461fd5d0924b491b59f55677c5
+    - shelf: OneLongBreathFlora
+      config: OneLongBreath Flora Mass
+      id: 81f545e2fdcced8356bccfcaba226fc9
+    - shelf: OneLongBreathFlora
+      config: OneLongBreath Flora Space
+      id: 664efca215cc0749fe5811ece5d59efe
+    - shelf: OneLongBreathFlora
+      config: OneLongBreath Flora Time
+      id: 079f979147d7987fdbeaaa5516db8db2
+  - Name: LiftsTheCurtain
+    configs:
+    - shelf: LiftsTheCurtainFlora
+      config: LiftsTheCurtain Flora Charge
+      id: 7bacc30bc3c6669987b43e7ff8b99677
+    - shelf: LiftsTheCurtainFlora
+      config: LiftsTheCurtain Flora Mass
+      id: b24ceb0d3fcba7aa4d59e8f7fa80db9b
+    - shelf: LiftsTheCurtainFlora
+      config: LiftsTheCurtain Flora Space
+      id: 519c8b6f3727511d046ec915767831c5
+    - shelf: LiftsTheCurtainFlora
+      config: LiftsTheCurtain Flora Time
+      id: dfaa141f9823a0e5612460f2b1353c48
+  - Name: FoldsIntoAnArrow
+    configs:
+    - shelf: FoldsIntoAnArrowFlora
+      config: FoldsIntoAnArrow Flora Charge
+      id: bdda305a0b0370f2fe2b27b76f057e31
+    - shelf: FoldsIntoAnArrowFlora
+      config: FoldsIntoAnArrow Flora Mass
+      id: 3f76e8beb82d9d8d999764c4b2c16e75
+    - shelf: FoldsIntoAnArrowFlora
+      config: FoldsIntoAnArrow Flora Space
+      id: 6fbeea4933afed753fe1e6aeb67ad0d5
+    - shelf: FoldsIntoAnArrowFlora
+      config: FoldsIntoAnArrow Flora Time
+      id: 4ec4c3cf24477b8f0386f914f11a7cde
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -29884,6 +29954,16 @@ MonoBehaviour:
     Description: "It has come a thousand miles and trips on the last step. Each element is its own plant."
   - Species: SqueezeAndGlide
     Description: "Most of getting there is the part where it does nothing. Each element is its own plant."
+  - Species: ClosesTheDoor
+    Description: "Nobody has ever been let in by asking. Each element is its own plant."
+  - Species: TwiceTheSize
+    Description: "It is the same lizard. It has only raised the matter. Each element is its own plant."
+  - Species: OneLongBreath
+    Description: "It was a small fish, and then somebody opened their mouth. Each element is its own plant."
+  - Species: LiftsTheCurtain
+    Description: "He has carried it all year for eleven seconds of this. Each element is its own plant."
+  - Species: FoldsIntoAnArrow
+    Description: "It stops being a bird about halfway down. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
