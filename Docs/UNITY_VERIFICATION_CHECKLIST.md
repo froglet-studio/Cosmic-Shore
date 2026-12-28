@@ -46668,3 +46668,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **He Said Mine Is Longer and If It Is Not I Will Eat It**: do the tall nettles read?
 31. **You Must Not Put It Down, Not Even to Be Sick**: does the hill road read, with a sack on every back?
 32. **You Had to Be Heavier When You Went or He Was Upset**: do the scales read?
+
+## 🔴 Thirty-two more small worlds: kicked barrels to a moustache as wide as a bus (2026-12-28, `claude/small-worlds-75`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **They Asked for a Hare and They Were Sent a Pie**: do the kicked barrels read?
+2. **Nobody Slept and It Was Ready and Then It Went Brown**: does the flower picture read?
+3. **They Were Going to Go Fishing and It Was Too Windy**: does he read as all conkers?
+4. **She Was in the Bath and They All Went Past**: does the dance through the house read?
+5. **You Win What She Weighs and It Is All Beer**: do the two of them read, one upside down?
+6. **They Said We Will Not Tell You Who and Then Somebody Did**: does the temple read?
+7. **Nobody Was Looking and He Did Not Give It Back**: does the great ring read?
+8. **It Was All Feathers and Gold and It Was the Water Bill**: does the Byzant read, with its feathers?
+9. **He Said a Few Words and Then They Had Their Lunch**: is it told gently enough?
+10. **Nobody Knows Where It Is and They Still Pay the Rent**: does the horseshoe read?
+11. **There Was a Knob on One End and It Was for the Men**: do the long stick and the fox tail read?
+12. **He Got Paid for It but He Did Not Like the Legs**: does the toad read?
+13. **It Is Not for the Grass, They Take the Bit Off**: does the mower read?
+14. **She Did Not Want to Get Her Shoes Dusty**: does the bridge read?
+15. **It Was Two Minutes and Then the Fire Engine Washed Them**: does the bowl of gravy read?
+16. **It Goes On for Ten Minutes and Then One Walks Off**: do the two camels read?
+17. **If Everybody Had One Then Nobody Would Hold Anything Else**: does the guitar that is not there read?
+18. **You Could Have a House for Two Sticks of Eels**: do the eels read?
+19. **He Was a Cardinal and He Did Not Like Warm Wine**: does the water in the table read?
+20. **They Could Not Grow Anything and So They Got Rich**: does the weevil read, held up high?
+21. **It Took One Night and the Door Was Off Another House**: does the smoking chimney read?
+22. **He Had Got a Bit of Pipe on It So That It Did Not Wear Out**: does the nose on the peanut read?
+23. **There Were Twenty-Eight of Them and It Was Hot**: does the pie read, with its lid up?
+24. **They Forgot to Leave the Wood Out to Dry**: does the twist read?
+25. **He Planted It and He Never Saw the Umbrella**: does the judge's wig read?
+26. **There Was Some Coal Under It and So They Moved the Church**: does the church on its rails read?
+27. **You Had to Drink Beer and the Old Ladies Hid the Pot**: does the coffee pot read?
+28. **They Did a Sum and It Said a Planet of Spoons**: do the spoons read?
+29. **She Had a Drop in Her Milk Every Night**: does the copper still read?
+30. **There Were Two Thousand and He Knew Who Had Had Each**: do the drawers read?
+31. **He Had a Gold Collar and It Said His Name**: does the goose read?
+32. **You Are Allowed Wax but You Must Not Use a Hairpin**: does the moustache read?

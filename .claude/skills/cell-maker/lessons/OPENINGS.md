@@ -208,3 +208,7 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A ring through a nose, a hoop on a barrel or a collar is laid in seven or more pieces, over 220 degrees only** (`hehadabulltorideandhehadpigsforhishounds`): the part inside the body is taken away, and a ring of few long pieces goes with it.
 - **When one team is too heavy, give the floor or the stripes to the lightest team first,** and only then thin the big plates of the heavy one (to 6 to 11). Thinning alone leaves the lightest team hard to find.
 - **Free subjects are in odd customs, silly championships and small-town eccentrics**: about half are untold, against one in five of the famous tales.
+- **Small eyes are one or two plates, not a ball** (`hewenttogetthetubeandtheyburieditinthegarden`): a ball with a radius under about 24 cuts itself away, and the face loses its eyes without a message. Lay the face before anything that touches it.
+- **A spiral that carries letters or steps round the core passes the front only above and below it**, at y +420 or more and -420 or less. One and three quarter turns from y +600 to -800 read very well.
+- **Somebody who stands behind a rim is hidden by it**: bring them in front of it, near z -770, or hang them clear below it (`shehungontothebellsothatitdidnotring`, in the batch after this one).
+- **One huge ordinary thing with its people small in front of it reads at first sight** (a pie, a coffee pot, a horseshoe, a bath): the core sits in the middle of the thing, and the joke happens on the floor.
