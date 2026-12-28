@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Going to Go Round the Tank Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Going to Go Round the Tank
+  Description: The core is the knob. It goes from slow to fast, and he has never had it past four. It was a small railway. It was only going to go round the water tank and back. But there is not much of a view round a water tank, so he did it a hill, and then you want something on the other side of the hill. It went down the ladder in March. It goes along the landing and out by the cat flap. It has got as far as Crewe. They gave it a platform. He goes up there after his tea and he turns the knob, and four hundred people get home from work. He does not know about them. He did think that it had got a bit heavy on the bends. His wife has gone to see her sister. She went on the ten past six, and it was very good, she said, only there is a place near the end where a big face looks in at you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e156e3691224213c729889e78392ce22, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2b038a6faaa70e618224c73be78fc583, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 07b02b47ffa63e164690fb6fc81322ad, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 961ef48c9ec8255d545228d3ef462a26, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 23000
+    FrenzyExit: 22400
+    RestlessEnterVolume: 326302200
+    RestlessExitVolume: 326299000
+    FrenzyEnterVolume: 326355600
+    FrenzyExitVolume: 326346000

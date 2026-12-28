@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is One of Him on the Other Side Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is One of Him on the Other Side
+  Description: The core is the lump in the middle that will not come clean. There is a cave, and there is a wall of ice right down it, as clear as anything, and Stan does the windows. It is a big wall, so there are nine of them on it, with nine ladders. And there are nine on the other side. Stan goes left, and there is a man over there with a bucket who goes left. Stan lifts his hat, and so does he. They start at eight and they knock off at five, and in all that time they have not missed a dab. He is very good company. He does not say a lot. Stan did see him yawn once, a bit early, and he let it go. And today they have stopped for their dinner. They have both sat down, on their two buckets. And Stan has not got anything, he left it on the bus. And the other one has got a sandwich.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f0e46e0eaa73bbfe00c47b24a75246, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: c3729d0a65e045d09c0c23f1d0e6820e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 60a5e397e911c9bb68ec55e032015393, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 585888e6d37773bd7b7d7ca59d699fda, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 268378200
+    RestlessExitVolume: 268375000
+    FrenzyEnterVolume: 268432600
+    FrenzyExitVolume: 268423000

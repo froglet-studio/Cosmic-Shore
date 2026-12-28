@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got As Far As the Fourth Row Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got As Far As the Fourth Row
+  Description: The core is the punch bowl, and it comes last. You pour it in at the top. It fills up the top ones, and they run over into the ones under that, and then those run over. It is ever so pretty. There are a hundred and nineteen glasses. And then it is the bowl, and it is when the bowl runs over that anybody gets any. It was a duke who started it off. He had a very big bottle, and it was for the new century, and it was not this one. They have all got a glass held out. Some of them are holding it for their grandfathers. There is a man who comes round with a ruler. It has got as far as the fourth row, and there was a cheer. And there is a wasp. She flew straight in at the top this morning. She did not know that there was a queue.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69ea21160d2a5965a324dfdd9a85592e, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 86a07be1932dd127d5d1832f93602577, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8f636be9886777032f0c8e411af7fb99, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15400
+    RestlessExit: 15200
+    FrenzyEnter: 29100
+    FrenzyExit: 28500
+    RestlessEnterVolume: 182721200
+    RestlessExitVolume: 182718000
+    FrenzyEnterVolume: 182782600
+    FrenzyExitVolume: 182773000

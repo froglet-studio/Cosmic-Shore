@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Ten Past Ten for Most of the Day Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Ten Past Ten for Most of the Day
+  Description: The core is the middle, and it is the only bit that keeps still. It is a clock, and there are two streets on it. There is the long one, and they are always in a hurry on the long one, they have been right round by the time that you have found your hat. And there is the short one, and they take it slowly. Their houses are on hooks, so that they stay the right way up. Nobody knows who the clock is for. And there is the thin one, and that is Mr Dodd, with the milk. He comes round once a minute. It is morning, Mrs Pell, and he has gone. He has said that to her every minute for nineteen years, and she has never got any further than the good. And on Tuesday it stopped. It was ten past ten. It went so quiet that you could hear the cat. And Mr Dodd had stopped as well, right outside, with his hand up. He had a look at the curtains. He had always thought that they were stripes. They had got small boats on them. And she looked at him. And she said, morning. She said the whole of it. And there is a man at the bottom who winds it, and he had gone and forgotten. He came running, with the key, and he had it in the hole. And he looked up, and there was a chair out, and there were two cups. And he had a think. He took the key out again and he sat down on it, and he ate his sandwiches one at a time, and he folded up the paper. It was ten past ten until it got dark. Nobody has put it right. It is seven hours slow, and they have all got used to it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8357130e7b65505e215fc160a88005ac, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b5c7bbc57f2ab47c9304ed157b3a6ef0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6799a7dd87775cf64e3dfb12f29305c3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 162681200
+    RestlessExitVolume: 162678000
+    FrenzyEnterVolume: 162732600
+    FrenzyExitVolume: 162723000

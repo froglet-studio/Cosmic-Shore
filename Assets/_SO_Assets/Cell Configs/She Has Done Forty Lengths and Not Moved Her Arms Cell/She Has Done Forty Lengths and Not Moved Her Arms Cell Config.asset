@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Done Forty Lengths and Not Moved Her Arms Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Done Forty Lengths and Not Moved Her Arms
+  Description: The core is the ball. It is the big one, with the stripes, and it is stuck down the hole. There is a chain at the deep end, and there is a notice about the chain. And Peter can not read yet, but he can pull. So it all began to go round. It was very slow at first, and people thought that they had got better at it. Mrs Lamb has done forty lengths since ten o'clock and she has not moved her arms. She has read most of her book. Then the ball went down and it all stopped going down. But it did not stop going round. The man with the whistle has blown it at every one of them. They wave when they come past. There is a queue now to get in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5355217555ec3dbc83af8166e45504ca, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5fcdbd8d73a0fbb0b9378d5c30eaab2d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 07fd78d98702e22088b6f168cd09f673, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13000
+    RestlessExit: 12800
+    FrenzyEnter: 26200
+    FrenzyExit: 25600
+    RestlessEnterVolume: 206753200
+    RestlessExitVolume: 206750000
+    FrenzyEnterVolume: 206812600
+    FrenzyExitVolume: 206803000

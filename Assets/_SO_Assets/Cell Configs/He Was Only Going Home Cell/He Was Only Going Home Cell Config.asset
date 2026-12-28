@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Only Going Home Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Only Going Home
+  Description: The core is the big drum. It will not go round the bend on the stairs, and there are ninety people behind it. Mr Pugh is the one at the front with the stick. He has been at the front since he was nineteen, and today his feet hurt, and at the corner by the bank the parade goes left and he went right. He did not say anything about it. He just wanted to sit down. Nobody at the back can see. They can only see the next hat. So they have come in at the front door, playing, and through the kitchen, and up, and along the landing, and through the bathroom, and his wife is in there. He has gone to bed. He has got the blankets over his head and he can still hear them. They have started coming in for the second time. That is the carnival queen, and she is on a lorry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d9fad907af1e3ab435b4c0be85a5e106, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6312d3dd7e27d1b4a5762b48fcb7c2a5, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 012d4c356b1e2fb23c87821c809fd613, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 65ed8deb98b2d95efa2d192a7aea2b42, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15200
+    RestlessExit: 15000
+    FrenzyEnter: 26100
+    FrenzyExit: 25500
+    RestlessEnterVolume: 361005200
+    RestlessExitVolume: 361002000
+    FrenzyEnterVolume: 361060600
+    FrenzyExitVolume: 361051000

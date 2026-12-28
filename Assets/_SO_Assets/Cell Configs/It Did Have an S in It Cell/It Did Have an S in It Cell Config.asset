@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Did Have an S in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Did Have an S in It
+  Description: The core is the sign. It is the only bridge there is, if you are going west, and everybody used to go over it. And in the winter a letter fell off. So now they come round the corner with their bags, and they look up, and they stop. They have put a finger on it. It does not feel wet. But they would not go and paint it on a rock that size if they did not mean it. There are thirty of them camping on this side. Some of them have been home for their boots. And over on the other side they have seen them all stood there, and they are not coming over here if it is like that. So a man was sent for. He has got a bucket and a brush, and he has worked it all out, and there is not room. He would have to move the T. The dog has been over eleven times. He can not read.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 35185a1c2725eefc10647e53f7efcac3, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 700cecd5f2a60e44d303d9a5472b1cad, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a8a1d5b06f1703bcc6ffa8343b445c2c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 238366200
+    RestlessExitVolume: 238363000
+    FrenzyEnterVolume: 238419600
+    FrenzyExitVolume: 238410000

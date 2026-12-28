@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Let the Small One Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Let the Small One Go
+  Description: The core is its mother. He is a fisherman, and he is four thousand feet up, because there is a hole in the floor of his cave and there is nothing under it but weather. He has had some lovely things out of there. He has had two mares' tails and a mackerel sky, and they are all pegged up on the line to dry, and it does take it out of them. He puts a bit of blue on the hook. They cannot leave it alone. And this morning he had a very small one. It was no bigger than a pillow, and it looked at him. So he took the hook out, and he put a plaster on it, and he said, go on, and off it went. He felt very good about that. He had his sandwich. And then it got dark, and it got dark from underneath. She has come up through the hole as far as she will go. She has got it there next to her, and it is pointing at him. His hat came off. He did not take it off, it just came off. And she has not said anything yet. She has only had a look at what is on the line. She went all the way along it, one at a time. And she has gone a sort of purple.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6b8b3a9a774253d9c514fc1d6f103d83, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8ee74646c71624ba6efa088dc65186a5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13600
+    RestlessExit: 13400
+    FrenzyEnter: 26700
+    FrenzyExit: 26100
+    RestlessEnterVolume: 287618200
+    RestlessExitVolume: 287615000
+    FrenzyEnterVolume: 287672600
+    FrenzyExitVolume: 287663000
