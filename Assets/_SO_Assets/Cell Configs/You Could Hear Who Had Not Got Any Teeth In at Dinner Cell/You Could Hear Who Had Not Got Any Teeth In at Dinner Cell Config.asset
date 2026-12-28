@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Could Hear Who Had Not Got Any Teeth In at Dinner Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Could Hear Who Had Not Got Any Teeth In at Dinner
+  Description: There was a tree and it was by the back door, and you could cut it to a stump and it was over the roof again by the summer. And it had pods. They were three cornered and they hung straight down like something you would hit a drum with, and that is what they are called. And they go in the pot in bits, and you cannot eat it. That is what nobody tells you. You have got to put it in your mouth and pull. And there was a man who was going to marry the daughter and he had come for his dinner, and he had on his good shirt. And there were eleven of them round it. And it was put in front of him and there were four bits of drumstick. And he had never seen it before in his life. And they had all of them stopped and they were being very kind. And he had thought about it. And he had got his knife and he had got his fork. And there was a noise from the end, it was the grandmother. She had got one and she had pulled it through what teeth she had, and she had put down what was left, and she was looking at him. And so he had put down the fork. And he had pulled. And it went off like a wet balloon, and it was on the ceiling, and it was on his good shirt. And she had said, him. We will have him. Fly in through the pods, round the pot, past the core, and use your fingers.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fb3ed977ef04bbc73f3ca6a3c1975e65, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9c3a22a8db4231ff1f4142c2887424e3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 51747200
+    RestlessExitVolume: 51744000
+    FrenzyEnterVolume: 51794600
+    FrenzyExitVolume: 51785000

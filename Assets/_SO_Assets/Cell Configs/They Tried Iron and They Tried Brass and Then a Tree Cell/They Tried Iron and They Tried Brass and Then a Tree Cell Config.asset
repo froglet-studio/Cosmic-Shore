@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Tried Iron and They Tried Brass and Then a Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Tried Iron and They Tried Brass and Then a Tree
+  Description: There was a ship and it had a screw on the back that was as big as a house, and it went round on a shaft, and the shaft came out through a hole. And it had to have something to go round in. And they had tried iron and it was no good, and they had tried brass and it screamed. And there was a man and he had thought about a bowling ball. And there is a tree that is so heavy that it goes to the bottom. It has blue flowers on it. It takes four hundred years to get as thick as your leg, and it is full of a sort of wax, and it sweats. And if you rub it then it looks after itself. And they had put it round the shaft in strips like a barrel, and they had shut it up and let the sea in. And it went to Sydney and back. And it went to Sydney and back for thirty years. And there was an engineer and he was down there with a can of oil. And he had taken it on his first ship and he had held it ready. And he was sixty one now. And there was a new boy, and the boy had said, what is that for. And he had looked at the can, and he had thought about it, and he could hear it going round in the wall, it was like somebody saying hush. And he had said, it is company. Fly in past the blades, through the wood, round the core, and leave the oil alone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 256565b3a3f236417c52530d5ae1091a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 260e8aebcd690d64b5693ab6431d4d6c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a7a6b158acf646af86abb2c3051b2b16, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 6600
+    FrenzyExit: 6000
+    RestlessEnterVolume: 59566200
+    RestlessExitVolume: 59563000
+    FrenzyEnterVolume: 59612600
+    FrenzyExitVolume: 59603000

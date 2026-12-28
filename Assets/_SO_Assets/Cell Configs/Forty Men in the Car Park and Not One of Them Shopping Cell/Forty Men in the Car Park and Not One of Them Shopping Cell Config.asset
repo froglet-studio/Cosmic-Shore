@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Forty Men in the Car Park and Not One of Them Shopping Cell Config
+  m_EditorClassIdentifier:
+  CellName: Forty Men in the Car Park and Not One of Them Shopping
+  Description: There was a bush and it was by the trolleys. And nobody had ever looked at it. It had been put there by the people who put them there, and it was flat like a comb, and it had red berries, and it had a carrier bag in it. And then it was the January. And there was a lady had come out with her shopping and there was a man looking at the bush. And there were two of them. And by eleven it was forty, and they had all got the big coats and they had the legs with the long lenses on and there was one from Aberdeen. And nobody was saying a word. And the manager had come out. And she had thought it was a bomb. And one had put up his finger, and he said, there. And there were birds in it. They had come over from Russia in the night because there was nothing left there, and they were pink, and they had a crest on, and it was as if somebody had drawn on their eyes. And there was red on them like sealing wax. And they went along the bush. They were passing it down, a berry, from one to the next one, and the one at the end had eaten it. And the manager had never seen anything like it, and she had worked there nine years. And she had gone in and she had come out with forty teas. She said, does it want anything, the bush. Fly in along the bones, mind the trolleys, round the core, and pass it down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: afb392ef3863f7b13e6bc10b37b795f0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4c90684b4831ed22be4354ce5e414fb5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 25929200
+    RestlessExitVolume: 25926000
+    FrenzyEnterVolume: 25976600
+    FrenzyExitVolume: 25967000

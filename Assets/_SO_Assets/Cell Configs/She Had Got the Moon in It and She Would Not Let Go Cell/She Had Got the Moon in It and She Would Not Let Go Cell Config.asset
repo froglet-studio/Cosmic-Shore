@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Got the Moon in It and She Would Not Let Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Got the Moon in It and She Would Not Let Go
+  Description: There was a well and it had a roller over it that was an elm log, and there was a rope on that and there was a handle. And you let it go down and it went by itself, and the handle went round so that you could not see it, and you had to stand back or it would have your teeth. And there was a boy who had not stood back. And then it was full and you had to wind. And it was forty two turns. And there was a girl, and it was her job in the evenings. And she had looked in and there was the moon down there. It was quite small. And she had let down the bucket and it had gone in right on top of it and it had all gone to bits, and then it was quiet. And she had wound. And at the twentieth she had both feet off the ground. And her brother had come out and he had said, what have you got in there. And she would not say. And it had come up over the edge. And it was in there. It was in the bucket, it was going round and round a bit and slopping. And they had carried it in between them with a tea towel over so that it would not get out. And it was on the kitchen floor. And they had lifted up the corner, and there was only water. And her brother had looked out of the window. And he said, you have let it go, it is all right, it knows the way. Fly in under the roller, down the rope, round the core, and mind your teeth.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 722d59a2b3bd9a66114cc88c11579d1e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ce616d184a4de05c270076251b6364fc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 6700
+    FrenzyExit: 6100
+    RestlessEnterVolume: 47154200
+    RestlessExitVolume: 47151000
+    FrenzyEnterVolume: 47200600
+    FrenzyExitVolume: 47191000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Been About to Say Something Since the Romans Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Been About to Say Something Since the Romans
+  Description: There was a flower and it had got no top lip. It had all the others. It had a great big bottom one and it had two each side, but where the top one goes there was only a gap and the works were sticking out. And they say that it was to do with a queen. And they say that it was in a hurry. And it grows up the old walls and it is good for the gout, and there was an emperor who had it for sixty days running in wine, and he was up and dancing. And there was a cat. And it does something to a cat. There was a bed of it in the garden of a doctor, he was a serious man, and it was labelled, and he had come out on the Sunday with his friends to show them it. And it was flat. And there was his own cat on her back in the middle of it with all her feet up. And there were four others that he did not know, and there was one had a bell on. And one was singing. And he had looked at them and he had looked at his friends. And he had said, it is used for the nerves. And there was a lady who had got her notebook, and she had put down, seems to work. And the flower had been about to say something. It had been about to say it since the Romans. Fly in over the lip, under the works, round the core, and mind the cats.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2656d314f41ccb1dc4b27b8201e4218, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 64d893cf8bb104d089dabb80cb2fbc28, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 654634e9e7f9141034e10f4916486d93, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 22100200
+    RestlessExitVolume: 22097000
+    FrenzyEnterVolume: 22147600
+    FrenzyExitVolume: 22138000

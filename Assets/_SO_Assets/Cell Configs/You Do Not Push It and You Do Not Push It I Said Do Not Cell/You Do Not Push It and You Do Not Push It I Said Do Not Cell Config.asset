@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Do Not Push It and You Do Not Push It I Said Do Not Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Do Not Push It and You Do Not Push It I Said Do Not
+  Description: There was a saw and it was a letter H. It had a blade along the bottom of it that was as thin as paper, and along the top there was only string. It was string that had been wound round and round with a stick, and it pulled the top in and that pulled the bottom out. And if you flicked the blade it said ping, and it was a G. And there was a log on two crosses. And there was a girl who had been wanting to since she was four, and now she was eight. And there was her grandfather on the other end of it and he had said, you only pull. When it is my turn then you do nothing. And she had pushed. And it had bent like a fish. And he had said, no. And he waited. And you have to let him have it. You have to hold on and let him have it, and then it comes back to you all by itself. And she had pushed. And he had looked out over the field for a bit. And then there was a time she had been thinking about something else, it was a dog. And it had gone through. It was singing. There was dust coming out in two heaps, there was one for her and there was one for him, and they were the same. And nobody had said anything in case it stopped. And there was a thump. And he had said, there. That is all there is to being married. Fly in under the string, over the blade, round the core, and only pull.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d6f1a14e37d4035fa62d774f7e2fe606, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5df1b08bccaad25ef50677b415277759, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 16434200
+    RestlessExitVolume: 16431000
+    FrenzyEnterVolume: 16481600
+    FrenzyExitVolume: 16472000

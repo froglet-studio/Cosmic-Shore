@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Told Them All to Come Out and One of Them Would Not Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Told Them All to Come Out and One of Them Would Not
+  Description: There was an empress and it was the winter and she had had some wine. And she had looked out at the garden and there was nothing in it but sticks. And she had said, that will not do. And she had written it down and it was a poem and it was also an order. It said that she would be coming round in the morning, and they were all to be out. And they had read it to the garden. And there was a plum and there was a peach, and they had looked at each other. And there was a lot of hurry in the night. And she had come out in the morning in her furs, and there were four hundred kinds of flower stood there in the snow in their thin clothes. And she had gone along them. And there was one bush and it was sticks. And they had said, that is the peony, and it says that it is January. And she had sent it away. It was put on a cart and it went off to another town, and it was in disgrace, and nobody was to speak to it. And it came to the May. And it had come out. It was as big as a hat and it was red and it had a middle on it like a crown, and there was nobody in the capital that week. They had all gone to see it. And she had sat there in her garden for a bit. And then she had got the cart. Fly in through the petals, round the crown, past the core, and wait for May.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 063fcb857ad1a94d968c84d1157c6cd5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1b1b591c004fba1f93ff4b6e559c0246, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 20319200
+    RestlessExitVolume: 20316000
+    FrenzyEnterVolume: 20365600
+    FrenzyExitVolume: 20356000

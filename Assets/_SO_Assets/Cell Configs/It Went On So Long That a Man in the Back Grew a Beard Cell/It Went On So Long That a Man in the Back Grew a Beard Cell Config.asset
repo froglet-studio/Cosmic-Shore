@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went On So Long That a Man in the Back Grew a Beard Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went On So Long That a Man in the Back Grew a Beard
+  Description: There were benches and they were oak and they had been sat on for five hundred years. And the backs were quite straight. It was so that you would not go off. And there were things on the ends of them, there was a man had been let do what he liked with the ends, and there was a fox in a pulpit and there was somebody with toothache. And there was a sermon and it was the second hour of it. And it had got as far as Leviticus. And there was a row of them with their eyes shut who were thinking about it. And there was one who was thinking about it out loud, and his wife had her elbow. And there was a girl. And she had a mint. She had had it in her glove since the start, and it was in paper. And it was the loudest thing in the world. It was so loud that you had to do one bit of it and then you had to wait for a cough. And there was a cough. And she had done another bit. And there was a man behind her, he was a farmer, he had seen it. And he had looked at the ceiling. And he had coughed. And the lady next to him had coughed. And it had gone all along and it had gone back seven rows. And the mint had come out. And he had stopped, up there, he had thought it was him. And he had said, finally. Fly in down the middle, along the benches, round the core, and wait for a cough.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ac24e9fa76a7e95452a7f6880d26ad81, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cc4b2d5d63d843b345f8ca521be4dd14, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 66085200
+    RestlessExitVolume: 66082000
+    FrenzyEnterVolume: 66132600
+    FrenzyExitVolume: 66123000

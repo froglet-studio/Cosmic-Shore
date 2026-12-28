@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, You Could Hear Who Had Not Got Any Teeth In at Dinner to It Was a Leg and It Was a Plane and Then It Was a Chair (2026-12-27, `claude/forest-cells-199`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{moringawood,quincewood,germanderwood,cotoneasterwood,lignumwood,treepeonywood,birdwhistlewood,windlasswood,bowsawwood,hopyardwood,pewswood,plywoodwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] You Could Hear Who Had Not Got Any Teeth In at Dinner: in through the pods, round the pot, past the core, and use your fingers.
+- [ ] It Was Hard as a Door and It Made the Whole House Smell: in along the cut, round the star, past the core, and put it in with your shirts.
+- [ ] It Had Been About to Say Something Since the Romans: in over the lip, under the works, round the core, and mind the cats.
+- [ ] Forty Men in the Car Park and Not One of Them Shopping: in along the bones, mind the trolleys, round the core, and pass it down.
+- [ ] They Tried Iron and They Tried Brass and Then a Tree: in past the blades, through the wood, round the core, and leave the oil alone.
+- [ ] She Told Them All to Come Out and One of Them Would Not: in through the petals, round the crown, past the core, and wait for May.
+- [ ] It Was Only the Two Notes and Somebody Had Answered: in at the tail, through the hole, round the core, and answer it.
+- [ ] She Had Got the Moon in It and She Would Not Let Go: in under the roller, down the rope, round the core, and mind your teeth.
+- [ ] You Do Not Push It and You Do Not Push It I Said Do Not: in under the string, over the blade, round the core, and only pull.
+- [ ] Clockwise and Nobody Has Ever Got One to Go the Other Way: in down the lane, up the strings, round the core, and wash your hands.
+- [ ] It Went On So Long That a Man in the Back Grew a Beard: in down the middle, along the benches, round the core, and wait for a cough.
+- [ ] It Was a Leg and It Was a Plane and Then It Was a Chair: in between the sheets, round the bend, past the core, and sit down.
+
 ## 🔴 Twelve forests, She Had Not Had Any and It Was All Down Her Front to He Got In All Right but He Is Still Trying to Get Out (2026-12-27, `claude/forest-cells-198`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{jabuticabawood,paulowniawood,goldenrainwood,smokebushwood,postmillwood,sashwindowwood,palanquinwood,barometerwood,toborochiwood,treecreeperwood,linenfoldwood,pyracanthawood}.py`.
