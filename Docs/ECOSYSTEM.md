@@ -18446,6 +18446,21 @@ And ten more, from a tree frog in a rose to a vulture with a stone:
 
 They ask for a garden after rain, a kitchen, a slow river, a snowy yard, a playground, a cold flat sea, a back bedroom, a field at dawn, an aquarium pool, and dry open ground.
 
+And ten more, from a horse eating a hat to a kingfisher on a fishing rod:
+
+- **She Had Only Stopped to Look at the View**: a horse eating the straw hat off somebody's head, and the core's under the hat.
+- **It Can See Him Perfectly Well From There**: a goshawk on a church that won't come down, and the core's the clock.
+- **He Has Been Told Not to Give It a Name**: a batfish that follows a diver about, and the core's his light.
+- **It Has Got Its Feet On the Wrong Way Round**: a fossa coming down a tree head first, round the core, after a lemur.
+- **That Is the Third Time and Nobody Has Touched Him**: a starling on the crossbar that can do the referee's whistle, and the core's the ball.
+- **It Was Only Going to Be in the House for One Night**: an orphan lamb in a jumper, over the core, which is the fire in the stove.
+- **He Has Asked It to Sit in the Middle**: a sea lion on the back of a small boat, and the front of it coming up.
+- **It Comes In Through Her Door and It Eats Her Tea**: a hedgehog with its feet in the cat's bowl, which is the core, and the cat watching.
+- **It Has Left Its Things All the Way Up the Stairs**: a python coming down the bannisters and leaving its skin, and the core's the knob at the bottom.
+- **It Says This Is the Best Spot on the Whole River**: a kingfisher on the end of a sleeping man's fishing rod, over the core, which is the float.
+
+They ask for a field gate at dawn, a churchyard, a wreck in clear water, a dry forest at night, a park pitch, a farm kitchen, a harbour mouth, a kitchen with a cat flap, a narrow hall, and a slow river.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

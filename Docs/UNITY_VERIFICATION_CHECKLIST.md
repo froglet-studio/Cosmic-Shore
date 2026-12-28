@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 She Had Only Stopped to Look at the View, It Can See Him Perfectly Well From There, He Has Been Told Not to Give It a Name, It Has Got Its Feet On the Wrong Way Round, That Is the Third Time and Nobody Has Touched Him, It Was Only Going to Be in the House for One Night, He Has Asked It to Sit in the Middle, It Comes In Through Her Door and It Eats Her Tea, It Has Left Its Things All the Way Up the Stairs, It Says This Is the Best Spot on the Whole River (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **She Had Only Stopped to Look at the View**: does it read as a horse, and do you see the hat with a bite out of it?
+2. **It Can See Him Perfectly Well From There**: does it read as a hawk, and do you see the church clock?
+3. **He Has Been Told Not to Give It a Name**: does it read as a flat fish with stripes, and do you see the diver?
+4. **It Has Got Its Feet On the Wrong Way Round**: does it read as a fossa coming down head first, and do you see the lemur?
+5. **That Is the Third Time and Nobody Has Touched Him**: does it read as a starling, and do you see the goal?
+6. **It Was Only Going to Be in the House for One Night**: does it read as a lamb, and do you see the jumper?
+7. **He Has Asked It to Sit in the Middle**: does it read as a sea lion, and do you see the boat tipping up?
+8. **It Comes In Through Her Door and It Eats Her Tea**: does it read as a hedgehog, and do you see the cat behind?
+9. **It Has Left Its Things All the Way Up the Stairs**: does it read as a python, and do you see the old skin and the stairs?
+10. **It Says This Is the Best Spot on the Whole River**: does it read as a kingfisher, and do you see the rod and the man?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Went In When It Was Only a Bud, Two Pounds and Eleven Ounces and It Is Cross, It Does It When It Is Nearly Dinner Time, It Has Asked If There Is Any More of It, It Is Going to Do It Again in a Minute, They Had Been Told to Keep a Hundred Yards Off, There Is Somebody in There and They Want to Come Out, She Would Not Look at Any of the Others, It Has Had to Be Told Twice Not to Blow, It Is a Matter of Getting the Right Stone (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
