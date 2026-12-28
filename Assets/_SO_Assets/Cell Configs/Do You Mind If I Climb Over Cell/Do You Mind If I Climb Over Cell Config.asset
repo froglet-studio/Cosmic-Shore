@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do You Mind If I Climb Over Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do You Mind If I Climb Over
+  Description: It got the window seat. It's never seen the top of the clouds from the top. It has got its forehead on the glass, and there's a man in the middle with one armrest.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 41b85db4dd7f84d17ba6ad35719530d8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3bbfe3e4536db582ca994601df871890, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 127268200
+    RestlessExitVolume: 127265000
+    FrenzyEnterVolume: 127314600
+    FrenzyExitVolume: 127305000

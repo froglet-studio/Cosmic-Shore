@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**I Will Get You There When I Get You There, Look at the Length of Him, Can You Hear That, It Has Got to Be Three Before We Can Go In, Do You Mind If I Climb Over, And It Is All Bills Included** (2026-12-25), six cells:
+
+- **I Will Get You There When I Get You There**: They got in when they were nineteen. The meter's still going. He's got his arm out of the window, and he's just had to stop for a goat.
+- **Look at the Length of Him**: It's six o'clock and they've all got them stood against the door frame. There's a man with a pencil. A gatepost's one has done the length of the field.
+- **Can You Hear That**: It's lower than it was. There's a man with a bowl of water, looking for bubbles, and one with his ear on it. It's sat on the pub.
+- **It Has Got to Be Three Before We Can Go In**: It's two in the morning. The whole town's out in its pyjamas with its shoulder to the big hand. It has got to be three before anybody can go to bed.
+- **Do You Mind If I Climb Over**: It got the window seat. It's never seen the top of the clouds from the top. It has got its forehead on the glass, and there's a man in the middle with one armrest.
+- **And It Is All Bills Included**: It says that's the kitchen, and that's also the bathroom. There's a crab in the lounge, it's a sitting tenant. It gets the sea twice a day, that's not extra.
+
 **Hold the Door, I Did Not Know That It Was Today, Could You Leave One On, I Only Had the One Sandcastle, I Am Only Soft If You Get to Know Me, Is It This One** (2026-12-25), six cells:
 
 - **Hold the Door**: It's got its tail over one arm. It only comes the once in seventy six years. The guard has seen it. He's got the whistle in his mouth and he's pretending that he hasn't.

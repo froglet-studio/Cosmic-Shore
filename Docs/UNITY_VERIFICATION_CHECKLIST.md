@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 I Will Get You There When I Get You There, Look at the Length of Him, Can You Hear That, It Has Got to Be Three Before We Can Go In, Do You Mind If I Climb Over, And It Is All Bills Included (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "I Will Get You There When I Get You There, Look at the Length of Him, Can You Hear That, It Has Got to Be Three Before We Can Go In, Do You Mind If I Climb Over, And It Is All Bills Included". Never run in Unity. Toy Box, Cell Selector.
+
+1. **I Will Get You There When I Get You There**: Over the bonnet, between the two of them, and mind the goat
+2. **Look at the Length of Him**: Up beside the tallest one, and right round the wall
+3. **Can You Hear That**: Through the hiss, under the cloud, and round the pub
+4. **It Has Got to Be Three Before We Can Go In**: Along the big hand and lean on it
+5. **Do You Mind If I Climb Over**: Over their knees, sorry, and along the windows
+6. **And It Is All Bills Included**: Through the lounge, mind him, and that's also the way out
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Hold the Door, I Did Not Know That It Was Today, Could You Leave One On, I Only Had the One Sandcastle, I Am Only Soft If You Get to Know Me, Is It This One (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Hold the Door, I Did Not Know That It Was Today, Could You Leave One On, I Only Had the One Sandcastle, I Am Only Soft If You Get to Know Me, Is It This One". Never run in Unity. Toy Box, Cell Selector.
