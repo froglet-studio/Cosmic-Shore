@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Blinked Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Blinked
+  Description: It was a duck. It says that it was a duck, that doesn't count. They've been at it since the ice went, and one of them's eyes are watering.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 971451273be4123a1e423334575c9af4, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 691702ff966c7e4d2f0e6effa0705fab, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3a8bebd30e92756407573ab940623371, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 58714200
+    RestlessExitVolume: 58711000
+    FrenzyEnterVolume: 58760600
+    FrenzyExitVolume: 58751000

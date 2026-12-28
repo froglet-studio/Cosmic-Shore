@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Do Not Go Round There, Can You Reach, It Was Like That When I Got Here, It Is My Turn to Be Up, You Blinked, It Was Looking at You** (2026-12-25), six cells:
+
+- **Do Not Go Round There**: There's an ironing board. There's a rowing machine, with washing on it. It has only ever shown us the front, it says it's just a bit of a tip round there.
+- **Can You Reach**: They have been sat there since the ice. One's got its arm right out. There's a river in the way, and a village, and it's got its sleeve in the church.
+- **It Was Like That When I Got Here**: They have got most of it. There's a bit missing by the trees. He's got the glue, and she's got a bit of blue, and she says does that go up or down.
+- **It Is My Turn to Be Up**: South's never been at the top. It has asked nicely. West says it isn't bothered, and it's got its coat on it, and North has gone and sat on the pole.
+- **You Blinked**: It was a duck. It says that it was a duck, that doesn't count. They've been at it since the ice went, and one of them's eyes are watering.
+- **It Was Looking at You**: It comes round every eleven seconds and every time it's this one. They've never spoken. The post box has said that it'll say something.
+
 **I Will Get You There When I Get You There, Look at the Length of Him, Can You Hear That, It Has Got to Be Three Before We Can Go In, Do You Mind If I Climb Over, And It Is All Bills Included** (2026-12-25), six cells:
 
 - **I Will Get You There When I Get You There**: They got in when they were nineteen. The meter's still going. He's got his arm out of the window, and he's just had to stop for a goat.

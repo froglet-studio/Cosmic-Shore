@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Do Not Go Round There, Can You Reach, It Was Like That When I Got Here, It Is My Turn to Be Up, You Blinked, It Was Looking at You (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Go Round There, Can You Reach, It Was Like That When I Got Here, It Is My Turn to Be Up, You Blinked, It Was Looking at You". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Go Round There**: Round the side, no, do not, and along the top shelf
+2. **Can You Reach**: Under its arm, over the pie, and past the salt
+3. **It Was Like That When I Got Here**: In through the bit that is missing and up between the two of them
+4. **It Is My Turn to Be Up**: Round the pole and out along the points
+5. **You Blinked**: Straight across between the two of them, that will do it
+6. **It Was Looking at You**: Along inside the beam, and do not stop at the end
+7. Frame rate in each with the plants grown.
+
 ## 🔴 I Will Get You There When I Get You There, Look at the Length of Him, Can You Hear That, It Has Got to Be Three Before We Can Go In, Do You Mind If I Climb Over, And It Is All Bills Included (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "I Will Get You There When I Get You There, Look at the Length of Him, Can You Hear That, It Has Got to Be Three Before We Can Go In, Do You Mind If I Climb Over, And It Is All Bills Included". Never run in Unity. Toy Box, Cell Selector.
