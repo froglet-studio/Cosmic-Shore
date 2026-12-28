@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They All Went Home Early Because Nobody Could Think Cell Config
+  m_EditorClassIdentifier:
+  CellName: They All Went Home Early Because Nobody Could Think
+  Description: It is a street and it is full of horses, and it is full of what horses do. And everything in London went by horse, the buses, and the milk, and the doctor, and there were fifty thousand. And each one did a big bucket every day. And there was a man who did a sum, and he said, in fifty years it will be nine feet deep. And in New York somebody else did it and it came up to the window on the third floor. And so all of the clever people from everywhere had a meeting about it, it was the first one ever. And it was meant to be ten days. And they talked, and they talked, and they said, we need more carts to take it away. And somebody said, and what will pull the carts? And it went very quiet. And after three days they all went home. And the boys used to sweep a path for ladies and you gave them a penny. And then somebody made a car. And in ten years there were hardly any horses. And everybody said, hooray, the cars are so clean. And now they are having another meeting.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 054e97cbf5d677d31bd395f93b3ae639, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eccbdc307c7efe45fc19eb314144c40c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1032da3a364dc4459f3215c2447ed0dd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 55838200
+    RestlessExitVolume: 55835000
+    FrenzyEnterVolume: 55884600
+    FrenzyExitVolume: 55875000

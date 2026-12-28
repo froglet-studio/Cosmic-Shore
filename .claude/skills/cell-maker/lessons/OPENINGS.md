@@ -212,3 +212,7 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A spiral that carries letters or steps round the core passes the front only above and below it**, at y +420 or more and -420 or less. One and three quarter turns from y +600 to -800 read very well.
 - **Somebody who stands behind a rim is hidden by it**: bring them in front of it, near z -770, or hang them clear below it (`shehungontothebellsothatitdidnotring`, in the batch after this one).
 - **One huge ordinary thing with its people small in front of it reads at first sight** (a pie, a coffee pot, a horseshoe, a bath): the core sits in the middle of the thing, and the joke happens on the floor.
+- **A big shell round everything must be left open at the front** (nothing where the angle's sine is under -0.3): a dome, a jar or a wall at radius 1050 otherwise fills the first view, and nobody sees what is inside.
+- **A thing as big as a house with a window cut in it for the core reads best of all** (a tin with a jagged hole, a bath, a kettle). Cut the window clearly larger than the core.
+- **A flat frame in the subject's own outline** (a coin, a star, a coffin's lid) standing round the core reads at once, from both sides, and costs few prisms.
+- **Forty small figures of four plates each on a spiral road** beat six well-made people: the eye follows the road, then finds the joke at its end.

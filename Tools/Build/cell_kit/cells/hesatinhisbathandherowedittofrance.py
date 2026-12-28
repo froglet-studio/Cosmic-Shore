@@ -13,7 +13,7 @@ KEY = "hesatinhisbathandherowedittofrance"
 SEED = 4098
 NAME = "The Taps Were Still On It and So Was the Plug"
 DESCRIPTION = "It is a bath and there is a man in it and he is rowing, and it is the sea. And he had a bath, it was a proper one, it was copper, and it had got a plug, and he said, I am going to row this to France. And everybody said, you can not. And he had a lot of barrels tied on to the sides. And he had two oars. And he went and it was wavy, and the French navy came, and they said, you can not be in a bath. And they towed him in. And he went back and he did it again, and he had a shower in it with a curtain, and it took him nine hours. And he took it to London. And he rowed it up the river. And there were very big ships, and they had to ask who had to get out of the way, and there was a rule, and it was him, it was the bath. And somebody waved from the bridge. And he had got a duck. And when he got home his wife said, where have you been? And he said, I have been in the bath. And she said, you have been a long time. And that is a joke and everybody says it."
-SUBJECT = "Tim FitzHigham rows a bathtub across the English Channel 2005, Thomas Crapper copper bath"
+SUBJECT = "A comedian rows a bathtub across the English Channel 2005, Thomas Crapper copper bath"
 ORIGIN = {
     "maker": "the soap, it has gone, it is in Belgium",
     "today": "row, row, bail, row, no, dear, this is Kent",

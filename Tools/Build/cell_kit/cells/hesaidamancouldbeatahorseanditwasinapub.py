@@ -13,7 +13,7 @@ KEY = "hesaidamancouldbeatahorseanditwasinapub"
 SEED = 4095
 NAME = "It Took Twenty-Five Years and Then a Man Did It"
 DESCRIPTION = "It is a horse and it is a man and they are having a race, and it is twenty-two miles, and it is up hills and in a river. And there were two men in a pub, and one said, a man is as good as a horse, if it is far enough. And the other one said, he is not. And the man who had the pub was listening, and he thought, that will bring a lot of people. And so they did it. And the horse won. And they did it again the next year, and the horse won. And they moved the hills about a bit to make it fair. And the horse won, and it won for twenty-five years. And there was some money for the first man, and it got bigger and bigger every year because nobody had it. And then there was a very hot day, and a man called Huw came first, and the horse was two minutes after. And he had all the money. And everybody cried. And a man with a dog came in behind and he was not even in it. And somebody asked the horse and it had a carrot. And there was a man on a bicycle who beat them both once, but that was only once."
-SUBJECT = "Man versus Horse Marathon, Llanwrtyd Wells, Gordon Green, Huw Lobb 2004, Neuadd Arms bet"
+SUBJECT = "Man versus Horse Marathon, Llanwrtyd Wells, first won by a runner in 2004, Neuadd Arms bet"
 ORIGIN = {
     "maker": "the dog, he was not even in it and he came third",
     "today": "clip clop, puff puff, splash, puff, clop",

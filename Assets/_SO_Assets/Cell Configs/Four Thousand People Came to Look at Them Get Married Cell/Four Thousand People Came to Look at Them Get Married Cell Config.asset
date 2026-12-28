@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Four Thousand People Came to Look at Them Get Married Cell Config
+  m_EditorClassIdentifier:
+  CellName: Four Thousand People Came to Look at Them Get Married
+  Description: It is a bottle and it is in the sea, and there is a letter in it, and it says, to somebody beautiful and far away. And there was a sailor and he was from Sweden, and it was a long night, and he was by himself. And he wrote a letter, and he put it in a bottle, and he put the cork in, and he threw it over the side. And he forgot. And two years went by. And there was a man in Sicily and he was fishing, and he found it, and he could not read it, and he gave it to his daughter for a joke. And she took it to the priest, because he knew some words. And she wrote back. And she said, I am not beautiful, but it is so funny that this little bottle went such a long way, that I had to answer. And he got it. And he wrote again. And she sent him a picture, and he said, you told a fib. And he got on a train. And they got married, and everybody in the whole town came, and there were people on the roofs. And I asked if the bottle was there, and it was, it was on the table, and it had got a flower in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 42415ab0d6f94f21427b0fc0cabc855f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4d21ff56934edacb7ec7f9577558f956, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 36022200
+    RestlessExitVolume: 36019000
+    FrenzyEnterVolume: 36068600
+    FrenzyExitVolume: 36059000
