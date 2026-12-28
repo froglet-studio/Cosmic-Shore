@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Has Only Come to Say He Is Not Stopping, It Has Gone Down to a Teaspoon, She Only Asked Did He Want Anything Bringing Back, It Has Got a Chimney Now, It Was a Very Small Bag, It Has Not Moved Since the War** (2026-12-25), six cells:
+
+- **He Has Only Come to Say He Is Not Stopping**: He is a wet blanket. He has come to the party. He has not said anything, he has just come in and laid down on it. All the balloons have gone soft. There is a lump that is the band, and it is still going, very quietly, and a lump that is a trifle.
+- **It Has Gone Down to a Teaspoon**: He has got an axe to grind. He has been at it since the meeting. The sparks go right over the houses. It was a great big axe, and he has told everybody why, he has told the wheel, and it is about that big now, and he says there, and he cannot remember who it was for.
+- **She Only Asked Did He Want Anything Bringing Back**: He said he would go to the ends of the earth for her. And he has. This is it, there is a rail. He has got his suitcase and a sunburnt nose. There is a kiosk, it is shut. He has sent a card that says I am here now, and she has sent one that says that is nice, can you get some milk.
+- **It Has Got a Chimney Now**: Keep it under your hat, she said. So he has. It was only a small thing. But then there was another one, and he has a very good memory. It is a tall hat now. It has got windows. Somebody has asked him the time and he has held on to the brim with both hands and shaken his head.
+- **It Was a Very Small Bag**: Who let the cat out of the bag. Nobody. It is a very big cat. It is out over the roofs and it has knocked the steeple. They are all stood round the bag, looking in, in case there is some left in there. One of them says, well, can we put it back. And they all look at the bag. And they look at the cat.
+- **It Has Not Moved Since the War**: It is a stiff upper lip. It has not moved since the war. It goes right across the bay, you can get forty people under it when it rains. The lower one is all over the place, it is no trouble. A gentleman comes up on a Friday to check the bolts.
+
 **It Is All One Way Now, There Is a Man With a Clipboard, This One Has Got a Corner, He Is Going to Have a Look in a Minute, He Only Sowed a Handful, It Is From Nineteen Sixty One** (2026-12-25), six cells:
 
 - **It Is All One Way Now**: The worm has turned. It took eleven days, it is a very long worm. It was going that way, and they all used to stand on it, and one morning it stopped, and it thought, no. And it has come round. That is the front of it. And there is nobody on the road now at all, they have all gone in.

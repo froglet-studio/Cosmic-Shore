@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Has Only Come to Say He Is Not Stopping, It Has Gone Down to a Teaspoon, She Only Asked Did He Want Anything Bringing Back, It Has Got a Chimney Now, It Was a Very Small Bag, It Has Not Moved Since the War (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Has Only Come to Say He Is Not Stopping, It Has Gone Down to a Teaspoon, She Only Asked Did He Want Anything Bringing Back, It Has Got a Chimney Now, It Was a Very Small Bag, It Has Not Moved Since the War". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Has Only Come to Say He Is Not Stopping**: Over all the lumps, and listen for the one that is the band.
+2. **It Has Gone Down to a Teaspoon**: Under the sparks, round the stone, and agree with him.
+3. **She Only Asked Did He Want Anything Bringing Back**: All the way along, up to the rail, and have a look over.
+4. **It Has Got a Chimney Now**: Round the brim, up past the windows, and he will not tell you.
+5. **It Was a Very Small Bag**: Under all four legs, along the tail, and look in the bag.
+6. **It Has Not Moved Since the War**: In under it out of the wet, and do not make it laugh.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is All One Way Now, There Is a Man With a Clipboard, This One Has Got a Corner, He Is Going to Have a Look in a Minute, He Only Sowed a Handful, It Is From Nineteen Sixty One (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is All One Way Now, There Is a Man With a Clipboard, This One Has Got a Corner, He Is Going to Have a Look in a Minute, He Only Sowed a Handful, It Is From Nineteen Sixty One". Never run in Unity. Toy Box, Cell Selector.
