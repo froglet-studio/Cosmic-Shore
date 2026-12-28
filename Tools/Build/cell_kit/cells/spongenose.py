@@ -17,7 +17,7 @@ SEED = 1416
 NAME = "It Was Her Mother's Idea"
 DESCRIPTION = "She's got a sponge on her nose. She went and chose it. There's a fish down there that hides in the gravel and hasn't got a swim bladder, so you can't hear it, you have to go along the bottom shoving with your face, and the stones are sharp and there are things with spines. So she tears a sponge off and wears it. She can't squeak through it, so she does it by feel. When it gets worn out she goes and finds another. Her mother does it, and her grandmother did, and it goes back to one dolphin about a hundred and eighty years ago who'd had enough. The sons mostly can't be bothered. There are forty or so of them in the bay who do it and they tend to be friends with one another."
 SUBJECT = "A bottlenose dolphin carrying a sponge as a tool (sponging, Shark Bay)."
-PARTS = {"nucleus": "Pod", "membrane": "Whales", "cytoplasm": ("Bathtime", "streams"), "sky": "Stillwater"}
+PARTS = {"nucleus": "Pod", "membrane": "Breach", "cytoplasm": ("Bathtime", "streams"), "sky": "Silentrunning"}
 ORIGIN = {
     "maker": "living dolphins, and something soft for them to pick",
     "today": "a tool that gets handed down",

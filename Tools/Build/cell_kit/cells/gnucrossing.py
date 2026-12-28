@@ -17,7 +17,7 @@ SEED = 1410
 NAME = "They Are All Going Because He Went"
 DESCRIPTION = "There's a million and a half of them on the bank, and none of them wants to. They've been here since yesterday. They come down to the edge and look at the water, and they all remember something at the top and go back up. The grass is on the other side. It was on this side in March, and it'll be on this side again in December, and they've been following it round in a circle for a million years, and there isn't a first one. There's just the one who's standing there when the ones behind lean. He's gone. He's in the air, with his beard, looking like a cow that's been put together by a committee. So now everybody has. The crocodile's been waiting since last year. It's got one meal in the diary and here it comes."
 SUBJECT = "Wildebeest (gnus) crossing a river on migration, with crocodiles."
-PARTS = {"nucleus": "Elephants", "membrane": "Herds", "cytoplasm": ("Bailing", "even"), "sky": "Rushes"}
+PARTS = {"nucleus": "Paddlefaster", "membrane": "Herds", "cytoplasm": ("Bailing", "even"), "sky": "Wideopen"}
 ORIGIN = {
     "maker": "living wildebeest, and a river with somebody in it",
     "today": "a crowd with no first person",

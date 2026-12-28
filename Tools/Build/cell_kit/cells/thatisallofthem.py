@@ -480,7 +480,7 @@ SHOTS = {
     "cars": look(spot_(1.34, 5.7, 130)[0], spot_(0.8, 6.0, 20)[0], 104, UP),
     "far": look(-F * 860 - S * 760 + UP * 560, UP * 400, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Scales", "cytoplasm": ("Burr", "clumps"), "sky": "Spiral"}
+PARTS = {"nucleus": "Peel", "membrane": "Motorworks", "cytoplasm": ("Burr", "clumps"), "sky": "Spiral"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

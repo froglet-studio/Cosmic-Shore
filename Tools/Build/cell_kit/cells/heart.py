@@ -18,7 +18,7 @@ KEY = "heart"
 SEED = 82
 NAME = "Great Heart"
 DESCRIPTION = "The core beats at the bottom of a giant heart. Drop through the cords of one valve, race the strands of muscle round the chamber, and shoot out through the other valve and over the arch."
-PARTS = {"nucleus": "Hearts", "membrane": "Lightning", "cytoplasm": ("Bloodstream", "clumps"), "sky": "Well"}
+PARTS = {"nucleus": "Hearts", "membrane": "Lightning", "cytoplasm": ("Bloodstream", "clumps"), "sky": "Settingthepace"}
 ORIGIN = {
     "maker": "a creature so large that this is all of it that ever came into the cell",
     "today": "a crystal is called a heart, and holds still",

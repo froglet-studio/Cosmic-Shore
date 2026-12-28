@@ -465,7 +465,7 @@ SHOTS = {
     "bridge": look(G(-20, 262, -60), G(180, 40, 10), 104, UP),
     "far": look(-F * 740 - S * 560 + UP * 940, UP * 520, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Drizzle", "cytoplasm": ("Puddle", "streams"), "sky": "Elder"}
+PARTS = {"nucleus": "Peel", "membrane": "Drizzle", "cytoplasm": ("Puddle", "streams"), "sky": "Goingupslowly"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

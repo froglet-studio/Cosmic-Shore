@@ -346,7 +346,7 @@ SHOTS = {
     "gate": look(spot(0.47, 1.75) * (R + 170), spot(0.47, 1.0) * (R + 60), 104, spot(0.47, 1.3)),
     "far": look(-F * 860 + S * 480 - UP * 260, -UP * 60, 104, UP),
 }
-PARTS = {"nucleus": "Antlers", "membrane": "Stags", "cytoplasm": ("Tracks", "streams"), "sky": "Tipis"}
+PARTS = {"nucleus": "Antlers", "membrane": "Stags", "cytoplasm": ("Tracks", "streams"), "sky": "Bounceandagain"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

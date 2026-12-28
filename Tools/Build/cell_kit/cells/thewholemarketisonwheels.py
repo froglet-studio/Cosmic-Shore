@@ -456,7 +456,7 @@ SHOTS = {
     "trains": look(W.unit(UP * 0.35 + F * 0.95 + S * 0.55) * (R + 230), W.unit(-UP * 0.25 + F + S * 0.35) * (R + 20), 104, UP),
     "far": look(-F * 860 + S * 700 + UP * 480, UP * 420, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Girders", "cytoplasm": ("Petal", "clumps"), "sky": "Pleats"}
+PARTS = {"nucleus": "Peel", "membrane": "Bighat", "cytoplasm": ("Petal", "clumps"), "sky": "Pleats"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

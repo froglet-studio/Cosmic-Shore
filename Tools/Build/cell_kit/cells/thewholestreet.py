@@ -414,7 +414,7 @@ SHOTS = {
     "duck": look(frame(5.3 + 0.78)[0] * 660 - Y * 60, frame(5.3)[0] * 750, 106, frame(5.6)[0]),
     "far": look(frame(3.6)[0] * 860 + Y * 720, frame(3.5)[0] * 420, 106, frame(3.5)[0]),
 }
-PARTS = {"nucleus": "Balloons", "membrane": "PaperChains", "cytoplasm": ("Fanfare", "streams"), "sky": "Downtown"}
+PARTS = {"nucleus": "Balloons", "membrane": "Slowtown", "cytoplasm": ("Fanfare", "streams"), "sky": "Settingthepace"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

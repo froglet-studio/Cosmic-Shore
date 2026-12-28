@@ -17,7 +17,7 @@ SEED = 1513
 NAME = "She Gets Off at the Trough"
 DESCRIPTION = "It's raining a bit and there's a puddle from here to the barn. And the pig's setting off across it, he's a big pig, he's got one ear over his eye. And there's a chicken stood on him. She's not sitting. She's standing up, side on, with her feet apart, like you'd stand on a bus. She got on at the gate. It's every morning, she waits by the post, and he comes along, and he slows down. He doesn't stop. She has a look about, on the way, she picks something off him and eats it. When he goes down into the deep bit she puts one wing out. He gets to the trough and she steps down on to the edge, and shakes her skirts, and off she goes to see to whatever it is. He's never looked round. But she was broody for a fortnight in May, and he stood at that post."
 SUBJECT = "A chicken riding on a pig's back."
-PARTS = {"nucleus": "Golfgreen", "membrane": "Barn", "cytoplasm": ("Sty", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Weathervane", "membrane": "Barn", "cytoplasm": ("Sty", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "living pigs and hens, and something wet to cross",
     "today": "two people who get the same bus",

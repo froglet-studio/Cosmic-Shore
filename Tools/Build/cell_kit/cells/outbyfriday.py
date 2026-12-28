@@ -214,7 +214,7 @@ SHOTS = {
     "camp": look(eye(0.05, 790, 520), eye(0.4, 930, 420), 98, Y),
     "up": look(eye(3.9, 470, -330), eye(4.4, 800, 200), 108, Y),
 }
-PARTS = {"nucleus": "Chairs", "membrane": "Mudflat", "cytoplasm": ("Kindling", "streams"), "sky": "Cameltrain"}
+PARTS = {"nucleus": "Chairs", "membrane": "Onlysomuch", "cytoplasm": ("Kindling", "streams"), "sky": "Threeriddles"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

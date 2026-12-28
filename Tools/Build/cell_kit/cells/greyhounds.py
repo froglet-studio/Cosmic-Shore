@@ -17,7 +17,7 @@ SEED = 1353
 NAME = "They Did Catch It Once"
 DESCRIPTION = "There are six of them, and a hare, and the hare is a bit of old sheepskin on a rail. They go round it at forty miles an hour. They've got all four feet off the ground twice in every stride. They have thin coats on with numbers and they've not read them. It always goes just a little bit faster than the fastest one, there is a person whose job that is. Then one night the motor stopped. They all caught it at once. And they stood there, and looked at it, and one of them looked round at the people, and they didn't know what you were supposed to do next. It was mended by the Thursday. They were so pleased."
 SUBJECT = "Racing greyhounds chasing a mechanical hare round a dog track."
-PARTS = {"nucleus": "Hareandtortoise", "membrane": "Hares", "cytoplasm": ("Wager", "streams"), "sky": "Bigtop"}
+PARTS = {"nucleus": "Hareandtortoise", "membrane": "Hares", "cytoplasm": ("Wager", "streams"), "sky": "Pulledrightback"}
 ORIGIN = {
     "maker": "living greyhounds, and something for them to run after",
     "today": "a creature that only knows about the chase and not the end of it",

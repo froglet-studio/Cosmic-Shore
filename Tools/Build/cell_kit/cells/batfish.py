@@ -17,7 +17,7 @@ SEED = 1363
 NAME = "It Got Dressed for Something"
 DESCRIPTION = "It lives at the bottom of the sea round the Galapagos, in the sand, in the gloom, and it has bright red lipstick on. Nobody knows who for. It has given up swimming and it walks, on its fins, on its elbows, very slowly, like somebody crossing a room in new shoes. It's got a horn on its forehead with a little light on it that it lets down in front, to make small things curious. It has a beard. It looks at you as if you'd said something, and you're about to say sorry, and then it goes on past. There was obviously a party. It was a long time ago or it's a long way off. It's going anyway."
 SUBJECT = "A red-lipped batfish, Ogcocephalus darwini, from the Galapagos, walking on its fins."
-PARTS = {"nucleus": "Submarine", "membrane": "Starfish", "cytoplasm": ("Seabed", "even"), "sky": "Aquarium"}
+PARTS = {"nucleus": "Submarine", "membrane": "Starfish", "cytoplasm": ("Seabed", "even"), "sky": "Perfectlysafe"}
 ORIGIN = {
     "maker": "living batfish, walking about on the bottom",
     "today": "a creature that has stopped swimming and gone for a walk",

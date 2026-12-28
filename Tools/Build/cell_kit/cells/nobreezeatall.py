@@ -260,7 +260,7 @@ SHOTS = {
     "ship": eye([-160, -420, -1260], [20, -660, -440], 88),
     "snakes": eye([-860, 80, 860], [-200, -480, 240], 100),
 }
-PARTS = {"nucleus": "Ostrich", "membrane": "Rigging", "cytoplasm": ("Fishhook", "even"), "sky": "Heavysea"}
+PARTS = {"nucleus": "Cupid", "membrane": "Rigging", "cytoplasm": ("Fishhook", "even"), "sky": "Heavysea"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

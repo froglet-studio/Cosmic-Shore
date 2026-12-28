@@ -488,7 +488,7 @@ SHOTS = {
     "cabbage": look(G(420, 60, 60), G(60, 290, 0), 104, UP),
     "far": look(S * 760 + F * 560 + UP * 960, UP * 600, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Barometer"}
+PARTS = {"nucleus": "Peel", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Pigsmight"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

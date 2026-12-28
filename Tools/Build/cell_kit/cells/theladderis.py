@@ -180,7 +180,7 @@ SHOTS = {
     "side": look(np.array([1040.0, 160.0, 260.0]), np.array([380.0, 440.0, 0.0]), 104, Y),
     "top": look(np.array([150.0, 900.0, -420.0]), np.array([0.0, 420.0, 260.0]), 106, Y),
 }
-PARTS = {"nucleus": "Toolbox", "membrane": "Rungs", "cytoplasm": ("Fixings", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Toolbox", "membrane": "Cloudrepairs", "cytoplasm": ("Fixings", "even"), "sky": "Hush"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -479,7 +479,7 @@ SHOTS = {
     "belfry": look(G(-290, 545, 140), G(40, 230, 0), 104, UP),
     "far": look(F * 940 + UP * 1000 - S * 300, UP * 600, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bunting", "cytoplasm": ("Parade", "streams"), "sky": "Jugglers"}
+PARTS = {"nucleus": "Peel", "membrane": "Cupfinal", "cytoplasm": ("Parade", "streams"), "sky": "Jugglers"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

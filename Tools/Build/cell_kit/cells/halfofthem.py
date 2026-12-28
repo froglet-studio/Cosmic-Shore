@@ -154,7 +154,7 @@ SHOTS = {
     "stairs": eye([420, 900, -560], [640, 300, 60], 104),
     "tally": eye([-560, 620, 560], [330, -120, 960], 104),
 }
-PARTS = {"nucleus": "Atom", "membrane": "Carillon", "cytoplasm": ("Horology", "streams"), "sky": "Clockface"}
+PARTS = {"nucleus": "Atom", "membrane": "Ranuptheclock", "cytoplasm": ("Horology", "streams"), "sky": "Clockface"}
 FLORA = [
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -433,7 +433,7 @@ SHOTS = {
     "other": look((UP * math.cos(math.tau / 3) + F * math.sin(math.tau / 3)) * (R + 200) + S * 360, (UP * math.cos(math.tau / 3) + F * math.sin(math.tau / 3)) * (R + 170), 104, UP * math.cos(math.tau / 3) + F * math.sin(math.tau / 3)),
     "far": look(-F * 860 - S * 760 + UP * 420, UP * 260, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Stitches", "cytoplasm": ("Leaf", "layers"), "sky": "Lattice"}
+PARTS = {"nucleus": "Peel", "membrane": "Stitches", "cytoplasm": ("Nohurry", "layers"), "sky": "Holdstill"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

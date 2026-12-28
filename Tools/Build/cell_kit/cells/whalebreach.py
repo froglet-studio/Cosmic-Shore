@@ -17,7 +17,7 @@ SEED = 1468
 NAME = "Nobody Knows Why It Does That"
 DESCRIPTION = "There's the sea, and it's flat, and you're in a small boat looking the wrong way. Then there's a whale in the sky. It's got both arms out. It hangs there, you've got time to think about it, there's water running off it and it's got barnacles on its chin, and it goes over on its back like somebody getting on to a bed. You hear it a second later. It's thirty tons. It takes most of its breakfast to do that once, and it's just done it eleven times. It might be getting something off. It might be shouting. It might be that there's another one, four miles away, and the letters are very large. The small ones do it as well, badly, next to their mothers. Nobody's ever done it who looked as if they were at work."
 SUBJECT = "A humpback whale breaching out of the sea."
-PARTS = {"nucleus": "Whalewatch", "membrane": "Whales", "cytoplasm": ("Overboard", "even"), "sky": "Heavysea"}
+PARTS = {"nucleus": "Whalewatch", "membrane": "Whales", "cytoplasm": ("Overboard", "even"), "sky": "Backintheday"}
 ORIGIN = {
     "maker": "living whales, and enough sea to land in",
     "today": "something enormous having a nice time",

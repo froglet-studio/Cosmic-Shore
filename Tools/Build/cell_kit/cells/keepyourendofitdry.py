@@ -284,7 +284,7 @@ SHOTS = {
     "kite": eye([360, 520, -1020], [-160, 640, 160], 92),
     "back": eye([620, 220, 920], [0, 0, 0], 104),
 }
-PARTS = {"nucleus": "Storm", "membrane": "Kites", "cytoplasm": ("Lockandkey", "even"), "sky": "Kiteflyers"}
+PARTS = {"nucleus": "Lightbulb", "membrane": "Kites", "cytoplasm": ("Lockandkey", "even"), "sky": "Kiteflyers"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

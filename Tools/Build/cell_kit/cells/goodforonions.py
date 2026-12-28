@@ -343,7 +343,7 @@ SHOTS = {
     "country": look(spot(0.8, 1.35) * (R + 160), spot(1.4, 1.5) * (R + 40), 104, spot(1.0, 1.4)),
     "far": look(-F * 900 + S * 480 + UP * 360, UP * 180, 104, UP),
 }
-PARTS = {"nucleus": "Caps", "membrane": "Scales", "cytoplasm": ("Meadow", "layers"), "sky": "Longgrass"}
+PARTS = {"nucleus": "Caps", "membrane": "Allotments", "cytoplasm": ("Meadow", "layers"), "sky": "Longgrass"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

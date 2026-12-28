@@ -186,7 +186,7 @@ SHOTS = {
     "spring": at(3, 260, -330, 900, -40, 0, 860),
     "table": at(5, 330, 230, 640, 60, 60, 480, 92),
 }
-PARTS = {"nucleus": "Tophat", "membrane": "Dominoes", "cytoplasm": ("Endgame", "streams"), "sky": "Window"}
+PARTS = {"nucleus": "Tophat", "membrane": "Thisisyourcard", "cytoplasm": ("Endgame", "streams"), "sky": "Window"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 0.45},
     {"species": "RockJasmine", "element": "Time", "count": 9, "cap": 13, "sites": W.BED, "scale": 1.7},

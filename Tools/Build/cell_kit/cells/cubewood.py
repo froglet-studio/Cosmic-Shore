@@ -196,7 +196,7 @@ SHOTS = {
     "above": {"pos": P(300, 900, 560).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(420, -700, 720).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Scaffold", "membrane": "Zellige", "cytoplasm": ("Salt", "even"), "sky": "Chessmen"}
+PARTS = {"nucleus": "Scaffold", "membrane": "Zellige", "cytoplasm": ("Salt", "even"), "sky": "Bounceandagain"}
 FLORA = [
     {"species": "Lithops", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Clover", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

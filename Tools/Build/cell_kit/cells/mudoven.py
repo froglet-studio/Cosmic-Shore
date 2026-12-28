@@ -17,7 +17,7 @@ SEED = 1443
 NAME = "They Had It Finished by the Weekend"
 DESCRIPTION = "It takes two thousand bits of mud. They each bring one and pat it on, and there's some straw in it and a certain amount of cow. It's got a front door and then a wall straight in front of you, and you have to go round the wall to get to the bedroom, so a cat can get its arm in as far as the elbow and all it finds is hall. It sets like a brick. They use it the once. Next year they'll build another, they like building, and often as not it goes on top of this one. There are swallows who've been waiting for this one since they started. They mate for life, and they sing together, and he keeps time for her by beating his wings. The farmer had wanted to use that post."
 SUBJECT = "A rufous hornero (ovenbird) mud oven nest."
-PARTS = {"nucleus": "Cementmixer", "membrane": "Masonry", "cytoplasm": ("Hatchery", "even"), "sky": "Hamlet"}
+PARTS = {"nucleus": "Cementmixer", "membrane": "Masonry", "cytoplasm": ("Hatchery", "even"), "sky": "Notinthemood"}
 ORIGIN = {
     "maker": "living ovenbirds, and somebody to move in afterwards",
     "today": "a house with a wall in the way on purpose",

@@ -401,7 +401,7 @@ SHOTS = {
     "queue": look(onroad(HW + 1.2)[0] * 1.24, onroad(HW + 0.5)[0] * 1.02, 104, onroad(HW + 0.8)[1]),
     "far": look(at(X0 + 0.6, 0.60, 1150), at(X0 + 0.3, 0.0, 500), 104, at(X0 + 0.5)),
 }
-PARTS = {"nucleus": "Windcups", "membrane": "Signals", "cytoplasm": ("Dart", "streams"), "sky": "Controlroom"}
+PARTS = {"nucleus": "Windcups", "membrane": "Signals", "cytoplasm": ("Dart", "streams"), "sky": "Leavingtown"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

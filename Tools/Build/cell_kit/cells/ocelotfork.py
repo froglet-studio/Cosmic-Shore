@@ -17,7 +17,7 @@ SEED = 1449
 NAME = "Not Before It Gets Dark"
 DESCRIPTION = "It's draped. It's been put over that branch like a wet towel, and it hasn't got a bone in it until about seven o'clock. There was a painter who had one, and he took it to a restaurant on a lead, and a lady complained, and he told her that it was an ordinary cat that he'd painted. It walks seven miles a night and comes back to more or less this. It pulls all the feathers off a bird before it starts, every one, it's very particular, and it'll go in the water after a crab. One ear's awake. It turns round by itself, like something on a roof, and has a listen to you, and tells the rest that it's nobody."
 SUBJECT = "An ocelot asleep in the fork of a tree."
-PARTS = {"nucleus": "Owlery", "membrane": "Ivy", "cytoplasm": ("Glowflies", "even"), "sky": "Overgrown"}
+PARTS = {"nucleus": "Liontamer", "membrane": "Ivy", "cytoplasm": ("Glowflies", "even"), "sky": "Overgrown"}
 ORIGIN = {
     "maker": "living ocelots, and a tree with a comfortable place in it",
     "today": "an animal that's been put down like a coat",

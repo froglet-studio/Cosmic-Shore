@@ -16,7 +16,7 @@ KEY = "lemur"
 SEED = 701
 NAME = "Ten More Minutes"
 DESCRIPTION = "A lemur has sat down in front of the sun with its arms out and its stomach showing, and nothing is going to happen until it is warm. The sun is the core. Fly along the striped tail, which goes right round everything, over the soles of its feet, and up into its face. Do not stand in the light."
-PARTS = {"nucleus": "Grove", "membrane": "Sunflowers", "cytoplasm": ("Swingby", "even"), "sky": "Oasis"}
+PARTS = {"nucleus": "Washer", "membrane": "Cactushotel", "cytoplasm": ("Swingby", "even"), "sky": "Warmerbynow"}
 ORIGIN = {
     "maker": "a living lemur and a cold night",
     "today": "no creature is any different in the morning",

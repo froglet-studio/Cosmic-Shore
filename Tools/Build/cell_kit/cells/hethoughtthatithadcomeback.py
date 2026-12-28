@@ -220,7 +220,7 @@ SHOTS = {
     "weaver": eye([1100, -160, -1100], [560, -340, 0], 74),
     "above": eye([-620, 560, -1200], [0, 60, 0], 84),
 }
-PARTS = {"nucleus": "Crowns", "membrane": "Spillikins", "cytoplasm": ("Coin", "even"), "sky": "Snowfirs"}
+PARTS = {"nucleus": "Spinningwheel", "membrane": "Spillikins", "cytoplasm": ("Coin", "even"), "sky": "Snowfirs"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
