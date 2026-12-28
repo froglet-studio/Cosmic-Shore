@@ -46742,3 +46742,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **Four Thousand People Came to Look at Them Get Married**: does the bottle read?
 31. **It Was Only a Joke and They Had All Got Good at It**: does the haggis read, in the air?
 32. **They Are Not Allowed to Fly and Nobody Has Told Them**: do the hens read?
+
+## 🔴 Thirty-two more small worlds: a roundabout worth a day out to shoes tied to the knee (2026-12-28, `claude/small-worlds-77`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Said It Was Quite Good and Everybody Had to Calm Down**: does the traffic cone read?
+2. **He Is in the Shed and He Is Very Cold and He Is Fine**: do the coffins read as racing?
+3. **It Went Sixty Yards and Then It Went Down Her Neck**: does the egg read, in the two hands?
+4. **He Had Been Looking for That Stone for Eleven Years**: does the path of the stone read?
+5. **It Used to Be a Real One but It Fell to Bits**: does the fish going round read?
+6. **His Daddy Won It Ten Times and Then He Did and Then He Did**: does the mouth read?
+7. **If You Cry When You Do It You Get Extra**: does the telephone read?
+8. **He Said It on the Television So It Had to Be True**: do they read as flying?
+9. **And the King Was Called After a Kind of Letter**: do the two islands read?
+10. **And Then They Opened All the Baskets and Went Home**: does the basket read, with the snake out of it?
+11. **They Had Fifteen Minutes and Then the Bell Went**: does DAY 150 read?
+12. **They Were Not Allowed to Do It on a Sunday So It Was Six**: does the belt buckle read?
+13. **He Sent a Bill and It Was for Six Hundred Thousand**: do the two shelves of cakes read?
+14. **People Still Put a Potato on Him Where He Is Buried**: does the crown read?
+15. **It Said on the Side Cut Round the Top With a Chisel**: does the tin read, with its jagged hole?
+16. **They Were Going to Call It the Place of Friendship**: does the star read?
+17. **They Guarded a Hill and They Had Wine and a Pipe**: do the eighty-one read?
+18. **He Had to Ride for Fourteen Hours and He Had a Flag**: does the flag read?
+19. **It Is Behind Two Bits of Glass So That They Can Work**: do the two bells read?
+20. **They Moved House and It Stopped Because It Was Cross**: does the clock read, half warm and half cold?
+21. **He Dreamed About a Mountain and It Said Dig Here**: does the bath read?
+22. **The Newspaper Wrote About Them More Than the President**: do the two dogs read?
+23. **He Has Been Doing It Since He Was Four and He Is Ninety**: do the marbles read?
+24. **It Could Do Sit and It Could Do Stay and It Was a Stone**: does the box read, with its holes?
+25. **And the Sheepdog Had Not Got One at All So He Was Rich**: does the ring of tails read?
+26. **They Had to Do the Same Rose Four Thousand Times**: do the roses read?
+27. **The King Said Good Because He Wanted the Money More**: does the row of shields read?
+28. **They Still Say It for Money and They Have Forgotten Why**: does the squirrel round the core read?
+29. **It Had the Queen on It and She Was as Big as a Pizza**: does the coin read?
+30. **Dear Aunty, the Weather Is Nice and That Is All**: does the writing read?
+31. **He Opened It on the Bridge and He Took the Vicar Across**: does the umbrella read?
+32. **They Did Not Need Them That Long and That Was the Point**: does the long toe read?

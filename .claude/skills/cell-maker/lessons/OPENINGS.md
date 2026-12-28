@@ -216,3 +216,7 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A thing as big as a house with a window cut in it for the core reads best of all** (a tin with a jagged hole, a bath, a kettle). Cut the window clearly larger than the core.
 - **A flat frame in the subject's own outline** (a coin, a star, a coffin's lid) standing round the core reads at once, from both sides, and costs few prisms.
 - **Forty small figures of four plates each on a spiral road** beat six well-made people: the eye follows the road, then finds the joke at its end.
+- **Keep the head in the clear** (found by the cell parts thread as well, with a rhinoceros that was a barrel on legs): an animal reads by its head and the one feature that names it, so nobody stands in front of those. Crowd the tail end instead.
+- **Writing a person is meant to read is built from squares about 60 wide, at least three across a letter, on plain dark** (`theydancedforfivemonthsandoneofthemwasasleep`, DAY 150). Three to six signs, above the core; more than that is a pattern, not a word.
+- **A creature with a big round body needs its head outside that round** when seen from the front: a snail whose shell reached radius 860 had no head at all until the shell shrank to 720 and the head moved out to 900.
+- **A road, slide or snake that winds round the core** may cross the front only high up or low down; between y -400 and 400 leave the front piece out, and the eye joins the two ends by itself.
