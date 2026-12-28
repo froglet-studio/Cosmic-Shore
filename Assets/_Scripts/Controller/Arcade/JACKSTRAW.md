@@ -242,6 +242,7 @@ Legendary, 300 s matches (or to the target), one match a rung, strikes a seat a 
 | aiMissRadius 30 | 1 | 0.35 | 0.15 | 0.40 | 0.35 | 0.31 | 0.387 | 0.21 | 1 of 4 | dropped: below shipped on this seed |
 | aiLeadSeconds 0 | 1 | 1.12 | 0.30 | 0.55 | 0.60 | 0.64 | 0.791 | 0.31 | 1 of 4 | dropped: below shipped on this seed |
 | aiLeadSeconds 0.2 | 1 | 0.26 | 0.55 | 0.55 | 0.40 | 0.44 | 0.567 | 0.25 | 1 of 4 | dropped: below shipped on this seed |
+| aiLeadSeconds 0.8 | 1 | 0.73 | 0.25 | 0.70 | 0.55 | 0.56 | 0.683 | 0.33 | 1 of 4 | dropped: below shipped on this seed |
 <!-- jackstraw-campaign:end -->
 
 **To continue** (with the three `DOTNET_` variables above on a 16 GB machine, one worker; or more workers on a bigger one):
