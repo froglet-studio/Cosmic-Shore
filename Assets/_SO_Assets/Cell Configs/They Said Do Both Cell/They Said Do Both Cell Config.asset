@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Said Do Both Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Said Do Both
+  Description: Grin and bear it, they said. So he has got the grin on, and they have brought the bear. It is a very big bear. It is sat on him. It has got a grin as well, it saw his and thought that is nice. They are having their photograph done. He says out of the side of it, how long.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0020cea02a6ce0cf3d2b9e268c8cbbe8, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f29909f5bbef615b172cece4220b63b9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ea1760a2780408295404daf3bba22f04, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 46426200
+    RestlessExitVolume: 46423000
+    FrenzyEnterVolume: 46472600
+    FrenzyExitVolume: 46463000

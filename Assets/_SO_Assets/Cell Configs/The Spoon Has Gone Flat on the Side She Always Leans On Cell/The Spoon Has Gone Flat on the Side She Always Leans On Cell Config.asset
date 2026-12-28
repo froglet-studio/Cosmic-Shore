@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Spoon Has Gone Flat on the Side She Always Leans On Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Spoon Has Gone Flat on the Side She Always Leans On
+  Description: You went the way the sun went. That was the rule in that house and nobody knew who had made it. And you did not stop, or it stuck. And there was a spoon for it. It had been round when it was new. And it was worn down along the one side like a heel, it was worn to the shape of somebody leaning. And her mother had done it. And her mother had done it, looking out of the window. And there had been a good many things seen out of that window. There had been a horse gone by with nobody on it. And you went on stirring. And now it was her, and she had never thought about it, she had her mind on the gas bill. And there was a small one, who only came up to the drawer. And she said, can I? And she got a chair. And she took hold of it, and it was too big for her. She was left handed. And she went round the other way. And it did not fit, it knocked, it went knock on the bottom. And there was a silence. You could hear all of them, going right back. And the woman looked at the window, and she looked at the spoon. And she said, well. And she said, I suppose it has got another side. Fly in along the handle, down into the stirring, round the core and round the core, and out on the spoon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c8c7849cdf3293b4ffd115fceef44b2e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5d41507dba7113ebc8063836a44ae722, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2300
+    RestlessExit: 2100
+    FrenzyEnter: 6200
+    FrenzyExit: 5600
+    RestlessEnterVolume: 33592200
+    RestlessExitVolume: 33589000
+    FrenzyEnterVolume: 33638600
+    FrenzyExitVolume: 33629000

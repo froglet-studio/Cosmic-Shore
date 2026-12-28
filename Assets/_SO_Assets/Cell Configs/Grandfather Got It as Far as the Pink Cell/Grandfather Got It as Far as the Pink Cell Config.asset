@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Grandfather Got It as Far as the Pink Cell Config
+  m_EditorClassIdentifier:
+  CellName: Grandfather Got It as Far as the Pink
+  Description: The core is the gobstopper. It has been in the family since 1840. It was won at a fair, and it was as big as a haystack then, and Great Aunt Maud got the whole of the red off by herself. It is ten minutes each, on a Sunday, in your best clothes, oldest first. You put the towel round your neck, and you go up the steps, and somebody holds the watch. All of the colours are up on the wall, with who was there and what the weather was like. Grandfather got it as far as the pink. He was very proud. Then there was a grey, and the grey went on for thirty one years, and they do not talk about that. Uncle Len said once that they could just hit it with a hammer, and he has his Sundays somewhere else now. And last week the smallest one had her very first go. She did her ten minutes, and she got down, and she wiped her chin. She says that it is going to be yellow. They have sent for all of the cousins.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69ea21160d2a5965a324dfdd9a85592e, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 40ee07c76831ca7741995ec5fe440467, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8ace73d5eef9d82ff7e38f460e804b44, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 23900
+    FrenzyExit: 23300
+    RestlessEnterVolume: 380625200
+    RestlessExitVolume: 380622000
+    FrenzyEnterVolume: 380679600
+    FrenzyExitVolume: 380670000

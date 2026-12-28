@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Tell It the One About the Vicar Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Tell It the One About the Vicar
+  Description: They have put a cork in the volcano. It is a very good cork. Everybody goes about in their socks and nobody is to make it laugh. It has gone quite round in the cheeks. There is a boy on the third terrace who has just thought of something.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ec8a5830df89542309b5b9cba0b1d80c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 68b4a198ecc08c47c6c84b0888e90b36, type: 3}
+  Sky: {fileID: 2100000, guid: d3c3414ca6a56559e2adc831a60a356a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c1d357c7bf7546103535e8fd13e568a3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7a76c2504e05d2fb45b494b216505368, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 66323200
+    RestlessExitVolume: 66320000
+    FrenzyEnterVolume: 66369600
+    FrenzyExitVolume: 66360000

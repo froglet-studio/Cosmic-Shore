@@ -17,7 +17,7 @@ SEED = 1313
 NAME = "She Is in Charge of the Trains"
 DESCRIPTION = "The railway was losing money, so they let all the staff go, and then there was nobody at the last station on the line but the cat. So they made her stationmaster. They had a hat made. It took six months, it is quite a small hat. She sat in the ticket office on weekdays and slept, and people came from the other side of the world to be ignored by her, and paid for a ticket to get there, and the railway is still running. When she died three thousand people came. She is the stationmaster for ever now. There is a deputy."
 SUBJECT = "Tama, the calico cat who was stationmaster of Kishi railway station in Japan, in a stationmaster's hat."
-PARTS = {"nucleus": "Armchair", "membrane": "Nightmail", "cytoplasm": ("Fare", "even"), "sky": "Longviaduct"}
+PARTS = {"nucleus": "Itfits", "membrane": "Nightmail", "cytoplasm": ("Fare", "even"), "sky": "Longviaduct"}
 ORIGIN = {
     "maker": "a living cat that has been given a hat",
     "today": "a creature that a place can't close without",

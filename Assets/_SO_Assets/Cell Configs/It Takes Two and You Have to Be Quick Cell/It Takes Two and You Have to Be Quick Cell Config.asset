@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Takes Two and You Have to Be Quick Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Takes Two and You Have to Be Quick
+  Description: The core is a word. It is in the big bubble. It takes two people to make this, one of them has got the pan and the other one has the powder, and it goes in, and you have got about as long as it takes to say so. There are two brothers who do it, for the stall, they are called Arthur and Wilf. And they do not speak. It was over a ladder. It has been nine years. They do it with nods. They are very good at it. And there is a beetle called Mrs. Dunning who has got a small hammer and she goes round and has a listen at the bubbles, because things get in. There is a bit of the wireless in that one. That is the back door. And on Friday the pan was too full. It went in, and up it came like a cloud, and it came right over the side, and it was going to go on Wilf's hand. And Arthur said, mind. It just came out. And it went in with the bubbles, and it set. They did not know where to look. Neither of them said anything about it, they did the washing up. Well, she had it in there all night. She could have broken it any time. She waited until they were both there with the bags, and she gave it a tap. And there it was, as clear as anything. And Wilf had a look at the ceiling. He said, mind yourself.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b2e464696472f36453bbb2b0cc8bd6f8, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5c9747251d5aee286c4c5d527c3cf845, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9d7f171a278d0a5b3f8038973d23ec7a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 86577200
+    RestlessExitVolume: 86574000
+    FrenzyEnterVolume: 86630600
+    FrenzyExitVolume: 86621000

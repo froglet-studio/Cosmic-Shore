@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Never Been on One Until the Day Before She Went Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Never Been on One Until the Day Before She Went
+  Description: Two men had a bet, and it was about whether a lady could do it. And she had got three children. And she said that she would go. And she had never been on a bicycle. So somebody showed her how, and it took two days. And a man who sold water gave her some money, and she had his name on the back, and she used his name for hers as well. And she took a change of underwear and a gun. And she had a long skirt on, and it was no good at all, and the bicycle weighed as much as she did. So by Chicago she had got some bloomers, and she had got a better one. And she went round the world. And a lot of it was on a ship, but nobody had said that you could not go on a ship. And she sold bits of herself, for the adverts. She had one on her arm and one on her back and there were some all down her legs. And she told everybody all about it. She said that she had been shot, and she said that she had hunted tigers, and she said that she was an orphan. And it was different every time. And she ran into some pigs, and she broke her wrist. And she got home, and she was two weeks early. And nobody ever did find out who the two men were.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 93864a45af71e6b691f9cfd0c6e14cce, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ac8733050860258c60a9dd1c1e7cfc80, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7a7905552eccb9596db0e6f0e8fb8c8c, type: 3}
+  Sky: {fileID: 2100000, guid: 9aa20ef0896140fdb319ed7c8cec5179, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 43413bdded98cb383ed81b2a7582522b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4fb701f225a6712bac47a50e5c29a65c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 28701200
+    RestlessExitVolume: 28698000
+    FrenzyEnterVolume: 28747600
+    FrenzyExitVolume: 28738000

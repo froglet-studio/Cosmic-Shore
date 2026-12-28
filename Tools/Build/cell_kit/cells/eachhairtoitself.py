@@ -185,7 +185,7 @@ SHOTS = {
     "machine": eye([1000, 160, -900], [700, -80, -260], 92),
     "hair": eye([-420, 860, 480], [60, 260, 0], 104),
 }
-PARTS = {"nucleus": "Storm", "membrane": "Lightning", "cytoplasm": ("Spark", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Halfway", "membrane": "Alittleoffthetop", "cytoplasm": ("Spark", "even"), "sky": "Dawn"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

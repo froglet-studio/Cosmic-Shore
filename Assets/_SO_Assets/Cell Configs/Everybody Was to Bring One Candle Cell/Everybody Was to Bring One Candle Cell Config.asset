@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Was to Bring One Candle Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Was to Bring One Candle
+  Description: The core is the big one. It was a man digging a well who found it, he put his spade through the roof. They are crystals. They are as long as a street, and they go all ways, and you can walk about on them. But nobody had ever seen it. You go in with a lamp and you see a bit of it, and then you see another bit. It is like looking at a horse through a key hole. So Mrs. Okonedo at the post office said, how about if we all go. She put it in the window. It said, everybody, one candle. And it was the longest night, and they all came, there were a hundred and twelve, and they stood in a ring in the pitch dark and you could hear them all breathing. And she said, now. Well. It went up like a town. There was not one candle, there were ten thousand, it was in every one of them, right up into the roof and down under your feet. Nobody could speak. And there was a small boy at the front, he was called Tobias, and he was looking up with his mouth open, and he sneezed. And it went out. And you could see it. It went out in nine thousand places. There was a hole in the whole of it, all the way up, just the shape of one. He did not know where to put himself. And the old man next to him, who he did not know, never said a word. He just tipped his over a bit, and held it there until it caught.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8cd1364616a40dd65012bd357cee4bf7, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fe2a2f3a5730a8bcd50dd53c1daa6e2c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 899bc167e278b9dd75780ad3e22cda15, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 25900
+    FrenzyExit: 25300
+    RestlessEnterVolume: 176889200
+    RestlessExitVolume: 176886000
+    FrenzyEnterVolume: 176949600
+    FrenzyExitVolume: 176940000

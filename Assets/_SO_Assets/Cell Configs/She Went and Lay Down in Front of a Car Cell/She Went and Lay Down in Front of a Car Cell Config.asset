@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Went and Lay Down in Front of a Car Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Went and Lay Down in Front of a Car
+  Description: There's a lady on her own in a caravan in Pennsylvania and she's come over bad, she's gone down on the floor. And the dog's barked. But there's a pig as well. She's a big girl, she's called Lulu, she was only meant to be staying a week. And she's looked at the lady. And she's gone out through the dog's door, and it's not for pigs, she's cut herself on it. And she's gone down the path and she's undone the gate. She's never undone the gate. And she's got to the road, and she's looked, and there's a car coming, and she's lain down in front of it. And it's gone round. So she's got up, and gone back and had a look at the lady, and come out and done it again. She did that for three quarters of an hour. And then there's a young man stopped. And she's got up, and she's walked, and she's looked round to see if he's coming. They gave her a jam doughnut.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7cdd6c3033ed0751ec6c2bd46d131ec3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: c1a5f01f15cae69ccdf453bea9191a34, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9a6db0e98a08ad61b9d69cefe8cb9290, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b65a885334415c3bafc4daba3868317b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 37122200
+    RestlessExitVolume: 37119000
+    FrenzyEnterVolume: 37170600
+    FrenzyExitVolume: 37161000

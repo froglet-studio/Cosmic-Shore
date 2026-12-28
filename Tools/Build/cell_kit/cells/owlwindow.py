@@ -17,7 +17,7 @@ SEED = 1607
 NAME = "They Think It Was the Butler"
 DESCRIPTION = "There was a flower pot. That's all it takes. She'd got a balcony on the third floor and she'd got a pot with nothing in it, and an owl's come and sat down in it and that's that, there's three of them now. They're the size of a turkey. They've got eyes like a pair of car lamps. And they've found the window. They come up at about eight o'clock when it gets dark, and they shuffle along, and they look in, and it's the telly. She turned it round for them. She didn't like to think of them only seeing the back. So she's on the settee with her tea on her knee, and there's three great big faces at the glass, and they don't blink, they've got their heads on one side. When there's a car chase they all go left. They don't care for the news. And one of them's put its foot on the glass at the exciting bit. It's done it before, there's a mark."
 SUBJECT = "Eagle owl chicks on a windowsill in Geel, Belgium, watching television through the window."
-PARTS = {"nucleus": "Zoetrope", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Betterorworse", "membrane": "Youmissedthecorner", "cytoplasm": ("Firstouting", "even"), "sky": "Twittwoisfour"}
 ORIGIN = {
     "maker": "living eagle owls, and a flower pot with nothing in it",
     "today": "a lady who turned the telly round",

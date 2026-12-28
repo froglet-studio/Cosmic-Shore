@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were All Going to the Same Place for a Shilling Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were All Going to the Same Place for a Shilling
+  Description: He was walking along a road, and it was a long one, and he was going to a meeting about not drinking. And he thought, there is a railway now. And what if everybody went, at once, and they all paid the same. So he went and asked the railway. And they said, how many. And he said, I do not know. And it was five hundred. And it was the fifth of July. And they did not have any roofs on the carriages, and there was one carriage with seats, and the rest of it was standing up. And there was a band. And there were people on all the bridges, and they were waving, and some of them had climbed up on the roofs. And the smuts came down, and everybody had got their best things on. And a lady had a hole in her hat, and she did not mind. And it was eleven miles, and it was a shilling, and it was there and back. And when they got there it was somebody's park, and he had had a lot of ham cut up. And there was a bun. And there was tea, and there was a game where you had to run about and catch somebody, and the vicar was quite good at it. And there were speeches, and it was about beer, and nobody listened to that bit. And they came home in the dark, singing. And he stood on the platform and he counted them. And it was the right number. And he thought about that. And he thought, I wonder if they would like to go to Scotland. And after that it was the Pyramids. And he counted them there as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66a340bb0d838f5e7532ebfdc906e2e2, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3d9c6f3cc9855a8182e86cfcfa8f2b7e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c5f1a1290957217995e89414f6eef38, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 20859200
+    RestlessExitVolume: 20856000
+    FrenzyEnterVolume: 20905600
+    FrenzyExitVolume: 20896000

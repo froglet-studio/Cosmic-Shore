@@ -17,7 +17,7 @@ SEED = 1621
 NAME = "It Was Not Even Entered"
 DESCRIPTION = "There's a hundred and sixty of them, they've been going for four hours, they've got their heads down, they're all looking at the wheel in front. And there's one at the back hears feet. You don't hear feet, not in a bicycle race. And he looks round and there's a face up there, it's got eyelashes. It's doing forty-five miles an hour and it's not even breathing. So he goes a bit faster. They all go a bit faster. They're shouting up the line. There's a man in the car with a telephone who's saying, no, an ostrich. And it goes along beside them for about a mile, it's having a lovely time, it's looking at everybody's hats. It could've won it. It would've won it by ten minutes. But there was a gap in the fence and it saw something, and it went off. And they got to the end, and it was the fastest that anybody had ever done that bit. They put it down to the training."
 SUBJECT = "A living ostrich running alongside cyclists in a road race in South Africa."
-PARTS = {"nucleus": "Windcups", "membrane": "Geese", "cytoplasm": ("Feather", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Headdown", "membrane": "Zoogarden", "cytoplasm": ("Flatout", "streams"), "sky": "Theycantseeme"}
 ORIGIN = {
     "maker": "a living ostrich, and a hundred and sixty bicycles",
     "today": "somebody at the back",

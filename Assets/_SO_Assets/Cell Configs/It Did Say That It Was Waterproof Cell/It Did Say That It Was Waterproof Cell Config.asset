@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Did Say That It Was Waterproof Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Did Say That It Was Waterproof
+  Description: The core is the hamper. They had got a lovely spot, right at the edge, and it did say on the rug that it was waterproof. And the tide came in. He said that it would stop in a minute. She passed him an egg. And it came in a bit more, and it went under, and nobody got wet, it was a very good rug. So nobody said anything. And then the cliff went past. That was at about ten past four. Grandma has put her cardigan up on a stick, and it is going along quite nicely. The dog is swimming behind with the ball. They have had a look in the hamper, and there is enough for a week, if they go easy on the pickle. There is a ship over there, and all of the people on it have come over to one side to wave. So they have waved back. He says that he will just finish his tea and then he will think of something.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1be655522b35b4e425c99ecbb4bf0d72, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e14a0931a4ded76b4926811d92e7d636, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d3b8cc2e3c9f3b1f9c37fd61dc69f7cd, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 468c4347f63584b3ad46717b394c44ba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eb11eb8410a4ac10fc94e178b14fd4b6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 327931200
+    RestlessExitVolume: 327928000
+    FrenzyEnterVolume: 327982600
+    FrenzyExitVolume: 327973000

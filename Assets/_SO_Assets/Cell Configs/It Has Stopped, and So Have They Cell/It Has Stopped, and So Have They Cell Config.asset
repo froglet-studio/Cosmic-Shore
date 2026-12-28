@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Stopped, and So Have They Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Stopped, and So Have They
+  Description: The core is the sign at the bottom. It was going up very nicely. There were a hundred and twenty of them on it, one to a step, all standing on the right. And then it gave a sort of a sigh, and it stopped. That was on the Tuesday. And they were very good about it. Nobody pushed. Somebody said, well, this is nice, and somebody else said, it will be the wrong sort of ice. They have rung the bell. They have sent for a man. There is one near the top who can see the door from where he is, it is six steps, he can feel the draught. He has told the others what it is like. And they have had to make a life of it. There is a school, on the third bend. There have been two weddings, and one of them had to be shouted. Montague came on the Friday. He is the man. He looked at it for a good long time, he sucked his teeth, he has not got any teeth, and he said that he would have to come up and have a look at the top. So he got on. He is just behind the lady with the bags. He has got his flask. And there is a very small one who was let go of for a second, and he has gone up all of it, one step at a time, right to the top, and he has come back down again and told them. They said, not now, dear.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c7ce786a24404022262f7d2b15cac1e, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c89a35dc4c69fd4471929babc1357934, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0da68e8d5408ab11f452913296ff2122, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11900
+    RestlessExit: 11700
+    FrenzyEnter: 25500
+    FrenzyExit: 24900
+    RestlessEnterVolume: 185054200
+    RestlessExitVolume: 185051000
+    FrenzyEnterVolume: 185105600
+    FrenzyExitVolume: 185096000

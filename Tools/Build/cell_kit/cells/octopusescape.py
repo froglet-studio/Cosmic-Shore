@@ -17,7 +17,7 @@ SEED = 1618
 NAME = "He Did Not Say Goodbye to Anybody"
 DESCRIPTION = "He'd come in off a reef in a crayfish pot. He was about as big as a rugby ball, he'd got some bits missing, he'd been fighting fish. And he was ever so good, he was a favourite. He could do a jar. And there was a lad came in to clean and he didn't quite put the lid back. It was about so much. And in the morning there's a tank with a lot of water in it and nobody else. There's a wet line. It goes down the glass, and it goes over the floor, about eight feet, and there's a drain. It's a pipe as wide as that, it's a hundred and sixty foot long and it goes out in the bay. Well, he's got no bones. If his beak'll go then he'll go. There was another one in there with him, he was called Blotchy, they asked him. He'd stayed. And they put up a sign that said that they weren't cross. And they left the light on, that night, just in case, and the lid off."
 SUBJECT = "A living octopus escaping from an aquarium down a drain pipe to the sea."
-PARTS = {"nucleus": "Auger", "membrane": "Cilia", "cytoplasm": ("Bubbles", "streams"), "sky": "Well"}
+PARTS = {"nucleus": "Octopus", "membrane": "Sewers", "cytoplasm": ("Elementary", "streams"), "sky": "Rightthroughthemiddle"}
 ORIGIN = {
     "maker": "a living octopus, and a lid that wasn't quite on",
     "today": "a lad who came in to clean",

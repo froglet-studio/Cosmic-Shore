@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Did Say to Make Himself at Home Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Did Say to Make Himself at Home
+  Description: The core is the pineapple. He brought it with him. She said, oh, you should not have. She said, come in, come in, and make yourself at home, and she went to see about the kettle. When she came back he had moved the piano. It does look better there. He has had the stairs round to the other side, so you get the sun on them. He has put a pond in. He took out the wall in the back bedroom, and he found another bedroom, and he has let it to a Mr Amis, who plays the trumpet. There is a slide, and there is a small train for the toast. He has been so good with the neighbours, they never used to come. She sleeps on the landing now. It is only that he said that he would stop until Sunday, and he has just asked her what she does, and if she has come far, and when is she thinking of going.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cc7030d5a3c347bc2bf185706d52435a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d380962abed5baf262560dc08f0686b4, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 15ae39a2d386ec17d8dbef469594a8ba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: af0092c18bbdbf6b2ef0e02e99b7b181, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 25100
+    FrenzyExit: 24500
+    RestlessEnterVolume: 328714200
+    RestlessExitVolume: 328711000
+    FrenzyEnterVolume: 328774600
+    FrenzyExitVolume: 328765000

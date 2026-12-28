@@ -17,7 +17,7 @@ SEED = 1372
 NAME = "It Is Having Its Ants Done"
 DESCRIPTION = "It looks as if it's been dropped. It's lying flat on top of an ants' nest with both wings out and its tail squashed sideways and its beak open. The ants are furious. They're running up its sleeves, they're squirting it with acid, and it shuts its eyes and lets them. Now and then it shuffles round so that they can do the other side. It may be for lice, it may be good for the feathers. It might be so that the ants run out of vinegar and are nicer to eat. Nobody's sure. It has the look of somebody having their hair washed by somebody else. After about ten minutes it gets up, and shakes itself, and goes off to shout at a cat."
 SUBJECT = "A Eurasian jay anting, lying on a wood ant nest with its wings spread."
-PARTS = {"nucleus": "Picnic", "membrane": "Antnest", "cytoplasm": ("Foragers", "even"), "sky": "Woodland"}
+PARTS = {"nucleus": "Picnic", "membrane": "Threeturnsandstop", "cytoplasm": ("Foragers", "even"), "sky": "Nutgatherers"}
 ORIGIN = {
     "maker": "living jays, and wood ants with a temper",
     "today": "a bird that goes to be bitten on purpose",

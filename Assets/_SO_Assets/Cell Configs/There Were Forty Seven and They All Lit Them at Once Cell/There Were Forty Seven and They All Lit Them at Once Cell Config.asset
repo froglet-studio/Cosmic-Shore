@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Forty Seven and They All Lit Them at Once Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Forty Seven and They All Lit Them at Once
+  Description: He was a very important man and he had got everything. And he had a garden, and he had a lake, and he sat in it, and he looked at the moon. And he thought, I have never been there. And he had a good chair. So he had them tie two kites on the chair, big ones, with dragons on, and he had them tie rockets on underneath, the biggest there were, and there were forty seven of them. And there were forty seven servants, and every one of them had a candle on a stick. And he put on his best coat. And he sat down, and he did up the strap, and he had a cushion. And he looked at the moon. And he put up his hand, and he put it down. And they all lit them, and they all ran. And there was a bang, and it was such a bang that the ducks went, and all of the lanterns in the garden went out. And there was a great deal of smoke. And it took a long time to go. And there was no chair. And there was no him. And nobody ever found so much as a button. And some people shook their heads about it. And there was a very small boy, and he said, well, he is not here, is he. And he looked up. And they have called one of the holes on the moon after him, and it has a very good view.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 170a7d11b8a120877771c2fa104f60c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fa73a605e076c26ed1f8d75b1dd59e68, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0086603bb3a2cb1b43faa09a10941fa7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 22670200
+    RestlessExitVolume: 22667000
+    FrenzyEnterVolume: 22716600
+    FrenzyExitVolume: 22707000

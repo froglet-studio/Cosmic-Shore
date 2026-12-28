@@ -225,7 +225,7 @@ SHOTS = {
     "arch": eye([360, 760, -1240], [0, 360, 0], 80),
     "ark": eye([-360, -160, 1180], [0, -300, 0], 88),
 }
-PARTS = {"nucleus": "Peaks", "membrane": "Whales", "cytoplasm": ("Bubbles", "even"), "sky": "Moonroad"}
+PARTS = {"nucleus": "Trebuchet", "membrane": "Whales", "cytoplasm": ("Ancientgames", "even"), "sky": "Allfrill"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

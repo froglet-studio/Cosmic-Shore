@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Did Not Say Whose Year It Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Did Not Say Whose Year It Was
+  Description: The core is the first one. It was on the back of a packet. You had to say why you liked it, in ten words, and he did it in eight. And he has won. He has won a year of cheese. He thought that it would be a bit on a Friday. It did not say whose year it was. It is the whole of France's. It started coming at about six. They have put it in the shed. They have put it in the bath. They have got it holding up the roof now, and it is better than what was there before. He has made a wall with it, and a gate post, and a very good set of steps. They have had it on toast. They have asked next door, and next door have moved. And his wife has had a look at the back of the packet, and she says that there was a second prize, and it was biscuits.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 02f70d2381bd96f5c78230de157fb96c, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0dc6328650c11de0ad243f4aeda8bf0a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0650708ea0ee22dfc5fdcb375ccbd9a2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13000
+    RestlessExit: 12800
+    FrenzyEnter: 23900
+    FrenzyExit: 23300
+    RestlessEnterVolume: 435434200
+    RestlessExitVolume: 435431000
+    FrenzyEnterVolume: 435487600
+    FrenzyExitVolume: 435478000

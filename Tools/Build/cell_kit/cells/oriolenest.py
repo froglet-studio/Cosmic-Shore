@@ -17,7 +17,7 @@ SEED = 1539
 NAME = "Somebody Has Unpicked a Hat"
 DESCRIPTION = "It's hanging off the very end of the branch, where a cat'd think better of it. It's a bag. She's made it out of grass and a bit of wool and about a yard of somebody's fishing line, and there's a red bit in it that was a hat. She does it with her beak. She pokes it through and goes round to the other side and pulls it out, and does that ten thousand times, and there's no pattern, she's never seen anybody do one. She was in one. She'd have been a fortnight old and mostly asleep. He's not helped. He's bright yellow and he's been sat at the top the whole time, singing, about how it's his. And when the wind blows it swings right out over the river and back, and they all lean the other way."
 SUBJECT = "An oriole weaving its hanging nest with chicks in it."
-PARTS = {"nucleus": "Nest", "membrane": "Veins", "cytoplasm": ("Leaf", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Birdcage", "membrane": "Swamphouse", "cytoplasm": ("Firstouting", "even"), "sky": "Untildark"}
 ORIGIN = {
     "maker": "living orioles, and somebody's hat",
     "today": "somebody who knits and never learnt",

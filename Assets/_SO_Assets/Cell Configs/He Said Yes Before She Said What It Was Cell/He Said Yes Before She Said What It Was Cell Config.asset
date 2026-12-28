@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said Yes Before She Said What It Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said Yes Before She Said What It Was
+  Description: A tarantula stood over the core on somebody's hand, and it's a very small hand, and it's shaking. There's a lady comes to the school with boxes. And she said, who's going to be brave. And he'd put his hand up. He'd thought it was the rabbit. And everybody's gone back a step. And it's put one foot on, and it's put another one on, and there's eight of them, it takes a while. And he's not breathing. And it's stopped. And it weighs nothing, it's like holding a cake. And the lady's said, don't worry, love. She's said, she's more frightened of you. And it is. It's holding on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ca3ee62b9c38a55b16a9bcfe79c481ef, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1a2bcf8fec2721bbce1bab67885369e1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15600
+    RestlessExit: 15400
+    FrenzyEnter: 27100
+    FrenzyExit: 26500
+    RestlessEnterVolume: 66389200
+    RestlessExitVolume: 66386000
+    FrenzyEnterVolume: 66437600
+    FrenzyExitVolume: 66428000

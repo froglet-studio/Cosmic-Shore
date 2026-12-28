@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Why Do I Always Have to Be the Horse Cell Config
+  m_EditorClassIdentifier:
+  CellName: Why Do I Always Have to Be the Horse
+  Description: It was decided with a coin. And the little one said, best of three. And it was decided again. And so there is a seedling, she is four, she has got two leaves and a label, and there is an oak getting up on her. And he says, am I hurting. And she says, no. She says it without breathing in. And they are off. And the ash has got his little one by the ankles, and she is steering him by the ears. And there is a pine who has forgotten that there is anybody up there, he has gone under a low bit. And somebody has fallen off and they are still going, both of them, separately. And there is a badger with a flag. And here she comes. Look at her go. You can not see her, you can see her feet. It is like a wood going along by itself. And the oak has got his eyes shut and he is holding on to her label. And she says, are you all right up there. And he has never been this high. He was four hundred before he was this high. And there is a ribbon at the end and she is going to go straight under it. Fly in behind them, round the outside, right round the light, and get on, quick, hold tight.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 846b3612961ecac6a4aed1d3767ea2a8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a44f90b5793bf01abc69f085e0acab5c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e3192c5684cd493d4b04fb6c10f66f07, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 5124200
+    RestlessExitVolume: 5121000
+    FrenzyEnterVolume: 5171600
+    FrenzyExitVolume: 5162000

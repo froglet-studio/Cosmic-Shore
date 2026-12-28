@@ -263,7 +263,7 @@ SHOTS = {
     "market": eye([-900, 640, -760], [-500, 640, -150], 84),
     "back": eye([420, 420, 1060], [0, 120, 0], 106),
 }
-PARTS = {"nucleus": "Shoehouse", "membrane": "Paperdolls", "cytoplasm": ("Cherries", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Wheresthelastone", "membrane": "Onetopofanother", "cytoplasm": ("Cherries", "even"), "sky": "Pigsmight"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

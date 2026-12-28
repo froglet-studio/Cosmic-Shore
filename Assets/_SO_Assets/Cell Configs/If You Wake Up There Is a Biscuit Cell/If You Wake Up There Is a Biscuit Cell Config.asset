@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If You Wake Up There Is a Biscuit Cell Config
+  m_EditorClassIdentifier:
+  CellName: If You Wake Up There Is a Biscuit
+  Description: The core is Uncle Bernard. He is the biggest, so he goes in the middle, and everybody else goes round. They all came down at the end of October, and they had soup, and they cleaned their teeth. You are not supposed to wake up. You go right through until the crocuses. And Nigel has woken up. He lay there for a bit. He counted them. He has never heard it so quiet, it is only breathing, forty lots of it, very slow, all in and then all out. And he thought, well, I can do whatever I want. So he slid down the passage. He tried on all of the slippers. He sat in Uncle Bernard's chair and he said some of the things that Uncle Bernard says. He has looked outside, and it is white, and it is not for him. It was ever so good until about half past two. And then he found that he was only standing there. And there is a note on the table, in his mother's writing. It has got his name on it. It says, if you wake up, there is a biscuit, and then come in with us. And there is a biscuit. She has only got one eye shut.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 05e0245d438444903973da219b121f49, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dae36f524b49eaabd957826ef0603138, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b3510deecf8ffb2a513f8651216da404, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 148214200
+    RestlessExitVolume: 148211000
+    FrenzyEnterVolume: 148269600
+    FrenzyExitVolume: 148260000

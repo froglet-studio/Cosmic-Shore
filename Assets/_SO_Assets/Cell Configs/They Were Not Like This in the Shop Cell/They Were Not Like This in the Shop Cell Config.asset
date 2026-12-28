@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Not Like This in the Shop Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Not Like This in the Shop
+  Description: The core is the heel. They were lovely in the shop. He walked up and down on the carpet twice, and he looked at them in the little mirror, and he said that he would wear them home. There is a gang in the back of the left one. They have got sandpaper, and a file, and a foreman with a tea can. They do not work on carpet. They wait until there is a hill. Up a bit, and down a bit, says the foreman, every step, lads, on the same place. He has begun to walk like a man on a ship. He has put a bus ticket down there, and they have thanked him for it, and rubbed right through. The other shoe is fine. The other shoe has asked them to keep the noise down. It is half a mile to the church, and he is the one who is getting married, and there will be dancing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 344c7056f301935a45b4d209d717be6b, type: 3}
+  Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7d998b752e507d6871aa1d9e2bce782a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 53cc7aeef0bd3b274ee43f50391ad50b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 139026200
+    RestlessExitVolume: 139023000
+    FrenzyEnterVolume: 139077600
+    FrenzyExitVolume: 139068000

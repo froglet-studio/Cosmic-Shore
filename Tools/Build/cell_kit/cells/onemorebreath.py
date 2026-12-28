@@ -172,7 +172,7 @@ SHOTS = {
     "cat": eye([520, 60, -980], [700, -30, 0], 84),
     "floor": eye([-320, -500, 960], [120, -300, 0], 104),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Beads", "cytoplasm": ("Bubbles", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Fortuneteller", "membrane": "Beads", "cytoplasm": ("Bubbles", "even"), "sky": "Dawn"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Lotus", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.55},

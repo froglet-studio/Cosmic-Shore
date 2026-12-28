@@ -261,7 +261,7 @@ def folder_meta():
 
 
 def listed():
-    return guid_for(PREFIX + " Cell Config") in read(MENU_SCENE)
+    return arboretum.listed_in_menu(guid_for(PREFIX + " Cell Config"))
 
 
 def report(rows):
@@ -292,7 +292,7 @@ def main():
         if not os.path.exists(fp) or read(fp) != ft:
             drift.append(fp)
         if not listed():
-            drift.append(f"{MENU_SCENE} (Cell.CellConfigs)")
+            drift.append(f"{arboretum.MENU_CATALOG} (does not list the cell)")
         if drift or problems:
             print("\nFAIL")
             for p in problems:
@@ -320,10 +320,8 @@ def main():
     if listed():
         print("  Cell Selector: already listed in Menu_Main")
     else:
-        text = read(MENU_SCENE)
-        with open(MENU_SCENE, "w", encoding="utf-8", newline="") as fh:
-            fh.write(arboretum.scene_patch(text, guid_for(PREFIX + " Cell Config")))
-        print("  Cell Selector: appended to Menu_Main's Cell.CellConfigs")
+        arboretum.list_in_menu(guid_for(PREFIX + " Cell Config"))
+        print(f"  Cell Selector: appended to {arboretum.MENU_CATALOG}")
     return 0
 
 

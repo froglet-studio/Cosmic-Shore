@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mind the Mop Bucket Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mind the Mop Bucket
+  Description: Everybody goes on about the beyond. This is the back of it. There is a step and some bins and a door propped open with a chair, and the stars are all unplugged and leaning on the wall. A lad in an apron comes out for five minutes and looks at a hedge.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ae2c44cb5b1911a71ec575e5868fe312, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1339ee50aa41b38ecb31519e686bebcf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 15bbdae28ca760fc44313db94a2bd792, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 109303200
+    RestlessExitVolume: 109300000
+    FrenzyEnterVolume: 109350600
+    FrenzyExitVolume: 109341000

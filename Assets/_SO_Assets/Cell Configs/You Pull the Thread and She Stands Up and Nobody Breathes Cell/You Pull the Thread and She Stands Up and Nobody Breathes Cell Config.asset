@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Pull the Thread and She Stands Up and Nobody Breathes Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Pull the Thread and She Stands Up and Nobody Breathes
+  Description: He had been eleven months on her. And she had got a crew, they were about as big as a comma. And he had painted the sea in there with a bent wire. And she was in. She was lying on her side in the putty with all of her masts down, like something that had been shot, and there was the one thread coming out of the neck. And he had sent everybody out of the house. And he had sent the dog out. And he took the thread, and he had it round his finger. And he stopped breathing. And he pulled. And there was nothing. And there was a mast came up, it came up like somebody getting out of a chair. And there was another one. And there was all of her sails, one and then one and then one. And she stood there. And he thought that he saw her lean. And there was a bit of a breeze, it was coming out of the neck of the bottle, it was salt. And he put his eye to it. And there was somebody on the deck, as big as a comma, and he had got his hand up. And he was shouting something. And he put his ear to it. And it said, let go of the rope. And he looked at his finger. He was still holding it. And he had only ever wanted to see her go. And there was a candle there. And he held the thread in the candle. Fly in by the neck, round between her masts, round the core, and do not touch the sides.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e14a0931a4ded76b4926811d92e7d636, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 235018d3ca0cfc22b5df72d79d5c60f0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0c33285513e295d260b596e9adcec33e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 24383200
+    RestlessExitVolume: 24380000
+    FrenzyEnterVolume: 24430600
+    FrenzyExitVolume: 24421000

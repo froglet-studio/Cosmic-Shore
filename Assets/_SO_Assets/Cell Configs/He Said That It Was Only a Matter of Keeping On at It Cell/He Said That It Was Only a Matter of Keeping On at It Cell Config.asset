@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That It Was Only a Matter of Keeping On at It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That It Was Only a Matter of Keeping On at It
+  Description: He was ninety. And there were two mountains outside of his front door, and he had to go all the way round them to get anywhere. And he was fed up with it. So he got everybody together and he said, let us move them. And his wife said, you could not even shift a little hill. And where are you going to put all the bits. And they said, in the sea. So they got started. And there was him and his son and his grandson, and there was a little boy from next door, he was only seven, and he came skipping along to help. And they had a hammer and some baskets. And it was so far to the sea that they only got back once, between the winter and the summer. And there was a man by the river who was supposed to be clever, and he laughed at him. He said, look at you, you could not pull a weed up. And the old man said, when I am dead there is my son. And he will have a son, and he will have one. And we get more and more, and the mountain does not get any bigger. So why would it not work. And the clever man did not know what to say. And somebody up there heard about it, and they were a bit worried that he meant it. So they sent two giants. And they picked them up, on their backs, and they went off with them in the night.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cdb03f5fa6a05094a956c10d19c1d093, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7f4886c23fc84694670f130176ec629f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 177a8fe5934418bb9088a115f59dfb28, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d0ba442caf9d51ca92093605fd59ed34, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7b5f33754e50873c87e7a42baa5eca1c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 47171200
+    RestlessExitVolume: 47168000
+    FrenzyEnterVolume: 47218600
+    FrenzyExitVolume: 47209000

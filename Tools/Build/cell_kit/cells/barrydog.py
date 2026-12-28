@@ -17,7 +17,7 @@ SEED = 1406
 NAME = "There Was Never Any Brandy"
 DESCRIPTION = "His name was Barry, and he lived with some monks at the top of a pass between Switzerland and Italy, where it snows in August. When the weather came in they'd open the door and he'd go out. He could smell a person under six feet of it. He'd dig till he got to them, and lie on top to warm them up, and lick their face, and somebody else would run back down and bark at the monks. There wasn't a barrel. A painter put that in, he thought it looked nice. Barry found forty people. The last one was a boy asleep on a ledge, and he got him to climb on and hold round his neck, and he walked home with him. They don't have to do it now, there's a tunnel. There's still always one there called Barry."
 SUBJECT = "Barry the St Bernard rescue dog carrying a lost boy on his back in the snow."
-PARTS = {"nucleus": "Sleigh", "membrane": "Sleddogs", "cytoplasm": ("Digging", "streams"), "sky": "Snowfirs"}
+PARTS = {"nucleus": "Sleigh", "membrane": "Itpicksupeverything", "cytoplasm": ("Digging", "streams"), "sky": "Heisverygoodreally"}
 ORIGIN = {
     "maker": "living dogs, and a door at the top with a light in it",
     "today": "somebody large who comes to look for you",

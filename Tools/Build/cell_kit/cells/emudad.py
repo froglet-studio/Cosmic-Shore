@@ -17,7 +17,7 @@ SEED = 1554
 NAME = "He Has Not Eaten Since April"
 DESCRIPTION = "She laid them and she went. There were nine, they're dark green, they're like avocados, and he's sat on them for eight weeks. He didn't eat. He didn't have a drink. He got up ten times a day and turned them all over, and he sat down again, and he lost a third of himself. And now they're out, and they've got stripes on like humbugs, and they whistle. And he's got to take them everywhere. He's six foot tall, he's got a face like somebody who's opened the wrong door, and he walks along very slowly with nine humbugs running in and out of his legs, and he booms at things. He'll have them for a year and a half. There's one here that isn't his. It's bigger than the others and it's a slightly different colour, and it turned up on Tuesday. He's counted. He's not going to say anything."
 SUBJECT = "emu father with striped chicks, Dromaius novaehollandiae, male incubation and fasting, paternal care"
-PARTS = {"nucleus": "Kangaroo", "membrane": "Funfair", "cytoplasm": ("Eggshell", "even"), "sky": "Joeys"}
+PARTS = {"nucleus": "Cucumberslices", "membrane": "Funfair", "cytoplasm": ("Eggshell", "even"), "sky": "Joeys"}
 ORIGIN = {
     "maker": "living emus, and a very patient one",
     "today": "somebody who's been left with the children",

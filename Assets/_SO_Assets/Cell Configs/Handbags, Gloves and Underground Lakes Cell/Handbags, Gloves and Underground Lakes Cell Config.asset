@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Handbags, Gloves and Underground Lakes Cell Config
+  m_EditorClassIdentifier:
+  CellName: Handbags, Gloves and Underground Lakes
+  Description: The core is the dial over the door. He was at Hobley and Marsh for forty-four years. He had the middle lift. He had a uniform with buttons, and white gloves, and he pulled the gate across and he told them what was on every floor. And it shut. They have got flats in it now. And his nephew does the tickets at the cave, and they wanted somebody for the lift. Nobody showed him what to say. Nobody thought. So he pulled the gate across, and he stood up straight, and down they went, and at the first floor he said, stalactites, stalagmites, ladies' hats. Everybody looked at each other. He said, second floor, bats, haberdashery, and the dark. And they get out, and they do say thank you. And one lady, in March, said, do you have anything in a thirty-six, and he said, madam will find it just past the waterfall. She has been back nine times. There is only one floor, really. He just stops it here and there. He goes by the dial. Going down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fe6e15b8ec6a78016beb75cb4ca1c70d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ce07f60671cdef0e15c0b58354579fa8, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ccda40e0c180968fc1e2e1fa949ecf97, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 48f75dded2fc62e4cebd4325cca091b4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 89480200
+    RestlessExitVolume: 89477000
+    FrenzyEnterVolume: 89543600
+    FrenzyExitVolume: 89534000

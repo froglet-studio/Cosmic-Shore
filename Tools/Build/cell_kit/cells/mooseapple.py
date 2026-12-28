@@ -17,7 +17,7 @@ SEED = 1565
 NAME = "It Had the Ones Off the Ground First"
 DESCRIPTION = "They'd been lying there a fortnight, the apples. They'd gone brown, they'd gone soft, they'd got a smell like the back of a pub. And it ate all of them. It had about a bucket. And then it looked up, and there were some more. So it's got its antlers in and it's got its shoulders in and one leg over a branch, and it's stopped. It isn't frightened. It's thinking about it. There's somebody at the kitchen window with a cup of coffee going cold. They've rung the fire brigade, and the fire brigade said, what, another one. It takes four of them and a winch. They bend the tree down, and it walks out of it, backwards, very carefully, like somebody who's been told they're fine. It has a lie down on the lawn. It's there in the morning, with its legs out, and it doesn't want anybody to talk loudly."
 SUBJECT = "moose drunk on fermented apples stuck in an apple tree, Sweden, Alces alces, elk"
-PARTS = {"nucleus": "Wheelbarrow", "membrane": "Fourseasons", "cytoplasm": ("Leaf", "even"), "sky": "Stagline"}
+PARTS = {"nucleus": "Whoturnsthemoff", "membrane": "Fourseasons", "cytoplasm": ("Moosecall", "even"), "sky": "Stagline"}
 ORIGIN = {
     "maker": "living moose, and somebody's apple tree",
     "today": "somebody who'll be sorry in the morning",

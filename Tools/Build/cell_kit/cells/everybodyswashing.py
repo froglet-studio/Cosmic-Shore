@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -185,6 +186,7 @@ def build(w):
     bottles(w)
     rows(w)
     core(w)
+    air.fill(w, "cup", "washing", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="pot")
     land.first(w, "people", "plates", "line", "bottle", "fire", "house", "smoke", "core")
     room.open_starts(w)
 
@@ -217,7 +219,7 @@ SHOTS = {
     "top": look(oven(5)[0] + oven(5)[1] * 560 - oven(5)[2] * 260, oven(5)[0] + oven(5)[1] * 330, 104, oven(5)[1]),
     "roofs": look(oven(2)[0] + oven(2)[1] * 190 - oven(2)[2] * 330, oven(2)[0] + oven(2)[1] * 210, 106, oven(2)[1]),
 }
-PARTS = {"nucleus": "Sheaves", "membrane": "Washing", "cytoplasm": ("Linen", "layers"), "sky": "Tiles"}
+PARTS = {"nucleus": "Sheaves", "membrane": "Thelastcleanone", "cytoplasm": ("Linen", "layers"), "sky": "Armsfolded"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

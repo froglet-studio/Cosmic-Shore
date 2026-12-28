@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said Take One Before It Comes and One When It Has Gone Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said Take One Before It Comes and One When It Has Gone
+  Description: It is a comet and it is selling very well. It was in 1910, and it was going to come very close, and the world was going to go through its tail. And a clever man in France had said that there was gas in it, and he said that it might get in the air and snuff us all out. The other clever men said no. They said that you could put the whole tail in a suitcase. And nobody listened to them. So people stopped up their keyholes with paper. And they went down in the cellar. And a man in Texas was going round with a bag, and he had comet pills. They were a dollar. They were sugar and quinine. And you could get a comet umbrella as well. And the policeman put him in prison, and there was a big crowd outside, and they were all shouting that he should let him out, because they had not had theirs yet. And there were parties on all the roofs in New York, and they had comet cocktails. And they stayed up all night, and they looked, and it went through. And nothing happened. And everybody had a headache. And Mark Twain had come with it the time before, and he had said that he would go with it, and he did.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 10e0706cd0a69cc9055c019a2c464a68, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d0ab7eced87f3269fe972de37030586b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 12200
+    FrenzyExit: 11600
+    RestlessEnterVolume: 27294200
+    RestlessExitVolume: 27291000
+    FrenzyEnterVolume: 27341600
+    FrenzyExitVolume: 27332000

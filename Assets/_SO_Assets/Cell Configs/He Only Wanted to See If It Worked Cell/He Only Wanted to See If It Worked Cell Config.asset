@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Wanted to See If It Worked Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Wanted to See If It Worked
+  Description: The core is the duck. It is the handle. It was his Aunt Ivy's umbrella and it has been in the stand since she went to live in Spain, and he only wanted to see if it worked. He knows what they say about doing it indoors. So he pressed the button on the duck. Well, it does work. It has taken the ceiling up. It has got the stairs on top of it, and the landing, and the bath, and there is Mr Pell on there from next door, who was in his own bath, and he has said good evening. It has gone out over the road on that side. It has come on to rain a bit, and there are people who have come to stand under it, and they do say that it is a very good one. He has had a look for how you put it down. There is another button on the duck. It has got a little picture on it. It is a picture of a bigger umbrella.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a8f995feba755b2ccebfd49dae082807, type: 3}
+  Sky: {fileID: 2100000, guid: 33e5dfff4094fd51ff6a6a22ac36fd6b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eb1f2624360c17c93a51eaf151ae94ec, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a1ec9b89ce37415ca313fe5b331228ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 25700
+    FrenzyExit: 25100
+    RestlessEnterVolume: 342672200
+    RestlessExitVolume: 342669000
+    FrenzyEnterVolume: 342725600
+    FrenzyExitVolume: 342716000

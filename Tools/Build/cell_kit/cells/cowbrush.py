@@ -17,7 +17,7 @@ SEED = 1553
 NAME = "She Said She Would Only Be a Minute"
 DESCRIPTION = "Somebody's put a brush up in the barn. It's as big as a barrel and it hangs down, and if you lean on it it goes round. Nobody showed them. One of them walked into it by accident, and she stopped, and her eyes went, and she's been a different cow. She does her neck, and she does behind the ears, and she backs up and does that bit by the tail that she's not been able to get at since she was born. She's got her tongue out. She's dribbling. There's a queue. They wanted to know how much a cow would like one, so they put a heavy gate in front of it, and they'll push as hard to get at that as they will for their dinner. Then you hear it stop. It's got a little switch, it knows when there's nobody there. She's not moved. She's leaned on it again."
 SUBJECT = "dairy cow using a rotating mechanical grooming brush in a barn, scratching, allogrooming enrichment, queue"
-PARTS = {"nucleus": "Auger", "membrane": "Barn", "cytoplasm": ("Milking", "even"), "sky": "Cowherd"}
+PARTS = {"nucleus": "Itisgreener", "membrane": "Alittleoffthetop", "cytoplasm": ("Milking", "even"), "sky": "Cowherd"}
 ORIGIN = {
     "maker": "living cows, and a brush that goes round",
     "today": "somebody with an itch they've had for years",

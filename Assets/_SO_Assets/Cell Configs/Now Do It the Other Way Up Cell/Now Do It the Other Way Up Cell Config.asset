@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Now Do It the Other Way Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: Now Do It the Other Way Up
+  Description: A goddess made a pipe with two ends, and she was very good at it. And she was playing it by a pond and she saw her own face, and her cheeks were out like a frog. And she threw it in the grass, and she said, whoever picks that up is going to be sorry. And somebody picked it up. And he was half a goat. And it played by itself, nearly. It still knew all of her tunes. And everybody came to hear him, and the cows stopped, and they said, you are better than Apollo. And he should have said, no I am not. And he said, I know. And so there was a competition, and the Muses were the judges, and there were nine of them. And they said, whoever wins can do whatever he likes to the other one. And he played, and they had all got up, they were dancing. And Apollo played, and they sat down and they cried. And it was a draw. And Apollo said, all right. And he turned his harp upside down, and he played it again like that, and it was just as nice. And he said, now you. And you can not do that with a pipe. And he said, that is not fair, that is not music, that is only a trick. And he looked at the judges. And they were all looking at the grass. And there is a river there now, and it is a very clear one, and it is called after him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ead2212190ef91b4bc0a02253aca716a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 90ba7bf524e2421fb46e5874adaa93d7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b178ae3d250967cb65a63dcd0f4901c6, type: 3}
+  Sky: {fileID: 2100000, guid: 904e11b4eddf523906362c864caedfe9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e519bbda8e86561974a2bb625e5dd4f9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6247271d81e593a4302c4b40106ecd63, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 25640200
+    RestlessExitVolume: 25637000
+    FrenzyEnterVolume: 25687600
+    FrenzyExitVolume: 25678000

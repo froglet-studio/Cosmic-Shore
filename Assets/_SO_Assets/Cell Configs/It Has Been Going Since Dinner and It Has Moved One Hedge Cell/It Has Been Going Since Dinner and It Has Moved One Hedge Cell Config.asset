@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Going Since Dinner and It Has Moved One Hedge Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Going Since Dinner and It Has Moved One Hedge
+  Description: It is a great big heap of men in a field, and it is going very slowly, and there is steam coming off it. And a lady was riding along, it was seven hundred years ago, and the wind took her hood. And thirteen farm men ran after it. And the one who got it was too shy to give it back, and so he got somebody else to, and she said, he is a lord and you are a fool. And she laughed so much, and she gave them all a field. And they do it every year now. And there is a man with his face painted and a coat all bits of rag, he is the fool, and he stands on a stone and does a speech, and they light a fire behind him. And there is a tube, it is made of rope and leather, and they throw it up. And everybody wants it in their pub. And you may not run with it and you may not throw it. And you just push. And there is a wall and it is not there any more.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f87f0a2e656579da7f37ab5075774283, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 75d5ac6eda9ed3a660579457aaca4d3b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 13600
+    FrenzyExit: 13000
+    RestlessEnterVolume: 38736200
+    RestlessExitVolume: 38733000
+    FrenzyEnterVolume: 38782600
+    FrenzyExitVolume: 38773000

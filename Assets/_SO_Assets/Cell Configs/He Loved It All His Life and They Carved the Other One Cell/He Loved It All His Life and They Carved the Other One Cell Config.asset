@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Loved It All His Life and They Carved the Other One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Loved It All His Life and They Carved the Other One
+  Description: There are two of them. They are called the same thing, they are not even cousins. There is a big one, that grows on walls. And there is a small one, that comes up in February when there is nothing, right down in the mud, it has eight petals or it has nine, it is as shiny as a button. And he loved it. He had seen it when he was not very well. He wrote it a poem, and then he wrote it another one. And he got old, and he died. And they said, what did he like. And somebody said, celandines. And the mason went out and he looked on a wall. And he did it beautifully, it took him a month. And it was February, and the church door does not shut properly. And they came in under it, in the cold, there were five of them. And they stood there in the aisle. And one of them said, who is that. And the oldest one looked at it for some time. She said, he meant well. Fly in over the five of them, go up the carved leaves, and all the way round the stone flower with your wing nearly touching.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f8a249ddf3987b6d266314d9ae0915e6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 62c1bdc3aa58e41b59508ab9a63a4085, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e6deba39fc907a7f7647609e94dcd79f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 7600
+    FrenzyExit: 7000
+    RestlessEnterVolume: 13767200
+    RestlessExitVolume: 13764000
+    FrenzyEnterVolume: 13814600
+    FrenzyExitVolume: 13805000

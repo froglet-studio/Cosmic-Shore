@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Told to Scrub It Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Told to Scrub It Off
+  Description: The core is a lamp. Nothing green lives in a cave, because it is dark. And then in 1957 they put the lights in, so that people could see how nothing lived there. And on the Tuesday there was a small green spot next to one of them. It is only moss. It comes in on people's coats. The manager does not like it, and it spoils the stone, and so there is a man called Edwin who is sent down with a bucket and a stiff brush, every Monday, to scrub it off. Edwin has not got a garden. He lives on the ninth floor. He has scrubbed it off, in a way. He has scrubbed it off round the edges. There is a hundred and forty lamps, and there is a garden under every one of them now, about as big as a tray. There are ferns. There is one with a pond. There is a rockery, and that was easy. He has put a very small bench next to number sixty, in case anybody should want to sit down. And somebody has. It is a snail, and she comes in from the car park, and it takes her until Friday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5218cf7faeae3c90e2311dbcf4a2bb19, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c1fef4264ee5b3cfadeb56428ae74afa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 64a5051f9b8e72587b56147b85ad8267, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5177eea9cc32e3a7b3c3eb713983905e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 641a48056a0e4a9835c9a0392c3f7b5a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 113212200
+    RestlessExitVolume: 113209000
+    FrenzyEnterVolume: 113266600
+    FrenzyExitVolume: 113257000

@@ -226,7 +226,7 @@ SHOTS = {
     "above": {"pos": P(260, 900, 600).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(520, -240, 940).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Ropebridge", "membrane": "Rigging", "cytoplasm": ("Needles", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Chopper", "membrane": "Newspaperoffice", "cytoplasm": ("Needles", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Fiddlehead", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.6},
     {"species": "Muguet", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

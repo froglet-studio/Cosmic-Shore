@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Came Home With a Fork and They All Laughed at Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Came Home With a Fork and They All Laughed at Him
+  Description: It is a fork and nobody has ever seen one. And he had walked all the way to Venice and all the way back, it was two thousand miles, and he had only got one pair of shoes. And he said that in Italy they do not put their fingers in it. And he sat down to his dinner at home, and he got it out, and he stuck it in the beef. And everybody stopped. And then they laughed so much. And one of his friends had got a rude name for him, it was in Latin, and it was about forks. And he did not mind. And he said that people do not all have clean hands. And he had written a book about where he had been, and it was called Crudities. And he hung his shoes up in the church, and they were still there a hundred years later.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57422aefa0a5359f044ce96b450dd36e, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 489969027990439d7d6487244800ca58, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 75bf7be6a9b0ab7770ad5d792b50f7fb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 35316200
+    RestlessExitVolume: 35313000
+    FrenzyEnterVolume: 35362600
+    FrenzyExitVolume: 35353000

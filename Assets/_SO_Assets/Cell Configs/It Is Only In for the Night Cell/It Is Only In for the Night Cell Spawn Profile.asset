@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Is Only In for the Night Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: abd198b2bd185cd0666b82fd3060303f, type: 2}
+  - {fileID: 11400000, guid: 4b1560b1ef93b7020ef43554b160b75e, type: 2}
+  - {fileID: 11400000, guid: 41014138ec7a103674d2bad0f14e8fca, type: 2}
+  - {fileID: 11400000, guid: 3fe52afba60b2c840cbaff2ea4f4a05e, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 588b6285f9c41f86db2c1792776b1fc7, type: 2}
+  - {fileID: 11400000, guid: 93bc48e25be77df0de73518cda6eddf7, type: 2}
+  - {fileID: 11400000, guid: e7cde821de286b9e2ab08e2e457a7642, type: 2}
+  - {fileID: 11400000, guid: 53e9327b0461f4149bc721082ebeefe2, type: 2}
+  - {fileID: 11400000, guid: 9571c1cb80bd6311cfa68fc2f525c7d9, type: 2}

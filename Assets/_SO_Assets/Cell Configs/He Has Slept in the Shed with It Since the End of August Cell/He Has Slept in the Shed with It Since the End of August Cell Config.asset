@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Slept in the Shed with It Since the End of August Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Slept in the Shed with It Since the End of August
+  Description: You can not leave them. People come over the fence. And so he had the camp bed in there, and a flask. And he used to read to it. It was only the racing. And his wife had said to him, it is me or the leek. And he had said, can it be after the show. And there was a night, it was about three o clock, with a moon, and he heard the latch. And there was a man there with a knife. And it was Ronnie, from the end plot. And they looked at each other. And Ronnie said, I only wanted to see it. And he put the torch on it. And neither of them said anything. It was like being in a church. And Ronnie took his cap off. And Ronnie said that he had slashed one in 1988. And he said that he had always wondered who that was. And he poured him a tea. And there was another sound at the latch. And it was his wife, in her coat. And she had got a pillow. And she looked at the leek. And she said, move up. And they came second. It was a woman from over the hill, she used a wireless, she played it brass bands. Fly down through the fan at the top and between the skins, round the core, and out under the roots.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 47bfc7b05313bd34d29830afdc116580, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0800d4557b674af5c2680ee568afc86e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 7100
+    FrenzyExit: 6500
+    RestlessEnterVolume: 38093200
+    RestlessExitVolume: 38090000
+    FrenzyEnterVolume: 38139600
+    FrenzyExitVolume: 38130000

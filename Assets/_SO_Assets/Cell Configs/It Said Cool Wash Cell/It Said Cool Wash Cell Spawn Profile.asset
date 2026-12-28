@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Said Cool Wash Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 6b39a49dee758b8b2b233f18f948f4c2, type: 2}
+  - {fileID: 11400000, guid: 49ed58c5e1d787b318628d32aab3b789, type: 2}
+  - {fileID: 11400000, guid: 3ea88b5103ca1124cc2529d6402e8a61, type: 2}
+  - {fileID: 11400000, guid: 149cf0dc8b29adfed32a56de14e40c8e, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: a60bc638972b1fbbad4abbbabb42a68c, type: 2}
+  - {fileID: 11400000, guid: c069f71f9d2dc171d547253c7d189967, type: 2}
+  - {fileID: 11400000, guid: 9b947b0335a64ab199dbdb14860cb42d, type: 2}
+  - {fileID: 11400000, guid: 0419dd3465efc554c5e7f04081a07e83, type: 2}
+  - {fileID: 11400000, guid: 93bc48e25be77df0de73518cda6eddf7, type: 2}

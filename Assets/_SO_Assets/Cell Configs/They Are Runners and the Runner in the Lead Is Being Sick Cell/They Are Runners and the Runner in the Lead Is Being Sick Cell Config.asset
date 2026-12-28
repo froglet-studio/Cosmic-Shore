@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Runners and the Runner in the Lead Is Being Sick Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Runners and the Runner in the Lead Is Being Sick
+  Description: It was all the way up, and the first to the string at the top. There were eight of them on the line. And there was a snail with a flag. And they were all shaking their legs out, and they have not got legs, they had got one each. And he put the flag down, and it took him most of the Tuesday. And they were off. And they had to go round. That was the rule, you have got to go round the pole, and always the same way. And they were dizzy by the second week. And one of them went up another one. And there was a very tall one at the front and he was doing ever so well, and he looked down. And at the back there was a small one who had only come up on the Friday. He had been the wrong way up. He said good morning to the snail. And he went up steady, and he put a flower out here and there, because it was nice weather. And at the top they were all in a heap in the string, being ill. And he went by. He said, excuse me. And there was not any more pole. And he stood up there on the end of nothing, and he waved about, and he could see the sea. And then somebody picked them. Fly up round one of the poles, always the same way, and down through the middle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 653c7cd95f5e4f61420b0c08e90fd8f5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 699f79aa20b476bf5d0f78503aae390f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 31811200
+    RestlessExitVolume: 31808000
+    FrenzyEnterVolume: 31857600
+    FrenzyExitVolume: 31848000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Sing or You Will Hit Your Thumb and They Sang Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Sing or You Will Hit Your Thumb and They Sang
+  Description: There were nine of them on the mat. And there was a hill of nuts, and it did not get any smaller, it was not that kind of a hill. And there was the sound of it, crack, and crack, and crack, crack. And if you did not sing it went all anyhow and somebody got hurt. So there was one began. It was always the fat one by the door. She sang the first line, it was about a man who had gone to the sea, and it was not polite. And they all came in on the stone. And they were going along, it was as good as a train. And there was a girl who had come that morning. She had soft hands, and she had not said anything. And her stone was coming down in the gaps. And there was one who heard it, she was the oldest, she could not see any more, she did it all by feel. And she moved over a bit on the mat. And she started to put a stone down in the gaps as well. And there was another. And they had got it going between them, like two people carrying a bed. And the fat one lifted up her head. And it was not the song they had started with. It was a better one. And nobody hit anything. And there was a cup of it at the end of the day, there was one cup, it was gold. Fly in between the shells, over the mat, round the core, and out on the beat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 07fb15012143c5fd987c032b922aea61, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6a011c85201cf3bd3b9b0f7d01091b70, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b3eef36a4eba96f3e87e40060b4b5a55, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 22797200
+    RestlessExitVolume: 22794000
+    FrenzyEnterVolume: 22844600
+    FrenzyExitVolume: 22835000

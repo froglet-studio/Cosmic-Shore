@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Screams at Him Any More Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Screams at Him Any More
+  Description: The core is the ghost. He does the bend. He has done it since 1741. You come round it with your ticket, and it is a bit dark, and he comes up out of the floor with his arms out, and he goes, wooo. And they used to scream. They were very good. There was a lady from Ghent who went up a wall. There was a whole choir. But it has all gone off. They come round the bend, and he comes up, and he goes, wooo, and sixty people hold up a telephone. They say, could he do it again, because Martin had his thumb on it. They ask him if he is there every day. On Monday a lady asked him if he could budge up a bit, as he was in front of the stalactites. And so he has had to move with the times. He has got a badge now. He comes up, with his arms out, and he says, mind your heads. And there was a small boy, last week, at the back, who screamed. It was only at a moth. But he has not stopped smiling.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f92387c034cc006c00cc600d114f4276, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c07667050bbe659f123601aed383c387, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12900
+    RestlessExit: 12700
+    FrenzyEnter: 26600
+    FrenzyExit: 26000
+    RestlessEnterVolume: 119252200
+    RestlessExitVolume: 119249000
+    FrenzyEnterVolume: 119308600
+    FrenzyExitVolume: 119299000

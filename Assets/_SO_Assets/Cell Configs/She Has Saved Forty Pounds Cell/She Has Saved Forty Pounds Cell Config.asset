@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Saved Forty Pounds Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Saved Forty Pounds
+  Description: The core is the red ticket. It says fifty per cent, but the fifty has come off. She does not need a pan for paella that is a yard wide, and nobody at home has ever had paella. But it was eighty pounds, and it is forty, and so she has saved forty pounds, and it would be silly not to. So she got two, and that is eighty. She has got a lamp in the shape of a goose. She has got a left ski. There are ladies all round with one hand each on the same jumper, and they are being very polite, and neither of them will ever let go. By eleven she had saved nine hundred. She has saved so much that she has had to sit down. She rang him up and told him, and he went quiet, he has got a head for figures and he was trying to work out where it was. She cannot get the front door open. It is all behind it. It was all half price, she says through the letter box. She has kept the ticket for you to see.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4c33f0dce936069e0d57bc2333c059da, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ce07f60671cdef0e15c0b58354579fa8, type: 3}
+  Sky: {fileID: 2100000, guid: bed7abec5aa1b7c3ca3dffde0ee2bc35, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 08dca2201d4efda8b75b686bfe273f8f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 350b3a3feff07ff85754df1af3848832, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 22700
+    FrenzyExit: 22100
+    RestlessEnterVolume: 50680200
+    RestlessExitVolume: 50677000
+    FrenzyEnterVolume: 50743600
+    FrenzyExitVolume: 50734000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Said Hiss When He Went In Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Said Hiss When He Went In
+  Description: He was a very large man and he had not got any money. So he wrote a letter to a lady, and it said how nice she was, and he wrote it to her friend as well. And it was the same letter. He had only changed the name. And they lived next door to each other. So they put the two of them side by side on the table. And they said, right. And one of them asked him round. And he had just started on the talking when the other one ran in, and she said, your husband is coming, and he has got half of the town with him. And he said, where can I go. And they looked at the chimney. And they looked at him. And there was a very big basket, for the wash, and he got in, and there was a lot of him, and they put the shirts on top, and the socks, and the greasy napkins, and he said that there was never such a smell. And two men came and they picked it up, and they had to have another go. And her husband met them in the hall. And he said, what is that. And she said, it is the washing, what does it look like. And they took it down to the river, where the mud is. And they tipped it in. And he was hot, and he was half cooked, and it was January. And he said that it went hiss, like a horseshoe. And he told somebody all about it in the pub. And it was the husband, in a false beard. And the lady asked him round again on the Wednesday. And he went.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a6cdd55768322207ed8ef3049f065cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b28c8efd6e8c4d23692bcce24e2d1352, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2e2bd4cc11086527343120a6ec6dd61a, type: 3}
+  Sky: {fileID: 2100000, guid: 8190c032b8c546c337e6388dad219714, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7740f018647dcab18929bfda516e9e8d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6946aac0b97790dde41b03bdb4204d56, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 88462200
+    RestlessExitVolume: 88459000
+    FrenzyEnterVolume: 88508600
+    FrenzyExitVolume: 88499000

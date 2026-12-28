@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: His Mum Said That He Had Got His Uncle's Ears Cell Config
+  m_EditorClassIdentifier:
+  CellName: His Mum Said That He Had Got His Uncle's Ears
+  Description: He was going to be very rich, and he was thin, and he had tattoos, and he spoke French. And he went off to sea and the ship was never seen again. And everybody said that was that. And his mum did not. She kept a light on in the hall. And she put it in the paper, all the way round the world, has anybody seen my boy. And there was a butcher in Australia, in a place called Wagga Wagga, and he owed some money. And he read it. And he wrote, and he said, dear mum. And he had got the spelling wrong. And she sent him the fare. And he came, and it was twelve years, and he weighed twenty four stone. And he did not have any tattoos. And he did not have any French. And she came in and he was lying on the bed with his face to the wall, with all of his clothes on. And she kissed him. And she said, he looks like his dad, and his ears are like his uncle's. And she gave him a thousand pounds a year. And then she died, and all of the others said, now hang on. And it went to court. And it was the longest one that there had ever been. It was a hundred and two days, and then they had another one, and that was longer. And there were plates with his face on, and there were songs. And half of the country put money in for him, because he was one of them, and they did not care who he was. And they gave him fourteen years. And when he died they put the other man's name on the box.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ac14dee692bca253c08dda96d8e530e5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: baa9960d805fbf43ecbe6986677b0fb1, type: 3}
+  Sky: {fileID: 2100000, guid: 9d24b6f56e65565816a0a965e74d188b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9be898968398c56864051d468fd430fd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f4f4756112d9c29b2409260175a3ecb4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 53968200
+    RestlessExitVolume: 53965000
+    FrenzyEnterVolume: 54015600
+    FrenzyExitVolume: 54006000

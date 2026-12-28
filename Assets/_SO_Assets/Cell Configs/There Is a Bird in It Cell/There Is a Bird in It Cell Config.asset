@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Bird in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Bird in It
+  Description: The core is a broom. It has got to be done every year, it is the law, and they always leave it until the last week of October. Florimel has had hers since she was a girl. There has never been anything wrong with it. And Mr Mottram has got it up on the ramp, and he has had a look underneath, and he has gone very quiet, and he has gone to get a smaller torch. He has written down rust, and there is no metal on it. He says that it is pulling to the left, and it is, she has to lean. He says that there is not enough on the end. And he has asked her to show him the brake, and she has shown him, it is her feet. She has been very good about it. She has only turned the one thing into a newt, and it was a spanner. And he had got as far as the last page, and he had the stamp in his hand, and something in the bristles said peep. It is a wren. She has been in there since the spring, she has been to Norway, and there is an egg, she has got no idea what month it is. And you can not pass a broom that has got a bird in it. But he has got a heart, has Mr Mottram, and he could not fail it either. So he has written it down at the bottom. It says one wren. It says that she may go on using it, but there is to be no looping. Florimel came home on the bus.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 76252d0fe409d5818c4197eb8f158c1a, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c063577ee5465b7cd743e463fed86be8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1964e14d880f34204f9994a008be901d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12400
+    RestlessExit: 12200
+    FrenzyEnter: 26200
+    FrenzyExit: 25600
+    RestlessEnterVolume: 197530200
+    RestlessExitVolume: 197527000
+    FrenzyEnterVolume: 197583600
+    FrenzyExitVolume: 197574000

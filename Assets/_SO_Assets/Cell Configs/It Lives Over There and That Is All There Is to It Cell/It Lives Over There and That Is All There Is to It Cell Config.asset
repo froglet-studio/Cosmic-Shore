@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Lives Over There and That Is All There Is to It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Lives Over There and That Is All There Is to It
+  Description: A chicken crossing the road in a high visibility jacket, with the core for its front. She'd made it out of an old one of his. There'd been a near thing with a tractor. And it's got the stripes that light up, and it's got STAFF on the back because she couldn't get it off. And it goes over at eight, and it comes back at four. And cars stop. And they wind their windows down, and it knows what's coming, it's heard it, it was old when its mother was asked. And it lives over there. The food's over here. That's all there is to it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: bc5fc59bebd40dd6cc77c0c393031e40, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f08ed6178f7756df77a980eaec1b9ef4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5f811b6e4cf52147fc3d259358a6e3f8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 42523200
+    RestlessExitVolume: 42520000
+    FrenzyEnterVolume: 42573600
+    FrenzyExitVolume: 42564000

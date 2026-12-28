@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are Nine Sea Views Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are Nine Sea Views
+  Description: The core is what is in it. It is a globe. It was for a boy, for when he was ten. It says Master P. Ferris, Sea View, and there was a bit more, but it rained. So it went to Sea View, and that was a dentist. There is a Sea View in Hull. There is one in Perth and there is one in the other Perth, and there is one half way up a mountain, that you cannot see the sea from, and it is a joke. They have all been very good about it. They have a look, and they shake their heads, and they lick a stamp. It has been on a sledge. There is one corner that has gone, and it has had a very good view. And it went on like that. It was a Tuesday, and there was a knock, and there was a man there in his socks, and he was fifty one. He had always thought that his uncle forgot. He sat down on the stairs with it. He did not go to work. He got the string off, and he smoothed out the paper, and he had the globe on one knee and the paper on the other. And he went round it with his finger, one stamp and then the next one. It took him until it was dark. He said, well, you have been to more of it than I have.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2db635e74279874cfaff0cc75686c1f1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f63a1341fd52cc127a8edf01cc10e22c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 98447200
+    RestlessExitVolume: 98444000
+    FrenzyEnterVolume: 98500600
+    FrenzyExitVolume: 98491000

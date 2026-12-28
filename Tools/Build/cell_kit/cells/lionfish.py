@@ -15,7 +15,7 @@ KEY = "lionfish"
 SEED = 71
 NAME = "Lionfish"
 DESCRIPTION = "A banded hunter hangs over the core with its fins spread wide. Slalom the rays, skim the stripes of its side, and keep clear of the tall spines on its back."
-PARTS = {"nucleus": "Seahorses", "membrane": "Netting", "cytoplasm": ("Copepod", "clumps"), "sky": "Fancorals"}
+PARTS = {"nucleus": "Wrestlers", "membrane": "Netting", "cytoplasm": ("Copepod", "clumps"), "sky": "Rightout"}
 ORIGIN = {
     "maker": "a living lionfish, holding the shoal at the core between its two fins",
     "today": "a predator chases one prey at a time (ECOSYSTEM 21); none corners a shoal",

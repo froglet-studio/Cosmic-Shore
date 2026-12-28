@@ -17,7 +17,7 @@ SEED = 1612
 NAME = "One Is Called Alfa and One Is Called Beto"
 DESCRIPTION = "He's a teacher. And he'd noticed that the ones who were behind were the ones who hadn't got a book in the house, there wasn't a book in the village, there wasn't a road to it. He'd got seventy. And he'd got a donkey. So he made a thing to go over its back out of wood, with shelves in. It's four hours. It goes through a river, it goes up the side of a hill, it stops, donkeys do stop. They were held up once, by a man with a gun, and he hadn't got any money, so the man took a book. And they come round the last corner and they're all already there. They've been there since eight. They've got hats on made out of paper. And he sits down and he reads them one, and nobody does anything, there's one with her mouth open. It's about a girl who's got a rabbit. And they can keep one till next time. And the donkey has a look over somebody's shoulder. It's heard it before."
 SUBJECT = "A living donkey carrying a library of books to village children in Colombia, the biblioburro."
-PARTS = {"nucleus": "Bud", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Mindthestep", "membrane": "Hehasgotoff", "cytoplasm": ("Firstline", "even"), "sky": "Nurserywindow"}
 ORIGIN = {
     "maker": "a living donkey, and seventy books",
     "today": "a teacher with some wood",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Meant to Throw Eggs and They Brought Him Flowers Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Meant to Throw Eggs and They Brought Him Flowers
+  Description: It is a plank and it has got three holes in it, and there is a man in the holes, his head and his hands. And he wrote things, and he had written a joke, and it was about being unkind, and some people did not know that it was a joke. And then they did. And they were cross, and the judge was the crossest, he had been in one of the man's poems. And so he had to stand up there for three days, in front of everybody. And you were allowed to throw things, that was the point of it, eggs and mud and a dead cat. And he was frightened. And so he wrote a poem about it, very fast, and his friends sold it in the crowd. And everybody came. And they threw flowers. And they put flowers all round the holes, and they stood in a ring so that nobody could get near, and they drank to him. And after that he wrote the one about the man on the island.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8e4869590c6536ccb65a00dacefd806d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 08c0a449b6f4933b04e71d02f43a8909, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 29956200
+    RestlessExitVolume: 29953000
+    FrenzyEnterVolume: 30003600
+    FrenzyExitVolume: 29994000

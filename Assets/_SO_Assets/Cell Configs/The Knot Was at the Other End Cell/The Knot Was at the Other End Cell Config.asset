@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Knot Was at the Other End Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Knot Was at the Other End
+  Description: The core is a note. It was tied to the bottom of the rope, and he has just got to the bottom of the rope. It says OH. It is from his friend, who went down first, and who got here at about ten past eleven, and found out that the rope stops, and that there is a good deal more of the hole. So he has gone back up. He went past in the other direction, on the other rope, and he did wave. He had a look on his face. The rope goes up, and round, and round, all the way to a very small piece of sky. It took them a week to carry it here, and they had it all in one bag, and one of them did say, is there a knot in the end, and the other one said yes. There is. It is a beautiful knot. It is at the top, round the tree. He could go back up. He is going to in a minute. But he has just had a sandwich out of his pocket, and he is turning round, very slowly, first one way and then the other way. It is quite nice. You can hear a bird.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 80801857493933d0ed9a122efbd17eb1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 542d3f7357a384012e1bc9f704a484e4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 04e123d86f53e8c3f9770f7b9da63449, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ff1973a83d4dd45997aedd1f25025a99, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 122206200
+    RestlessExitVolume: 122203000
+    FrenzyEnterVolume: 122261600
+    FrenzyExitVolume: 122252000

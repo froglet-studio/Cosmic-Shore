@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Coming Out of There Now It Has Got a Handle Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Coming Out of There Now It Has Got a Handle
+  Description: A crab on the top of a child's bucket, holding on with both hands, and the core's in there with a bit of water. It got caught off the harbour wall, with bacon. And she's looked at it all day. She's called it Susan. And it's time to go home, and they've tipped the bucket up, and it hasn't come out. They've shook it. And it's come up on the rim, and it's got hold. It's had a very good day. It's had eleven bits of bacon. It's got a spade. And her dad's gone to get it from behind, like the man on the harbour showed him. And he's sat down in the sea. And the tide's coming in. And there's a very small girl with one shoe on, stood in the car park, with the bucket held out in front. It's allowed in the front.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7950ec893a65599da94e79604d71377b, type: 3}
+  Sky: {fileID: 2100000, guid: 3a3eda96430e3c4cdb88fd478a5fad87, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1bbfe1d722c2e8da554ba84156b0b6c3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6fe723aad6ef55f6d62e697fc8843f8d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 15800
+    FrenzyExit: 15200
+    RestlessEnterVolume: 107270200
+    RestlessExitVolume: 107267000
+    FrenzyEnterVolume: 107318600
+    FrenzyExitVolume: 107309000

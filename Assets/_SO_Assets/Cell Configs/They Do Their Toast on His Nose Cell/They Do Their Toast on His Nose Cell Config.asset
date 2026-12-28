@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Do Their Toast on His Nose Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Do Their Toast on His Nose
+  Description: The core is Desmond. He has got a cold. The coal ran out on Monday, and by Tuesday his nose was so red that you could see it from the church. Then somebody took their gloves off. It is the only warm thing in the village. So they have put ladders up. They come over after school and they do their toast on it. You have to hold it about that far away and turn it round. He does not mind. It tickles, so he shuts his eyes, and he says ah, and they all wait, and then it goes away again. All of the socks in the village are dry. His mum has got something that would make it better in a day. They have asked her if it could be after the weekend.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 896f3a11ba7b8757042d2efbe864881e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8b75fb9aa8e54e41c9a85783df329340, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7a59405242e99cce7b9fc7f261434169, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13300
+    RestlessExit: 13100
+    FrenzyEnter: 24200
+    FrenzyExit: 23600
+    RestlessEnterVolume: 233907200
+    RestlessExitVolume: 233904000
+    FrenzyEnterVolume: 233967600
+    FrenzyExitVolume: 233958000

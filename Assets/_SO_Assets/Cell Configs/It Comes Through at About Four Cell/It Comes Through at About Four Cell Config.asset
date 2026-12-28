@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Comes Through at About Four Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Comes Through at About Four
+  Description: The core is the butter. It comes through at about four. There is a sort of a hiss, and it goes dark, and then it starts to come down the holes. They all live in the holes. It is a very good place to live, it is warm, and there is a round window at the top. You just have to know about four o'clock. They have all got a hat for it. The ones at the bottom have got a boat. Old Mr Lowe has been here the longest and he can tell you from the hiss if it is the good butter. This week there is a smell of something else. It is sweet. It has got a pip in it. Mr Lowe has gone very quiet. He was here for the marmalade.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d21c1b89df57b665ac699fb2ce04677d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 313fdc7dbc9351fac92a5b298cf87d28, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13100
+    RestlessExit: 12900
+    FrenzyEnter: 26200
+    FrenzyExit: 25600
+    RestlessEnterVolume: 399623200
+    RestlessExitVolume: 399620000
+    FrenzyEnterVolume: 399681600
+    FrenzyExitVolume: 399672000

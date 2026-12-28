@@ -16,7 +16,7 @@ KEY = "cheetah"
 SEED = 1256
 NAME = "It Has About Nine Seconds Left"
 DESCRIPTION = "Its back folds up like a spring until its hind feet land in front of its front ones, and then it lets go. It does that four times a second and nobody on legs has ever gone faster. It can't roar, and it can't fight, and it can't keep this up. In about nine seconds it will have to lie down for half an hour, whatever has happened. The gazelle does not know the exact number, but it has a pretty good idea."
-PARTS = {"nucleus": "Safarijeep", "membrane": "Plains", "cytoplasm": ("Drop", "streams"), "sky": "Savanna"}
+PARTS = {"nucleus": "Doingthehall", "membrane": "Plains", "cytoplasm": ("Halfandhalf", "streams"), "sky": "Savanna"}
 ORIGIN = {
     "maker": "a living cheetah on dry grassland",
     "today": "a creature that chases",

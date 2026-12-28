@@ -49,31 +49,30 @@ def sheet(key, shots, out, width=960):
 
 
 KEPT = 12                                                                    # how many of each list stay for a flight
-LISTS = ("Assets/_Scenes/Menu_Main.unity", "Assets/Resources/WorldLibrary.asset", "Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset",
+MENU_CATALOG = "Assets/_SO_Assets/Cell Catalogs/Menu Cell Catalog.asset"     # the menu Cell's worlds (author_cell_catalog.py)
+LISTS = (MENU_CATALOG, "Assets/Resources/WorldLibrary.asset", "Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset",
          "Assets/_SO_Assets/Toys/Toy_SpawnMatrix.asset", "Assets/_SO_Assets/Shapeshifters/Shapeshifter Shapes.asset")
 
 
 def shorten(text):
-    """One of LISTS with only its first few entries. The menu loads everything these name: every listed cell and every
-    creature and plant there is. On 2026-12-26 that was 24,700 meshes: over ten minutes and 11 GB before a flight began.
-    A cell brings its own creatures with it, so a flight misses nothing."""
-    entry = re.compile(r"(?m)^    - target: \{[^}]*\}\n      propertyPath: '?CellConfigs\.Array\.data\[(\d+)\]'?\n      value: *\n      objectReference: \{[^}]*\}\n")
-    text = entry.sub(lambda e: e[0] if int(e[1]) < KEPT else "", text)
-    text = re.sub(r"(propertyPath: '?CellConfigs\.Array\.size'?\n      value: )(\d+)", lambda e: e[1] + str(min(KEPT, int(e[2]))), text)
+    """One of LISTS with only its first few entries, where it still names them by reference. The menu loaded everything
+    these named: every listed cell and every creature and plant there is. On 2026-12-26 that was 24,700 meshes: over ten
+    minutes and 11 GB before a flight began. Since 2026-12-28 the cells and creatures are named by KEY and load when they
+    are chosen (Docs/ON_DEMAND_ASSETS.md), so those lists pass through here whole; the plants and the shapeshifters'
+    shapes are still references and are still cut. A cell brings its own creatures with it, so a flight misses nothing."""
     one = r"  - .*\n(?:    .*\n)*"
     return re.sub(rf"(?m)^(  (?:worlds|faunas|floras|faunaSpecies|floraSpecies|species):\n)((?:{one})+)",
                   lambda e: e[1] + "".join(re.findall(rf"(?m)^{one}", e[2])[:KEPT]), text)
 
 
 def offer(cell, keys):
-    """A WAITING cell is in no list, so the Toy Box cannot find it: list it in a short Menu_Main until the game has read
-    the scene. Returns what puts the files back as they were."""
+    """A WAITING cell is in no list, so the Toy Box cannot find it: list it in the menu's catalog, with the handle the
+    game loads it through, until the flight is over. Returns what puts the files back as they were."""
     wanted = cell.cells(keys)                                                # stops here on a key that is no cell, before a list is touched
     was = {ROOT / p: (ROOT / p).read_bytes() for p in LISTS}
     for p, b in was.items():
         p.write_text(shorten(b.decode()), newline="")
-    for m in wanted:
-        cell.enlist(m, (cell.SS.MENU_SCENE,))
+    made = cell.on_demand.ensure([cell.enlist(m, cell.SCENES[:1]) for m in wanted], str(ROOT))
     ours = {p: p.read_bytes() for p in was}
 
     def put_back():
@@ -81,6 +80,9 @@ def offer(cell, keys):
             # only if nobody has written the file since: a `cell.py list` run while the game loads was undone this way once
             if ours[p] != b and p.read_bytes() == ours[p]:
                 p.write_bytes(b)
+        for handle in made:                                                  # a waiting cell's handle goes with its listing
+            if os.path.exists(handle):
+                os.remove(handle)
     return put_back
 
 

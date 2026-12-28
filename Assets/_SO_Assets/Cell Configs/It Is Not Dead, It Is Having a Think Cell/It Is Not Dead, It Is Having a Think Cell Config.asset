@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Dead, It Is Having a Think Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Dead, It Is Having a Think
+  Description: You would have thrown it out. Anybody would. It is brown and it has gone all small and it crackles, and it has been like that since the spring, and somebody did say a few words. And he is not dead. He has let go of everything that he was not using. That is all it is. He let go of ninety seven parts out of a hundred, and he shut his hands. And he is in there, he is thinking about a chair. And then there is one drop. And it goes, tick. And nobody moves. And there is another one, tick, and that is on his hand. And one finger comes up. And then it is all along the bough, you can see it going, one after another they open up their hands, and it is green, it is so green, and it goes right round the corner behind the light. And by the time that you have found your umbrella they are all just standing there, as though nothing had happened. And he says, did I miss anything. And a woodpecker says, you missed the funeral. Fly along the bough, from the brown end to the green end, and round again, and do not throw anything out, not yet, give it until it rains.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2960728fa2ae232fcb74926efbc31c66, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4279093bad4a89d294c88fa43ec11bc9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 78bd2bd5b3420bc971850c1787c52c0d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 8015200
+    RestlessExitVolume: 8012000
+    FrenzyEnterVolume: 8061600
+    FrenzyExitVolume: 8052000

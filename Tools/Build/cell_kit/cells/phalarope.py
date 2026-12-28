@@ -16,7 +16,7 @@ KEY = "phalarope"
 SEED = 1288
 NAME = "It Stirs It First"
 DESCRIPTION = "Its dinner is at the bottom and it doesn't like diving. So it sits on the top and kicks with one foot and not so much with the other, and goes round, once every second, like the last pea in a bowl. The water has to go somewhere, so it goes out at the sides, and more comes up in the middle, and all the shrimps come up with it. It eats them one at a time, and doesn't stop. It isn't giddy. People have looked into it."
-PARTS = {"nucleus": "Shipinabottle", "membrane": "Cilia", "cytoplasm": ("Drop", "streams"), "sky": "Heavysea"}
+PARTS = {"nucleus": "Shipinabottle", "membrane": "Itisallintheneck", "cytoplasm": ("Drop", "streams"), "sky": "Aboutthemenu"}
 ORIGIN = {
     "maker": "a living phalarope on a salt lake",
     "today": "a creature that makes a whirlpool to eat out of",

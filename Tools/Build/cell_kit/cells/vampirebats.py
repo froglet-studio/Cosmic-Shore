@@ -17,7 +17,7 @@ SEED = 1379
 NAME = "She Would Do the Same for You"
 DESCRIPTION = "If it doesn't find a cow for two nights running it dies. It's that close. About one in ten of them comes home with nothing, in the dark, light as a glove, and goes along the row. It strokes somebody under the wing, and it licks their face. And the one who's had a good night, who's as round as a plum, opens her mouth and brings some up. She doesn't have to. She'll go a bit short tomorrow. They aren't sisters, they've just hung next to each other for a long time. But she remembers. If you were asked and you didn't, that's remembered as well. People have worked it all out with sums. It looks like two very small umbrellas kissing. Best not to ask what it is."
 SUBJECT = "A vampire bat bringing up blood to share with a hungry neighbour in the roost."
-PARTS = {"nucleus": "Broomsticks", "membrane": "Bats", "cytoplasm": ("Bloodstream", "even"), "sky": "Undercroft"}
+PARTS = {"nucleus": "Broomsticks", "membrane": "Bats", "cytoplasm": ("Bloodstream", "even"), "sky": "Askmein"}
 ORIGIN = {
     "maker": "living vampire bats, who have known each other for years",
     "today": "a creature that gives half of its dinner away",

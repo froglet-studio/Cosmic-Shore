@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Goes All the Way Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Goes All the Way Up
+  Description: The glacier caught it on a rock. It goes all the way up. There are people on the edge with nail varnish, trying to stop it at the top, and one of them has fallen in and is quite comfortable.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7e591a381132e22d2f25cd2cda5ec15c, type: 3}
+  Sky: {fileID: 2100000, guid: 55ba648034cfb8bf596e59dfb7280597, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: db5413d49cf632956b607888a14b6d50, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e0a3775eecd431693f16df6703a3990c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 58840200
+    RestlessExitVolume: 58837000
+    FrenzyEnterVolume: 58887600
+    FrenzyExitVolume: 58878000

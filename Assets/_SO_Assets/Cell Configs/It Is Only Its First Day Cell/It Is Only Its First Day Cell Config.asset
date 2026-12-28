@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only Its First Day Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only Its First Day
+  Description: The core is the wind. It is only a small one. It came over the hedge at eight o'clock, and it did not know where to go in, and it went round the outside twice. They are striped. It is a big hole at the top and a little hole at the foot, and you go through. That is all that it is. And there is a kitchen window, and Mr. Royle is in it with a cup of tea and a note book, he does the weather, he has not missed a day since his wedding. He looks up at them, and he puts it down. It went through. It held its breath and it went through, and the leg moved a bit, it was only the very end. And Mr. Royle looked, and he put, calm. It went and sat in a ditch. There is a swift who does the line called Bernadette and she has been to Africa. She said that you want to push from the knees. So it did the hedge. It did the dandelions, and it did a lady's hat, it said sorry. And after his dinner he put, light airs. It could not eat its tea. And there was only the one more go in it before dark. It took a run at it from the church. And the whole leg came up, and the other one came up as well, they went straight out, they went crack. Mr. Royle put his cup down. He looked for ever such a long time. He put, gentle breeze. And he underlined it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec65b06330ff33210ea18df457ec2782, type: 3}
+  Sky: {fileID: 2100000, guid: 9f961114f734a94b134f5561c2270b58, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d7c704d7e89b8f8ab8cb1b4d96806ffc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 37f8116303e52b3cbd8085d6e41aef33, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 106707200
+    RestlessExitVolume: 106704000
+    FrenzyEnterVolume: 106759600
+    FrenzyExitVolume: 106750000

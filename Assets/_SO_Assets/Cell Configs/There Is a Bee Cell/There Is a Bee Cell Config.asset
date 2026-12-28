@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Bee Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Bee
+  Description: The core is the bee. It is not as big as that. It only feels like it. It came in at ten past two by the top window, and there were two kings and a queen in the room, and an admiral, and it had taken thirty years to get them all to come. They have been at war since before anybody can remember about a bridge. And not one of them has moved. The admiral has got one leg up. There is a waiter who was in the middle of pouring, and he is still pouring. You can follow where it has been. It went twice round the admiral, and it had a look in the trumpet, and it sat on the crown for a while, and the other king said, very quietly, keep still, I have got you, it is on your left. It is the first thing that either of them has ever said to the other one. It has gone behind the curtain now. They are holding hands.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e666a057188d0dbb597b8a9a3075c2ea, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 24012d22c9cffc9250cd36a6b939393a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 38688d5ab5f07d773800eda0758ca61f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 24100
+    FrenzyExit: 23500
+    RestlessEnterVolume: 319239200
+    RestlessExitVolume: 319236000
+    FrenzyEnterVolume: 319298600
+    FrenzyExitVolume: 319289000

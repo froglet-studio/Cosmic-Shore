@@ -31,9 +31,12 @@ and may name its own nucleus, membrane and cytoplasm in PARTS (cell_parts.py); t
 A new cell is then WAITING (waiting.py): its marker is committed instead of a change to the lists all cells share, so two cell
 branches never conflict. `list` offers every waiting cell everywhere a cell can be played:
 
-    Menu_Main's Cell.CellConfigs    the Toy Box's Cell Selector and the Arkway
-    Voyage's Cell.CellConfigs       the voyages' sea; a location may name the cell as its own world (voyage_slice.json)
+    Menu Cell Catalog.asset         Menu_Main's Cell: the Toy Box's Cell Selector and the Arkway
+    Voyage Cell Catalog.asset       Voyage's Cell: the voyages' sea; a location may name the cell as its own world (voyage_slice.json)
     Resources/WorldLibrary.asset    the launch panel's world choice in arena and arcade modes (arenas.py)
+
+All three name a cell by KEY, so listing one loads nothing until it is chosen (author_cell_catalog.py, on_demand.py,
+Docs/ON_DEMAND_ASSETS.md). Until 2026-12-28 the first two were lists of references in the scenes themselves.
 """
 from __future__ import annotations
 
@@ -57,7 +60,9 @@ for p in (HERE, os.path.dirname(HERE)):
     if p not in sys.path:
         sys.path.insert(0, p)
 import author_arboretum_cell as arboretum  # noqa: E402
+import author_cell_catalog as cell_catalog  # noqa: E402
 import author_shapeshifter_cell as SS  # noqa: E402
+import on_demand  # noqa: E402
 import cell_parts  # noqa: E402
 import everywhere  # noqa: E402
 import subjects  # noqa: E402
@@ -69,7 +74,9 @@ REPO = L.REPO
 SCRIPT = "Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableAuthoredWorld.cs"
 PRISM = "{fileID: 4563009547826722997, guid: ed9defc56162b4b4588e61c20984b6d9, type: 3}"
 COMPONENT = 5270000000000103
-SCENES = (SS.MENU_SCENE, "Assets/_Scenes/Voyage.unity")   # the Toy Box's Cell Selector and Arkway; the voyages' sea
+# The scenes whose Cell offers every kit cell: the Toy Box's Cell Selector and Arkway; the voyages' sea. Each has a
+# catalog (cell_catalog.CATALOGS), and that is the file a listing writes.
+SCENES = (cell_catalog.MENU_SCENE, cell_catalog.VOYAGE_SCENE)
 SITE_KINDS = 31
 MAX_PRISMS = 40000               # the heaviest worlds the game ships are 34-41k (Atlantis 68k)
 WHOLE = 11000                    # PrismLayDecimation.HeaviestWorld over the voyages' stride of 4
@@ -77,6 +84,7 @@ HEARTS = 2                       # colliders a lifeform's heart always keeps on
 ORIGIN = ("maker", "today", "needs")   # what made the subject; what the game does of that now; what it lacks
 SMALL = 0.02                     # the teams' volumes agree to this share
 LONGEST_NAME = 58
+NAME_MARKS = " _-'.,&!()"   # beside letters and digits: what both the Toy Box and a Windows path take
 
 
 def guid(key, name):
@@ -277,6 +285,10 @@ def problems(m, w, flora, fauna, Lad):
         out.append("DESCRIPTION holds a colon or a line break, which breaks its asset")
     if len(m.NAME) > LONGEST_NAME:
         out.append(f"NAME is {len(m.NAME)} characters, over {LONGEST_NAME}: the Toy Box looks up no name over 60, and a path that holds it twice nears what Windows allows")
+    if odd := sorted({c for c in m.NAME if not c.isalnum() and c not in NAME_MARKS}):
+        out.append(f"NAME holds {' '.join(odd)}: Windows can't check out a path with it, or the Toy Box can't look it up (letters, digits and {NAME_MARKS.strip()} only)")
+    if m.NAME != m.NAME.strip():
+        out.append("NAME starts or ends with a space")
     return out
 
 
@@ -384,7 +396,7 @@ def emit(m, w, Lad):
 def unlisted(m):
     """The scenes that should offer the cell and do not."""
     g = guid(m.KEY, f"{m.NAME} Cell Config")
-    return [s for s in SCENES if g not in SS.read(s)]
+    return [s for s in SCENES if not cell_catalog.listed(s, g)]
 
 
 def on_disk(path):
@@ -447,7 +459,8 @@ def run(m, check):
         if m.KEY in waiting.folders():
             print("  waiting to be listed (cell.py list)")
         else:
-            bad += [f"{s} does not list the cell, and it has no marker in {waiting.FOLDER} (cell.py write {m.KEY})" for s in unlisted(m)]
+            bad += [f"{cell_catalog.CATALOGS[s][0]} does not list the cell, and it has no marker in {waiting.FOLDER} (cell.py write {m.KEY})"
+                    for s in unlisted(m)]
         print("".join(f"  NOTE {b}\n" for b in stunted(m)), end="")       # cells from before this was known still pass
     else:
         bad += stunted(m)
@@ -479,14 +492,14 @@ def stale(m, files):
 
 
 def enlist(m, scenes=SCENES):
-    """Offer the cell in the scenes that lack it. Every cell writes the same scenes, so this is never done by two at once."""
+    """Offer the cell in the scenes that lack it: one slot at the end of each scene's catalog. Every cell writes the same
+    catalogs, so this is never done by two at once. The caller writes the handles the game loads a listed cell through,
+    once, after its last cell (on_demand.sync, or on_demand.ensure for a listing that will be taken back)."""
+    key = guid(m.KEY, f"{m.NAME} Cell Config")
     for name in (s for s in unlisted(m) if s in scenes):
-        scene = os.path.join(REPO, name)
-        with open(scene, encoding="utf-8", newline="") as fh:
-            text = fh.read()
-        with open(scene, "w", encoding="utf-8", newline="") as fh:
-            fh.write(arboretum.scene_patch(text, guid(m.KEY, f"{m.NAME} Cell Config")))
-        print(f"  {m.NAME}: listed in {name}")
+        cell_catalog.append(name, key, sync=False)
+        print(f"  {m.NAME}: listed in {cell_catalog.CATALOGS[name][0]}")
+    return key
 
 
 def alone(job):
@@ -650,6 +663,8 @@ def list_waiting():
     for m in cells(keys) if keys else ():
         enlist(m)
         waiting.remove(m.KEY)
+    if keys:
+        on_demand.sync(REPO)
     if keys and not arenas.write(keys):
         return 1
     for name in species:

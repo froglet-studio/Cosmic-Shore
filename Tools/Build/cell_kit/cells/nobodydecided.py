@@ -139,7 +139,7 @@ SHOTS = {
     "face": eye(X * 760 + Z * 620 - UP * 260, X * 640 + UP * 60, 96),
     "back": eye(-Z * 900 + UP * 500, -UP * 900 + Z * 200, 110),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Ripples", "cytoplasm": ("Grain", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Minotaur", "membrane": "Itisforyou", "cytoplasm": ("Grain", "even"), "sky": "Murk"}
 FLORA = [
     {"species": "Fritillary", "element": "Mass", "count": 4, "cap": 5, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Foxglove", "element": "Time", "count": 3, "cap": 5, "sites": W.CLIMB, "scale": 0.35},

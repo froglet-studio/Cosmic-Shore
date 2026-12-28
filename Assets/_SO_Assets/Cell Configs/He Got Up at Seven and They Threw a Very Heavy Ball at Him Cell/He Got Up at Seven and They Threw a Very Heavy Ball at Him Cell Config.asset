@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Got Up at Seven and They Threw a Very Heavy Ball at Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Got Up at Seven and They Threw a Very Heavy Ball at Him
+  Description: It is a garden and there are some men in jumpers and there is a net, and one of them is the president. And he had got a bit fat. And his doctor made up a game. And it is like tennis but you have not got a bat, and the ball is leather and it is as heavy as a big cat. And you catch it, and you throw it back, over a net as high as a bus stop, from where you caught it. And they did it every morning, at seven o'clock, before breakfast. And there were judges, and there was the man who did the money. And they did it in the snow. And they only stopped when a factory hooter went. And then they had orange juice under a tree and talked about things. And he did it for four years and he only missed one, no, two. And he got thin. And nobody has ever played it since, except in the town he came from, and they do it for a cup.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a008cb11f60a38055d1281972bfbcded, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b1824509475c0014aa3daab9472bf71a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 48192200
+    RestlessExitVolume: 48189000
+    FrenzyEnterVolume: 48238600
+    FrenzyExitVolume: 48229000

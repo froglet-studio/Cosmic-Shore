@@ -193,7 +193,7 @@ SHOTS = {
     "under": by(5, 120, 90, -260, 84),
     "skim": by(3, 240, -120, 80, 92, -60),
 }
-PARTS = {"nucleus": "Castle", "membrane": "Crazing", "cytoplasm": ("Sherd", "streams"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Castle", "membrane": "Crazing", "cytoplasm": ("Sherd", "streams"), "sky": "Tenpaces"}
 FLORA = [
     {"species": "Rose", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

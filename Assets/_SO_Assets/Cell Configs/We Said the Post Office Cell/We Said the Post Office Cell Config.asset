@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: We Said the Post Office Cell Config
+  m_EditorClassIdentifier:
+  CellName: We Said the Post Office
+  Description: They started one from each side. They were going to meet in the middle. It was all worked out. And they have missed. That one is up there, and that one is down there, and there is a man on each. They are both looking at the plan. It has been held up the wrong way. And they have shaken hands anyway, he had to lie down, and somebody has gone to get a ladder.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 132dc8241347ab5d548796889219b3a4, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 088a5045d6e3ed1086ea7e0c45ebaee1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c2439c2b5e5dbab1274e06e9f31fe52, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 57361200
+    RestlessExitVolume: 57358000
+    FrenzyEnterVolume: 57412600
+    FrenzyExitVolume: 57403000

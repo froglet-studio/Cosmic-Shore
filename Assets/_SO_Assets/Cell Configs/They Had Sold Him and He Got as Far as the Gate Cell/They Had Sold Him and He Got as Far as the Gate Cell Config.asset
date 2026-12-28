@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Sold Him and He Got as Far as the Gate Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Sold Him and He Got as Far as the Gate
+  Description: It is an elephant and he is lying in the road. And he lived at the zoo in London, and he gave rides, and everybody had had a go on him, even the Queen's children. And then they sold him to a man with a circus in America. And he got to the gate, and he lay down. And they sent a telegram, and it said the elephant is lying in the street, what shall we do. And the man said, let him lie there as long as he likes, it is very good for business. And a hundred thousand children wrote to the Queen. And his friend the keeper got more money if he would not go in the box. And so he winked at him. And in the end he did go, and he had a lot of buns. And that is why a big thing is called a jumbo.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 88065285ed12c590ec80e722889b99be, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 05edafcbce508a4b9d39d01196d8f110, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 60532200
+    RestlessExitVolume: 60529000
+    FrenzyEnterVolume: 60579600
+    FrenzyExitVolume: 60570000

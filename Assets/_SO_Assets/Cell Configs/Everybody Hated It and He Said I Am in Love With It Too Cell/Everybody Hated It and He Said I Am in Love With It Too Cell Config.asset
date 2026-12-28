@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Hated It and He Said I Am in Love With It Too Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Hated It and He Said I Am in Love With It Too
+  Description: There were three hundred people who said it was horrible, and they were all artists, and they wrote to the paper. And they said it was like a lamp post, and it was like a chimney, and they said it was going to fall on them. And there was a man who had his lunch in it every single day, and it was because it was the only place where he could not see it. And there were eighteen thousand bits. And there were two and a half million rivets, and there were men who threw them, red hot, and other men who caught them. And it was only supposed to be for twenty years. And he had thought about the wind and he had not thought about much else. And at the very top he had a flat made. And it had wallpaper, and it had a piano, and there were some nice chairs with tassels. And a lot of rich people said they would pay him anything to sleep in it for one night. And he said no. And he went up there and he did experiments, with the weather. And one time he had Mister Edison to tea. And when it had been twenty years they came to take it down. And he said, but it is a wireless. And it was. And it grows in the summer, by about a hand. And they paint it, and when they get to the end they start again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 017b29560637ae49fb5237cad82128e9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b1bd56871b173e20a5ddd816fb5e837f, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0e52a304791c2f41a7ef0f9b19fd8a26, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5a68e6d23c3daed5828938bd300eb2a2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 27097200
+    RestlessExitVolume: 27094000
+    FrenzyEnterVolume: 27144600
+    FrenzyExitVolume: 27135000

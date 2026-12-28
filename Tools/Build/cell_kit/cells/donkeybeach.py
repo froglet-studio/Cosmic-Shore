@@ -17,7 +17,7 @@ SEED = 1667
 NAME = "He Goes to the Groyne and He Goes Back"
 DESCRIPTION = "He's called Dennis. It's on the front of his hat. There's six of them and they're all tied on to each other, and there's Dennis, he's at the front, he's been doing it nineteen years. And you get lifted on. It's a lot higher up than you'd think. It smells of blanket. And the man clicks, and he sets off, and there's bells, and you go along by the sea as far as the wooden thing, and there's a bucket there that somebody's left. And you say, can we go on a bit. And no. He's got to there and he's turned round. You could put a carrot out, you could put a brass band. There's a dent in the beach where he does it. He's got a law, does Dennis. He has an hour for his dinner, he has Fridays off, there's nobody over eight stone. It's from 1942, it's the first thing the council's ever done. And he goes back a bit quicker than he went. And your mum's got the camera. And there's a picture, and you're crying, and he's looking straight at it."
 SUBJECT = "seaside donkey rides on Blackpool sands, straw hat, donkey charter of 1942"
-PARTS = {"nucleus": "Shields", "membrane": "Geese", "cytoplasm": ("Scallop", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Hemeanttodothat", "membrane": "Hehasgotoff", "cytoplasm": ("Scallop", "even"), "sky": "Justtheonemore"}
 ORIGIN = {
     "maker": "a living donkey, and the council",
     "today": "a man who clicks",

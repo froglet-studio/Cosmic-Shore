@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Echo Has Got a Cold Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Echo Has Got a Cold
+  Description: The core is the parrot. The echo has lost her voice, she is at the back with a scarf on, and people have paid. So they had to get somebody in. He came on the Monday, he is called Ignatius, he had been on a boat. They told him that it was very easy. You wait, and then you say what they said. And he did it beautifully all the morning. Somebody would come in and shout, hello, and it would come back, hello, ello, lo, he did all of the little ones as well. And after his dinner there was a man came in and shouted hello, and it said, hello, what do you want. Well, he did not know where to look. He said that he had only come to hear the echo. And it said, so have I, it is a shame, is it not, how is your mother. And he sat down. He had not talked to anybody since the August. They were at it until ten past six. And it got about. There is a queue now with folding chairs, and it goes past the car park, and there is not one of them has shouted. The echo got better on the Thursday. She has had a listen from the back. And you go in there now, and you say hello, and it all goes quiet for a minute, and you can hear somebody clear her throat. And she says, hello. And then she says, you look tired.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e0a3b7820d20e0cf2b8e77f4cc5e30d6, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8cecaca2583b668374ecb7a68a090560, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0b0a0428cdbcab6e3223d77dde7bee65, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 20800
+    FrenzyExit: 20200
+    RestlessEnterVolume: 150183200
+    RestlessExitVolume: 150180000
+    FrenzyEnterVolume: 150237600
+    FrenzyExitVolume: 150228000

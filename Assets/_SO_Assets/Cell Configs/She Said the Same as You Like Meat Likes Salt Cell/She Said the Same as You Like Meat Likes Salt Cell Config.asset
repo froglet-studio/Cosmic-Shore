@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said the Same as You Like Meat Likes Salt Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said the Same as You Like Meat Likes Salt
+  Description: He had three daughters and he said, how much do you like me. And the first one said, as much as I like being alive. And that was good. And the second one said, better than all of the world. And that was good. And the little one thought about it. And she said, I like you the way that meat likes salt. And he said, right, you can go. And he shut the door. And she went, and she came to a marsh. And she picked a lot of rushes, and she made them into a sort of a coat with a hood on it, so that it went all over her, and nobody could see her good dress. And she went to a big house and she said, have you got any washing up. And they had. And there was a dance, and she said that she was too tired. And when they had all gone, she took it off, and she had a wash, and she went. And the son of the house would not dance with anybody else. And in the morning they said, you should have seen her. And she said, I should have liked to. And it was three nights. And he gave her a ring, and she put it in his porridge. And that was that, so they had a wedding. And her dad was asked and he did not know who it was. And she said to the cook, do not put any salt in, in any of it. And everybody had some, and nobody said anything. And he had some of the meat, and he put his fork down. And he had a bit of the other meat. And he started to cry. And he said, I had a daughter. And she was sitting next to him the whole time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b4c197e29b6a9806dab479bd41c27ff0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7f243a68a9c6132886245a43c313f7e6, type: 3}
+  Sky: {fileID: 2100000, guid: e756ed8d6ab5fd4b94c934c28e90781f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3792a3c26752360a9545096831d8120e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 400b6edf725d671cd92da084745f917e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 77442200
+    RestlessExitVolume: 77439000
+    FrenzyEnterVolume: 77488600
+    FrenzyExitVolume: 77479000

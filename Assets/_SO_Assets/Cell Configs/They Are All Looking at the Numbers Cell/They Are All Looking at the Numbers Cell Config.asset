@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are All Looking at the Numbers Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are All Looking at the Numbers
+  Description: The core is the light with the number in it. It is a three. There has never been such an interesting three. They have all got in, and they have all turned round to face the front, and nobody has said a word since the ground floor. They have made themselves as thin as they can. Somebody has got a very cold umbrella against somebody else's leg, and neither of them is going to be the one to bring it up. A man has just remembered something funny, and it is going to come out, and he is holding on to the rail. There is a smell of egg. Everybody knows who it is, and everybody thinks that everybody thinks that it is them. A very small girl is facing the wrong way. She is looking at all of them, one after another, right in the face, and she is having a lovely time. Now it says four. You can feel it go through the whole of the lift.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 542d3f7357a384012e1bc9f704a484e4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66a340bb0d838f5e7532ebfdc906e2e2, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 86741c27207a715543e0393294089d2b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4dbdcb3295994d0badcdf8e66514ffe0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12700
+    RestlessExit: 12500
+    FrenzyEnter: 26400
+    FrenzyExit: 25800
+    RestlessEnterVolume: 157726200
+    RestlessExitVolume: 157723000
+    FrenzyEnterVolume: 157785600
+    FrenzyExitVolume: 157776000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has One Tooth and He Has Found Something to Do with It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has One Tooth and He Has Found Something to Do with It
+  Description: It had come up on the Sunday. And nobody had asked him. There had been a gum, and he had been used to it, and now there was a thing there like a small rock at the edge of the sea. And it hurt, and he had told them about it, all night. And there was his father, he was walking up and down in one sock. He was singing the only song that he could think of, it was the one from the garage. And at five he sat him down in the chair, and he looked in the tin. And there was a biscuit. It was the kind that you give to people who are ill. And he gave it to him. And he looked at it. It was as big as his face. And he had never bitten anything. He did not know that there was such a thing. And he put it in. And there was a noise. And they both stopped. It was a snap, it was the clearest noise that there had ever been. And there was a bit gone out of the edge, the shape of him. And he looked at it, and he looked at his father. And you could see it come up in him like the sun over a wall. And he had done that. And there was a whole world with edges on. And he looked at the table. Fly in through the bite, over the crumbs, round the core, and out by one of the small holes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7aad5065b6dda4f73ef3816afb5074a5, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 57204dbe74bba707d3a69c9503f7214c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fc20e84561553a001ec245b275b1b71e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 20244200
+    RestlessExitVolume: 20241000
+    FrenzyEnterVolume: 20292600
+    FrenzyExitVolume: 20283000

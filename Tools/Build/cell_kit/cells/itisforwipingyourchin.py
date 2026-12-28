@@ -260,7 +260,7 @@ SHOTS = {
     "parrot": eye([1080, 330, -200], [520, 200, 200], 100),
     "above": eye([-300, 1040, -420], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Gears", "membrane": "Clockwork", "cytoplasm": ("Spoon", "even"), "sky": "Tiles"}
+PARTS = {"nucleus": "Twicealongthetop", "membrane": "Clockwork", "cytoplasm": ("Spoon", "even"), "sky": "Tiles"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

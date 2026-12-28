@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said a Few Words and Then They Had Their Lunch Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said a Few Words and Then They Had Their Lunch
+  Description: It is a tube of paint and it is as big as a boat, and they are digging a hole for it, and somebody has put a daisy on. And there was a painter and he was having his lunch in the garden with some other painters. And one of them said, I have been to see how they make the brown. And it is mummies. It is real ones, out of the pyramids, and they grind them up in a mill. And the first painter said, no it is not, it is only called that. And the other one said, no, I have seen it, there was a foot. And so he put down his fork and he went indoors, and he got his tube, and he said, we have got to bury this now. And so everybody went out on the grass, and there was a little boy and he was somebody's nephew, and he grew up and he wrote about it, and he said I could still show you the place, nearly. And he had a lot of lovely brown pictures and nobody knows who is in them. And they do not make it any more, they ran out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ebf0f2d461281e219502b3c9d05befdf, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9d7cd330a910869f45d7097e8343e62f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 29506fdfba6a0787633ae12bf7c70bad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 41005200
+    RestlessExitVolume: 41002000
+    FrenzyEnterVolume: 41052600
+    FrenzyExitVolume: 41043000

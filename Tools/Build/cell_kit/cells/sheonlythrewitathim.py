@@ -230,7 +230,7 @@ SHOTS = {
     "bull": eye([-820, -420, -1040], [-300, -520, -200], 82),
     "back": eye([-420, 520, 1080], [0, 0, 0], 96),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Lace", "cytoplasm": ("Petal", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Notanotherstep", "membrane": "Lace", "cytoplasm": ("Personalbest", "streams"), "sky": "Settled"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

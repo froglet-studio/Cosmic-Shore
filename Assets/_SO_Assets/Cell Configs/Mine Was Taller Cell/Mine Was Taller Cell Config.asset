@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mine Was Taller Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mine Was Taller
+  Description: The core is his label. It says Forty-One. It all goes on the shelf. They go round at five o'clock with a box, when the last lot has gone up, and it is always gloves. There are nineteen left ones. There are torches, and a set of teeth, and an umbrella with a duck on it, and somebody has gone home without a trumpet. And on the sixth of August, just past the waterfall, there was a husband. He was sat on a bench. He said that she had told him to stay where he was. So they gave him a label, and they put him between the hats and the flask. It is quite a nice shelf. It is dry. The tea comes round. And today a lady has come in, she has got a ticket, and she says that she has lost a husband, it was in the summer. And they said, is it this one. And she put her glasses on. She had a look at him, and she had a look round the back. Ever so nicely, she said no, I am sorry, mine was taller. He had already picked up his coat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9a29d41ba7e06f6e6e777f4bb1f7a1a2, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e08b04876ef022bfd4a928e5537a2c51, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7e66b13caa32c8912e5e2a676d8a8215, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 24500
+    FrenzyExit: 23900
+    RestlessEnterVolume: 78906200
+    RestlessExitVolume: 78903000
+    FrenzyEnterVolume: 78960600
+    FrenzyExitVolume: 78951000

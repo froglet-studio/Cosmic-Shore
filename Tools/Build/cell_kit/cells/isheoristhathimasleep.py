@@ -129,7 +129,7 @@ def tube(w, pts, radii, dom, part, n=12, step=46.0, bands=None):
         for e in range(n):
             g = math.tau * (e + 0.5 * (k % 2)) / n
             o = x * math.cos(g) + y * math.sin(g)
-            fill(w, p + o * r, o, ax, (math.tau * r / n * 0.88, 16, L[-1] / m * 0.88), dom if bands is None else bands(u, e), part, 448.0, 1150.0)
+            fill(w, p + o * r, o, ax, (math.tau * r / n * 0.88, 16, L[-1] / m * 0.88), dom if bands is None else bands(u / (len(P) - 1), e), part, 448.0, 1150.0)
 
 
 def sit(w, c, f, dom, k, arms, part, face=True):
@@ -222,7 +222,7 @@ SHOTS = {
     "crowd": eye([-760, -560, -1160], [-120, -240, 0], 88),
     "back": eye([-820, 240, 1020], [0, 60, 0], 88),
 }
-PARTS = {"nucleus": "Stonecircle", "membrane": "Knotwork", "cytoplasm": ("Feather", "even"), "sky": "Trilithons"}
+PARTS = {"nucleus": "Stonehead", "membrane": "Knotwork", "cytoplasm": ("Feather", "even"), "sky": "Onlyresting"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

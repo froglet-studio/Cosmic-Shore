@@ -17,7 +17,7 @@ SEED = 1477
 NAME = "There Was Some Wool Left Over"
 DESCRIPTION = "It doesn't need one. It lives on a rock in the North Sea and it's got two coats on already, one for the wind and one under that. It's about as high as a table. But somebody was asked, for the visitors, and she did two, she used the wool from the sheep in the same field and it's got the right pattern on, the one that her mother did. It took four sleeves. He stood there. He let her pull it over his head, his forelock came up through the top like somebody getting out of bed, and he's looking at the camera out from under it with an expression. They pulled coal, these did, they never saw the daylight. This one's been on a tea towel. When she'd gone in he ate a cuff."
 SUBJECT = "A Shetland pony wearing a knitted Fair Isle jumper."
-PARTS = {"nucleus": "Derby", "membrane": "Knitting", "cytoplasm": ("Pockets", "even"), "sky": "Patchwork"}
+PARTS = {"nucleus": "Anyprizefromthetop", "membrane": "Lidwasloose", "cytoplasm": ("Pockets", "even"), "sky": "Nowherefast"}
 ORIGIN = {
     "maker": "living ponies, and somebody who can knit",
     "today": "an animal in something that it was given",

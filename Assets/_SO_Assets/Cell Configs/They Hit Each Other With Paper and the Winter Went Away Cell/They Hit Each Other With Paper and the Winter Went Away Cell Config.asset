@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Hit Each Other With Paper and the Winter Went Away Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Hit Each Other With Paper and the Winter Went Away
+  Description: It is a church and there are a lot of children and they are all running round it, and they have got a ball of paper on a string, and they are swinging it. And it is the first of March, in Lanark. And there is a bell, it is a little one, and it does not ring all of the winter. And then it does, it is at six o'clock. And everybody goes. And you run round three times and you hit people on the head with your paper ball, it is only paper, it does not hurt. And you are frightening the winter off. And you shout. And then you have to stand still because there is a man with a bucket, and he throws pennies, up in the air, and everybody goes down on the floor. And nobody knows why they do it. And some people say it is to chase off a wicked spirit, and some people say it is because they used to whip people there. And the winter does go. And it comes back again, but not for ages.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8bcc5c26a512848cae728fdbf303b685, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2de1ec5a9cbbc28158fac69bb33446c3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 54081200
+    RestlessExitVolume: 54078000
+    FrenzyEnterVolume: 54128600
+    FrenzyExitVolume: 54119000

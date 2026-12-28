@@ -17,7 +17,7 @@ SEED = 1432
 NAME = "It Has Gone Yellow Specially"
 DESCRIPTION = "It hasn't made a web. It thinks webs are a lot of work. It found a yellow daisy and got in it and went yellow, it took about ten days, and it's put its arms out and it's going to wait. If the daisy had been white it'd have gone white, which only takes six. It walks sideways, like a crab, and holds its two front pairs of arms like somebody about to catch a beach ball. Here's a bee. The bee can't see it. What's rather clever is that the bee can see something, it's a bit brighter than the rest of the flower, and bees like that, so it's come to this flower and not the one next to it. There's a very small husband standing on her back. He's been there since Sunday. She hasn't noticed him either."
 SUBJECT = "A crab spider (goldenrod spider) in a daisy ambushing a bee."
-PARTS = {"nucleus": "Beehives", "membrane": "Webweaver", "cytoplasm": ("Orchard", "even"), "sky": "Glasshouse"}
+PARTS = {"nucleus": "Thecoral", "membrane": "Webweaver", "cytoplasm": ("Orchard", "even"), "sky": "Glasshouse"}
 ORIGIN = {
     "maker": "living crab spiders, and a living flower for one to match",
     "today": "an animal that waits with its arms open",

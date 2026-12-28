@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Came in to Ask the Way Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Came in to Ask the Way
+  Description: It was the oak. The doctor told it. He said, how much moving about do you do. And it thought about it for quite a long time. And he wrote something down. So they have all gone, they all went together, it was cheaper. And there is a girl there in a very bright vest and she says, and how long since you last did any exercise. And the oak says, there was a gale in 1987. And she has put them on the machine and she has pressed the button. And they are off. And it is quite something, you do not know what it looks like. And there is sap everywhere. And they have been at it for six weeks and they have done two hundred miles, and there is the same poster. It is a poster of a wood. And there is a birch who does it with no trouble at all, reading a magazine. And there is one at the back in a hat and a coat, with a suitcase, and he is going like the clappers, he is purple. And he only came in to ask the way to the station. And nobody has asked him. They think that he is ever so keen. Fly along the belt the wrong way, in between the runners, right round the light, and have a drink of water.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5e6c6bd7d4b8ae73d688f3fbdea0b794, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f3961520794a24aad2349af907a71dea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3c7bcaf3f85c438182a126c2637d53ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 7700
+    FrenzyExit: 7100
+    RestlessEnterVolume: 17060200
+    RestlessExitVolume: 17057000
+    FrenzyEnterVolume: 17108600
+    FrenzyExitVolume: 17099000

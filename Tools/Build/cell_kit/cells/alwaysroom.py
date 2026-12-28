@@ -198,7 +198,7 @@ SHOTS = {
     "back": eye(X * 600 - Z * 200 + UP * 100, -Z * 900 + UP * 60, UP, 112),
     "crab": eye(at(-0.10, 1.75) * 1000, at(-0.52, 1.50) * 800, UP, 84),
 }
-PARTS = {"nucleus": "Bakes", "membrane": "Bottles", "cytoplasm": ("Minnow", "clumps"), "sky": "Waders"}
+PARTS = {"nucleus": "Bakes", "membrane": "Bottles", "cytoplasm": ("Goodcatch", "clumps"), "sky": "Waders"}
 FLORA = [
     {"species": "SeaFan", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "SeaPen", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

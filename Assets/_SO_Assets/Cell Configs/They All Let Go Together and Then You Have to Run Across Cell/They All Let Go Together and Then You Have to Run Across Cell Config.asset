@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They All Let Go Together and Then You Have to Run Across Cell Config
+  m_EditorClassIdentifier:
+  CellName: They All Let Go Together and Then You Have to Run Across
+  Description: There was her and there was her dad and there was the baby. And the baby had got a leaf. And they had said that a leaf was all right. And they had counted, and the baby had let go on two. And there was the middle, that is the worst bit. There is nothing on the water. There is only the bridge, and you have all got your chins on it. And under there it was dark, and there was the stick that she had picked. It had got a bend in it. And there was her dad's, it was a big one, it was more of a log. And they were neck and neck. And there was an eel in there, and it looked up. And it had seen a good many. It had seen a hat. And it put its back under the one with the bend in it, it did not know why, it was only that it had been picked by somebody. And it gave it a push. And up there there was not a sound. And there was a bit of light. And she said, there. And she said, there, there, there. And it was hers, it came out sideways with its bend up in the air like somebody waving. And they all shouted. And there was the big one. And they waited. And there was nothing for a good while. And her dad said, never mind. And out it came, going like a boat, it was in the middle of the river. And there was the leaf on it, sitting up. Fly in with the sticks, under the bridge, round the core, and come out first.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50d2f266c5e65671f1593ed810edea42, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9fdc196b873baf86247ad26bcfa892ad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 41363200
+    RestlessExitVolume: 41360000
+    FrenzyEnterVolume: 41411600
+    FrenzyExitVolume: 41402000

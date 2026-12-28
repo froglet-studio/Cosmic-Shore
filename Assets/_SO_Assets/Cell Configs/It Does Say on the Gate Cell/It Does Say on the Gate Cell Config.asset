@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Does Say on the Gate Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Does Say on the Gate
+  Description: There was a farm and they'd had things took. It was a drill, and then it was a trailer. So he's put a sign up. It says beware of the dog. And they hadn't got a dog. They'd got a pig. And she'd grown up next door to an Alsatian, and she'd picked it up. She barks. It's a very good bark, it's only a bit damp. And a feller's come over the wall at two in the morning and he's heard her. And he's thought, that's a big dog. And he's stopped still. And she's come round the corner of the barn, she's forty stone. And he's shone his torch on her. And he didn't know what to do, he'd brought a sausage. And he's gone back up the wall, and that's where they've found him. He asked for a policeman. And she'd had the sausage. She'd not looked into it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d18b8cc1bbef2519ca4d3ce68de0ff69, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4702e08c08c373c5fb41ed518a12b5c3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a68d30a00984c272c38c41cd69007fb5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 31546200
+    RestlessExitVolume: 31543000
+    FrenzyEnterVolume: 31594600
+    FrenzyExitVolume: 31585000

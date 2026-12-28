@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went the Long Way and It Was Thirteen Thousand Miles Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went the Long Way and It Was Thirteen Thousand Miles
+  Description: He had only had it for a few weeks. And it was the sort with one very big wheel and one very little one, and you sit on the top, and if you stop you fall off. And he went out of San Francisco, and he had some socks, and a spare shirt, and a raincoat, and that was the tent as well. And there was not a road. And so he went along the railway, and there was a tunnel, and there was a train. And once there was a bridge and he had to hang off the side of it with the bicycle in his other hand. And he got to Boston. And nobody had done that. And he thought, I might as well go on. And he went across England, and he went across France, and he had a white hat like a soldier's. And in Turkey they made him ride it round and round for them, in every village, and he had not had his dinner. And in Persia the king rode along next to him on a horse, and he had all his men with him. And they would not let him in to one place, and they sent him all the way back. And in China they threw things. And he got to the sea and he got on a boat. And he had been going for nearly three years, and he had been round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ac8733050860258c60a9dd1c1e7cfc80, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 706cebb46f380819fb59bdae06df8774, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d93f42346eaff5e6e245eefd7bec5054, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 26960200
+    RestlessExitVolume: 26957000
+    FrenzyEnterVolume: 27006600
+    FrenzyExitVolume: 26997000

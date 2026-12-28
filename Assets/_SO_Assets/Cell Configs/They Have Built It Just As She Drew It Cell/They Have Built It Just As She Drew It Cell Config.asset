@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Built It Just As She Drew It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Built It Just As She Drew It
+  Description: The core is the sun. It was the only drawing they could find, and it was on the fridge. The builders were very good about it. They said that it was nice to have somebody who knew what they wanted. So there is a window in each corner, right in the corner, and you have to lie down to look out of two of them. The chimney comes out of the side of the roof, and it points at next door. They had to send away for the smoke. It is a spring. The door is as high as she is, and the flowers are as high as the house, because they are nice. There is a strip of sky at the top and a strip of grass at the bottom, and there is nothing at all in the middle. They asked her about that and she said that it is only air. The dog has got five legs. He is getting on very well with it. And the sun has got a face on, and it is just over the wall there, and it is smiling, it is on all night. Grandad did not have a neck before, either.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d78b68567262c4a611ad650dffd74770, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5190e97425853d85aa856b5873d051d6, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0c3f2c3b54a49db56d669b6050b88948, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a73b9270c4dbdbb49d1a0af4f461054d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 275179200
+    RestlessExitVolume: 275176000
+    FrenzyEnterVolume: 275240600
+    FrenzyExitVolume: 275231000

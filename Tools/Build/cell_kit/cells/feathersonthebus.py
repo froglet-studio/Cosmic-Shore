@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -330,6 +331,7 @@ def build(w):
     parade(w)
     town(w)
     core(w)
+    air.fill(w, "hat", "flags", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="note")
     land.first(w, "wheel", "eye", "drum", "person", "bus", "stilt", "dancer", "feather", "window", "lorry", "roof", "house", "bunting", "road", "yard", "sea", "core")
     room.open_starts(w)
 

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Meant to Be a Witch Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Meant to Be a Witch
+  Description: The core is the witch. He puts his torch on it. He says, and here we have the Witch. And they all go ah. He says, you can see the nose, and there is the hat, look, and she is stirring something. And they all look, with their heads on one side, and somebody says oh yes. Nobody can see it. They could not see the Camel, or the Praying Monk, or the Leaning Tower. A man at the back said that he could see the Camel, but he was looking at the wrong rock. It has been in the book since 1883. The guide has done this four times a day for nineteen years, and he cannot see it either. He has never told anybody. He thought that it was him. And then there is a very small girl on somebody's shoulders, and she says, quite loud, that is a duck. And it all went quiet. And one after another they all went, oh, and he got his torch and looked at it again, and it is, it is a duck.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9caf79712300e244ac972002cfe0c7b8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5d8b3826b351549096d9360e8b0a0d95, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7220bf0a05acfc4a3188d9fcfa06a2e1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 81359200
+    RestlessExitVolume: 81356000
+    FrenzyEnterVolume: 81413600
+    FrenzyExitVolume: 81404000

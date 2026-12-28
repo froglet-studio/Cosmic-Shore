@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Nearly Twelve Since 1987 Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Nearly Twelve Since 1987
+  Description: The core is a balloon. She is the big one, and she has got a star on her. There is a string, and it goes to a hook, and at midnight a man in a red coat pulls it and down they all come. That is the idea. It was 1987, and he pulled it, and it stuck. They heard the bells. They heard everybody sing it, and there was a bit of a pause, and then they all went and got their coats. And it has been stuck ever since. He does pull it. They get themselves ready every time, they get right up to the edge, and there is the counting, and there is the pause. They have gone a bit small. There is one called Gloria who is mostly wrinkles, and she has kept everybody going. She does them a song. She said, it is only three minutes to, dears, it is always only three minutes to. And tonight there was a little girl down there in her socks, she ought to have been in bed. She had got one on a ribbon from the fish shop. And she let go of it. It was a red one, it was brand new, and it came up, and up, and it did not know anybody. It said, sorry, is this the line for down? And it bumped the hook. Nobody had even started counting. Gloria went first. She said that it was much further than she thought, and that it was lovely.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d289ead73e5a35517115529a2805dc9e, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 48239d882580185541e873b6ce9e99c0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b275f2b24ad66a84c305611a300ebee5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 55517200
+    RestlessExitVolume: 55514000
+    FrenzyEnterVolume: 55571600
+    FrenzyExitVolume: 55562000

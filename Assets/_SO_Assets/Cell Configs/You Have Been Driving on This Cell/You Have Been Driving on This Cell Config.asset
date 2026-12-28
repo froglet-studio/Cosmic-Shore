@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have Been Driving on This Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have Been Driving on This
+  Description: The mountain is up on the ramp. The mechanic has got a lamp and is sucking his teeth. You have been driving on this. A goat is sitting in the waiting room with a magazine.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c54ff9bba71e9c373caabac9c49d40fa, type: 3}
+  Sky: {fileID: 2100000, guid: 1880bfc53f6b3ac62c09005aebc83c32, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a52f0a89c2c3f4a61b68ba9b7cdd4529, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 151027025845c0251a3b1aa30a254ced, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 85416200
+    RestlessExitVolume: 85413000
+    FrenzyEnterVolume: 85463600
+    FrenzyExitVolume: 85454000

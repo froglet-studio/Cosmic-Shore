@@ -39,6 +39,48 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void AnAreaIsHidden_OnlyWhenTheCoverHoldsAllOfIt()
+        {
+            var cover = new Rect(0f, 0f, W, H - 84f);   // the configure window's veil, under the top bar
+            Assert.IsTrue(HiddenWorldCrop.Contains(cover, new Rect(100f, 40f, 1750f, 844f)), "the Arcade's card list");
+            Assert.IsTrue(HiddenWorldCrop.Contains(cover, new Rect(-0.4f, -0.4f, W + 0.8f, 500f)), "half a pixel of slack");
+            Assert.IsFalse(HiddenWorldCrop.Contains(cover, new Rect(0f, 0f, W, H)), "the top bar still shows");
+            Assert.IsFalse(HiddenWorldCrop.Contains(cover, new Rect(-2f, 0f, 500f, 500f)));
+        }
+
+        [Test]
+        public void DrawnAfter_FollowsTheBranchesUnderTheNearestCommonParent()
+        {
+            var root = new GameObject("root").transform;
+            try
+            {
+                Transform Child(Transform parent, string name)
+                {
+                    var t = new GameObject(name).transform;
+                    t.SetParent(parent, false);
+                    return t;
+                }
+
+                var arcade = Child(root, "arcade");
+                var card = Child(Child(arcade, "body"), "card");
+                var configure = Child(root, "configure");
+                var veil = Child(configure, "veil");
+                var preview = Child(configure, "preview");
+
+                Assert.IsTrue(HiddenWorldCrop.IsDrawnAfter(veil, card));
+                Assert.IsFalse(HiddenWorldCrop.IsDrawnAfter(card, veil));
+                Assert.IsFalse(HiddenWorldCrop.IsDrawnAfter(veil, preview), "the window's own content is on top of its veil");
+                Assert.IsFalse(HiddenWorldCrop.IsDrawnAfter(veil, configure), "a parent is not behind its child");
+                Assert.IsFalse(HiddenWorldCrop.IsDrawnAfter(configure, veil));
+                Assert.IsFalse(HiddenWorldCrop.IsDrawnAfter(veil, veil));
+            }
+            finally
+            {
+                Object.DestroyImmediate(root.gameObject);
+            }
+        }
+
+        [Test]
         public void TheCroppedView_PutsEveryPointOnThePixelItHad()
         {
             Rect view = HiddenWorldCrop.VisibleStrip(new Rect(0f, 0f, W, H - 84f), W, H);

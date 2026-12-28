@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is Just Going into a Tunnel Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is Just Going into a Tunnel
+  Description: The core is a jar. It has got three dots in it. When a train goes into a tunnel, and somebody is on the telephone, and they say, are you there, hello, are you there, the other end of what you were going to say does not just stop. It has got to go somewhere. It comes down here, and it is all in jars. There are eleven thousand. This one says, and whatever you do, do not open the. That one says, it was in the fridge the whole time. There is a very small one that says, me too. A lady called Mrs Okafor looks after them. She has got a trolley and a hat. She does them in order, and she takes each of them back up when the person is asleep, and she says it into their ear, and they wake up and they think that they have remembered something. She is nine years behind. But she has done the small one tonight, out of its turn. She is not supposed to. She went all the way up with it by herself, on the last train, holding it with both hands, so that it did not get a bump.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e96d953e6b97d1e9cb7e8173527844d3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 281fd687d11d49e7eea47db987f4dce2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 115448200
+    RestlessExitVolume: 115445000
+    FrenzyEnterVolume: 115508600
+    FrenzyExitVolume: 115499000

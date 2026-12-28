@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Pond Is Always the Last One Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Pond Is Always the Last One Down
+  Description: The core is the duck pond. It is always the last one down. It was the children who tied the rope on to the windmills, and there was no wind, so nobody minded. Then there was some wind. It comes round every eleven seconds, and somebody shouts, and jump, and you do. The cows were the first ones to get it right. The church shuts its eyes. You put the kettle on and you jump and you get the cups out. It is not a thing that you can stop, because you would have to go and untie it, and it is a long way, and you would only get there between jumps. They are on four thousand and six. Nobody has been out yet. The ducks think that this is what ponds do.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b0c10d245fe037165c025b3399ebf26d, type: 3}
+  Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6164582fb1e5bd76791f3f52155b9d65, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 236fc8ec79b6989e17aa1d649fd07cbd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 286739200
+    RestlessExitVolume: 286736000
+    FrenzyEnterVolume: 286800600
+    FrenzyExitVolume: 286791000

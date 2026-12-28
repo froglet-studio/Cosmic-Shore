@@ -39,3 +39,13 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **Letters are mirrored** when x offsets run the wrong way for the face they stand on. Look at one word before drawing the rest.
 - **Rings of confetti or teacups hide the picture.** Choose streams, and a thin mote (Needles, Pencil, Shaving), for a cell with small things in it.
 - **A plate on a door that stands ajar** (handle, sign) is moved out along the DOOR's own face, not the wall's.
+
+- **Marks on the front of the core that vanish were in a pilot's starting place.** `room.open_starts` takes out the prisms in the way, and which ones changes with everything else in the cell. Set the mark flush (middle at 508, not 530 or more) and keep it inside 0.45 of the outline.
+- **A numeral is made of straight bars** (seven-bar digits), 74 wide, on the curve of the core. Curved strokes cut into themselves at the bends. Plus x is LEFT on the screen: a 3 has its uprights at minus x.
+- **A thin ring at `Z * 205`, radius 516 to 524,** makes the core a coin, a lamp, a clock or a door knob from every side at once.
+- **A crowd over 11,000 prisms**: fewer prisms to a person before fewer persons. `walker(..., hat=None)` where something else sits on the head.
+
+- **A handle or an arm that goes sideways** must show its broad face: give `w.plate` the normal Z, not the cross of its own direction with Z, or the pilot sees a line.
+- **An arrow head that touches its shaft loses its tip**, because the later prism yields. Stop the shaft short and draw the tip first.
+
+- **The three teams must come out within about five in a hundred of each other**, whatever the picture wants. Move one large plain surface (a floor, one wall stripe, a roof) to the lightest team. Never trim the picture to get there.

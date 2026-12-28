@@ -17,7 +17,7 @@ SEED = 1620
 NAME = "It Looked Like a River from Up There"
 DESCRIPTION = "It's the M4, it's ten past eight, and it's been raining since Tuesday. And there's a swan. It's come in to land, it's put its feet out and it's leaned back like they do, and it hasn't gone in. It's gone along. It's sat down in the middle lane. It's looking at it. It's tapped it with its beak. Well, it's ever so cross. It's put its wings up. There's a lorry driver got out with a coat, and he's gone up to it, and he's come back. So nobody's going anywhere. It goes all the way back to Reading. People have got out, they're talking to each other, there's a lady giving out satsumas. And there's a man who's been driving up and down here for nineteen years, and he says, I never knew there was a field. They had it in a blue bag in the end with its head out of the top, sat up in the front of the van. They took it to a real one. It got in and it went off and it never looked round."
 SUBJECT = "A living mute swan landed by mistake on a wet motorway, wings raised, with cars queueing."
-PARTS = {"nucleus": "Splash", "membrane": "Veins", "cytoplasm": ("Rain", "streams"), "sky": "Gauze"}
+PARTS = {"nucleus": "Motorcycle", "membrane": "Motorworks", "cytoplasm": ("Rain", "streams"), "sky": "Toedancers"}
 ORIGIN = {
     "maker": "a living swan, and a good deal of rain",
     "today": "a man from the traffic",

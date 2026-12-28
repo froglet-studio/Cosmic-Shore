@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Drip Was the Best Thing in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Drip Was the Best Thing in It
+  Description: The core is the drip. It is a new piece, for the piano, and it is nearly all gaps. That is the point of it. There is one note, and then there is a gap, and you think about it. They thought that a cave would be nice. And he sat down, and he looked at the piano for a time, and he played the note. It was a very good note. And in the gap, there was a drip. He looked up. He played the next one, and he waited, and it was right on the beat. It went on like that for forty minutes. It was never late. The conductor went and had a word with it, afterwards, behind a rock. He has got nothing against it as a drip. But it was in all of the newspapers. They said that the piano was not bad, and that the drip was a joy. And so they have had to give it a room of its own, with a lamp, and a towel. It has got a bow tie. It is doing Vienna in the spring. It says that it only ever wanted to get to the floor.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 35185a1c2725eefc10647e53f7efcac3, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e1c3b9734114021563d7b84aa7e9777a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0da03e12e73ce51d402eb25008a200dc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 104228200
+    RestlessExitVolume: 104225000
+    FrenzyEnterVolume: 104289600
+    FrenzyExitVolume: 104280000

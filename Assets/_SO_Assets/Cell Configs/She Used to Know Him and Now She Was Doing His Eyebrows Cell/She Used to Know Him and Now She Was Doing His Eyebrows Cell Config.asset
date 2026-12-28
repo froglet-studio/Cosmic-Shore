@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Used to Know Him and Now She Was Doing His Eyebrows Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Used to Know Him and Now She Was Doing His Eyebrows
+  Description: The man she lived with was a doctor, and he made ears out of wax, so that people could learn ears. And he made one of a whole person. And people paid to look at it, and it was more than they paid for the doctoring. So he showed her how. And you do the face first, and you put straws up the nose, and they have to keep still. And then you do the eyes, and they are glass, and then you do the hair, and that is one at a time, and it is a hundred thousand. And she was so good at it that she went to live at the palace, and she taught the king's sister to do flowers. And then nobody was allowed to like the king. And they came to the door, and they said, do this one. And it was somebody she used to have breakfast with. And she had to do it on her knee. And so she did it, and she did it properly. And when all that was over she packed them up in a cart, and there was straw round everybody. And she got on a boat. And she went round and round England for thirty three years, in the rain, with her little boy. And at the end she did herself. And she is by the door, and people ask her where the toilets are.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2f9aa29b3e1adfcde0850bab197fd590, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: caec31b61dad21f9bfffb6424bdc7c23, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 26863200
+    RestlessExitVolume: 26860000
+    FrenzyEnterVolume: 26910600
+    FrenzyExitVolume: 26901000

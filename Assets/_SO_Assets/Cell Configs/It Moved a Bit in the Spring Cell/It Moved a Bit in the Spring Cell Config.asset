@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Moved a Bit in the Spring Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Moved a Bit in the Spring
+  Description: Nobody remembers where it was going. There are gardens on the roofs of the buses and a school in a lorry. A woman was born in the green car and lives in the blue one, two in front. There is a washing line between every pair of lamps. Someone at the back still sounds the horn at eight, and that is how they know to get up. At the very front there is a man looking for his keys. Fly over the roofs from the back to the front, and you can see that the road is empty.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b82c5a4c984a7a8df9cfed5243244e0f, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 152b41ce7cab435df4c3ea7d24eddf06, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1d004b8daffca7d8fd3dac86a0eecbdd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 75088200
+    RestlessExitVolume: 75085000
+    FrenzyEnterVolume: 75135600
+    FrenzyExitVolume: 75126000

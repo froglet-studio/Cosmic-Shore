@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Put We All the Way Through and It Was Only Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Put We All the Way Through and It Was Only Him
+  Description: It is a cat and he is a doctor of physics. And there was a man, and he had written about atoms and how cold they were, and it was ten pages. And his friend read it and said, it is very good, but you have put we, and there is only one of you. And it was a typewriter, so he would have had to do it all again. So he put his cat down as well. And the cat was called Chester, and he put F D C Willard, and that was for felis domesticus, and Willard was his dad. And it was printed. And people wrote to the cat. And somebody rang up to talk to one of them, and the man was out, and they said, can I speak to Willard then. And he signed some of them with his paw. And after that he wrote one on his own, and it was in French.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a6bd2a86b597b809bd06665fb01ae3eb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1c60ae277f51d0533fdb776bc6f2f003, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8e8a2e884136bc34e2825d94b226c948, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 33222200
+    RestlessExitVolume: 33219000
+    FrenzyEnterVolume: 33268600
+    FrenzyExitVolume: 33259000

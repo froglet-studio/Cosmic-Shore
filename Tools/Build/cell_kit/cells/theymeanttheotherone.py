@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -417,6 +418,7 @@ def build(w):
     cactus(w)
     desert(w)
     core(w)
+    air.fill(w, "cactus", "river", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="parcel")
     land.first(w, "hat", "head", "arm", "man", "number", "plan", "lamp", "bus", "pane", "box", "block", "parapet", "pier", "arch", "face", "road", "boat", "flower", "cactus", "water", "land", "core", "core")
     room.open_starts(w)
 
@@ -449,7 +451,7 @@ SHOTS = {
     "rows": look(at(650, -150, 160), at(420, 40, 60), 104, UP),
     "far": look(-F * 900 - S * 560 + UP * 420, UP * 420, 104, UP),
 }
-PARTS = {"nucleus": "PuzzleBall", "membrane": "Arches", "cytoplasm": ("Repairs", "clumps"), "sky": "Saguaro"}
+PARTS = {"nucleus": "PuzzleBall", "membrane": "Walkingthedog", "cytoplasm": ("Repairs", "clumps"), "sky": "Apointtomake"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

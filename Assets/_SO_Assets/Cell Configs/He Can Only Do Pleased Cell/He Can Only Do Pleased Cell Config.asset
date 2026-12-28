@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Can Only Do Pleased Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Can Only Do Pleased
+  Description: The core is the mirror. You have got to do an hour a day in front of it. It is three years, and then you go on a church, and you have got to be able to look at people so that they hurry up and go in. They do Horrid, they do Very Horrid, and in the last year there is the tongue. And there is Sidney. He has got the wings, he has got lovely ears. But he can only do pleased. He has tried. Miss Grimsby said to him, think of something that you do not like, Sidney, and he had a really good think, and he remembered that it was pudding. She has held it down for him at the corners with her thumbs. And on the last day there was a bishop came, he had his umbrella up, he went along the row. It was dreadful, there were four of them that made him jump. And he got to the end and there was Sidney, soaking wet, beaming at him. Well, nobody breathed. Miss Grimsby said that he had had a cold. And the bishop had a good long look, and he said, do you know, I have got just the door. It is the children's one, at the hospital, round at the side. He is up over the top of it. They go in under him, and they look up, they all do. When it rains they send it down the other pipe, so that it does not run in his mouth.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2de6b479e2e817b244293fd4170bd5b, type: 3}
+  Sky: {fileID: 2100000, guid: 5925b461c4f42c1c905cdbcf53b431a2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 726d7beddf8574d8a583a48536a3c4e5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ce286cf6c6d023ebea9dc58059c5a313, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12700
+    RestlessExit: 12500
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 173603200
+    RestlessExitVolume: 173600000
+    FrenzyEnterVolume: 173662600
+    FrenzyExitVolume: 173653000

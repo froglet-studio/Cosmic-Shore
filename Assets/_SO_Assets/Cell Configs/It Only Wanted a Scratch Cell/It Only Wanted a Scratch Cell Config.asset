@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Wanted a Scratch Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Wanted a Scratch
+  Description: An elephant sat on a very small car, with the core in its lap. They'd stopped to let it cross. And it's not crossed. It's had a look at the car, and it's turned round, and it's leant on it, and it's had a rub. And then it's sat down. It's got four tons of it to sit down. And all the windows have gone. And they were in it, they'd got a flask. And they've had to ring up the insurance. And she's said what sort of vehicle was it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 368654d208fd59ccde525632bfb5092c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3433ebfc30a6ff575304b9776e4c1080, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: a965bd137382d5bd070079d035b6b6c4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 13b026fab5933a087d302e9ac7f5a12b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 36b78f39f00cdb5d89dd825fec5804bf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 31820200
+    RestlessExitVolume: 31817000
+    FrenzyEnterVolume: 31871600
+    FrenzyExitVolume: 31862000

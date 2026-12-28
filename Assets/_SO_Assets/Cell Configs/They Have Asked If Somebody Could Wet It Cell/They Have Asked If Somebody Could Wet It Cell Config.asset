@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Asked If Somebody Could Wet It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Asked If Somebody Could Wet It
+  Description: Nine penguins and a slide, and it goes once round the core on the way down. They'd got out on the Sunday. The gate was open, and it was all downhill. And there's a playground at the bottom. They've gone straight to it. They've looked at the swings, and they've thought, no. And they've queued up. They're very good at that, nobody's pushed. And the first one's got to the top, and it's stood there, and it's had a look back at everybody, and it's gone down on its front with its arms out. And it's made a noise that nobody at the zoo's ever heard. And there's a mum come with two in wellingtons, and they've stopped at the gate. And one of the penguins has moved up. The keeper's come at four with a bucket. He's had to wait for the queue. He's had eleven goes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 256565b3a3f236417c52530d5ae1091a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b0c10d245fe037165c025b3399ebf26d, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 445c7b03df4270e017b525a15b13e9b5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aecd26c5bc9b9d3cf1dc869379fd1c03, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 15800
+    FrenzyExit: 15200
+    RestlessEnterVolume: 44690200
+    RestlessExitVolume: 44687000
+    FrenzyEnterVolume: 44740600
+    FrenzyExitVolume: 44731000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Seen Him Do It a Hundred Times Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Seen Him Do It a Hundred Times
+  Description: A dog driving a tractor, and the core's the engine. He'd only got down to shut the gate. He'd left it running, he'd left the brake off, and the dog was on the seat because it's always on the seat. And it's put its foot on something. And it's gone down the field, quite straight. It's gone through the hedge. It's gone over the road, and there was a lady coming the other way, and she's said the dog had looked at her. It's gone out the other side. And it's sat there with both its paws up on the wheel and its ears back. And it isn't barking. It's concentrating.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 0fa164123015659617bce5a879f26b4b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0d92f4e90f08c2d5d3ed90256e7a663d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c813fa8da840ed11294790092951a703, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 18400
+    FrenzyExit: 17800
+    RestlessEnterVolume: 81969200
+    RestlessExitVolume: 81966000
+    FrenzyEnterVolume: 82017600
+    FrenzyExitVolume: 82008000

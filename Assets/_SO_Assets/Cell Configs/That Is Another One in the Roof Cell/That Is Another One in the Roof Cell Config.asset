@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is Another One in the Roof Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is Another One in the Roof
+  Description: The core is the ball. It is the last one. It is a very good pitch, it is dry, and it is flat, and it never gets rained off. They have got lines, and two goals, and a man who comes in with a flask to watch. It is only the roof. It is all spikes. And Colin does not know how to keep it down. There are sixty three up there already. You can see them, all along, like fruit. There are some brown ones with laces in from before the war. They used to have a boy with a long pole. And it is nil nil, and it has been nil nil since 1931, because nobody has ever had one ball long enough. And tonight it is Colin, with just the keeper to beat. And everybody has gone very quiet. Everybody is looking at the roof. And he hit it, and it went up, and it hit the first ball that ever went up there, and it stuck. And there was a sort of a pause. And then they all came down at once. The keeper got nine of them. It is fifty four nil.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a6bd2a86b597b809bd06665fb01ae3eb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2a43d177ec1ddd572ab12f655c73bbd0, type: 3}
+  Sky: {fileID: 2100000, guid: 692e84e68e8e12514754a6c6c07d4a04, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f4a10aad621c5c75469bb087486b54f1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0e2767c6e4b0489b8627e4e379b7aacb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 98317200
+    RestlessExitVolume: 98314000
+    FrenzyEnterVolume: 98371600
+    FrenzyExitVolume: 98362000

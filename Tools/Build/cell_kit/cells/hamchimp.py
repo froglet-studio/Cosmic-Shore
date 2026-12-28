@@ -17,7 +17,7 @@ SEED = 1751
 NAME = "He Did Everything They Asked and Then He Had an Apple"
 DESCRIPTION = "It's January, 1961, and there's a rocket going up from Florida, and they want to know if you can do anything when you're up there. So they've sent a chimpanzee. He's called Ham. He's three. And he's got a seat made to fit him, and there's a blue light, and when it's on he's to push a lever. And he's a bit quick. Well, it's gone up too fast and it's gone too high and it's come down in the wrong bit of the sea. And they've looked at the numbers, and he never missed. He was a bit slower at one point, by about a blink. So that's how they knew. A man went in the May. And they've opened the lid on the ship and there's a hand come out, and they've shaken it. And they gave him an apple. And they've asked him to get back in it for the photograph, and he would not."
 SUBJECT = "Ham the chimpanzee in the Mercury-Redstone capsule, January 1961, pulling levers in space"
-PARTS = {"nucleus": "Orrery", "membrane": "Veins", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Orrery", "membrane": "Firstclasspost", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
 ORIGIN = {
     "maker": "a living chimpanzee called Ham",
     "today": "the men who wanted to know",

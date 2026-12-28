@@ -17,7 +17,7 @@ SEED = 1703
 NAME = "She Would Like to See Its Licence"
 DESCRIPTION = "There's a man with a drone, it's from the council, it's doing the shoreline. It's got a camera on and it costs nine hundred dollars. And it's going along, bzzzz, and it's going ever so well. And there's an eagle in a tree. And she's thinking, whose is that. It's going up and down on her beach. It's not said anything. And she's got up. And he's looking at the picture on his little screen, and it's sea, and it's sea, and it's sea, and it's a very big foot. And then it's the sky. And then it's the bottom of a lake. And they've had to fill a form in. And it says, damage to equipment, how. And he's put, eagle. And they've sent it back, and he's put it again. And there's a lady rang him up from the eagles, and she was laughing. She said, she could have been annoyed, or she could have been hungry, or she might just not have liked the noise. He never got it back. She's still got one of the propellers."
 SUBJECT = "A bald eagle seizing a quadcopter drone out of the air with its talons over a lake, propellers and operator below"
-PARTS = {"nucleus": "Gears", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Gears", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Hewentthatway"}
 ORIGIN = {
     "maker": "a living bald eagle, and a drone from the council",
     "today": "a man filling a form in",

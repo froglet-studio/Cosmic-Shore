@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Kissed It in 1974 and He Has Not Stopped Since Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Kissed It in 1974 and He Has Not Stopped Since
+  Description: The core is the stone. You lie on your back, and somebody holds your knees, and you lean out over the edge, upside down, and you kiss it. And then you can talk. That is what it does. You will never be stuck for a word again. They have all had a go. There was a bishop, and a man who sells carpets. And there was Desmond. He was a very quiet boy. He came with the school. He had not said anything since the Tuesday, and that was only pardon. And he kissed it, and he got up, and he brushed his knees, and he said, well now. That was in 1974. It is one sentence. It has not come to the end. It has had the weather in it, and his aunt, and what the aunt said, and it has gone round the tower four times and it is on its way round again, and you can hang your coat on it. People step over it. There was a full stop, once, in the spring of 1988, and everybody looked up. It was a comma. The stone says that it has got a bit of a headache.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9c662885a6256ec748d94653ab3c3669, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 65841ed39ab5a08c88890638e3c986f1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 150621200
+    RestlessExitVolume: 150618000
+    FrenzyEnterVolume: 150673600
+    FrenzyExitVolume: 150664000

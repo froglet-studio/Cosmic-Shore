@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has a Very Good Head on Its Shoulders and Nothing Else Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has a Very Good Head on Its Shoulders and Nothing Else
+  Description: People had always said so. They said it as soon as it came through the door. And it was a tall one, it was in a proper glass, and it had a head on it three inches high, and it did not go down. And the others had all gone flat by nine. And it stood there. And people took photographs with it. And there was a small dog under the table, and it could see in from the side. And it could see all the way through, and there was nobody there, there were only a few bubbles going up. And they were going up one at a time, very slowly, as if they had been asked to look busy. And it got late. And somebody had put the chairs up. And the glass said to the dog, do they like me, or is it the hair. And the dog had not been asked a thing like that before. And it thought about it. And it put its paws up on the edge, and it leaned over, and it had a very small drink. And it sat down. And there was froth all up its nose and on both of its eyebrows. And it said, no. It said, it is you. It is quite sharp. And it went on sitting there. Fly in along one of the points, over the seeds, and round the core, and out by the next, and do not sneeze.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4b97dc9db79b64e8773cf8962d084d28, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 55bb8caf44a03227c29da12b98a556c8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 7800
+    FrenzyExit: 7200
+    RestlessEnterVolume: 21289200
+    RestlessExitVolume: 21286000
+    FrenzyEnterVolume: 21336600
+    FrenzyExitVolume: 21327000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got One Penny and It Has Got to Be the Right One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got One Penny and It Has Got to Be the Right One
+  Description: There was a bell on the door. And there were ninety jars. And he had got it hot in his hand, he had had it in there since Wednesday. And there was a queue behind him by now, it went out past the pump. And the lady had got her elbows on the counter. She did not hurry anybody. And he said, what are those. And she got it down. And he smelled it, and he shook his head, and she put it back. And there was a man who had only wanted some string. And it got to be the evening. And they lit the lamp. And the people had started to sit down, and somebody had got an accordion with him. And he had got it down to two. And there was one that was red and white, and it went round and round. And he put his penny on the counter. And she reached for it. And he said, wait. And ninety people groaned. And he said, which one would you have. And she had been in there for forty one years, and she had never once been asked. And she had to think. And she took her glasses off. And she went along, right along to the end, and there was a jar behind the others. And there was one in it. And they had half each. Fly in along a stripe, round the eye and the core, and out along another, and take all the time that you like.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b1bd56871b173e20a5ddd816fb5e837f, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c4a5e60fb4dd91efe3c461d571730e5b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8d81ab15752b20a20d2813356e56687f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 27112200
+    RestlessExitVolume: 27109000
+    FrenzyEnterVolume: 27159600
+    FrenzyExitVolume: 27150000

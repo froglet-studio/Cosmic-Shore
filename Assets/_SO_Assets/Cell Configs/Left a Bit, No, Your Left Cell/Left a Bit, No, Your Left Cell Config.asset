@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Left a Bit, No, Your Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: Left a Bit, No, Your Left
+  Description: There is a queue for it. And you put your hands up, flat, like that, as though it was heavy. And somebody goes a long way back with the camera, and lies down. And he says, left a bit. No, your left. And from there you are holding up a tower. And from everywhere else you are a grown tree standing in a field and pushing nothing at all. And there are thirty of them doing it. And there is an elm, and she got there on the coach at ten, and she put her hands up for the photograph. And it took the photograph. And everybody went for an ice cream. And she thought, but hang on. And she has not moved. It is nearly dark. And her arms are killing her. And the tower says, you do know that I have been like this since the third floor. And she says, I know. I know that. And she says, but what if it is me. Fly in through the arches, and round and up and out at the top where the bells are, and down the leaning side, and left a bit, and hold it, hold it, and there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 70bd8b6164d15889019726edba525036, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2128aee771a54ad055d946c7d2a450de, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 86a26791e49d1c937538bd386b5e45c7, type: 3}
+  Sky: {fileID: 2100000, guid: 9315630c3ecd9de639d0d829839b0b93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a74cff115da523df8918128920ec228b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7caa3851c7b449b2d51681358773d807, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 9421200
+    RestlessExitVolume: 9418000
+    FrenzyEnterVolume: 9468600
+    FrenzyExitVolume: 9459000

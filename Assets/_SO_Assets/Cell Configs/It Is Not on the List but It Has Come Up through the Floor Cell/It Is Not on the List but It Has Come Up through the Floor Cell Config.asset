@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not on the List but It Has Come Up through the Floor Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not on the List but It Has Come Up through the Floor
+  Description: It had come up behind a bus garage. And it had come up in the ladies. And there was a man who poured tar on it, and it came up through the tar. And it had never had a kind word. And they called it that, tree of heaven, and it thought that they meant it. So it went. It took it about sixty years, it went up the side of the flats. And there was the gate. And there was a gentleman with a book, and he ran his finger down it. And he said, how do you spell it. And he said, no. And it said that it did not mind waiting. And he looked at it a bit. And he said that there was nothing personal, it was only that it had got a name for itself. And he had to shut the gate, for the night. And in the morning he unlocked it. And there it was on the inside, about so high. It was coming up between two of the clouds. And he looked at his book. And there was a small girl there who had known one, it was all that you could see out of her window. And she had gone over and got hold of it. And he looked round. And he wrote it in. Fly in at the gate and round the back and out over the top, he is not looking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 79f700d00be7a9c2ad8fabf7dfa0dd7e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 93e8a3938b83c9c2119e354e7efdd7ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2400
+    RestlessExit: 2200
+    FrenzyEnter: 6700
+    FrenzyExit: 6100
+    RestlessEnterVolume: 28512200
+    RestlessExitVolume: 28509000
+    FrenzyEnterVolume: 28559600
+    FrenzyExitVolume: 28550000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been All the Way Round It Twice Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been All the Way Round It Twice
+  Description: The core is the mixer. Mr. Dobbs has built this by himself, and it has taken him six years. He likes to do it from the inside. You are out of the wind. And it is a lovely job, there is not one of them that is not straight. He put the last one in at ten to four. He stood back, as far as you can. And he put his coat on, to go home for his tea. He has been all the way round it. He has been round it again the other way. He is not a silly man, he knew that there was something. He wrote it down, on a bit of card, so that he would not forget it. It says, leave a door. He has got it in his pocket. Well, a few people have come, and they are having a look over the top. They say that it is very nice indeed. His wife has sent his tea up in a bucket. She has said to ask him if he has tried pushing it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 552e9f41d09923278034018122f6dc6e, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 09db8cdb8378c75fdbc7831be1990117, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fe68331e06cb52a5dde726801697ca78, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 364765200
+    RestlessExitVolume: 364762000
+    FrenzyEnterVolume: 364821600
+    FrenzyExitVolume: 364812000

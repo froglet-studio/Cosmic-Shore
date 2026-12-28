@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Stick to Anything but the Bowl Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Stick to Anything but the Bowl
+  Description: The core is the half of a melon. It only wanted covering up. He found the end. It took him a while, and he pulled, and it came off beautifully, a yard of it, like a lake, and it thought for a moment, and then it got hold of itself. It does that. It will not let go of itself for anybody. He shook it. It has got hold of his sleeve now, and the drawer, and the tap, and a small amount of the cat. It goes from the lamp to the clock and round the back of the cooker, and you can see right through it, and there are nine more people in there who only came to help. The one thing that it will not stick to is the bowl. They have asked it nicely. They have wetted the edge, and that is supposed to be the trick. The melon has gone off. A plate would have done it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 0e41f6117f67f88128bfe681d5459843, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 568674b6f8fbcea4c09695ce06746556, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bdc3701aff6ed253bd048f74356b34ef, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 145186200
+    RestlessExitVolume: 145183000
+    FrenzyEnterVolume: 145237600
+    FrenzyExitVolume: 145228000

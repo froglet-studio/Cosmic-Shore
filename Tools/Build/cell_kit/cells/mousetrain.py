@@ -17,7 +17,7 @@ SEED = 1617
 NAME = "He Saw It First"
 DESCRIPTION = "It's five to one, and the last one's gone. There's a man been lying down on his front on the platform every night for a week with a camera, he's had his lunch trodden on. People think he's not well. And he's waiting for the mice. There's a lot of mice, they're the same colour as everything else, they've lived down here for a hundred and fifty years and they've never seen a field. And somebody's had a pasty. There's one comes out from under the machine and there's one from behind the bin, and they get there both at the same moment. And there's a crumb. And they're both of them very polite and then they aren't. They're up on their back legs, they've got hold of each other, it looks like two men outside a pub. It went on for a fifth of a second. And he got it. And then the one on the left got the crumb, and they both went off, and there wasn't anybody on the platform at all except a man lying down."
 SUBJECT = "Two living house mice fighting over a crumb on a London Underground station platform."
-PARTS = {"nucleus": "Pumice", "membrane": "Cilia", "cytoplasm": ("Splinter", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Movealongplease", "membrane": "Cilia", "cytoplasm": ("Splinter", "even"), "sky": "Notafool"}
 ORIGIN = {
     "maker": "living mice, and a bit of a pasty",
     "today": "a man lying on his front",

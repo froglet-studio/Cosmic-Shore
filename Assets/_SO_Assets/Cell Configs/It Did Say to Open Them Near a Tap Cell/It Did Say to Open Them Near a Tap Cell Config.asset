@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Did Say to Open Them Near a Tap Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Did Say to Open Them Near a Tap
+  Description: There was a prince and he had never laughed, and they tried everything. And then an old witch fell over in front of him with her legs up and he laughed so much that he had to be held. And she said, right. You are going to fall in love with three oranges. And he did. And they were in a kitchen a long way off, and there was a cook in it who was as big as the house, and she had got a spoon. And his friend gave her a ribbon, and she thought that it was lovely, and while she was looking at it he got the oranges. And they took them across the desert. And the oranges got bigger. And they got as big as sheds. And they were pulling them on ropes. And the prince went to sleep. And his friend was so thirsty, and he thought, well, it is an orange. So he cut it. And there was a princess in it. And she said, water, please, or I will die. And there was not any. And he thought, I will do another one. And there was a princess in that. And he ran away. And there is one left.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4fc2c73eba01e95b2a640d5639626a7d, type: 3}
+  Sky: {fileID: 2100000, guid: 19a4784be3da92fa2b5e7c4a34d20536, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: de480d29a86ca544e78b1c35976eebb2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 45f4546f6f57d4f269f1f7cec9c2aa03, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 66023200
+    RestlessExitVolume: 66020000
+    FrenzyEnterVolume: 66069600
+    FrenzyExitVolume: 66060000

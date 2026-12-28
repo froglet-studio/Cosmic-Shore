@@ -17,7 +17,7 @@ SEED = 1712
 NAME = "She Went and Got a Policeman"
 DESCRIPTION = "He's sat in his car, he's a police officer, he's in Cincinnati. And there's a noise. And it's a goose. It's pecking his door. And he's thrown it a bit of his sandwich, and it doesn't want it, and he thinks, well, that's not right. And it goes off a bit and it stops and it looks at him. And it comes back and it pecks the door. So he's got out. He's followed it. He's followed a goose a hundred yards across a car park, on the radio they've said, what's your position. And there's a balloon, somebody's let go of it, and there's a baby one all done up in the string, it's got it round both its legs. And the goose stood there. They're terrible, geese, they'd have your arm. And she just stood next to him and she watched. And his mate's undone it. It took her ten minutes. And off they went. It was the week of Mother's Day. It said it on the balloon."
 SUBJECT = "A Canada goose that fetched a police officer to its gosling tangled in the string of a balloon"
-PARTS = {"nucleus": "Bud", "membrane": "Geese", "cytoplasm": ("Duckling", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Onlyaminute", "membrane": "Geese", "cytoplasm": ("Duckling", "even"), "sky": "Itisntmine"}
 ORIGIN = {
     "maker": "a living goose with somewhere to be",
     "today": "a policeman with half a sandwich",

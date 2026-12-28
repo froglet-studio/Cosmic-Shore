@@ -286,7 +286,7 @@ SHOTS = {
     "back": eye(X * 520 + UP * 120 - Z * 260, -Z * 1000, UP, 100),
     "up": eye(Z * 700 - UP * 260, UP * 900 - Z * 300, UP, 110),
 }
-PARTS = {"nucleus": "Carousel", "membrane": "Bigdipper", "cytoplasm": ("Balloon", "rays"), "sky": "Switchback"}
+PARTS = {"nucleus": "Balconyscene", "membrane": "Bigdipper", "cytoplasm": ("Balloon", "rays"), "sky": "Switchback"}
 FLORA = [
     {"species": "Magnolia", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Coneflower", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.46},

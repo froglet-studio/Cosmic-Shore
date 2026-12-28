@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Does the Quarters with His Elbow Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Does the Quarters with His Elbow
+  Description: The core is the bell. The clanger came off in the night, a long time ago, and it went through four floors and a piano, and they said that they would send another one. So Norman does it. He has got a helmet on, and there is a cushion in the helmet. They pull him right back on the rope, and then they let go, and he puts his head down. One o'clock is all right. He does the quarters with his elbow. At twelve o'clock he has to be told who everybody is. There was a wedding here in May, and he still smiles at hats. He has asked if they could have fewer hours, and they had a meeting about it, and it is on the wall down there. It says ten.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 26ee06706aa04ca5828f20ef85b8d1af, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a3e25d06e3a39cd94f748ce4b65bc73, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 32dda1fbb1c9d9d92b844223c869d9de, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f4bd8810cc0a808e348c89c52562ee7a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 205124200
+    RestlessExitVolume: 205121000
+    FrenzyEnterVolume: 205179600
+    FrenzyExitVolume: 205170000

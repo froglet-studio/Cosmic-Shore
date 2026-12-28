@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Not Need to Be a Very Big One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Not Need to Be a Very Big One
+  Description: The core is this morning's. There is a mountain called the Old Man of Carrock, and everybody knows that there is a giant in it. So people write to him. There is a crack by the path and you put it in there. They have done it for four hundred years. They ask him for a bit of rain, or a husband, or if he could turn over a bit less. And there is no giant. There never was. There is one bat, she is called Mrs. Pym, she is as big as an egg cup. And she cannot bear to see a letter that nobody has answered. Her mother was the same. So she does them all. She writes it very large. She says, dear Thomas, I was sorry to hear about your tooth. She says that the mountain is keeping well. She puts in a nut, if it is somebody who is poorly. She has never told anybody, she did not want them to be let down. And there was one on Tuesday from a girl called Ivy Marsh, and it was quite short. It said, dear Giant, everybody is always asking you for things. What would you like? Mrs. Pym read it nine times. She was up all day. Nobody had ever asked her that. And she got out her best pencil and she put, I should like a hat. She put, it will not need to be a very big one. It came on Friday, it took four men to get it in at the crack. It has got a bobble on it. She sleeps in it. She has only ever found the one side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c49a6314372335e30c2ec304e93cdc03, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dc3ab17c711e2941e90358ed3e6bec17, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8d4e7ee7568c60db317227c33b54b54d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 162300200
+    RestlessExitVolume: 162297000
+    FrenzyEnterVolume: 162352600
+    FrenzyExitVolume: 162343000

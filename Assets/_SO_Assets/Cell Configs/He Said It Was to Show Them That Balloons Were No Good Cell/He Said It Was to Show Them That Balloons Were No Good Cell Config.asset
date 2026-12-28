@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said It Was to Show Them That Balloons Were No Good Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said It Was to Show Them That Balloons Were No Good
+  Description: There was a man with red hair, and he took photographs of everybody, and he was always out of breath. And he said that balloons are no good. He said that you cannot steer one. He said that what you want is a screw. And nobody would give him the money for a screw. So he said, I will make the biggest balloon that there has ever been, and I will charge people to look, and then I will have the money. And it was twelve miles of silk. And two hundred ladies sewed it. And it did not have a basket, it had a house, and it was made of basket. And it had two floors, and there were six rooms, and there was one with bunks in, and one with a printing press, and one for doing the photographs, and there was a lavatory. And there was a balcony all round the roof. And there were thirteen of them, and there was a princess, and she had only come to look. And everybody in Paris was there. And it went up, and they had their dinner, and it was a very good dinner, it was a ham and there was ice cream. And they thought that they had gone right over to Germany. And they came down, and it was in a bog. And they could still see Paris. And the next time they did get to Germany. And it bounced. It bounced for seven miles, and it went through some trees, and there was a train. And everybody lived. And his wife had been underneath. And he lost all of his money. And he said, there you are. That is what I was telling you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 99f8657176ce62c10e1befbdf08b11cb, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b3eb96e1547e931483876873eb4a8166, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: faff0dc39d8ee5cde447dc40f48f1895, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b0653fb3c5eb8447ecc6119cfd22e186, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 39561200
+    RestlessExitVolume: 39558000
+    FrenzyEnterVolume: 39608600
+    FrenzyExitVolume: 39599000

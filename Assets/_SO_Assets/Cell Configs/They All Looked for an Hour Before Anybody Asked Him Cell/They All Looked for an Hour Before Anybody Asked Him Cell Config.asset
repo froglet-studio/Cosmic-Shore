@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They All Looked for an Hour Before Anybody Asked Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: They All Looked for an Hour Before Anybody Asked Him
+  Description: He was on his hands and his knees, and it was under the lamp, in the road. And his friend came past. And he said, what have you lost. And he said, my key. And so his friend got down as well. And then there was the man from the bakery, and he got down. And there was a lady with a goose. And they looked in all the cracks, and they looked under the donkey. And the goose looked. And they found a button, and they found half a biscuit. And it was an hour. And his friend sat back, and he said, where were you, when you dropped it. And he said, I was in the house. And nobody said anything. And his friend said, then why are you looking out here. And he said, well, it is dark in there. There is a lot more light out here. And they all got up, and they had dust on their knees. And they went home. And they told it to everybody, and they said, what a silly man. And there was a professor, and he was looking for something, and he had been looking for it for thirty years, and it was in the place where there was the best lamp. And he laughed so much. And then he stopped. And the donkey had been standing on something.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: 96df0cf645a53a9c1a1e20d8c8494d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3c6aa0ded4eee55141a9249e2138cbbf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 75a932e77a49da59b69c8d2575df7b36, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 36815200
+    RestlessExitVolume: 36812000
+    FrenzyEnterVolume: 36861600
+    FrenzyExitVolume: 36852000

@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-27-each-harness-script-now-compiles-against-ee1e41",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-27T17:29:46+00:00",
+  "area": "Headless harnesses under Tools/Build (shapeshifter, showcase cell, flora form, threat flora and others)",
+  "summary": "Each harness script now compiles against the SDK's own reference pack (ref/net8.0 where present, else the newest) instead of requiring ref/net8.0, so it also runs when DOTNET_ROOT is the .NET 10 SDK. Eleven take the netstandard2.1 pack from ~/.dotnet when the active root lacks it; the Unity-profile compile is kept. No harness logic, source list or expected value changed.",
+  "branch": "claude/intelligent-gates-9ysn6z",
+  "commit": "4476ced86"
+}

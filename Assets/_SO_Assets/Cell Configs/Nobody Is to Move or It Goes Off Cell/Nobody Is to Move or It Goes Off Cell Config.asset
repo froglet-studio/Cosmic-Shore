@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Is to Move or It Goes Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Is to Move or It Goes Off
+  Description: The core is the television. There are nine hills round the village and you cannot get a thing. You can get it in the cave. Nobody knows why. So on the Saturday they carried it up there, and they all brought a chair. It was the singing. And it was Glenys. She is Mr. Bevan's girl, from the end house, and she had got through to the last three. And it would only come in if there was somebody stood by the wall with the aerial, on one leg, with his arm up. They tried everybody. They tried the vicar. And the only one that it liked was Mr. Bevan. So there he was, with his face to the rock, and if he looked round it went to snow. He said that it did not matter. He said, tell me what she has got on. And they said, it is the blue. They told him all of it. They said, she has come on now, she has got her hair up, she is looking for you. And he stood there on his one leg and he heard her sing it, and he was looking at a bit of moss. Well. There was a mirror up in the chapel hall, a great big one, and three of them got up and went for it, and they ran. They brought it in on their backs, and they stood it up in front of him, and there she was. She was the wrong way round. She did the last note, and she waved. And he waved back. And it went to snow. They have written off to ask who won.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8b593c8318fc9b2df0d73abbcc14b4c8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 25e5938288ef0c1fbcd3c0d2a57cc246, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fd2f5844c347fe84a7ec9b7a890f7668, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c8e44cd3726b43451fa1e03d8563d74c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 200538200
+    RestlessExitVolume: 200535000
+    FrenzyEnterVolume: 200591600
+    FrenzyExitVolume: 200582000

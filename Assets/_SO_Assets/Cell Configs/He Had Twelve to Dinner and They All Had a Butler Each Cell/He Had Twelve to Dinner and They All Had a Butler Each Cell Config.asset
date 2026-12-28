@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Twelve to Dinner and They All Had a Butler Each Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Twelve to Dinner and They All Had a Butler Each
+  Description: It is a dinner party and they are all dogs. And there was an earl and he lived in Paris, and he did not like people much. And every night there were twelve of them, and they had a chair, and they had a napkin on, and they had a man standing behind them each. And they had silver plates. And they had little leather boots, he had them made at his own boot shop. And he talked to them, and they were polite. And if one was naughty then it had to have its dinner in the hall in a yellow coat, with the servants, for a week. And he had a new pair of shoes on every day, he did, and he put the old ones in a line so that he would know what day it was. And he borrowed a book once and he sent it back in a carriage, by itself.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 811fb99a75db388f5cefc536a8a3c294, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 44f6f40e960f3848679a7af8d5f939f9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 55954200
+    RestlessExitVolume: 55951000
+    FrenzyEnterVolume: 56000600
+    FrenzyExitVolume: 55991000

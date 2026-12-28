@@ -17,7 +17,7 @@ SEED = 1489
 NAME = "It Has Only Just Had a Bath"
 DESCRIPTION = "She's been in the river for an hour and she's come out black and shining and as clean as she's ever going to be. She walks up the bank. She stops. She puts the end of her trunk down, and has a feel about, and gets a good lot of it, and up it goes over her head and all down her back, and it sticks, because she's wet. That's the idea. It's sun cream. Then she does the other side. Then she blows some at her stomach. In five minutes she's the same red as the road and you can't see her against the bank, only her eyes. There's a small one stood underneath who hasn't got the hang of his trunk yet, he's had a go, and it's all gone up his nose. He's sat down. Every elephant's the colour of where it lives."
 SUBJECT = "An elephant having a dust bath, throwing dust over its back with its trunk."
-PARTS = {"nucleus": "Bigparade", "membrane": "Herds", "cytoplasm": ("Trunkcall", "clumps"), "sky": "Savanna"}
+PARTS = {"nucleus": "Itusedtobecolder", "membrane": "Hecametostay", "cytoplasm": ("Trunkcall", "clumps"), "sky": "Warmerbynow"}
 ORIGIN = {
     "maker": "living elephants, and a red bank to throw about",
     "today": "somebody very big getting dressed",

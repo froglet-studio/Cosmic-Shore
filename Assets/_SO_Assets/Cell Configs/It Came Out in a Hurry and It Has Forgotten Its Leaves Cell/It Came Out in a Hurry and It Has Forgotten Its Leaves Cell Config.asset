@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came Out in a Hurry and It Has Forgotten Its Leaves Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came Out in a Hurry and It Has Forgotten Its Leaves
+  Description: It was February and it was dark. Everybody was still in. They were under the ground with the covers up. And the forsythia had set its clock. And the clock went off, and it jumped up, and it ran out of the door. It was yellow from top to bottom. And it stood there. And it was very quiet. And there was some snow. And it looked down at itself. And it had forgotten its leaves. It had come out with nothing on but flowers. And it could not go back in, the door had shut. And there was a man across the road who saw the light, and he came out in his dressing gown to turn it off. And he looked for the switch. And he looked all round it. And then he just stood there with his hands in his pockets. And his wife came out, and next door, and the milk. And they were all of them out in the road in their slippers in the snow. And the leaves came in April. They said, you went without us. And it said that it had held the door. Fly over with the canes and down, and in underneath where it is dry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8a7b8a02bdeaf5a3093b5d86cf0b8b19, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5a74bc84900de3e39a567b33455012b9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 79296200
+    RestlessExitVolume: 79293000
+    FrenzyEnterVolume: 79343600
+    FrenzyExitVolume: 79334000

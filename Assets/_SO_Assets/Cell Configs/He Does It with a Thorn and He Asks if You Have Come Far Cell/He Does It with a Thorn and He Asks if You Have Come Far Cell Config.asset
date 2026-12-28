@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Does It with a Thorn and He Asks if You Have Come Far Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Does It with a Thorn and He Asks if You Have Come Far
+  Description: There was only the one chair. And there was a hedgehog in it, and he had been in it since ten, and there was a badger next, and there was a sheep. And the sheep had brought a book. And the barber never stopped talking. He said, have you come far. He said it to a snail. And he had got a thorn behind each ear. And the hedgehog said, only a trim. And the barber stood back and had a look at him from the one side. And he said, what did you have last time. And it was a wet day and it was warm in there, and there was a wireless on. And it smelled of something. And there was a man came in off the road with hair down to his belt. And he sat down with his hat on his knee. And he said that he had been away. And nobody asked him where. And he was next but four. And he went off to sleep. And when he woke up it was dark, and he had been done. And it was very nice, it was short at the sides. And they were all sitting there still. And the barber held a bit of ice up behind him so that he could see the back. And he looked at it for some time. And he said, that is my father. Fly round the poles, in and out, under the berries, and say that you are only looking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dfcbe0d7eb11642aa192ac0e0d7c801b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 25997e788e1cc713579f65ae2545cf4d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 24565200
+    RestlessExitVolume: 24562000
+    FrenzyEnterVolume: 24613600
+    FrenzyExitVolume: 24604000

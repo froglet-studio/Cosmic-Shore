@@ -225,7 +225,7 @@ SHOTS = {
     "above": {"pos": P(560, 330, 880).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(200, -420, 1000).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Linked", "membrane": "Lampions", "cytoplasm": ("Key", "even"), "sky": "Bears"}
+PARTS = {"nucleus": "Linked", "membrane": "Prisonbreak", "cytoplasm": ("Key", "even"), "sky": "Readyornotthen"}
 FLORA = [
     {"species": "StranglerFig", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Maidenhair", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

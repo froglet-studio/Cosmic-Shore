@@ -200,7 +200,7 @@ SHOTS = {
     "boy": eye([-240, -560, -1010], [60, -200, -300], 96),
     "head": eye([420, 760, -900], [0, 760, -260], 88),
 }
-PARTS = {"nucleus": "Koi", "membrane": "Lilypads", "cytoplasm": ("Minnow", "even"), "sky": "River"}
+PARTS = {"nucleus": "Paddlefaster", "membrane": "Lilypads", "cytoplasm": ("Minnow", "even"), "sky": "Anglers"}
 FLORA = [
     {"species": "WaterHyacinth", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.6},
     {"species": "Lotus", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.55},

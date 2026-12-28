@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Says It Every Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Says It Every Time
+  Description: The core is the low bit. Mind your head, says the guide. He has said it at the same place, six times a day, for thirty one years, and he turns round to say it, and he walks backwards, and that is how it happens. Everybody else gets under. There was a very tall man from Holland and he got under. It is a round lump of rock about so high, and there is a dent in it, and it fits him. They have put a sign on it, and stripes, and a bit of old carpet. His wife sent a cushion. He knows it is there. He would know it anywhere, he could draw it. But he likes to see that they are all all right, the ones at the back. It has got a plaster on it. That was him, he felt bad about it. He has retired now, on the Friday, and there was a cake. On the Monday he came back and bought a ticket, and he ducked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 344c7056f301935a45b4d209d717be6b, type: 3}
+  Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 629438663987a74506812bac2da68757, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c369af958b988f25bb64e3d85abe0b74, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 164872200
+    RestlessExitVolume: 164869000
+    FrenzyEnterVolume: 164924600
+    FrenzyExitVolume: 164915000

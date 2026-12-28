@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Wave at It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Wave at It
+  Description: The core is the hole that the wind comes out of. You have to wave at it. He has waved, and it has not seen him. He takes a step back and he comes at it again as if he had only just arrived. He tries it low down. There are nine of them along the wall, all waving, with their elbows in, and somebody in the car park has waved back. Oh, there it goes. It has a wind in it that they get from Norway. It goes straight up his sleeve and comes out at the neck, and his tie stands up. It stops. It always stops there. It counts how wet they are, and it stops one second before that. On the wall it says that this saves four hundred trees. There is a towel in here somewhere, says an old man, there used to be a towel. They all go out with their hands on the back of their trousers.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 9f961114f734a94b134f5561c2270b58, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6c50002a6cfc20ea20e2267bad13d495, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7de160a84c70f58294d894cbd32c6453, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 78336200
+    RestlessExitVolume: 78333000
+    FrenzyEnterVolume: 78391600
+    FrenzyExitVolume: 78382000

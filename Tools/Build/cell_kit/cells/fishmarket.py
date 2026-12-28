@@ -17,7 +17,7 @@ SEED = 1610
 NAME = "It Was Here Before You"
 DESCRIPTION = "It's only a slab with a roof on. The boats come up at the back, and there's two ladies in wellingtons with a knife each, and they're ever so quick. And there's you, you'd like some tuna, please. And there's something leaning on your leg. It's a sea lion. It's got its chin on the counter. It's got a face like a wet Labrador and it's looking at the fish, and it's looking at the lady, and it's looking at the fish. She doesn't even look down, she just moves it over with her hip. There's a pelican behind it. There's another pelican behind that, he's got his mouth open already. There's a big lizard on the floor doing the bits. And every time she cuts one up there's a tail or a skin that's no good to anybody, and she holds it out behind her, like that, and it's gone. She calls it the same name as her brother-in-law. They tried to put a fence up once. It learned the gate."
 SUBJECT = "A living wild sea lion at a fish market counter in the Galapagos, sitting up begging for fish beside a fishmonger, with a pelican."
-PARTS = {"nucleus": "Swings", "membrane": "Roots", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Itisnotintherules", "membrane": "Bazaar", "cytoplasm": ("Goodcatch", "even"), "sky": "Thatisabigone"}
 ORIGIN = {
     "maker": "a living sea lion, and a slab of tuna",
     "today": "a lady in wellingtons",

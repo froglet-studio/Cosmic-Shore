@@ -17,7 +17,7 @@ SEED = 1759
 NAME = "He Was Only Meant to Be in Kansas for the Afternoon"
 DESCRIPTION = "There's a zoo in Kansas, and it's 2005, and there's some new flamingos come from Africa. And you're meant to clip the feathers, only nobody's got round to it. And there's a windy day. And there's two of them looked at each other. And they've gone over the wall. And one of them, he's number four nine two, he's got it on his leg. They've looked everywhere. And somebody's rung up from Texas, eight months on, there's a pink bird stood in the sea by the oil pumps. And it's him. And he's got a friend, she's from Mexico, she'd got blown there in a storm. So there's two flamingos in the whole of Texas, and they've found each other. And every few years somebody sees his leg. And the zoo gets the letter. And they've put it up on the board, and they've stopped looking for the van keys."
 SUBJECT = "flamingo number 492, escaped from the Sedgwick County Zoo in Kansas and living on the Texas coast"
-PARTS = {"nucleus": "Pollen", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Pollen", "membrane": "Iusuallycutitup", "cytoplasm": ("Drop", "even"), "sky": "Twilight"}
 ORIGIN = {
     "maker": "a living flamingo, number 492",
     "today": "somebody with a telescope",

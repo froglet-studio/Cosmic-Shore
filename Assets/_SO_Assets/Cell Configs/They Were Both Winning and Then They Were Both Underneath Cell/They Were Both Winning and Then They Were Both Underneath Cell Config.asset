@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Both Winning and Then They Were Both Underneath Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Both Winning and Then They Were Both Underneath
+  Description: There was a race, and it was two boats, and there were eight in each of them and a little one to shout. And they did it every year, and one lot were in light blue and the other lot were in dark blue, and half of London was for one of them, and it did not know why. And it was a horrible day. And the wind was coming up the river and the river was going down it, and it stood up in lumps. And one boat had been clever, and it had put boards along the sides, and the other one had said, we shall not need that. And they went. And the water came over the front. And the ones at the back were sitting in it. And they kept on rowing, because nobody had said not to. And there was more of it in the boat than there was out of it. And you could see eight heads going along, and sixteen elbows. And then you could see eight hats. And the people on the bridge cheered. And the other ones looked round and they laughed, and then they went down as well. And there were eighteen men standing on the bottom of the river, and it came up to here. And somebody asked who had won. And they went home, and they had a bath, and they came back on the Monday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 739c9dca24b68c1082c43ab0027e857f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3b928b397c987682b0b718359f11f654, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 31297200
+    RestlessExitVolume: 31294000
+    FrenzyEnterVolume: 31344600
+    FrenzyExitVolume: 31335000

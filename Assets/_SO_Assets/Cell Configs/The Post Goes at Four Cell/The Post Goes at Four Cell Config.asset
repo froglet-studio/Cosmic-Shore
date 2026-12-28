@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Post Goes at Four Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Post Goes at Four
+  Description: The core is the post box. It is a real one, it has got a door, and it is a mile from the nearest road and all of it is up. You can buy a card with a picture of the cave on it. It is a picture of the dark, with a bit of a rail. You write that you wish they were here, with a pencil, on your knee, and you put it in the slot, and there is a small noise. At four a man comes down, and his name is Alois. He has got a cap on and a bag. He unlocks the door, and he takes out what is in there, and he says good afternoon to the lady in the kiosk, and then he looks at the steps. It is five hundred up, with sixty pounds of people saying that it is nice and cool. He stops at two hundred and forty, there is a bench. One day he read one. It was to him. It said, thank you, Alois, from all of us, and look behind you, and they had all come down to carry it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d98e3dafd2b5ef9a2c8a7e7265980c1f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd937528b686c54b41b0e8882c8d015a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3d721c3678fde31ba3c55155e5ed65bc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dc1fd9a1d2a7ebb256de1426436777d2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 25500
+    FrenzyExit: 24900
+    RestlessEnterVolume: 101011200
+    RestlessExitVolume: 101008000
+    FrenzyEnterVolume: 101066600
+    FrenzyExitVolume: 101057000

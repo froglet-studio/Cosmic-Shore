@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Was the Third One and She Was Still Doing the Tea Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Was the Third One and She Was Still Doing the Tea
+  Description: She did the tea, on the boats, she was a stewardess. And they had got three big ones, and they were all the same. And she was on the first one, and a warship ran into the side of it. And it did not sink. And they said, that is lucky. And there was a new one, so she went on that. And it was so new that you could smell the paint. And it was the middle of the night, and there was a sort of bump. And they put her in a boat to show the other ladies how you did it. And somebody gave her a baby to hold. And she held it all night, and somebody came running up in the morning and took it off her and did not say thank you. And the thing that she missed most was her toothbrush. And there was a war on, and she was a nurse. And she was on the third one. And there was a bang. And she thought, I am not doing that again without my toothbrush. And she went back down and got it. And then she had to jump, and it was a good job she had got a lot of hair. And after that she went back to work. And it was on the boats. And she did it until she was sixty-two.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 465c6e488531f7ea5154d972395c884a, type: 3}
+  Sky: {fileID: 2100000, guid: d572296e6f368d64c20cbe470985b551, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4410891ba4e4d280a3630bf15c5225d5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4a8787331d2ef5d9e42fdae9fb3da0ed, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 72958200
+    RestlessExitVolume: 72955000
+    FrenzyEnterVolume: 73004600
+    FrenzyExitVolume: 72995000

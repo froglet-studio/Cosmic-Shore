@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Did All of Him Except for the Bit That She Was Holding Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Did All of Him Except for the Bit That She Was Holding
+  Description: She was from the sea, and she had married a man, and it was not her idea. And she had a baby. And somebody told her that he was going to be the best one there was, and that it would not be for very long. So she thought about that. And there was a river, a long way down, and you were not supposed to go in it. And if you did then nothing could ever hurt you. So she took him down there in the night. And it was black, and it was freezing. And the boat man was looking the other way. And she got hold of him by the heel, and she put him in, upside down. And he went right under. And he did not like that at all. And he came up, and he was roaring. And she gave him a rub, and she tried it with a pin, and it bent. And she tried his ears and she tried his knees. And she was so pleased. And she wrapped him up and she went home. And he grew up, and he was the best one that there was. And they threw things at him, and they just fell off. And she never said. But she had thought of it, on the way back up the stairs. And she had looked at her hand. And it was dry in the middle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ba85f21d127ee1bb412f21e87dd00472, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 06a8ac0ac1ebc3757336d4facbb2bb72, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 84c1a4dc84a8fb25b0d560e995c6f260, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1492bd7c462cab20b09cb0d8bdb58a74, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 48966200
+    RestlessExitVolume: 48963000
+    FrenzyEnterVolume: 49013600
+    FrenzyExitVolume: 49004000

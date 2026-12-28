@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had a Big Moustache So They Asked Him to Do a Sneeze Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had a Big Moustache So They Asked Him to Do a Sneeze
+  Description: It is a sneeze and it is five seconds long. Fred Ott, in New Jersey. It was in January in 1894, and he worked for Edison, and he was the funny one. And they had made a machine that took pictures one after the other, very fast. It was in a black shed with a hole in the roof, and the whole shed went round to keep up with the sun. And a lady at a magazine had said could you do one of a pretty girl sneezing. And they had not got a pretty girl. They had got Fred, and he had got a very big moustache. And he took some snuff. And nothing happened. So he had some more, and he had some pepper. And you had only got a few seconds, because of the film. And he went back, and his face went up, and his hand came up with the hanky. And he did it. Forty five pictures. And they sent it to Washington on a bit of card to say that it was theirs, and it was the first one that anybody ever did that with. And you can not hear it, because there was no sound. He did it again, and they lost that one. He told people about it for the rest of his life. He said that he was the first film star.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fb624ab841d21a045652e1b72b7a44d6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6a2bdffe7297f8900da0b5ff6bb28e7b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 14656200
+    RestlessExitVolume: 14653000
+    FrenzyEnterVolume: 14702600
+    FrenzyExitVolume: 14693000

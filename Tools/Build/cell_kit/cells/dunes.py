@@ -262,7 +262,7 @@ SHOTS = {
     "brink": view(4.50, -0.42, 95, 4.72, 0.20, 10, 90),
     "pit": over(2),
 }
-PARTS = {"nucleus": "Dandelionclock", "membrane": "Cilia", "cytoplasm": ("Underarock", "streams"), "sky": "Cameltrain"}
+PARTS = {"nucleus": "Dandelionclock", "membrane": "Bazaar", "cytoplasm": ("Underarock", "streams"), "sky": "Justtheonemore"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 0.7},
     {"species": "PricklyPear", "element": "Charge", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},

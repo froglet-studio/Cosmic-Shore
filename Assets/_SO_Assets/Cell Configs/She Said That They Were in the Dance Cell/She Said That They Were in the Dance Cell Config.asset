@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said That They Were in the Dance Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said That They Were in the Dance
+  Description: She was a dancer and she was from Spain, and she was not from Spain, she was from Ireland. And she could not really dance. And somebody shouted out, I know her, that is Betty. So she went to another country. And the king there said, is all of that real, and she got some scissors and she showed him. And he gave her a palace, and he made her a countess, and then everybody was so cross about it that he had to stop being king. So she went to the other side of the world, where they were digging for gold. And there were a lot of men there with very big boots, and they had not seen a lady for a year. And the music started. And she had got on about nine skirts and they were all different colours. And she stopped, and she looked down, and there was a spider on her. And she shook it, and it would not come off. And there was another one under that one. And there were spiders in all of them. They were made of cork and whalebone and rubber. And she had to look for every one, and she had to lift things up to do it. And then she jumped on them. And they threw gold at her, real gold, in lumps. And one man wrote in his newspaper that it was a disgrace. So she went round to see him, and she took her whip. And he had written that he had only stayed to the end to be sure.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: aa5d06a2c55dd8a55c06436b46597b5a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57bf1fdc59694890d5b7af057c6d1201, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b178ae3d250967cb65a63dcd0f4901c6, type: 3}
+  Sky: {fileID: 2100000, guid: 15c60c8c544d4d3fcee2eb505bec554d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cc65792def8d0652e353fc17e6e9b0ad, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1ec31ef1e948c685f1a85b6d23ac94f9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 51709200
+    RestlessExitVolume: 51706000
+    FrenzyEnterVolume: 51755600
+    FrenzyExitVolume: 51746000

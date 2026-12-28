@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Brought It Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Brought It Back
+  Description: The core is the ball. It has gone a bit pale. A boy called Selwyn threw it, he was six, it was off the end of the rocks, and he threw it as hard as he could and he never thought about it again. But the tide did. It had never been thrown anything before. It went a long way out after it, it was nearly at Norway. And it came all the way back in with it, and it put it down on the sand just inside the cave, and it went out a little way, and it waited. That was forty one years ago. It comes twice a day. It brings it up, and it puts it down, and it sort of runs backwards and looks at you. It has brought some other things, in case it was those. There is an oar, there are eleven left boots and there is a crate of lemons. They have all been put in a row with the big ones at the back. And it was this morning, and there was a man on the beach with his trousers rolled up, he had only come for the day, and he went to have a look in the cave. He knew that ball. He picked it up. There was a sort of a hush. It had stopped just outside with one wave up. And he looked round, and there was nobody about, so he took his jacket off. He threw it ever so far. You never saw the sea go out so fast.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e94f3af70c2541f8606651bb9251a9ed, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2a43d177ec1ddd572ab12f655c73bbd0, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5a040e942d017fc2023de6bfbc0a0a0f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b07a6c33fc64318af2ef1d5f76dd6723, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 24100
+    FrenzyExit: 23500
+    RestlessEnterVolume: 162345200
+    RestlessExitVolume: 162342000
+    FrenzyEnterVolume: 162399600
+    FrenzyExitVolume: 162390000

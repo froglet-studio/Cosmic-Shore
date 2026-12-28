@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Talked to It for Ages and It Was a Very Old Oak Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Talked to It for Ages and It Was a Very Old Oak
+  Description: It is a tree and it is in a park, and there is a king, and he is shaking hands with it. And he was a kind king and he liked farms, and he had fifteen children, and he was not very well. And his wee went blue. And he talked, and he could not stop, all day, till he had no voice. And one day he was in his coach in the big park, and he said, stop, there he is. And he got out. And he took off his hat and he went up to an oak, and he took hold of a branch at the end, and he gave it a shake. And he thought that it was the King of Prussia. And they had a chat about the war. And the man who said so had been sent away for being rude, so it might not have happened. And the page stood there with his hat off as well, because what else can you do. And the tree was very polite.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 801b665a493109e455d3f8592fa0b0ad, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2e473c3b7f5b1ecf28421f6d193eca77, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 33687200
+    RestlessExitVolume: 33684000
+    FrenzyEnterVolume: 33733600
+    FrenzyExitVolume: 33724000

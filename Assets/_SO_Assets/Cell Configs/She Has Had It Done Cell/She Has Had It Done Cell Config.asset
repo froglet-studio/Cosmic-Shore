@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Had It Done Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Had It Done
+  Description: The core is a melon. It is how you get the height. You start with a melon, and then you go up, and round, and you put a pin in, and you do not stop until you have to stand on something. It took from six o'clock this morning. It is a triumph. She had to come in the car with her head out of the roof. And when it was all done, and it had been sprayed, twice, Madame Yvonne counted up her combs, and she counted up her scissors, and she said, where is Colin. Colin is in here. He only went in to do a pin. He has got the good brush, and a clip in his teeth, and he can not get out, it has set. He did knock. It is ever so well made. So he is being as quiet as he can, and he is sitting on the melon. He can hear all of it. He can hear the best man, and it is a very funny speech, that is the trouble. He has got a tea towel in his mouth. And the mother of the bride has just whispered to somebody, she said that it is lovely, but it does tickle, and she has picked up a fork.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c483856e4415c5d991e2a636ab45e823, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69ea21160d2a5965a324dfdd9a85592e, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0e437bed00beca4cd95c585a3444a010, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0ef7e01ad19dee6b1f78511aa1e23ba4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 22700
+    FrenzyExit: 22100
+    RestlessEnterVolume: 165249200
+    RestlessExitVolume: 165246000
+    FrenzyEnterVolume: 165312600
+    FrenzyExitVolume: 165303000

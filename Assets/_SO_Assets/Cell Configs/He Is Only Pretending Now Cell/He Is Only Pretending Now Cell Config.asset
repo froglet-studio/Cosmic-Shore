@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Only Pretending Now Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Only Pretending Now
+  Description: The core is the first page of it. They were in there for the winter, and it was somebody out for a walk who heard them, through the ground. There are nine. There is a great big one at the back who does one note, and it goes in at your feet. There is a little one who whistles. And they are in time. They all breathe in, and there is that bit where you think, oh, and then down they all come together. So they put some chairs out. It is on until March. You have got to take your boots off, and you can not clap, you are to wave a mitten. Ottoline came to conduct it. She knows that it does not make any difference. She has got the stick and the coat, and she shuts her eyes, and she says that it is the best orchestra she has ever stood in front of, not one of them has looked at the clock. And Aksel woke up. It was the slow part, on a Friday. He opened one eye and there were four hundred people with their hands on their hearts. He has never been so embarrassed. He did not know what to do. So he shut it again, and he did a snore. It was a bit early. It was a bit loud. She has written it in. It gets them every night, there, he comes in on his own, ever so softly, and you could hear a pin drop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f60b9e30c4fbc538be86168f22d6dd2d, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 23c4ae24ecd9a90ec0675052da9f9869, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 946859cee618ed2085c0e831045abe15, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 24700
+    FrenzyExit: 24100
+    RestlessEnterVolume: 154705200
+    RestlessExitVolume: 154702000
+    FrenzyEnterVolume: 154757600
+    FrenzyExitVolume: 154748000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Holding Its Sleeves Out and It Has Just Come In Wet Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Holding Its Sleeves Out and It Has Just Come In Wet
+  Description: It came in, and it was wet through. It stood on the mat. And it held its arms out from its sides, so that they would drip on the floor and not on itself, and it stood there. And it is still there. That was nine hundred years ago. And they said, are you coming in, and it said, in a minute. And the snow comes down on it, and it waits until there is enough, and then it lets go of it all down the one side, flump. And there is a goat who lives underneath. And he has got it worked out. It goes flump on the left, and then it goes flump on the right, and there is just a goat of room in the middle. And he has never been hit. And he had a friend to stay. And he said to his friend, not there. And they do not talk about it. Somebody came up the hill with a towel once. It was a very small towel. And it was a kind thought, and the tree has still got it, it is on one of the top ones, and it is wet. Fly up through the shelves, one after another, and mind out for the flump.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3eb635cb46457cdd27e92940ef478737, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 62b6808a571a0310bb1d40a548b7d88a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 60011200
+    RestlessExitVolume: 60008000
+    FrenzyEnterVolume: 60058600
+    FrenzyExitVolume: 60049000

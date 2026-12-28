@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Rescued the Wrong One Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Rescued the Wrong One
+  Description: The core is the head of the dummy. It is called Kevin, and it is made of sacking and it weighs the same as a man. On practice night somebody hides it down the cave, and then the whole team comes in with ropes and lamps, and they find it, and they strap it to the stretcher and they carry it out, and everybody is very careful of its neck. And tonight they have done it in nineteen minutes, which is a record. They are ever so pleased. They have told it that it is going to be all right. It is a man called Graham. He had only sat down to eat his lunch. He did say so. But they are trained for that, because people say all kinds of things when they are cold, and they put another blanket on him. He is on his way up the last pitch now, with his arms strapped in, and they are asking him who the Prime Minister is. And Kevin is still sitting on the rock where they left it, by the lunch box, in the dark. It has never had a night like it. There is a cheese and pickle, and there is a flask.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5503ecce4b9149a8c5041019f4b5b7f0, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1057fbaf97645ad58bf7eb560e8957f4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 134b1d3bc90520392597d0831d84a537, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 94910200
+    RestlessExitVolume: 94907000
+    FrenzyEnterVolume: 94969600
+    FrenzyExitVolume: 94960000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Named It After Him and So He Went and Lived in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Named It After Him and So He Went and Lived in It
+  Description: It was a man in a wig who did it. He had got to think of a name for everything, there were thousands, he did forty before lunch. And he got to that one, and he looked at it. And it was round, and it was brown, and it had got spikes on. And he wrote down hedgehog. He wrote it in Greek so that nobody would laugh. And a hedgehog heard about it. It got round. And he had never had anything. He had had a pile of leaves once and somebody set fire to it. And he walked for eleven nights, and he came to it, and it had got his name on. It was on a little stick. And he went up the stalk. And he turned round twice. And he pulled the petals down for the draught. And in the morning there was a bee, and she looked, and it was round and brown and it had got spikes on. And she landed. And it snored. And she said, I will come back. And there is another flower along there and it has got foxglove on, and there is a queue. Fly in under the skirt, up through the spikes, and do not wake him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a8be461edc6fcc8e6a57599b438d7558, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: afdc45c086372e09533d1a04cc769d61, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 33216200
+    RestlessExitVolume: 33213000
+    FrenzyEnterVolume: 33263600
+    FrenzyExitVolume: 33254000

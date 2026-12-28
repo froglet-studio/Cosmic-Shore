@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got No Money but He Has Got Somewhere to Put It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got No Money but He Has Got Somewhere to Put It
+  Description: It was his birthday. He was up on the hill with the sheep, and nobody had come, and he had not said anything about it. He had said it to one of the sheep. And there was a weed. It was by the gate, it was the thinnest thing you ever saw. And it was holding something out. It had got a whole row of them all up the one stalk, they were very small, they were all hearts. It said, I did not know what size. And he took one. And he did not have any money, he has never had any, he gets a cheese. But he put it in his pocket and he stood up a bit straighter. And that night there was the evening star, it came up over the wall just where he was looking. And he got the purse out, and he held it open under it. He was only playing. He shut it, quick, and he did it up. He has not looked. There is a sort of a light coming out round the edges. Fly up through the hole in the bottom, have a look at what he has got, and go out by the string.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 77f1ac529691b6801164a63576e74b8a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1f9f58804458dcd02d90acd4b6257ae6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a8adbb9c7a7322b4e964d60f30a60356, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7900
+    FrenzyExit: 7300
+    RestlessEnterVolume: 10627200
+    RestlessExitVolume: 10624000
+    FrenzyEnterVolume: 10674600
+    FrenzyExitVolume: 10665000

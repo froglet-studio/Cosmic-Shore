@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -427,6 +428,7 @@ def build(w):
     horses(w)
     ground_(w)
     core(w)
+    air.fill(w, "wheel", "fence", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, 26, 6, second="teapot")
     land.first(w, "kettle", "flame", "hat", "arm", "man", "stove", "wheel", "door", "gold", "mane", "horse", "smoke", "bow", "body", "lane", "river", "land", "core", "core")
     room.open_starts(w)
 
@@ -459,7 +461,7 @@ SHOTS = {
     "river": look(spot(1.3, 1.16) * 590, spot(1.75, 1.18) * 500, 104, spot(1.3, 1.1)),
     "far": look(-F * 760 - S * 700 + UP * 560, UP * 160, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Steam", "cytoplasm": ("Meadow", "streams"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Trojanhorse", "cytoplasm": ("Meadow", "streams"), "sky": "Notontheboilnow"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

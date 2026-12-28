@@ -859,7 +859,7 @@ def verify(out, forms, colonies, st):
 
 
 def listed():
-    return guid(f"cell:{PREFIX} Cell Config") in read(MENU_SCENE)
+    return arboretum.listed_in_menu(guid(f"cell:{PREFIX} Cell Config"))
 
 
 def report(forms, colonies, st):
@@ -896,7 +896,7 @@ def main():
     if args.check:
         drift = [p for p, text in out.items() if not exists(p) or read(p) != text]
         if not listed():
-            drift.append(f"{MENU_SCENE} (Cell.CellConfigs)")
+            drift.append(f"{arboretum.MENU_CATALOG} (does not list the cell)")
         if drift or problems:
             print("\nFAIL")
             for p in problems:
@@ -920,10 +920,8 @@ def main():
     if listed():
         print("  Cell Selector: already listed in Menu_Main")
     else:
-        text = open(os.path.join(REPO, MENU_SCENE), encoding="utf-8", newline="").read()
-        with open(os.path.join(REPO, MENU_SCENE), "w", encoding="utf-8", newline="") as fh:
-            fh.write(arboretum.scene_patch(text, guid(f"cell:{PREFIX} Cell Config")))
-        print("  Cell Selector: appended to Menu_Main's Cell.CellConfigs")
+        arboretum.list_in_menu(guid(f"cell:{PREFIX} Cell Config"))
+        print(f"  Cell Selector: appended to {arboretum.MENU_CATALOG}")
     return 0
 
 

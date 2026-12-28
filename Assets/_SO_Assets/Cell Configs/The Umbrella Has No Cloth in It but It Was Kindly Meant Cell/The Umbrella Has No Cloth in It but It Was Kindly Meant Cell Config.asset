@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Umbrella Has No Cloth in It but It Was Kindly Meant Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Umbrella Has No Cloth in It but It Was Kindly Meant
+  Description: It was two hundred million years ago, and it had an idea. It said, I am going to be an umbrella. And there was nobody to ask. There was no such thing as an umbrella, and there was nobody to put one up. And it did the ribs. It did them beautifully, it did them all the way round, and they were all of them the same. And it stood back, and it thought, there is something else. And it has been thinking. All of its cousins have gone, there was a whole forest of them, they are what your brooch is made out of. There is just the one left, it lives up a mountain in the rain. And there is a very old lady who comes by there. She has been coming since she was five. And if it is wet she stops underneath it. And it comes straight through. It goes down her neck. And she puts her hand on it, and she says, thank you, that is much better. And it holds up its arms, and it is so proud. Fly from wheel to wheel, in under the ribs and up through the middle, and mind the drips.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9999fd2d53a5e5366174e6c49de9aaba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1c50ee1211a5705fff5cbb28c2d9120a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 6800
+    FrenzyExit: 6200
+    RestlessEnterVolume: 26899200
+    RestlessExitVolume: 26896000
+    FrenzyEnterVolume: 26945600
+    FrenzyExitVolume: 26936000

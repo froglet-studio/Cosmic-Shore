@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got the One End and He Is Looking for the Other Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got the One End and He Is Looking for the Other
+  Description: It was only to be long enough. They had said that to him on the Monday. And he said, long enough for what. And they had gone to lunch. And so he kept on. He walked backwards, you do walk backwards, twisting it. And he went backwards out of the shed and he went backwards down the road. And he went backwards through a wedding. And he had a very good idea of where he had been and none at all of where he was going. And he was in France for a bit. And people used to come out and look at it going by, and there was a woman who hung her washing on it. And his hair went white, it went from the back. And one day he bumped into something. And it was a shed. And there were three men in it with their coats on. And they said, there you are. And they looked at it. And it went out of the door and over the hill. And they said, it was only for a swing. And they cut a bit off. And he sat down on the rest of it, it was the first time that he had sat down facing the front. Fly in along the rope from the outside, round and round to the middle, and see if you can find where it starts.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ac8ab30b3093fd8924eb4593a399048, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f6263bffb859d8a1eab3241972da3ee8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 17619200
+    RestlessExitVolume: 17616000
+    FrenzyEnterVolume: 17666600
+    FrenzyExitVolume: 17657000

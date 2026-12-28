@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Asked Him Which Tree It Was and He Put His Paw On It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Asked Him Which Tree It Was and He Put His Paw On It
+  Description: It is a dog and he has got his paw on a tree. And he was meant to be a hunting dog and he just lay down in the shade. And one day the man said, let us go and sit under a hickory tree. And the dog went to one. And so he said, where is an oak, then. And it went and put its paw on it. And he said, a walnut. And it was. And he said, a stump, and a hazel. And his wife said, no. And he could find a car if you said the number plate. And he could find the man who sells hardware. And somebody said it in Greek, and he did it. And they wrote down all of the horses, on bits of paper, and he put his paw on one, and it won, and he did it seven times. And the man would not have a bet on it, not ever. He did not think that it was fair.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b85eb342074acba10c49cba4bb1920fe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8e856653a1a227fcf94eff0362c76719, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 36623200
+    RestlessExitVolume: 36620000
+    FrenzyEnterVolume: 36669600
+    FrenzyExitVolume: 36660000

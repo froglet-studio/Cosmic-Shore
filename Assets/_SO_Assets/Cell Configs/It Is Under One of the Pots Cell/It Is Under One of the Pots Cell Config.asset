@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Under One of the Pots Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Under One of the Pots
+  Description: The core is a pot. She said that if he ever got locked out it was under the pot. He only went out to put the bottles out, and it went click. She is at her sister's. She has got nine hundred pots. He looked under the one by the step, and there was a key there, and he thought, well, that was easy. It was not that one. There is a key under all of them. She does not like it if people can guess. There is one that does the church, and there is one that winds up a mouse, and there is one for a town in Belgium. He has got them all in his dressing gown, and it has come down to his knees. He went next door in the end, and he rang her up. She said, which door are you at. He told her. She said, oh, that one is never locked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c1fef4264ee5b3cfadeb56428ae74afa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 70dd848211a40671ab1c51cd151297e6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 33b5bacd9400f7b715b3e34f890fb286, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 17100
+    RestlessExit: 16900
+    FrenzyEnter: 30400
+    FrenzyExit: 29800
+    RestlessEnterVolume: 300983200
+    RestlessExitVolume: 300980000
+    FrenzyEnterVolume: 301035600
+    FrenzyExitVolume: 301026000

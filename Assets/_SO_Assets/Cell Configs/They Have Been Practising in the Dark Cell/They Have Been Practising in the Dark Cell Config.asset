@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Been Practising in the Dark Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Been Practising in the Dark
+  Description: The core is the cake. They have had it ready since before there were any fish. It is ever so nice in here. It is all points, from the floor right up to the ceiling, violet ones, and gold ones, and some that are as clear as anything, and nobody has ever seen it. They have not seen it either. There has never been a light. They only know that they are there because they keep treading on one another. And they have always thought that one day somebody would open the door. So they are going to jump out. They have practised. Somebody says, one, two, three, and they all say surprise, and after that there is a bit of a song. They have done it eleven million times, and it was a bit ragged at first, and now it is lovely. From the outside it is just a stone. It holds a door open, at a school. And this morning there was a tap. It was only a small one, on the roof. Then there was a boy's voice, and he said, I do not think that there is anything in it, Miss. And there was another tap. Everybody has stopped breathing. Somebody at the back has got the giggles.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deab9b4720f9c1b83e6c5bec630c6fd7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59cd606cff93e2e7fa89cf65357010b6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ee45068d2d19a68350d5256e5eaac9b1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 16b768d88733548993f234087ad89cdc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 272968200
+    RestlessExitVolume: 272965000
+    FrenzyEnterVolume: 273028600
+    FrenzyExitVolume: 273019000

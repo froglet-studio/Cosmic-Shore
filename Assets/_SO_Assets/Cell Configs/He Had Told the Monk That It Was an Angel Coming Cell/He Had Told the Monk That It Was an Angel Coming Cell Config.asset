@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Told the Monk That It Was an Angel Coming Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Told the Monk That It Was an Angel Coming
+  Description: It was the best prison there was, it was in the roof of the palace, and the roof was made of lead. And in the summer you cooked. And they did not tell him what he had done, and he thought that it was probably the books. And he found an iron bolt when they let him walk about. And he made a hole in the floor, and it took him for ever, and he kept it under his chair. And the day before he was going, they came in, and they were all smiling. They had got him a nicer room. So then he had to do it all again. And there was a monk upstairs, and they were sending each other books. And he sent him the bolt in a big Bible, with a plate of pasta on the top, so that everybody would look at the pasta. And the monk made a hole from the other side. And they got out, and they were on the roof, and it was foggy, and it was wet, and it was all slippy. And they got in at another window. And then they could not get out of the front door. So he put his good hat on, and he stood at the window. And the man thought that he had been locked in after a party. And he let him out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dc80b20fbd4f09adf84d2d27172dc6c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a1f5d7fd41590121ea9de838021a5d4e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: e756ed8d6ab5fd4b94c934c28e90781f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6e433e35ccd281c186fe3b1bf93e5d7d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5e1534f5078d7533addaa045f79d8306, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 67240200
+    RestlessExitVolume: 67237000
+    FrenzyEnterVolume: 67287600
+    FrenzyExitVolume: 67278000

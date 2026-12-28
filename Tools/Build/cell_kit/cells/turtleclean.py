@@ -17,7 +17,7 @@ SEED = 1430
 NAME = "A Bit Further Up"
 DESCRIPTION = "It's come a long way for this. There's a corner of the reef where you go, everybody knows it, and you hang there with your arms and legs out and don't do anything, and they come. It's yellow ones mostly. They do the shell, it gets green on it, it gets so that you're carrying a garden about. They're very quick, and they've each got their own bit, and one of them does behind the neck, and she's stretched it right out so as not to miss any. There are two more waiting over there. They're pretending to look at some coral. There's no money in it, the fish think that they're having lunch. When it's done she'll have a scratch against a rock and go up for one breath, and it'll last her till teatime."
 SUBJECT = "A green sea turtle having its shell cleaned by surgeonfish (yellow tang) at a cleaning station."
-PARTS = {"nucleus": "Turtlereef", "membrane": "Turtles", "cytoplasm": ("Reef", "even"), "sky": "Curlytails"}
+PARTS = {"nucleus": "Turtlereef", "membrane": "Airyinhere", "cytoplasm": ("Reef", "even"), "sky": "Ithoughtitwasfifty"}
 ORIGIN = {
     "maker": "living turtles, and living fish that like to clean",
     "today": "a shop where nobody pays and everybody's pleased",

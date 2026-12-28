@@ -16,7 +16,8 @@ So the tracks, the crystal anchors, the rings and the I4 ruins are untouched. Wh
 flies in, the way Thresher Time's four cells were made (author_thresher_time_assets.py):
 
   * Four cell configs, copied from the Skim Race Cell Config (never edited: other generators read it as a donor), each
-    naming its own spawn profile, the prepared ground SpawnableSkimRaceLifeformSites at its own EnvironmentIntensity,
+    naming its own spawn profile, the prepared ground SpawnableSkimRaceLifeformSites at its own EnvironmentIntensity
+    (which since 2026-12-27 also lays the prism set pieces of SkimRaceSetPieces, section 5d, from SpawnablePrism),
     and the cell kit's kelp membrane, minnow motes in streams and the murk sky (Docs/CELL_PARTS.md; no starfield, river,
     hearth or spiral sky, because a race cell is open sea, where stars are not seen).
   * Plants are the shared species most cells already grow (Assets/_SO_Assets/Lifeforms, the Time variants, because Skim
@@ -55,6 +56,10 @@ SCRIPTS = {
     "SkimRaceLifeformSites": "Assets/_Scripts/Controller/Arcade/SkimRaceLifeformSites.cs",
     "SpawnableSkimRaceLifeformSites": "Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableSkimRaceLifeformSites.cs",
     "SkimRaceLifeformSitesTests": "Assets/_Scripts/Tests/Editor/SkimRaceLifeformSitesTests.cs",
+    # The set pieces the prepared ground also lays (SKIMRACE.md section 5d, 2026-12-27).
+    "SkimRaceSetPieces": "Assets/_Scripts/Controller/Arcade/SkimRaceSetPieces.cs",
+    "SkimRaceSetPieceShapes": "Assets/_Scripts/Controller/Arcade/SkimRaceSetPieceShapes.cs",
+    "SkimRaceSetPiecesTests": "Assets/_Scripts/Tests/Editor/SkimRaceSetPiecesTests.cs",
 }
 G_SCRIPT = {k: guid(f"script/{k}") for k in SCRIPTS}
 G_SITES_PREFAB = guid("prefab/SpawnableSkimRaceLifeformSites")
@@ -73,9 +78,12 @@ EXISTING = {
     "MembraneKelp": lib.existing_guid("Assets/_Prefabs/Environment/CellParts/Membrane Kelp.prefab"),
     "CytoplasmMinnowStreams": lib.existing_guid("Assets/_Prefabs/Environment/CellParts/Cytoplasm Minnow streams.prefab"),
     "SkyMurk": lib.existing_guid("Assets/_Graphics/Skyboxes/CellParts/Sky Murk.mat"),
+    # The prism the set pieces are built from: the one the garden ruins and the authored worlds use.
+    "SpawnablePrism": lib.existing_guid("Assets/_Prefabs/Trails/SpawnablePrism.prefab"),
 }
 # The cell kit's part prefabs keep their root GameObject and their component at fixed ids (cell_parts.IDS).
 PART_GO, PART_COMPONENT = 4210000000000001, 4210000000000003
+PRISM_COMPONENT = 4563009547826722997   # Prism on SpawnablePrism.prefab
 TRACK_COMPONENT = 919132148000000003   # SpawnableWaypointTrack on SkimRaceWaypointTrack.prefab
 SITES_IDS = (5512260000000001, 5512260000000002, 5512260000000003)   # the sites prefab's GameObject, Transform, script
 
@@ -89,9 +97,16 @@ FAUNA_SOURCES = {
 # Where each species roots (FloraSiteKind): beds, except the glow threads, which hang from the baskets.
 BED, BASKET = 1, 4
 SITE = {"Tendril": BED, "Anemone": BED, "Radiolarian": BED, "Fiddlehead": BED, "Clover": BED, "GlowThreads": BASKET}
-# Each plant's live-prism budget here: the species' own, capped, so forty plants at I4 cost about six thousand prisms
-# rather than fifteen (the Radiolarian alone grows 1,230). The ribbon is 1,015 at I4 and the ruins 516.
-BUDGET = {"Tendril": 120, "Anemone": 150, "Radiolarian": 250, "Fiddlehead": 150, "Clover": 150, "GlowThreads": 150}
+# Each plant's live-prism budget here. Yash, 2026-12-28: "the flora shapes and colours look bad, make them bigger and
+# brighter". The first budgets (FIRST_BUDGET) cut five of the six species short of their drawn form (the glow threads
+# hung a ninth of their length). Tendril, Fiddlehead and Clover now grow whole; the three heaviest grow about half
+# (their own budgets are 640, 1,230 and 658). Forty plants at I4 cost about 11,400 prisms when all are grown.
+FIRST_BUDGET = {"Tendril": 120, "Anemone": 150, "Radiolarian": 250, "Fiddlehead": 150, "Clover": 150, "GlowThreads": 150}
+BUDGET = {"Tendril": 120, "Anemone": 320, "Radiolarian": 400, "Fiddlehead": 300, "Clover": 247, "GlowThreads": 330}
+# FloraVariantTuning.PlantScale by intensity: the whole plant (spacing and prism size), with no more prisms. Setting it
+# at all is also what gives the four phyllotactic species their drawn stems and leaves instead of plain chips. Larger
+# where the plants stand far from the lane (I1 keeps 200 u clear), smaller where they stand 35 u from it (I4).
+PLANT_SCALE = {1: 2.6, 2: 2.2, 3: 2.0, 4: 1.8}
 
 # intensity: (place, plants [(species, count)], creatures [(creature, initial, population, live cap)]).
 # Today's grazers (Skim Race Tadpole, Skim Race Brittlestar) are on every rung as they are; these are the additions.
@@ -205,16 +220,19 @@ MonoBehaviour:
   layAcrossFrames: 0
   layBudgetMsPerFrame: 6
   intensityLevel: 1
-  prism: {{fileID: 0}}
+  prism: {{fileID: {PRISM_COMPONENT}, guid: {EXISTING['SpawnablePrism']}, type: 3}}
   density: 1
   spawnClearRadius: 200
   spawnClearPoints:
   - {{x: 700, y: 0, z: -200}}
   track: {{fileID: {TRACK_COMPONENT}, guid: {EXISTING['Track']}, type: 3}}
   faunaCorridorStandoff: 50
+  laySetPieces: 1
 """
 emit(SITES_PREFAB, SITES_PREFAB_TEXT)
 emit(SITES_PREFAB + ".meta", lib.prefab_meta_text(G_SITES_PREFAB))
+if f"&{PRISM_COMPONENT}\nMonoBehaviour:" not in read("Assets/_Prefabs/Trails/SpawnablePrism.prefab"):
+    errors.append(f"SpawnablePrism.prefab: the Prism is no longer component {PRISM_COMPONENT}")
 if f"&{TRACK_COMPONENT}\nMonoBehaviour:" not in read(TRACK_PREFAB):
     errors.append(f"{TRACK_PREFAB}: the SpawnableWaypointTrack is no longer component {TRACK_COMPONENT}")
 
@@ -228,6 +246,8 @@ for intensity, (place, plants, creatures) in PLACES.items():
             ("InitialSpawnCount", count), ("PopulationSize", count), ("MaxLivePopulation", count),
             ("GrowthPerOffspring", 0), ("PreferredSites", SITE[species])))
         text = set_fields(text, src, (("MaxTotalSpawnedObjects", BUDGET[species]),), indent="    ")
+        assert "    PlantScale:" not in text and text.count("    Enabled: 1\n") == 1, f"{src}: variant block changed"
+        text = text.replace("    Enabled: 1\n", f"    Enabled: 1\n    PlantScale: {PLANT_SCALE[intensity]:g}\n")
         name = f"Skim Race {species} Flora I{intensity}"
         flora_guids.append(guid(f"asset/{name}"))
         emit_asset(f"{LIFE_DIR}/{name}.asset", flora_guids[-1], renamed(text, name))
@@ -254,6 +274,16 @@ for intensity, (place, plants, creatures) in PLACES.items():
     cell = read(SKIM_CELL)
     assert cell.count(EXISTING["SkimRaceProfile"]) == 1, "Skim Race Cell Config: spawn profile not referenced once"
     cell = cell.replace(EXISTING["SkimRaceProfile"], g_profile)
+    # The phase ladder counts volume, and a plant's volume grows with the cube of its scale and with its budget. The
+    # thresholds rise by the same factor, so the cell turns Restless and Frenzy at the same share of its garden grown
+    # as before (growth stops at Frenzy: unraised, two or three of the larger plants would end it).
+    first = sum(FIRST_BUDGET[sp] * n for sp, n in plants)
+    now = sum(BUDGET[sp] * n for sp, n in plants)
+    phase_factor = PLANT_SCALE[intensity] ** 3 * now / first
+    for key in ("RestlessEnter", "RestlessExit", "FrenzyEnter", "FrenzyExit"):
+        own = re.search(rf"^    {key}: (\d+)$", cell, flags=re.M)
+        assert own, f"Skim Race Cell Config: PhaseThresholds.{key} not found"
+        cell = set_fields(cell, SKIM_CELL, ((key, round(int(own.group(1)) * phase_factor)),), indent="    ")
     cname = f"Skim Race I{intensity} Cell Config"
     cell = renamed(cell, cname)
     cell = re.sub(r"^  CellName: .*$", f"  CellName: Skim Race - {place}", cell, count=1, flags=re.M)

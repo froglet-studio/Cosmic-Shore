@@ -185,7 +185,7 @@ SHOTS = {
     "bags": eye([240, -420, -1130], [200, -680, -600], 96),
     "side": eye([1080, 260, -360], [0, -20, 0], 106),
 }
-PARTS = {"nucleus": "Flock", "membrane": "Barn", "cytoplasm": ("Clover", "even"), "sky": "Sierra"}
+PARTS = {"nucleus": "Sheepdog", "membrane": "Barn", "cytoplasm": ("Clover", "even"), "sky": "Sierra"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

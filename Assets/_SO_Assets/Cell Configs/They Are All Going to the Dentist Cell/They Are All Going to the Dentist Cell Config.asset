@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are All Going to the Dentist Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are All Going to the Dentist
+  Description: The core is where they all meet. It was Clement's birthday, he was four hundred. And there was ribbon, and it got to about two o'clock, and somebody said, I bet that I can plait that. And it was very well done. You have to say so. It was only that in the morning it was Monday. There are two hundred and six of them, and it goes all the way round. And Reginald has got to be at the coal face for eight. And one of them does the post. And Clement has the dentist at ten. So they have all been to the coal face, and they got more out than they have ever had, and there was nobody to put it in a truck. They have all done the post. They have all been to the dentist, and he looked up, and he said, next, and he saw the door. And there is one who cooks, and he had never once been further than the larder, and one of the others has a cousin with a boat. So he has had a paddle. They stood in a row, all along the beach, with their trousers rolled up, and he said, is it always this big. And somebody has found the end now. It has got a bow on it. You would only have to pull. And they have looked at the diary, and it is somebody's sister's wedding on Thursday, so it had better be Friday. The one on the end is Pip. He is nine, and he has not got a beard. They did him with a bit of string. Whatever you do, do not start at that end.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f88fbadf79f87505b374b2642930136, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 071c42f868084dd6b186735655138c90, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0c0696fe58cd3504e92118244db0b8f9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 14bb8f39b7483d12d38d398cc2993c29, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12700
+    RestlessExit: 12500
+    FrenzyEnter: 25800
+    FrenzyExit: 25200
+    RestlessEnterVolume: 196496200
+    RestlessExitVolume: 196493000
+    FrenzyEnterVolume: 196548600
+    FrenzyExitVolume: 196539000

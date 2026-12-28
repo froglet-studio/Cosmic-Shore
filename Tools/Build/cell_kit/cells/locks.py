@@ -166,7 +166,7 @@ SHOTS = {
     "open": by(2, -260, 260, 330, 20, 150, 0, 84),
     "keys": by(4, 340, 330, 260, -60, 160, -80, 92),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Keys", "cytoplasm": ("Lockandkey", "layers"), "sky": "Blueprint"}
+PARTS = {"nucleus": "Basalt", "membrane": "Keys", "cytoplasm": ("Lockandkey", "layers"), "sky": "Nottired"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.8},
     {"species": "Rose", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
