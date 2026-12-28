@@ -17,7 +17,7 @@ SEED = 1781
 NAME = "He Has Had a Look at All of Them"
 DESCRIPTION = "There's a club by a railway in Worcestershire and they've come in on a Sunday and there's beer all over the floor. It's up to your laces. All of the glasses are off, there's straws everywhere, there's nuts. And they've thought, well, we've been done. And there's a noise. And there's a squirrel come out from behind a box of crisps, and he's not walking very well. He's sort of leaning. He'd got in and he'd run along the pumps, and he'd held on to one, and it had gone down. So he'd held on to the next one. He'd had the lot of them on. It was three hundred pounds. They chased him about for an hour, and he kept falling over, and they got him with a waste paper bin and put him out of the window. He went about like that all day. He's been back and looked in."
 SUBJECT = "a squirrel in a club bar in Honeybourne that turned on the beer taps"
-PARTS = {"nucleus": "Suds", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Suds", "membrane": "Nobodysaidanything", "cytoplasm": ("Bubbles", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a living squirrel who held on to one and it went down",
     "today": "a man with a waste paper bin",

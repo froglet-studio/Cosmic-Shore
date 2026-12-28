@@ -17,7 +17,7 @@ SEED = 1805
 NAME = "She Has Found Out About the Hose"
 DESCRIPTION = "There's a baby elephant and it's bath time. They've got a tin bath out in the yard, and there's a keeper with a brush on a pole and a pair of waders. And she's got one leg in. And she's got the other leg in. And then she's got them both out. And she's sat in it. There's no water in it now, it's gone, it's gone all over the yard. So he's put the hose in again. And she's found out about the hose. If you stand on it, it stops, and he looks down the end. And if you get off it then it starts. She did that four times. And she's worked out it's her that's doing it. You could see it go in. She's stood on it, and she's waited till he's got it right up to his eye, and she's lifted her foot up. So he's stood there dripping. And he's not cross. He's gone and got his mate, and he's said, here, have a look down the end of this."
 SUBJECT = "a baby elephant having a bath in a tin tub, with a hose"
-PARTS = {"nucleus": "Splash", "membrane": "Cilia", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Splash", "membrane": "Neverputmuchin", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living baby elephant who has found out about the hose",
     "today": "a keeper in a pair of waders",

@@ -497,7 +497,7 @@ SHOTS = {
     "wool": look(at_(1.18, 60, 260)[0], at_(1.72, -30, 60)[0], 108, at_(1.4)[1]),
     "top": look(at_(0.24, 300, 560)[0], at_(-0.5, 0, 200)[0], 106, at_(0)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Stitches", "cytoplasm": ("Seafront", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Peel", "membrane": "Onelegtogo", "cytoplasm": ("Seafront", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

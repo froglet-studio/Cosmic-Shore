@@ -17,7 +17,7 @@ SEED = 1778
 NAME = "It Was Him Who Got the Bill"
 DESCRIPTION = "There's some people in Poland and they've put a little tracker on a stork, to see where he goes. He's called Kajtek. And it's got a sim card in it, so he can say. And he's gone. He's gone over Turkey, he's gone over all of that, he's got to the Sudan, and he's walked about for a bit, and it's stopped. So they thought, well, that's that, poor lad. And then there's a telephone bill come. It's for two thousand pounds. It was twenty hours. And they've looked at it, and it's every evening, it's a man ringing his cousin. Somebody had found it and had it out and put it in his own. But I like to think it was him. I like to think he got there and it was warm and he thought, I'll just let them know. And then he thought of some other people."
 SUBJECT = "Kajtek the white stork whose tracker sim card ran up a phone bill in Sudan"
-PARTS = {"nucleus": "Nest", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Nest", "membrane": "Onelegtogo", "cytoplasm": ("Feather", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "a living stork with a sim card",
     "today": "some people in Poland with a bill",

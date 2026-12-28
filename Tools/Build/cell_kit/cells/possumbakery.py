@@ -17,7 +17,7 @@ SEED = 1773
 NAME = "It Has Had All of the Ones With Jam In"
 DESCRIPTION = "There's a cake shop in Florida and they've come in at six to do the buns, and there's a possum on the floor. And it's sat up against the cabinet with its legs out. And it's got icing on it. And they thought it was poorly. So they've rung a lady, and she's come with a box, and she's picked it up, and it's groaned. She's had a feel. And she's had a look along the shelves, and she's counted. It'd had twenty two. It'd had all of the ones with jam in and it'd had a bite out of the ones with nuts and put them back. She's said it's not poorly, it's just got to sit there for a bit. So they put it on a diet. And they put it on a cake, and all. They sold hundreds. There's a queue. It had a little photograph took, it's not sorry."
 SUBJECT = "an opossum too full to move after eating pastries in a Florida bakery"
-PARTS = {"nucleus": "Pollen", "membrane": "Cilia", "cytoplasm": ("Petal", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Pollen", "membrane": "Fairsfair", "cytoplasm": ("Petal", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living opossum, full",
     "today": "a lady who came with a box",

@@ -17,7 +17,7 @@ SEED = 1734
 NAME = "It Is Pretending It Meant To"
 DESCRIPTION = "It's a big owl, with the ears. And it's been after a little one, or two big ones have been after it, and they've had it down. And it's landed in the lake. And you'd think, well, that's that. And there's a man on the bank with a camera. And it's sat there a minute with its feathers all spread out. And then it's put its arms out. It's gone, push. And it's come forward a bit. And it's gone, push. It's swimming. It's doing the breaststroke, with its head up, like a lady who doesn't want to get her hair wet. And it's come right in to the beach and it's walked up it. It's dripping. It looks like somebody's coat. And it's looked at the man. And he's said he won't tell anybody. And he's put it in the news."
 SUBJECT = "A great horned owl swimming to shore across Lake Michigan with its wings, a breaststroke"
-PARTS = {"nucleus": "Splash", "membrane": "Cilia", "cytoplasm": ("Feather", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Splash", "membrane": "Whosturnisit", "cytoplasm": ("Feather", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living owl, wet through",
     "today": "a man on the bank who said he wouldn't tell",

@@ -518,7 +518,7 @@ SHOTS = {
     "cactus": look(at_(-0.86, 90, 260)[0], at_(-1.36, 0, 160)[0], 106, at_(-1.1)[1]),
     "sun": look(at_(0.2, -190, 300)[0], at_(-0.14, -392, 290)[0], 104, at_(0.0, -300)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Filings", "cytoplasm": ("Cinders", "layers"), "sky": "Coal"}
+PARTS = {"nucleus": "Peel", "membrane": "Whosturnisit", "cytoplasm": ("Cinders", "layers"), "sky": "Coal"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

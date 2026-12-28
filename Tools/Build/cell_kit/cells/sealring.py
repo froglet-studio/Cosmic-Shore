@@ -17,7 +17,7 @@ SEED = 1792
 NAME = "Somebody Threw It and It Never Came Back"
 DESCRIPTION = "There's a beach in Norfolk with seals on it, there's two thousand. And there's one with a frisbee on. It's one of them that's just a ring. She'll have put her head through it when she was little, for something to do. And she's grown. And it hasn't. So there's people been going down with binoculars every day for months, and every time they get near she's gone in the sea. And they've crept up on their tummies, they've got a net. And there's one with some big scissors. She's had a look at him, and she's had a look at the sea, and she was that tired. And they've got a towel over her head and it's gone snip. And that was it. She was in the hospital five months, she put a lot of weight on. And there were hundreds of people came when she went back. They've asked you not to bring them, the rings."
 SUBJECT = "a grey seal with a flying ring frisbee stuck round its neck, cut free by rescuers"
-PARTS = {"nucleus": "Suds", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Suds", "membrane": "Neverputmuchin", "cytoplasm": ("Drop", "even"), "sky": "Upwelling"}
 ORIGIN = {
     "maker": "a living seal who put her head through it when she was little",
     "today": "somebody with some big scissors",

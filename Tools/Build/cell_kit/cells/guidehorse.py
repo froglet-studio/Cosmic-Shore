@@ -17,7 +17,7 @@ SEED = 1788
 NAME = "It Has Got Trainers On So It Will Not Slip"
 DESCRIPTION = "There's a man and he can't see, and he's allergic to dogs. So they've got him a horse. It's a little one, it comes up to your pocket. And it's been to school for it. It's done kerbs, it's done lifts, it's done when to go to the toilet, it knocks. And it's got two pairs of trainers on, for toddlers, because they've got a hard floor in the supermarket. And he's got hold of the handle and they've come to the road. And he's said forward. And it's not gone. And he's said it again, forward. And it's stood there like it was nailed down. And there's a car gone past, an electric one, you can't hear them. And it's waited, and it's had a look, and it's gone. They'll go till they're forty, them. You'd get through five dogs. It's got its own seat on the plane."
 SUBJECT = "a miniature guide horse in trainers leading a blind man"
-PARTS = {"nucleus": "Windcups", "membrane": "Roots", "cytoplasm": ("Star", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Windcups", "membrane": "Nobodysaidanything", "cytoplasm": ("Star", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "a living horse that comes up to your pocket",
     "today": "a man who was allergic to dogs",

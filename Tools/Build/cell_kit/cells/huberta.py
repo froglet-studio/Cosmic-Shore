@@ -17,7 +17,7 @@ SEED = 1758
 NAME = "She Did Not Say Where She Was Going, and Nobody Asked Her"
 DESCRIPTION = "There's a hippo, and it's 1928, and she's got up one morning out of her own river and she's left. She's got nobody with her. And she's walked a thousand miles. It took her three years. She'd come into a town at night and have the gardens. She's stood on a railway line and held up a train, she was asleep, he had to push her a bit with the front. She's been on a golf course. She went in a club, in Durban, there was a dance on, and she's stood on the veranda looking in, and then she's gone down the main street. And it's in the paper every morning, where she's got to. And they made a law, that nobody's to touch her. She's crossed a hundred and twenty rivers and she's not stopped in one of them. She'd have a look at it. And then she'd get out the other side."
 SUBJECT = "Huberta the wandering hippopotamus who walked a thousand miles down South Africa from 1928"
-PARTS = {"nucleus": "Pumice", "membrane": "Veins", "cytoplasm": ("Grain", "even"), "sky": "Trench"}
+PARTS = {"nucleus": "Pumice", "membrane": "Fairsfair", "cytoplasm": ("Grain", "even"), "sky": "Trench"}
 ORIGIN = {
     "maker": "a living hippopotamus, on foot",
     "today": "a newspaper with a column about her",

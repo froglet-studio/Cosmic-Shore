@@ -998,6 +998,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Stilldrawingit | a pencil drawing the rest of itself, as far as the feet | still | lines, wood, things that bend |
 | Itisforyou | a giraffe in a telephone box, and the queue for it | still | long necks, calls, tall things, spots |
 | Elevenofthem | a man asleep under eleven hats, with monkeys in the rest | still | monkeys, sleep, stacks, trees |
+| Thiswonthurt | a crocodile at the dentist, with the dentist well inside | still | teeth, jaws, scales, mouths |
+| Neverputmuchin | a whale in the bath, and most of the bath on the floor | still | whales, soap, bubbles, washing |
+| Onemorespoonful | a baby in a high chair with a town for toys | still | small towns, food, anything held |
+| Itwasallverynice | a snake round a tree, and everything it has had | still | snakes, coils, stems, long things |
+| Onelegtogo | a flamingo knitting a stocking for the other leg | still | wading birds, wool, long legs |
+| Whosturnisit | a tap that nobody has turned off, and a boat in the basin | still | drips, pipes, rain, leaks |
+| Secondcoat | somebody on the steps putting the second coat on the night | still | paint, stars, the moon, ladders |
+| Fairsfair | a hippopotamus being weighed against buns | still | heavy things, balances, pairs, pigs |
+| Nobodysaidanything | a sock with a great deal to say, and a crocodile glove who disagrees | still | hands, voices, theatres, gloves |
+| Abitoverdressed | a bear in a deckchair, being fanned by a penguin | still | ice, beaches, bears, summer |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

@@ -17,7 +17,7 @@ SEED = 1829
 NAME = "Ask It What It Had for Its Breakfast"
 DESCRIPTION = "If you turn a shark upside down it goes to sleep. It isn't tired. It's just what happens. And there's a lady, a diver, she'd go down with a bit of fish, and there's a big one come for it, and she'd put her hand on its nose. And she's stroked it. And it's gone all soft, and she's tipped it over, and it's laid there in the water with its mouth a bit open. For a quarter of an hour. And it's eleven foot long. And she's got hooks out of them like that, she's had two hundred out. She's got her whole arm in. And then she lets go and it rolls over, and it has a look round, as if it's missed its stop. And they've started queueing up. There's one comes and puts its head in her lap, and it hasn't got a hook. It just likes to go off."
 SUBJECT = "tonic immobility, a diver putting a shark to sleep upside down"
-PARTS = {"nucleus": "Suds", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Suds", "membrane": "Nobodysaidanything", "cytoplasm": ("Bubbles", "even"), "sky": "Upwelling"}
 ORIGIN = {
     "maker": "a living shark who's gone all soft",
     "today": "a diver with her whole arm in",

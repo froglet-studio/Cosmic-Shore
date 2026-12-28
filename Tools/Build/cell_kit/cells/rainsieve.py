@@ -476,7 +476,7 @@ SHOTS = {
     "sister": look(P(430, 60, 260), P(0, -330, 180), 106, UP),
     "bucket": look(at_(1.55, 60, 230)[0], at_(1.05, 0, 100)[0], 106, at_(1.2)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Netting", "cytoplasm": ("Puddle", "streams"), "sky": "Well"}
+PARTS = {"nucleus": "Peel", "membrane": "Whosturnisit", "cytoplasm": ("Puddle", "streams"), "sky": "Well"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
