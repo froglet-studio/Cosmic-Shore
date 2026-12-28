@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Filled in the Whole Door and Left a Hole for One Bee to He Had a Curry on Tuesday and the Whole Bus Wants Pancakes (2026-12-27, `claude/forest-cells-173`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{propoliswood,shipbottlewood,clogdancewood,lenticelwood,blowpipewood,chainsawowlwood,decoywood,coinwood,stickracewood,woodtypewood,tonguewood,fenugreekwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Filled in the Whole Door and Left a Hole for One Bee: in by the hole that is left, round the core, past the forty thousand, and shut the door.
+- [ ] You Pull the Thread and She Stands Up and Nobody Breathes: in by the neck, round between her masts, round the core, and do not touch the sides.
+- [ ] There Was a Hundred of Them and It Was Only Feet: in on the heel, round by the toe, round the core, and mind the irons.
+- [ ] It Is All Mouths and It Has Said Nothing in Eighty Years: in at the big mouth, over the lip, round the core, and keep it to yourself.
+- [ ] It Did Not Make a Noise but He Had to Tell Somebody: in down the pipe, out at the end, round the bung, and off along the splinter.
+- [ ] He Said That There Was Already an Owl in There: in between the wings, along the cuts, round the core, and whisper.
+- [ ] She Had Never Met Anybody Who Listened Like That: in by the tail, under the wing, round the core where the hole is, and out by the bill.
+- [ ] She Had Come Back for the Penny and She Knew Which One: in along the log, between the pennies, round the core, and leave one.
+- [ ] They All Let Go Together and Then You Have to Run Across: in with the sticks, under the bridge, round the core, and come out first.
+- [ ] There Is an E Missing and Everybody Is Being Very Quiet: in between the letters, round the back of the alphabet, round the core, and mind your Ps.
+- [ ] It Keeps Its Tongue Wrapped Round Its Head and It Forgets: in along the beak, round by the tongue, over the top, round the core, and do not think about yours.
+- [ ] He Had a Curry on Tuesday and the Whole Bus Wants Pancakes: in along a pod, down the inside of the curve, round the core, and out where it has split.
+
 ## 🔴 Twelve forests, She Is Looking Straight at It and She Would Like Her Lunch to You Must Not Let It Burn and You Must Not Let It Go Out (2026-12-27, `claude/forest-cells-172`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{pepperedmothwood,hobbyhorsewood,hatstandwood,clotheshorsewood,lazysusanwood,cocktailumbrellawood,treenailwood,rollingpinwood,lerpwood,driptipwood,carnaubawood,tarkilnwood}.py`.
