@@ -33181,6 +33181,90 @@ MonoBehaviour:
     - shelf: FourWaysThroughFlora
       config: FourWaysThrough Flora Time
       id: 623fed5e53206a562338a1307c8a5d68
+  - Name: BetterInACrowd
+    configs:
+    - shelf: BetterInACrowdFlora
+      config: BetterInACrowd Flora Charge
+      id: 60dceebd3435378689813abc60c96057
+    - shelf: BetterInACrowdFlora
+      config: BetterInACrowd Flora Mass
+      id: dd5b9a5b9ae0ef89496c7fc386ea20ee
+    - shelf: BetterInACrowdFlora
+      config: BetterInACrowd Flora Space
+      id: 1a8e1228595322dfef3d1e3ed847d574
+    - shelf: BetterInACrowdFlora
+      config: BetterInACrowd Flora Time
+      id: 9a9d98d3190b314332d2bc43a564da67
+  - Name: GoneFishing
+    configs:
+    - shelf: GoneFishingFlora
+      config: GoneFishing Flora Charge
+      id: 41af4abf279b0c94b0923781f344105a
+    - shelf: GoneFishingFlora
+      config: GoneFishing Flora Mass
+      id: 640bddad4856807f36d216e5a59b38b7
+    - shelf: GoneFishingFlora
+      config: GoneFishing Flora Space
+      id: 7b832ab5d2dad3e06f07919440c90a6f
+    - shelf: GoneFishingFlora
+      config: GoneFishing Flora Time
+      id: 8ece8303c99ecf84a254212c76b5064e
+  - Name: BringsItsOwnLight
+    configs:
+    - shelf: BringsItsOwnLightFlora
+      config: BringsItsOwnLight Flora Charge
+      id: 438a45f11265abafa52552d23da86cbd
+    - shelf: BringsItsOwnLightFlora
+      config: BringsItsOwnLight Flora Mass
+      id: 47a4b52e973f068b4dd73209b4f87408
+    - shelf: BringsItsOwnLightFlora
+      config: BringsItsOwnLight Flora Space
+      id: 3f970eda58f8614f6af17ba1c3a21e33
+    - shelf: BringsItsOwnLightFlora
+      config: BringsItsOwnLight Flora Time
+      id: f762dc7ff254a459189784337e757e6a
+  - Name: OutgrewIt
+    configs:
+    - shelf: OutgrewItFlora
+      config: OutgrewIt Flora Charge
+      id: 352ca9934d083b539958e7bf3282d6d9
+    - shelf: OutgrewItFlora
+      config: OutgrewIt Flora Mass
+      id: 8440a0e27419cebe16f61f4ff47c05ac
+    - shelf: OutgrewItFlora
+      config: OutgrewIt Flora Space
+      id: 4d0d273145c53688a932e23505cd7843
+    - shelf: OutgrewItFlora
+      config: OutgrewIt Flora Time
+      id: cb6dd038ebe3c294d84c47cc8805d584
+  - Name: LovelyWeather
+    configs:
+    - shelf: LovelyWeatherFlora
+      config: LovelyWeather Flora Charge
+      id: 345f82268ed4e289a08ed7acebea4d89
+    - shelf: LovelyWeatherFlora
+      config: LovelyWeather Flora Mass
+      id: 6574805e35f46c0d6c68adc13d7d60cf
+    - shelf: LovelyWeatherFlora
+      config: LovelyWeather Flora Space
+      id: 92b8009c99b4919afdfe210013d5fbb2
+    - shelf: LovelyWeatherFlora
+      config: LovelyWeather Flora Time
+      id: fc11609511ca39976af96fedb6cd9d9b
+  - Name: NotEvenTired
+    configs:
+    - shelf: NotEvenTiredFlora
+      config: NotEvenTired Flora Charge
+      id: ddc4a25f43a036f25704bad505e72f7c
+    - shelf: NotEvenTiredFlora
+      config: NotEvenTired Flora Mass
+      id: f224623d01bd6b011a3386ce6e375ed2
+    - shelf: NotEvenTiredFlora
+      config: NotEvenTired Flora Space
+      id: b83d468e6af9f4618363710fe6a87484
+    - shelf: NotEvenTiredFlora
+      config: NotEvenTired Flora Time
+      id: d7aaf3e107b6f22615f59d15107b1023
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -37980,6 +38064,18 @@ MonoBehaviour:
     Description: "Eight arms and no bones: it can be anything but still. Each element is its own plant."
   - Species: FourWaysThrough
     Description: "None of them had lessons. Each element is its own plant."
+  - Species: BetterInACrowd
+    Description: "Nobody told them where to stand. Each element is its own plant."
+  - Species: GoneFishing
+    Description: "The fish have seen all four before. Each element is its own plant."
+  - Species: BringsItsOwnLight
+    Description: "One says come here to a friend, one to its dinner. Each element is its own plant."
+  - Species: OutgrewIt
+    Description: "Nothing here was taken back. Each element is its own plant."
+  - Species: LovelyWeather
+    Description: "Everybody else went indoors. Each element is its own plant."
+  - Species: NotEvenTired
+    Description: "You will be next. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

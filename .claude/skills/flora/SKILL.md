@@ -1399,6 +1399,9 @@ Each of these was wrong in the first picture and right after the change named.
 * Two swimmers side by side with one outline are mother and calf: to show a different stroke choose a different body (an eel for side to side).
 * An ape hangs by arms longer than its body; short ones make a teddy bear.
 * A cloud drawn as a ring of balls is a molecule: scatter tiles at random, smaller at the edge.
+* Light is short beams close round the lamp; long ones read as whiskers or legs.
+* A worm is a loop in and out of the ground; standing up it is a seedling.
+* Beside three plain ones a weak animal is still named: put the strongest first, at the top left.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
