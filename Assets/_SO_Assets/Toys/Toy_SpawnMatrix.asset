@@ -24417,6 +24417,132 @@ MonoBehaviour:
     - shelf: RainFloorsFlora
       config: RainFloors Flora Time
       id: 11b9d5a2ec4dba77a6ef968444bf707b
+  - Name: MoonMonth
+    configs:
+    - shelf: MoonMonthFlora
+      config: MoonMonth Flora Charge
+      id: 7f2edac28715d2016dde5f9a422dc064
+    - shelf: MoonMonthFlora
+      config: MoonMonth Flora Mass
+      id: e8663a5ca01e9643bdb3e9d40e419faa
+    - shelf: MoonMonthFlora
+      config: MoonMonth Flora Space
+      id: 04efa85aaae70727d332a401c65dd45d
+    - shelf: MoonMonthFlora
+      config: MoonMonth Flora Time
+      id: ed9c9e92b22580ee84e2610097b05932
+  - Name: FourSkulls
+    configs:
+    - shelf: FourSkullsFlora
+      config: FourSkulls Flora Charge
+      id: 32790751e008d2d1774890b2f7579548
+    - shelf: FourSkullsFlora
+      config: FourSkulls Flora Mass
+      id: 926bc6cf74b20e14c00f5c62b9e9fd34
+    - shelf: FourSkullsFlora
+      config: FourSkulls Flora Space
+      id: 4919d307b0d72a29e14a4baef4e8333c
+    - shelf: FourSkullsFlora
+      config: FourSkulls Flora Time
+      id: 863d437473f3b06d698294acac185f4e
+  - Name: FourClouds
+    configs:
+    - shelf: FourCloudsFlora
+      config: FourClouds Flora Charge
+      id: a9434432fd8fb6d30713daceb5335fe4
+    - shelf: FourCloudsFlora
+      config: FourClouds Flora Mass
+      id: b3afb39e27e50ba6c50b15d5ba825824
+    - shelf: FourCloudsFlora
+      config: FourClouds Flora Space
+      id: ee1b399c6cbf2ffde718cb275e177d8e
+    - shelf: FourCloudsFlora
+      config: FourClouds Flora Time
+      id: 8df130272ec3c60322af0a7668062d70
+  - Name: SixOrEight
+    configs:
+    - shelf: SixOrEightFlora
+      config: SixOrEight Flora Charge
+      id: ab4ad306f7de338b9f4c04e13b9a8994
+    - shelf: SixOrEightFlora
+      config: SixOrEight Flora Mass
+      id: ae28e837c34e642978e46458afdaa759
+    - shelf: SixOrEightFlora
+      config: SixOrEight Flora Space
+      id: f91fed6ca1ca88c7b0540c9b0b4928f8
+    - shelf: SixOrEightFlora
+      config: SixOrEight Flora Time
+      id: 3a7455bb14aa1c8e818a5e092e7aa92d
+  - Name: FastAndSlow
+    configs:
+    - shelf: FastAndSlowFlora
+      config: FastAndSlow Flora Charge
+      id: 0d844029919e126b5309ffcb52fd6a8a
+    - shelf: FastAndSlowFlora
+      config: FastAndSlow Flora Mass
+      id: 29086c7a00394dc3d4d0d2ba8457f170
+    - shelf: FastAndSlowFlora
+      config: FastAndSlow Flora Space
+      id: eb44bc524faae062c2f4120cac0b6c35
+    - shelf: FastAndSlowFlora
+      config: FastAndSlow Flora Time
+      id: 31329da476ce5f7d369a09e045c8b0b0
+  - Name: FourFins
+    configs:
+    - shelf: FourFinsFlora
+      config: FourFins Flora Charge
+      id: 439ef01844db77dc2b15bb38edc88805
+    - shelf: FourFinsFlora
+      config: FourFins Flora Mass
+      id: dc6e428c893395789bce91ddf1a428a7
+    - shelf: FourFinsFlora
+      config: FourFins Flora Space
+      id: cf21a0eb5291263efbe1dc0438677875
+    - shelf: FourFinsFlora
+      config: FourFins Flora Time
+      id: af8b0bed5a784d96184e1ee5c159de6e
+  - Name: TurtleAges
+    configs:
+    - shelf: TurtleAgesFlora
+      config: TurtleAges Flora Charge
+      id: 5de2d449c5f758a590a5fe5587cabbf8
+    - shelf: TurtleAgesFlora
+      config: TurtleAges Flora Mass
+      id: 0ee395ca303832c1c514e1b195824d90
+    - shelf: TurtleAgesFlora
+      config: TurtleAges Flora Space
+      id: 3eb11fc2e1971b8ac3896af465779427
+    - shelf: TurtleAgesFlora
+      config: TurtleAges Flora Time
+      id: b8a642f85b7776f86086d2c8430bd7bd
+  - Name: PineAges
+    configs:
+    - shelf: PineAgesFlora
+      config: PineAges Flora Charge
+      id: c7d88a7a54bd05905741a0fdf05f258a
+    - shelf: PineAgesFlora
+      config: PineAges Flora Mass
+      id: 0bf4725f8aba5f5ae91b13aeee18343b
+    - shelf: PineAgesFlora
+      config: PineAges Flora Space
+      id: 64435d1e38d130a031b30deceb3b1b5f
+    - shelf: PineAgesFlora
+      config: PineAges Flora Time
+      id: daf3fc86ff339757f23fd4b5ac9ec609
+  - Name: FourTrees
+    configs:
+    - shelf: FourTreesFlora
+      config: FourTrees Flora Charge
+      id: e7219d12482ce7dc0c308576483e057e
+    - shelf: FourTreesFlora
+      config: FourTrees Flora Mass
+      id: 04a5b53befc79d1e5c93c564793494ac
+    - shelf: FourTreesFlora
+      config: FourTrees Flora Space
+      id: b32c34a695bca23f27454fc15a3785a5
+    - shelf: FourTreesFlora
+      config: FourTrees Flora Time
+      id: d592588d91706af1e2e797cb577fd3de
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -27964,6 +28090,24 @@ MonoBehaviour:
     Description: "Say it quietly, they all heard. Each element is its own plant."
   - Species: RainFloors
     Description: "The rain takes ten minutes to reach the ground. Each element is its own plant."
+  - Species: MoonMonth
+    Description: "Come back in twenty-nine days and it will be here again. Each element is its own plant."
+  - Species: FourSkulls
+    Description: "Look at the teeth, and you know what was for dinner. Each element is its own plant."
+  - Species: FourClouds
+    Description: "All of it is water, holding on. Each element is its own plant."
+  - Species: SixOrEight
+    Description: "Count before you call it an insect. Each element is its own plant."
+  - Species: FastAndSlow
+    Description: "They all get there; ask when. Each element is its own plant."
+  - Species: FourFins
+    Description: "Only one of them is a reason to get out. Each element is its own plant."
+  - Species: TurtleAges
+    Description: "One in a thousand comes back to dig here. Each element is its own plant."
+  - Species: PineAges
+    Description: "The first year it is all of an inch. Each element is its own plant."
+  - Species: FourTrees
+    Description: "Each one knows what its weather is like. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

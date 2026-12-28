@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: FourTreesFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 04a5b53befc79d1e5c93c564793494ac, type: 2}
+  - {fileID: 11400000, guid: b32c34a695bca23f27454fc15a3785a5, type: 2}
+  - {fileID: 11400000, guid: d592588d91706af1e2e797cb577fd3de, type: 2}
+  - {fileID: 11400000, guid: e7219d12482ce7dc0c308576483e057e, type: 2}

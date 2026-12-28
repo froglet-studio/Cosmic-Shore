@@ -1036,6 +1036,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **Trees with a half dome for a crown are mushrooms.** Three or four round lumps closed below, on a thin trunk, are trees.
 * **Four things stacked in a corner become one.** Snake over giraffe was a bent arm. Three with sky between were named by both judges.
 * **The other three name the fourth.** A beaver's tail alone was a fish. Beside a whale's, a scorpion's and a peacock's, with two webbed feet, it was a beaver.
+* **From above, against the sky, an insect cannot fail.** An ant beside a spider, head up, every leg on dark sky: named with full certainty, down to the number of legs.
+* **A toad is a boulder.** Drawn twice, round and in profile, and its face never showed. Choose animals whose outline has something sticking out.
+* **A running cat needs spots, a muzzle and ears.** With a smooth body and a ball for a head it was a man crawling.
+* **The moon wants a thin rim all round.** The dark part is then a dark moon and not a missing one, and the new moon is seen at all.
+* **What crawls on bright ground is lost.** Three small turtles vanished on their beach. On open sky, with their tracks behind them, they were turtles.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

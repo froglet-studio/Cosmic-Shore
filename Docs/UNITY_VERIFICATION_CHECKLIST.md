@@ -5562,6 +5562,20 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 MoonMonth, FourSkulls, FourClouds, TurtleAges, PineAges, FourTrees, SixOrEight, FastAndSlow, FourFins (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **MoonMonth**: does the new moon, only an edge, show at 250 units?
+2. **FourSkulls**: does a human skull belong in the game? Take it out if not.
+3. **FourClouds**: is the lowest sheet a cloud, or a pavement?
+4. **TurtleAges**: are the three small ones seen as turtles?
+5. **PineAges**: does the seed with its wing read on its own?
+6. **FourTrees**: is the cypress a tree, or a corn cob?
+7. **SixOrEight**: count the legs from where a ship flies.
+8. **FastAndSlow**: is the top one a cat?
+9. **FourFins**: which way does the sunfish's fin seem to lean from behind?
+
 ## 🔴 FourLeaves, MosquitoAges, FourTails, FourEyes, FourShells, FourHomes, ThreeTongues, FourEars, RainFloors (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
