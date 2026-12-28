@@ -17,7 +17,7 @@ SEED = 1346
 NAME = "It Thought She Was Another One"
 DESCRIPTION = "She used to take her cello out into the garden at night in May, because it was warm, and one night when she'd stopped she heard the same tune going on in the hedge. So she told the wireless people. They said that it was a silly idea and it would never sing with all of them standing there, and they came with two vans, and stood in the ditch. It didn't sing, and it didn't sing, and it got to a quarter to eleven. And then it did. A million people were listening. They'd put their sets by the window for the ones next door. Every year after that she asked it again, and it came."
 SUBJECT = "A nightingale singing with a cello, the BBC broadcast of Beatrice Harrison in her garden in 1924."
-PARTS = {"nucleus": "Grandpiano", "membrane": "Fiddles", "cytoplasm": ("Seventyeight", "even"), "sky": "Moonroad"}
+PARTS = {"nucleus": "Grandpiano", "membrane": "Fiddles", "cytoplasm": ("Seventyeight", "even"), "sky": "Whoareyou"}
 ORIGIN = {
     "maker": "living nightingales, that sing at night",
     "today": "a creature that joins in when it hears a sound it likes",

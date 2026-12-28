@@ -598,6 +598,18 @@ SKIES.update({
     "Notafool": {**OUT, "_StandKind": 191.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Armsfolded": {**OUT, "_StandKind": 192.0, "_StandCount": 7, "_StandTall": 0.74, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Countingonit": {**OUT, "_StandKind": 193.0, "_StandCount": 6, "_StandTall": 0.72, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Somebodywillbethere": {**OUT, "_StandKind": 194.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Whoareyou": {**OUT, "_StandKind": 195.0, "_StandCount": 7, "_StandTall": 0.76, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Holdstill": {**OUT, "_StandKind": 196.0, "_StandCount": 7, "_StandTall": 0.74, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Bringingalamp": {**OUT, "_StandKind": 197.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Bothsides": {**OUT, "_StandKind": 198.0, "_StandCount": 7, "_StandTall": 0.70, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Verypatient": {**OUT, "_StandKind": 199.0, "_StandCount": 7, "_StandTall": 0.74, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Wasburied": {**OUT, "_StandKind": 200.0, "_StandCount": 7, "_StandTall": 0.68, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Attheplugend": {**OUT, "_StandKind": 201.0, "_StandCount": 7, "_StandTall": 0.78, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Upforamoment": {**OUT, "_StandKind": 202.0, "_StandCount": 7, "_StandTall": 0.72, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Straightthrough": {**OUT, "_StandKind": 203.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
 })
 
 
