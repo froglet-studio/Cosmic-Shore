@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Had Thought of a Tin Opener for Another Fifty Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Had Thought of a Tin Opener for Another Fifty Years
+  Description: It is a jar and there is a whole sheep in it, well, it is dinner, it was a sheep. And there was a war and all of the soldiers were hungry, and the food went bad on the way. And the emperor said, I will give some money to anybody who can think of something. And there was a man and he used to make sweets. And he put some peas in a champagne bottle, and he put a cork in, and he tied it up with wire, and he boiled it for a long time. And he did not know why. And he left it. And then he opened it and it was still peas. And he did it with cherries and with soup and with eggs. And he did it with a whole sheep, in a very big one, to show off. And they sent some on a ship for four months, and the captain said, it is as nice as when it was picked. And he won. And he wrote down how to do it for everybody. And somebody else did it with a tin. And you had to open it with a hammer. And there was not a tin opener for ages, and the soldiers used their swords. And one man had a tin with a picture of a pea on it and he could not get in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 26e969b94a86cf14885656c53140449e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7d6ce911c6dfcb378d351ca665c95a50, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 51262200
+    RestlessExitVolume: 51259000
+    FrenzyEnterVolume: 51308600
+    FrenzyExitVolume: 51299000
