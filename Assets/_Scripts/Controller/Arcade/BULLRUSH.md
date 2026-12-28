@@ -112,6 +112,7 @@ then a confirm on seeds 101-103 with shipped as the control. Nothing below is a 
 | aiRetargetSeconds 0.25 | 1, 2, 3 | 0.07 (0.00) | 0.10 (0.00) | 0.07 (0.00) | 0.05 (0.00) | 0.06 / 0.10 / 0.10 | 0.09 |
 | aiChargeSeconds 6, aiHuntRange 1700, aiLeadSeconds 0.249, aiMissRadius 6, aiOvershoot 140, aiRefuelWhenSilencedChance 1, aiRetargetSeconds 0.2, aiRunOutDistance 200, aiRunOutSeconds 6, aiSilencedPreyFocus 2 | 1, 2, 3 | 0.05 (0.00) | 0.05 (0.00) | 0.07 (0.00) | 0.05 (0.00) | 0.08 / 0.08 / 0.09 | 0.08 |
 | aiOvershoot 250 | 1, 2, 3 | 0.08 (0.00) | 0.05 (0.00) | 0.08 (0.02) | 0.03 (0.00) | 0.05 / 0.10 / 0.09 | 0.08 |
+| aiChargeSeconds 8.41, aiHuntRange 1919.87, aiLeadSeconds 0.3, aiMissRadius 6, aiOvershoot 140, aiRefuelWhenSilencedChance 0.944, aiRetargetSeconds 0.25, aiRunOutDistance 200, aiRunOutSeconds 6, aiSilencedPreyFocus 2 | 1 | 0.05 (0.00) | 0.10 (0.00) | 0.00 (0.00) | 0.10 (0.00) | 0.06 | 0.06 |
 | aiOvershoot 60 | 1, 2, 3 | 0.05 (0.00) | 0.05 (0.00) | 0.05 (0.00) | 0.03 (0.00) | 0.05 / 0.04 / 0.08 | 0.05 |
 | aiHuntRange 1000 | 1, 2, 3 | 0.03 (0.00) | 0.05 (0.00) | 0.07 (0.00) | 0.03 (0.00) | 0.04 / 0.04 / 0.09 | 0.05 |
 | aiRunOutDistance 0 | 1, 2, 3 | 0.07 (0.00) | 0.02 (0.00) | 0.05 (0.00) | 0.05 (0.00) | 0.05 / 0.04 / 0.05 | 0.05 |
@@ -127,7 +128,7 @@ then a confirm on seeds 101-103 with shipped as the control. Nothing below is a 
 
 Shipped's seed-to-seed swing on the composite: **0.04** (3 seeds). A candidate flown on one seed only was not above shipped's mean on that seed and was dropped.
 
-160 matches scored; 0 reached the gore target.
+167 matches scored; 0 reached the gore target.
 <!-- bullrush-search:end -->
 
 **To continue on a bigger machine** (32 GB or more lets `REGATTA_JUDGE_WORKERS` rise by one a 10 GB):
