@@ -26531,6 +26531,48 @@ MonoBehaviour:
     - shelf: TwoFoldedLeversFlora
       config: TwoFoldedLevers Flora Time
       id: 568a1c78cf19be3567e3b599a870bff4
+  - Name: GrainOfAnnoyance
+    configs:
+    - shelf: GrainOfAnnoyanceFlora
+      config: GrainOfAnnoyance Flora Charge
+      id: 22a8028a0a0800f053623080a135a33a
+    - shelf: GrainOfAnnoyanceFlora
+      config: GrainOfAnnoyance Flora Mass
+      id: c13e90bdd702d944664f0d4b1efad5c0
+    - shelf: GrainOfAnnoyanceFlora
+      config: GrainOfAnnoyance Flora Space
+      id: 07b22fe8785032ab6fc6596026555557
+    - shelf: GrainOfAnnoyanceFlora
+      config: GrainOfAnnoyance Flora Time
+      id: af0421a5039f6802557b02fc0451ee99
+  - Name: ColdIsAWedge
+    configs:
+    - shelf: ColdIsAWedgeFlora
+      config: ColdIsAWedge Flora Charge
+      id: 86ac6baa92fe2be4ada0df50040d4616
+    - shelf: ColdIsAWedgeFlora
+      config: ColdIsAWedge Flora Mass
+      id: ea476e6c9e6fdd577b5fd66c07bdf814
+    - shelf: ColdIsAWedgeFlora
+      config: ColdIsAWedge Flora Space
+      id: 10c54208307c8434bbb9b101a9caa180
+    - shelf: ColdIsAWedgeFlora
+      config: ColdIsAWedge Flora Time
+      id: acd5dc3295f7822f1f40646707743ca9
+  - Name: TheLodger
+    configs:
+    - shelf: TheLodgerFlora
+      config: TheLodger Flora Charge
+      id: c8022f013036419c11710f12286a52b5
+    - shelf: TheLodgerFlora
+      config: TheLodger Flora Mass
+      id: 0241b5101ed37b26a37fb0407531ebc5
+    - shelf: TheLodgerFlora
+      config: TheLodger Flora Space
+      id: 7f9218f263d79e3f42e1a857f1c22f7b
+    - shelf: TheLodgerFlora
+      config: TheLodger Flora Time
+      id: 980d06628328aa0df4779b02b0b06975
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -30380,6 +30422,12 @@ MonoBehaviour:
     Description: "It is in, but it is not in to you. Each element is its own plant."
   - Species: TwoFoldedLevers
     Description: "It is all knees until it is all sky. Each element is its own plant."
+  - Species: GrainOfAnnoyance
+    Description: "It could not get rid of the thing, so it was polite to it for years. Each element is its own plant."
+  - Species: ColdIsAWedge
+    Description: "Water came in and asked to stay the night. Each element is its own plant."
+  - Species: TheLodger
+    Description: "It only ever asked for a little room at the top. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
