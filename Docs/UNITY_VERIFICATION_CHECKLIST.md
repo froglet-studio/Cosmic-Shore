@@ -5562,6 +5562,16 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 WaitsAtTheHole, HotAnswer, TeethBrushed, TellsTheWay, NeckAndNeck (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WaitsAtTheHole**: do the bear, the gap in the ice and the seal read as one story?
+2. **HotAnswer**: does the toad read as a toad?
+3. **TeethBrushed**: do the small fish read as fish, not as prey?
+4. **TellsTheWay**: do the zigzag and the two loops show against the sky?
+5. **NeckAndNeck**: are the two necks two necks where they cross?
+
 ## 🔴 PullsItUp, SaysItOnce, DryOrWet, ComesOutSoft, OneWayIn (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

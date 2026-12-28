@@ -27259,6 +27259,76 @@ MonoBehaviour:
     - shelf: DryOrWetFlora
       config: DryOrWet Flora Time
       id: 8ccdfbe0f3b57d5aade3360eb60d8679
+  - Name: TeethBrushed
+    configs:
+    - shelf: TeethBrushedFlora
+      config: TeethBrushed Flora Charge
+      id: 2a19777ea0b711800dee829f72306935
+    - shelf: TeethBrushedFlora
+      config: TeethBrushed Flora Mass
+      id: 596161331ae391105659ef6abc9575c3
+    - shelf: TeethBrushedFlora
+      config: TeethBrushed Flora Space
+      id: 731a9209dadee9b67fd0c7e9d5a64e6c
+    - shelf: TeethBrushedFlora
+      config: TeethBrushed Flora Time
+      id: 528e6da96e502294b12c9de78bf6d4f0
+  - Name: WaitsAtTheHole
+    configs:
+    - shelf: WaitsAtTheHoleFlora
+      config: WaitsAtTheHole Flora Charge
+      id: 8c74db1552ef93d4388d91ff6adfd4c6
+    - shelf: WaitsAtTheHoleFlora
+      config: WaitsAtTheHole Flora Mass
+      id: 0f146636e26f65b9137f8be1c6f2d6fc
+    - shelf: WaitsAtTheHoleFlora
+      config: WaitsAtTheHole Flora Space
+      id: 9c57888276da5e79f1da1b772465e973
+    - shelf: WaitsAtTheHoleFlora
+      config: WaitsAtTheHole Flora Time
+      id: c6a7fcae90c38143339d0f1497910a6a
+  - Name: HotAnswer
+    configs:
+    - shelf: HotAnswerFlora
+      config: HotAnswer Flora Charge
+      id: 7c0979de86ed123c4a6fa51ad514f565
+    - shelf: HotAnswerFlora
+      config: HotAnswer Flora Mass
+      id: 7e149d5b8d60060359301dffc125c29e
+    - shelf: HotAnswerFlora
+      config: HotAnswer Flora Space
+      id: b0e99bf6dc32a71d8bd2eb13da21cd39
+    - shelf: HotAnswerFlora
+      config: HotAnswer Flora Time
+      id: e083f705b190d031734a0cb719ba2d1b
+  - Name: TellsTheWay
+    configs:
+    - shelf: TellsTheWayFlora
+      config: TellsTheWay Flora Charge
+      id: e27a1a08cfbaf76b06a70e3a1371a90b
+    - shelf: TellsTheWayFlora
+      config: TellsTheWay Flora Mass
+      id: 2f4f17f314b8ffad7962cab26f82dfcc
+    - shelf: TellsTheWayFlora
+      config: TellsTheWay Flora Space
+      id: d200fc458c0f5daac39148cd6784d9dd
+    - shelf: TellsTheWayFlora
+      config: TellsTheWay Flora Time
+      id: 2284fa12b6a2e353dd17ade4d1db7d6b
+  - Name: NeckAndNeck
+    configs:
+    - shelf: NeckAndNeckFlora
+      config: NeckAndNeck Flora Charge
+      id: f71f6cacb2bba0b89d6d705442aae330
+    - shelf: NeckAndNeckFlora
+      config: NeckAndNeck Flora Mass
+      id: 7cd2bd89ad578fa891029e944f43b2d1
+    - shelf: NeckAndNeckFlora
+      config: NeckAndNeck Flora Space
+      id: 67db77654bd2fb9a9f017b94b449c5c0
+    - shelf: NeckAndNeckFlora
+      config: NeckAndNeck Flora Time
+      id: 56fd17a0b16eff48ba008875585723e2
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -31212,6 +31282,16 @@ MonoBehaviour:
     Description: "It works standing on your head. Each element is its own plant."
   - Species: DryOrWet
     Description: "It has never been wrong about today. Each element is its own plant."
+  - Species: TeethBrushed
+    Description: "Both of them trust it. Each element is its own plant."
+  - Species: WaitsAtTheHole
+    Description: "The seal has eleven others. Each element is its own plant."
+  - Species: HotAnswer
+    Description: "Boiling, and quite good aim. Each element is its own plant."
+  - Species: TellsTheWay
+    Description: "Up means towards the sun. Each element is its own plant."
+  - Species: NeckAndNeck
+    Description: "Nobody ducks at that height. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

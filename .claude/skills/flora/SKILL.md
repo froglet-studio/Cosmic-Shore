@@ -1153,6 +1153,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **An empty thing is an outline, a whole one is filled**: that alone told a crab from its cast shell.
 * **A tail of hair is a filled plume with tufts lying along its edge**; tufts standing off it on stalks made a cactus of it.
 * **Before drawing, ask the index what the thing DOES as well as what it is.** The pores of a leaf were drawn twice because the first ones are described as "the mouths a leaf breathes through".
+* **Cut the floor and put the story on both sides of it.** A bear above a hole in the ice and a seal below it: both judges, sure 5.
+* **A shot thing is a cloud of small drops, widest at the far end, and the target keeps its mouth shut.** A few tiles into an open mouth were a tongue.
+* **A small animal beside a big one is still a filled outline.** Two bars and a V were tweezers.
+* **A holes list for `shape` is circles** `(x, y, r)`: a row of them cuts a mouth or a gill.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
