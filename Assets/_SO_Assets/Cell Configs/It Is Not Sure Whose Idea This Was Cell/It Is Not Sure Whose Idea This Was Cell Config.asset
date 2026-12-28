@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Sure Whose Idea This Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Sure Whose Idea This Was
+  Description: A bear coming down on a trampoline, and the core's how far it's got left. It'd gone up the tree by the students' place, it was after somebody's dinner. And there's a man come with a dart, and he's a good shot. And they'd stood there and they'd said, it'll come down on the concrete, that. And somebody's said, hang on. And they've run and got it, four of them, one on each corner, left a bit, left a bit. And it's come off the branch like a settee. And it's got its arms and its legs out. And it's got a look on its face. It's very relaxed.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0a2a91d80e69decd82f72c63841f7000, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 44ff241382f46ee66bc55baaead74a67, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 45222200
+    RestlessExitVolume: 45219000
+    FrenzyEnterVolume: 45270600
+    FrenzyExitVolume: 45261000
