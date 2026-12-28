@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Has Got All Its Thorns up for Somebody Who Has Gone to There Was a Meeting and It Has Been Called That Ever Since (2026-12-27, `claude/forest-cells-164`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{honeylocustwood,seabuckthornwood,stringofpearlswood,toadlilywood,telegraphplantwood,clockvinewood,larkspurwood,treeofheavenwood,jutewood,tworoadswood,sweetgumwood,tamarillowood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Has Got All Its Thorns up for Somebody Who Has Gone: round inside the bough, in and out of the pods, and do not lean.
+- [ ] You Can Not Pick Them You Can Only Ask Them Very Firmly: along the branch from the bottom, twice round, and out at the tip, and keep your eyes shut if you touch one.
+- [ ] He Came for the Pearls and He Has Been Watering Them Since: in under the pot, and in and out of the strings, and leave them how they were.
+- [ ] He Has Told Everybody That She Is a Cousin on His Side: in over a petal, and up between the arms of the fountain, and say hello to the family.
+- [ ] The Admiral Read It Out and It Says Has Anybody Got a Cat: round the ring from one flag to the next, and read it out as you go.
+- [ ] It Has Said Ten to Four for Years and He Is Late for It: round it from the one to the twelve, and under the big hand, and take as long as you want.
+- [ ] It Is the Smallest Thing in Town and It Has Its Spurs On: in between two of the petals and round the back, and up along the spur to the very tip.
+- [ ] It Is Not on the List but It Has Come Up through the Floor: in at the gate and round the back and out over the top, he is not looking.
+- [ ] He Has Got the One End and He Is Looking for the Other: in along the rope from the outside, round and round to the middle, and see if you can find where it starts.
+- [ ] He Has Been at the Fork Since the Morning with a Case: up the left hand road and round the back and home by the other.
+- [ ] He Only Went Out for the Milk and He Had Not Got Shoes On: in at the front, between the beaks, and do not put your feet down.
+- [ ] There Was a Meeting and It Has Been Called That Ever Since: in at the bottom and up through the seeds on the one side, and back down through the other.
+
 ## 🔴 Twelve forests, They Are Runners and the Runner in the Lead Is Being Sick to There Is a Bag of Them on the Step and Nobody Rang (2026-12-27, `claude/forest-cells-163`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{runnerbeanwood,bambooshootwood,flyagaricwood,buddleiawood,jasminewood,primrosewood,sedgewood,salsifywood,sitkawood,vetchwood,waterchestnutwood,feijoawood}.py`.
