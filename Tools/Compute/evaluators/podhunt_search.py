@@ -32,12 +32,12 @@ SETTINGS = "Assets/_SO_Assets/Games/PodHuntSettings.asset"
 # The shipped Legendary numbers (index 3 of each ladder, and the scalars): where a walk starts. aiHumanFocus is left
 # alone (no human flies in the judge).
 SHIPPED = {"aiRetargetSeconds": 0.8, "aiScanRange": 1000.0, "aiStandoff": 170.0, "aiLeadSeconds": 0.6,
-           "aiRefuelBelowMissiles": 1, "aiShelfLoopRadius": 160.0, "aiShelfLoopPoints": 6}
+           "aiRefuelBelowMissiles": 2.0, "aiShelfLoopRadius": 160.0, "aiShelfLoopPoints": 6}
 BOX = {"aiRetargetSeconds": (0.2, 3.0), "aiScanRange": (300.0, 2000.0), "aiStandoff": (60.0, 400.0),
-       "aiLeadSeconds": (0.0, 2.0), "aiRefuelBelowMissiles": (0, 3), "aiShelfLoopRadius": (60.0, 320.0),
+       "aiLeadSeconds": (0.0, 2.0), "aiRefuelBelowMissiles": (0.0, 3.0), "aiShelfLoopRadius": (60.0, 320.0),
        "aiShelfLoopPoints": (3, 10)}
-LADDERS = {"aiRetargetSeconds", "aiScanRange", "aiStandoff", "aiLeadSeconds"}
-INTS = {"aiRefuelBelowMissiles", "aiShelfLoopPoints"}
+LADDERS = {"aiRetargetSeconds", "aiScanRange", "aiStandoff", "aiLeadSeconds", "aiRefuelBelowMissiles"}
+INTS = {"aiShelfLoopPoints"}
 
 
 def to_overrides(genes):
