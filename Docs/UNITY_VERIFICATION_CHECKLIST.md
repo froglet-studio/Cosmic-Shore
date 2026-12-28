@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, You Had to Go Fast or You Slid Down Into the Middle to The Doors Had Been Swinging Since a Week Last Tuesday (2026-12-27, `claude/forest-cells-188`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{velodromewood,shoetreewood,mugtreewood,branchlinewood,slingshotwood,decisiontreewood,moneytreewood,longnosewood,redcloakwood,robinhoodwood,outriggerwood,saloonwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] You Had to Go Fast or You Slid Down Into the Middle: in over the rail, down the boards, round the core, and mind the bell.
+- [ ] Somebody Threw Up a Pair of Shoes and Then Everybody Did: in along the road, under the boots, round the core, and tie the laces first.
+- [ ] There Were Six on It and Everybody Wanted the One Mug: in under the pegs, between the handles, round the core, and is that one free.
+- [ ] They Said It Was a Branch Line and They Had Meant It: in at the bottom, round the bough, by the core, and change at the knot.
+- [ ] It Was a Good Stick and It Had Been Waiting for a Boy: in between the prongs, along the elastic, round the core, and aim at the tins.
+- [ ] Is It on Fire and if So Is It Meant to Be on Fire: in at the top, go left for yes, round the core, and go on then.
+- [ ] He Had Always Said That It Did Not Grow on Them: in under the boughs, through the coins, round the core, and put a light on.
+- [ ] He Said That He Had Only Had the One Biscuit: in at the face, along the nose, round the core, and it was eleven.
+- [ ] She Had Said About the Ears and He Had Said About the Bus: in between the teeth, over the tongue, round the core, and mind the back one.
+- [ ] There Is Nobody in This Tree and We Have All Agreed: in at the front, up past the hats, round the core, and do not breathe out.
+- [ ] They Had Brought the Chickens So They Were Not Coming Back: in under the sail, between the logs, round the core, and it is a bump on the left.
+- [ ] The Doors Had Been Swinging Since a Week Last Tuesday: in between the doors, past the bottles, round the core, and hold them for the horse.
+
 ## 🔴 Twelve forests, He Had Carved It Where Only the One Person Would Ever Sit to It Was a Horse and It Had Never Been Asked to Go Anywhere (2026-12-27, `claude/forest-cells-187`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{misericordwood,wallstreetwood,smokehousewood,puntwood,stockadewood,secretpanelwood,gatelegwood,breadnutwood,orriswood,mugwortwood,sweetcicelywood,sawhorsewood}.py`.

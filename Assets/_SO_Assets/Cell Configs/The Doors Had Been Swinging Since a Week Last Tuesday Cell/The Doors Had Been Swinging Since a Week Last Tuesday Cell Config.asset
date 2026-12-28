@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Doors Had Been Swinging Since a Week Last Tuesday Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Doors Had Been Swinging Since a Week Last Tuesday
+  Description: There were two doors and they did not go to the top and they did not go to the bottom. And they went in and they went out. And there was a man had come in through them, he had his thumbs in his belt. And the piano had stopped. And they had all turned round. And the doors had gone on, they had not been told, they went in and out behind him, they squeaked. And he had begun to say it. And he had to wait. And it squeaked. And he had said, I am looking for. And it squeaked. And there was a man at the bar who had put his hand up to his mouth. And the big one had gone back and he had held them. And he had stood there holding the doors. And then he could not get at his gun. And the barman said, do you want any oil. And he had said, yes please. And it was a very nice drop of oil. And they were quite good doors, they were pine. And there was a chair and they had got him to sit down. And the piano had gone on. And there was a horse with its head in, it had only wanted to know if he would be long. And they have had him in the darts since. And there was another one had come in, he had his thumbs in his belt. And they had not made a sound. He had walked right into the bar. Fly in between the doors, past the bottles, round the core, and hold them for the horse.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5bd05c41d89886b16704f48753b65b44, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 86b3efcd1d4577c46f780f6763eefeb0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7900
+    FrenzyExit: 7300
+    RestlessEnterVolume: 50433200
+    RestlessExitVolume: 50430000
+    FrenzyEnterVolume: 50479600
+    FrenzyExitVolume: 50470000
