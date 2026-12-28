@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Too Sad to Look at Anything Else So He Counted It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Too Sad to Look at Anything Else So He Counted It
+  Description: He had gone out for a walk to be unhappy in. And there was a wind and he went where the wind went, and when it stopped he sat down. And he put his head between his knees. And his hair was in the grass. And he did not think about anything at all. And there was about a foot of ground, and he had got to look at it, because it was there. And there were ten weeds. And there was one with a cup on it. And he looked at it. And it had got a cup of three. And he counted it again, and it was three. And in the cups there were some more cups. And it did not say anything to cheer him up. It did not know any. It only went on being three. And it got dark. And that is thirty years ago. And he can not tell you now what the matter was. He has tried. He has asked his sister. He has not got the least idea what it was, or who, and there were a good many tears. And he can tell you about the spurge. He will stop people. He puts up his fingers. And they say, was that all. And he thinks about it, and he says, yes. Fly down into the cup, round the three and the three again, and you need not learn anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a2fb0156e627fc227908d676e9e8208, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5314a848af3a1adbe77884f22ad70edc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 27d50ef3292022750156b2a7d100f46c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2500
+    RestlessExit: 2300
+    FrenzyEnter: 6400
+    FrenzyExit: 5800
+    RestlessEnterVolume: 20690200
+    RestlessExitVolume: 20687000
+    FrenzyEnterVolume: 20736600
+    FrenzyExitVolume: 20727000

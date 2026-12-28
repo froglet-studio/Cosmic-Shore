@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, He Has Tried Open Barley and He Has Tried Open Porridge to He Has Had Half and He Says It Was the One in the Mirror (2026-12-27, `claude/forest-cells-162`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{sesamewood,ginsengwood,madderwood,soapwortwood,dockwood,groundelderwood,luckyheatherwood,chicorywood,cuckooflowerwood,cherimoyawood,spurgewood,milletwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Has Tried Open Barley and He Has Tried Open Porridge: in between two of the pieces, and up past the seeds in their rows, and do remember it for the way out.
+- [ ] He Dug It Up and It Asked Him What Time It Was: in under one arm and round behind and out under the other, and do not wake it up.
+- [ ] The Sheep Fell in and Now They Will Not Let It Back: in between the skeins, and right round inside the rail, and wash your hands.
+- [ ] They Only Wanted to Wash the Tapestry Not the County: up the lather from the small ones to the big ones, and do go behind your ears.
+- [ ] It Grows Next to the Nettles and It Says That It Is Sorry: in where the leaf is open, along the red rib and round, and hold still, it will not hurt.
+- [ ] He Took Out Every Bit of It and It Held the Door for Him: round all of the hoops, one after another, and do check your shoes before you go home.
+- [ ] She Said He Had a Lucky Face and She Would Like It Back: in over the silver paper, up between the spikes, and cross your hand with something.
+- [ ] It Shuts at Noon and He Has Still Got a Table of Six: in between two petals, once round the middle, and be out of there by twelve.
+- [ ] She Put It Down on the Grass and It Took in the Field: in at the front, up past the smocking and out down a sleeve, and do look in the pocket.
+- [ ] He Said It Was the Best Thing There Is and Sat on It: in over the rim of it, round between the seeds, and look behind you before you sit down.
+- [ ] He Was Too Sad to Look at Anything Else So He Counted It: down into the cup, round the three and the three again, and you need not learn anything.
+- [ ] He Has Had Half and He Says It Was the One in the Mirror: down the one side and under the bottom and up the other, and if anybody asks you, you have not seen him.
+
 ## 🔴 Twelve forests, It Does Not Smell of Anything Until the Curtain Goes Up to It Has Been Round the World by Way of the Bathroom Shelf (2026-12-27, `claude/forest-cells-161`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{dameswood,mockorangewood,escalloniawood,mignonettewood,sourwoodwood,deutziawood,alstroemeriawood,aubrietawood,astrantiawood,saxifragewood,harebellwood,inchplantwood}.py`.
