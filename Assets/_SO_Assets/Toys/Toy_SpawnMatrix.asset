@@ -26825,6 +26825,76 @@ MonoBehaviour:
     - shelf: BreastToBreastFlora
       config: BreastToBreast Flora Time
       id: b3998277ea20413127d47e56c6281a2e
+  - Name: ShutsLikeAShield
+    configs:
+    - shelf: ShutsLikeAShieldFlora
+      config: ShutsLikeAShield Flora Charge
+      id: aea7f0e10090233c58f02efb3ed0ee83
+    - shelf: ShutsLikeAShieldFlora
+      config: ShutsLikeAShield Flora Mass
+      id: 93f7181c82ba2b7fdb4c29e3b66be20f
+    - shelf: ShutsLikeAShieldFlora
+      config: ShutsLikeAShield Flora Space
+      id: dc639638fa8c4c791355e8afef91a589
+    - shelf: ShutsLikeAShieldFlora
+      config: ShutsLikeAShield Flora Time
+      id: d85c0f86462ef36fd83b02253f5e344a
+  - Name: TwelveTimesAMinute
+    configs:
+    - shelf: TwelveTimesAMinuteFlora
+      config: TwelveTimesAMinute Flora Charge
+      id: 3b82da2d03dbe775627adb5033a4d3c0
+    - shelf: TwelveTimesAMinuteFlora
+      config: TwelveTimesAMinute Flora Mass
+      id: 7f50750c1e7fc886b50d8474043ba3f5
+    - shelf: TwelveTimesAMinuteFlora
+      config: TwelveTimesAMinute Flora Space
+      id: 1517e9d48f3e58969839c90a2862f9aa
+    - shelf: TwelveTimesAMinuteFlora
+      config: TwelveTimesAMinute Flora Time
+      id: 98d3c0f70dc750c15e63ca9e75eda984
+  - Name: AllAtOnce
+    configs:
+    - shelf: AllAtOnceFlora
+      config: AllAtOnce Flora Charge
+      id: f3c332f28276ef8d39545b3f343e353c
+    - shelf: AllAtOnceFlora
+      config: AllAtOnce Flora Mass
+      id: 81149cb65a066eac2dcee39cb44fc2dc
+    - shelf: AllAtOnceFlora
+      config: AllAtOnce Flora Space
+      id: 4be886b13acdb8af41b8890b1f355d79
+    - shelf: AllAtOnceFlora
+      config: AllAtOnce Flora Time
+      id: df63ef319af9231e662acf97e6bb4828
+  - Name: OverEachOther
+    configs:
+    - shelf: OverEachOtherFlora
+      config: OverEachOther Flora Charge
+      id: 0282407b87a1021ce94700a7ce183850
+    - shelf: OverEachOtherFlora
+      config: OverEachOther Flora Mass
+      id: 7e6502754b8fd77b856cc75fe81d61c4
+    - shelf: OverEachOtherFlora
+      config: OverEachOther Flora Space
+      id: 4c0a4db64d79aa8d64ad92d4a1830ea2
+    - shelf: OverEachOtherFlora
+      config: OverEachOther Flora Time
+      id: 2745d5390a1bf1333a03564f2d51718a
+  - Name: ByTheLight
+    configs:
+    - shelf: ByTheLightFlora
+      config: ByTheLight Flora Charge
+      id: 6dc1317ed0e248e2b869012ec8da1f99
+    - shelf: ByTheLightFlora
+      config: ByTheLight Flora Mass
+      id: fe8094be9b2245bd3d0e64ef8ff86d0a
+    - shelf: ByTheLightFlora
+      config: ByTheLight Flora Space
+      id: 336f3230e6766a025f8aa01e433e443d
+    - shelf: ByTheLightFlora
+      config: ByTheLight Flora Time
+      id: 47eec427dcbedf52095bf5767107092e
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -30716,6 +30786,16 @@ MonoBehaviour:
     Description: "The trick is never to finish a step. Each element is its own plant."
   - Species: BreastToBreast
     Description: "They will do it for a quarter of an hour, for each other. Each element is its own plant."
+  - Species: ShutsLikeAShield
+    Description: "It is a cousin of the crab, and it came prepared. Each element is its own plant."
+  - Species: TwelveTimesAMinute
+    Description: "You were not doing it on purpose until just now. Each element is its own plant."
+  - Species: AllAtOnce
+    Description: "Nobody told the others. They all knew. Each element is its own plant."
+  - Species: OverEachOther
+    Description: "None of them gave the order. Each element is its own plant."
+  - Species: ByTheLight
+    Description: "You can tell the time by her, roughly. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

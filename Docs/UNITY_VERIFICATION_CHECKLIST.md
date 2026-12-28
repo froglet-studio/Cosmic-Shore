@@ -5562,6 +5562,16 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 OverEachOther, ByTheLight, ShutsLikeAShield, TwelveTimesAMinute, AllAtOnce (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OverEachOther**: do the ants that make the bridge show as ants?
+2. **ByTheLight**: do the three widths of pupil show from 250 units?
+3. **ShutsLikeAShield**: is the ball closed on both sides?
+4. **TwelveTimesAMinute**: does the dome of the sheet show under the right-hand lungs?
+5. **AllAtOnce**: is there clear dark all round the lower shark?
+
 ## 🔴 LastYearsCoat, TooQuickToSink, BreastToBreast, NothingButTheRibs, HillFromBelow, OnlyALog (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
