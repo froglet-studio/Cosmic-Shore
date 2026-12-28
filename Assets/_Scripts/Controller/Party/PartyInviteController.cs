@@ -38,9 +38,6 @@ namespace CosmicShore.Gameplay
         [Header("SOAP Data")]
         [SerializeField] private HostConnectionDataSO connectionData;
 
-        [Tooltip("Optional. Best-effort toast shown when a join fails and the client bounces back to its own menu. May be suppressed during the scene reload.")]
-        [SerializeField] private ToastChannel bounceToastChannel;
-
         [Tooltip("Toast after a join that UGS refused because the party has no free seat. Empty shows no toast.")]
         [SerializeField, TextArea] private string partyFullToast = "That party is full.";
 
@@ -484,13 +481,13 @@ namespace CosmicShore.Gameplay
             {
                 CSDebug.LogWarning("[PartyInviteController] Refused before teardown: we host a party with other pilots in it.");
                 NetSessionRecorder.Mark("refused", "hosting a party with others");
-                if (!string.IsNullOrEmpty(leavePartyFirstToast)) bounceToastChannel?.ShowPrefix(leavePartyFirstToast);
+                Notice(leavePartyFirstToast, ToastKind.Refusal);
                 return false;
             }
             if (hcs.TryValidateJoinTarget(targetPlayerId, sessionId, asSpectator, out var refusal)) return true;
             CSDebug.LogWarning($"[PartyInviteController] Refused before teardown: {refusal}");
             NetSessionRecorder.Mark("refused", refusal);
-            bounceToastChannel?.ShowPrefix(refusal);
+            Notice(refusal, ToastKind.Refusal);
             return false;
         }
 
@@ -507,7 +504,7 @@ namespace CosmicShore.Gameplay
             var state = hcs.StateMachine.CurrentState;
             CSDebug.LogWarning($"[PartyInviteController] {flow} refused before teardown: the party layer cannot begin a join yet ({state}).");
             NetSessionRecorder.Mark("refused", $"{flow}: party layer {state}");
-            if (!string.IsNullOrEmpty(joinFailedToast)) bounceToastChannel?.ShowPrefix(joinFailedToast);
+            Notice(joinFailedToast, ToastKind.Refusal);
             return true;
         }
 
@@ -549,6 +546,9 @@ namespace CosmicShore.Gameplay
             if (_transitioning && !await WaitForTransitionEndAsync(waitForTransitionSeconds))
             {
                 CSDebug.LogWarning($"[PartyInviteController] Still transitioning after {waitForTransitionSeconds:0} s - ignoring {label}.");
+                if (!IsPlaying() || this == null) return;
+                NetSessionRecorder.Mark("refused", $"{label}: another transition still running");
+                Notice(joinFailedToast, ToastKind.Refusal);
                 return;
             }
 
@@ -986,13 +986,21 @@ namespace CosmicShore.Gameplay
             // it was launched with can no longer play (MenuReturnCard).
             CosmicShore.UI.MenuReturnCard.Clear();
             await RecoverFromFailedTransitionAsync();
-            // Show the notice AFTER recovery. ToastService is a scene-bound MonoBehaviour
-            // (it subscribes to the channel in OnEnable), so it is destroyed + recreated by
-            // the Menu_Main reload - and is absent entirely in a game scene. A toast raised
-            // before recovery is therefore silently dropped (the channel event has no
-            // subscriber). Raising it here lands on the fresh menu's live ToastService.
-            // See Docs/PartySystem/BUGS.md B10.
-            if (!string.IsNullOrEmpty(toastMessage)) bounceToastChannel?.ShowPrefix(toastMessage);
+            // Show the notice AFTER recovery: the toast's container belongs to the scene, so one raised
+            // before the Menu_Main reload goes with the old scene. See Docs/PartySystem/BUGS.md B10.
+            Notice(toastMessage, ToastKind.Error);
+        }
+
+        /// <summary>
+        /// Shows one of this controller's lines on the menu's toast (<see cref="ToastNotificationAPI"/>, the one the
+        /// friends panel uses). They used to go to a <c>ToastChannel</c> field that was never assigned on
+        /// PartyServices.prefab, and whose only listener (ToastHolder) sits on five vessel prefabs, never in
+        /// Menu_Main: every refusal before teardown and every bounce notice showed nothing (found 2026-12-28).
+        /// An empty line shows nothing.
+        /// </summary>
+        private static void Notice(string line, ToastKind kind)
+        {
+            if (!string.IsNullOrEmpty(line)) ToastNotificationAPI.Show(line, kind);
         }
 
         /// <summary>The authored "update your game" line for a party that runs another protocol (empty template: no toast).</summary>

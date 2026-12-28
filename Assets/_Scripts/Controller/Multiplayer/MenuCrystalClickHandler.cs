@@ -153,6 +153,21 @@ namespace CosmicShore.Gameplay
             _nextTierTrailPolicyAt = Time.unscaledTime + TierTrailPolicySeconds;
             ApplyTierTrailPolicy();
             PublishTrailDiagnostics();
+            HealSettledMenuGroups();
+        }
+
+        /// <summary>
+        /// Once a second, with the menu settled (no flight, no blend): a menu group that is drawn but takes no
+        /// input is put right, and the record says so. These groups hold the friends drawer, so one left that way
+        /// shows the online list with every button dead and nothing in the log (the Join press of 2026-12-28).
+        /// </summary>
+        void HealSettledMenuGroups()
+        {
+            if (_isInFreestyle || _isTransitioning) return;
+            int healed = HealUnusableGroups(menuCanvasGroups);
+            if (healed == 0) return;
+            CSDebug.LogWarning($"[MenuCrystalClickHandler] {healed} menu group(s) were drawn but took no input after a flight - restored.");
+            NetSessionRecorder.Mark("menuGroupHealed", healed.ToString());
         }
 
         /// <summary>
@@ -491,20 +506,27 @@ namespace CosmicShore.Gameplay
             float[] freestyleStartAlphas = CaptureAlphas(freestyleCanvasGroups);
             float[] menuTargets = _savedMenuAlphas ?? CaptureAlphas(menuCanvasGroups);
 
-            float elapsed = 0f;
-            while (elapsed < fadeDuration)
+            // The end state is applied however the blend ends. The loop sets alpha only; a blend that was cancelled
+            // part-way (this object disabled mid-blend) used to leave the menu groups drawn and taking no input.
+            try
             {
-                elapsed += Time.unscaledDeltaTime;
-                float t = Mathf.Clamp01(elapsed / fadeDuration);
+                float elapsed = 0f;
+                while (elapsed < fadeDuration)
+                {
+                    elapsed += Time.unscaledDeltaTime;
+                    float t = Mathf.Clamp01(elapsed / fadeDuration);
 
-                LerpCanvasGroupAlphasToTargets(menuCanvasGroups, menuStartAlphas, menuTargets, t);
-                LerpCanvasGroupAlphas(freestyleCanvasGroups, freestyleStartAlphas, 0f, t);
+                    LerpCanvasGroupAlphasToTargets(menuCanvasGroups, menuStartAlphas, menuTargets, t);
+                    LerpCanvasGroupAlphas(freestyleCanvasGroups, freestyleStartAlphas, 0f, t);
 
-                await UniTask.Yield(ct);
+                    await UniTask.Yield(ct);
+                }
             }
-
-            ApplyCanvasGroupStates(menuCanvasGroups, menuTargets);
-            ApplyCanvasGroupState(freestyleCanvasGroups, 0f);
+            finally
+            {
+                ApplyCanvasGroupStates(menuCanvasGroups, menuTargets);
+                ApplyCanvasGroupState(freestyleCanvasGroups, 0f);
+            }
         }
 
         async UniTask FadeBetweenStates(float menuAlpha, float freestyleAlpha, CancellationToken ct)
@@ -519,20 +541,26 @@ namespace CosmicShore.Gameplay
             float[] menuStartAlphas = CaptureAlphas(menuCanvasGroups);
             float[] freestyleStartAlphas = CaptureAlphas(freestyleCanvasGroups);
 
-            float elapsed = 0f;
-            while (elapsed < fadeDuration)
+            // As in FadeToSavedMenuAlphas: the end state is applied however the blend ends.
+            try
             {
-                elapsed += Time.unscaledDeltaTime;
-                float t = Mathf.Clamp01(elapsed / fadeDuration);
+                float elapsed = 0f;
+                while (elapsed < fadeDuration)
+                {
+                    elapsed += Time.unscaledDeltaTime;
+                    float t = Mathf.Clamp01(elapsed / fadeDuration);
 
-                LerpCanvasGroupAlphas(menuCanvasGroups, menuStartAlphas, menuAlpha, t);
-                LerpCanvasGroupAlphas(freestyleCanvasGroups, freestyleStartAlphas, freestyleAlpha, t);
+                    LerpCanvasGroupAlphas(menuCanvasGroups, menuStartAlphas, menuAlpha, t);
+                    LerpCanvasGroupAlphas(freestyleCanvasGroups, freestyleStartAlphas, freestyleAlpha, t);
 
-                await UniTask.Yield(ct);
+                    await UniTask.Yield(ct);
+                }
             }
-
-            ApplyCanvasGroupState(menuCanvasGroups, menuAlpha);
-            ApplyCanvasGroupState(freestyleCanvasGroups, freestyleAlpha);
+            finally
+            {
+                ApplyCanvasGroupState(menuCanvasGroups, menuAlpha);
+                ApplyCanvasGroupState(freestyleCanvasGroups, freestyleAlpha);
+            }
         }
 
         static float[] CaptureAlphas(CanvasGroup[] groups)
@@ -568,6 +596,9 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        // A group at or under this alpha is hidden: it takes no input. Above it, it is drawn and takes input.
+        const float DrawnAlpha = 0.01f;
+
         static void ApplyCanvasGroupState(CanvasGroup[] groups, float alpha)
         {
             if (groups is not { Length: > 0 }) return;
@@ -576,12 +607,12 @@ namespace CosmicShore.Gameplay
             {
                 if (!cg) continue;
                 cg.alpha = alpha;
-                cg.blocksRaycasts = alpha > 0.01f;
-                cg.interactable = alpha > 0.01f;
+                cg.blocksRaycasts = alpha > DrawnAlpha;
+                cg.interactable = alpha > DrawnAlpha;
             }
         }
 
-        static void ApplyCanvasGroupStates(CanvasGroup[] groups, float[] alphas)
+        internal static void ApplyCanvasGroupStates(CanvasGroup[] groups, float[] alphas)
         {
             if (groups is not { Length: > 0 }) return;
 
@@ -590,9 +621,32 @@ namespace CosmicShore.Gameplay
                 if (!groups[i]) continue;
                 float alpha = (alphas != null && i < alphas.Length) ? alphas[i] : 1f;
                 groups[i].alpha = alpha;
-                groups[i].blocksRaycasts = alpha > 0.01f;
-                groups[i].interactable = alpha > 0.01f;
+                groups[i].blocksRaycasts = alpha > DrawnAlpha;
+                groups[i].interactable = alpha > DrawnAlpha;
             }
+        }
+
+        /// <summary>
+        /// A group the player can see that takes no input: drawn, and not both interactable and hit by the pointer.
+        /// Pure, so it is tested without a scene.
+        /// </summary>
+        internal static bool DrawnButUnusable(float alpha, bool interactable, bool blocksRaycasts) =>
+            alpha > DrawnAlpha && !(interactable && blocksRaycasts);
+
+        /// <summary>Gives input back to every group that is <see cref="DrawnButUnusable"/>. Returns how many it changed.</summary>
+        internal static int HealUnusableGroups(CanvasGroup[] groups)
+        {
+            if (groups is not { Length: > 0 }) return 0;
+
+            int healed = 0;
+            foreach (var cg in groups)
+            {
+                if (!cg || !DrawnButUnusable(cg.alpha, cg.interactable, cg.blocksRaycasts)) continue;
+                cg.interactable = true;
+                cg.blocksRaycasts = true;
+                healed++;
+            }
+            return healed;
         }
 
         #endregion
