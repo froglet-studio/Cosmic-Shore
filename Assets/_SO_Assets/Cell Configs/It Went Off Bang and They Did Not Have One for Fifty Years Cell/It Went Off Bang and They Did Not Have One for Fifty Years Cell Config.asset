@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went Off Bang and They Did Not Have One for Fifty Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went Off Bang and They Did Not Have One for Fifty Years
+  Description: The members of parliament could not get across the road. And two of them had been run over. So a man who did railways said, I have got the very thing. And he put up a pillar, and it was twenty feet high, and it was green and it had gold leaves on the top. And it had arms, and when they stuck out you stopped, and when they hung down you could go but you were to be careful. And at night it had a lamp, and it was red, and it was green, and it was gas. And there was a policeman, and he stood at the bottom of it with a handle. And everybody came to see it, and that made it worse. And the horses did not know what green was. And the cabmen said that it was a liberty. And it worked very well, for three weeks. And then one night in January there was a smell. And he thought, that is a funny smell. And he went to light it. And it went off bang, and it took off his hat and it took off his whiskers, and the horses of the guards went straight through the park. And they said, well, that is that, then. And they took it down, and everybody went back to running for it. And it was fifty years before anybody had another go. And they still will not stop for a man in a hat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e701eeac77adfbeee992bb6c6cd264cf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c6d31b0a40192f847aca2c85f8b0764e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 62617200
+    RestlessExitVolume: 62614000
+    FrenzyEnterVolume: 62664600
+    FrenzyExitVolume: 62655000

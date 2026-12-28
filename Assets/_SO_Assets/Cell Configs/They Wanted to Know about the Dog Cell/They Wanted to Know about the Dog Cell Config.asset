@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Wanted to Know about the Dog Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Wanted to Know about the Dog
+  Description: The core is the bulb. It is going yellow. There are two of them on duty, they are batteries, they are Reg and Len, and they stand one behind the other and they push. It is a silver bowl in here, so that you can see yourself forty times. She is eight. She is meant to be asleep. She has got the blanket over, and a book, and they have been through nineteen books with her, they are not supposed to look. And it is the one with the dog. He got lost in chapter two. He was on a train and then he was on a farm, and it is chapter fourteen and there is snow. And Len has not got a lot left. He said to go on without him. And Reg said, she is only a slow reader, it is ten more pages. She gave the torch a bang. She put it under her arm to warm it up. They gave it everything that they had got, the two of them, they had their eyes shut. And it says, there was a scratch at the door. And it went out. It went right out. There was not a sound under the blanket. And there was somebody on the landing, she had been stood there for some time, she had been watching the light go down. She had that book when she was eight. She only said it very quietly, she said it to the door. It is him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1e5fd82292a9a171e7b2a4aae539f27c, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 542cf94539c6558ac0a24c7a739cbcb0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e1b3fb2919986dd5baa6ba64bf34729a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 87090200
+    RestlessExitVolume: 87087000
+    FrenzyEnterVolume: 87144600
+    FrenzyExitVolume: 87135000

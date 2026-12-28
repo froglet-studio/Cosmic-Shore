@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Drove It Up the Mountain and It Took Him Five Days Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Drove It Up the Mountain and It Took Him Five Days
+  Description: It is a car and it is up a mountain, it is the biggest one that we have got. And a man had a shop, and it sold cars. And nobody thought that they were any good, they said that they were made of tin. And he had a son. And he said, you can drive one up there, and if you do not, you will not have any more money. And so he did, and it was all bogs and rocks and snow, and they put planks down. And it took five days. And at the top there was a cloud, and they could not see anything. And then he turned round and he drove it down, and they had a pipe band. And he only had to do the brakes up a bit. And everybody bought one. And there is a statue of it, and you can sit in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 73b7d058ab8b08838cb64cb5f70a599a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b8f7a554c72f95905b31b1285f049125, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 38730200
+    RestlessExitVolume: 38727000
+    FrenzyEnterVolume: 38776600
+    FrenzyExitVolume: 38767000

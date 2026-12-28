@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Grew Up Wanting to Hold Something Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Grew Up Wanting to Hold Something
+  Description: They come up after a fire. There can be nothing there at all, it is as black as your hat, and the cones have been shut for thirty years, stuck down, and they needed that. And they go pop. And there are so many of them, all at once, all shoulder to shoulder, that there is only the one way to go. So they are as thin as your arm and they are as high as a house. And there is nothing to them. You can lift one up by yourself. And people used to come up every spring, over the hill, with a horse, and they would go along and choose. You want fourteen. You want them to be friends. They peeled them and they turned them round in the sun and they took them home, and the thing is that you only have to tie three. You tie three, and you stand them up, and all of the other ones just lean. That is all that it is. It is a lot of trees that would each of them fall over. And it stands up in a wind that takes the roof off the bank. And at night, from the hill, with the fire on inside, the whole thing is a lamp. Fly in at the front, right round the light, and out of the hole at the top with the smoke.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fbbf92cd18658d4f4864f1c01eb17a59, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7abbe2a353849f58aeee047fcdd1988f, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9b3f7c28f391d1306dfa4df89cb43c24, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6943a819d5deb761f2e577ed44f73b56, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 20050200
+    RestlessExitVolume: 20047000
+    FrenzyEnterVolume: 20096600
+    FrenzyExitVolume: 20087000

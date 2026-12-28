@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: What Was It Supposed to Have Done Cell Config
+  m_EditorClassIdentifier:
+  CellName: What Was It Supposed to Have Done
+  Description: They do it every year in America. There's a turkey, and the president comes out, and he pardons it. And there's all the cameras there. And they put it up in a hotel the night before. It's a proper hotel, it's got a chandelier. They put wood shavings down for it, on the carpet. And it's stood in the window looking at the traffic. And in the morning it's gone to the White House in a van, and it's stood on a table, and he's put his hand out over it, and he's said, you're free. And it's looked at him. And it doesn't know what it was up for. It's thinking back. And everybody claps, and they've took it to a farm, and it's told the others. And they said, what did you say. And it said, I didn't say anything. I thought I'd best keep quiet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0c68be900dab1505c053d8f787a17f93, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c00f1e3d0ecd93ac9628c88707c36f00, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 59411200
+    RestlessExitVolume: 59408000
+    FrenzyEnterVolume: 59459600
+    FrenzyExitVolume: 59450000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Come Out Every Day at About This Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Come Out Every Day at About This Time
+  Description: A great white shark going slowly round a cage, and the core's in there with two men. They come every day. They come out at half past nine and they get lowered in, and they don't do anything. They hang there. One of them's got a camera. And it's been past twice, and it's looked at one and it's looked at the other, and it's put its nose on the bars, very gently, to see if it's shut. And it is shut. And it doesn't know what they did. But it brings the young ones to have a look. And at dinner time somebody pulls them up and it's quiet again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 87d77b3d943eb6fa1d33dc1382e23cc6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a4d8dce5153b5c98c9a160b818945e8a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 13700
+    FrenzyExit: 13100
+    RestlessEnterVolume: 66943200
+    RestlessExitVolume: 66940000
+    FrenzyEnterVolume: 66991600
+    FrenzyExitVolume: 66982000

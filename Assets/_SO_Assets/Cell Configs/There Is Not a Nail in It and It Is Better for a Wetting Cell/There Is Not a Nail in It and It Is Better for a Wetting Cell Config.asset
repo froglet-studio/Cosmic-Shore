@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Not a Nail in It and It Is Better for a Wetting Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Not a Nail in It and It Is Better for a Wetting
+  Description: You listen to it. When it is going in it says tock, and it says tock, and then it says tick, and you stop. You do not give it one more for luck. And he had hit forty a day. And he had not ever been on a ship. He got as far as the slip, and he saw them go down it, he had stood there with his hat off eleven times. And they went out past the point. And there was one that did not come back when it should have. It was November, it was the worst that there had been. And there was a boy on it. He had got a berth on it by asking, he was the one who used to hold the lamp. And there was the water coming over, green, and there was a noise all through her like a hundred doors. And the boy was down in the hold with his back against the side. And he had got his hand flat on it. And there was a peg there. And he knew that one, he had held the lamp for it. And it was wet, it was as wet as it could be. And it had got hold. You could feel it, it was like a hand holding a hand under a table. And it said tick. It was only a very small sound. And he shut his eyes. And on the slip there was somebody standing with his hat off. Fly in at the stem, between the ribs, round the core in the hold, and out over the stern.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d92b4bbeba35096fbf74d757271e9eef, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e982ceb2afdae4ef1b3f18179d202ea1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 31776200
+    RestlessExitVolume: 31773000
+    FrenzyEnterVolume: 31823600
+    FrenzyExitVolume: 31814000

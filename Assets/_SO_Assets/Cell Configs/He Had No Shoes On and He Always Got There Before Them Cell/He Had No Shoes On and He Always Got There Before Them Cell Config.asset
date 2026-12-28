@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had No Shoes On and He Always Got There Before Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had No Shoes On and He Always Got There Before Them
+  Description: There was a man, and he went to where they squash the apples, and he asked them if he could have the pips. And they said that he could, they only threw them away. So he washed them, and he put them in some bags, and he put them in two boats and he tied the boats together. And off he went down the river. And he had not got any shoes on, he did not see the point of them. And he had a coffee sack with holes in for his arms. And he had his saucepan, and he kept it on his head, because then he had got his hands free. And he worked out where all of the people were going to come, and he got there first. And he cleared a bit, and he put a fence up, and he put the pips in. And he went on to the next one. And then people came, with their wagons, and there was a field in the middle of nowhere, and it was full of little apple trees. And they were very sour, they were only any good for cider. And nobody minded that at all. And he put his fire out because the moths were flying into it. And he found a log to go to sleep in, and there was a bear in it with her babies, so he slept outside in the snow. And there is one of his trees left, or there was.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9b8df3cc2e80842fc214eac52075c10c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: be93bf65fef1b76eac767be9d314eb24, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9f39bb0f1c55e1f9a97e1c3a08d3ae72, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ee6de98bfc5a3f41df976d8cdda76d07, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 32500200
+    RestlessExitVolume: 32497000
+    FrenzyEnterVolume: 32546600
+    FrenzyExitVolume: 32537000

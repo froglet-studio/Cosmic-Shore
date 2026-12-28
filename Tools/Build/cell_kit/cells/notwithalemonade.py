@@ -182,7 +182,7 @@ SHOTS = {
     "path": eye([300, 200, -1080], [0, 560, 0], 104),
     "over": eye([-820, 330, -760], [100, -300, 60], 100),
 }
-PARTS = {"nucleus": "Shields", "membrane": "Bunting", "cytoplasm": ("Teacup", "even"), "sky": "Harbour"}
+PARTS = {"nucleus": "Pancakeday", "membrane": "Funfair", "cytoplasm": ("Teacup", "even"), "sky": "Harbour"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "WaterHyacinth", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.6},

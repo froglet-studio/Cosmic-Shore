@@ -150,7 +150,7 @@ SHOTS = {
     "monk": eye([120, -240, -1140], [380, -360, -560], 88),
     "side": eye([-1080, 260, -200], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Pollen", "membrane": "Trellis", "cytoplasm": ("Petal", "clumps"), "sky": "Hush"}
+PARTS = {"nucleus": "Finishedwithpeas", "membrane": "Trellis", "cytoplasm": ("Petal", "clumps"), "sky": "Hush"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

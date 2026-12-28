@@ -16,7 +16,7 @@ KEY = "gosling"
 SEED = 1219
 NAME = "The First Step Is a Hundred Metres"
 DESCRIPTION = "They nest at the top of a cliff because of the foxes, and geese eat grass, and all the grass is at the bottom. So on the second morning the mother flies down and calls, and they come. They cannot fly. They are about as heavy as an egg and mostly fluff, and they spread their feet and stick out their two silly wings, and they bounce. Come over the edge past the one who has not made up its mind, fall with the others round the core, go under the big feet, and pull out just above the grass."
-PARTS = {"nucleus": "Ducks", "membrane": "Geese", "cytoplasm": ("Rockpool", "even"), "sky": "Lighthouses"}
+PARTS = {"nucleus": "Smallbucket", "membrane": "Seacliff", "cytoplasm": ("Rockpool", "even"), "sky": "Lighthouses"}
 ORIGIN = {
     "maker": "living geese on a sea cliff",
     "today": "a creature learns to fly before it leaves the nest",

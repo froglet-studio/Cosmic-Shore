@@ -184,7 +184,7 @@ SHOTS = {
     "above": eye([-420, 860, -640], [0, -300, 0], 104),
     "behind": eye([260, 330, 1100], [0, 60, 0], 108),
 }
-PARTS = {"nucleus": "Moths", "membrane": "Watchers", "cytoplasm": ("Ghost", "even"), "sky": "Veil"}
+PARTS = {"nucleus": "Steamroller", "membrane": "Watchers", "cytoplasm": ("Ghost", "even"), "sky": "Spooks"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

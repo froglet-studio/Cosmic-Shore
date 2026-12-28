@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Told Her to Lift Up Her Foot and She Cried Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Told Her to Lift Up Her Foot and She Cried
+  Description: There was a man who drew for the newspaper, and he had a bet on. And he said that he could make a drawing get up. And there was a museum, and it had a very big one, only the bones. So he did one of those, and she had skin on. And he did her ten thousand times, on rice paper, and every time he did the hills as well, and the tree, and the lake. And there was a boy next door, and he did the rocks. And they put them on a wheel and they turned the handle, to see. And he took her on the stage. And there was a big sheet, and he stood next to it in his best suit, with a whip. And he said, come out, Gertie. And she put her head out of a cave, and she looked at all the people. And she came out, and she bowed. And he said, lift up your left foot. And she did the other one. And he was cross. And she cried, and there was a puddle. And he said, there, there. And he had an apple in his hand, and he threw it, and she caught it. And everybody shouted. And she ate the tree. And there was an elephant came by, and she threw it in the lake. And then she had a drink, and there was no lake. And at the end he walked round behind the sheet, and he was on it. He was a drawing. And he was quite small. And he got on her mouth, and she put him on her back, and he bowed. And they went off together, over the hill, and the light went out. And he did not come back for his hat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b4d81ff2320a7d33313e294c05535b53, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d6adbc233cde35dc986c9360a90211c1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 25836200
+    RestlessExitVolume: 25833000
+    FrenzyEnterVolume: 25882600
+    FrenzyExitVolume: 25873000

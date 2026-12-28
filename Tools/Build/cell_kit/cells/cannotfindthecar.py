@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -403,6 +404,7 @@ def build(w):
     tunnels(w)
     snow(w)
     core(w)
+    air.fill(w, "car", "road", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, 18, 4, second="flake")
     land.first(w, "hat", "head", "arm", "man", "dog", "shovel", "ladder", "flag", "pole", "snowman", "pane", "chimney", "smoke", "tcar", "rim", "wall", "roof", "tunnel", "snow", "core", "core")
     room.open_starts(w)
 

@@ -167,7 +167,7 @@ SHOTS = {
     "side": eye(X * 1000 + Z * 160 + UP * 40, -X * 60 - Z * 700, UP, 116),
     "above": eye(UP * 1000 + Z * 260, -UP * 60, Z, 112),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Roots", "cytoplasm": ("Grain", "streams"), "sky": "Skylights"}
+PARTS = {"nucleus": "Cone", "membrane": "Roots", "cytoplasm": ("Sawmill", "streams"), "sky": "Skylights"}
 FLORA = [
     {"species": "LanternCap", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.9},
     {"species": "GreatCap", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

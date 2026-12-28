@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Plan Has One Small Problem Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Plan Has One Small Problem
+  Description: He has thought of everything. Last time he did it with white stones, and it worked, they were home for breakfast, and she said oh, it is you. So this time she locked the door. There was only the bread. And he thought, well, it is white. He is quite pleased with it. He goes three steps and he drops a bit, he goes three steps and he drops a bit. And his sister said, are you eating that. And he said no. I will tell you later, it is clever. And behind them it has gone very quiet and busy. Word has got round. There is a blackbird, there is a lot of finches, there is a duck and nobody knows how he heard. They are not even pushing. They have made a queue. It is the nicest wood that anybody has ever walked through, they think, there is a person, and he comes along, and he puts out a lunch. Fly up the path behind the birds, in between the trees, and all the way round the light, and do not tell him yet. He is going to turn round in a minute, and do the face.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8560d9a93bc7a833c93af2144efbb26, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 8d6a2890d705b09a6f55d825ca997c70, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 61a6101398b2601865365ae0617d451e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dd3466b98d5bc6dc4373502d0bad5ece, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 11660200
+    RestlessExitVolume: 11657000
+    FrenzyEnterVolume: 11707600
+    FrenzyExitVolume: 11698000

@@ -120,7 +120,7 @@ SHOTS = {
     "stalks": {"pos": (W.unit(D0 + S0 * 0.5) * 760).tolist(), "target": (W.unit(D0 - S0 * 0.6) * 700).tolist(), "fov": 90},
     "floor": {"pos": (W.unit(D0 + S0 * 0.38) * 530).tolist(), "target": (D0 * 640).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Caps", "membrane": "Toadstools", "cytoplasm": ("Sprig", "clumps"), "sky": "Fairyring"}
+PARTS = {"nucleus": "Gnome", "membrane": "Doorwasopen", "cytoplasm": ("Sprig", "clumps"), "sky": "Whoareyou"}
 FLORA = [
     {"species": "PixieCup", "element": "Time", "count": 18, "cap": 26, "sites": W.BED, "scale": 1.2},
     {"species": "ReindeerLichen", "element": "Time", "count": 12, "cap": 18, "sites": W.BED, "scale": 1.0},

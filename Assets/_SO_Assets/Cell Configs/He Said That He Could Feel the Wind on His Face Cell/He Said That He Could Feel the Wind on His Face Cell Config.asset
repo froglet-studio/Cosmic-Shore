@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That He Could Feel the Wind on His Face Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That He Could Feel the Wind on His Face
+  Description: Some rich people had got him staying, and they were laughing at him, and he did not know. And there were twelve ladies, and they had all got beards on. And they said that a giant had done it, and somebody had got to go and see him about it. And it was nine thousand miles. But they had got a horse for it, and it was made of wood, and you turned a peg in its head and it went. And he had to put a thing over his eyes, because it was so high up that you would be sick. And his friend had to get on the back. And his friend said that he did not have a beard and he did not see why. And they turned the peg. And everybody shouted, there you go, you are higher than the birds. And they had got some big bellows, and they blew them at him. And he said, this must be where they keep the wind. And then they held up something hot on a stick, and he said, we must be up by the sun. And his friend had a peep, and he said that he had seen the goats. And it had not moved. And then they lit its tail, and it was full of fireworks.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5fdddf6e477ffea2c9cd52330945c2df, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: be51bb21763a3c57dab3744b799cf33b, type: 3}
+  Sky: {fileID: 2100000, guid: e47d300a1c6f06b021e96193044415ad, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4cd2163b356d6141e873b1638ec98bb5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0d7bede46a831d375c4b4bcb29eb7927, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 43622200
+    RestlessExitVolume: 43619000
+    FrenzyEnterVolume: 43669600
+    FrenzyExitVolume: 43660000

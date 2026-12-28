@@ -17,7 +17,7 @@ SEED = 1558
 NAME = "You Can Feel It Through the Floor"
 DESCRIPTION = "She weighs as much as you do and she can jump over a van, and she goes prrr. That's all she's got. She can't roar, she's not got the throat for it, a lion's got a bit of string in there that wobbles and she's just got the bone. So she's never frightened anybody by post. She's got a squeak. But she can do that, in and out, without stopping, and she's got the three of them in there with their eyes not open, and they can't hear it yet, they can only feel it. That's how they find her. They've got spots, she hasn't, they'll go off. And one of them's started. It's about as big as a slipper, and it's going like a very small fridge. She's got forty different names, she's in the book for it, puma and cougar and catamount and painter, and she doesn't answer to any of them. She's asleep. It hasn't stopped."
 SUBJECT = "puma mother purring with spotted kittens in a den, cougar, mountain lion, catamount, large cat that purrs"
-PARTS = {"nucleus": "Moire", "membrane": "Geese", "cytoplasm": ("Paw", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Knittingball", "membrane": "Catasleep", "cytoplasm": ("Paw", "even"), "sky": "Catwatch"}
 ORIGIN = {
     "maker": "living pumas, and somewhere out of the wind",
     "today": "somebody who can't roar and doesn't mind",

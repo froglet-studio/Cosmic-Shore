@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Only Until Somebody Finds a Plank Cell Config
+  m_EditorClassIdentifier:
+  CellName: Only Until Somebody Finds a Plank
+  Description: The core is the middle of Mr Tapley's back. There is a bridge down here. It is a good bridge, and it has been here since the monks, and it goes over the deep part, and there is one plank gone from the middle. It is only the one. And on a Friday in March there was a whole party stood on this side of it, and a whole party stood on that side of it, and everybody was saying, after you. It got quite heated. And Mr Tapley, who is long, and who can't bear any unpleasantness, said that he could just lie across it. It was only until somebody found a plank. And they said, are you sure, and they went over, and they said thank you very much, and mind your ear. That was a year last March. He has had four schools, and a goat. He has had a sofa. They all say that they will send somebody. He can hear when it is a lady in heels. And last week a man came with a plank under his arm, and walked over Mr Tapley with it, and said good morning.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 542d3f7357a384012e1bc9f704a484e4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d2e8bf22e4624c2fbd2476d72961325c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 806c981c8a6a8049e957e249d1ed443c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 25500
+    FrenzyExit: 24900
+    RestlessEnterVolume: 102779200
+    RestlessExitVolume: 102776000
+    FrenzyEnterVolume: 102832600
+    FrenzyExitVolume: 102823000

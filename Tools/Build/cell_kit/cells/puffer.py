@@ -16,7 +16,7 @@ KEY = "puffer"
 SEED = 179
 NAME = "Held Breath"
 DESCRIPTION = "A pufferfish has blown itself up round the core. Weave through its spines, slip in at the mouth, circle the core inside the round room, and leave by a gill."
-PARTS = {"nucleus": "Hedgehogs", "membrane": "Crazing", "cytoplasm": ("Bubbles", "streams"), "sky": "Dandelions"}
+PARTS = {"nucleus": "Popcorncart", "membrane": "Crazing", "cytoplasm": ("Eightarms", "streams"), "sky": "Dandelions"}
 ORIGIN = {
     "maker": "a living fish that swallowed the core in a fright and has not dared to let it go",
     "today": "creatures flee or fight, and none makes itself bigger",

@@ -68,3 +68,19 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   it, and it is never covered.
 - **A solid thing is a stack of rows, not two leaning sticks.** The points of Ariadne's crown were scaffolding until each was four plates, then three, two, one.
 - **Turn a rolled thing's axis toward the camera** (Peter Schlemihl's shadow). A house in water is the same house upside down, a third darker (Usher).
+- **A road or a rail that comes towards the camera stays on the ground until it has passed the figures.** Waiting for Godot had
+  a road that rose too early and hid the boot. Keep it flat for the first two fifths of its length, and stand nobody behind it.
+- **A long body that coils has its head turned to the first view.** Work out where the coil ends before you draw the scales, or
+  the dragon looks away from everybody.
+- **Three of the same animal side by side need a team each, or two at least.** The troika in `theyareallverygoodworkers` was one
+  teal lump. With the middle horse teal and the outer two purple you can count them, and the floor under them goes pale.
+- **Two arms that go round the core are the quickest way to say that somebody wants it.** The Miser is a hat, a long nose and two arms
+  round a box, and he reads from every side; two raised fingers with the core between them are a wall with a hole in it (Pyramus).
+- **Lay a wall or an arch before the bricks that cross it, and keep a fire low in front.** Fortunato's arch was clipped away whole by
+  its own bricks, and the Snow Maiden stood behind flames until the front ones came down to her knees.
+- **Keep a camera 300 clear of every prism.** A door leaf, a raised hand or the foot of a hill close to the lens fills half the picture; the game places pilots the same way.
+- **Inside a wall, measure the camera's distance from the core before you trust "clear".** A finder that looks for open space likes it best outside the wall. Keep the camera 100 u inside it.
+- **A room right round the core reads best of all in the game**: walls at radius 850 to 950 in one team colour, a gap or a mirror cut in them, and the subject
+  standing on the core in another. `cloudfitting`, `windsong` and `doorinhorizon` are the models. Give the gap a frame in the third colour.
+- **A street laid round the core like a belt** (radius 525 to 560, high fronts on both sides, the subject walking down the middle) gives six good cockpit
+  pictures out of six. `fogmanners` and `cloudcommute` are the models.

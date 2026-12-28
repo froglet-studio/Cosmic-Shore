@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Said That He Could Do Gold and He Could Not Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Said That He Could Do Gold and He Could Not
+  Description: It is a cup and he is behind it, and the door is locked. Johann Bottger, in Saxony. It was in 1701, and he was nineteen, and he worked in a chemist's. And he did a trick with a coin for his friends, and he said that he could make gold. And it was a silly thing to say, because the King heard about it. In fact two kings did. And he ran away, and the other one caught him, and he locked him up in a castle, and he said right then. And he tried for years. He got out twice and they brought him back. And over the door he wrote, God made a gold maker into a potter. Because there was another man there, and he was trying to make a cup. You could only get cups from China, and the King had thousands of them, he once swapped a whole lot of soldiers for some jars. And nobody knew how they did it. And they tried it in the oven, with this clay and with that clay, and the bricks melted. And they took a pot out and it was red hot, and they dropped it in a bucket of water. And it did not break. It was white, and you could see your fingers through it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 076d2a5cd03c76471bc8495df542dacf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 12098fe6341a659413dd46874c3ed2f7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 28462200
+    RestlessExitVolume: 28459000
+    FrenzyEnterVolume: 28508600
+    FrenzyExitVolume: 28499000

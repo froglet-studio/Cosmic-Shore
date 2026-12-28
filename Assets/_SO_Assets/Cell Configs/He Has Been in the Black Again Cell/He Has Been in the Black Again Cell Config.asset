@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been in the Black Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been in the Black Again
+  Description: A ring of twelve square ponds of colour, a brush coming down like a tree, and drips running from pond to pond.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f894492dd059fdb6d4fb9e2ee7f45417, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6cdd87517923062825766f3b664aaa82, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 203f4645ce662df52762ac8ff7d0e231, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 130625200
+    RestlessExitVolume: 130622000
+    FrenzyEnterVolume: 130671600
+    FrenzyExitVolume: 130662000

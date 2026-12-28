@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Has Anybody Got the Key Cell Config
+  m_EditorClassIdentifier:
+  CellName: Has Anybody Got the Key
+  Description: The waves go up in jerks and stop to think. Has anybody got the key, says the captain, and forty people look in forty pockets.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a00ac58712c0d507188c4207f0cd5666, type: 3}
+  Sky: {fileID: 2100000, guid: 9f961114f734a94b134f5561c2270b58, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 56c8675dc714d75ae45c9509d9bf2d1b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6dbfca2d5f829e7d933e6fb90a124753, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 107984200
+    RestlessExitVolume: 107981000
+    FrenzyEnterVolume: 108031600
+    FrenzyExitVolume: 108022000

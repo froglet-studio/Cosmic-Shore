@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only a Number and They Put It on Everything Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only a Number and They Put It on Everything
+  Description: He wrote number forty-five of his newspaper and it was rude about the king, so they put him in the Tower and then they had to let him out. After that everybody liked the number. They chalked it on all the doors from there to Hyde Park Corner. Somebody had a dinner at a quarter to four, which is forty-five, with forty-five people and forty-five pies and it had to be over in forty-five of something. A man had a wig made with forty-five curls. They stopped the coach of the ambassador and they turned him upside down and they chalked it on the bottoms of his shoes. He was very polite about it. Mr Wilkes had a squint and he said that it squinted no more than a gentleman ought to.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7cb0e853d92a6a7b76afde9e9a14582f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0287739bf012169071b59599e517536b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 46399200
+    RestlessExitVolume: 46396000
+    FrenzyEnterVolume: 46445600
+    FrenzyExitVolume: 46436000

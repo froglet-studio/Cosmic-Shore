@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Climbed Up on the Roof to Say Her Prayers Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Climbed Up on the Roof to Say Her Prayers
+  Description: A lady knocked on a door in a village, and she had a black thing round her head, and nobody knew a word that she said. And there was a picture of a pineapple on the wall in the pub, and she got very excited. And she would not get in the bed. And she had her tea with one hand over her eyes. So they fetched a sailor, and he said that he could understand her, and he could not. And he said, she is a princess, and she is off an island, and some pirates got her, and she jumped off, and she swam. So everybody was thrilled. And she went to live in the big house. And she had a bow and arrow, and she did fencing, and she used to swim in the lake with nothing on. And she went up a tree. And she wrote her letters down for them, and they sent them off to a very clever man, and he said that he did not know what it was. And it was ten weeks. And her picture was in the newspaper. And there was a lady who had a lodging house. And she said, that is our Mary. And she did hats with a bit of curtain, and she used to do that language for the children. And her dad mended shoes. And the lady in the big house was not even cross.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8485853acf6aef04b27b6183fa200a7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5bad7a374339172558016591cd5256d6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 53ba90278e8a1a7d92e1002dc1c4332c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2ef57244ebaa1e3984c7070e8d4cad38, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 34922200
+    RestlessExitVolume: 34919000
+    FrenzyEnterVolume: 34968600
+    FrenzyExitVolume: 34959000

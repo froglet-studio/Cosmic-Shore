@@ -17,7 +17,7 @@ SEED = 1606
 NAME = "It Heard You Put Your Sandwich Down"
 DESCRIPTION = "It's mostly a hat. If you got it wet there'd be a thing about the size of a pigeon in there, being very cross. But it's got the biggest face of anything that's got a face like that, and it's all for listening. It's a dish. It's got one ear up here and one ear down there, they don't match, that's how it knows. And there's two foot of snow, and there's a vole underneath, and it's only going along its little corridor, it's got its slippers on, it's not saying anything. And this is on a post, a hundred yards off. It turns round. It doesn't turn round, only the face does. You see the rings all go the same way and stop. It's got two little yellow eyes quite near together as though it's trying to read a bus number, and a white bow tie. And you're stood there with a flask. And you think, it's looking at me. It's not. It's heard your stomach. It's worked out what you had."
 SUBJECT = "Great grey owl's face, concentric rings of the facial disc, yellow eyes, white bow tie, hearing a vole."
-PARTS = {"nucleus": "Nautilus", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Falseteeth", "membrane": "Witchhouse", "cytoplasm": ("Feather", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living great grey owl, and a vole in a corridor",
     "today": "somebody with a flask",

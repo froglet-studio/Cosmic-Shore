@@ -17,7 +17,7 @@ SEED = 1456
 NAME = "It Does It With Its Tail"
 DESCRIPTION = "There's a goat in the sky. That's what they thought it was, for hundreds of years, they named it that in about six languages. You're in a bog, it's nearly dark, there's a bleating noise going past overhead and there isn't anybody there. It's a brown bird about as big as a sandwich. It goes up very high and then it falls over sideways, and it sticks out one feather each side of its tail, just the one, and the wind gets hold of them and they hum. A man in Sweden worked it out. He pushed the feathers into a cork and he whirled it round his head at a dinner. Nobody'd believed him till then. It'll do it all night. She's sitting in the wet with her eyes shut, and she's got a favourite."
 SUBJECT = "A snipe drumming (winnowing) with its tail feathers."
-PARTS = {"nucleus": "Moire", "membrane": "Bulrushes", "cytoplasm": ("Birdsong", "even"), "sky": "Rushes"}
+PARTS = {"nucleus": "Ostrich", "membrane": "Firebird", "cytoplasm": ("Birdsong", "even"), "sky": "Rushes"}
 ORIGIN = {
     "maker": "living snipe, and a bog at bedtime",
     "today": "a song that somebody sits on",

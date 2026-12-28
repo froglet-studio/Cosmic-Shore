@@ -241,7 +241,7 @@ SHOTS = {
     "keys": eye([860, 240, -720], [260, 0, 0], 100),
     "under": eye([-330, -560, -940], [60, -80, 0], 112),
 }
-PARTS = {"nucleus": "Auger", "membrane": "Orchestra", "cytoplasm": ("Recital", "even"), "sky": "Nave"}
+PARTS = {"nucleus": "Yourmove", "membrane": "Orchestra", "cytoplasm": ("Recital", "even"), "sky": "Nave"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

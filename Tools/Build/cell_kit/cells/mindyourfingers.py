@@ -206,7 +206,7 @@ SHOTS = {
     "gran": eye([1010, 40, -330], [200, -260, -330], 104),
     "behind": eye([-520, -120, 1020], [0, -300, 200], 110),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Steam", "cytoplasm": ("Bubbles", "streams"), "sky": "Smoke"}
+PARTS = {"nucleus": "Samurai", "membrane": "Steam", "cytoplasm": ("Washday", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "WaterHyacinth", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.6},

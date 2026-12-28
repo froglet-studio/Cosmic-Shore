@@ -174,7 +174,7 @@ SHOTS = {
     "grapes": eye([80, -560, -640], [120, -930, 100], 104),
     "above": eye([-330, 1000, -330], [60, 200, 60], 100),
 }
-PARTS = {"nucleus": "Molecule", "membrane": "Bloodstream", "cytoplasm": ("Solution", "layers"), "sky": "Colony"}
+PARTS = {"nucleus": "Probablysour", "membrane": "Bloodstream", "cytoplasm": ("Solution", "layers"), "sky": "Colony"}
 FLORA = [
     {"species": "Mistletoe", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

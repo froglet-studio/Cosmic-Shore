@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Said We Will Not Tell You Who and Then Somebody Did Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Said We Will Not Tell You Who and Then Somebody Did
+  Description: It is a temple and it is the most beautiful one in the world, and it has got a hundred and twenty-seven pillars, and they are as tall as trees, and it is on fire. And there is a man in front and he has got a torch, and he is waving. And he did it on purpose. And they asked him why, and he said, so that you will all know my name for ever. And he was not anybody, he had not done anything else. And so they were clever and they made a law. And it said, nobody must ever say his name, and nobody must write it down. And they said it in all the towns. And there was a man who wrote things down, and he wrote, there was a man and we must not say his name, and it was this. And so everybody knows it. And the lady it belonged to was out that night, she was helping a baby get born, and he was Alexander the Great. And they built it all again and it was bigger. And I know his name, and I am not going to say.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2ec52d87b8cb902e399b7700c557b5d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f6f6ea7c6c7037c1d34cc0ba3b0757a3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: db664e8e06b029f38a3473b0fc394167, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 62825200
+    RestlessExitVolume: 62822000
+    FrenzyEnterVolume: 62871600
+    FrenzyExitVolume: 62862000

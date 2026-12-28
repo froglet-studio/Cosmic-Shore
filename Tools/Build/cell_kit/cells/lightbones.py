@@ -182,7 +182,7 @@ SHOTS = {
     "knuckle": eye(EX * 1050 + UP * 330 + EY * 40, seat(0.02)[0], 100),
     "core": eye(seat(0.62)[1] * 450 + UP * 330, seat(0.5)[0], 104),
 }
-PARTS = {"nucleus": "Vultures", "membrane": "Danse", "cytoplasm": ("Bone", "arches"), "sky": "Headstones"}
+PARTS = {"nucleus": "Goodboys", "membrane": "Danse", "cytoplasm": ("Bone", "arches"), "sky": "Headstones"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

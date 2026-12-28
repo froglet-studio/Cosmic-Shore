@@ -267,7 +267,7 @@ SHOTS = {
     "bells": eye([1000, 260, -420], [0, 120, 100], 108),
     "above": eye([-240, 1060, -400], [0, -120, 0], 108),
 }
-PARTS = {"nucleus": "Cats", "membrane": "Buoys", "cytoplasm": ("Note", "even"), "sky": "Rooftops"}
+PARTS = {"nucleus": "Bestseat", "membrane": "Catasleep", "cytoplasm": ("Catflap", "even"), "sky": "Rooftops"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

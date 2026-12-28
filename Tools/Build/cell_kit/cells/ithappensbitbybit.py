@@ -129,7 +129,7 @@ def tube(w, pts, radii, dom, part, n=12, step=46.0, bands=None):
         for e in range(n):
             g = math.tau * (e + 0.5 * (k % 2)) / n
             o = x * math.cos(g) + y * math.sin(g)
-            fill(w, p + o * r, o, ax, (math.tau * r / n * 0.88, 16, L[-1] / m * 0.88), dom if bands is None else bands(u, e), part, 448.0, 1150.0)
+            fill(w, p + o * r, o, ax, (math.tau * r / n * 0.88, 16, L[-1] / m * 0.88), dom if bands is None else bands(u / (len(P) - 1), e), part, 448.0, 1150.0)
 
 
 def sit(w, c, f, dom, k, arms, part, face=True):
@@ -195,7 +195,7 @@ def build(w):
         for m in range(8):                                                    # one ear up and one ear down
             t = m / 7; e = (h + P(-104 - 26 * t, 170 + 270 * t, 10) if g < 0 else h + P(130 + 210 * math.sin(t * 2.2), 160 + 150 * math.sin(t * 2.9) - 90 * t * t, -10 - 40 * t)); d = P(-0.1, 1, 0) if g < 0 else W.unit(P(math.cos(t * 2.2) * 0.9, math.cos(t * 2.9) * 0.9 - 0.4 * t, -0.1)); s = np.cross(d, Z); [fill(w, e + s * 44 * k * (1.25 - 0.5 * abs(t - 0.5)), -Z, d, (42, 26, 50 if g < 0 else 44), FIRE if k == 0 and m < 7 else W.BLUE if m == 7 else RABBIT, "and an old horse who had been there the longest", 446, 1130) for k in (-1, 0, 1) if np.linalg.norm(e) < 1095]
         ar = [P(g * 440, 330, -80), P(g * 640, 130, -260), P(g * 600, -120, -430)]; tube(w, ar, [84, 78, 70], RABBIT, "his fur wore off", 11, 48, lambda t, k: W.BLUE if k % 5 == 4 else HORSE if t > 0.85 else RABBIT)
-        ft = P(g * 330, -640, -520); ball(ft, (130, 160, 150), RABBIT, "his fur wore off", 48, 18, lambda q: HORSE if q[2] < -0.72 and q[0] ** 2 + q[1] ** 2 < 0.30 else W.BLUE if q[2] < -0.5 and (q[0] * 9) % 3 < 0.6 else RABBIT)
+        ft = P(g * 330, -640, -520); ball(ft, (130, 160, 150), RABBIT, "his fur wore off", 48, 11, lambda q: HORSE if q[2] < -0.72 and q[0] ** 2 + q[1] ** 2 < 0.30 else W.BLUE if q[2] < -0.5 and (q[0] * 9) % 3 < 0.6 else RABBIT)
     beast(w, P(-760, -720, -140), UP, W.unit(P(0.75, 0, -0.65)), HORSE, 1.45, trim=W.BLUE, part="somebody has to love you for ever such a long time"); [fill(w, P(-760, -752, -140) + P(math.cos(a), 0, math.sin(a)) * 170, UP, P(-math.sin(a), 0, math.cos(a)), (28, 34, 52), FIRE if k % 3 else W.BLUE, "somebody has to love you for ever such a long time", 446, 1130) for k, a in enumerate([math.tau * i / 20 for i in range(20)])]
     b = P(720, -760, 120)                                                     # he was in a sack by the bonfire
     for i in range(15): a = math.tau * i / 15; v = P(math.cos(a), 0, math.sin(a)); [fill(w, b + v * (120 - 26 * m) + UP * 44 * m, v, UP - v * 0.6, (26, 26, 52), HORSE if i % 2 else W.BLUE, "burn it", 446, 1130) for m in range(3)]

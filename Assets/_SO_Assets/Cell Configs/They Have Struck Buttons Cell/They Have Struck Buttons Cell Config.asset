@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Struck Buttons Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Struck Buttons
+  Description: The core is the big one. They have been digging there for eleven hundred years. It was iron, mostly, and there was a bit of tin. And on the Monday morning Crispin put his pick in the wall, at the far end, and there was a sort of a click, and a button fell out. It was a coat one. So he had another go. It was solid buttons. There is two holes, there is four holes, there is a layer of brass ones, off sailors, and they are going down, nobody knows how far down they go. Well, they went and got the king. He has always said that they would strike gold. It is on the flag. He stood there, he had a brass one in his hand, and he had not got anything to say at all. And everybody took off their hats, and that was when it was noticed. Every single one of them was holding up his trousers. They have got one hand for the pick and one hand for the trousers. It had always been like that. It was string, before, and the string gave out in the time of his grandfather. And the king put his hand in under his robe and he let go of something. He has had both hands free since the Monday. He keeps on waving at people. They got twice as much iron out in the week, and nobody wants it, they want the ones with an anchor on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5503ecce4b9149a8c5041019f4b5b7f0, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7b59f57ca775b29643f20ca78d320a30, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c2e3537bb26e17fe2e79dae8c465bf79, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15100
+    RestlessExit: 14900
+    FrenzyEnter: 26000
+    FrenzyExit: 25400
+    RestlessEnterVolume: 189725200
+    RestlessExitVolume: 189722000
+    FrenzyEnterVolume: 189780600
+    FrenzyExitVolume: 189771000

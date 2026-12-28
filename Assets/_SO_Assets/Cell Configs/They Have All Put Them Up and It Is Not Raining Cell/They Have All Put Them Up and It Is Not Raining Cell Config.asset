@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have All Put Them Up and It Is Not Raining Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have All Put Them Up and It Is Not Raining
+  Description: When they are little they are round, like a bush. And then they have a think, and they let go of everything except the top. They have been doing it all down that road since there were soldiers on it. The soldiers used to eat the nuts. And everyone who has ever come here has sat down in the shade and had a go at drawing them. It is only a line and a lid. You can not do it. And a lot of people came here to write a poem and then were ill. There is a wall, and some columns, and nobody knows what it was, so they say that it was a temple. It was a shop. And a cat has got each one of the columns, that is how it works, you do not get given one, you have to wait. Fly in under the lids and between the trunks, and once round the light, and out over the top. It is like a lot of tables. And there is no bus. There has not been a bus since Tuesday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c8e18d57d13a00d78e3d56764857b0a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b93ab2d9dec9f68f36321f2195d7f914, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: 376374b5422086b2365c0cc9cc754e08, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ce0c310ff3d0952b3ee7806cc2963086, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bd6583932ef686d7fe9e9bea94be7547, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 15041200
+    RestlessExitVolume: 15038000
+    FrenzyEnterVolume: 15089600
+    FrenzyExitVolume: 15080000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Let It Go in the Lane and It Met the Vicar Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Let It Go in the Lane and It Met the Vicar
+  Description: It is a very little engine and it is as high as your knee. And there was a man in Cornwall, and he had made it, and his boss had told him not to. And so he waited until it was dark. And he took it to the lane by the church, it was narrow and flat and it had got high hedges. And he lit the lamp underneath. And it went off without him. And he ran after it. And then he heard somebody shouting for help. And it was the vicar, and he had been going into town, and there was a thing with fire in it, coming at him, hissing. And he thought that it was the Evil One, in person. And later on he did the first gas lights as well. And he had a wooden hat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b2008632ea665d5e208e6652551ca035, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 26451307d3c2ce1afd7fe4ed3b5b8988, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 26520200
+    RestlessExitVolume: 26517000
+    FrenzyEnterVolume: 26566600
+    FrenzyExitVolume: 26557000

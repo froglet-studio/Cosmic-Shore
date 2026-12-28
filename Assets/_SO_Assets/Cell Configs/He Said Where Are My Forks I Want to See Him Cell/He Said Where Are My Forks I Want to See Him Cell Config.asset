@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said Where Are My Forks I Want to See Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said Where Are My Forks I Want to See Him
+  Description: He wanted to marry the giant's daughter, and wherever she walked four white flowers came up. And everybody told him, do not ask him, he does not like it. Because on the day that she got married, he was going to die. So they went, seven of them, and they went past nine gates and nine dogs, and nobody barked. And he was in his chair. And his eyelids were so heavy that they had come down over his eyes, and he could not lift them. And he said, where are those useless boys of mine. Get the forks. And they came with two big forks, and they got them under, and they pushed. And up it went. And there was an eye. And he had a good look. And he said, come back tomorrow. And when they turned round he threw a spear at them, and one of them caught it, and threw it back. And it was the same the next day, and the one after. And then he said, right, I want a comb, and it is behind the ear of a pig. And he wanted forty things like that. And they had to go and get all of them, and he had to have a shave.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57422aefa0a5359f044ce96b450dd36e, type: 3}
+  Sky: {fileID: 2100000, guid: 8ae497269e3f1a12c3d276e3cb0f4fe8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e1be370b4fb5d9a689a2614e1dd2ec3a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 298b5907b1061079c3645c4b4a614565, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 36550200
+    RestlessExitVolume: 36547000
+    FrenzyEnterVolume: 36596600
+    FrenzyExitVolume: 36587000

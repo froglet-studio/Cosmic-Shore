@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Been Told to Keep a Hundred Yards Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Been Told to Keep a Hundred Yards Off
+  Description: A humpback whale come up underneath a canoe, and it's got it on its back, over the core. They'd been told a hundred yards. They'd kept a hundred yards. They'd stopped paddling, they'd sat there like they were told. And the sea's gone a different colour. And then it's gone up. It's all gone up, and them with it, and it's quite dry. And there's a back, it's got no end, it's like a road. And the one at the front's said Malcolm. And it's held them there for as long as it takes to say all of it. And it's let them down again, on the level. And they'd not even dropped a paddle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e324dd0f9b06708cda09c5bdfb348e19, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1845908b561f342160d5f894c116b84d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 13000
+    FrenzyExit: 12400
+    RestlessEnterVolume: 21401200
+    RestlessExitVolume: 21398000
+    FrenzyEnterVolume: 21450600
+    FrenzyExitVolume: 21441000

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Always Had His Head Out of the Window Anyway Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 138f233633b33065f86e2d0e4f09f49d, type: 2}
+  - {fileID: 11400000, guid: 98501ec7a09309902565d59320f34af1, type: 2}
+  - {fileID: 11400000, guid: 5190e4ae283b49f8fa38a4e0bb625096, type: 2}
+  - {fileID: 11400000, guid: 504b5a50f9821d3021d31101aad8a8e8, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 76c3cdad32c27ed206e5ff933504d885, type: 2}
+  - {fileID: 11400000, guid: faf68df6c77a66f11a7a1bc6b99635e7, type: 2}
+  - {fileID: 11400000, guid: 65ae32d45fd2b6aa52833204959ea9f2, type: 2}
+  - {fileID: 11400000, guid: d178ed24d3b1f5225cd670822633f7b7, type: 2}

@@ -190,7 +190,7 @@ SHOTS = {
     "race": eye([-560, -180, -1010], [-600, -240, 200], 96),
     "above": eye([620, 900, -380], [0, 200, 0], 104),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Blossom", "cytoplasm": ("Balloon", "even"), "sky": "Foothills"}
+PARTS = {"nucleus": "Suds", "membrane": "Thisisyourcard", "cytoplasm": ("Balloon", "even"), "sky": "Longears"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Lotus", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.55},

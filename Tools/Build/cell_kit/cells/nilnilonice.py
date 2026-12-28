@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -314,6 +315,7 @@ def build(w):
     dogs(w)
     ice(w)
     core(w)
+    air.fill(w, "hat", "flags", (W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]), SHOTS, SEED, second="flake")
     land.first(w, "ball", "goal", "penguin", "man", "dog", "nest", "sail", "rope", "yard", "mast", "funnel", "line", "hull", "deck", "kennel", "ridge", "floe", "sea", "core")
     room.open_starts(w)
 

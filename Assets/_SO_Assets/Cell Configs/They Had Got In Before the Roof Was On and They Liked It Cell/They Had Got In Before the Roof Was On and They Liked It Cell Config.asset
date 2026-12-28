@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Got In Before the Roof Was On and They Liked It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Got In Before the Roof Was On and They Liked It
+  Description: It was made of glass, and it was as big as a railway station, and it was round some trees that were there already. And there was going to be an exhibition, with everything in the world in it. And there was a carpet from Persia and there was a diamond, and there was a steam hammer that could crack an egg. And the queen was coming. And there were some sparrows. They had been living in the trees, and nobody had asked them, and now they had got a roof. And they thought that it was very good. And they sat up on the iron, and they did what sparrows do, and it was all over the carpets. And you could not shoot them, because it was glass. And they tried a net, and they tried some lime on the twigs, and a man went up a ladder with a tin tray, banging it. And the queen did not know who to ask. So she asked the old duke, because he had beaten Napoleon. And he came in, and he looked up for quite a long time. And he had a very big nose. And he said, try sparrow hawks, ma'am. And that was all. And he put his hat on. And there is a story that they only sent for the hawk, and it was in a box, and it had not got its hood off, and all the sparrows had a meeting. And they went out by the door, in a line. And six million people came. And there was one who had stayed. It was behind the big organ. And it saw the whole thing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 416b1717264ef6d1d7bbb752faedf954, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c49b61b8765e57b88ecc6007a929f12b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c1406a7eefcc6cba78e67e34e85703d3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 32769200
+    RestlessExitVolume: 32766000
+    FrenzyEnterVolume: 32816600
+    FrenzyExitVolume: 32807000

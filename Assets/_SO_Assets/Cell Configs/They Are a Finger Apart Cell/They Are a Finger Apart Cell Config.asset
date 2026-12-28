@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are a Finger Apart Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are a Finger Apart
+  Description: The core is the drip. There is one every nine minutes. The one that hangs down has been coming for eighty thousand years, and the one that stands up has been coming to meet it, and there is a gap between them now that you could just get your finger in. A lady did. There is a notice about her. They are going to touch, says the guide, and everybody leans in, and he says, in about four hundred years, and everybody leans back. But some people do not go. There are benches. An old couple have come on the first of May since they were engaged. He brings a ruler, he is not allowed to use it, he only holds it up and shuts one eye. That is nearer, he says. She says it is not. And then the drip goes, and it makes the smallest sound that there is, and she takes hold of his hand, in case it was today.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 33e5dfff4094fd51ff6a6a22ac36fd6b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4ceb09b71d6b24ea3aea044761f5dc61, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 235998e6755df365991163648a2c3a83, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 113147200
+    RestlessExitVolume: 113144000
+    FrenzyEnterVolume: 113205600
+    FrenzyExitVolume: 113196000

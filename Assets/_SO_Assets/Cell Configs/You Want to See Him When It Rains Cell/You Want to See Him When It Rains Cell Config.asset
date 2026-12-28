@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Want to See Him When It Rains Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Want to See Him When It Rains
+  Description: The core is a plum. It is a present. It is for his uncle Desmond. He is a very small bat, he is called Peter, and he had come in by the letter box to get out of the wind, and there was Desmond. He was hanging up. He is ever so tall, he is all in black, and he has got silver bones. He did not say, who are you. So Peter hung up next to him. And he comes every night now, and he tells him about his day. There is a girl at St. Mary's, she is in the bell. He asks him what he should do. Desmond does not say. But he is a very good listener. He did wonder if he was well. He never goes out, and he has left all of the plums. And then there was a Tuesday, and it was the day time, and there was a noise on the roof, and a hand came, and they went out of the front door, the two of them. And there was a click. And Desmond opened. He had got the most enormous wings. They went the whole way down the street with everybody looking up, and the rain ran off him in strings, and Peter hung on to a rib and he shouted. They went to the bank. And on the Wednesday he had got somebody with him. She was very shy. She said, does he always just hang there? And Peter said, oh, you want to see him when it rains.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a8f995feba755b2ccebfd49dae082807, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 71a8a62cf1b640ad9a4350009de265f0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bacd0d1c858adb05f4a97433f8fecd5b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 131993200
+    RestlessExitVolume: 131990000
+    FrenzyEnterVolume: 132045600
+    FrenzyExitVolume: 132036000

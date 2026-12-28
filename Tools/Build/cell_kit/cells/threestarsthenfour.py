@@ -150,7 +150,7 @@ SHOTS = {
     "nights": eye([0, 120, -1040], [-700, 420, 500], 104),
     "above": eye([200, 1080, -420], [0, -120, 0], 108),
 }
-PARTS = {"nucleus": "Agate", "membrane": "Observatory", "cytoplasm": ("Stargazing", "even"), "sky": "Giantrise"}
+PARTS = {"nucleus": "Bigtelescope", "membrane": "Observatory", "cytoplasm": ("Stargazing", "even"), "sky": "Giantrise"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

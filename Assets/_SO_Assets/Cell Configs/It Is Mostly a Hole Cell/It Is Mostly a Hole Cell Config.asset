@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Mostly a Hole Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Mostly a Hole
+  Description: It has been hit by lightning. It has been hit by a cart. There was an army came by, and they had a fire, and it was in the tree. And after that it had not got a middle. And you would think that was that. But it said, what do I want a middle for. It just keeps the outside bit going, round the edge, it has gone all into ropes. There is a door in it that nobody made. And your grandmother got proposed to in there, and there was a goat in there, and the goat would not come out. And in November they put the nets down, and they come up with a stick each, and a bit of cheese. He says it was a better year last year. She says that he says that every year. She says, he said that to his mother. And they hit it, whack, whack, and it all comes down like rain. And it does not mind that. You want somebody to come round. It is when nobody turns up and hits you, it thinks, that is when you want to start to worry. Fly in through the hole, out through the leaves, all the way round the light, and take a bottle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 898bc3b7a5b38387debba8368474b513, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: fdbf4af032ad85541a2e47bf7fbf9401, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6322d137ea4e541a8bb00b8b586cc45e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6f2a429ce15d4e27c113d8c6346bb654, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 18320200
+    RestlessExitVolume: 18317000
+    FrenzyEnterVolume: 18367600
+    FrenzyExitVolume: 18358000

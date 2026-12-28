@@ -17,7 +17,7 @@ SEED = 1462
 NAME = "What Have You Got for Them"
 DESCRIPTION = "Those are yours. You had them on. It came along the wall, and it had a look at a person's sandwich and a person's hat and then it leaned over and took your glasses off your face, quite carefully, by the arm. It doesn't want them. It's trying them on. It wants what you've got in your bag, and it'll wait. The small ones'll snatch anything, they'll take a flip-flop, and they get a biscuit. The old ones look for who's got the good phone, and they know it's more than a biscuit. They'll turn down a biscuit. They'll turn down a banana. There's a man who does it for a living, with a bag of eggs, he does the talking. It's bitten one end, just a bit, to help you decide."
 SUBJECT = "A temple macaque monkey stealing glasses to trade for food."
-PARTS = {"nucleus": "Fiveroofs", "membrane": "Fans", "cytoplasm": ("Reading", "even"), "sky": "Pagodas"}
+PARTS = {"nucleus": "Gorillatower", "membrane": "Fans", "cytoplasm": ("Reading", "even"), "sky": "Pagodas"}
 ORIGIN = {
     "maker": "living macaques, and a temple with visitors",
     "today": "a shopkeeper with one thing in the shop",

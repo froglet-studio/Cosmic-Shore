@@ -17,7 +17,7 @@ SEED = 1370
 NAME = "You Have to Leave Room for Hers"
 DESCRIPTION = "It's a lemur as big as a six year old, with a teddy bear's ears and hardly any tail, and at about nine in the morning it opens its mouth and out comes a trumpet. He starts. She comes in underneath. They've worked out who does which bit, it took years, and she sings more notes than he does and he waits for them. Two miles off another two put their heads up, and listen right to the end, and then they start. It goes away over the forest like that, hill after hill. They've got a rhythm. Somebody measured it, and it's the same as ours, it's one and a two. They sit there afterwards, not looking at each other, and eat some leaves."
 SUBJECT = "A pair of indri lemurs singing a duet in the rainforest of Madagascar."
-PARTS = {"nucleus": "Moire", "membrane": "Bamboo", "cytoplasm": ("Birdsong", "even"), "sky": "Overgrown"}
+PARTS = {"nucleus": "Ark", "membrane": "Fourstrings", "cytoplasm": ("Birdsong", "even"), "sky": "Notfinished"}
 ORIGIN = {
     "maker": "living indris, two by two, and some tall trees",
     "today": "two creatures that make one song between them",

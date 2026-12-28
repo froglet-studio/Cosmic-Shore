@@ -17,7 +17,7 @@ SEED = 1333
 NAME = "It Has Not Been Able to Shut the Door Since It Was Three"
 DESCRIPTION = "It is a clam. It has a perfectly good shell, with two halves and a hinge, and it hasn't been able to get into it since it was very small. It gave up. It lives at the bottom of a hole a yard deep, and the rest of it goes up to the top to see what there is. It can't come out and it can't go in. It has sat there since before there was electricity, breathing in at one side and out at the other, and that is honestly all it's done, and it has done it for a hundred and forty years. You are supposed to say it like gooey duck."
 SUBJECT = "A geoduck clam, Panopea generosa, whose siphon is far too long for its shell, buried in the sand."
-PARTS = {"nucleus": "Snailrace", "membrane": "Mudflat", "cytoplasm": ("Seabed", "streams"), "sky": "Dockside"}
+PARTS = {"nucleus": "Armour", "membrane": "Divingboat", "cytoplasm": ("Seabed", "streams"), "sky": "Dockside"}
 ORIGIN = {
     "maker": "living geoducks, a yard down",
     "today": "a creature that is far too big for its house and stays in it",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Ever Come to Steal Anything Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Ever Come to Steal Anything
+  Description: The core is his best one. It is a gold piece, it is off a king, and he keeps it in the middle where people would see it. If there were any. He is called Bartholomew, and he has been in there for four hundred years with a heap of gold, and nobody has ever come to steal anything. He does not know what he is doing wrong. He has put a mat out. He has done a sign with an arrow, down by the road. He has got a visitors' book on a stand, with a pen on a string, and there is one name in it, and it is his. He was trying out the pen. And on the Thursday there was a clank. It was a man in a tin suit, with a feather. Bartholomew got up so quick that he hit his head. He had got biscuits in. He had had them in for years. He said, are you here for the gold? And the man said, no. He said, is this the way to Kettering? Well. It was raining, and it was a long way to Kettering. So he came in, and he had a biscuit, and they talked about knees. And when he had gone Bartholomew went over and had a look at the book. It said, clean, warm, very friendly. It said, good for parking a horse. They were half way down the hill on the Saturday. He has had to put a rope up. And there is one old lady who comes every week, and she takes a spoon. He looks the other way. He goes and gets some more spoons.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bfb9cc7daf66a99da8268fc60ae2df1c, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dbb2d1db30ca07b3720853e44e7723f3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: db15e437e39cc7790e7686a6d7ae5e5b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 187422200
+    RestlessExitVolume: 187419000
+    FrenzyEnterVolume: 187480600
+    FrenzyExitVolume: 187471000

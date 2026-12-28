@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Just the First Step Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Just the First Step
+  Description: The man says that it is just the first step. It is the same as any step, he says, it is only that there is not another one after it. And they are all standing in a row with the door open. And not one of them has ever taken a step. That is what they are thinking. He has got a red light, and he has got a moustache, and there are thirty trees in there on a rope with their roots tucked up. And it goes green. And there is a silver birch at the front, she looks at it, and she looks at him, and she says, is that go. And that was it, she had gone. And they all went, because they were all on the same rope. And then there is a bang. And it is so quiet. You never heard anything like it. And there they are, and there is nothing at the bottom of them at all, they are only holding on at the top. And they come round very slowly, one after another, past the light. And a leaf comes off her. And it goes down with her, next to her, all the way, it is going from side to side. And it says, first time. It says, you get used to it. Fly down through the strings, right round the light, and bend your knees.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: af347e264043ba1ba91a5a363291d369, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 14d8d04b02420262c56fd939b1abf1ab, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b52bb25d1db7fffdff916684c8c72960, type: 3}
+  Sky: {fileID: 2100000, guid: fc4ec681bfc9f7acf477bd835d150442, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b663c261c9b02abea0d55eab3a9b5581, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e9aa3840330c4a9ee4a014835ce6d3e4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 4750200
+    RestlessExitVolume: 4747000
+    FrenzyEnterVolume: 4797600
+    FrenzyExitVolume: 4788000

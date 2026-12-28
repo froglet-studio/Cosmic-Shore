@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Our Turn to Have the Morning Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Our Turn to Have the Morning
+  Description: It is on a big wheel with teeth, and there are sixty of them pushing on the bars underneath. The bread shop gets it first because of the bread. Everybody's shadow stays where it is. When they stop for tea it is noon for an hour and a half. The church got left behind once and had to run. There is an argument about oil. An old man on the edge has his feet hanging over and drags them. Fly in underneath, between the bars where they are pushing, and up through the middle by the stairs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f0e37c7715258211bd6fa8f64fbf0d9a, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6ca8531d2de13cfaa7168f841d179740, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7b227b43adbf66bab65622d32f951f3c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 20800
+    FrenzyExit: 20200
+    RestlessEnterVolume: 93727200
+    RestlessExitVolume: 93724000
+    FrenzyEnterVolume: 93773600
+    FrenzyExitVolume: 93764000

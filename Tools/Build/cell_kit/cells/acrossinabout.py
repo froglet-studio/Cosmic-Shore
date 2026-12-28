@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -486,6 +487,7 @@ def build(w):
     road(w)
     shores(w)
     core(w)
+    air.fill(w, "boat", "river", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="gulls")
     land.first(w, "eye", "hat", "arm", "man", "rope", "oar", "wheel", "groove", "tail", "ram", "hull", "beam", "mast", "sail", "deck", "boat", "paving", "tree", "window", "house", "roof", "sea", "land", "core", "core")
     room.open_starts(w)
 
@@ -518,7 +520,7 @@ SHOTS = {
     "oar": look(P(-240, 190, -80), P(40, 80, 0), 104, along(0.0)[1]),
     "far": look(-S * 1060 - F * 300 + UP * 360, UP * 200, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Hedgerow", "streams"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Peel", "membrane": "Oceanliner", "cytoplasm": ("Hedgerow", "streams"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

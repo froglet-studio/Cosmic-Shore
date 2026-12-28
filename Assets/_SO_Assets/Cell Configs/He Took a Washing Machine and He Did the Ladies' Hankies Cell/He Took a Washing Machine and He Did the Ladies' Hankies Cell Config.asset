@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Took a Washing Machine and He Did the Ladies' Hankies Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Took a Washing Machine and He Did the Ladies' Hankies
+  Description: It is a rope and there is a man on it with a washing machine. Farini, at Niagara. It was in 1860. And there was another one, a Frenchman, he was the best in the world, and he had taken a stove out and he had made an omelette. And Farini was not French and he was not called Farini. He was called Bill Hunt, and he was from down the road, and his father had hit him for doing it. And he said that he could do anything that the other one could. So he had a rope as well. And he went across in a sack. And he went across with a man on his back. And then he got a washing machine, it was a hundred pounds, and he had it on his back, and he walked out to the middle, and he tied it down. And there were some ladies, and they had given him their hankies. And he let down a bucket. It was two hundred feet. And he pulled it up, and he rolled up his sleeves, and he washed them. He put up a little line, and he hung them out, and they flapped. And everybody waited until they were dry. And he put it all on his back and he came home. And the ladies had them back and they never blew their noses on them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 59b613c255f263ce54bd9e5636d73d86, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 988d8e3e3b713bcad4e78491176b30ab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 29579200
+    RestlessExitVolume: 29576000
+    FrenzyEnterVolume: 29625600
+    FrenzyExitVolume: 29616000

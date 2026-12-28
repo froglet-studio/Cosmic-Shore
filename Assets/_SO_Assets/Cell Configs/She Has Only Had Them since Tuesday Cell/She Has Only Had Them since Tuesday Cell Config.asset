@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Only Had Them since Tuesday Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Only Had Them since Tuesday
+  Description: The core is her feet. She will keep on looking at them. Nerys has only had them since Tuesday. There was a form. There was a small box on it about giving up your voice, and she did not tick that one, nobody had told her that you did not have to. And she has got ten toes, and she has named them. But they do not tell you everything. Nobody had said knees. She had thought that you did them both at the same time, like a tail, and she had gone all the way to the post office like that, hop, hop, hop, with everybody watching. So Mrs Tunnicliffe has got the bars out. She says, now that one, and now the other one, and do not look down. And Nerys had such a good go at it that she could not stop. You can see where she has been. It goes all the way round the walls, five times, and it goes over the bats. She has crossed them, that was a mistake. She has sat on them. And everybody has asked her if there is a prince. And there is not. She was under the quay one morning in the winter, looking up, and there was a man there. He was quite an old man. He sat down on a box by a little stove, and he took his boots off, and he put his feet up in front of it. And he said, ah. She has been thinking about it ever since.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d784f956f6684f8d0611f41751355f28, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69ea21160d2a5965a324dfdd9a85592e, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1220fe9f01effcb3b0e37857c3293c7d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e5c103c0d289097a35b45b923fb18366, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 148097200
+    RestlessExitVolume: 148094000
+    FrenzyEnterVolume: 148157600
+    FrenzyExitVolume: 148148000

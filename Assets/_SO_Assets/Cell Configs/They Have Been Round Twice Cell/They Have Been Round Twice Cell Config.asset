@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Been Round Twice Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Been Round Twice
+  Description: There are nine hundred of them. They are all the same tree. And they came at ten, and it was going to be ten minutes. Well, Dad likes that one. It is a good price. And Mum says it has got a bald patch. He says that goes at the back. She says it has got two. So then it was that one, down there, by the gate, and they went all the way down to it, and it was not that one, it was the one next to it, and now nobody can find the first one. And he has put his hat on one so that they will know. There are three hats out there. They are other people's. And the trees are all standing up very straight and breathing in, and every time that somebody comes along the row they think, me, me, and then they think, no, hang on, he has got a saw. And she has found it. She found it at five past ten. It is up to here on her, and it leans, and it has got one side. She is not letting go. Fly up the rows, round the light, and down again, and do not say which one you like. You will only start it all off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f25aecaf697d6ee6a01b778576ae7ad4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed3e3cd625d59672af66b017807279db, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 18f7bd6fd3ddc744933ce230de2d3153, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b234c012840e2855577b0c21c0bd1a99, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 3763200
+    RestlessExitVolume: 3760000
+    FrenzyEnterVolume: 3810600
+    FrenzyExitVolume: 3801000

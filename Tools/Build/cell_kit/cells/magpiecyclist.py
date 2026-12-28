@@ -17,7 +17,7 @@ SEED = 1634
 NAME = "It Is Only You It Does Not Like"
 DESCRIPTION = "It's September, and it's got a nest. It's a very nice bird, eleven months. And it knows everybody, it knows faces, it knows the lady with the pram and it knows the postman, they're all right. But there's him. He goes past at ten to eight on a bicycle. He's never done anything. And it waits, and it comes down out of the sun, there's this noise behind your ear like somebody shutting a pair of scissors. So he's tried all of it. He's tried a flag. He's drawn eyes on the back. Somebody at work said cable ties, you put them through the holes and they all stick up. So he looks like that now. He goes along like a sort of a sea urchin in a tie. And it thinks it's marvellous. It's never been so sure about anybody in its life. There's a map, you can look up where they all are. He's got off and he's pushing it. It's sitting on the saddle. And he said, all right, and he gave it a bit of his sandwich, and that was October."
 SUBJECT = "A living Australian magpie swooping at a cyclist with cable ties on a helmet."
-PARTS = {"nucleus": "Pollen", "membrane": "Geese", "cytoplasm": ("Splinter", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Campervan", "membrane": "Courthouse", "cytoplasm": ("Onewheel", "even"), "sky": "Lunchbreak"}
 ORIGIN = {
     "maker": "a living magpie, and eleven months of good behaviour",
     "today": "a man in a tie, at ten to eight",

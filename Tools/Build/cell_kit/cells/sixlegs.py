@@ -190,7 +190,7 @@ SHOTS = {
     "horse": eye(X * 560 - Z * 420 + UP * 120, at(0.05, 4.1) * 1096, UP, 104),
     "back": eye(-Z * 760 - X * 60 + UP * 200, UP * 0, UP, 118),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Cavehunt", "cytoplasm": ("Ash", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Cavehunt", "cytoplasm": ("Studio", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "Cholla", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

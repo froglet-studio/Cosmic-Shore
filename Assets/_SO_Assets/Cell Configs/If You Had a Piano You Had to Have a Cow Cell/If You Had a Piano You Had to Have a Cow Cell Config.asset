@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If You Had a Piano You Had to Have a Cow Cell Config
+  m_EditorClassIdentifier:
+  CellName: If You Had a Piano You Had to Have a Cow
+  Description: It is a train and it has only got one rail, and it goes in the middle, and the train sits on it like bags on a donkey. And a man had seen some camels. And so there was half of the train on one side and half of the train on the other, and it had two boilers, and two funnels. And you had to have the same on both sides or it fell off. And a lady wanted to send her piano, and it was too heavy, and so they put a cow on the other side. And they got there. And then the cow had to come home again, and so they put two calves on the other side. And then the calves had to come home, and they put one on each side. And if you wanted to go across the road there was a drawbridge. And if there was a fat man the guard moved him. And it went on for thirty six years. And they have made another one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 29785670f4ec954477bc385d7ec7522d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d2517422c347434f2f0321a39353dd95, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 49078200
+    RestlessExitVolume: 49075000
+    FrenzyEnterVolume: 49125600
+    FrenzyExitVolume: 49116000

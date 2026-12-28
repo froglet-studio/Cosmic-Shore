@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Counted the Last One Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Counted the Last One
+  Description: The core is the sign. It says three hundred and twelve. That is how many steps there are, and it has been on the sign since 1934, and it is on the tea towels. There are three hundred and thirteen. The last one is at the bottom, in the dark, behind the boy, and it has known for years. It is a perfectly good step. It has got a nosing. It thinks that they must have been talking when they got to it. It did think of saying something, but there was never a good moment, and now there are the tea towels. So it keeps very still, and it tries to look like floor. People come down holding the rail and they count out loud, and they all get to three hundred and twelve and stop, and look pleased, and then they fall over. They always say that it was their own fault. And today there is a boy of six at the back who has not been talking. He has just said three hundred and thirteen. He has said it quite loudly. The guide has stopped walking. The step is so happy that it has gone a bit pink.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9ca607c34ab69abe2f50f86c18468205, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: be9f7abde1b6a4c29d26745c0231bc8f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7871598e440abc0113d16846077d0d49, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 78446200
+    RestlessExitVolume: 78443000
+    FrenzyEnterVolume: 78498600
+    FrenzyExitVolume: 78489000

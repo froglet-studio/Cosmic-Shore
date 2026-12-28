@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Come to See the Sheet Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Come to See the Sheet
+  Description: It is Colin's sheet. It is off the spare bed. You put it up at dusk with four pegs, and you put the lamp on, and then you have your soup. You do not have to do anything else. And about ten o'clock there is a small brown one, and he writes it down. And then there is one like a bit of bark, and one like a bird dropping, and one like the end of a broken twig. They have all come as something. And then at midnight it is the big ones. They have got eyes on their wings, and they have got fur collars, and no mouth. They have not got a mouth. They only have the one week and they are not going to spend it eating. And you would think that they would have a lot to do. And they have all come and sat on Colin's sheet. He thinks it is the moon that they want. His wife thinks they just like company. She has got one on her hat. Fly round the lamp with everybody else, in and out of the wings, and past the sheet, and he will write you down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d1ef34e8b6e9db28e21d0301d214ff22, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f5c2e032c47a2f00f52dd074fef446a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2ca3f0be6740d117ffdfdc9eb26b167a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7c952349bbda6a55a97766d301b6620b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 26221200
+    RestlessExitVolume: 26218000
+    FrenzyEnterVolume: 26268600
+    FrenzyExitVolume: 26259000

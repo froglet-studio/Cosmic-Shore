@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Can Not Possibly Bury All This Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Can Not Possibly Bury All This
+  Description: Every other year it is quite a small lot. And he runs about, and he finds four, and he puts them in the ground, and he remembers one. That is a career. He has been very careful, he has got a system. And the oaks were watching. They thought, right. They did not do any for a year, and they did not do any for another year, and they let everybody get a bit thin. And then they had a word, underneath. And on Tuesday it was every oak from here to the sea. Bonk. Bonk bonk bonk. You could not hear the telephone. It is up past the gate. There is one in his cup of tea. And he looked at it, and he picked one up, and he put it in the ground, and he patted it down, and he turned round. He is sat there now. He has got one in each hand. They only do it so that there will be one left over, that is all it is for, there will be one that nobody eats. It will be that one. Fly in under the boughs with a hat on, round the light, and out over the top of the heap, and if you see a small hole you can help him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 12ed63109a26aac34caa4e601fe11938, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 49bbf4ba7fad548ffe23c1fd8006a1dc, type: 3}
+  Sky: {fileID: 2100000, guid: a72bfd91e4ca56077123907fc723a681, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3b50172be86885ba1e79ac8563d667e7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 54467989c5679b64321318698b19e897, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 12500
+    FrenzyExit: 11900
+    RestlessEnterVolume: 16160200
+    RestlessExitVolume: 16157000
+    FrenzyEnterVolume: 16206600
+    FrenzyExitVolume: 16197000

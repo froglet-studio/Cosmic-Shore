@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That People Would Come if It Had a Nice Name Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That People Would Come if It Had a Nice Name
+  Description: There was a man with a red beard, and he had been told to go away. And it was about some shovels. He had lent a man some shovels, or they were bits of a bed, and he had asked for them back, and it had ended up with some people being dead. And he had to go for three years. And he had heard that somebody had been blown past something, once, on the left. So he went that way. And it was there. And it was very big. And it was ice. It was ice right down to the edge, and it was two miles thick in the middle, and it had bits falling off. And he went round the bottom of it. And there was one place, up a long inlet, and it was a bit green, if you went in July. And there was a flower. And he sat on a rock and he had a think. And he went home, and he stood up on a bench. And they said, what is it like. And he said, it is called Greenland. And he did not say anything else for a bit. And they said, oh. And they looked at where they lived, and that was called Iceland, and it was raining. And they got twenty five boats, and they put the cows in, and their grandmothers, and the bed. And eleven of them got lost or went back. And fourteen got there. And they came round the corner. And nobody said anything. And there was an old lady, and she had a spade. And she looked at it, all the way up and all the way down. And she said, where do you want these cabbages?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 658fa198fa00b681b3641372b239b5b3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fba6552d29b92880423d215962a00cb9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 35424200
+    RestlessExitVolume: 35421000
+    FrenzyEnterVolume: 35471600
+    FrenzyExitVolume: 35462000

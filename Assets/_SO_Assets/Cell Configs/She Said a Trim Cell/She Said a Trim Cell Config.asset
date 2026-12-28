@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said a Trim Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said a Trim
+  Description: The core is the scissors. They are the good ones. Monsieur Figgis has had them for thirty years, and he has not got them all of the way open since lunch. She came in at ten. She is a troll and she is called Brunhild, she sat down very nicely, and she said a trim. He asked her when she had last had it done, and she had a think, and she said, what year is it. He has broken a hundred and sixty combs in it. He has hung them all up, he does not know why, he thinks that people will ask. They have been finding things. There was a boot. There was a boat, but only a small one. At two o'clock they got down to a sheep, and it was quite well, and at half past four they found the shepherd. He had been looking for the sheep. He asked them if they would mind putting it back how it was, because he had just got the fire going. And there is a bird in the top who has got four eggs, and nobody is going to touch that. So it has been a very long day. And he has held up the mirror behind her, so that she can see the back. She has looked at it for a long time. There is a hole in it about as big as a plate. She said that it is lovely, but that she feels a bit cold.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 01b3f5533f9cc24fbfb7fc47f870c9f3, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 63dccd6b77a108e9c63cf546982d3b0d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2db2bc37039d72aeb9f85dbc25f65704, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 183342200
+    RestlessExitVolume: 183339000
+    FrenzyEnterVolume: 183395600
+    FrenzyExitVolume: 183386000

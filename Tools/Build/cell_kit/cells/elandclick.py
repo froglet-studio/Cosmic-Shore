@@ -17,7 +17,7 @@ SEED = 1547
 NAME = "You Can Hear Him Coming, That Is the Idea"
 DESCRIPTION = "He weighs as much as a small car and he's walking home. And there's a noise. It's like somebody cracking their knuckles in the next room, and it does it every step, and it's his knees. You can hear it a quarter of a mile off. You'd think that was a mistake. There's lions. But it isn't for the lions, it's for the other bulls, and the bigger he is the lower it goes, so a young one comes round the bush all full of himself with his hair up, and he hears that, and he thinks, oh, and he remembers he's left something on. So nobody's had to fight. He's grey now, and there's a mop on his forehead, and a lot of him swings. He goes past. Click. He's got a bird on. He's never found out where the noise is coming from, and he does wish that they'd stop."
 SUBJECT = "An eland antelope bull whose knees click as it walks."
-PARTS = {"nucleus": "Windings", "membrane": "Roots", "cytoplasm": ("Grain", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Bullfighter", "membrane": "Plains", "cytoplasm": ("Rightofway", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "living eland, and a long way to walk",
     "today": "somebody with a bad knee",

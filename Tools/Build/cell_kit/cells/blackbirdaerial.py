@@ -17,7 +17,7 @@ SEED = 1508
 NAME = "It Says That This Is Its Roof"
 DESCRIPTION = "The street lamps have come on and it isn't dark. Everybody's gone in. And there's one blackbird on the aerial at number thirty-one, on the very top, with its beak up. It's not in any hurry. It does a bit, it's like somebody whistling with his hands in his pockets, and then it stops, and there's another one over by the station who does a bit back. It's thought of something. It does that. It's got a car alarm in it, and it's got the first half of an ice cream van, it never does the second half. A man's come out to put the bins out and he's stood there with his hand on the bin. All of it means get off my roof. He knows that, he's read it. You can't get the football while it's up there. It's down to the last light now and there's one more bit, very quiet, that isn't for anyone."
 SUBJECT = "A blackbird singing on a television aerial at dusk."
-PARTS = {"nucleus": "Moire", "membrane": "Veins", "cytoplasm": ("Spark", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Weathervane", "membrane": "Attic", "cytoplasm": ("Spark", "even"), "sky": "Waders"}
 ORIGIN = {
     "maker": "living blackbirds, and somewhere high to stand",
     "today": "somebody with a roof of his own",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are in the Glass Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are in the Glass
+  Description: The core is the glass. It is by the bed. Everybody knows about the teeth. They are as long as your arm. There is a song about them. People will go four days round by the marsh sooner than come past the front of this cave, and when it rains, and they are all in with the fire lit, somebody only has to say teeth. And he has had his supper. He has had soup. He has got his slippers on, and he has put the lamp down low, and he has gone, plop, and there they are, both of them, in the water, with a tablet that fizzes. He has not had a real one since he was six, he had an argument with a mammoth. His name is Clive. And there is a very brave young man who has come in with a spear, and who has been told that it has to be tonight. He has got past all of the bones, and they are chicken. He has come round the last corner. And it has turned over in bed and looked at him, and it has said, oh, hello, thon, you did make me jump. It has got a hand up in front of its mouth. It would like him to look the other way for a minute.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0f9585e7dea88786a27df7577ccbdaa5, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6d5c9c799fab4884463339c64ac41893, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6910c153e46b2f9ffc4829c5364c0901, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 127046200
+    RestlessExitVolume: 127043000
+    FrenzyEnterVolume: 127100600
+    FrenzyExitVolume: 127091000

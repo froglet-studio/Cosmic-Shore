@@ -16,7 +16,7 @@ KEY = "eider"
 SEED = 1289
 NAME = "She Took It Out of Her Own Coat"
 DESCRIPTION = "There's nothing up there to make a nest of except stones, and the wind comes straight off the ice. So she takes it out of her own front, a bit at a time, until there's a bald patch, and she puts it all round in a ring. It weighs nothing, and you can't feel the cold through it at all. When she goes for a drink she pulls the edge of it over the top, like you would. After they have hatched and gone, somebody comes round and gathers it up, and says thank you."
-PARTS = {"nucleus": "Henhouse", "membrane": "Geese", "cytoplasm": ("Nesting", "even"), "sky": "Aurora"}
+PARTS = {"nucleus": "Henhouse", "membrane": "Seacliff", "cytoplasm": ("Nesting", "even"), "sky": "Aurora"}
 ORIGIN = {
     "maker": "a living eider on a cold island",
     "today": "a creature that makes a bed out of itself",

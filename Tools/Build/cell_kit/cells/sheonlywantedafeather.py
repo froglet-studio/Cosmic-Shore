@@ -184,7 +184,7 @@ SHOTS = {
     "goose": eye([-1000, 560, -560], [-300, 300, 0], 96),
     "her": eye([440, 160, -560], [690, -20, 330], 88),
 }
-PARTS = {"nucleus": "Clutch", "membrane": "Horseshoes", "cytoplasm": ("Shoe", "even"), "sky": "Wildflowers"}
+PARTS = {"nucleus": "Clutch", "membrane": "Geniescloud", "cytoplasm": ("Shoe", "even"), "sky": "Wildflowers"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

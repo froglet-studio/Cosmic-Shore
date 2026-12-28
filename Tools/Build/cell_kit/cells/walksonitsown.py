@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -159,6 +160,7 @@ def build(w):
     for k, (q, n, start) in enumerate(((0.0, 6, 0.0), (1.62, 5, 1.1), (3.2, 6, 2.3), (4.75, 5, 3.6))):
         beast(w, q, k, n, start)
     core(w)
+    air.fill(w, "feather", "trail", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="shell")
     land.first(w, "people", "pipes", "foot", "leg", "back", "mast", "sail", "core")
     room.open_starts(w)
 
@@ -191,7 +193,7 @@ SHOTS = {
     "chase": look(at(1.1, 760, -0.20), at(0.3, 640, 0.0), 100, at(0.8, 1, 0)),
     "top": look(Y * 1130 + frame(0.8)[0] * 200, Y * 0, 106, frame(0.0)[0]),
 }
-PARTS = {"nucleus": "Boots", "membrane": "Kelp", "cytoplasm": ("Promenade", "streams"), "sky": "Parasols"}
+PARTS = {"nucleus": "Boots", "membrane": "Weatherworks", "cytoplasm": ("Promenade", "streams"), "sky": "Parasols"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

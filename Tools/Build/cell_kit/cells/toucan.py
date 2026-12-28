@@ -16,7 +16,7 @@ KEY = "toucan"
 SEED = 197
 NAME = "The Berry"
 DESCRIPTION = "A toucan holds the core in its bill like a berry. Fly the gap between the two halves of the bill, past the saw teeth and the long feathered tongue, and out among the figs."
-PARTS = {"nucleus": "Plumes", "membrane": "Rainforest", "cytoplasm": ("Feather", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Pegasus", "membrane": "Rainforest", "cytoplasm": ("Canopybar", "even"), "sky": "Waders"}
 ORIGIN = {
     "maker": "a living fig that wants its fruit swallowed whole, and the living bird that obliges",
     "today": "crystals are taken in passing and leave no seed",

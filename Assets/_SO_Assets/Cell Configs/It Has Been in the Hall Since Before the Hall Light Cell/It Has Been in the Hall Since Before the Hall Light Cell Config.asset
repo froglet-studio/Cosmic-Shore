@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been in the Hall Since Before the Hall Light Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been in the Hall Since Before the Hall Light
+  Description: It came with a wedding. There was a pot, a big brown one, and there was a stand to go with it. And they put it in the hall because it was nice and dark, and they shut the door. And it said, right you are. And there was gas. It did not half make your eyes water. Everything else that they had died of it, there was a fern, there was a canary. And it went on. It had tea tipped in it. It had half a glass of stout in it, every Christmas, from an uncle who could not find the kitchen. There was a boy, and he used to sit behind it when there was shouting. He was there quite a lot. He told it things. And there was a war, and it did that, and there was another one, and the front door came off, and it was the first time that it had seen the street. And it thought, it has not changed much. And they put the door back. And there is an old man now, and he comes along the hall on two sticks, ever so slowly. And he always stops there. He gets his breath. And he puts a hand out, as if it was only to hold on by, and he gets hold of the one that hangs down on the left. It has kept that one low. It has kept it just there since he was six. Fly in under the big dark leaves, round behind them, where nobody will look, past the gas and round the light, and stay until it is quiet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d096895ea5b88d96d6ad1951f587e31c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9e10ca2d0ab49e659f00d0ef3b4f08b2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 7400
+    FrenzyExit: 6800
+    RestlessEnterVolume: 25377200
+    RestlessExitVolume: 25374000
+    FrenzyEnterVolume: 25424600
+    FrenzyExitVolume: 25415000

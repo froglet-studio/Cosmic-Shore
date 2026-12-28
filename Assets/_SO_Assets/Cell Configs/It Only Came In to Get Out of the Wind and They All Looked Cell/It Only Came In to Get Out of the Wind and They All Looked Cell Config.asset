@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Came In to Get Out of the Wind and They All Looked Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Came In to Get Out of the Wind and They All Looked
+  Description: It was only going by. It is not much of a light. It has been told that. It goes along at the back of things, it looks in at a window, it moves on. And it was cold, there was a wind in the lane, and there was a gap in the hedge, and it thought, five minutes. And it came in under the trees. And there was nobody there, it was all brown, it was only sticks. And there was a sort of a rustle. And something white turned round. And there was another one. And it went back and back, right under the trees, as far as you could see, they were all turning round, they were turning their faces up, and they were opening. They were opening as wide as they would go. There was not one of them looking at anything else. And it looked behind it. There was nothing there. It said, I think that you want somebody else. And they kept on. They had been underground for eleven months, in the dark, and they had talked about it, and they had three weeks. And they did not know that there was a bigger one. And it did not know where to look. And it stayed where it was, very still. And it got a bit brighter. It could not help it. It felt it go, it went right out to the edges. It has never been so bright. Fly in low, over the white faces, right down in the middle of them, and turn round, and look up, and do not say a word to it about the other one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 71a95a110cceef14a2d5f61b5549faac, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 317c57f84f280d6f26f7f4b3b4d49191, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 13285200
+    RestlessExitVolume: 13282000
+    FrenzyEnterVolume: 13332600
+    FrenzyExitVolume: 13323000

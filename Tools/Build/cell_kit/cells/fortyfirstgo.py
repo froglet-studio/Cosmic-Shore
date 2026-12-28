@@ -155,7 +155,7 @@ SHOTS = {
     "street": eye(N * 860 - UP * 380 - X * 500, X * 100 - UP * 120, 110),
     "over": eye(-N * 960 + UP * 520, [0, 0, 0], 110),
 }
-PARTS = {"nucleus": "Velodrome", "membrane": "Shoal", "cytoplasm": ("Ash", "streams"), "sky": "Barometer"}
+PARTS = {"nucleus": "Rollerskate", "membrane": "Thisisyourcard", "cytoplasm": ("Partytrick", "streams"), "sky": "Everybodysball"}
 FLORA = [
     {"species": "PricklyPear", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Banksia", "element": "Space", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

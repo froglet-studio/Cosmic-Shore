@@ -176,7 +176,7 @@ SHOTS = {
     "choir": eye([420, -330, -760], [0, -560, 400], 104),
     "above": eye([300, 1010, -360], [0, -100, 0], 108),
 }
-PARTS = {"nucleus": "Bells", "membrane": "Tracery", "cytoplasm": ("Note", "streams"), "sky": "Nave"}
+PARTS = {"nucleus": "Yourmove", "membrane": "Tracery", "cytoplasm": ("Note", "streams"), "sky": "Nave"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

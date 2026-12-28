@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Never Came Down Until the Afternoon Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Never Came Down Until the Afternoon
+  Description: She lived in a castle in the middle of a wood, and there was only her and her dad, and she wanted a friend. And there was a carriage, and it was going much too fast, and it fell over. And there was a girl in it. And her mum said that she could not stop, and could they have her for three months. And then she went. And the girl was very pretty, and she was a bit tired. And she never came down until the afternoon. And she only had a cup of chocolate. And she locked her door. And she did not like it when they sang the hymns. And there was an old picture, and a man had come to clean it, and it was from a hundred and fifty years ago. And it was her. It had even got the little spot on the neck. And in the night there was something in the bedroom. And it was a cat, and it was black, and it was as long as the rug. And it went up and down, and up and down, and it went faster. And the room got darker. And it jumped up on the bed, ever so softly. And there were two pins. And it was a lady, and she was standing at the end of the bed, and then she was standing nearer to the door, and then it opened. And in the morning she was ever so tired as well. And her friend gave her a hug, and she said, I have had such funny dreams. And her hand was cold.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a598a4212a504a2194ff54c7ceb733d4, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 79511555c5968ff5c0d79fd3d5bfdf77, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a1a03f5c3b17396cc6f596d05d897ed8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 77170200
+    RestlessExitVolume: 77167000
+    FrenzyEnterVolume: 77216600
+    FrenzyExitVolume: 77207000

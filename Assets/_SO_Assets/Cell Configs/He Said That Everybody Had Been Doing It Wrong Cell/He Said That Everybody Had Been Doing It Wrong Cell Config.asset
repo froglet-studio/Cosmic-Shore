@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That Everybody Had Been Doing It Wrong Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That Everybody Had Been Doing It Wrong
+  Description: It was a nice cake, and it was round, and there were only two of them. And if you take a slice out of it, the way people do, then there are two dry bits by the next day. And he did not like that. And he counted things. He counted how many times people fidgeted, and he had a thing in his pocket with pins in it, and he went round the whole country and he did a map of where people were pretty. And he had a hat with a lid on it, and he could lift it up with a bit of rubber if his head got too hot. And he had some glasses for reading under the water, and he nearly forgot to come up. And so he thought about the cake. And he got a knife, and he went straight across the middle, and then he did it again, next to it, all the way across. And he took out the middle bit. And it was a long bit, and it was the whole width of the cake. And then he pushed the two halves together. And they shut. And there was not a dry bit on it anywhere. And he put a rubber band round it. And the next day he turned it, and he did it the other way. And it got smaller, and it was still round, or it was sort of round. And he wrote to the newspaper, and there was a drawing. And everybody read it. And they had a look at their cake. And they did a triangle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 448af861723d799f66b7531d6e9ca701, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57422aefa0a5359f044ce96b450dd36e, type: 3}
+  Sky: {fileID: 2100000, guid: c89e16ceb59d277d50e4e943205c615e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4fcc2d4488b09df8e763a7efa3501f44, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 550d1e6243c56c7556f93e87c15b1a59, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 62512200
+    RestlessExitVolume: 62509000
+    FrenzyEnterVolume: 62558600
+    FrenzyExitVolume: 62549000

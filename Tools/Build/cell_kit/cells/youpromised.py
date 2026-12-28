@@ -192,7 +192,7 @@ SHOTS = {
     "ball": eye([640, -140, -1010], [560, -380, -300], 92),
     "above": eye([160, 1090, -330], [0, -100, 0], 106),
 }
-PARTS = {"nucleus": "Cakes", "membrane": "Lilypads", "cytoplasm": ("Coin", "even"), "sky": "Curtainup"}
+PARTS = {"nucleus": "Cakes", "membrane": "Lilypads", "cytoplasm": ("Waterside", "even"), "sky": "Windowopen"}
 FLORA = [
     {"species": "WaterHyacinth", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.6},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},

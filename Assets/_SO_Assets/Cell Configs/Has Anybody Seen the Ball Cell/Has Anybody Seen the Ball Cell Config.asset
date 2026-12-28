@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Has Anybody Seen the Ball Cell Config
+  m_EditorClassIdentifier:
+  CellName: Has Anybody Seen the Ball
+  Description: The good thing is that you can not sink. They tried it. One of them had a good go at it, he held his nose, and he came straight up again like a cork, he is a cork. And so they said, well, we ought to be very good at this. And they got the hats. And the whistle went. And everybody put an arm up, and everybody shouted, here, here, to me. And it went up, it was a lovely throw, it went right up in the air. And it did not come down. And they are all looking. And there is a sycamore who has gone a bit pink. It is in his hair. It is right in the middle, next to a pigeon. He knows it is. And he does not know what the rule is. And the goalkeeper has drifted off, he was only leaning back for a minute, he is at the other end now. He is having a chat with the other goalkeeper. And there is an otter who is the referee, and he has blown it four times, and he has just remembered that he can swim, and so he is off. Fly along the top of the water, under the arms, right round the light, and here, here, to me, and look up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7af5b90aae0e86bf432b6cbc4ca6d7c6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 441da76791bfc7c64b13ba7d5840acb2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 8032200
+    RestlessExitVolume: 8029000
+    FrenzyEnterVolume: 8080600
+    FrenzyExitVolume: 8071000

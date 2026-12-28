@@ -17,7 +17,7 @@ SEED = 1511
 NAME = "It Could Do This All Day"
 DESCRIPTION = "There's a cheetah and it's got its chin on the grass, it's been twenty minutes getting here. And they've seen it. They all go, and there's one that doesn't go. It goes up. It goes straight up in the air with its legs like four sticks and its back humped and its white behind all fluffed out, and it comes down, and it goes up again in the same place, more or less. It's six feet off the ground. It's not running away at all, it's got its head down, it's having a look at the cheetah in between. What it's saying is, look, I've got all this left over. You could try me. Or there's that one, over there, who only did two. And the cheetah has a think. And it sits up, and looks at something else, as if it had only come out for the view."
 SUBJECT = "A Thomson's gazelle stotting in front of a cheetah."
-PARTS = {"nucleus": "Waterhole", "membrane": "Geese", "cytoplasm": ("Grain", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Kangaroo", "membrane": "Plains", "cytoplasm": ("Overthethird", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "living gazelles, and somebody to show off to",
     "today": "somebody with some left over",

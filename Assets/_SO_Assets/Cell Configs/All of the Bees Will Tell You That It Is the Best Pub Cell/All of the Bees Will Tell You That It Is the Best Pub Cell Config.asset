@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All of the Bees Will Tell You That It Is the Best Pub Cell Config
+  m_EditorClassIdentifier:
+  CellName: All of the Bees Will Tell You That It Is the Best Pub
+  Description: There are smarter places. There is a rose, up at the house, it has got a man on the door. And there are lilies, you cannot hear yourself think in there. But they come here. It is on the verge, it is just past the bend. You can get a whole table. And there is nothing written up, he just gives you the usual. And they come straight in from work with their coats on, they are yellow to the knees. They get their heads down. And nobody talks for a bit. And then somebody says, that is better. And the big one is in there. She is a queen, she is as big as a plum, she could go anywhere. She sits by the wall. And there are two moths, they are red and black, they have been in here since Tuesday, and he has not got the heart. And about six o clock it goes cold, all at once, and they cannot move. And he does not turn them out. He just lets them sleep where they are. Fly down in through the hair, have a look at who is in, and go round the scales on your way home.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8798ed6df6f3b5113e0736f29f3b5f54, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5f737a628eabf69457dd72c4512f52fb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d151839ef46f28e998669241b73dde82, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 25730200
+    RestlessExitVolume: 25727000
+    FrenzyEnterVolume: 25777600
+    FrenzyExitVolume: 25768000

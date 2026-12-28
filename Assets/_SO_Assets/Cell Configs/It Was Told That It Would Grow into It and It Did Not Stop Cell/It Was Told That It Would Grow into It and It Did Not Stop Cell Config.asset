@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Told That It Would Grow into It and It Did Not Stop Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Told That It Would Grow into It and It Did Not Stop
+  Description: It was bought big on purpose. They all were. And it had hung off the shoulders, and there was a wind went round in there, and it had been laughed at. And its mother had said, you will be glad of the room. And it was. And there was a week in July when it fitted. It was a Tuesday to a Sunday. And it went everywhere that week, it had its photograph taken. And on the Monday it breathed in and there was a small noise. And it kept its arms down. And it did not sit. And there was a dance on, and it had been asked. And it stood by the wall. And there was somebody else by the wall as well, with a cardigan on, in July, done right up. And they did not say anything. And the music was very good. And it was the one with the clapping in it. And they both looked at each other. And they both clapped. And you could hear it all the way down the row, it was like a sheet being torn up for bandages. And there was a silence. And the tailor was there and he put his hand over his eyes. And they were very green, the both of them, and they shone. And nobody has ever danced like it. Fly in where it has split, round between the fruit and the paper, and out at the top.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6f07715cac5874ca9b598efd5b92b279, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cfe9cfa9da9f1b9c49694c451daeb606, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 7600
+    FrenzyExit: 7000
+    RestlessEnterVolume: 40296200
+    RestlessExitVolume: 40293000
+    FrenzyEnterVolume: 40343600
+    FrenzyExitVolume: 40334000

@@ -15,8 +15,7 @@ KEY = "murex"
 SEED = 72
 NAME = "Venus Comb"
 DESCRIPTION = "A shell that grew long combs of spines to keep hunters off. Run the aisle between two combs, turn in at the mouth, and circle the core inside the last whorl."
-PARTS = {"nucleus": "Nautilus", "membrane": "Scales", "cytoplasm": ("Barb", "streams"),
-         "sky": "Marbling"}
+PARTS = {"nucleus": "Nautilus", "membrane": "Skydragon", "cytoplasm": ("Barb", "streams"), "sky": "Everybodysball"}
 ORIGIN = {
     "maker": "a fallen sea snail: the shell stands, and its spines are still sharp",
     "today": "a hull is laid in rings (the first Nautilus cell) and never rests between them",

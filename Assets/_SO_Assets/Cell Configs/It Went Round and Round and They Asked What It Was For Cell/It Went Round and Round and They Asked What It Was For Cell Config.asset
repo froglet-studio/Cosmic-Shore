@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went Round and Round and They Asked What It Was For Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went Round and Round and They Asked What It Was For
+  Description: There was a man, and he was as tall as a door, and he could throw a hammer over a house. And he had made an engine that went along by itself. And nobody believed it. So he went to London, and he put a fence up, and it was a high one so that you could not look over. And there was a round railway inside, and it was as big as a circus. And he put a carriage on the back, and it was somebody's real carriage with the wheels changed. And his friend's sister thought of the name, and it was Catch Me Who Can. And it was a shilling. And people came in, and they looked at it, and it went past them and it breathed out. And they said, what is it for. And he said, you can go on it. And they said, where does it go. And he said, there. And a man said that he had a horse that could beat it, and it was going to go for twenty four hours, and they never did. And one lady went round eleven times, and she had her umbrella up. And the ground was soft. And it was all right for some weeks, and then one of the rails snapped, and it went off sideways very slowly and lay down. And he had not got any money left to stand it up again. And he went to Peru. And he came back with nothing on but a hat and one spur, nearly. And there were trains by then. They were everywhere. And they all went somewhere.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3e9164b0ff06ee31ae3e3722de915449, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b867b4b562e1b5b14f39cddff4867d5c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 27756200
+    RestlessExitVolume: 27753000
+    FrenzyEnterVolume: 27803600
+    FrenzyExitVolume: 27794000

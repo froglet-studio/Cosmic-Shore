@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Very Good in the Bath Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Very Good in the Bath
+  Description: The core is the sponge. It has been to all of the great houses. In the bath he is a tenor. He puts his head back, and he shuts his eyes, and it goes up to the ceiling and comes down again twice as big, and the tiles have got their hands together. They have come from all over. That row are from Milan. He does the one about the lady with the cold hand, and there is not a dry flannel in the place. There is a rubber duck who conducts. Then the water gets a bit cool, and he pulls out the plug, and he stands up, and he puts a towel on, and he goes for the last big note. It comes out like a gate. It is only Dennis. The tiles look at each other. They have got their coats on. Next Sunday, says the duck, he will be wonderful, and they know that he will, and they have all booked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6fa1d4dac8723e1588943bbf38257752, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8d27141dc65f1bac225bc1231181fa42, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 61653200
+    RestlessExitVolume: 61650000
+    FrenzyEnterVolume: 61709600
+    FrenzyExitVolume: 61700000

@@ -175,7 +175,7 @@ SHOTS = {
     "above": {"pos": P(-420, 900, 440).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-370, -420, 960).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Pomegranate", "membrane": "Ivy", "cytoplasm": ("Splinter", "streams"), "sky": "Dandelions"}
+PARTS = {"nucleus": "Pram", "membrane": "Mindbelow", "cytoplasm": ("Splinter", "streams"), "sky": "Asagreed"}
 FLORA = [
     {"species": "Heliconia", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},
     {"species": "AirPlant", "element": "Space", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},

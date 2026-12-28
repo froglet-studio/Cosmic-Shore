@@ -16,7 +16,7 @@ KEY = "midwifetoad"
 SEED = 1261
 NAME = "He Will Know When It Is Time"
 DESCRIPTION = "She laid them in a string and went out, and he wound it round his ankles, and that was the last anybody saw of her. He has had them for a month. He goes to bed with them under a stone and takes them out at night to keep them damp. He doesn't swim. But one evening they will all begin to wriggle, and he will walk down to the pond, and sit with his feet in it until they have gone."
-PARTS = {"nucleus": "Frogchorus", "membrane": "Cilia", "cytoplasm": ("Tadpole", "beads"), "sky": "Rushes"}
+PARTS = {"nucleus": "Shortarms", "membrane": "Riverbank", "cytoplasm": ("Tadpole", "beads"), "sky": "Rushes"}
 ORIGIN = {
     "maker": "a living midwife toad in a stone wall",
     "today": "a creature that lays a great many eggs",

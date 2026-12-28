@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Would Like to Know What You Are Going to Do About It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Would Like to Know What You Are Going to Do About It
+  Description: There's a cricket match on, it's Ireland, it's a cup game. And she's hit it, it's gone down to the boundary, and they're running. And a girl's gone to pick it up. And there's a dog on the pitch. It's a little one, it's got its lead on, it's got away from somebody. And it's got there first. And it's picked it up and it's looked round at them all. Well, there's thirteen of them now, there's two umpires. And it's gone straight down the middle, it's gone round the wicket, it's been all over. They've put their arms out. And it's gone up to the one who hit it, and it's let her have a look, and it's gone off again. And they've given it player of the month. He's called Dazzle. He's the best fielder they've ever had. He only won't throw.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 667111a1d24ba07ac133b60684ba2f56, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fa1534f9c600b5420d028e56f5123681, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b9ea098cb5e48522c6da9b407d73214f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 30939200
+    RestlessExitVolume: 30936000
+    FrenzyEnterVolume: 30987600
+    FrenzyExitVolume: 30978000

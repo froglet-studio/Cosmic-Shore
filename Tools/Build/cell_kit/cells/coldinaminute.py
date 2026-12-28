@@ -190,7 +190,7 @@ SHOTS = {
     "hand": eye([760, 640, -620], [420, 260, 250], 96),
     "behind": eye([300, 460, 1000], [0, -40, 0], 108),
 }
-PARTS = {"nucleus": "Bakes", "membrane": "Knitting", "cytoplasm": ("Grain", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Chinashop", "membrane": "Knitting", "cytoplasm": ("Grain", "even"), "sky": "Bothsides"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

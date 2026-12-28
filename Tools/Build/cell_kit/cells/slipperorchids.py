@@ -183,7 +183,7 @@ def _shots():
 
 
 _shots()
-PARTS = {"nucleus": "Showers", "membrane": "Butterflies", "cytoplasm": ("Petal", "clumps"), "sky": "Overgrown"}
+PARTS = {"nucleus": "Castanets", "membrane": "Cloudrepairs", "cytoplasm": ("Hoverby", "clumps"), "sky": "Bothways"}
 FLORA = [
     {"species": "Orchid", "element": "Time", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 0.7},
     {"species": "Orchid", "element": "Charge", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 0.7},

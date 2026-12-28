@@ -232,7 +232,7 @@ SHOTS = {
     "tree": eye([560, 160, -1040], [600, 120, -300], 88),
     "above": eye([-300, 1040, -380], [0, -220, -100], 104),
 }
-PARTS = {"nucleus": "Padlocks", "membrane": "Keys", "cytoplasm": ("Coin", "even"), "sky": "Well"}
+PARTS = {"nucleus": "Padlocks", "membrane": "Keys", "cytoplasm": ("Guidinglight", "even"), "sky": "Askmein"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

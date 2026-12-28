@@ -17,7 +17,7 @@ SEED = 1322
 NAME = "It Is Coming from That Dot"
 DESCRIPTION = "It goes straight up out of the grass singing, and it goes on singing all the way up until you can't see it, and then it stays there, and it doesn't stop. It has been going for eleven minutes. It breathes in and out about fourteen times a second, in between the notes, so there is never a gap. It is saying this is my field, and look how much breath I've got. If a hawk comes after it, it sings louder. The hawk is meant to notice that somebody who can do that and sing as well isn't worth it."
 SUBJECT = "A Eurasian skylark singing in a hovering song flight above a barley field, its mate on a ground nest."
-PARTS = {"nucleus": "Sunheads", "membrane": "Cilia", "cytoplasm": ("Feather", "even"), "sky": "Windmills"}
+PARTS = {"nucleus": "Heisallours", "membrane": "Riceterraces", "cytoplasm": ("Sonata", "even"), "sky": "Masthead"}
 ORIGIN = {
     "maker": "living larks and a field to sing over",
     "today": "a creature that sings over the place that is its own",

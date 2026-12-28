@@ -17,7 +17,7 @@ SEED = 1375
 NAME = "They Always Say Grace First"
 DESCRIPTION = "You're asleep in a tent in Tasmania and somebody is being murdered. It isn't one scream, it's a lot of different ones, and growling, and something that sounds like a very old door. In the morning there's nothing there, not a bone. It was supper. They're about as big as a corgi and they turn up one by one, from miles round, and every single one of them has to stand there and open its mouth as wide as it goes, and shout, and be shouted at, with its ears gone red. It's how they settle who sits where. Hardly anybody gets hurt. Then they all put their heads down and it goes quiet, except for the crunching. They eat the lot, hair and buttons and all. They're good about washing up."
 SUBJECT = "Two Tasmanian devils gaping and screaming at each other over a carcass."
-PARTS = {"nucleus": "Ribcage", "membrane": "Skulls", "cytoplasm": ("Feeding", "even"), "sky": "Undercroft"}
+PARTS = {"nucleus": "Burger", "membrane": "Guestsfordinner", "cytoplasm": ("Feeding", "even"), "sky": "Wideopen"}
 ORIGIN = {
     "maker": "living devils, and something lying about that nobody wanted",
     "today": "a creature that makes a great deal of noise about its manners",

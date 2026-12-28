@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Supposed to Taste Like That Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Supposed to Taste Like That
+  Description: You have a sip. And your whole face goes in through your mouth and has a look round and comes out again. And they say, it is good for you. And it is, that is the awful thing. There is a tree half way up a mountain, in the wet, and it has got a fever in it, only backwards. And a mosquito came by, and she had a go at the tree, and she has never spoken about it. And the explorer has got a net, and he has got a hat with a net on it, and he has got socks up to here. And he is tied up in all of that like a pudding. And they can hear him. And there are eleven, and they have come a long way, they have got their napkins on. And he does not do a thing. He gets out a glass. And it goes tsss. And he puts in a slice of something. And he holds it up, and he says, your very good health. And there is a silence. And they have a talk about it. And one of them says that she thinks that she left the gas on. And the bark curls up, off the tree, all by itself, it can not stand the taste either. Fly in between the long noses, round under the strips of bark, right round the light, and drink up, all of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 995f345ad7e2bc1692032c7ed42b7af7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 563a415fb7c2d9b59e4de43a48d9315e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 8111200
+    RestlessExitVolume: 8108000
+    FrenzyEnterVolume: 8158600
+    FrenzyExitVolume: 8149000

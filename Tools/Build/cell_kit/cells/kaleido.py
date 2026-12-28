@@ -134,7 +134,7 @@ SHOTS = {
     "up": eye(_a * 540, _a * 1100, 104),
     "rosette": eye(_c * 760, _b * 860, 100),
 }
-PARTS = {"nucleus": "Radiolarian", "cytoplasm": ("Snowflake", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Radiolarian", "cytoplasm": ("Redskirts", "even"), "sky": "Toedancers"}
 FLORA = [
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.6},
     {"species": "GhostBells", "element": "Space", "count": 9, "cap": 12, "sites": W.BASKET, "scale": 0.6},

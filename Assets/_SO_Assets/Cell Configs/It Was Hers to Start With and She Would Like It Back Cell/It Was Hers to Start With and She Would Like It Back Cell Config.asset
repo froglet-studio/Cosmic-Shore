@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Hers to Start With and She Would Like It Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Hers to Start With and She Would Like It Back
+  Description: A sheep with the end of a jumper in her mouth, and she's walking backwards. The jumper's on the washing line, and the core's in the front of it. It's a nice one, it's got a pattern on. It took her from November to Easter, did Mrs Pugh, with the wireless on. And there was just a bit hanging down. It was only a little bit. And she's had hold of it, and it's come. And it's still coming. She's been across the yard with it, and she's gone round the trough, and she's gone round the gatepost twice. And there's no bottom on it now, there's one sleeve going. And it's not stealing. She'd know it anywhere. That's Tuesday's.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6963259ff046188a23df023643c99529, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 248a48db374f58da8b439289e73744e4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 62369200
+    RestlessExitVolume: 62366000
+    FrenzyEnterVolume: 62417600
+    FrenzyExitVolume: 62408000

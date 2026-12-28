@@ -143,7 +143,7 @@ SHOTS = {
     "leaf": {"pos": V(0.62, 0, 60), "target": V(0.62, 0.035, -40), "fov": 80},
     "down": {"pos": (gust(0.5) * 0.72).tolist(), "target": (gust(0.56) * 0.60).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Acorns", "membrane": "Squirrels", "cytoplasm": ("Samara", "streams"), "sky": "Saplings"}
+PARTS = {"nucleus": "Digger", "membrane": "Northwind", "cytoplasm": ("Teahouse", "streams"), "sky": "Kiteflyers"}
 FLORA = [
     {"species": "Earthstar", "element": "Mass", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},
     {"species": "LanternCap", "element": "Charge", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.8},

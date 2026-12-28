@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Christmas and They Pulled It and It Came in Half Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Christmas and They Pulled It and It Came in Half
+  Description: It is a stone and it has got a ring on it at each end. And the kings of Scotland had always sat on it. And then an English king had it away, and he put it in a chair, and it was there for six hundred and fifty years. And so four of them came down from Glasgow in two little cars, on Christmas Eve, and they were students. And they got in with a crowbar. And they pulled it out of the chair and it dropped on somebody's toes, and it came in half. And the girl was in the car with one of the halves. And a policeman came, and so they had a cuddle, and he gave them a cigarette, and he said that you cannot stop here. And they buried it in a field. And they shut the border. And somebody mended it, and there is a bit of paper inside, and nobody will say what is on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: df55978cfc861191c939f4e63cce0730, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: afbbf84d54ba35b032664b7144b87eac, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 67100200
+    RestlessExitVolume: 67097000
+    FrenzyEnterVolume: 67147600
+    FrenzyExitVolume: 67138000

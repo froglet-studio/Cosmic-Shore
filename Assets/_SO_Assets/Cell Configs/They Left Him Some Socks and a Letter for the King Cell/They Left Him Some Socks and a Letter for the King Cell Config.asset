@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Left Him Some Socks and a Letter for the King Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Left Him Some Socks and a Letter for the King
+  Description: There were five of them, and there were some dogs, and they had been going for fifty seven days. And there was nothing there. It was white and it was flat, and it went on being flat. And they had a thing to look at the sun with, and they looked at it all day, and it went round and it did not go up and it did not go down. And so that was it. And they all held on to the flag, all five of them with their hands on it, because nobody wanted to be the one. And they had a cigar. And they had brought a little tent, and it was a spare one, and it was so small, and they had sewn a note in it, it said, welcome to ninety. And they put it up, and it had got one pole, and there was a flag on the top. And they put some things in it that they did not want to carry home, and there were some mitts, and there were some socks. And there was a letter in there for their king. And there was another letter, and it was to the other man, and it said, you will probably be the next one here, could you post this. And they tied the door shut. And they went home. And he was next. And he did have it on him. And the tent is still there, and it is a long way down in the snow now, and it has moved.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fa6c6921a1504aababc688ad89a5db0e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 33b0eeeaa8c636fdc14ca6f09c397471, type: 3}
+  Sky: {fileID: 2100000, guid: a9354e6d13b960714b930b13403d34b3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7e928009e78942aae9c1676adb1e974d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0c17f2dc02e2b3b47b6cd30840545026, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 38901200
+    RestlessExitVolume: 38898000
+    FrenzyEnterVolume: 38947600
+    FrenzyExitVolume: 38938000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Do It Again for Him in April Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Do It Again for Him in April
+  Description: The core is Oswin. He is a dormouse. He goes off in October, and he is out until it is warm, and he had never had one. He did not know. Somebody let it slip, about a pudding, and he said, what pudding. Well, they all looked at their feet. So they do it again. They keep his to one side, everybody does, they have been up on the shelves since the winter with his name on. And they get the tree back in. It has gone a bit thin. They have all got to put their woollies on, it is seventeen degrees out there, there are lambs, and Hollis goes up the ladder with a sieve and two pounds of flour and he does the snow. He is a badger, he takes it very seriously, he does flurries. And they wake him up with a bell. And he comes out with his eyes all stuck together and he says, has he been. And they say, he has been, he has been. They have carols. They have done the sprouts. A cuckoo got in one year and they had to say that it was a robin. He thinks that it is wonderful. He says that it is so good of everybody to stay up for it. He goes round and he kisses them all, and he says that he does not know how they get through the rest of the winter, afterwards, with nothing to look forward to.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ebdf954bff477d8ed612365dc3f423d1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0fcc8196ea792da25136b6e012e709da, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f0a1104be456f197767e37c503822e95, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 232962200
+    RestlessExitVolume: 232959000
+    FrenzyEnterVolume: 233014600
+    FrenzyExitVolume: 233005000

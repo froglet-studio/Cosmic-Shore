@@ -101,7 +101,7 @@ SHOTS = {
     "fifteen": eye([-60, 620, -960], [520, 480, 640], 84),
     "between": eye([-1040, 330, 380], [700, 220, 740], 92),
 }
-PARTS = {"nucleus": "Pollen", "membrane": "Cranes", "cytoplasm": ("Envelope", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Shoptill", "membrane": "Cranes", "cytoplasm": ("Envelope", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Acacia", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.5},

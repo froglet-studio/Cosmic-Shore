@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -306,6 +307,7 @@ def build(w):
     travellers(w)
     country(w)
     core(w)
+    air.fill(w, "windmill", "rope", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="letter")
     land.first(w, "telescope", "man", "rope", "arm", "beam", "mast", "horse", "sheep", "tower", "house", "roof", "tree", "road", "hill", "core")
     room.open_starts(w)
 
@@ -338,7 +340,7 @@ SHOTS = {
     "wrong": look(at(FIRST + math.tau * 7.0 / N - 0.40, -0.42, 860), at(FIRST + math.tau * 7.7 / N, 0.0, 740), 104, at(FIRST + math.tau * 7.5 / N)),
     "far": look(UP * 1080 + at(0.4) * 0.5, at(0.4) * 0.2, 104, at(2)),
 }
-PARTS = {"nucleus": "Mills", "membrane": "Clocktower", "cytoplasm": ("Pappus", "layers"), "sky": "Lighthouses"}
+PARTS = {"nucleus": "Mills", "membrane": "Clocktower", "cytoplasm": ("Overthehills", "layers"), "sky": "Lighthouses"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

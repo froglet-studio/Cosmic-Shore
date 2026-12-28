@@ -17,7 +17,7 @@ SEED = 1339
 NAME = "It Had to Be Very Careful With Them"
 DESCRIPTION = "You'd think that with teeth like that it would just bite things. It couldn't. They're as thin as a bread knife and nearly as long, and if it hit a bone, or if somebody wriggled, they snapped, and it only ever got the one pair. So it had to be done properly. It got hold of its dinner with its arms, which were like a bear's, and sat on it till it had quite finished moving, and then it opened its mouth nearly twice as wide as a lion can, and thought. It couldn't manage anything small. It couldn't pick anything up off a plate. It must have dribbled a good deal."
 SUBJECT = "The open jaws of a sabre-toothed cat, Smilodon, with long fragile canine teeth."
-PARTS = {"nucleus": "Cauldron", "membrane": "Fangs", "cytoplasm": ("Dig", "even"), "sky": "Icecave"}
+PARTS = {"nucleus": "Cannotreach", "membrane": "Ithasbeenfed", "cytoplasm": ("Dig", "even"), "sky": "Wideopen"}
 ORIGIN = {
     "maker": "living sabre-toothed cats, which there are not any of",
     "today": "a creature whose best thing is also its most breakable",

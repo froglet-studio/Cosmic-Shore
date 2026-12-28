@@ -19,7 +19,7 @@ MonoBehaviour:
   CellEndGameScore: 0
   MembranePrefab: {fileID: 4210000000000001, guid: 189da96bf909c8f9d9f667f12adf20b6, type: 3}
   NucleusPrefab: {fileID: 4210000000000001, guid: ebdf954bff477d8ed612365dc3f423d1, type: 3}
-  CytoplasmPrefab: {fileID: 4210000000000003, guid: 31cd62f4c61657d50c930cb858bd9e29, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c77cc23b66de7ec7746651d16036277d, type: 3}
   Sky: {fileID: 2100000, guid: 6ed987d91ee85494aa41556671fe7f4f, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
@@ -28,11 +28,11 @@ MonoBehaviour:
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
   PhaseThresholds:
-    RestlessEnter: 9900
-    RestlessExit: 9700
-    FrenzyEnter: 19400
-    FrenzyExit: 18800
-    RestlessEnterVolume: 51297200
-    RestlessExitVolume: 51294000
-    FrenzyEnterVolume: 51343600
-    FrenzyExitVolume: 51334000
+    RestlessEnter: 11900
+    RestlessExit: 11700
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 67234200
+    RestlessExitVolume: 67231000
+    FrenzyEnterVolume: 67281600
+    FrenzyExitVolume: 67272000

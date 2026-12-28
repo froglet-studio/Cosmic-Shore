@@ -17,7 +17,7 @@ SEED = 1490
 NAME = "It Has to Think About It First"
 DESCRIPTION = "It's fifteen feet tall and the water's on the floor. It stands there and has a good look round, for ten minutes, for twenty minutes, because once it's down there it isn't getting up quickly. Then it moves one foot out a bit. Then the other one. A bit more. It's like somebody trying to get in under a gate with their best clothes on. And the neck comes down, and it isn't long enough, it's the longest neck there is and it doesn't reach the floor, so out go the feet again. And then it's got it. It gets about five seconds. It comes up all at once with the water going off it in a big curl, and it stands there swallowing, and you can see it go up. Then it does the whole thing again. There's a zebra next to it that just bent down."
 SUBJECT = "A giraffe drinking at a waterhole with its front legs splayed."
-PARTS = {"nucleus": "Elephants", "membrane": "Twobytwo", "cytoplasm": ("Puddle", "even"), "sky": "Oasis"}
+PARTS = {"nucleus": "Mindtheback", "membrane": "Twobytwo", "cytoplasm": ("Puddle", "even"), "sky": "Oasis"}
 ORIGIN = {
     "maker": "living giraffes, and a pool a long way down",
     "today": "somebody tall who's thirsty",

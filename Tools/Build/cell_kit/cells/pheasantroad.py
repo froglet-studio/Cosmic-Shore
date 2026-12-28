@@ -17,7 +17,7 @@ SEED = 1516
 NAME = "There Is a Whole Field Either Side of It"
 DESCRIPTION = "You come round the corner and there's a pheasant in the road. So you slow down. And it runs. It doesn't go to the side, it runs straight down the middle in front of you with its neck stuck out and its tail out behind and its feet going like a wind-up toy, and it looks back over its shoulder, and it's horrified, you're still there. You go a bit slower. It goes a bit slower. There's a gate, it runs past the gate. You're doing six miles an hour, there's a tractor behind you now, and a van behind that. It could fly. It's got the whole of England on both sides of it. You turn your lights off, in case it's that. And after half a mile it stops dead, and you stop, and it stands there, thinking. Then it goes straight up in the air with a noise like a dropped tray. And there's another one."
 SUBJECT = "A pheasant running along a lane in front of a car."
-PARTS = {"nucleus": "Segments", "membrane": "Geese", "cytoplasm": ("Leaf", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Segments", "membrane": "Motorworks", "cytoplasm": ("Raceday", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "living pheasants, and a lane that nobody's straightened",
     "today": "somebody in front and four people behind",

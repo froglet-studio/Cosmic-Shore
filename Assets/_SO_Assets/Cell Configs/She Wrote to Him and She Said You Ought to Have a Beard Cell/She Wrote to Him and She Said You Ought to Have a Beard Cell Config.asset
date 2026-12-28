@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Wrote to Him and She Said You Ought to Have a Beard Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Wrote to Him and She Said You Ought to Have a Beard
+  Description: It is a very tall man, and he has not got one yet. And there was a girl and she was called Grace, and she was eleven. And she saw a picture of him, and she thought that he had got a sad face. And she had four brothers, and some of them would vote for him anyway. And she said, if you let your whiskers grow I will get the rest of them to. And all the ladies like whiskers. And he wrote back. And he said, do you not think that people would call it silly. And then he did it. And he was on the train and it stopped at her town, and he said is she here, I had a letter. And he got down, and he said, look, Grace, I have grown them for you. And he gave her a kiss and it was prickly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 43fd894c1907fd293bac0edba1280d1c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 84384d7dbfff0da5e0c1249a5d54615b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 45237200
+    RestlessExitVolume: 45234000
+    FrenzyEnterVolume: 45283600
+    FrenzyExitVolume: 45274000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Only Ever Told to Fill the Corner Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Only Ever Told to Fill the Corner
+  Description: They stay round the edge because that is where they were drawn. Four of them hold a corner each and one has done his back in. A whale has got two spouts and is not proud of it. The wind is four fat boys with their cheeks out and they get relieved at six. Somebody sailed right up to the edge and it was a very nice wooden frame. The sea has got lines across it and they use them for hopping. As they find places the dragons have to budge up. There is one left on a bit that nobody has been to because the pen ran out. A ship is as big as Spain. Fly along the frame past the dragons, over the whale, between the four boys, and into the bit with nothing on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 641c4cbf9bb6277e1213d3d5e6aa157c, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b47617a6741d7a4900d13a3c1eb7ea6e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3b7be8c8511376f6cb8339a9499077c8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 67848200
+    RestlessExitVolume: 67845000
+    FrenzyEnterVolume: 67895600
+    FrenzyExitVolume: 67886000

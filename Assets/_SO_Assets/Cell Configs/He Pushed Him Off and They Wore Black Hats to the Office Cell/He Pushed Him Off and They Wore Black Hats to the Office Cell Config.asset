@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Pushed Him Off and They Wore Black Hats to the Office Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Pushed Him Off and They Wore Black Hats to the Office
+  Description: There was a doctor and nobody was ever ill, so he sat at his desk and he made up a man. And the man was very clever, and he could tell where you had been from your trousers. And everybody loved him. And the doctor did not. And he wanted to write a big book about knights, and every morning there was a sack of letters, and they were all for the man, and there was one that wanted to be his housekeeper. And his mum said, you leave him alone. And he went on his holidays, and there was a waterfall, and it was a very big one, and it was all smoke. And he looked at it. And he thought, that would do. So he made up another man, who was very bad, and he had not been in it before, and he put them on a little path. And they had hold of each other. And over they went. And he shut the book, and he wrote it in his diary, it only said, killed him. And there was an awful row. And twenty thousand people sent their magazine back, and there was a lady who hit him with her handbag, and men went to the office with black round their hats. And he held out for eight years. And then he said, oh, all right. And it turned out that he had never gone over at all, and he had been in Tibet, and he had only let go of the hat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 99f8657176ce62c10e1befbdf08b11cb, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f71122fc620e9cc8612ba902011236a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f4a697ddc341eb4385334a3f611c87c9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 21037200
+    RestlessExitVolume: 21034000
+    FrenzyEnterVolume: 21083600
+    FrenzyExitVolume: 21074000

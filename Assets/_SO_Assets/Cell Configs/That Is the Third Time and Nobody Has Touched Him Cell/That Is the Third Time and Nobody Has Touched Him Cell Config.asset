@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is the Third Time and Nobody Has Touched Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is the Third Time and Nobody Has Touched Him
+  Description: A starling sat on the crossbar, and the core's the ball. It can do a car alarm. It can do next door's phone and a man called Keith coughing. And it's been here every Sunday since August, and it's learned the other one. And it's nil nil, and he's clean through, there's only the goalie. And it's gone peep. And everybody's stopped. And the goalie's sat down. And the referee's looking at his whistle, it's in his pocket. He's said I didn't, and they've said you did. And they've started up, and it's gone peep. And there's a big man lying on the floor holding his knee. He heard it, and he thought he'd better.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: 9e5d111c7e51d8b8a0d8d85a3ad0fe27, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 327b3d73683813feaa1c18476f832554, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d9af0e7efa61fd60727ae579d1205fec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 27685200
+    RestlessExitVolume: 27682000
+    FrenzyEnterVolume: 27734600
+    FrenzyExitVolume: 27725000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Only Had a Branch So She Put a Whole One In a Tub Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Only Had a Branch So She Put a Whole One In a Tub
+  Description: It is a tree and it is indoors. Queen Charlotte, at Windsor. It was on Christmas Day in 1800. She was from Germany, and at home they always had a branch, it was a bit of yew, and they put it in the best room, and you put a candle on every twig and it was like a fairy story. And she had fifteen children, and she used to do that for them. And then one year she thought that she would ask some children who had not got anything, and there were sixty families. So a branch was not going to be big enough. And she had a whole tree pulled up, and she put it in a tub, in the middle of the drawing room. And they came in. And they had never seen a tree in a house. And it had got bits of paper with sweets in, and almonds and raisins in little packets, and fruit, and toys, and it was all lit up with little wax candles. And everybody walked round it, and they looked at it. And then they all got a bit of whatever was on the bit that they were next to. And they got a toy. And they went home. And there was one lady who wrote it down and she said that they were enchanted. And everybody thinks that it was Prince Albert, and he was not born. That was forty years after. She did not say anything. There was a bucket of water, just behind the curtain.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 170a7d11b8a120877771c2fa104f60c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e7d5aaf974c1d0378aa542d759c1d806, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 565f8668bcc7d6a7d62e51e437c91ed2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 13300
+    FrenzyExit: 12700
+    RestlessEnterVolume: 43918200
+    RestlessExitVolume: 43915000
+    FrenzyEnterVolume: 43964600
+    FrenzyExitVolume: 43955000

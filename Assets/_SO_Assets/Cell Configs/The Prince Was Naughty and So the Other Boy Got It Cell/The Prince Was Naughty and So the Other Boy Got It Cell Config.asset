@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Prince Was Naughty and So the Other Boy Got It Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Prince Was Naughty and So the Other Boy Got It
+  Description: It is a schoolroom and there are two boys and one of them is a prince. And he had not done his Latin. And you were not allowed to smack a prince, because he had come from God, they said. And so they had another boy, and he sat next to him, and he had the same lessons and the same dinner. And when the prince was naughty they smacked him. And the prince had to watch. And the idea was that he would be sorry, because he was his friend, he was the only one he had. And one of them was called Will, and he did not get cross, not once. And when the prince was the king he made him an earl, and he gave him a very big house. And people say that it never happened. But there is the house.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c2562ca832eced7c9ae5ee06d89d75ec, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e9f8fbc8fa688c1c48fac2ea1c130429, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 79988200
+    RestlessExitVolume: 79985000
+    FrenzyEnterVolume: 80034600
+    FrenzyExitVolume: 80025000

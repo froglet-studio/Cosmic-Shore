@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Did Laugh at the Umbrella Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Did Laugh at the Umbrella
+  Description: The core is the umbrella. She put it up at the ticket office. There was a man who said, it is not raining down there, love, and people laughed, it was quite kind. It is a red one with a wooden duck on the handle. Then they got to the second chamber, and that is where it all comes through. It has been coming through for a million years. It goes down your neck, one at a time, with a think in between. And the man was the first. He just sort of came and stood by her and looked at the roof. Then it was his wife. By the lake there were nine of them under it, and by the organ it was twenty six, all in step, and somebody at the back with one shoulder in. They went round the corners like a crab. The guide has got under it as well. She has not said a word, she is only holding it a bit higher, and going a bit slower than she needs to.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f6387f95d138aa58cf94bfd4566a81b5, type: 3}
+  Sky: {fileID: 2100000, guid: 33e5dfff4094fd51ff6a6a22ac36fd6b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0401f851671d2abf283a938063aca3ce, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e1b6362194b39330dd1e23863461cbe2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 25400
+    FrenzyExit: 24800
+    RestlessEnterVolume: 101829200
+    RestlessExitVolume: 101826000
+    FrenzyEnterVolume: 101880600
+    FrenzyExitVolume: 101871000

@@ -214,7 +214,7 @@ SHOTS = {
     "above": {"pos": P(200, 1010, 360).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(420, -560, 840).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Shears", "membrane": "Lace", "cytoplasm": ("Petal", "rings"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Birdcage", "membrane": "Cathedralworks", "cytoplasm": ("Petal", "rings"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "SolomonsSeal", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had the Right Money Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had the Right Money
+  Description: The core is a cough sweet. It is at the bottom, it is always at the bottom. Mr. Fennimore is a conductor. She had said, would you be a dear, it is only just inside. So he put his arm in. And then he put his head in. That was on Tuesday. It is all roses in here, it goes back a very long way, and he has found a hat stand, and he has found a tent, and there is a piano somewhere, you can hear it when they go over a bump. And on the Wednesday he saw a light. There was a man, he had got a cap on. He was from the number nine. He had gone in for her gloves in the spring. There were five of them, there was one from the trams. They had a table and a pot of tea. They had got quite a good little service going, it was every ten minutes, to the umbrella and back. They said that he could do the late turn. And he had just sat down, and he looked under his chair, and there it was. It had got some fluff on it. They all took hold and they held it up. And the top opened, and it was very bright, and a hand came down in a grey glove. She said, oh, thank you dear. And then it came down again. It had got tuppence in it for each of them. She had the right money.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c8f520ccd0fd640b7a722b154238d102, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3cf9c165f27803f53c91344bf252857b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a8cb156a41193a91397b34ae527e847e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 94653200
+    RestlessExitVolume: 94650000
+    FrenzyEnterVolume: 94715600
+    FrenzyExitVolume: 94706000

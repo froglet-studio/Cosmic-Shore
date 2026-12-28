@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got as Far as the Bathroom Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got as Far as the Bathroom
+  Description: The core is the cave. It is the hole in the paper where he has not been yet. He has been drawing the map of it for forty one years, with a tape and a compass and a pencil on a bit of string, and he does it on his stomach mostly, and he does it to scale. It would not go on the one sheet. So he stuck another one on. It went along the hall by about 1990, and then there was a side passage and it had to go up the stairs. It has got a lake in it now, on the landing. His wife steps over the lake. On Sundays he comes in all over mud and he kneels down with his tongue out and he adds four feet. There is always a draught at the end, he says. You can feel it. If there is a draught, it goes on. She has had a look. It is heading for the spare room, and her sister is in there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 74e25ae882c4f4ff7753180b921c33a8, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 19dbc164177dcfc7639fd211be36e1d5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5efe52e1634bbc438f741cbc5aaf7520, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 77316200
+    RestlessExitVolume: 77313000
+    FrenzyEnterVolume: 77368600
+    FrenzyExitVolume: 77359000

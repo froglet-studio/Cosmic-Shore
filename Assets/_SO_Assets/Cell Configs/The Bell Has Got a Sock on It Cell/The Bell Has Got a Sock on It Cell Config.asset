@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Bell Has Got a Sock on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Bell Has Got a Sock on It
+  Description: The core is the bell. It has not been rung since the giant came in. It was raining, and he was only going to be a minute, and he lay down in the other half of the cave and he shut his eyes. That was nine hundred years ago. And they thought, whatever you do, do not wake him up. So they whisper. They go about in their socks, and there is straw down in the street, and they have taught the dogs. They get married in whispers. The blacksmith is a sort of a baker now. You have never known such a quiet place. And it was on the Tuesday that Gwenda had her baby, it was a girl, and she was nine pounds, and nobody had told her. She opened her mouth and she yelled. It came back off the roof. All of the doors opened, and all of them stood there in the street in their socks and looked at his feet. They saw his toes go. He turned over. He opened one eye, as big as a pond, and he said, oh, thank goodness. He said that he had not slept a wink. He said, I grew up by a waterfall, it is the quiet, I can not be doing with it, I have been lying here for nine hundred years. And he asked if they could possibly ask her to do it again. They have got the sock off now. They ring it all night, on the hour, and there is a band. He has not stirred.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2e2bd4cc11086527343120a6ec6dd61a, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e9e1bd2132764ba4c149f0a7c6fdda8b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c271c8510440dbb8dd18b4c263bc4d2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 24700
+    FrenzyExit: 24100
+    RestlessEnterVolume: 183232200
+    RestlessExitVolume: 183229000
+    FrenzyEnterVolume: 183285600
+    FrenzyExitVolume: 183276000

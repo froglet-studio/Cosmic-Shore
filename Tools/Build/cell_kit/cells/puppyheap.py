@@ -17,7 +17,7 @@ SEED = 1412
 NAME = "Whose Leg Is This"
 DESCRIPTION = "There were seven when they went to sleep, and it's thought there still are. They can't make their own heat yet, so they've got it all in the middle and they're lying round it. Somebody's dreaming, he's running very fast with one foot. Somebody's got somebody's ear in his mouth and has forgotten to do anything about it. Every few minutes the one on the outside gets cold and climbs over the top of everybody and burrows in, and then there's a new one on the outside. It goes round like that all night. Nobody minds. They smell of biscuits. Their mother's in the kitchen having ten minutes. She has left them for ten minutes before. She's got her ears up."
 SUBJECT = "A litter of puppies asleep in a heap in a dog basket."
-PARTS = {"nucleus": "Pollen", "membrane": "Pawprints", "cytoplasm": ("Playroom", "even"), "sky": "Bedroom"}
+PARTS = {"nucleus": "Kennel", "membrane": "Bakehouse", "cytoplasm": ("Playroom", "even"), "sky": "Bedroom"}
 ORIGIN = {
     "maker": "living dogs, small ones, and something soft to be in",
     "today": "a warm place that everyone takes turns to be in the middle of",

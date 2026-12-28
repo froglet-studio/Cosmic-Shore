@@ -17,7 +17,7 @@ SEED = 1467
 NAME = "Now You Have to Do Mine"
 DESCRIPTION = "It's got an itch and it's on the top, just behind the neck, and there's nothing that a horse can do about that. It hasn't got the arms. So it goes over to its friend and has a nibble at the same place on him, and he thinks, oh, that's nice, and starts on hers. It's how you ask. They'll do it for twenty minutes, with their eyes half shut and their top lips going out sideways. If he moves along a bit then she moves along a bit. Their hearts slow down, somebody's measured it. It isn't just anybody, they've each got about one or two that they'll do it with. She'll do it with you, if you scratch her there, and you've got to remember to stand to one side, she's got teeth like piano keys and she means it kindly."
 SUBJECT = "Two horses scratching each other's withers (mutual grooming)."
-PARTS = {"nucleus": "Linked", "membrane": "Horseshoes", "cytoplasm": ("Luck", "even"), "sky": "Windmills"}
+PARTS = {"nucleus": "Thegeneral", "membrane": "Horseshoes", "cytoplasm": ("Luck", "even"), "sky": "Nowherefast"}
 ORIGIN = {
     "maker": "living horses with a friend each",
     "today": "a favour going both ways at once",

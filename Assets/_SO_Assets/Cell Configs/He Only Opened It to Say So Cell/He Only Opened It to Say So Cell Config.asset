@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Opened It to Say So Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Opened It to Say So
+  Description: He had seven wives, and he was very handsome, he had got blue feet and white nails. And you could set your clock by him. And he had a bad dream, and it was orange, with black on its ears, and it was looking at him. And he told his wife. And she said, it is something that you have eaten. And she told him what to take for it. So he told her about all of the people in books who had not listened to their dreams, and it took a very long time. And then he felt better. And he was walking about in the cabbages. And there was somebody in there. And he said, do not go, I have only come for the singing. I knew your father, he used to shut his eyes when he did it. And so he got up on his toes and he put his neck out and he shut his eyes. And that was that. And he was off, over his shoulder, and they were all after him, the old lady, and the dogs, and the pig, and the bees had come out. And he said, up there, if I were you, I would turn round and tell them what I thought of them. And he said, I will.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 09a57da9f84a080d8dd64e2760d0ac60, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2316d18d8f689f04491c8d980c13759b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: b63b9c5a4537a7f782b76eda57a1bf91, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 142a9d52301fde176bd2974d7362a014, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: df04c966454473b731ab0a311f121191, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 40536200
+    RestlessExitVolume: 40533000
+    FrenzyEnterVolume: 40583600
+    FrenzyExitVolume: 40574000

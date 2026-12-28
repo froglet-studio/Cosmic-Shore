@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Came Second and It Was a Good Second and He Is Fine Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Came Second and It Was a Good Second and He Is Fine
+  Description: He was fine about it. He told everybody. He said it was a privilege. And he had the wreath on, and they threw flowers, and there was an elephant. And he was going along in the chariot, and there is a man who stands behind you, it is his job, and he says in your ear, remember that you are only a man. And the man leaned in. And he said, it was very close. And the emperor said that he was fine. And they went by the baths. And the man said, you had him on the bend. And he said, I did, did I not. And he said, it was the wheel. And the emperor turned right round. And the chariot went up a side street. And he said, thank you, it was the wheel. And he had not slept since the Friday. And they stopped it, and they sat on the back with their feet down. And the man had got some cheese. And he said that he had come fourth once, at school, in a sack. And the emperor took a leaf off, and he gave him it. And it was only bay. And they had it in a soup. And he said, you are only a man, you know. And the man said, it was very close. Fly in through the gap at the top, down the one side among the leaves, and up the other.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 42f1c2d76b407e67385b486cb004adcb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1ee3b60c67f623a3a593f6be8a902d65, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 7400
+    FrenzyExit: 6800
+    RestlessEnterVolume: 15085200
+    RestlessExitVolume: 15082000
+    FrenzyEnterVolume: 15132600
+    FrenzyExitVolume: 15123000

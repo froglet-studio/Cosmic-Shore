@@ -17,7 +17,7 @@ SEED = 1487
 NAME = "He Was Only Looking After It"
 DESCRIPTION = "It's a very good shot. It goes up, it comes down, it runs on a bit and it stops about four feet from the flag, and you're still standing there with the stick over your shoulder, so that people can see, and a fox walks out. He isn't in a hurry. He has a look at it from one side. He puts his foot on it. It isn't an egg, he knows it isn't, he had one of those off them in March. He picks it up and he looks at you, and off he goes through the rough with his tail straight out. There's a rule about that. You put another one down, for nothing, and it's nobody's fault. It never lands as well. They found the place in the end, behind the eleventh, under the gorse. Forty-three. He'd got them in there with his children."
 SUBJECT = "A fox stealing a golf ball on a golf course."
-PARTS = {"nucleus": "Henhouse", "membrane": "Marblerun", "cytoplasm": ("Rally", "even"), "sky": "Foothills"}
+PARTS = {"nucleus": "Henhouse", "membrane": "Marblerun", "cytoplasm": ("Rally", "even"), "sky": "Longears"}
 ORIGIN = {
     "maker": "living foxes who collect",
     "today": "somebody small who's got something you want",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Crossed the Road for Thirty Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Crossed the Road for Thirty Years
+  Description: The core is the ink pad. It has seen every day that there is, and it has seen them all the wrong way round. There are bands in there that go right the way over, it is one for the day and one for the month, and there is a silver fish called Miss Penhale who moves them on by one, every night, with her back. She has never been late with it. She could not hold her head up. And there was a book. It was about a boat. It had gone down behind the bath at Mrs. Cobb's, when they had the men in, and she had not found it until the men came again. It was thirty years. She could not think about it. She used to cross the road, so as not to go by the library. She used to go round by the gas works, in the wet. She had worked it out on the back of a bill and it was more than the bath was. And on Thursday she put it in a bag and she went up the steps, and she could not feel her legs. She put it on the desk. She had got her purse out. And the girl had a look at it, and she had a look at Mrs. Cobb. She picked the stamp up. She got hold of the little wheel with her thumb, and Miss Penhale felt it all go by her, March, and April, she had to hold on to the seven. And down it came. The girl said, oh, you are early.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a958f3ce1cdce8cd2aaa376de7aafd59, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 23d9aac3b49c15a442b0f3cd2e33050b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b22e230a0635bdd61a674b36fa493080, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 24800
+    FrenzyExit: 24200
+    RestlessEnterVolume: 120296200
+    RestlessExitVolume: 120293000
+    FrenzyEnterVolume: 120348600
+    FrenzyExitVolume: 120339000

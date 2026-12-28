@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Did Not Want Finding Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Did Not Want Finding
+  Description: The core is the wool. He has got a hundred sheep and he counts them, and in the back end he got to ninety nine. So he went out. It is what you do. He went out with a lamp in all weathers, and he shouted, and he looked in every hole there is, and it was the next September before he got to that one. There was a light on. There was a bell on the door. And she was sitting behind a counter with her spectacles on. She said, I shall not keep you a moment. Well, he took his hat off. Every June they had it all off her, and it went away in a sack, and then it would come on to rain. She had thought about it for six years, in the rain. And she thought, I could do something with that. She has got them in all sizes. He had a look round, and he had a feel of one, and he has never been any good at saying things. She put her tape measure round him. It fitted him like anything. He got to the door in it, and he turned round, and he said, there are ninety nine down there as well that are perished. So she has had to take somebody on. It is him, he does the buttons, he comes up on a Tuesday and a Friday. And there are still only ninety nine when he counts them, and he puts down a hundred.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8d70d5c1dd3b1edcba8b1308cac96875, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3df1c5d9da19f65833ed99155feb7ea4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f431233fc254113e4c19663f1e18205d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 25300
+    FrenzyExit: 24700
+    RestlessEnterVolume: 172691200
+    RestlessExitVolume: 172688000
+    FrenzyEnterVolume: 172742600
+    FrenzyExitVolume: 172733000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Must Not Ask and You Must Not Tell Your Mum Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Must Not Ask and You Must Not Tell Your Mum
+  Description: There was a lady, and there was a jockey, and he had never been kind to anybody who was not a horse. And they had a stable, and there were girls all in a row on benches, and they were writing down numbers. And the war was in the numbers. And you did a bit, and you did not know what it was, and you must not ask, and you must not tell your mum. And there was a machine, and it was as big as a wardrobe, and it had a hundred little drums on it, and they all went round, and it ticked like a hundred people knitting. And it leaked oil on your blouse. And it looked and it looked, and then it stopped, and it was very quiet, and somebody ran. And there was a man who chained his mug to the radiator, and he rode his bicycle in a gas mask because of the hay fever. And there was a lake, and they skated on it. And there was a ball, and there was a girl who had read what the weather was going to be in the middle of the sea. And they were nine thousand people. And they went home, and they got on with it, and there was a man and his wife, and they had both been there, and neither of them said. And it was thirty years. And it came on the television. And he looked at her. And she said, which hut.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0e91417e571ea6ab197c2ae641a1809, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 76eb03e24a3a9a09ab5b36fd9d198ce6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aadcdc41a6b1b9b5f5dbaa33b58471db, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 21770200
+    RestlessExitVolume: 21767000
+    FrenzyEnterVolume: 21816600
+    FrenzyExitVolume: 21807000

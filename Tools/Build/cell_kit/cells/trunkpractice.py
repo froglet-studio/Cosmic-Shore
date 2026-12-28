@@ -17,7 +17,7 @@ SEED = 1549
 NAME = "It Came With This and Nobody Has Said"
 DESCRIPTION = "It's three weeks old and there's something on its face. It hangs down. It moves when it isn't looking. It's picked up a stick with it, nearly, it had it and then it was over there, and it's tried swinging it, and it goes round, and round, and hits it in the ear. There's forty thousand muscles in that. You've only got about six hundred and look how long you were. It goes down to the river with everybody and they all put theirs in, and it watches, and it puts its own in, and it blows. So it gets down on its knees and drinks with its mouth. And in the end it puts it in its mouth and sucks it, and that's nice, that's what it's for. In about a year it'll be able to pick up a pea. Everybody's standing round it with their legs like a wood. Nobody's laughing. One of them's had to look at a tree."
 SUBJECT = "A baby elephant that hasn't learnt to use its trunk, wound round the core."
-PARTS = {"nucleus": "Swings", "membrane": "Baobab", "cytoplasm": ("Leaf", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Pram", "membrane": "Baobab", "cytoplasm": ("Trunkcall", "even"), "sky": "Tuskers"}
 ORIGIN = {
     "maker": "living elephants, and one very new one",
     "today": "somebody who's never been told",

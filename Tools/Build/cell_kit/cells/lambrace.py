@@ -17,7 +17,7 @@ SEED = 1502
 NAME = "It Happens at About Six O'Clock"
 DESCRIPTION = "All day they've been lambs. They've been having a drink and lying down and standing on their mothers. And then it gets to about six, and the sun's low, and there's one of them stops with its head up, as if somebody had said something. Then they're all off. They go along the top of the bank as hard as they can go, ten of them, down to the oak tree and round it, and they stop. Nobody's told them to stop. They all stand and look at each other. Then it's back again, and one of them goes straight up in the air on the way with all four legs stiff, and it comes down facing the wrong way and has to go round and catch everybody up. The mothers are shouting. It goes on for twenty minutes. Then it's as if it was never them, they've gone back to being lambs. They do it tomorrow."
 SUBJECT = "Spring lambs racing each other round a field in the evening."
-PARTS = {"nucleus": "Parasols", "membrane": "Geese", "cytoplasm": ("Samara", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Parasols", "membrane": "Cupfinal", "cytoplasm": ("Sheepcount", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "living lambs, and a bank with a tree on the end",
     "today": "ten people who've had the same idea",

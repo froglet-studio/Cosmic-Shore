@@ -17,7 +17,7 @@ SEED = 1529
 NAME = "He Likes His Done on Both Sides"
 DESCRIPTION = "He's got some matches out of somebody's bag. You'd say something, but he's already gone off for the sticks. He breaks them, he does it over his knee, he puts the little ones at the bottom, and then he strikes the match away from himself, like you're told to, and holds it there till it's caught. And he sits down. He's a bonobo. He's got a frying pan, but tonight it's marshmallows, so he puts one on the end of a stick, and he holds it out, and he doesn't put it in the fire. That's what everybody else does. He holds it next to it, and turns it. It takes a while. He'd seen a film when he was small about some people looking after a fire, and he watched it hundreds of times. His name was Kanzi. When he's finished he gets a bottle of water, and pours it on, and has a look to see if it's gone out."
 SUBJECT = "Kanzi the bonobo lighting a fire and toasting marshmallows."
-PARTS = {"nucleus": "Bud", "membrane": "Roots", "cytoplasm": ("Spark", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Hydrant", "membrane": "Firestation", "cytoplasm": ("Fetch", "even"), "sky": "Firebreathers"}
 ORIGIN = {
     "maker": "living bonobos, and somewhere they're allowed a fire",
     "today": "somebody who'd seen the film",

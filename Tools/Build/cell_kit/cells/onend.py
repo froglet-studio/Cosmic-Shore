@@ -234,7 +234,7 @@ SHOTS = {
     "muscle": eye((330, -900, 60), (800, -240, 350), 100),
     "gap": eye((560, -300, -240), (430, 420, 140), 108),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Chromosomes", "cytoplasm": ("Ash", "clumps"), "sky": "Gauze"}
+PARTS = {"nucleus": "Rootball", "membrane": "Chromosomes", "cytoplasm": ("Ash", "clumps"), "sky": "Wishingwells"}
 FLORA = [
     {"species": "GlowThreads", "element": "Charge", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Space", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

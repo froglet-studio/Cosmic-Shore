@@ -17,7 +17,7 @@ SEED = 1321
 NAME = "Mind the Two Little Hairs"
 DESCRIPTION = "It walks about with its jaws locked open, flat out to the sides. There are two long hairs in the middle, and if anything brushes one of them the jaws shut. It takes about a tenth of a millisecond. You couldn't have seen it. It is a very good way to catch a springtail, and it is also a good way to leave. If something large comes along it puts its face to the floor and lets go, and goes up in the air backwards, over and over. It has no idea where it will come down. Nor has the something large."
 SUBJECT = "A trap-jaw ant, Odontomachus, with its mandibles locked open and trigger hairs, about to snap on a springtail."
-PARTS = {"nucleus": "Pollen", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Longgrass"}
+PARTS = {"nucleus": "Cannotreach", "membrane": "Antcity", "cytoplasm": ("Raceday", "even"), "sky": "Longgrass"}
 ORIGIN = {
     "maker": "living trap-jaw ants, with something for them to shut on",
     "today": "a creature that throws itself out of trouble with its own mouth",

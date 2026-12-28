@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had All Got Beards and They Were Plumbers Really Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had All Got Beards and They Were Plumbers Really
+  Description: It is a boat and it is a dragon, and it has got a head and a tail, and it is all on fire, and there are a thousand men. And it is the last Tuesday in January, and it is on an island, and it gets dark at tea time. And they had been growing their beards for a year. And there is one who is the chief, and he has got wings on his hat and an axe and a silver shield, and it takes him fifteen years to get his turn. And they pull the boat all through the town, with torches, and there is a band. And there is not a single light on, they turn them all off. And they get in a ring, and it goes round and round. And then there is a rocket, and they all throw their torches in, all together. And they sing. And the head is the last bit to go. And then they go to every hall and they do a silly dance in each one till it is morning. And the next day is a holiday, because it has to be.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2ec52d87b8cb902e399b7700c557b5d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c3faec4c9e206b322aaabf165c183bee, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e53a73e49f4f93cd5fe231ee1c8e4482, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 30365200
+    RestlessExitVolume: 30362000
+    FrenzyEnterVolume: 30411600
+    FrenzyExitVolume: 30402000

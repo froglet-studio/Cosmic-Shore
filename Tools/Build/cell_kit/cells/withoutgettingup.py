@@ -184,7 +184,7 @@ SHOTS = {
     "kettle": eye([-560, 260, -960], [-660, -160, 0], 92),
     "behind": eye([420, 330, 1050], [-40, 0, 0], 106),
 }
-PARTS = {"nucleus": "Clocks", "membrane": "Steam", "cytoplasm": ("Teacup", "even"), "sky": "Geysers"}
+PARTS = {"nucleus": "Chinashop", "membrane": "Steam", "cytoplasm": ("Teacup", "even"), "sky": "Geysers"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Lotus", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.55},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Going to Go Fishing and It Was Too Windy Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Going to Go Fishing and It Was Too Windy
+  Description: It is a man and he is the king, and he has got conkers all over him, and on his hat, and on his stick. And he is called King Conker. And there were some men and they were going to go fishing, and it was too windy. And they were in the pub again. And there was a tree. And they said, well, we will do that then. And now it is the whole world. And they stand on white boxes, two at a time, and one holds his up and the other one hits it. And you get three goes. And the conkers are all given to you, and the strings are all done for you, so that nobody can bake theirs. Because people do bake them, and they put them in vinegar, and somebody gave his to a pig and waited. And if both the strings get tangled you shout snags. And if it goes right round the other one that is a windmill. And one was called a hundred-and-sixer, because it had beaten all of those, and the ones that those had beaten as well. And then a little girl hit it, and it went everywhere. And the king gave her his hat to hold.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 78153d8fa60ec4aa1f31bf75c30e2f09, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e3d3fbf00fd458d24352187027d2c6b4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 14000
+    FrenzyExit: 13400
+    RestlessEnterVolume: 20517200
+    RestlessExitVolume: 20514000
+    FrenzyEnterVolume: 20563600
+    FrenzyExitVolume: 20554000

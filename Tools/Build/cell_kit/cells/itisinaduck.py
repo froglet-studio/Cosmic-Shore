@@ -279,7 +279,7 @@ SHOTS = {
     "hare": eye([-560, -300, -1150], [-300, -560, -500], 90),
     "above": eye([-400, 1020, -460], [0, 100, 0], 102),
 }
-PARTS = {"nucleus": "Clutch", "membrane": "Keys", "cytoplasm": ("Feather", "even"), "sky": "Neighbour"}
+PARTS = {"nucleus": "Eggtooth", "membrane": "Keys", "cytoplasm": ("Noneofthese", "even"), "sky": "Phonographs"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said If That Can Keep You Warm Then This Can Cook Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said If That Can Keep You Warm Then This Can Cook
+  Description: It was winter and there was a lake, and it was so cold. And the king said, I will give anybody a bag of gold if they can stand in that all night. And there was a poor man and he did it. And in the morning he was still there. And the king said, however did you do it. And he said, there was a lamp, it was up in the palace in a window, and I looked at it all night. And the king said, oh, so you were getting warm off my lamp. And he did not give him the gold. And the next day somebody very clever did not come to work. And the king sent for him. And he said, I am coming when I have cooked my rice. And the king waited and he waited. And it got to the evening. And he went to look. And there was a fire on the ground, and it was a little one. And there were three long, long poles, and there was a pot, and it was right up at the top. And he was sitting there. And the king said, that will never cook, it is much too far. And he said, it will, your majesty, it is much nearer than your lamp was. And the king did not say anything. And then he went and got the gold.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 96df0cf645a53a9c1a1e20d8c8494d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9df2a77d24adcdab3696dfbaebf9bce6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 85302a051f1984c4b22eb34f61b4265d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 37397200
+    RestlessExitVolume: 37394000
+    FrenzyEnterVolume: 37443600
+    FrenzyExitVolume: 37434000

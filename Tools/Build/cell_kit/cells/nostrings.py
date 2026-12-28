@@ -221,7 +221,7 @@ SHOTS = {
     "dragon": front(DRAGONS[0], 2.36, 800, 620, 790, 0),
     "stage": front(STAGES[3], 1.57, 640, 400, 610, 0),
 }
-PARTS = {"nucleus": "Chairs", "cytoplasm": ("Dust", "clumps"), "sky": "Attic"}
+PARTS = {"nucleus": "Puppetshow", "cytoplasm": ("Wardrobe", "clumps"), "sky": "Attic"}
 FLORA = [
     {"species": "StarMoss", "element": "Charge", "count": 7, "cap": 10, "sites": W.BED, "scale": 1.3},
     {"species": "GhostBells", "element": "Space", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.2},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Said Black Tie Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Said Black Tie
+  Description: The core is the bow tie. It was on the invitation. It is nine hundred feet down, and there are three wet bits. They have all come on ropes, in their good clothes, with their shoes round their necks. Lady Harcourt did the last pitch in a long frock and gloves, and she never put her handbag down. They have got a table that goes nearly all the way round. They have got candles, and a cloth, and a card in front of every place with your name on it. They sent the soup down in a bucket. It took forty minutes, and it is cold, and nobody has said so, because it might be meant to be. There is a waiter. He is on a rope as well, he is a bit worried about the trifle. And after the cheese somebody always stands up and says a few words. And it is always the same words. He taps his glass, and he looks all round, and he says, ladies and gentlemen, that was very nice, and it is now half past ten. And everybody looks up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6075dd2773d50ef8ee9a9a9e9e10748e, type: 3}
+  Sky: {fileID: 2100000, guid: 0781795002ca59c11523af5e64a0d283, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bf04ca24fe66642307700b640c0f48a2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8de9cbc2e2ef3a03ed365718fa5f790d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13100
+    RestlessExit: 12900
+    FrenzyEnter: 27100
+    FrenzyExit: 26500
+    RestlessEnterVolume: 101526200
+    RestlessExitVolume: 101523000
+    FrenzyEnterVolume: 101579600
+    FrenzyExitVolume: 101570000

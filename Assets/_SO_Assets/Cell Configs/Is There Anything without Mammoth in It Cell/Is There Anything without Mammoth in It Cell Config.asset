@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is There Anything without Mammoth in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is There Anything without Mammoth in It
+  Description: The core is the menu. It is mammoth. You can have it hot, or you can have it cold, and there is a soup. It is Ogg's place, he has got sixty covers, and people walk for two days. They have candles. There is a man who comes round and tells you where the mammoth was standing. And they had one booked in for eight o'clock, a table for one, by the door. He was a big fellow. He had a hat on, and a coat that went right down to the floor, and it was a warm night, but he would not take it off. He sat with his back to the wall. He had a good look at the menu, he had it the right way up, and he had a look at what everybody else was having. And he said, is there anything without mammoth in it. Well, it went quiet. Nobody had ever asked that. Ogg went out the back and he had a word. And they brought him some grass. They put it on the good stone, with a flower, and they had warmed it up a bit. He ate it very slowly. He asked if there was any more. And then he got up and he shook hands with Ogg, it was a funny sort of a handshake, it was from the middle of his face. He put five stars on the wall on the way out. They were rather high up. And on the Monday there was a queue, right down the valley, with hats on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deeb31c205de14f443b39515387ede69, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 99e4373f56ca1016dbe95b3aefd21cac, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 15e2048c4214ae3e09b3f320d570523f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 84fd729bb8e986f88c054b7e0576c407, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14700
+    RestlessExit: 14500
+    FrenzyEnter: 25600
+    FrenzyExit: 25000
+    RestlessEnterVolume: 210123200
+    RestlessExitVolume: 210120000
+    FrenzyEnterVolume: 210176600
+    FrenzyExitVolume: 210167000

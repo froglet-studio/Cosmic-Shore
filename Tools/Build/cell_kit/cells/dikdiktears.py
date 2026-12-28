@@ -17,7 +17,7 @@ SEED = 1548
 NAME = "He Has Signed It Here, and Here"
 DESCRIPTION = "They're as big as a hare on stilts. They've got a nose that goes on for longer than you'd expect and it bends, and huge eyes, and in front of each eye there's a black hole with something like treacle in it. And he comes along the edge of the bush and he stops, and he puts his face down very carefully, and he gets the end of a twig to go in the hole. He doesn't blink. It'd take your eye out. And he goes on to the next one, and there's a black bead on that. It says it's theirs up to here. They've been married for six years. She does it and he goes round after her and does it again on top, so nobody'd know that she was there, he says, but really it's so it's got both of them on. If you frighten them they go off in zigzags, both together, saying zik, dik, and that's all they've ever said, and it's how they were introduced."
 SUBJECT = "Two dik-dik antelopes marking twigs with the tears from their eyes."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Drifters"}
+PARTS = {"nucleus": "Catinfront", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Neitherletgo"}
 ORIGIN = {
     "maker": "living dik-diks, and thorny twigs",
     "today": "two people who do everything together",

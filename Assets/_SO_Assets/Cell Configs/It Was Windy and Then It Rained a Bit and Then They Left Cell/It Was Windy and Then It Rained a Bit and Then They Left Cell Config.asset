@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Windy and Then It Rained a Bit and Then They Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Windy and Then It Rained a Bit and Then They Left
+  Description: It was a sort of barn, and it was in a wood, and the back of it was open. And he came on, and he had a nice suit, and he sat down at the piano. And he shut the lid. And he looked at his watch. And everybody waited. And there was the wind, it was in the maple trees. And he opened the lid, and he shut it again. And there was some rain, and it was going on the roof, just a bit of it. And somebody coughed. And a chair did a creak. And then there were people talking, and there were people getting up, and you could hear their shoes. And he opened the lid, and he shut it. And he turned the page, there was a page. And it was four minutes and thirty three seconds. And he stood up and he did a bow. And they were so cross. And a man shouted out, good people of the town, let us chase them out of it. And the one who had written it said, they missed it. He said, there is not any such thing as nothing. And he had been in a room where it was all foam, and there was no noise in it at all, and he heard two. And there was a high one and there was a low one. And the man said, the high one is you, and the low one is you as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 99f8657176ce62c10e1befbdf08b11cb, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 170a7d11b8a120877771c2fa104f60c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dbb197a3c8be4e2c23d8179963c22cf2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9be44f18ed74b15e725aa2f526234362, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 62121200
+    RestlessExitVolume: 62118000
+    FrenzyEnterVolume: 62167600
+    FrenzyExitVolume: 62158000

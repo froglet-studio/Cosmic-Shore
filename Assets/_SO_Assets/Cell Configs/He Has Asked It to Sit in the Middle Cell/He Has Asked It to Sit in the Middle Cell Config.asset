@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Asked It to Sit in the Middle Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Asked It to Sit in the Middle
+  Description: A sea lion on the back of a small boat, over the core, and the front of the boat's coming up. He'd only gone out for some peace. He'd got a flask. And there's been a thump. And it's got on. It's sat down like it's got a ticket. It's about the weight of a car. And the front end's come up, with him on it, and he's holding on to the pointy bit, and he's looking down at it. And it's looking up at him. And there's water coming in at the low end, and it doesn't mind, it lives in it. He's asked it to sit in the middle. And it's shut its eyes. And there's another one having a look.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: faeccb2df501745b80d07b8c96518539, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1ed1f14dca99074c5daeb9000e9733a6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 46221200
+    RestlessExitVolume: 46218000
+    FrenzyEnterVolume: 46271600
+    FrenzyExitVolume: 46262000

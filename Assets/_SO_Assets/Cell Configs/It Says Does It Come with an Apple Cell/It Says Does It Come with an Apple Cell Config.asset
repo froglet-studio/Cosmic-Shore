@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Says Does It Come with an Apple Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Says Does It Come with an Apple
+  Description: A horse with its head in the window of a drive-through, and the core's the thing you talk to. She'd only wanted a coffee. They won't serve you if you walk through. It has to be a vehicle. So she's gone home, and she's come back. And there's a van in front and there's a van behind and they've been very good about it. And he's leaned out to say does she want sugar with that. And there's a horse come in. It's had the straws. It's had a look at the menu. It's having the hat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 933ef07ac24a2faeabd37510cb4ed4e7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8c13514dbdff15a5f4a061d227ebffb0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 30552200
+    RestlessExitVolume: 30549000
+    FrenzyEnterVolume: 30602600
+    FrenzyExitVolume: 30593000

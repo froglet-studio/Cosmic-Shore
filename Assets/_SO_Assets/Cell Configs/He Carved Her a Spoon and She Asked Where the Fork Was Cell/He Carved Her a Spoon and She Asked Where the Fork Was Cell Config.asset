@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Carved Her a Spoon and She Asked Where the Fork Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Carved Her a Spoon and She Asked Where the Fork Was
+  Description: He was not a talker. And there was a girl who came for the eggs. And he had got a bit of sycamore. And he had sat down with it in November. And every curl that came off it was something that he had not said. There was one for her boots. There was a very long one for a Thursday when she had looked round. And he had done the heart, and he had not thought it was enough, and he did a chain. And he did a wheel, to say that he would work. And two balls in a cage, for two children, and he had thought about it, and he had gone bright red, all by himself in a shed, in the snow. And it was February. And she came for the eggs. And he held it out. And she looked at it. And she turned it up the other way. And she said, it is a spoon. And he nodded. And she said, where is the fork. And there was a robin, on a bucket, that put its wing over its face. And he had not got anything to say. He never had. And she said, well then. And she put it in her basket, on the top, where people would see. And she said, you had better get on with the fork. Fly in through the heart, round the core, and down past the twist and the cage to the bowl.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6d053330053be21eb0cded57bd23a265, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6dca5039a1fadc6729cfe1acf97f1909, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 7800
+    FrenzyExit: 7200
+    RestlessEnterVolume: 25555200
+    RestlessExitVolume: 25552000
+    FrenzyEnterVolume: 25602600
+    FrenzyExitVolume: 25593000

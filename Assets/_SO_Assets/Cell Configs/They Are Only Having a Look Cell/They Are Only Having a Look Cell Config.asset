@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Only Having a Look Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Only Having a Look
+  Description: The core is a pillow that is just right. They only came in out of the rain. You have to lie down on them, says the young man, and he goes and stands a long way off and looks at the ceiling. So they lie down. They have got their coats on, and their shoes over the end, and their hands folded on the front like two people on a tomb. It is a bit firm, she says. He says nothing. She has a look. He has gone. All round the shop there are couples, flat on their backs, in rows, being very serious about it. In the corner there is a Mr Pollard who came to look on Tuesday. They hoover round him. Somebody has put a small card on him that says sold. The rain is coming down on the big tin roof. The young man goes along and he turns out the lights, one row at a time, and takes off his tie. There is one left by the window. It is a bit firm.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 70ac46176b02118bfe96730a7549e740, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b97f95f9d837326041e82e202e25a1f9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 139338200
+    RestlessExitVolume: 139335000
+    FrenzyEnterVolume: 139393600
+    FrenzyExitVolume: 139384000

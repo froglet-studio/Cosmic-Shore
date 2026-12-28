@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Twisted It Because He Was Worrying Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Twisted It Because He Was Worrying
+  Description: There was a man who thought of things, and he was no good at money. And he had thought of a sewing machine, and he had not told anybody, because his daughter said that it would put the ladies out of work. And he had thought of a fountain pen, and a thing for sharpening knives, and some shoes for walking on the ceiling, and there was a man in a circus who had those. And he owed somebody fifteen dollars. And he was sitting in his shop, and he was worrying. And he had a piece of wire. And he was winding it round his finger, and he let it go, and it went ping. And he looked at it. And he bent it in the middle, and he put a coil in, so that it pushed. And he put a point on one end. And on the other end he made a little hood, for the point to go in, so that it would not stick in the baby. And it was three hours. And it was finished. There has not been anything wrong with it since. And he drew it, and he sent it in, and they gave him a paper for it. And he went to the man, and he sold it to him, for four hundred dollars. And he gave him his fifteen. And he had three hundred and eighty five, and he was very happy. And the man made a million, and then he made another one. And they had them eight thousand years ago, nearly, but they did not have the hood. And everybody has had one in their trousers. And he went home, and he told his wife. And his button came off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f0e46e0eaa73bbfe00c47b24a75246, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 55f082c016bf5336fae0f340f115dbba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2660ab77cbb6a668e13c7e6924d84b50, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 35514200
+    RestlessExitVolume: 35511000
+    FrenzyEnterVolume: 35560600
+    FrenzyExitVolume: 35551000

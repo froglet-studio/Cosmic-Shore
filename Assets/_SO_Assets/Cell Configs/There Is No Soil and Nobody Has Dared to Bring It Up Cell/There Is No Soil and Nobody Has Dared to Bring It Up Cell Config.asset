@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is No Soil and Nobody Has Dared to Bring It Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is No Soil and Nobody Has Dared to Bring It Up
+  Description: It lives on a beach. It is not a nice beach, there is no sand on it, it is all stones. It goes crunch. And the wind comes straight off the sea with its mouth open. And there is this cabbage. It is just there. It is the size of a sofa. And people walk along, they are holding their hats on, and they stop. And they look at it. And they look underneath. And it is only stones. And they say, what does it. And they look at each other. And you can see them thinking, perhaps it does not know. They think, do not say anything. It has got this far. And they walk round it, very quiet. And it watches them go. It has got a root. It goes down under there, it goes down and down through all of the stones, it is as long as a bus and it is as thick as your arm, and it has got hold of England. It says to the one next door, they went all quiet again. Fly in over the stones with your head down, go up inside of the leaves where there is no wind, and do not bring it up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7950ec893a65599da94e79604d71377b, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1715292affa637f4cac3f73a4daa2139, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 55ff31b234cab979870065ac3b707249, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 36252200
+    RestlessExitVolume: 36249000
+    FrenzyEnterVolume: 36299600
+    FrenzyExitVolume: 36290000

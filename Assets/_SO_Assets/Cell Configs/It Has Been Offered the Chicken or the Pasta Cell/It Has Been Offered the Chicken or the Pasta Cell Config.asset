@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Offered the Chicken or the Pasta Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Offered the Chicken or the Pasta
+  Description: There's a rabbit and it's four foot long. They breed them. And it's a champion and it's got to go to a show, and they've bought it a seat. It's by the window. And they've put the belt on it, they had to go round twice. And the feller next to it's a salesman, and he's got on and he's said good morning, and then he's had another look. And it's sat there with its ears folded over because of the lockers. And they've come round with the trolley. And she's said chicken or pasta, and she's got half way through it and she's stopped. And it had both the salads. And there was a bit of a bump over Belgium and the feller grabbed hold of the arm, and he'd got hold of its foot. And it let him. It's a lucky one. And he's kept hold of it all the way down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dda9f22cbfd64afae466fa9234df31ac, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c3fce96b79f028fd203fce2e666b836f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 23000
+    FrenzyExit: 22400
+    RestlessEnterVolume: 84536200
+    RestlessExitVolume: 84533000
+    FrenzyEnterVolume: 84584600
+    FrenzyExitVolume: 84575000

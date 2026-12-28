@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had His Porridge Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had His Porridge
+  Description: Nobody thought anything of it. It is a hawthorn. It came in with a bag, and it had a towel, and it is not up to your shoulder, and they said the children are down the corridor. And it said, no, I am down for the hills. And there is a hush. It puts some chalk on. It has a walk round, and it looks at the bar, and it says something to the bar. And the thing is that there is nothing about it that you have not seen before. There is a crack in the pavement outside your house and there is a bit of green in it. It has lifted that. It is a slab, it took two men and a van to put that down, and a dandelion had it up by Whitsun. They do it so slowly that you never see their faces. And down it goes, and it gets underneath it, and there is a noise, like a gate. And it is up. It is up, it has got both of its arms straight, and there is a cow on the left hand one, she was not told about this, she is still eating. And you have to hold it until there are three white lights. One. And everybody is holding their breath. Two. Fly under the bar, right round the light, and do not even think about landing on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cd895433b7a9438ee89b903cf3edbed2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9d0a45da2cbee40a22d393f8724fb9c4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c6867af46081d9df0c9ebffd9f52a537, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae55a72e93cfa2575e2c8a399a8024, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8ef309a523b60ce1fc9f1208bf3f6595, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 79d607521832f25d2356f94ac96dae36, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 8036200
+    RestlessExitVolume: 8033000
+    FrenzyEnterVolume: 8083600
+    FrenzyExitVolume: 8074000

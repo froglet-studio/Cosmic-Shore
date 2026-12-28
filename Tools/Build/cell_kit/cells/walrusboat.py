@@ -17,7 +17,7 @@ SEED = 1582
 NAME = "It Was a Very Nice Boat"
 DESCRIPTION = "She came up the fjord by herself in the summer. She's from the ice, and there wasn't any, and you've got to lie on something. You can't sleep in the water, not properly. And there was this place with hundreds of them, all tied up in rows, all flat, with nobody in. She thought, well, that's kind. So she put her tusks over the side of one and got in. She weighs six hundred kilos. It went down a bit at the back. She had a look round, and she had a scratch, and she went to sleep. It went down a bit more. And in the morning there's people on the bank with coffee, and there's a man in a suit who's just come down with his keys. He's not saying anything. It was new in April. She's got one flipper over the edge. She slept for twenty hours in one last week. They put a statue up. She opened an eye when the camera went, and she turned over, and that was the other side of the boat."
 SUBJECT = "Freya the walrus sleeping on and sinking small boats in the Oslo fjord in 2022, marina."
-PARTS = {"nucleus": "Sails", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Narwhals", "membrane": "Grandhotel", "cytoplasm": ("Waxed", "even"), "sky": "Gondolas"}
 ORIGIN = {
     "maker": "a living walrus, and somebody else's boat",
     "today": "somebody who'd come down with their keys",

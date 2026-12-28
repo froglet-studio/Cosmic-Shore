@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -316,6 +317,7 @@ def build(w):
     rails(w)
     town(w)
     core(w)
+    air.fill(w, "bell", "road", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="case")
     land.first(w, "person", "stick", "lamp", "pole", "wire", "window", "wheel", "tram", "post", "gable", "house", "island", "rail", "cobble", "street", "roof", "core")
     room.open_starts(w)
 
@@ -348,7 +350,7 @@ SHOTS = {
     "street": look(at(1.55, math.tau * 3 / WAYS, 660), at(0.55, math.tau * 3 / WAYS, 560), 104, at(1.0, math.tau * 3 / WAYS)),
     "far": look(-UP * 420 + S1 * 1080, UP * 80, 104, UP),
 }
-PARTS = {"nucleus": "Sheaves", "membrane": "Gaslights", "cytoplasm": ("Leaf", "clumps"), "sky": "Rooftops"}
+PARTS = {"nucleus": "Sheaves", "membrane": "Stilldrawingit", "cytoplasm": ("Cartload", "clumps"), "sky": "Rooftops"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

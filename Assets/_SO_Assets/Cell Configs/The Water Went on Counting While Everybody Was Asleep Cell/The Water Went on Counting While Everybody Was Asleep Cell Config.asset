@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Water Went on Counting While Everybody Was Asleep Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Water Went on Counting While Everybody Was Asleep
+  Description: There had been a time before there were any o clocks. It had just been morning, and then not. And there was somebody who had wanted to know. She had been waiting for a person and he had said, soon. And she had got a bowl, it was out of a bit of olive, and it had a crack. And it dripped. And she counted. And she got to two thousand and eleven. And so she knew how long it had been. And it was not soon at all. And they made it bigger, they put it in a temple, they had one for the lawyers so that they would stop. And there was a boy had to fill it. And he had got a mat. And in the night there is not anybody, there is only the one drop, and it is getting fatter. And it hangs there. It has got the whole of the room in it upside down, and it has got the boy. And it is as long as that takes. And then it is gone, and it was a bit of your life, and it goes, tock. And he had gone to sleep. And it ran out. And it was the only time that it ever did, and nobody has got it written down, because there was nothing to write it down by. There was a bit of a night that did not have any numbers in. And a dog went across. And the moon had stopped to have a look. Fly in under the drip, from bowl to bowl, round the core, and do not hurry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c6f2286dd647e2b63af6d9f3a0a61e18, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9ae74d515cee0ded23ee60d0ab4b86a4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 7000
+    FrenzyExit: 6400
+    RestlessEnterVolume: 32838200
+    RestlessExitVolume: 32835000
+    FrenzyEnterVolume: 32885600
+    FrenzyExitVolume: 32876000

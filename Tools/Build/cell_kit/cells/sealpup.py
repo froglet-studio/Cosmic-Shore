@@ -17,7 +17,7 @@ SEED = 1382
 NAME = "She Said She Was Only Going Down There"
 DESCRIPTION = "It's nine days old and it's as white as it will ever be. She feeds it for twelve days, on something like mayonnaise, and it goes from thin to a cushion, it gets four pounds heavier every day and it can't do anything about it. Every so often she goes down the hole. There's a ring of black water there and she's gone. It lies beside it and waits. The wind makes a noise. When anything comes up it looks with the whole of both eyes, they've got tears frozen round them, but they aren't crying, it's how they keep them clean. It's you. It's quite pleased anyway. One day she'll go down there and that'll be that, and it'll wait for about six weeks, and get thinner, and then it'll be hungry enough to go and have a look."
 SUBJECT = "A white-coated harp seal pup waiting on the ice beside a breathing hole for its mother."
-PARTS = {"nucleus": "Huddle", "membrane": "Icebergtall", "cytoplasm": ("Snowday", "even"), "sky": "Fjord"}
+PARTS = {"nucleus": "Halfwayin", "membrane": "Icebergtall", "cytoplasm": ("Coastguard", "even"), "sky": "Fjord"}
 ORIGIN = {
     "maker": "living seals, and ice with a hole in it",
     "today": "a small creature waiting beside a hole",

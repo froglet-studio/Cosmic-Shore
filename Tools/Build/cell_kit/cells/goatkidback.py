@@ -17,7 +17,7 @@ SEED = 1562
 NAME = "You Can See the Shed From Up Here"
 DESCRIPTION = "It's three days old and it's been up on the bucket, and it's been up on the trough. It's been on the dog. It gets on a thing, and it puts all four feet in the space of a saucer, and it looks round, and then it wants the next thing. And it's run out of things. And there's its mother, and she's just standing there. She's only having some hay. So it backs up, and it comes at her sideways, and there's a scrabble, and it's up. It's a bit warm and it moves about, but you can see everything. You can see the shed. You can see the other shed. She's stopped chewing. There's one foot on her shoulder and one in the small of her back, and they're like four little hammers, and it's started to jump. She's got two. The other one's been watching from the bucket. It's working out if there's room."
 SUBJECT = "goat kid standing on its mother's back, playing, climbing, farmyard nanny goat with twins"
-PARTS = {"nucleus": "Scaffold", "membrane": "Foam", "cytoplasm": ("Grain", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Nearlyon", "membrane": "Barn", "cytoplasm": ("Grain", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "living goats, and nothing left to climb",
     "today": "somebody who's three days old",

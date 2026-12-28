@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Ever So Tiny and It Was a Quarter to Look Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Ever So Tiny and It Was a Quarter to Look
+  Description: It is a funfair and there is a row of glass boxes and there is a baby in every one, and they are warm. And they had come too early. And the hospitals did not have anything for them, and they said, there is nothing to be done. And there was a doctor, and he might not have been a doctor. And he had got glass boxes with a warm pipe in them. And they cost ever such a lot. And so he put them at the seaside, between the big wheel and a man who swallowed fire, and you paid to come in. And he never asked the mothers for a penny. And there was a nurse, and she put her ring on over a baby's whole hand, to show you how little it was. And there were six and a half thousand that got better. And one of them came back when she was grown up, and he said to a new father, look at her, that is how yours will be.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d07f3567961e4533766412f80cd2e335, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a95cc7b2c03a828c226b5a317b946195, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 47861200
+    RestlessExitVolume: 47858000
+    FrenzyEnterVolume: 47908600
+    FrenzyExitVolume: 47899000

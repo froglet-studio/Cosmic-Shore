@@ -217,7 +217,7 @@ SHOTS = {
     "queen": eye([-300, -60, -1130], [-420, -300, -620], 90),
     "gold": eye([1060, -40, -420], [500, -240, -100], 100),
 }
-PARTS = {"nucleus": "Reels", "membrane": "Hourglasses", "cytoplasm": ("Ring", "even"), "sky": "Undercroft"}
+PARTS = {"nucleus": "Swordinstone", "membrane": "Hourglasses", "cytoplasm": ("Ring", "even"), "sky": "Undercroft"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

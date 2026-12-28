@@ -168,7 +168,7 @@ SHOTS = {
     "tap": eye([300, 960, -640], [80, 720, 0], 88),
     "faces": eye([1010, -420, -420], [-260, -620, 0], 100),
 }
-PARTS = {"nucleus": "Flock", "membrane": "Hands", "cytoplasm": ("Feather", "even"), "sky": "Circuitboard"}
+PARTS = {"nucleus": "Donotlook", "membrane": "Hands", "cytoplasm": ("Feather", "even"), "sky": "Attheplugend"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
