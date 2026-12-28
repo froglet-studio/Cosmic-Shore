@@ -17,7 +17,7 @@ SEED = 1846
 NAME = "She Is a Bit Bigger Than Her Picture"
 DESCRIPTION = "There's a beetle in Australia, and the lady beetles are brown and they're shiny and they've got little dimples. And they're big, and they don't fly. And the men fly about looking for one. And somebody's had a beer and he's thrown the bottle out of the car. And it's brown, and it's shiny. And round the bottom it's got little dimples, so it doesn't slip. And he's come down. He's thought, hello. He's never seen anybody like her. And he's stopped on it all day in the sun, and there's three more waiting. And he wouldn't leave her, there was ants on him. And there was two men wrote it all down and they got a prize for it. And the beer people had a look, and they've changed the bottle. They took the dimples off. They did it for the beetles. And there's one or two of the old ones left about. There's one he goes back to."
 SUBJECT = "jewel beetles mating with brown beer bottles in Western Australia, a beetle on a stubby bottle"
-PARTS = {"nucleus": "Suds", "membrane": "Veins", "cytoplasm": ("Bubbles", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Suds", "membrane": "Veins", "cytoplasm": ("Bubbles", "even"), "sky": "Andthenthemouse"}
 ORIGIN = {
     "maker": "three living beetles who have never seen anybody like her",
     "today": "somebody who threw it out of the car",

@@ -17,7 +17,7 @@ SEED = 1886
 NAME = "She Has Been Asked Nicely"
 DESCRIPTION = "They've got a cottage and it's next to a field. And she's gone out to the bins, and she's left the back door. And she's come back in and there's a noise in the front room, like somebody moving a wardrobe. And there's a cow. It's on the settee. It's not sat down, it's stood on it, all four feet, it's gone right down in the cushions. And it's watching the telly. It's a programme about antiques. And she's said, shoo. And it's looked at her, and it's looked back. There's a vase on. And she's rung the farmer. And he's said, is it a big one with a white face. He said, that's Maureen. She's fine, he said, she just likes to see it to the end. So she's sat down, on the pouffe. And it was forty pounds, that vase. And they were both a bit disappointed. And she's got down and she's gone out the way she came."
 SUBJECT = "cow standing on a settee in a front room watching the television"
-PARTS = {"nucleus": "Itisgreener", "membrane": "Dontclapyet", "cytoplasm": ("Petal", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Itisgreener", "membrane": "Dontclapyet", "cytoplasm": ("Petal", "even"), "sky": "Shecomesdowneventually"}
 ORIGIN = {
     "maker": "a living cow called Maureen",
     "today": "a woman who only went out to the bins",

@@ -1982,6 +1982,16 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Shehasbeenreadysincesix | a peacock at the glass, and the hen, who has been ready since six | feathers, mirrors, hens, getting dressed |
 | Twittwoisfour | an owl with a blackboard, and three mice getting it all down | owls, mice, schools, numbers |
 | Notontheboilnow | a lobster in charge of the pan, and the cook, up on the table | lobsters, kitchens, claws, steam |
+| Itisagoodslide | a hippopotamus at the top of the slide, and those who were going to be next | playgrounds, slopes, heavy things, high places |
+| Madamorderedthefish | a penguin with a tray, and a seal who has ordered | penguins, seals, fish, dinners out |
+| Justbehindtheears | an elephant with the hose on, and somebody who brought an umbrella | elephants, water, rain, washing |
+| Itranatme | a ghost up on a chair, and the mouse | ghosts, mice, chairs, frights |
+| Andhowdidthatmakeyoufeel | a horse on the couch, and an owl who is writing it down | horses, owls, chairs, talking |
+| Donotlookround | two swans who have only just met, and a man in a boat looking the other way | swans, lakes, boats, sweethearts |
+| Shecomesdowneventually | a cow on the trampoline, and somebody who has come to do the milking | cows, jumping, milk, springs |
+| Andthenthemouse | an enormous turnip, and all of those who are pulling | roots, vegetables, gardens, pulling together |
+| Hehashadthecake | a tiger who came for tea, and the small girl who is pouring | tigers, cakes, tables, guests |
+| Atouchoffthetop | somebody in the chair, and a monkey with the scissors | monkeys, hair, barbers, chairs |
 | Blackboard | sums and drawings in chalk | puzzles, physics, chance |
 | Blueprint | a drawing office's sheet | inventions, bridges, machines, anything about to be built |
 | Circuitboard | tracks, pads and chips | computers, tape, telephones, rules that run by themselves |
@@ -2017,7 +2027,7 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A long chain of `else if` in a shader breaks without a word.** Each one is an `if` inside an `else`. With 86 outlines in one chain every sky from the
   78th on came out blank and washed over in the game, though it compiled and the offline pictures were right. The outlines now stand sixteen to a function
   (`standPart0` on); when the last is full, start another, 2026-12-27.
-- **A row along the horizon names the country.** Three hundred and fourteen outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
+- **A row along the horizon names the country.** Three hundred and twenty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
   a far one. An outline is read at once, from any distance, through prisms and a line wall, and says where the cell is without taking room from it. The best
   value of anything in the sky so far. To draw another, add its shape to the last `standPart` as distances to a few lines and ovals: ten lines, no new number,
   2026-12-27. Things a pilot could hold (a teapot, a chessman, a candle) read as well as trees do, and make the pilot small. Write a comparison and never `step()`:

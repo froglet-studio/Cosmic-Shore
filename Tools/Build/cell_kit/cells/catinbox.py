@@ -17,7 +17,7 @@ SEED = 1463
 NAME = "If It Fits"
 DESCRIPTION = "It came this morning. It took four people and it cost a great deal, and it's a cat tree, with a hammock, and a tower, and a sort of a mouse on a spring. It's stood over there by the window. This is the box. It's got a bit of tape on it still. She looked in, and she put in one foot, and then she poured herself in, and turned round twice, and she's square. She goes right up to the corners. There's some that comes over the edge, and she isn't bothered about that, she's asleep, or she's got her eyes shut at you. It's cardboard, it's warm, nobody can come up behind you. You can't have it back. There's a smaller one in the hall and she's got plans for that."
 SUBJECT = "A cat sitting in a cardboard box."
-PARTS = {"nucleus": "Itfits", "membrane": "Exactchange", "cytoplasm": ("Mailroom", "even"), "sky": "Notafool"}
+PARTS = {"nucleus": "Itfits", "membrane": "Exactchange", "cytoplasm": ("Mailroom", "even"), "sky": "Hehashadthecake"}
 ORIGIN = {
     "maker": "living cats, and somebody to keep ordering things",
     "today": "an animal that's the shape of whatever it's in",
