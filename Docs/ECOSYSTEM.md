@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Went Out Without Its Snow On, It Was Only There Five Minutes, That's Not What I Said, You Go Up, and Then You Go Down, It Had Them a Minute Ago, They Always Come Up Long in the Evening** (2026-12-25), six cells:
+
+- **It Went Out Without Its Snow On**: A hill with a cold. It's in bed with the covers up to its tree line and everybody has been told to walk quietly on it.
+- **It Was Only There Five Minutes**: A cloud that was left over a wedding too long has been towed. It's in the pound, with a big yellow boot on and a sticker.
+- **That's Not What I Said**: You shout hello and it says it's half past nine. They've got each other's echoes, two valleys, and somebody has got to carry them back.
+- **You Go Up, and Then You Go Down**: A little wave, first day. The big one is showing it the up part. It's all right at that. It isn't keen on the other.
+- **It Had Them a Minute Ago**: The wind has lost its keys. It's turned out every pocket and lifted every hat, and it's tried the same door twice in case.
+- **They Always Come Up Long in the Evening**: A tailor who does shadows. He's got them all over the floor with chalk on, and there's a boy on a box who has grown out of his.
+
 **You Have Not Changed, Tell Him to Pass the Salt, It Has Lost Its Elastic, It Can't Quite Reach, Anywhere Warm, You Have to Screw It Right Down** (2026-12-25), six cells:
 
 - **You Have Not Changed**: They have not seen each other for sixty million years. That is the mountain. And that is the hole that it came out of. They have met at a station. They have both brought flowers. It says you have not changed, and the hole says you have got so tall. They have tried it, just to see. It does not fit any more. It has got a cafe on. And they are both looking at the floor.

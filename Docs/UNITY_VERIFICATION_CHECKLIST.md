@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Went Out Without Its Snow On, It Was Only There Five Minutes, That's Not What I Said, You Go Up, and Then You Go Down, It Had Them a Minute Ago, They Always Come Up Long in the Evening (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Went Out Without Its Snow On, It Was Only There Five Minutes, That's Not What I Said, You Go Up, and Then You Go Down, It Had Them a Minute Ago, They Always Come Up Long in the Evening". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Went Out Without Its Snow On**: Up the bed from its feet, over the covers, round its nose and out past the bottle
+2. **It Was Only There Five Minutes**: In at the gate, under the cloud past the boot, and out over the wire
+3. **That's Not What I Said**: Down one valley through its echo, and over the top to the other
+4. **You Go Up, and Then You Go Down**: Under the big one where it curls, then between the two of them
+5. **It Had Them a Minute Ago**: With the wind twice round the street, up to its face, and then down to the door
+6. **They Always Come Up Long in the Evening**: Under the boy's arms, along his shadow on the floor and between the scissors
+7. Frame rate in each with the plants grown.
+
 ## 🔴 You Have Not Changed, Tell Him to Pass the Salt, It Has Lost Its Elastic, It Can't Quite Reach, Anywhere Warm, You Have to Screw It Right Down (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "You Have Not Changed, Tell Him to Pass the Salt, It Has Lost Its Elastic, It Can't Quite Reach, Anywhere Warm, You Have to Screw It Right Down". Never run in Unity. Toy Box, Cell Selector.
