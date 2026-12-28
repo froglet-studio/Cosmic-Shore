@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Goes On for Ten Minutes and Then One Walks Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Goes On for Ten Minutes and Then One Walks Off
+  Description: It is two camels, and they have got their best clothes on, and they have got bells, and carpets, and little mirrors, and a flag with their name on. And they are wrestling. And they do not bite, they have got string round their mouths. And they do not kick. They only lean. And one of them puts his neck over the other one's neck and he leans on it. And the other one leans back. And there is a lady camel, and she walks past at the start, so that they notice. And everybody sits up on the hill and has a sausage. And they go all bubbly at the mouth and it is like having a bath, and if you are in the front row you get it on you. And there are two men with a rope for each one, and when one of them has had enough he shouts, or he sits down, or he just goes home, right through all the people and their picnics. And everybody runs. And whoever wins gets a carpet. And his name was Thunder, and he was fourteen, and he only ever leaned to the left.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 37130448f22b87e416bcb7711075de1d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 344350325111b7206d2ff7860982adbd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 35405200
+    RestlessExitVolume: 35402000
+    FrenzyEnterVolume: 35451600
+    FrenzyExitVolume: 35442000
