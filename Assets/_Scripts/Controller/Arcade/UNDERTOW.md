@@ -191,7 +191,7 @@ was flown in Unity.
   candidate below shipped after its first seed is flown no further.
 
 <!-- ai-step3-table:start -->
-Search seeds 1, 2, 3; 156 matches flown so far. I1-I4 are points a seat a minute; petals are taken a seat a minute.
+Search seeds 1, 2, 3; 168 matches flown so far. I1-I4 are points a seat a minute; petals are taken a seat a minute.
 
 | Candidate | Seeds | Composite | Shipped, same seeds | I1 | I2 | I3 | I4 | Petals I1-I4 | Mean match s | Ended on target | Result |
 |---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---|
@@ -217,6 +217,7 @@ Confirm, fresh seeds 101, 102, 103 (shipped is the control on the same seeds):
 | Candidate | Seeds | Composite | Shipped, same seeds | I1 | I2 | I3 | I4 | Petals I1-I4 | Mean match s | Ended on target | Result |
 |---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---|
 | `shipped` | 101,102,103 | 6.77 | 6.77 | 5.20 | 5.62 | 4.03 | 4.17 | 0.00 / 1.87 / 1.34 / 1.39 | 52 | 12 of 12 | the bar: single seeds 6.70, 10.39, 5.98, swing 4.42 |
+| `dash120+lead1.8` | 101,102,103 | 17.20 | 6.77 | 9.80 | 14.19 | 11.79 | 13.40 | 0.00 / 4.73 / 3.93 / 4.47 | 21 | 12 of 12 | beats shipped by more than the swing |
 <!-- ai-step3-table:end -->
 
 ## Known limitations / follow-ups
