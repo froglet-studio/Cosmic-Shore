@@ -18341,6 +18341,21 @@ And ten more, from a horse stuck in a bath to a cow wearing its first prize:
 
 They ask for a field with an old bath in it, a bathroom in a flat, a snooker hall, a front path, a laboratory with a pen in it, a wood in the snow, a picnic place, a warm room with an ironing board, a kitchen table, and a showground.
 
+And ten more, from an elephant sat on a small car to a dog in a ruff at the opera:
+
+- **It Only Wanted a Scratch**: an elephant sat on a squashed car, with the core in its lap.
+- **It Has Got the Right Money and Everything**: a capybara sat on a bus next to a lady, with the core on its knee.
+- **That Is Not the One We Came Out With**: a baby owl sat up in a pram, with the core for its tummy.
+- **He Has Had to Leave the Door Up Since May**: a swallow coming down to a nest with the core in it, and five chicks round the edge.
+- **It Has Had the Sponge and It Is Looking at the Scourer**: a horse with its head in over a half door, and the core in the washing up bowl.
+- **I Do Not Think He Has Seen Us**: a big dog stood behind a small chair, with the core on the seat.
+- **There Is a Queue and It Is Mostly Them**: a cockatoo stood at a drinking fountain, with the water going over the core.
+- **He Had Only Put It Down for a Second**: a magpie over a wedding ring, with the core for the diamond.
+- **It Is Nearly Happy Birthday**: a sea lion bent round over the core, with a row of horns in front of it.
+- **It Comes In on the Second Verse**: a dog in a ruff with its paws on the front of a box at the opera, and the core between them.
+
+They ask for a road through a game park, a town bus, a garden path, a garage with the door up, a farmhouse kitchen, a waiting room, a park with a drinking fountain, a field with a marquee, a pool with seats round it, and an opera house.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Only Wanted a Scratch, It Has Got the Right Money and Everything, That Is Not the One We Came Out With, He Has Had to Leave the Door Up Since May, It Has Had the Sponge and It Is Looking at the Scourer, I Do Not Think He Has Seen Us, There Is a Queue and It Is Mostly Them, He Had Only Put It Down for a Second, It Is Nearly Happy Birthday, It Comes In on the Second Verse (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Only Wanted a Scratch**: does it read as an elephant, and do you see the car?
+2. **It Has Got the Right Money and Everything**: does it read as a capybara, and do you see that it is a bus?
+3. **That Is Not the One We Came Out With**: does it read as an owl, and do you see the pram?
+4. **He Has Had to Leave the Door Up Since May**: does it read as a swallow, and do you see the chicks?
+5. **It Has Had the Sponge and It Is Looking at the Scourer**: does it read as a horse, and do you see the bowl?
+6. **I Do Not Think He Has Seen Us**: does it read as a dog, and do you see the chair?
+7. **There Is a Queue and It Is Mostly Them**: does it read as a cockatoo, and do you see the water?
+8. **He Had Only Put It Down for a Second**: does it read as a magpie, and do you see the ring?
+9. **It Is Nearly Happy Birthday**: does it read as a sea lion, and do you see the horns?
+10. **It Comes In on the Second Verse**: does it read as a dog, and do you see the ruff?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Only Bent Down for a Drink, They Have Given It a Name So That Is That, It Has Potted Itself, It Has Had a Look at the Racing, It Never Forgets a Face and It Has Not Forgotten Yours, Left a Bit, and Down, and Stop There, It Has Cut the Crusts Off, She Has Done Four Shirts and It Has Done Them Again, It Says It Has Been Washed, It Was the Only One in Its Class (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
