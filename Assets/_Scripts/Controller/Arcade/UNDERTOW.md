@@ -116,7 +116,7 @@ Every AI Scarab HUNTS (`UndertowController.ArmHunters`): `SetExternalTargetProvi
 steering at an intercept point ahead of the nearest opposing pilot (humans preferred ×3, The
 Bends' `aiAimHumanFocus`), falling back to the arena centre — where the innermost cage and its
 wildlife are — with no rival alive. On its own 0.4 s clock it asks the juke for a committed dash
-toward the rival whenever they are within `aiDashRange` (60u), else toward the densest hostile
+toward the rival whenever they are within `aiDashRange` (120u), else toward the densest hostile
 mass (`Cell.GetExplosionTarget` — in this arena mostly the wildlife's own bodies and the bars
 they roam through) within `aiWildlifeDashRange` (50u). The plate is mirrored, so which side the
 target is on does not matter; the shove is projected off the course inside the juke as a pilot's
