@@ -5562,6 +5562,20 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 FourLeaves, MosquitoAges, FourTails, FourEyes, FourShells, FourHomes, ThreeTongues, FourEars, RainFloors (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FourLeaves**: do the four leaves still differ at 250 units?
+2. **MosquitoAges**: is the grown gnat seen as a gnat, or as a tangle of stilts?
+3. **FourTails**: is the beaver's rump taken for a head?
+4. **FourEyes**: does the cuttlefish's W read as an eye, or as a grin?
+5. **FourShells**: are the rooms of the cut nautilus seen?
+6. **FourHomes**: fly at the web. Are its threads thick enough to see?
+7. **ThreeTongues**: does the fly look like the chameleon's prey, or the snake's?
+8. **FourEars**: which of the four is not known at once?
+9. **RainFloors**: hit the giant tree's root. How much of the forest goes with it?
+
 ## 🔴 FourWings, LongerNose, FourCrowns, AppleAges, FourSeasons, WayDown, TwoGrins, DayAndNight, WhoWentBy (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

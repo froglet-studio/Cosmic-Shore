@@ -1030,6 +1030,12 @@ Each of these was wrong in the first picture and right after the change named.
 * **Two rows of waves out of step are a double helix.** Keep the rows in step.
 * **A picture cut in a slab needs a straight edge.** A bumpy edge was a postage stamp, then a jigsaw piece.
 * **Wings drawn on a grid want tiles under six units.** At seven they were steps.
+* **A head in profile is a flat outline with a bulge.** Two faces of square tiles cut to an outline, a dark ring round the eye, the mouth a notch (`profile` in sensing_figures.py). A head built of rings along a line was a barrel; the outline was named at once.
+* **A leaf needs a rim that follows its edge.** Square tiles alone make steps. Fill with small tiles, then run thin plates along the outline (`blade` in parted_figures.py). Ribs are left open.
+* **A pupil is a hole in a round rim.** A cat's slit, a goat's bar and a cuttlefish's W are named by the hole alone.
+* **Trees with a half dome for a crown are mushrooms.** Three or four round lumps closed below, on a thin trunk, are trees.
+* **Four things stacked in a corner become one.** Snake over giraffe was a bent arm. Three with sky between were named by both judges.
+* **The other three name the fourth.** A beaver's tail alone was a fish. Beside a whale's, a scorpion's and a peacock's, with two webbed feet, it was a beaver.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
