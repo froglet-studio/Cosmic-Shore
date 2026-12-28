@@ -17,7 +17,7 @@ SEED = 1461
 NAME = "It Has Done the Front Up Nicely"
 DESCRIPTION = "It's an owl that lives down a hole. It's up in the day, and it's got legs like somebody who's borrowed them. It didn't dig, a prairie dog did all that. But it's made it nice. It's gone out and got some dung, from a cow, and it's put it round the front door, and pulled it about till it was right. That's for the beetles. They come from all over, they can't believe their luck, and there's an owl. It's also put out a bottle top and a bit of foil and half a glove. That's so that people know there's somebody in. If you come up to it then it bobs, up and down, like somebody trying to see over a hedge. If you put your arm down the hole it does a rattlesnake. It's very good. You won't stay to check."
 SUBJECT = "A burrowing owl decorating its burrow entrance with cow dung."
-PARTS = {"nucleus": "Snailhouse", "membrane": "Treetown", "cytoplasm": ("Crumbs", "even"), "sky": "Longgrass"}
+PARTS = {"nucleus": "Runcible", "membrane": "Treetown", "cytoplasm": ("Crumbs", "even"), "sky": "Longgrass"}
 ORIGIN = {
     "maker": "living burrowing owls, and a living beetle or two",
     "today": "an owl with the ground floor flat",

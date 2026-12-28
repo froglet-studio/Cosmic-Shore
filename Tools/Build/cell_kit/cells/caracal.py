@@ -16,7 +16,7 @@ KEY = "caracal"
 SEED = 1242
 NAME = "It Was Going So Well"
 DESCRIPTION = "It is a sandy cat with a long black tassel on each ear, and it can jump twice its own length straight up from sitting down. It goes in among the birds as they leave the ground and hits them out of the air with both hands, two at once if it can, and works out where the floor is afterwards. This time there was a core in the way. Come up from where its back feet left, along its belly, round between its arms, past its ears, and out with the birds, who are going everywhere."
-PARTS = {"nucleus": "Mummycase", "membrane": "Templesteps", "cytoplasm": ("Feather", "even"), "sky": "Catwatch"}
+PARTS = {"nucleus": "Headdown", "membrane": "Templesteps", "cytoplasm": ("Feather", "even"), "sky": "Catwatch"}
 ORIGIN = {
     "maker": "a living caracal in dry grass, and the birds that live there",
     "today": "a creature waits for its dinner to come down",

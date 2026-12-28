@@ -16,7 +16,7 @@ KEY = "springbok"
 SEED = 1247
 NAME = "He Is Only Showing Them That He Could"
 DESCRIPTION = "When a springbok sees a lion it does not run away. It goes straight up in the air, stiff as a table, with its back bent like a bow and its nose on its knees, and a fan of long white hair opens all down its spine. Then it comes down and does it again. It is telling the lion not to bother. Lions have been seen to think about it and lie down. Some do it when there is no lion. Come in along the grass, up between the four legs and round the core, and out through the fan on his back."
-PARTS = {"nucleus": "Bagpiper", "membrane": "Geese", "cytoplasm": ("Overthebar", "even"), "sky": "Savanna"}
+PARTS = {"nucleus": "Headdown", "membrane": "Geese", "cytoplasm": ("Overthebar", "even"), "sky": "Savanna"}
 ORIGIN = {
     "maker": "a living springbok and its herd on dry grassland",
     "today": "a creature that is afraid runs away",

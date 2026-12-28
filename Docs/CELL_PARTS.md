@@ -483,6 +483,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Keepthemgoing | a man with six plates spinning, and trouble with two | discs, wheels, kitchens, thin stalks |
 | Smallbucket | a high diver on the way down to a very small bucket | falls, towers, wells, deep places |
 | Herturn | a queen playing croquet with a flamingo and a hedgehog | roses, spines, cards, gardens |
+| Runcible | an owl and a cat in a boat, with honey and a small guitar | boats, the sea, cats, owls |
+| Satonawall | an egg on a wall, and all of the horses | eggs, walls, bricks, anything cracked |
+| Threeofus | a baker, a butcher and a candle maker in one tub | threes, tubs, kitchens, barrels |
+| Besideher | a spider raising its hat to somebody on a tuffet | webs, legs, thread |
+| Paddlefaster | a moose in a canoe, and the mouse who is paddling | rivers, antlers, firs, the north |
+| Mindtheback | a man in a kilt with a very big pole on end | trunks, heather, tall things |
+| Nohurrying | a fox on a penny-farthing, and the hounds | wheels, roads, foxes, races |
+| Somebodysin | a snowball with skis, a dog and several people in it | snow, slopes, ice, round things |
+| Headdown | an ostrich at full stretch, with a jockey | feathers, running, grass |
+| Almosthamlet | an ape at a typewriter, nearly there | letters, paper, books, keys |
+| Abitofftheside | a hedge being cut into a swan | hedges, gardens, leaves |
+| Higherplease | a hippopotamus on a swing | swings, ropes, heavy things |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |

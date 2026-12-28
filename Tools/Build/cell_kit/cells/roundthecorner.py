@@ -162,7 +162,7 @@ SHOTS = {
     "lean": eye([380, 520, -520], [-60, 660, 60], 100),
     "behind": eye([260, 330, 1000], [-60, 0, -60], 108),
 }
-PARTS = {"nucleus": "Gondolier", "membrane": "Flats", "cytoplasm": ("Lastpiece", "layers"), "sky": "Chessmen"}
+PARTS = {"nucleus": "Satonawall", "membrane": "Flats", "cytoplasm": ("Lastpiece", "layers"), "sky": "Chessmen"}
 FLORA = [
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

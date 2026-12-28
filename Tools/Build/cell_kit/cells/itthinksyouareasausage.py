@@ -153,7 +153,7 @@ SHOTS = {
     "sausage": eye([980, 240, -420], [340, -380, 0], 104),
     "threads": eye([60, -200, -1000], [0, -560, -160], 86),
 }
-PARTS = {"nucleus": "Highstriker", "membrane": "Departmentstore", "cytoplasm": ("Spark", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Threeofus", "membrane": "Departmentstore", "cytoplasm": ("Spark", "even"), "sky": "Coal"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
