@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Just Jump in, It's Lovely Once You're In, Nobody Move, This One Is Only Going as Far as Leeds, They Are on Its Head, It Carries On, on the Back, Leave the Door, It Has Only Just Got In** (2026-12-25), six cells:
+
+- **Just Jump in, It's Lovely Once You're In**: It's got its toes over. It's been there four million years. There's a bit of it gone in already and that says it's lovely, and it isn't.
+- **Nobody Move**: It's dropped it. It was only small. They've all had to stand still where they are, the camels as well, and it's going through the lot with a sieve.
+- **This One Is Only Going as Far as Leeds**: They're all stood on the platform, with their collars up. It's the same ones every day. There's a big dark one, and they've all left a bit of a space round it.
+- **They Are on Its Head**: It's had everything out. It's had the barn up to look underneath. It can't see a thing without them, and nobody likes to say, and they're on its head.
+- **It Carries On, on the Back**: He was doing ever so well. Then he got to the edge. There's half a hill, and there's a village with no other side, and you've to turn over.
+- **Leave the Door, It Has Only Just Got In**: It's come in by the fire. It's trying ever so hard to sit still. Everything on the mantelpiece is holding on, and it's got its hands round a mug.
+
 **It Will Come to Me, Have You Tried Asking Somebody, It Would Not Dream of Just Rolling In, It Goes On After the Picnic, One More Chapter, It Was Up Half the Night** (2026-12-25), six cells:
 
 - **It Will Come to Me**: It got all the way up. It's stood there. It goes back down to where it was when it thought of it, and then it comes up again, and it's been doing that all day.

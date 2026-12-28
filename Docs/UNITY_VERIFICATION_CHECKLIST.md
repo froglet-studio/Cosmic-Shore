@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Just Jump in, It's Lovely Once You're In, Nobody Move, This One Is Only Going as Far as Leeds, They Are on Its Head, It Carries On, on the Back, Leave the Door, It Has Only Just Got In (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Just Jump in, It's Lovely Once You're In, Nobody Move, This One Is Only Going as Far as Leeds, They Are on Its Head, It Carries On, on the Back, Leave the Door, It Has Only Just Got In". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Just Jump in, It's Lovely Once You're In**: Up between its feet, over the toes, and round the one that's in
+2. **Nobody Move**: Down through the sieve with the sand, and round to see who's stood on it
+3. **This One Is Only Going as Far as Leeds**: Along the line, behind the ten past eight, and mind the dark one
+4. **They Are on Its Head**: Round with the drawers, under the barn, and up to where they are
+5. **It Carries On, on the Back**: Along the edge with everybody, then over, and see the back
+6. **Leave the Door, It Has Only Just Got In**: In at the door, round the gale, and along the mantelpiece
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Will Come to Me, Have You Tried Asking Somebody, It Would Not Dream of Just Rolling In, It Goes On After the Picnic, One More Chapter, It Was Up Half the Night (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Will Come to Me, Have You Tried Asking Somebody, It Would Not Dream of Just Rolling In, It Goes On After the Picnic, One More Chapter, It Was Up Half the Night". Never run in Unity. Toy Box, Cell Selector.
