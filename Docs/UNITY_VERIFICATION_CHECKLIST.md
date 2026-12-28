@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 HouseOfTwigs, RoundRoom, DressesUp, OpensItsFans, NeatRoundHole, WinterUnderneath (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HouseOfTwigs**: does the body arching out of the bag read as a caterpillar?
+2. **RoundRoom**: can the grub be told from the ring of its room?
+3. **DressesUp**: is the lower crab plainly the upper one with things growing on it?
+4. **OpensItsFans**: does the upper fish read as a fish, with its fins open, and not as a moth?
+5. **NeatRoundHole**: are the holes in the three shells seen at once?
+6. **WinterUnderneath**: does the white bank read as snow, with the lemmings under it?
+
 ## 🔴 BowlsBackwards, PaidInHoney, LarderUpstairs, TurnsEveryEgg, OneThreadEach, NoEyelids (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

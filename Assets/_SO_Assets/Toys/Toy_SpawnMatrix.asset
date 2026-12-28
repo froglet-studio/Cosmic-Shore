@@ -30297,6 +30297,90 @@ MonoBehaviour:
     - shelf: LarderUpstairsFlora
       config: LarderUpstairs Flora Time
       id: 7a330c235558560e69f06b288b35ce78
+  - Name: HouseOfTwigs
+    configs:
+    - shelf: HouseOfTwigsFlora
+      config: HouseOfTwigs Flora Charge
+      id: 35816f6a1d025ca85857e7516d72c57c
+    - shelf: HouseOfTwigsFlora
+      config: HouseOfTwigs Flora Mass
+      id: 1ea397b65e5e76a58f48d9e849109eda
+    - shelf: HouseOfTwigsFlora
+      config: HouseOfTwigs Flora Space
+      id: a73d61f9611aa9f0b8467f7a549f6693
+    - shelf: HouseOfTwigsFlora
+      config: HouseOfTwigs Flora Time
+      id: 2c209c349ee4de6365ddaf4cd041c610
+  - Name: DressesUp
+    configs:
+    - shelf: DressesUpFlora
+      config: DressesUp Flora Charge
+      id: 7d402543d8a0f76de126c41a82020ec7
+    - shelf: DressesUpFlora
+      config: DressesUp Flora Mass
+      id: b3077a78d45e6a5a2c553e64423f54f5
+    - shelf: DressesUpFlora
+      config: DressesUp Flora Space
+      id: 93f65272737c0727d12a2495efde8bb2
+    - shelf: DressesUpFlora
+      config: DressesUp Flora Time
+      id: 1757e0dc733c4e45af13a3173acc5bd3
+  - Name: RoundRoom
+    configs:
+    - shelf: RoundRoomFlora
+      config: RoundRoom Flora Charge
+      id: 9a25bd1a8906194867d56bd1feb4d9fd
+    - shelf: RoundRoomFlora
+      config: RoundRoom Flora Mass
+      id: f5fea051f41876edc4db9b290a813c5c
+    - shelf: RoundRoomFlora
+      config: RoundRoom Flora Space
+      id: 077e0f26b0205236e4f75453275a1cf8
+    - shelf: RoundRoomFlora
+      config: RoundRoom Flora Time
+      id: 34696d0f99b06f2c23ff0718783d4d02
+  - Name: OpensItsFans
+    configs:
+    - shelf: OpensItsFansFlora
+      config: OpensItsFans Flora Charge
+      id: decf46eb73918239ac989ea87f89f0ab
+    - shelf: OpensItsFansFlora
+      config: OpensItsFans Flora Mass
+      id: 3f5bf9087142be1e00e76e0b9fe2495d
+    - shelf: OpensItsFansFlora
+      config: OpensItsFans Flora Space
+      id: ae8789728b3dd6eede7f3925fae4e538
+    - shelf: OpensItsFansFlora
+      config: OpensItsFans Flora Time
+      id: 3760a7b252bf89d08e078ca16353fa29
+  - Name: NeatRoundHole
+    configs:
+    - shelf: NeatRoundHoleFlora
+      config: NeatRoundHole Flora Charge
+      id: 1f236f53df578afad4f18d5460a84e5f
+    - shelf: NeatRoundHoleFlora
+      config: NeatRoundHole Flora Mass
+      id: bed3f9d1af80534e1c5436a2797cb4a8
+    - shelf: NeatRoundHoleFlora
+      config: NeatRoundHole Flora Space
+      id: 18dd52edc3b4cc663495dd31a66c8a29
+    - shelf: NeatRoundHoleFlora
+      config: NeatRoundHole Flora Time
+      id: 49a2167aa4f4654dd254963943d35a78
+  - Name: WinterUnderneath
+    configs:
+    - shelf: WinterUnderneathFlora
+      config: WinterUnderneath Flora Charge
+      id: f34c60e0194134ea2ea27a3ee0b1c99c
+    - shelf: WinterUnderneathFlora
+      config: WinterUnderneath Flora Mass
+      id: 58ffe6e41e53ab5a4aa12ee70f342296
+    - shelf: WinterUnderneathFlora
+      config: WinterUnderneath Flora Space
+      id: 685357b42398c2a669789eb37a0ee1bc
+    - shelf: WinterUnderneathFlora
+      config: WinterUnderneath Flora Time
+      id: a274af2fdbdcae90c22588c3755c2313
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -34684,6 +34768,18 @@ MonoBehaviour:
     Description: "She hangs every egg on a thread of its own. Ants walk past underfoot, and hungry brothers cannot reach hungry brothers. Each element is its own plant."
   - Species: LarderUpstairs
     Description: "Stairs are the best lock there is. Each element is its own plant."
+  - Species: HouseOfTwigs
+    Description: "It cuts every stick itself and never moves out. When it goes to supper, the house comes too. Each element is its own plant."
+  - Species: DressesUp
+    Description: "Hooks all over its shell, and it hangs the whole neighbourhood on them. When it moves house it changes clothes. Each element is its own plant."
+  - Species: RoundRoom
+    Description: "A wasp too small to notice asks the oak for a house, and the oak builds it, walls and larder and all. Each element is its own plant."
+  - Species: OpensItsFans
+    Description: "On most days it walks about the sand on its fingers. Frighten it, and it is suddenly three times the fish. Each element is its own plant."
+  - Species: NeatRoundHole
+    Description: "It folds a clam up in its foot and licks until it is through. The beach is full of its little round doors. Each element is its own plant."
+  - Species: WinterUnderneath
+    Description: "The snow is a roof, a quilt and a secret. Upstairs somebody is listening very hard. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
