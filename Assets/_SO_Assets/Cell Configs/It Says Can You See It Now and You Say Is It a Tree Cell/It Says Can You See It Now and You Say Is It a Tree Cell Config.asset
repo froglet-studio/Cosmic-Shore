@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Says Can You See It Now and You Say Is It a Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Says Can You See It Now and You Say Is It a Tree
+  Description: It is a tiny thing. It is on the hill, down in the short grass, and you have to be lying on your front. And it has got a face, it is white and it has a yellow spot, it looks like somebody that has just woken up. And there was an old woman who could not see the end of her own knitting. And they told her, you want some of that. And she went up the hill to find it. And she could not see it. She went up and down, she had got her hands out, she was saying, excuse me. She was talking to a sheep. And it thought, this is no good. So it went and got the biggest pair of glasses that there is. And it put them on, and it stood right in front of her. It said, what about now. And she looked. And she said, is it a tree. It said, no. She said, oh, there you are. She said, have you always had such a lovely face. Fly up to the nose, go through the left eye, and come back out through the right one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: babeaf1c55ca2eac6c36bed6a5edfc4f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 56e2822985aafefaa131f689f439eb40, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 7700
+    FrenzyExit: 7100
+    RestlessEnterVolume: 3610200
+    RestlessExitVolume: 3607000
+    FrenzyEnterVolume: 3656600
+    FrenzyExitVolume: 3647000

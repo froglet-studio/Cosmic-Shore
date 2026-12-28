@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Sat Down for a Minute and It Was in October Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Sat Down for a Minute and It Was in October
+  Description: He was going to do the gate. He had the hammer. And he thought, I will just have five minutes. And it was nice there, it was out of the wind, he had got his back against the hedge. And he shut his eyes. And there is this stuff in the hedge, it is a creeper, it does not look like anything. It does its flowers and nobody says a word. And then all of the leaves come off, and there it is. It is white. It is all in curls, it is over everything, it looks as if a cloud had got caught. And it came along the top. And it came to him. And it thought, well, he is not using it. And he had been clean shaven for fifty years. And people went by, on the road, and they took their hats off. There was a woman who put down a turnip. And in March there was a wren in it, she had got four eggs in there, under the chin. And his wife came out. She said, have you done that gate. Fly in at the whiskers, up past the eyes, and do not wake the wren.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b3a31e03226ee3e4f7320e590882a0aa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c09dc2c2d28acaa33ac76f55176c8a90, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2500
+    RestlessExit: 2300
+    FrenzyEnter: 7300
+    FrenzyExit: 6700
+    RestlessEnterVolume: 11939200
+    RestlessExitVolume: 11936000
+    FrenzyEnterVolume: 11986600
+    FrenzyExitVolume: 11977000

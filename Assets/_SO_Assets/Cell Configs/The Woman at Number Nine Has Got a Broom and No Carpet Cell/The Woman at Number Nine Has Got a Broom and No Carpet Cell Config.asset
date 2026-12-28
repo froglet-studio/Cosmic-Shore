@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Woman at Number Nine Has Got a Broom and No Carpet Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Woman at Number Nine Has Got a Broom and No Carpet
+  Description: It is nobody's business. She has been there since before the houses. And she has got a cat, well, a lot of people have got a cat. But there are no carpets. The man went in to read the meter, and he said it was all boards. And there is a broom by the door. And he said to her, that is a nice broom. And she said, it is the old one, I have the other one for best. And out the back she has got this flower. It has got veins on it, like the inside of an eyelid. It smells as if something has died and then gone out again. And it has got all these little pots down the stalk with a lid on, and he lifted one up. He should not have. He was gone from the Tuesday until the Thursday. They found him on top of the church. He was quite all right, he said the view was lovely. He said that he had been given a lift. And he will not say who by, but he has had the carpets taken up. Fly in along a vein to the dark in the middle, and come out low, by the pots, and leave the lids.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c76c4135f038019c61c4f95e2fcf6f36, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 43927522a12f1b905b45c0deedb1bd31, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: feb1c09313c06ee2a4874cbed557db32, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 6500
+    FrenzyExit: 5900
+    RestlessEnterVolume: 13974200
+    RestlessExitVolume: 13971000
+    FrenzyEnterVolume: 14021600
+    FrenzyExitVolume: 14012000
