@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Do Not Wake It Up, Can You See the Sea Yet, Do Not Bite It, It Goes All the Way to Leeds, It Has Asked How Far It Is to Holland, It Is Not Decent Yet, It Pulls (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Wake It Up, Can You See the Sea Yet, Do Not Bite It, It Goes All the Way to Leeds, It Has Asked How Far It Is to Holland, It Is Not Decent Yet, It Pulls". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Wake It Up**: Along the rooftops behind it, and don't knock a slate off
+2. **Can You See the Sea Yet**: Up past the big one and round the little one, it'd like a hand
+3. **Do Not Bite It, It Goes All the Way to Leeds**: Up the road until it goes round the fork, then off
+4. **It Has Asked How Far It Is to Holland**: Along the planks, the whole way, she'll do you a tea at the end
+5. **It Is Not Decent Yet**: Round the back of the door, but knock
+6. **It Pulls**: Over the lead, not under, it's bound to get up
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Only Hanging On by a Bit, It Is Fragile, It Says, Mind the Camels, Turn It Down a Bit, That Was In, No, No, We're Just Off (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Only Hanging On by a Bit, It Is Fragile, It Says, Mind the Camels, Turn It Down a Bit, That Was In, No, No, We're Just Off". Never run in Unity. Toy Box, Cell Selector.

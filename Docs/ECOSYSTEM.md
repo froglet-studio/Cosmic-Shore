@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Do Not Wake It Up, Can You See the Sea Yet, Do Not Bite It, It Goes All the Way to Leeds, It Has Asked How Far It Is to Holland, It Is Not Decent Yet, It Pulls** (2026-12-25), six cells:
+
+- **Do Not Wake It Up**: The moon is sleepwalking. It has got its nightshirt on and its arms out and it is going along the tops of the houses, one after another. Everybody is at the window in case it gets to the end.
+- **Can You See the Sea Yet**: A small hill has got up on a big hill's shoulders to see if it can see the sea. It says it can see a bit of blue. The big hill has said that it will be the sky again.
+- **Do Not Bite It, It Goes All the Way to Leeds**: A giant is eating a road. He has got it round a fork, and he is sucking up the end, and the white lines are going in one at a time. There is a man in a van on it who has started waving.
+- **It Has Asked How Far It Is to Holland**: The pier was only going to go as far as the end. It has kept going. There is a lady at the front of it selling tea and every morning the shore is a bit smaller, and she has not mentioned it.
+- **It Is Not Decent Yet**: The horizon has got a sign hung on the handle. The day is behind there getting changed. A cleaner has come with a trolley and knocked, and a voice has said not yet, and a bit of orange got out under the door.
+- **It Pulls**: The tug has to take the iceberg out twice a day. It pulls. It has seen another iceberg over there and it has sat down, and it is no good, you cannot make it.
+
 **It Is Only Hanging On by a Bit, It Is Fragile, It Says, Mind the Camels, Turn It Down a Bit, That Was In, No, No, We're Just Off** (2026-12-25), six cells:
 
 - **It Is Only Hanging On by a Bit**: The glacier has got a wobbly bit at the front and it has been wobbling it with its tongue since breakfast. All the seals have come to watch. Somebody has offered to tie it to a ship.
