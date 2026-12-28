@@ -620,16 +620,29 @@ namespace CosmicShore.Core
                 resolution: Resolution.Lazy
             );
 
-            // Platform sign-in (Steam / Google / Apple) behind the sign-in UI (Docs/MENU_REDESIGN_B.md §54). The
-            // login branch replaces NoPlatformSignIn - every provider unavailable - with the real providers; it keeps
-            // passing AccountDeletionService through for Delete account. PasswordPlatformSignIn wraps it: the
-            // TEMPORARY UGS username/password cross-play sign-in (PasswordSignInConfigSO switches it off).
+            // Platform sign-in (Steam / Google / Apple) behind the sign-in UI (Docs/MENU_REDESIGN_B.md §54), built
+            // as wrappers that each answer for their own provider and pass the rest inward. NoPlatformSignIn is the
+            // core: every provider unavailable, and Delete account through AccountDeletionService.
+            // GooglePlatformSignIn answers for Google on desktop (GoogleSignInConfigSO switches it on).
+            // PasswordPlatformSignIn is the TEMPORARY UGS username/password cross-play sign-in
+            // (PasswordSignInConfigSO switches it off).
             builder.RegisterFactory<IPlatformSignIn>(
-                c => new PasswordPlatformSignIn(
-                    new NoPlatformSignIn(c.Resolve<AccountDeletionService>()),
-                    PasswordSignInConfigSO.LoadOrDefault(),
-                    c.Resolve<AuthenticationServiceFacade>(),
-                    () => UGSDataService.Instance ? UGSDataService.Instance.FlushAllAsync() : System.Threading.Tasks.Task.CompletedTask),
+                c =>
+                {
+                    var auth = c.Resolve<AuthenticationServiceFacade>();
+                    System.Func<System.Threading.Tasks.Task> flush =
+                        () => UGSDataService.Instance ? UGSDataService.Instance.FlushAllAsync() : System.Threading.Tasks.Task.CompletedTask;
+                    return new PasswordPlatformSignIn(
+                        new GooglePlatformSignIn(
+                            new NoPlatformSignIn(c.Resolve<AccountDeletionService>()),
+                            GoogleSignInConfigSO.LoadOrDefault(),
+                            auth,
+                            flush,
+                            () => PlayerDataService.Instance ? PlayerDataService.Instance.CurrentProfile?.Identity?.DisplayName : null),
+                        PasswordSignInConfigSO.LoadOrDefault(),
+                        auth,
+                        flush);
+                },
                 lifetime: Lifetime.Singleton,
                 resolution: Resolution.Lazy
             );

@@ -2726,6 +2726,15 @@ REGION went in before Account without a Frogma round: `RegionSettingsView`, the 
 **Testing without providers.** Context menus: `SignInChooser` > Preview: choose / Google in the browser / Google did not
 finish / Steam signs you in; `AccountSettingsView` > Preview: link conflict / delete account.
 
+**Google is built behind the seam (2026-12-28, not run in Unity; ships OFF).** `GooglePlatformSignIn` answers for
+`SignInProvider.Google` on Windows, macOS, Linux and in the editor: the "Finish in your browser" face now waits on a
+real sign-in (`GoogleBrowserSignIn`), LINK on the Account row links, and the link conflict's Fly saves this pilot,
+signs the device in as the Google account's pilot and closes the game. The conflict cards show names only (this pilot's
+name and `GoogleSignInConfig.otherPilotName`): a pilot the game is not signed in as cannot be read, so
+`PilotSummary.NameOnly` shows no counts. The button stays locked until `Assets/Resources/GoogleSignInConfig.asset` is
+switched on (`Tools/UGS/README.md`, "Switching on Sign in with Google"), and on phones and the browser Toybox, which
+need Google's own SDK. Steam and Apple are unchanged.
+
 **Marks are stand-ins.** `chrome_provider_steam / google / apple` (and `chrome_person`) are first-party angular glyphs.
 Google's and Apple's brand rules require their own marks on sign-in buttons: the login branch drops the official
 sprites into `SignInProviders.asset`, and every button picks them up.

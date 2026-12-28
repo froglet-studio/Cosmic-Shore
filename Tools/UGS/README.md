@@ -24,6 +24,7 @@ or write to the backend goes through Shombith first.
 | `Commerce/entitlements.js` | Paid content, kept apart from fair play (R14): episode tokens and owned episodes in the protected key `PLAYER_ENTITLEMENTS`. A token is created only from an order its storefront confirmed, counted from the script's own `STORE` table, once per order | T3 |
 | `Commerce/entitlements.test.cjs` | `node Tools/UGS/Commerce/entitlements.test.cjs` | T3 |
 | (no file) | Game Center sign-in on iOS is a dashboard identity provider plus `Assets/Resources/MobileSignInConfig.asset`, below | T1 |
+| (no file) | Sign in with Google on desktop is a dashboard identity provider plus `Assets/Resources/GoogleSignInConfig.asset`, below | sign-in |
 | `CloudCode/launch-flags.js` | The live flags every build reads once after sign-in: the remote kill switches for the five gates, the minimum and recommended versions with their update links, disabled modes and an optional message. The flags are set only here (`Docs/LAUNCH/LIVE_FLAGS.md`) | launch |
 | `CloudCode/launch-flags.test.cjs` | `node Tools/UGS/CloudCode/launch-flags.test.cjs`: refuses an invalid flags document (semver, kill-switch names, GameModes names) | launch |
 | `CloudCode/tumult-pilots.js` | The player's own Tumult pilots for their crew (at most five, one per callsign), read from Tumult's Worker with the UGS secret `TUMULT_SYNC_SECRET`; answers `linked: false` when no Tumult account signs in with this Cosmic Shore account (`Docs/Pilots/TUMULT_PILOTS.md`) | pilots |
@@ -305,6 +306,41 @@ starts only when the switch is on. It uses Play Games' automatic sign-in only an
 4. Build to an Android phone signed in to Play Games (a tester account on the Play Games Services testers list while
    the project is unpublished) and run the "Play Games sign-in" checks in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 5. **Production:** publish the Play Games Services project, add the provider to production, ship with the config on.
+
+## Switching on Sign in with Google (the Google button; Windows, macOS, Linux, the editor)
+
+Off in the game: `GoogleSignInConfig` ships `signInWithGoogle: 0` with no client ID, so the Google button of the sign-in
+window and the Google row of Settings > Account stay locked. Code: `Assets/_Scripts/System/Systems/Authentication/Google*.cs`
+(`GooglePlatformSignIn` is the provider; no package, no plugin). The player chooses a Google account in their own
+browser ("Finish in your browser"), Google posts an ID token back to `127.0.0.1` on the player's computer, and UGS signs
+in with it (`SignInWithGoogleAsync`). The game asks Google for the account's ID only (`scope: openid`): no email, no name.
+
+This is NOT Google Play Games (above): that one is silent, Android only and a different UGS provider, so the same person
+is a different pilot there until one is linked to the other. A phone and the browser Toybox keep the Google button
+locked: Google does not allow the `127.0.0.1` hand-back for phone apps, so a phone needs Google's own SDK (a new Gradle
+and CocoaPods dependency, not added).
+
+1. **Google Cloud console** (any project the studio owns; the Play Games one will do): APIs & Services > OAuth consent
+   screen, set up as External with the game's name. Then Credentials > Create credentials > OAuth client ID, type **Web
+   application**. Under **Authorized redirect URIs** add exactly these three, with no slash and no path after the port:
+   `http://127.0.0.1:51731`, `http://127.0.0.1:51732`, `http://127.0.0.1:51733` (the `loopbackPorts` of the config; the
+   game uses the first that is free). Copy the **client ID** (`…apps.googleusercontent.com`). The client secret is never
+   used and must not be put in the repo.
+2. **UGS dashboard**, development environment (through Shombith, who owns the backend): Player Authentication > Identity
+   providers > Add > **Google**, with that client ID. UGS takes a Google sign-in only when it was made for this ID.
+3. **The game:** in `Assets/Resources/GoogleSignInConfig.asset`, paste the ID into `webClientId` and tick
+   `signInWithGoogle`. Run the "Sign in with Google" checks in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+4. **Production:** publish the consent screen (while it is in Testing only the listed test accounts can sign in), add
+   the provider to production, ship with the config on.
+
+Why a Web application client and not a Desktop one: UGS's Google provider holds ONE client ID and takes only tokens made
+for it, and the phone SDKs can only ask for a token made for a Web application client. A Desktop client's tokens carry
+its own ID, so desktop and phone could never be the same pilot. A Web application client's code exchange needs its
+secret, which a game cannot keep, so the game asks for the ID token itself (`response_type=id_token`, `form_post`),
+bound to the request by `state` and `nonce`.
+
+Adding `profile` to `scope` shows the Google account's name on the Account row (for that launch only, never saved). It
+is personal data: `Docs/Legal` and the store labels must name it before it is switched on.
 
 ## Switching on server-owned episode tokens (T3)
 

@@ -65,6 +65,44 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Sign in with Google on desktop: the Google button signs in through the browser (`claude/nifty-gates-zimj65`, 2026-12-28) — NOT EDITOR-VERIFIED
+
+**What landed:** `GooglePlatformSignIn` (the `IPlatformSignIn` behind `SignInProvider.Google`), `GoogleBrowserSignIn`,
+`GoogleLoopbackListener`, `GoogleIdToken`, `GoogleSignInConfigSO` + `Assets/Resources/GoogleSignInConfig.asset`
+(**ships off**), `UgsPilotSession` (the save / sign-out / close steps `PasswordPlatformSignIn` had, now shared).
+`AppManager` registers Password(Google(No)). Setup: `Tools/UGS/README.md`, "Switching on Sign in with Google".
+
+**What ran without Unity:** `unity_refcompile` (player and editor), `gates.sh`, and the listener itself in a real
+Chromium: a posted token is handed over, an answer with another sign-in's `state` is refused and the wait goes on, a
+token left after the `#` is relayed, `access_denied` is reported, a port in use is skipped, a timeout cancels.
+**Never run:** any call to Google or to UGS (there is no client ID yet), and nothing in the editor.
+
+**With the config OFF (today's build), nothing may change:**
+1. Authentication.unity, Play with no saved session: the Google button is dimmed and pressing it shows the "not
+   available yet" toast, as before. Settings > Account: the Google row is locked, as before.
+2. Test Runner > EditMode > `GoogleSignInTests`: 12 pass. `PlatformSignInAndEntitlementsTests` still pass.
+3. Settings > Account > Sign out (signed in with a username): saves, signs out and stops Play, as before
+   (`UgsPilotSession` now runs those steps).
+
+**With the config ON (after the three setup steps, development environment):**
+4. Sign-in window: the Google button is at full strength and takes the pad's focus after Sign in with Username. Press
+   it: the window shows "Finish in your browser" with Open again and Cancel, and the browser opens Google's account
+   chooser.
+5. Choose an account: the tab says "You are signed in", the game goes on to the pilot-name step (a new Google account)
+   or the menu (a returning one). Stop Play, Play again: the same pilot, with no window.
+6. Cancel while waiting: back to the chooser. Open again: a second tab opens and the first tab, if finished now, says
+   "Sign-in did not finish" and changes nothing. Close Google's tab without choosing and wait: after `timeoutSeconds`
+   the window says the sign-in did not finish, with Try again.
+7. Another program on port 51731 (`python3 -m http.server 51731 --bind 127.0.0.1`): the sign-in still works, on 51732.
+8. As a guest, Settings > Account > Google > LINK, with a Google account that has no pilot: the row reads linked, and
+   Sign out appears. Sign out, sign in with Google: the same pilot, progress kept.
+9. As a second guest (new profile), LINK the SAME Google account: the conflict window opens with this pilot's name and
+   "your Google pilot", and no counts on either card. Keep: nothing changes. Fly: this pilot is saved, the game stops,
+   and the next Play is the Google pilot.
+10. A Windows IL2CPP player: step 5 once (sockets and `Application.OpenURL` in a built player).
+11. Android, iOS and the browser Toybox: the Google button stays locked (`GoogleBrowserSignIn.IsSupported`).
+
+
 ### 🔴 Ninety-six more caves, from Somebody Has Put a Towel On It to He Threw It Up and It Has Not Come Down (2026-12-28)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what the core is, can you fly right round between the core and the walls, and are the plants and creatures alive?
