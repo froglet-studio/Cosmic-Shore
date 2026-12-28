@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came by Sea and It Was Packed by Somebody Who Loved It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came by Sea and It Was Packed by Somebody Who Loved It
+  Description: It said fragile. It said it on every side, in red, and somebody had gone over it twice. And it had come eleven thousand miles. It had been in a hold with a tractor, and it had been dropped at a place where they do not say. And there was a man with a bar. And he had got the front off. And it was all curls, there was nothing but curls, they came out over his boots like the hair of somebody enormous. And he put his hand in. And he went in up to the elbow, and it was dry in there and it smelled of a wood, and it was a wood that he had never been to. And he could not feel anything. And he went in up to the shoulder. He had got his cheek against it. And there was a piece of paper. And it was folded very small. And he could not read it, it was not in letters that he knew, it was only one line. And he turned it round. And you could tell, you know, by how it was written. It had been pressed very hard. And he put it in his top pocket. And he started again. He took the curls out one at a time, and he put them in a row. And his tea went cold. And there was a light coming up through them. Fly in at the open side, through the curls, round the core, gently, and out by the lid.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a7d0dd7f284828ad5e32d2b3868a5f5a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 02d57d53a792128f9390c811ee5d4e86, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 17032200
+    RestlessExitVolume: 17029000
+    FrenzyEnterVolume: 17080600
+    FrenzyExitVolume: 17071000

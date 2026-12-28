@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, He Had Not Made One for Seventy Years and It Still Went to There Is a Rope on the Bottom of the Sea and It Is Talking (2026-12-27, `claude/forest-cells-171`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{whistlewood,lotusrootwood,annattowood,dillwood,toothpickwood,veneerwood,espartowood,marquetrywood,woodwoolwood,combwood,lacquerwood,guttaperchawood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Had Not Made One for Seventy Years and It Still Went: in at the end, along the bore, round the core, and out by the notch as a note.
+- [ ] You Can Break It in Two but You Cannot Make It Let Go: in through any of the holes, along the threads, round the core, and out through the other half.
+- [ ] It Is a Small Red Hedgehog and It Has Got a Lipstick In: in between the bristles, through the open lid, round the core, and out with some on you.
+- [ ] They Were All in the Lift Together and Nobody Said a Word: in over the rim, down between the cucumbers, round the core, and up and out before the lid.
+- [ ] It Is a Hedgehog and It Has Been Told to Mingle: in between the sticks, round the core, mind the cheese, and stay as long as you like.
+- [ ] They Unrolled It and It Went All the Way to the Back Gate: in along the sheet, round and round with it, past the core, and out at the back gate.
+- [ ] It Is Made of Grass and It Has Danced Holes in Two Floors: in along a ribbon, round and round the plait, round the core, and out at the toe.
+- [ ] It Is Perfectly Flat and He Fell down Four Flights of It: in over the steps, up or down, round the core, and do not stare.
+- [ ] It Came by Sea and It Was Packed by Somebody Who Loved It: in at the open side, through the curls, round the core, gently, and out by the lid.
+- [ ] There Is One Knot and It Is from When You Were Small: in between the teeth, round the core, through the knot, and out smooth.
+- [ ] It Is the Twenty Ninth Coat and There Is a Fly in the Room: in over the rim, down from red to black to red, round the core, and touch nothing.
+- [ ] There Is a Rope on the Bottom of the Sea and It Is Talking: in at the cut end, along the cable, three times round the core, and out under the ship.
+
 ## 🔴 Twelve forests, She Only Wanted Somewhere to Put the Children to He Has One Tooth and He Has Found Something to Do with It (2026-12-27, `claude/forest-cells-170`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{barkbeetlewood,stomatawood,xylemwood,spanglegallwood,mameywood,acaiwood,arganwood,marjoramwood,spurtlewood,tanbarkwood,leafscarwood,arrowrootwood}.py`.
