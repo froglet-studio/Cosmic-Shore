@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Looking for the Gap in the Curtain Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Looking for the Gap in the Curtain
+  Description: The core is where he is now. He did his last joke, and he took a bow, and he took a step back, and he could not find the way through. He had come in by it. So he has gone along to the left, very slowly, feeling with his hands. You can see just where he is. They thought that it was the end, and they had all got their coats on, and now they have sat down again. He has gone along to the right. A lady in the circle has had to be fanned. He has got his foot in something, it was a bucket. He has done seventeen minutes. It is the best thing that he has ever done, and he does not know that he is doing it. On the other side there is a dog on a ball, and it is on next, and they are all being very quiet, and the man who pulls the rope has got his hand on it. Nobody has got the heart.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 38487566e24bdcab8ec744dca9a569fd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 10168f8cfbf68a2b537241657c214738, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 24900
+    FrenzyExit: 24300
+    RestlessEnterVolume: 298903200
+    RestlessExitVolume: 298900000
+    FrenzyEnterVolume: 298965600
+    FrenzyExitVolume: 298956000

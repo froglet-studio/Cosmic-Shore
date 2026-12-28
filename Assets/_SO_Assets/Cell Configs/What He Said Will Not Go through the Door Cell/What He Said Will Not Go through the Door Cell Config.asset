@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: What He Said Will Not Go through the Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: What He Said Will Not Go through the Door
+  Description: The core is what he said. In here it comes out in a balloon, and you have to take it with you when you go. Most people just say hello, and it goes in a pocket. He had only popped in to borrow a cup of sugar. But she asked him how his knee was. So now he is on the outside, and she is on the inside, and it is in the doorway, and it does not go any further. He has tried it sideways. She got a word in, at about ten to four, but it was only a little one, and it has gone flat. All the balloons that anybody ever left behind are up there on the ceiling. There is a very old one that says, mind that step. You can let it down, but you have to take it back first, and he has never been a man who takes anything back. He has just remembered something about his other knee.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b2e464696472f36453bbb2b0cc8bd6f8, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6a9904770cef799edcccad19082f747b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8eccbbc163228eaeba7b79c9a8d298f9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13600
+    RestlessExit: 13400
+    FrenzyEnter: 26800
+    FrenzyExit: 26200
+    RestlessEnterVolume: 362850200
+    RestlessExitVolume: 362847000
+    FrenzyEnterVolume: 362904600
+    FrenzyExitVolume: 362895000

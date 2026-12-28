@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Put It Back the Wrong Way Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Put It Back the Wrong Way Up
+  Description: The core is the middle of it. It is the only bit that is still in the right place. They took it away in September, on four hundred lorries, and it has come up beautifully, you can see all the colours. And they have put it back, and somebody had the drawing the other way round. The top is at the bottom. It is standing on a bit about as big as a table. The goats have not said anything. They had a look at one another, and they have gone on. The hotel with the view has now got a view of the car park, and they have put the prices up. There is a man who had got nearly to the top, he had been at it for nine days, and he has just been told. He is having a sit down. The river has stopped to think. They say that it can stay like that until Monday, if nobody leans on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 896f3a11ba7b8757042d2efbe864881e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cbd08d1672a6f52bce59bd12542b7787, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c86f9842c44e32b4bbfa8a13809eef5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 326335200
+    RestlessExitVolume: 326332000
+    FrenzyEnterVolume: 326395600
+    FrenzyExitVolume: 326386000
