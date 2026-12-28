@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Would Like to Know Who Has Been at Them as Well Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Would Like to Know Who Has Been at Them as Well
+  Description: A tortoise in the strawberries with the core in its mouth, and it's all down its chin. He'd got nets on. He'd got a tin with a string for the blackbirds. He'd sat up two nights with a torch, for the slugs. And there was a row went, and there was another row went. And he'd be stood there with his hands on his hips, and the tortoise'd be stood there next to him, looking at the row. It did shake its head. He'd said to it, it's a disgrace. And then it's come up to be picked up, and it's red from here to here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5d66d7b96a6a55f432fbe9b0eed43e30, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 17b11f7ae4a52e6842fe067c023ab4b8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 67325200
+    RestlessExitVolume: 67322000
+    FrenzyEnterVolume: 67374600
+    FrenzyExitVolume: 67365000
