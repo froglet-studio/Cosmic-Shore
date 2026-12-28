@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Have Not Said Anything to It, There Is Not Room for the Band, He Has Got a Chair in There Now, It Had Only Just Sat Up, There Is a Good Bit Near the End, The Other Wing Is in Holland** (2026-12-25), six cells:
+
+- **They Have Not Said Anything to It**: It does stick out. It is a street of little houses, all the same, and then there is a thumb. It is six floors. It has got a bandage on. It has got a very nice front door. It has tried bending down. The rest of them have all got their curtains drawn on that side, and it is only trying to get a bus.
+- **There Is Not Room for the Band**: They have all jumped on the bandwagon. They ran along behind and they jumped. There are six hundred. The springs have gone. It is going down on that side. And there, a long way back, sat on the kerb with a tuba each, is the band, and one of them says well we will get the next one.
+- **He Has Got a Chair in There Now**: There is a fly in the ointment. He has been in since the spring. It was a shock, but it is very good for his knees. He has got it nice. He has cut steps. Every so often the lid comes off and there is a great big face, and it says there is a fly in this, and he says good morning.
+- **It Had Only Just Sat Up**: He has hit the nail on the head. Everybody clapped. It is a big nail, it is as tall as the chapel, and it had only just put its glasses on. It has gone in up to the collar. It has not said a word. He has got the hammer behind his back and he is reading a notice about bicycles.
+- **There Is a Good Bit Near the End**: I have a bone to pick with you, she said. So he has come. It is forty yards long. She has got one end. They are not speaking. They have been going since Friday with a little fork each and they have nearly met in the middle, and to be fair, he says, it was very good gravy.
+- **The Other Wing Is in Holland**: They came home on a wing and a prayer. That is the wing. The other one is in Holland. There are nine of them sat along it in a row with their legs hanging down, and the wind is lovely, and the vicar is at the front doing the prayer, and he has got to the end of it, and he has started again.
+
 **It Is Minding Them, It Is Quite Nice Down Here, They Forgot to Get In, There Is a Ship in It, It Is Lovely Up There Apparently, He Only Wanted Some Air** (2026-12-25), six cells:
 
 - **It Is Minding Them**: The cat has got your tongue. It has got his as well. It has got them all, in a tin. It is a very quiet town. They go past on their bicycles and nod. The cat is sat on the lid. And at night, if you go right up close, they are all in there going on about the weather.

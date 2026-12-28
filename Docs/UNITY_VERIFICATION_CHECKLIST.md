@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Have Not Said Anything to It, There Is Not Room for the Band, He Has Got a Chair in There Now, It Had Only Just Sat Up, There Is a Good Bit Near the End, The Other Wing Is in Holland (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Have Not Said Anything to It, There Is Not Room for the Band, He Has Got a Chair in There Now, It Had Only Just Sat Up, There Is a Good Bit Near the End, The Other Wing Is in Holland". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Have Not Said Anything to It**: Come in at the nail and go down the thumb to its front door, then along the queue at the bus stop and out over the street
+2. **There Is Not Room for the Band**: Chase them up the hill, go under the wagon between the wheels, and carry on over the top to the band
+3. **He Has Got a Chair in There Now**: Go round inside the jar, down over the arm of the chair, then follow his steps round and round to the bottom
+4. **It Had Only Just Sat Up**: Straight at its glasses, once round under its hat, then over to him and round the back of the hammer
+5. **There Is a Good Bit Near the End**: Go in at his end, along the top of the bone, and come out at hers without saying anything
+6. **The Other Wing Is in Holland**: In along the front past their boots, round the engine that is still going, and down between the lights
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Minding Them, It Is Quite Nice Down Here, They Forgot to Get In, There Is a Ship in It, It Is Lovely Up There Apparently, He Only Wanted Some Air (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Minding Them, It Is Quite Nice Down Here, They Forgot to Get In, There Is a Ship in It, It Is Lovely Up There Apparently, He Only Wanted Some Air". Never run in Unity. Toy Box, Cell Selector.
