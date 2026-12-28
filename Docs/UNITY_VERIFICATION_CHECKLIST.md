@@ -5562,6 +5562,21 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 FourWhales, InsectCase, FourGerms, StarAges, HorseToes, AllInFives, FourCrystals, FourHands, FourOddFish (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FourWhales**: does the third, with its long flippers to each side, read as a humpback?
+2. **InsectCase**: is the case a joy or a trap to fly through? Are the ladybird's spots spots?
+3. **FourGerms**: are these welcome in the HyperSea?
+4. **StarAges**: is the top a cloud winding in, or a galaxy?
+5. **HorseToes**: are the small feet more than crumbs at 250 units?
+6. **AllInFives**: is the last one a sand dollar, or a face?
+7. **FourCrystals**: do the flat faces hold together, or does light show between the tiles?
+8. **FourHands**: the thin skin of the bat's wing in Mass.
+9. **FourOddFish**: does the seahorse's tail curl?
+10. Every ring chart (SproutAges, ChickAges, JellyAges, ButterflyAges, DragonflyAges, FernAges, SalmonAges, MushroomAges, LadybirdAges, MosquitoAges, TurtleAges, PineAges, AppleAges, DandelionAges, WhoEatsWhom) has a new arrowhead: does it point?
+
 ## 🔴 FourBills, FourCacti, WhoIsBiggest, FourDinosaurs, TiltedYear, UnderTheRow, DandelionAges, EightWorlds, FourMushrooms (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

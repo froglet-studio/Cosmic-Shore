@@ -31,13 +31,14 @@ class Wall:
         """Bent arrows, clockwise, each from its start in degrees over a span."""
         f = self.f
         for a0 in starts:
-            for k in range(7):
+            for k in range(6):
                 a = math.radians(a0 - span * k / 6)
                 f.plate(self.at(R * math.cos(a), R * math.sin(a)), self.N, RIGHT * -math.sin(a) + self.V * math.cos(a), (7.0, 4.0, 7.6), "arrow")
+            a = math.radians(a0 - span)
             tip = self.at(R * math.cos(a), R * math.sin(a))
             v = RIGHT * math.sin(a) - self.V * math.cos(a)
-            for y, wide in ((-1.0, 29.0), (3.6, 23.0), (8.2, 17.0), (12.8, 11.0), (17.4, 5.0)):      # a solid head
-                f.plate(tip + v * y, self.N, v, (wide, 4.0, 4.4), "arrow")
+            for y, wide in ((0.0, 27.0), (5.6, 20.0), (11.2, 13.0), (16.8, 6.0)):      # a solid head: rows that touch are dropped, and it reads as a bar
+                f.plate(tip + v * y, self.N, v, (wide, 4.0, 5.2), "arrow")
 
     def leaf(self, r, a, L, wide, part, curl=0.0):
         """A flat leaf from r at the angle a (degrees), in two halves on a dark rib."""

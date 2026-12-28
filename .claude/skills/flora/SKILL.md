@@ -1045,6 +1045,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **A bill, a horn or a crest is a hose, not a cut shape.** Tiles in rows make its curve a staircase; the same line as a tapering tube was named at once.
 * **A night side is thin lines, not an empty half.** Hoops left standing off a globe read as the rings of a ringed planet; keep them on its surface and draw every row.
 * **In Amoebius, look at the prism count before blaming the drawing.** Three of six charts had lost up to half their prisms to creatures standing beside them; the three left alone stood exactly as drawn.
+* **Rows of plates that touch are dropped, and an arrowhead becomes a bar.** Pitch the rows a little wider than each is long, and start the first one clear of the shaft; judges had been reading past the old heads for forty charts.
+* **Little four-pointed stars in the empty middle say 'space'.** Without them a sun, a giant and a ring were a virus, a cell and a nucleus to one judge in two.
+* **A frame is the best caption.** Six insects alone are six insects; in a deep wooden case they are a collection, named at once.
+* **A solid with flat faces: tile the face, and lay one bright bar along every edge.** Cubes, points, an octahedron and a twelve-faced ball all held in all four elements.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

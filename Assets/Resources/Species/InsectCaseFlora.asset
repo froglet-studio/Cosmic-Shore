@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: InsectCaseFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 0b0f93fa9528e1236af4a68fc6868748, type: 2}
+  - {fileID: 11400000, guid: 2aeed4f7c0a0b57c4eec57294668ba78, type: 2}
+  - {fileID: 11400000, guid: 42d6b223c3d38ec08db2fac8f9fb122d, type: 2}
+  - {fileID: 11400000, guid: 710cc44d4329a949030c816647ff709b, type: 2}
