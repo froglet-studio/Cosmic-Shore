@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 LeaveTheLightOff, NobodyToldThePanda, NotOneCactus, NotJustABit, FourWaysToFrown, LowRentNiceView (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LeaveTheLightOff**: is the bat's face seen between its wings?
+2. **NobodyToldThePanda**: is the cub on the trunk a bear, or a koala?
+3. **NotOneCactus**: is the welwitschia a plant, or a pot?
+4. **NotJustABit**: are the three cut teeth read from left to right?
+5. **FourWaysToFrown**: is the crested one an eagle, or a cockatoo?
+6. **LowRentNiceView**: does the striped fish hold together?
+
 ## 🔴 StandsOnItsFinger, SameStuffThreeMoods, FourSmallFamilies, OppositesGetOn, WorksInTheBlood, CountTheElectrons (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
