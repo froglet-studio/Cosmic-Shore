@@ -102,6 +102,7 @@ every candidate, by the search itself):
 | `aiShelfLoopRadius` 260 (dropped after its first seed) | 1 | 300 s | **0.65** (0.65) | 0.9 / 0.65 / 0.2 / 0.45 | 0.0 / 0.05 / 0.0 / 0.0 | none |
 | `aiShelfLoopPoints` 4 (dropped after its first seed) | 1 | 300 s | **0.55** (0.55) | 0.6 / 0.25 / 0.5 / 0.35 | 0.05 / 0.05 / 0.05 / 0.0 | none |
 | `aiShelfLoopPoints` 9 | 1, 2, 3 | 300 s | **1.012** (0.925, 0.812, 1.025) | 0.733 / 0.75 / 0.667 / 0.633 | 0.15 / 0.0 / 0.083 / 0.067 | none |
+| `aiScanRange` 600 | 1, 2, 3 | 300 s | **0.829** (0.953, 0.762, 0.597) | 0.946 / 0.833 / 0.487 / 0.35 | 0.033 / 0.067 / 0.033 / 0.0 | I1 184; I3 283 |
 <!-- podhunt-search-table:end -->
 
 **What the 300 s baseline shows (shipped, Legendary, seeds 1, 2, 3).** Composite by seed 0.79, 1.19 and 0.93: the
