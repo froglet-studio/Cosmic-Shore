@@ -17,7 +17,7 @@ SEED = 1793
 NAME = "He Will Only Be Little, They Said"
 DESCRIPTION = "There's a girl got a goldfish at the fair. She'd hooked a duck, and it'd got a number on the bottom, and the man's unhooked a bag. And she's taken it home on the bus. She's holding it up by the knot, and it's looking at everybody. It's looking at the lights. She's called it Splash. And her mum's said, well, it won't last the week, they don't. So they've put it in the washing up bowl. And then they've got it a bowl. And it's lasted the week. And they've got it a tank. And they've got it a bigger tank. She's gone to big school, she's got a job, she's got a little girl. And it's still there. It was forty four. It'd had more birthdays than the bus had. It'd gone silver. They'd only hooked the one duck."
 SUBJECT = "a fairground goldfish carried home in a plastic bag that lived forty four years"
-PARTS = {"nucleus": "Onetoomany", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Onetoomany", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Inorderoftail"}
 ORIGIN = {
     "maker": "a living goldfish with a long way to go",
     "today": "a girl who had hooked a duck",

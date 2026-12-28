@@ -535,7 +535,7 @@ SHOTS = {
     "tide": look(P(290, -170, 470), P(146, 10, 450), 108, UP),
     "harbour": look(P(-460, 330, 170), P(-430, -60, -230), 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Netting", "cytoplasm": ("Tideline", "streams"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Netting", "cytoplasm": ("Tideline", "streams"), "sky": "Mindthebannister"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

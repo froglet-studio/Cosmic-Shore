@@ -17,7 +17,7 @@ SEED = 1625
 NAME = "They Think It Is Up to Him"
 DESCRIPTION = "There's a kind of goose that had stopped knowing the way. There weren't enough old ones left to show them. So there's a man, he sat in a shed with some eggs for a month and he talked to them, and when they came out he was the first thing they saw. So that's that. They followed him to the shops. And then he got a thing, it's a kite with a lawnmower on it and a chair, and he ran along a field with it, and he took off, and they all took off. They're right there. You could put your hand out. One of them did have a lean on him, on the wing, it was tired. He's got a scarf on. They went over a lot of France like that, there were people coming out of their houses. He'd got sandwiches. He says it's very quiet behind the noise. And he took them the whole way, and he came down in a marsh, and they had a look at it, and they went off with some other geese. And next year they did it without him."
 SUBJECT = "Living geese flying in formation with a microlight aircraft on migration."
-PARTS = {"nucleus": "Holdmyscarf", "membrane": "Airport", "cytoplasm": ("Feather", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Holdmyscarf", "membrane": "Airport", "cytoplasm": ("Feather", "streams"), "sky": "Noneofyourbusiness"}
 ORIGIN = {
     "maker": "living geese, and one man who sat in a shed",
     "today": "a man from Clermont",

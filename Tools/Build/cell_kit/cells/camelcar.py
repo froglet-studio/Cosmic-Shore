@@ -17,7 +17,7 @@ SEED = 1807
 NAME = "They Had Only Gone Out for a Lamp"
 DESCRIPTION = "There's a man been stopped on a road in Saudi, and he's got a camel in the back of a hatchback. It's sat down, it's got its legs folded under. And it's looking out of the window. It's quite happy. And the policeman's said, what's that? And he's said it's a camel. And he's said I can see it's a camel. And how he'd got it in, nobody knows. It took five of them to get it out. He'd been to a market, he'd gone for a lamp. And he's seen it, and he liked its face. And they said do you want it delivering, and it was forty pounds, and he said, I'll manage. And he's put the seats down. And it's had its head on his shoulder the whole way. He said it was company. And he'd only got the one speeding ticket, and the camel's in the photograph, looking straight at it."
 SUBJECT = "a camel in the back of a hatchback car with its head out"
-PARTS = {"nucleus": "Parksanywhere", "membrane": "Onemorespoonful", "cytoplasm": ("Grain", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Parksanywhere", "membrane": "Onemorespoonful", "cytoplasm": ("Grain", "even"), "sky": "Hehasntgotalicence"}
 ORIGIN = {
     "maker": "a living camel with a face somebody liked",
     "today": "a man who had only gone out for a lamp",

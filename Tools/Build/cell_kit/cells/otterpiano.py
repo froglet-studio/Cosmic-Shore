@@ -17,7 +17,7 @@ SEED = 1665
 NAME = "The Little One Does the High Bit"
 DESCRIPTION = "There's a zoo, it was wet, there was nobody in. And the lady that does the otters, she's had an idea, she's got a keyboard off her nephew. It's got a drum on it, it's got a samba. And she's put it down and she's thought, they'll chew it. And they've had a look at it. And the big one's put a hand on it, and it goes bong. They've got proper hands, they're like little gloves. And he's looked at his hand. And then he's gone bong again. Well, that's it, they're all on it. They're stood up at it, there's three of them, going like that, like typists. The old one does the low end, he just does the one note, he's happy with that. Mum does the middle. And the little one does the high bit. She's no idea when to stop. They've had people from the television. And there was a proper musician came and he listened to the whole of it, and he said, well, it's not in any key. And the old one looked at him, and went, bong."
 SUBJECT = "Asian small-clawed otters playing a keyboard at the zoo, animal enrichment"
-PARTS = {"nucleus": "Overdue", "membrane": "Fronds", "cytoplasm": ("Drop", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Overdue", "membrane": "Fronds", "cytoplasm": ("Drop", "even"), "sky": "Mindthebannister"}
 ORIGIN = {
     "maker": "three living otters, and somebody's nephew",
     "today": "the lady that does the otters",

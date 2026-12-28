@@ -17,7 +17,7 @@ SEED = 1826
 NAME = "It Has Been Offered the Chicken or the Pasta"
 DESCRIPTION = "There's a rabbit and it's four foot long. They breed them. And it's a champion and it's got to go to a show, and they've bought it a seat. It's by the window. And they've put the belt on it, they had to go round twice. And the feller next to it's a salesman, and he's got on and he's said good morning, and then he's had another look. And it's sat there with its ears folded over because of the lockers. And they've come round with the trolley. And she's said chicken or pasta, and she's got half way through it and she's stopped. And it had both the salads. And there was a bit of a bump over Belgium and the feller grabbed hold of the arm, and he'd got hold of its foot. And it let him. It's a lucky one. And he's kept hold of it all the way down."
 SUBJECT = "a Flemish giant rabbit in a window seat on an aeroplane"
-PARTS = {"nucleus": "Turbine", "membrane": "Onemorespoonful", "cytoplasm": ("Splinter", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Turbine", "membrane": "Onemorespoonful", "cytoplasm": ("Splinter", "even"), "sky": "Didntfeelathing"}
 ORIGIN = {
     "maker": "a living rabbit who's four foot long",
     "today": "a salesman who had another look",

@@ -516,7 +516,7 @@ SHOTS = {
     "valley": look(at_(tq((3 / 6) ** 0.8), 350, 210)[0], at_(tq((3 / 6) ** 0.8), 0, 90)[0], 110, UP),
     "flat": look(at_(-1.75, 90, 260)[0], at_(-2.4, 0, 30)[0], 110, at_(-1.75)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Hedgerow", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Hedgerow", "streams"), "sky": "Noneofyourbusiness"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

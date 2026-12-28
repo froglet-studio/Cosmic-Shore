@@ -535,7 +535,7 @@ SHOTS = {
     "under": look(P(150, -240, 90), lane(0.52), 112, UP),
     "gate": look(lane(0.10) + W.unit(lane(0.10)) * 150, lane(0.0) + W.unit(lane(0)) * 60, 106, W.unit(lane(0.05))),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Tendrils", "cytoplasm": ("Dig", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Peel", "membrane": "Tendrils", "cytoplasm": ("Dig", "streams"), "sky": "Noneofyourbusiness"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -685,6 +685,16 @@ SKIES.update({
     "Laidthismorning": {**OUT, "_StandKind": 271.0, "_StandCount": 7, "_StandTall": 0.78, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Saysitagain": {**OUT, "_StandKind": 272.0, "_StandCount": 7, "_StandTall": 0.82, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Nobodyelsesturn": {**OUT, "_StandKind": 273.0, "_StandCount": 6, "_StandTall": 0.80, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Onetoplease": {**OUT, "_StandKind": 274.0, "_StandCount": 7, "_StandTall": 0.82, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Mindthebannister": {**OUT, "_StandKind": 275.0, "_StandCount": 6, "_StandTall": 0.80, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Brisk": {**OUT, "_StandKind": 276.0, "_StandCount": 6, "_StandTall": 0.82, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Noneofyourbusiness": {**OUT, "_StandKind": 277.0, "_StandCount": 7, "_StandTall": 0.78, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Theycantseeme": {**OUT, "_StandKind": 278.0, "_StandCount": 6, "_StandTall": 0.70, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Didntfeelathing": {**OUT, "_StandKind": 279.0, "_StandCount": 6, "_StandTall": 0.82, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Hehasntgotalicence": {**OUT, "_StandKind": 280.0, "_StandCount": 6, "_StandTall": 0.66, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Inorderoftail": {**OUT, "_StandKind": 281.0, "_StandCount": 6, "_StandTall": 0.80, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Itwasntverysteep": {**OUT, "_StandKind": 282.0, "_StandCount": 6, "_StandTall": 0.74, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Undertheotherarm": {**OUT, "_StandKind": 283.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
 })
 
 

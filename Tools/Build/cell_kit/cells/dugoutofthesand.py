@@ -512,7 +512,7 @@ SHOTS = {
     "dune": look(G(-330, 260, 210), G(0, 70, 0), 104, UP),
     "far": look(-F * 760 - S * 820 + UP * 760, UP * 440, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bazaar", "cytoplasm": ("Onduty", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "Peel", "membrane": "Bazaar", "cytoplasm": ("Onduty", "streams"), "sky": "Brisk"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

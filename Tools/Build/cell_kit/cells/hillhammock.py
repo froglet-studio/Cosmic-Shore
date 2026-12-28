@@ -510,7 +510,7 @@ SHOTS = {
     "village": look(P(-330, 70, 460), P(0, 0, 300), 104, UP),
     "mountain": look(P(720, -230, 420), P(150, 0, 220), 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Birdsong", "layers"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Birdsong", "layers"), "sky": "Itwasntverysteep"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

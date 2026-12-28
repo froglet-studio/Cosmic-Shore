@@ -17,7 +17,7 @@ SEED = 1704
 NAME = "The Cat Is Not Speaking to Anybody"
 DESCRIPTION = "It's a house in New Zealand, and it's near the sea but it's not that near. And there's been a noise. And she's come down, and there's a seal. It's a small one. It's been across a road, and up the drive, and it's had words with the cat, and the cat's come in through the cat flap, and it's come in through the cat flap as well. And it's had a look round. It's been in the hall. It's been up the stairs and it's been in the spare room. And then it's come down and it's got on the sofa. And her two have come down in their pyjamas and they've gone, mum. And she's gone, don't touch it. And he's rung up, he's only a man who does whales, her husband, and he's away. He's the one person it should have happened to. He's missed it. He's been to Antarctica to see one of them. And it's got the good cushion. It was there an hour. And it's gone out the front like a person."
 SUBJECT = "A young fur seal that came into a house through the cat flap and lay on the sofa, a cat staring at it"
-PARTS = {"nucleus": "Homedelivery", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Homedelivery", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Mindthebannister"}
 ORIGIN = {
     "maker": "a living fur seal pup, and a cat flap",
     "today": "a man who does whales, and was away",

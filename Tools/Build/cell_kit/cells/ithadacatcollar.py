@@ -221,7 +221,7 @@ SHOTS = {
     "collar": eye([-640, 640, -1200], [0, 200, 0], 76),
     "sleeve": eye([1080, -40, -1060], [360, -120, 0], 84),
 }
-PARTS = {"nucleus": "Heartbeat", "membrane": "Gaslights", "cytoplasm": ("Quill", "even"), "sky": "Steeples"}
+PARTS = {"nucleus": "Heartbeat", "membrane": "Gaslights", "cytoplasm": ("Quill", "even"), "sky": "Inorderoftail"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
