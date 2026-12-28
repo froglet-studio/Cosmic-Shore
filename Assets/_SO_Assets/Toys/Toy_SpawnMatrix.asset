@@ -33433,6 +33433,90 @@ MonoBehaviour:
     - shelf: ColdOutsideFlora
       config: ColdOutside Flora Time
       id: 5b4dcb691c4dbe82a0a36dad4e57a2a0
+  - Name: RoundItGoes
+    configs:
+    - shelf: RoundItGoesFlora
+      config: RoundItGoes Flora Charge
+      id: 7b7e92e5273c683f23a09c3465ac78b6
+    - shelf: RoundItGoesFlora
+      config: RoundItGoes Flora Mass
+      id: 77b54f2404db9513d915de485e9710bd
+    - shelf: RoundItGoesFlora
+      config: RoundItGoes Flora Space
+      id: 083c2aa5acb328dfd9b167e8f1c760ef
+    - shelf: RoundItGoesFlora
+      config: RoundItGoes Flora Time
+      id: 301bc18420ccbe683a566244b3956e84
+  - Name: SameIdea
+    configs:
+    - shelf: SameIdeaFlora
+      config: SameIdea Flora Charge
+      id: 87a26013acf81e6282b82bc074136408
+    - shelf: SameIdeaFlora
+      config: SameIdea Flora Mass
+      id: 76c193587f35da94801881b5cbc92f94
+    - shelf: SameIdeaFlora
+      config: SameIdea Flora Space
+      id: 6d2dbe90e418fed72c92031cd84340ed
+    - shelf: SameIdeaFlora
+      config: SameIdea Flora Time
+      id: 9371a81aab897fca3f7e07babc029dc4
+  - Name: OverTheHump
+    configs:
+    - shelf: OverTheHumpFlora
+      config: OverTheHump Flora Charge
+      id: 3b34774be68eb6c49a26ee8f9bcbf891
+    - shelf: OverTheHumpFlora
+      config: OverTheHump Flora Mass
+      id: 2ccfdb980665f5003ceec166109dbc5a
+    - shelf: OverTheHumpFlora
+      config: OverTheHump Flora Space
+      id: 0662a984f462e910c59cc224d087e338
+    - shelf: OverTheHumpFlora
+      config: OverTheHump Flora Time
+      id: a66c92f0841d369fed02ac76593f4889
+  - Name: NothingToSneezeAt
+    configs:
+    - shelf: NothingToSneezeAtFlora
+      config: NothingToSneezeAt Flora Charge
+      id: ed99866ee75c39a0828ef2ef917b34d7
+    - shelf: NothingToSneezeAtFlora
+      config: NothingToSneezeAt Flora Mass
+      id: 89eac3a061bee6ca246fea4527f26619
+    - shelf: NothingToSneezeAtFlora
+      config: NothingToSneezeAt Flora Space
+      id: 634405c920dc1a9c0cc1ac889a2f3711
+    - shelf: NothingToSneezeAtFlora
+      config: NothingToSneezeAt Flora Time
+      id: bc6bdc01fe6e5ad3baf2121b4ba774fe
+  - Name: BadWeather
+    configs:
+    - shelf: BadWeatherFlora
+      config: BadWeather Flora Charge
+      id: 52799a1b85b558e148c1a0831f167112
+    - shelf: BadWeatherFlora
+      config: BadWeather Flora Mass
+      id: b4534d1e942c6b8a65b5e808d1bc8ac2
+    - shelf: BadWeatherFlora
+      config: BadWeather Flora Space
+      id: 3f143d90be773f4aae5c9647d9683fa0
+    - shelf: BadWeatherFlora
+      config: BadWeather Flora Time
+      id: 92594121d81e9b8aa71b7ece14b1432e
+  - Name: WearingStripes
+    configs:
+    - shelf: WearingStripesFlora
+      config: WearingStripes Flora Charge
+      id: 5020e868c58bd73d01926946541de250
+    - shelf: WearingStripesFlora
+      config: WearingStripes Flora Mass
+      id: a2c3df030302394154910d51a42fa5fb
+    - shelf: WearingStripesFlora
+      config: WearingStripes Flora Space
+      id: 8a73ad4f1239085fed1b0de0823ffb91
+    - shelf: WearingStripesFlora
+      config: WearingStripes Flora Time
+      id: 7c28dd201e43ed2b6baf847258e59bb9
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -38268,6 +38352,18 @@ MonoBehaviour:
     Description: "Stand to one side. Each element is its own plant."
   - Species: ColdOutside
     Description: "Close the door. Each element is its own plant."
+  - Species: RoundItGoes
+    Description: "And where it stops. Each element is its own plant."
+  - Species: SameIdea
+    Description: "Nobody copied anybody. Each element is its own plant."
+  - Species: OverTheHump
+    Description: "Only one of them keeps lunch in it. Each element is its own plant."
+  - Species: NothingToSneezeAt
+    Description: "Bless you, in advance. Each element is its own plant."
+  - Species: BadWeather
+    Description: "It is lovely in here. Each element is its own plant."
+  - Species: WearingStripes
+    Description: "They did not telephone first. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

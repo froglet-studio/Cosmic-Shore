@@ -1408,6 +1408,9 @@ Each of these was wrong in the first picture and right after the change named.
 * A filled face has two skins: give shape deep=1 where it has eyes, or the back skin hides the hole.
 * A head cut off at the neck beside a loose ear is an insect; draw the whole elephant.
 * A trunk of two posts is a ladder: put a third bar behind.
+* Stripes work as an outline with some bands filled and dark between; the whole animal must be the outline.
+* One shape in four different things (a curl, a fork) is named at once by the set, and carries its weakest panel.
+* A river standing upright is a tree: draw it from above and let it run sideways into three wavy lines.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

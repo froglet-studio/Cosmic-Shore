@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 BadWeather, NothingToSneezeAt, WearingStripes, OverTheHump, RoundItGoes, SameIdea (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BadWeather**: are the drifts snow, not logs?
+2. **NothingToSneezeAt**: is the second head a tapir?
+3. **WearingStripes**: stripes, or ribs?
+4. **OverTheHump**: is the whale's hump seen at all?
+5. **RoundItGoes**: does the ram's horn stand out from its head?
+6. **SameIdea**: is the river a river, not another tree?
+
 ## 🔴 FourWaysToCatchAFly, RatherRude, ThirstyWork, SomebodyLookOut, ColdOutside, AllTheWayUp (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
