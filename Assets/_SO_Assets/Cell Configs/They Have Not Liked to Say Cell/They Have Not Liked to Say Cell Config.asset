@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Not Liked to Say Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Not Liked to Say
+  Description: The core is Winthrop. He is a racing pigeon. It was Carlisle to Barnsley, a hundred and forty miles, and you go straight home. And there was a cloud over Penrith, and he turned left. It has been nineteen days. And he came in at the cave with his chest out, and he landed, and he looked round for the man with the clock. It is all penguins. They have not liked to say. They had never seen anybody do that. They looked at him, and they looked at each other, and then somebody at the back said, well done. So they all said it. They have made him a clock out of ice. They have made him up a bed, it is their best pebbles. He says, you have had it done up since I was last here. He says, is it me or is it a bit chilly. And in the evenings he tells them about it, what it is like, up. They cannot hear it enough. They have all got the wings, you see, and nobody had ever said what they were for. And when he has gone off to sleep they have a meeting, very quietly, about who is going to tell him. It has been going on since the spring. And on Tuesday it was old Mrs Threadgold's turn. She went up to him in the dark, and she had got it all ready, and he was awake. And he moved over a bit. He said, I know, love. He said, I have known since the equator.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f88fbadf79f87505b374b2642930136, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 289f4cfc1c979a985ea69448843e2d73, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e48bcef39d7ec3e003ea596eace532b3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12500
+    RestlessExit: 12300
+    FrenzyEnter: 25800
+    FrenzyExit: 25200
+    RestlessEnterVolume: 189749200
+    RestlessExitVolume: 189746000
+    FrenzyEnterVolume: 189801600
+    FrenzyExitVolume: 189792000

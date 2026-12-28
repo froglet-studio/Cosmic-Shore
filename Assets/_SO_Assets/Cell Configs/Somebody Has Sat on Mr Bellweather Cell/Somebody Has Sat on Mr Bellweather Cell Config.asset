@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Sat on Mr Bellweather Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Sat on Mr Bellweather
+  Description: The core is Mr Bellweather. He is a chair. He is a wizard, usually. He had only come down to get the chairs out for the concert, and somebody called him, and he turned round, and he had got the wand in his hand. So there are two hundred and one. And Ottoline does not know which. She is fourteen, and she has only done frogs. She has counted them twice. She has called his name, and she thought that one of them creaked, but it was the stairs. She says that you would have to sit on every one, and he would say something. You would think that he would. And they could not put off the concert. So he had the doctor for the first half. He had a lady with a trumpet, and a boy who swings his legs. And after the interval it was old Mrs Applegarth. She has had a bad back since she was nine, and there is not a chair in the world that she has got on with, she brings a cushion, and she goes home early. And she sat down. And she said, oh. She stopped for the whole of it. She stopped for the bit with the recorders. She said that it was like when you are very small and somebody has got hold of you. Ottoline has found the wand. It was down the side of him. He has had it since Tuesday, he could have been back in time for his tea. There is another concert on the ninth. He has asked if she could just leave it until then.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1e5fd82292a9a171e7b2a4aae539f27c, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a238186b2ff090e36cb7f152abd014d9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a1139a5a8fa268cb80b32ff3d438df8a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 24600
+    FrenzyExit: 24000
+    RestlessEnterVolume: 203340200
+    RestlessExitVolume: 203337000
+    FrenzyEnterVolume: 203392600
+    FrenzyExitVolume: 203383000
