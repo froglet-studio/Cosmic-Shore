@@ -65,13 +65,16 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
-### 🔴 Pod Hunt AI search (`claude/ai-train-podhunt-1227`, 2026-12-27, Yash) — NOT FLOWN, NOTHING TUNED
+### 🔴 Pod Hunt AI search (`claude/ai-train-podhunt-1227`, 2026-12-28, Yash) — NOT FLOWN IN UNITY, NOTHING WRITTEN
 
 `podhunt_search.py` and the `--difficulty` option of `podhunt_judge.py` are new; `PodHuntSettings.asset` is unchanged.
-Headless (Amoebius) only the shipped baseline flew: Legendary, I1-I4, seed 1, 120 s, 0.125-0.875 blasts a seat a
-minute, no petals taken, no winner (PODHUNT.md, "AI (step 3)"). No candidate was scored.
-- [ ] In Unity: Pod Hunt, Orcas 2v2 with AI seats at Legendary, I1 and I4: the AI helms hunt and score (headless they
-      scored under one blast a seat a minute and took no petals).
+Headless (Amoebius) the search flew at 300 s, Legendary, I1-I4: `aiRefuelBelowMissiles` 2 confirmed on fresh seeds
+(composite 2.71 against shipped 0.79) but is not written, because it makes Easy stronger than shipped Legendary and
+levels Medium, Hard and Legendary (PODHUNT.md, "AI (step 3)").
+- [ ] In Unity: Pod Hunt, Orcas 2v2 with AI seats at Legendary, I1 and I4: the AI helms hunt and score (headless the
+      shipped AI scored under one blast a seat a minute and one match in twelve reached the target of 15).
+- [ ] In Unity, only if Yash takes the change: the same match with `aiRefuelBelowMissiles` set to 2 in the inspector;
+      the hulls reload at omni crystals sooner and matches reach the target.
 
 ### 🔴 Five vessels on PC: the hand flight the per-vessel sections leave out (`Ys-work`, 2026-12-27, Yash) — NOT FLOWN
 

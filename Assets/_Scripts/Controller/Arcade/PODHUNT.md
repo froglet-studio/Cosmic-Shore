@@ -45,7 +45,7 @@ human weighted by `aiHumanFocus`), swung 35 degrees to one side, at the rung's `
 under `aiRefuelBelowMissiles` it flies to the nearest omni crystal instead. Its ladders key on the seat's AI
 difficulty, never the intensity.
 
-## AI (step 3), 2026-12-27: the search is built, the shipped baseline is measured, nothing is tuned
+## AI (step 3), 2026-12-28: one setting confirmed (`aiRefuelBelowMissiles` 2), NOT written; the level order is Yash's call
 
 Elemental loop step 3 for the Orca's Charge (AI plan step `charge-arcade`), in Yash's session, on a hard clock
 (about 40 minutes). Mode settings only: no Orca file is read or changed by the search. **Nothing was written into
@@ -110,6 +110,30 @@ holds. Every hull starts Pod Hunt at level 0 in all four elements (the card has 
 judge starts hulls the same way), so a victim has a petal to lose only after it has collected crystals. That is the
 game's own rule and nothing here changes it.
 
+**The confirm, fresh seeds 101, 102, 103 (Legendary, 300 s).** `aiRefuelBelowMissiles` 2 (shipped 1) scores a
+composite of 2.711 against the shipped control's 0.790 on the same seeds: a margin of 1.92 against the bar of 0.40,
+with every rung higher (1.55 / 2.35 / 1.80 / 2.05 against 0.58 / 0.73 / 0.55 / 0.43) and 11 matches of 12 reaching
+the target of 15 (shipped: 1 of 12). Both rows are in the table above. `aiRefuelBelowMissiles` 3 scores 3.189 on
+seeds 1, 2, 3 against 2's 2.868: inside the swing, so not a better value on this evidence.
+
+**The level-order check, and why nothing is written.** `aiRefuelBelowMissiles` is one number for all four AI levels,
+so the same change was flown at Easy, Medium and Hard (I2 and I4, seeds 1 and 2, 300 s; Legendary is the same cells
+from the search). Blasts a seat a minute, I2 / I4, then their mean:
+
+| AI level | Shipped (1) | With 2 |
+|---|---|---|
+| Easy | 0.60 / 0.40, mean 0.50 | 1.63 / 1.08, mean 1.35 |
+| Medium | 0.73 / 0.45, mean 0.59 | 2.10 / 1.98, mean 2.04 |
+| Hard | 0.50 / 0.71, mean 0.61 | 2.17 / 1.73, mean 1.95 |
+| Legendary | 0.93 / 0.78, mean 0.85 | 2.52 / 1.14, mean 1.83 |
+
+Shipped keeps the order Easy < Medium < Hard < Legendary. With 2 the order does not hold (Medium, Hard and Legendary
+are level, two seeds), and Easy with 2 (1.35) is well above shipped Legendary (0.85): every level becomes stronger
+than today's hardest. So `PodHuntSettings.asset` is unchanged. Making it hold needs either a ladder for this field
+(a C# change to `OrcaArcadeSettingsSO`, shared with Depth Charge and Ice Shelf) or accepting a stronger AI at every
+level; that is Yash's decision. In the generator the value is shared by the three Orca games
+(`orca_games_common.SHARED_AI`); a write for Pod Hunt alone needs a Pod Hunt-only override there.
+
 **The first three runs, before those settings** (a 4-core, 16 GB cloud machine, one player process at a time, engine built from this branch):
 
 | Run | Rung | Seed | Result | Wall |
@@ -148,12 +172,13 @@ python3 Tools/Compute/evaluators/podhunt_search.py --report s.jsonl
 
 **Not done**
 
-- The search, the confirm on fresh seeds and the negative control: not run. The baseline is one seed.
-- No match ran to a winner, so the time to win is not measured (fly `--limit 600` or more for that).
-- The walk (`--walk`) has not been run.
-- Whether the levels order Easy < Medium < Hard < Legendary is not measured.
-- The out-of-memory failure in `SceneInstantiator` on `Menu_Main` is not diagnosed (one run threw it, the next did not
-  and stalled instead).
+- Nothing is written to `PodHuntSettings.asset`: the confirmed value breaks the level order (above).
+- The level-order check is two seeds on two rungs; Medium, Hard and Legendary with 2 are not told apart by it.
+- Why 2 helps is read, not measured: the helm refuels only when every magazine is under the number, so at 1 a hull
+  flies on with empty or near-empty magazines. No per-blast or per-reload times are logged.
+- The random walk (`--walk`) has not been run.
+- Depth Charge and Ice Shelf share the field and were not flown with 2.
+- The out-of-memory failure in `SceneInstantiator` on `Menu_Main` is not diagnosed (the three heap settings avoid it).
 - Not flown in Unity.
 
 ## Platform changes (all additive)
