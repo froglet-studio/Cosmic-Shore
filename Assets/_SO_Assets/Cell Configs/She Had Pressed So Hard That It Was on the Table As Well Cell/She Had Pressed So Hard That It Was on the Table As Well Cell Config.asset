@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Pressed So Hard That It Was on the Table As Well Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Pressed So Hard That It Was on the Table As Well
+  Description: It is a trick and it works every time. You put it under and you can not see a thing, and then you go back and forth, and it comes up out of the paper. And there was a girl called Ruth and she had gone all round the park for it, it was off the big one by the gate. And she had done it in green. And you could see every bit, there was the stalk and there were the ribs, and there was a hole where somebody had had a bite. And it was for her grandad. He was in a bed with sides on it, and he had not got anything out for about a week. And she had stood there. And she had got hold of his hand and she had put it on it. And it had got a bit of a feel to it, crayon has. And his thumb had gone along. It had gone up the middle and it had gone out along the one side, it had come to the hole. And it had stopped. And it went back. And there was a nurse in the door with a tray. And he had said, lime. He had said, that is the one by the gate. And he had said, there was a girl in a yellow coat. And they went to the park in a chair with a rug, it was a good day. And that one has got a hole in it as well. Fly in along the stalk, over the ribs, through the bite, round the core, and go back and forth.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 02ee55853dbfe7d94e3e07d4126f08d6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a37afb3f28fbabc374644342e24f0340, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 13000
+    FrenzyExit: 12400
+    RestlessEnterVolume: 17594200
+    RestlessExitVolume: 17591000
+    FrenzyEnterVolume: 17643600
+    FrenzyExitVolume: 17634000

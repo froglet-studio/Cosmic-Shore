@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Is Good for One Drink and He Has Been Saving It Up Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: c14cebdb7d9c0471f34d4b75e650ab59, type: 2}
+  - {fileID: 11400000, guid: 1e0715ec512742dffd28d2dd02345466, type: 2}
+  - {fileID: 11400000, guid: 981eaa3f63da6e79a4305c96df614453, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 575a7ba7b5de0c56e54d14fabb6f917d, type: 2}
+  - {fileID: 11400000, guid: 9757106488c5d4895baefead6832b6d5, type: 2}
+  - {fileID: 11400000, guid: 9b2a15c5939f4c654e3be96e8b720b78, type: 2}
+  - {fileID: 11400000, guid: 0781204de4e205dedbc3a821f809dbe4, type: 2}
+  - {fileID: 11400000, guid: b61499eb71fe75cc57871724541b57dc, type: 2}
+  - {fileID: 11400000, guid: 39f05c0f6e7d655b68856a9ccb518f59, type: 2}

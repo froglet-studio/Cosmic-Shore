@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Been Shut for Nine Years and There Was a Click Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Been Shut for Nine Years and There Was a Click
+  Description: There is a street and it goes up the hill and all the shutters on it are green. And they shut them at noon and they open them at five and you can hear it go up the street, it goes clack, clack, clack. And there was one that did not. It had been nine years. And there was a man in there called Tomaso and he had had a piano. And they used to stop outside and look up, and there was the stripe of light that came out in the night, and that was how they knew. And there was a cat who had that sill, he had always had it. And he used to sit on the inside and he used to put his paw through the slats. And there was a day in the June and it was five, and it went up the street, clack, clack, and it had got to him and it had stopped, it always did, and it had gone on to the next. And there was a click. And there was one of them moved about as much as your hand. And everybody in that street had found something to do. There was a woman washing the same step. And it had gone right back, and it had hit the wall. And he had got no shoes on. And he had looked at the hill. And there was one note. And he had gone back and found the other ones. Fly in between the slats, over the sill, past the cat, round the core, and do not look up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ba779a9df739ddfa2c6f8f656ca14cc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9bfcaced66bbc7759a1cba3412a8e70c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 25551200
+    RestlessExitVolume: 25548000
+    FrenzyEnterVolume: 25599600
+    FrenzyExitVolume: 25590000

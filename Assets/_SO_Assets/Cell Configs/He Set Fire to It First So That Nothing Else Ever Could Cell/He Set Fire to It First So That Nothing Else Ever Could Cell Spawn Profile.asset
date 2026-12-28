@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Set Fire to It First So That Nothing Else Ever Could Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: ff2dfc4e5776b8d00137f68872d079a3, type: 2}
+  - {fileID: 11400000, guid: e8938bbcda175aa399c650b2aaf9cb30, type: 2}
+  - {fileID: 11400000, guid: 301127b035c28c121568e4d0ac9b8117, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 4ca1267f7f6a783159c1ca49eed55e09, type: 2}
+  - {fileID: 11400000, guid: a579086608a54d97b8f1e8e0fbe45499, type: 2}
+  - {fileID: 11400000, guid: 9757106488c5d4895baefead6832b6d5, type: 2}
+  - {fileID: 11400000, guid: 0781204de4e205dedbc3a821f809dbe4, type: 2}
+  - {fileID: 11400000, guid: c15de70e1919183de966432bbb0290ac, type: 2}
+  - {fileID: 11400000, guid: 876051fe9b44e704acc5d52fd0129553, type: 2}

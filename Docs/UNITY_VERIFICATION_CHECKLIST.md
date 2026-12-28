@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, He Only Had the One Match and He Had Not Told Anybody Yet to She Has Got All Her Toes and She Counts Them Every Night (2026-12-27, `claude/forest-cells-221`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{kindlingwood,woodsmokewood,palmwinewood,leafrubbingwood,hollowwaywood,woodennickelwood,charredwood,shutterwood,mantelwood,heartwood,palisadewood,adzewood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Only Had the One Match and He Had Not Told Anybody Yet: in among the curls, down the stick, one row and then the next, round the core, and do not breathe.
+- [ ] You Could Tell Which One of Them Had Lit It From the Smell: in round the corner, up with the smoke, round and round, round the core, and wipe your feet.
+- [ ] It Was Milk at Six and Wine at Noon and Then It Sang: in over the lip, down in the fizz, under the leaves, round the core, and only have the one.
+- [ ] She Had Pressed So Hard That It Was on the Table As Well: in along the stalk, over the ribs, through the bite, round the core, and go back and forth.
+- [ ] Everybody Who Went Down It Took a Bit Away On Their Shoes: in under the roots, along the bottom, keep to the left, round the core, and say evening.
+- [ ] It Is Good for One Drink and He Has Been Saving It Up: in over the edge, round the letters, past the beads, round the core, and get two straws.
+- [ ] He Set Fire to It First So That Nothing Else Ever Could: in at the gap, up the inside, over the scales, round the core, and count to four.
+- [ ] They Had Been Shut for Nine Years and There Was a Click: in between the slats, over the sill, past the cat, round the core, and do not look up.
+- [ ] Somebody Put It Down for a Minute and That Was in 1931: in past the grapes, along the shelf, over the fender, round the core, and mind the thimble.
+- [ ] The Middle of It Is Dead and That Is What Holds It Up: in at the slice, through the bark, one coat and then the next, round the core, and lean on it.
+- [ ] Nobody Has Ever Attacked It and They Are a Bit Hurt: in between the points, past the washing, over the bank, round the core, and say who you are.
+- [ ] She Has Got All Her Toes and She Counts Them Every Night: in over the lip, along the bites, one and then the next, round the core, and mind your toes.
+
 ## 🔴 Twelve forests, They Have Been About to Fall Over for Four Hundred Years to It Tries to Shut It Every Summer and It Gets a Bit Nearer (2026-12-27, `claude/forest-cells-220`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{krummholzwood,peglegwood,sayahwood,trelliswood,stickinthemudwood,coathangerwood,woodenteethwood,workbenchwood,timberraftwood,ambrosiabeetlewood,barbetwood,cankerwood}.py`.

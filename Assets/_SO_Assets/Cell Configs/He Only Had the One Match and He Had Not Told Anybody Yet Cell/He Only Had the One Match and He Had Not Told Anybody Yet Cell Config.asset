@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Had the One Match and He Had Not Told Anybody Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Had the One Match and He Had Not Told Anybody Yet
+  Description: It had rained for four days. There were five of them in a hut and it did not have a door, and they had all got their hands up their sleeves. And there was a bear and it was his idea, all of it, he had said that it would be nice. And he had looked in the box and there was one in there. And he had shut the box. And he had said, who wants a story. And while they were on about that he had got his knife out. And he had found a bit of a chair leg. And he had started at the top, and he went ever so thin with it, and he did not let it come off. And it had curled. And he had done another. And they had gone quiet one at a time. It had got to be about as big as a cabbage and it was all in curls, it was like the hair on a very small girl. And somebody had said, is it for me. And he had said, it is for all of us. And his paw was wet. And he had struck it. And it had gone out. And there was nobody said anything. And there was one little curl down at the bottom that had got an orange edge to it. And it went along. And then it got up. And there were five faces. And he has still not told them. Fly in among the curls, down the stick, one row and then the next, round the core, and do not breathe.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eae93ddc34c7d89ac68595a10d2ecf09, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a3b350aa78f226bc357aeee91c993be8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 14100
+    FrenzyExit: 13500
+    RestlessEnterVolume: 22199200
+    RestlessExitVolume: 22196000
+    FrenzyEnterVolume: 22247600
+    FrenzyExitVolume: 22238000

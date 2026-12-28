@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Put It Down for a Minute and That Was in 1931 Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Put It Down for a Minute and That Was in 1931
+  Description: There was a shelf over a fire and it was oak, it had a bunch of grapes carved on it at each side. And there was a clock on it that said ten to four. And people used to put things down on it. There was a letter, there was a pipe, there was a china lady with her hand off. There was half of a pair of glasses. And there was a woman called Aunt May who had put down a thimble, it was only for a minute, there was somebody at the door. And she had gone off with him. It was Peru. And nobody had moved it. And they had dusted round it. They dusted round it for sixty two years. And there was a dog, there was always a dog, it was not the same one. And it was a wet night and they were all sat there not saying much, there had been a funeral, it was the last of the uncles. And there was somebody at the door. And she was ninety, and she had got a hat on with a parrot feather. And she had walked in and she went right across the rug. And she had put her hand up there and she did not even look. And it still fitted. And she had said, now, where was I. And the clock went. Fly in past the grapes, along the shelf, over the fender, round the core, and mind the thimble.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 84c0a89a3fe323cd92763eba936ea381, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3bbee3872d1f40ae5f8cfa6ef9c82b95, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 34184200
+    RestlessExitVolume: 34181000
+    FrenzyEnterVolume: 34233600
+    FrenzyExitVolume: 34224000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Who Went Down It Took a Bit Away On Their Shoes Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Who Went Down It Took a Bit Away On Their Shoes
+  Description: It was a bit of a field, once. And somebody had gone across it with a goat. And the next one had gone where the first one went, because it was a bit flat. And there had been carts and there had been a legion and there were some nuns. And they had all of them gone off with a bit of it on their shoes. And it had gone down, it was about as thick as a coat every hundred years. And the trees had been stood at the edge. And there was nothing for their feet to do. And so they had hung them over. And there was a postman called Wilf, and he went down it on a bicycle in the dark, and he never looked up. And he had come round the bend by the badgers. And there was somebody coming the other way. And he had said, evening. And they had said, evening. And there was somebody behind that one. And he had said evening. And there had been a woman with a basket on her head, and there was a man in a sort of a skirt. And there was a goat. And he had held his bicycle right in against the bank. And they had all of them said it, it took until about two in the morning. And his supper was dry. And she had said, was it busy. And he had said, it was, a bit. Fly in under the roots, along the bottom, keep to the left, round the core, and say evening.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: de7b27f23a8373c870f28dc6e6e1c65f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 88e3f52520c0bcda9aab9f4882267ed7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 16000
+    FrenzyExit: 15400
+    RestlessEnterVolume: 63495200
+    RestlessExitVolume: 63492000
+    FrenzyEnterVolume: 63544600
+    FrenzyExitVolume: 63535000

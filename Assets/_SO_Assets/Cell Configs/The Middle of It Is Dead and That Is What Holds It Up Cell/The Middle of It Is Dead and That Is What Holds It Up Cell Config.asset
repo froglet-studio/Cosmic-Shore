@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Middle of It Is Dead and That Is What Holds It Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Middle of It Is Dead and That Is What Holds It Up
+  Description: There was a young oak, it was only a hundred and ten, and it had been told. There was a man with a drill had said it to another man, he had said, of course it is all dead in the middle. And it had gone quite cold. And it had gone and asked the big one. It had said, is it true. And the big one had been a long time about it. And he had said, that is my father in there. He had said, that is the year of the long winter, and I had him right on the outside then, he had all the leaves to do. And I put another one round him. And I said, you have a sit down. And the young one had said, but he is dead. And the big one had said, well, he is very quiet. And it had got up, it was a west wind, it was a real one, there were slates going past. And there was a poplar went, and that was all of it alive right through. And the young one had shut its eyes, it was right over, it could feel the grass. And there was something in the middle of it that did not move. It was as if somebody had got a hand flat on its back. And in the morning it was still there. And it had said, thank you. And it had not known who it was talking to. Fly in at the slice, through the bark, one coat and then the next, round the core, and lean on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 84ff4eccead0d382886b9416ab856dd0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: edcb0a9df0d87d990f9e4b98b2d34cfa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 165904200
+    RestlessExitVolume: 165901000
+    FrenzyEnterVolume: 165952600
+    FrenzyExitVolume: 165943000

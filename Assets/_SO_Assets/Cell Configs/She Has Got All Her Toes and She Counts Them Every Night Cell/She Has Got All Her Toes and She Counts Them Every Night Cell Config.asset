@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Got All Her Toes and She Counts Them Every Night Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Got All Her Toes and She Counts Them Every Night
+  Description: It is the only one where you swing it at yourself. And there was a stork had been doing it since she was so high, and she would stand there on the log with the one leg up, and it came down, and it took out a bite about as big as a leaf. And then the next one. And she did not look at it, she used to look out of the window. And they had a boy come, he was called Finn and he had got ideas. And he had said that there was a machine now. And it was on wheels and it had a plug. And it did a bowl in the time that it takes to say it, it was as smooth as a plate. And they had put them side by side on the bench, there was his and there was hers. And there was an old man had come in to buy one, he was blind. And he had picked up the one and he had put it down. And he had picked up the other one, and he had gone round the inside of that with his thumb. And it went up and down, it was like sand when the sea has gone out. And he had said, there was somebody here. And he had said, she had stopped just there, there was a noise. And the stork had looked at the window. And Finn has got a stool now. He has still got nine. Fly in over the lip, along the bites, one and then the next, round the core, and mind your toes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2365336792ec49bcb87308e0c39ae4b9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 482e9ec076b8231fd8a13e1b083e2189, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 12400
+    FrenzyExit: 11800
+    RestlessEnterVolume: 27515200
+    RestlessExitVolume: 27512000
+    FrenzyEnterVolume: 27562600
+    FrenzyExitVolume: 27553000

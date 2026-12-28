@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Set Fire to It First So That Nothing Else Ever Could Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Set Fire to It First So That Nothing Else Ever Could
+  Description: He used to burn the houses before he built them. It took about four minutes. He would tie the three of them up with a wet rope, and he would put a bit of paper up it, and he would stand it on a stone. And it would roar. And he used to count. And then he would cut the rope and he would throw it down, and there was the bucket, and it would go off like a cat. And it was all black, it was like the back of a crocodile. And people used to say, but you have spoiled it. And he would say, feel that. And there was a girl had come up out of the city, and she had had a bad year. She did not say. She had got one bag. And she had stood there and watched him do a whole wall. And he had not asked. And she had said, does it hurt it. And he had looked at the plank. And he had said, I should think so. And he had said, but there is nothing can get at it after that. The rain had a go at my grandfather, and he pointed, and there was a house there, it was as black as your hat and it had got a light on. And she had picked up the bucket. And he had said, not yet. And he had counted. And he had said, now. Fly in at the gap, up the inside, over the scales, round the core, and count to four.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0642a4b76bff37acda360a259fe1d64d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3a88971e903f4950b9060b4a9aa46679, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 14500
+    FrenzyExit: 13900
+    RestlessEnterVolume: 49527200
+    RestlessExitVolume: 49524000
+    FrenzyEnterVolume: 49576600
+    FrenzyExitVolume: 49567000

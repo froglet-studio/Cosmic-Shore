@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Milk at Six and Wine at Noon and Then It Sang Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Milk at Six and Wine at Noon and Then It Sang
+  Description: You have to be up it before the sun. There was a man called Kwame who had got a rope round him and he went up those like a caterpillar, and there was a gourd at the top. And at six it was for the children. It was like milk that somebody had smiled at. And at noon it was for the men. And by four it had got a bit of a fizz on, and it was for uncles. And there was an elephant used to come at about ten past seven, when everybody had gone in. And she had said that it was for her knees. And she would put her trunk up. And she would have the one. And there was a night in the dry time that she had come and there was a small boy asleep under there, he had been left to mind it. And he had woken up. And there she was, there was all of her. And he had looked at her, and he had looked at the gourd. And he was six, and he had got a job. And he had said, how old are you. And she had thought about it. She was a truthful animal. And she had said, I am fifty two. And he had got a stick and he had looked at the marks on it. And he had said, all right, then. And he had held it steady for her. Fly in over the lip, down in the fizz, under the leaves, round the core, and only have the one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4f0f0673344bbc1d42e3d55698b98ecb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0be816a5a6989c74ebd3f2681ad20aec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 15300
+    FrenzyExit: 14700
+    RestlessEnterVolume: 23880200
+    RestlessExitVolume: 23877000
+    FrenzyEnterVolume: 23930600
+    FrenzyExitVolume: 23921000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Ever Attacked It and They Are a Bit Hurt Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Ever Attacked It and They Are a Bit Hurt
+  Description: They had been told that there were people coming. And they had cut down the wood, it was eleven hundred trees, and they had put a point on every one. And they had stood behind it. And they had got a pot of something hot. And it was a Monday. And they had looked out, there was a field. And there was a man called Ulf and he had the second watch, and it was very cold, and he had looked at that field for nine years. And they used to put their washing on the points. And there was a bean had gone up one. And there was a night with a bit of a moon and he had seen something. It was coming right at him, it was low, it was all spikes. And he had said, who goes there. And his voice had gone up. And it had stopped. And it had looked up at it. It had looked all along it, it went right round, there were eleven hundred. And it was about as big as a bun. And it had never seen its mother since the spring. And it had said a small thing, it was only a sort of a squeak. And Ulf had put down his spear. And they have got a very small gate in it now, it is right at the bottom. They keep a light on. Fly in between the points, past the washing, over the bank, round the core, and say who you are.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d1d0900824bc0c51b6520a714e3320aa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ed41688c16f4547482280d6fbde5c3f8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 13300
+    FrenzyExit: 12700
+    RestlessEnterVolume: 22378200
+    RestlessExitVolume: 22375000
+    FrenzyEnterVolume: 22428600
+    FrenzyExitVolume: 22419000

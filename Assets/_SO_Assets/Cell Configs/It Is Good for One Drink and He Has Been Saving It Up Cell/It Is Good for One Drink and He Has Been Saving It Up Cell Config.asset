@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Good for One Drink and He Has Been Saving It Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Good for One Drink and He Has Been Saving It Up
+  Description: The bank had shut on the Thursday. And there was a man had an axe and he had a printing set for doing Christmas cards. And he had cut them out like slices of a carrot, it was spruce. And it had a buffalo on the one side and on the other side it said good for one drink. And they had all said that they would take it. And so it was. It went round, the baker had it, and the dentist had it. And there was a boy called Dale and he had got one for sweeping a yard, it was the first money that he had ever had. And he did not spend it. He was going to have it with somebody. And there was a girl in the hat shop. And there was a war. And there was a woman in Ohio, and there was a roof to be seen to. And he was eighty three. And he had gone back, there was a sort of a museum. And there was a lady behind the desk with a white bun and a pair of glasses on a string. And he had put it down on the glass. And it did not make much of a noise. And she had looked at it for some time. And she had said, I used to be in hats. And she had turned the sign round on the door. And it is still good. They got two straws. Fly in over the edge, round the letters, past the beads, round the core, and get two straws.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 04cb9bd6761dcdedf97267d5f3cb5350, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 77bac755910490d8b83a6e4c9023f3ee, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 74959200
+    RestlessExitVolume: 74956000
+    FrenzyEnterVolume: 75009600
+    FrenzyExitVolume: 75000000
