@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Only Put It Down for a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Only Put It Down for a Minute
+  Description: It had been a bit of bark. And somebody had cooked it, and it had gone to black stuff, and you could stick a spear with it. And there was a girl, and it was too hard. So they said, you chew that. And she chewed it. It was not very nice. It went on for an age. And she had blue eyes and she had had a duck. And there was somebody shouted, and she took it out, and she looked about, and she stuck it on a stump. She said, that is mine. And off she went. And it had got every one of her teeth in it. And it waited. And there was the sea came in, and it was a very long time going out again. And there was a town, and they had dug a hole for a tunnel. And there was a woman with a tiny brush. And she picked it up. She looked at it down a tube. And she went quite white. And she said, hello. And it was all in there, there was all of her. There was the duck. There were her eyes. There was a cold that she had been getting. And nobody had her name, it had not thought to ask. And they put it in a glass box with a lamp. And folk come and they look, and they run their tongues round their teeth. And it does not mind. It is only there until she gets back. Fly in between her teeth, along a string of it, round the core, and put it in a bit of paper.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7aad5065b6dda4f73ef3816afb5074a5, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0ed6a952e1fae0024d28989573f5b0f2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fde8af02456278d6bec42dfe264db1f8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7900
+    FrenzyExit: 7300
+    RestlessEnterVolume: 27895200
+    RestlessExitVolume: 27892000
+    FrenzyEnterVolume: 27942600
+    FrenzyExitVolume: 27933000

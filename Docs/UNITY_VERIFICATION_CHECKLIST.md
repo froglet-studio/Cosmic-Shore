@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Had Been as High as a Church and Then There Was a Tree to There Are Five in the Bag and You Can Not Share Them Out (2026-12-27, `claude/forest-cells-178`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{kitetreewood,cattreewood,eyriewood,woodchipperwood,cochinealwood,shellacwood,birchgumwood,carawaywood,batboxwood,loglorrywood,splittingwood,almondwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Had Been as High as a Church and Then There Was a Tree: in along the string, up through the branches, round the core, and let it out.
+- [ ] She Was Not Stuck, She Said, She Had Always Liked It Here: in up the ladder, along the bough, round the core, and do not make a fuss.
+- [ ] He Had Been Just About to Do It Since Last Tuesday: in up the pine, over the edge, round the egg, and off you go.
+- [ ] He Could Not Hear It but It Was Saying Thank You: in at the wide end, round the core, up the spout, and come down all over the place.
+- [ ] The Cardinal Was Wearing Seventy Thousand of Them: in through the fluff, along her stripes, round the core, and do not lean on anything.
+- [ ] It Took Fifteen Thousand Bugs to Sing Her That: in at the edge, along the one line, round the core, and lift up the needle.
+- [ ] She Had Only Put It Down for a Minute: in between her teeth, along a string of it, round the core, and put it in a bit of paper.
+- [ ] She Has Cut You a Big Bit and She Is Going to Watch: in at the slice, up between the seeds, round the core, and say that it was lovely.
+- [ ] Forty of Them Live in There and It Is as Thick as a Book: in at the bottom, up between the boards, round the core, and hang on by your feet.
+- [ ] You Have Been Reading the Ends of Them for Forty Miles: in at the back, along between the logs, round the core, and stay well behind.
+- [ ] He Had Asked It Where It Would Like to Be Hit: in down the split, along the grain, round the core, and mind your toes.
+- [ ] There Are Five in the Bag and You Can Not Share Them Out: in where it has split, over the holes, round the core, and have the last one between you.
+
 ## 🔴 Twelve forests, They Were Not Talking and It Was All Going on Underneath to There Were Two Thousand Sticks and She Ate the Rest (2026-12-27, `claude/forest-cells-177`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{woodwidewebwood,acornlarderwood,petrifiedwood,epiphytewood,besomwood,rootnodulewood,hornwortwood,longhousewood,looseatwood,stilewood,blockprintwood,lollystickwood}.py`.
