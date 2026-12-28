@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Been Eating It All at Once and He Said Oh Dear Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Been Eating It All at Once and He Said Oh Dear
+  Description: There was a man who sang, and they called him the blackbird. And he knew ten thousand songs, and he said that some of them came to him in the night, and he got up and woke the girls and they wrote them down. And he sang for the caliph. And his teacher was cross, because he was better. And his teacher said, you can go away and I will give you some money, or you can stay and I will not. So he went. And he went all the way along the bottom of the sea, on the land bit, to Spain. And they gave him a house. And they were all having their dinner, and it was all in a heap, and it was on a bare table, and there was a pudding in with the fish. And he looked at it. And he said, no. He said, first you have soup. And then you have the meat. And then you have the sweet thing. And they said, why. And he said, just try it. And he put a cloth on the table. And he said that you could have glass to drink out of. And he told them about asparagus. And he told them to cut their hair, so that you could see their eyebrows, and he had a paste for their teeth. And he said that you wore white in the summer and you wore the thick one in the winter, and that there were ones for in between. And he had a lute, and it had four strings, and he put another one on in the middle, and he said that it was the soul. And everybody did what he said. And they still do. And nobody knows that it was him. They think that it has always been soup.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce994cda4555ce67a0fba40b58421a05, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b7792befd50f1b75c1297b2748f35649, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d0e593d98be4c474836d433ffc45bacd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 25944200
+    RestlessExitVolume: 25941000
+    FrenzyEnterVolume: 25991600
+    FrenzyExitVolume: 25982000
