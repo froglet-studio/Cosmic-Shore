@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is a Good Hour, That Minute, Mind Your Points on the Paintwork, It Was Over There Last Year, So That Is How Long It Is, No Going Back Now, We Do Not Talk About the Trifle** (2026-12-25), six cells:
+
+- **It Is a Good Hour, That Minute**: This is the last minute. Everybody leaves everything to it. They come in through the big door with their arms full, forms and shopping and a model of a volcano, and it stretches. It was only a small minute. It has had to have an extension.
+- **Mind Your Points on the Paintwork**: These are the back stairs that the stars come up by. They go round and round the inside of the evening with a rail for the small ones, and each star carries its own lamp and wipes its feet. The late one is always the same one, and it says it was held up at Neptune.
+- **It Was Over There Last Year**: This is the very middle of nowhere. There is a post. The nothing goes away from it in rings, all of it swept, and at the edge of the last ring you can just see the beginning of somewhere, with a chip shop. A man comes on Wednesdays with a very long tape to make sure that it has not moved.
+- **So That Is How Long It Is**: You have got to the end of the piece of string. People have been asking. It comes in at the top and goes round the whole of the inside of the sky, and round again, and here is the other end, with a small brass label on it, and a queue of people who had said about so long.
+- **No Going Back Now**: You are inside a promise. It is a great big knot of little fingers, hooked round one another all the way about the sky, and it is a good deal stronger than it looks. Somebody comes round once a year and leans on it. It creaked in the wet summer, but it held.
+- **We Do Not Talk About the Trifle**: You are inside a grudge. It has been in the family since 1962. It is all in very good order, rows of little drawers with brass handles from the floor to the sky, and everything that anybody said is in one of them with the date. On Sundays she gets out the trifle and has a look at it.
+
 **It Could Go Either Way, It Was the Biggest Until Just Now, Not the Feet, One Elephant, Two Elephants, It Was by the Door a Minute Ago, I Am Sorry, But** (2026-12-25), six cells:
 
 - **It Could Go Either Way**: You are inside a maybe. It is made of corridors that fork, and each fork forks again, and every one bends just before you would see the end of it. People have lived in here for years. They are quite comfortable. A lady comes round with a list and a pencil and asks if you will be wanting a firm answer, and nobody has ever said.

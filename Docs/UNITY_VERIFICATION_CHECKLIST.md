@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is a Good Hour, That Minute, Mind Your Points on the Paintwork, It Was Over There Last Year, So That Is How Long It Is, No Going Back Now, We Do Not Talk About the Trifle (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is a Good Hour, That Minute, Mind Your Points on the Paintwork, It Was Over There Last Year, So That Is How Long It Is, No Going Back Now, We Do Not Talk About the Trifle". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is a Good Hour, That Minute**: In at the door with your arms full, and spread out, there is room at the back.
+2. **Mind Your Points on the Paintwork**: Up the stairs from the cellar to the attic, and keep to the wall side.
+3. **It Was Over There Last Year**: Along the tape from the post, and see if you can get as far as the chip shop.
+4. **So That Is How Long It Is**: Round with the string from the far side, and out at the label.
+5. **No Going Back Now**: In between the little fingers, and do not pull.
+6. **We Do Not Talk About the Trifle**: Along the drawers by the year, and do not mention the trifle.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Could Go Either Way, It Was the Biggest Until Just Now, Not the Feet, One Elephant, Two Elephants, It Was by the Door a Minute Ago, I Am Sorry, But (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Could Go Either Way, It Was the Biggest Until Just Now, Not the Feet, One Elephant, Two Elephants, It Was by the Door a Minute Ago, I Am Sorry, But". Never run in Unity. Toy Box, Cell Selector.
