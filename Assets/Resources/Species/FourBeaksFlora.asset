@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: FourBeaksFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 24dce2eb38276b9f91b3fb3c04b08c47, type: 2}
+  - {fileID: 11400000, guid: 4dbb9edd7c740096633e69f5d93c213e, type: 2}
+  - {fileID: 11400000, guid: c85ea6a904fe3be03a4db120bdd575a3, type: 2}
+  - {fileID: 11400000, guid: f72c1c9b3b798e31a7738c06319e470a, type: 2}

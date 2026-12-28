@@ -1020,6 +1020,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **One stage gives the kind away: draw it largest.** The spotted beetle, the hooked jaw, the coiled frond. Put it on the left, where the ring ends.
 * **An arrowhead is solid.** Two bent strokes were loose tiles to every judge. Three bars, each shorter than the last, are an arrow.
 * **A chart is one helper.** `Wall` (lifetimes_figures.py) gives the leaning plane, the ring of arrows and a leaf. A new cycle is only its stages.
+* **A line of descent is one picture.** Three or four beasts under each other with arrows between. Both judges named the very kinds: Pakicetus, Tiktaalik, Archaeopteryx.
+* **Three stages with sky between beat four that touch.** Four feathered hunters were one tangled totem. Three were named at once.
+* **Compare by the one part that differs.** Four feet, four beaks, four arms, each cut off from its animal, are named by what they do.
+* **An arrow pointing down needs a tall head.** The camera looks down on it and squashes it: a flat head was a sword, then a candlestick. Seven units to a step, a short stout shaft.
+* **Search by the story too.** The water cycle was drawn again because its riddle name (RoundAgain) was not looked for. Grep /cycle|round/ and what the thing does.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

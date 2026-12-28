@@ -5562,6 +5562,20 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 SameBones, BackToSea, FourBeaks, FishToFoot, ScaleToFeather, WhoEatsWhom, FourFeet, HowSeedsGo, ThreeHorses (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SameBones**: are the bat's thin strips of skin seen, or only its fingers?
+2. **BackToSea**: from in front, do the four beasts stand clear of each other?
+3. **FourBeaks**: are the eyes seen as eyes?
+4. **FishToFoot**: hit the second one. Do the other three stay?
+5. **ScaleToFeather**: do the wings of the bird below touch the feet of the one above?
+6. **WhoEatsWhom**: can the arrows be followed from grass to hawk?
+7. **FourFeet**: does the foot on the bark read, or is it lost in the bark?
+8. **HowSeedsGo**: does the fur under the burr read as fur?
+9. **ThreeHorses**: are the toes of the small one seen from where a ship flies?
+
 ## 🔴 SproutAges, ChickAges, JellyAges, ButterflyAges, DragonflyAges, FernAges, SalmonAges, MushroomAges, LadybirdAges (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
