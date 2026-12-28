@@ -5,6 +5,7 @@ import math
 import numpy as np
 
 from figures import fill, on, tube, UP, X, Z
+import floors
 import land
 import room
 import things as T
@@ -53,10 +54,7 @@ def build(w):
         tube(w, [c + UP * 118 * k - f * 62 * k, c + UP * 126 * k, c + UP * 120 * k + f * 58 * k], [48 * k, 56 * k, 46 * k], ELEPHANT, PO, 9, 44 * k, lambda t, m: CLOTHS if m == 1 else ELEPHANT, th=14); [fill(w, c + f * a_ * 50 * k + s_ * e * 30 * k + UP * (20 + 42 * g) * k, f, UP, (30 * k, 30 * k, 40 * k), W.BLUE if g == 0 else ELEPHANT, PO, 446, 1130) for a_ in (-1, 1) for e in (-1, 1) for g in (0, 1)]; hh = c + UP * 146 * k + f * 108 * k; ball(hh, P(38, 40, 38) * k, ELEPHANT, PO, 23 * k, 13, None, None); [fill(w, hh + f * (40 + 22 * g) * k - UP * (12 + 30 * g - 7 * g * g) * k, s_, W.unit(f * 0.6 - UP * (1 - 0.45 * g)), (20 * k, 20 * k, 32 * k), ELEPHANT, PO, 446, 1130) for g in range(4)]; [fill(w, hh + s_ * e * 58 * k, W.unit(f + s_ * e * 0.3), UP, (46 * k, 12, 62 * k), CLOTHS if i % 2 else ELEPHANT, PO, 446, 1130) for e in (-1, 1)]
         C = STICKS if i % 2 else CLOTHS; p = c + UP * 188 * k; [fill(w, p + UP * (20 + 42 * g), f, UP, (46 - 6 * g, 34, 39), C, PO, 446, 1130) for g in range(2)]; ball(p + UP * 112, P(26, 28, 26), W.BLUE, PO, 17, 12, None, None); sd = W.unit(s_ * 0.45 - UP + f * 0.2); [fill(w, p + UP * 40 + s_ * 40 + sd * (30 + 66 * g), f, sd, (12, 12, 62), STICKS, "and those are the sticks and they are ever so long", 446, 1130) for g in range(5)]; fill(w, p + UP * 40 + s_ * 40 + sd * 366, sd, f, (34, 34, 96), W.BLUE, "and those are the sticks and they are ever so long", 446, 1130)
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if j_ in (5, 17) else STICKS if (i // 2) % 2 else CLOTHS, "that is the grass and there is a line on it", 446, 1130)
+    floors.lay(w, "herringbone", FY - 6, "sunflower", STICKS, CLOTHS)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "that is his face and that is his trunk and it is not allowed", "those are his ears", "those are the other ones and the small one is brilliant")
@@ -75,9 +73,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Druse", "membrane": "Bunting", "cytoplasm": ("Leaf", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "GlobeThistle", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Dahlia", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.45},
+    {"species": "Magnolia", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
+    {"species": "Pumpkin", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Swift", "Space", 3), ("Moth", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Spirobranchus", "Time", 4), ("Panorpa", "Space", 4), ("Ladybird", "Mass", 4), ("SwordBill", "Charge", 4), ("Equus", "Charge", 2))]
 HIVES = []

@@ -5,6 +5,7 @@ import math
 import numpy as np
 
 from figures import fill, man, on, UP, X, Z
+import floors
 import land
 import room
 import things as T
@@ -52,10 +53,7 @@ def build(w):
                 c = P(math.cos(a) * 960, 130 - 300 * g, math.sin(a) * 960); s_ = P(-math.sin(a), 0, math.cos(a))
                 for n in range(10): b = math.tau * n / 10; o = s_ * math.cos(b) + UP * math.sin(b); fill(w, c + o * 78, o, UP * math.cos(b) - s_ * math.sin(b), (34, 12, 46), W.BLUE if n == 7 else (KING, WOLF, COLLAR)[(i + g) % 3], "and those are the ones on the hooks", 446, 1130)
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (i % 5 == 0 and j_ % 5 == 0) else WOLF if (i + j_) % 2 else KING if i % 2 else COLLAR, "that is the castle floor", 446, 1130)
+    floors.lay(w, "plait", FY - 6, "that is the castle floor", WOLF, KING)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "that is the big one and he is having his put on", "that is the lady and she is doing the buckle")
@@ -74,9 +72,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Druse", "membrane": "Tracery", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Rafflesia", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.7},
+    {"species": "Bromeliad", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Cherry", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.49},
+    {"species": "Ginkgo", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.7},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Lepas", "Charge", 4), ("Chlamydoselachus", "Space", 4), ("Toucan", "Time", 4), ("Apteryx", "Mass", 4), ("Corythosaurus", "Time", 2))]
 HIVES = []

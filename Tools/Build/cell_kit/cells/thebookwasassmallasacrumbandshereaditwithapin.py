@@ -5,6 +5,7 @@ import math
 import numpy as np
 
 from figures import fill, man, on, UP, Z
+import floors
 import land
 import room
 import things as T
@@ -50,10 +51,7 @@ def build(w):
         a = math.radians(-48 + 276 * i / 11); b0 = P(math.cos(a), 0, math.sin(a)); s_ = P(-math.sin(a), 0, math.cos(a)); c = b0 * 790 + UP * FY; [fill(w, c + s_ * e * 62 + b0 * e2 * 38 + UP * 50, b0, UP, (14, 14, 96), LEATHER, PC, 446, 1130) for e in (-1, 1) for e2 in (-1, 1)]; fill(w, c + UP * 108, UP, s_, (112, 16, 158), LEATHER, PC, 446, 1130); [fill(w, c + s_ * (u - 1.5) * 38 + UP * (142 + 6 * ((i + u) % 3)), b0, W.unit(UP + s_ * 0.14 * math.sin(3 * i + u)), (25, 18, 44 + 12 * ((i + u) % 3)), (PAPER, GLASS, LEATHER)[(i + u) % 3] if (i * 3 + u) % 5 else W.BLUE, PC, 446, 1130) for u in range(4)]; [fill(w, c + s_ * e * 84 + UP * (150 + 0 * e), s_, UP, (100, 11, 68), GLASS, PC, 446, 1130) for e in (-1, 1)]; fill(w, c + UP * 196, UP, s_, (112, 11, 158), GLASS, PC, 446, 1130)
     for (x, z, C, nm, lg, f0) in ((-250, -760, GLASS, "that is her and she got one out of her pocket", True, P(0.8, 0, -0.6)), (120, -800, LEATHER, "that is the man with the beard and he is not allowed near case nine", False, P(-0.8, 0, -0.6))): c = P(x, FY + 8, z); f = W.unit(f0); man(w, c, UP, f, C, 1.6, ((0.9, 1.7), (0.9, 1.5)), 0.0, part=nm); h = c + UP * 313; hd(h, 46, W.unit(f - UP * 0.3), W.BLUE, PAPER if lg else GLASS, nm, lg); [fill(w, h + f * 40 - UP * (44 + 30 * g), W.unit(f + UP * 0.2), UP, (60 - 14 * g, 20, 30), PAPER, nm, 446, 1130) for g in range(3) if not lg]
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (i * 3 + j_ * 7) % 20 == 0 else LEATHER if (i + j_) % 2 else GLASS if i % 2 else PAPER, "that is the carpet and it is somewhere in there", 446, 1130)
+    floors.lay(w, "rug", FY - 6, "that is the carpet and it is somewhere in there", LEATHER, PAPER)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "that is her and she got one out of her pocket", "that is the man with the beard and he is not allowed near case nine", "and that is the pin", "and that is the handle")
@@ -72,9 +70,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Microscope", "membrane": "Tracery", "cytoplasm": ("Pip", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Ginkgo", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.7},
+    {"species": "Monstera", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.7},
+    {"species": "Hollyhock", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Cyclamen", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Gallus", "Space", 4), ("Squirrel", "Mass", 3), ("Mouse", "Time", 3), ("AntLion", "Charge", 4), ("Deathstalker", "Mass", 4))]
 HIVES = []

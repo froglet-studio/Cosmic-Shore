@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -220,10 +221,7 @@ def build(w):
         s_ = -1 if i % 2 else 1; z = -760 + 110 * (i // 2); c = P(s_ * (250 + 16 * (i // 2)), FY + 14, z); f = P(-s_, 0, 0); C = CARPET if s_ < 0 else RIBBON; man(w, c, UP, f, C, 1.45, ((0.9, 1.7), (0.4, 0.4)), 0.0, part=PM); ball(c + UP * 304, P(36, 42, 36), W.BLUE, PM, 21, 12)
     PS = "that is the speaker and he can hear some saucepans"; c = P(0, FY + 14, -420 - 200); f = P(0, 0, -1); sit(w, c + UP * 60, f, CARPET, 1.9, ((0.9, 1.2), (0.8, 0.9)), PS); hd(c + UP * 300, 48, f, W.BLUE, W.BLUE, PS, True)
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (3 * i + 5 * j_) % 17 == 0 else CARPET if (i + j_) % 2 else RIBBON if i % 3 == 0 else CARPET, "that is the carpet", 446, 1130)
+    floors.lay(w, "rug", FY - 6, "that is the carpet", CARPET, RIBBON)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "that is a ribbon and it is for your sword", "that is the speaker and he can hear some saucepans", "those are the ones who are cross and they are two swords apart", "that is his helmet and it fell down when he said I agree")
@@ -242,9 +240,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Heartbeat", "membrane": "Tracery", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Peanut", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Cyclamen", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},
+    {"species": "Lemon", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Cherry", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.49},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Swift", "Space", 3), ("Moth", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Cockroach", "Time", 4), ("Musca", "Space", 4), ("Olm", "Charge", 4), ("Drongo", "Mass", 4), ("Tapirus", "Time", 2))]
 HIVES = []
