@@ -1281,6 +1281,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **Let the judges name it when they agree on something truer**: four soaring birds over a rabbit, meant as a hawk among vultures, were Harris's hawks to both, so they became Harris's hawks.
 * **An eye on a solid head needs a hole round it**: a raised round eye vanishes in one colour. Cut a socket with `shape(..., holes=...)` and set a smaller disc in it.
 * **The same shape twice explains itself**: a flame on the stick was understood only because the same flames stand on the ground.
+* **PARASITES THAT STEER THEIR HOSTS are named with the whole story** (six of six): show the host doing the odd thing (biting a leaf, waving at a bird, walking to the cat) and the cause beside it or coming out of it.
+* **The cause can stand in a round window**: a ring with the parasite drawn large inside, over the small scene it explains. It costs forty prisms.
+* **What hangs upside down swaps its sides**: cocoons on the back of a hanging caterpillar read as feet first. Make the real feet plainly different, and leave a gap between the two.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

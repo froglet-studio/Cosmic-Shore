@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 NotItsIdea, PleaseLookHere, LeadsItToWater, FullOfGuests, SmellsLovely, LedByTheFeeler (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NotItsIdea**: is the ant seen to bite the rib, and does the stalk read as its own thing beside the legs?
+2. **PleaseLookHere**: do the two banded stalks draw the eye before the shell?
+3. **LeadsItToWater**: is it clear that the worm leaves the cricket?
+4. **FullOfGuests**: do the cocoons read as cocoons, not feet, since the caterpillar hangs?
+5. **SmellsLovely**: do the crescents in the window read at a distance?
+6. **LedByTheFeeler**: can the feeler in the wasp's jaws be seen from the side?
+
 ## 🔴 HuntsInCompany, WearsItsLunch, FreeSticks, StumpWithAnOwner, EggOpener, CarriesTheFire (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

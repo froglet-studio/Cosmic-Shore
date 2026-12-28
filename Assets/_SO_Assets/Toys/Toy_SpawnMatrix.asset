@@ -29639,6 +29639,90 @@ MonoBehaviour:
     - shelf: StumpWithAnOwnerFlora
       config: StumpWithAnOwner Flora Time
       id: f5110281af743e01077b38c4b7251009
+  - Name: SmellsLovely
+    configs:
+    - shelf: SmellsLovelyFlora
+      config: SmellsLovely Flora Charge
+      id: f5c6f8381940c56dd993b28b0833d480
+    - shelf: SmellsLovelyFlora
+      config: SmellsLovely Flora Mass
+      id: 4a77acd0bb16ed9df778c1de2bf7bd97
+    - shelf: SmellsLovelyFlora
+      config: SmellsLovely Flora Space
+      id: a7021a221ad5fa30207053156348dedd
+    - shelf: SmellsLovelyFlora
+      config: SmellsLovely Flora Time
+      id: 83e479cdc1439c415025566a04ca4cb6
+  - Name: LeadsItToWater
+    configs:
+    - shelf: LeadsItToWaterFlora
+      config: LeadsItToWater Flora Charge
+      id: 0af6fe7f6a17fbb8e7fbc69eb51fc22f
+    - shelf: LeadsItToWaterFlora
+      config: LeadsItToWater Flora Mass
+      id: a85ad1ae8f930faabc1e6f6f4f73aec0
+    - shelf: LeadsItToWaterFlora
+      config: LeadsItToWater Flora Space
+      id: 5232b71fdc480556342d429ccbfc6ea4
+    - shelf: LeadsItToWaterFlora
+      config: LeadsItToWater Flora Time
+      id: 0b56a0dced0fbd15fae5da0c90613dc9
+  - Name: FullOfGuests
+    configs:
+    - shelf: FullOfGuestsFlora
+      config: FullOfGuests Flora Charge
+      id: 9e4fdb10acc9bd7790cbfb40f778f285
+    - shelf: FullOfGuestsFlora
+      config: FullOfGuests Flora Mass
+      id: 0e92f717a39364ed5ab0766a2bda7b28
+    - shelf: FullOfGuestsFlora
+      config: FullOfGuests Flora Space
+      id: ee50bf1b66a846d566a8791ce6d7c934
+    - shelf: FullOfGuestsFlora
+      config: FullOfGuests Flora Time
+      id: 090e6453d951b70e64472e31fd9abc8c
+  - Name: LedByTheFeeler
+    configs:
+    - shelf: LedByTheFeelerFlora
+      config: LedByTheFeeler Flora Charge
+      id: a4fde5eb022107a8b0dc82566fbdc29b
+    - shelf: LedByTheFeelerFlora
+      config: LedByTheFeeler Flora Mass
+      id: 38306a80d128157a1c81ad3cd3b87d67
+    - shelf: LedByTheFeelerFlora
+      config: LedByTheFeeler Flora Space
+      id: b2dd0e44bcc5413a4a43091d1bffdf82
+    - shelf: LedByTheFeelerFlora
+      config: LedByTheFeeler Flora Time
+      id: ae54f31437360a1a1b2548d456b80723
+  - Name: NotItsIdea
+    configs:
+    - shelf: NotItsIdeaFlora
+      config: NotItsIdea Flora Charge
+      id: da23f1f0ba88096a15d41a642c181805
+    - shelf: NotItsIdeaFlora
+      config: NotItsIdea Flora Mass
+      id: 0ee1a9b61ec86db1489d3d045ec2bdc9
+    - shelf: NotItsIdeaFlora
+      config: NotItsIdea Flora Space
+      id: a3f4a9ae34bc7bf6569f2ad261c5d209
+    - shelf: NotItsIdeaFlora
+      config: NotItsIdea Flora Time
+      id: fb8e40ce58f4dd73f740742bc41ec701
+  - Name: PleaseLookHere
+    configs:
+    - shelf: PleaseLookHereFlora
+      config: PleaseLookHere Flora Charge
+      id: a1fd1fdf50223416599d371a444d2ce9
+    - shelf: PleaseLookHereFlora
+      config: PleaseLookHere Flora Mass
+      id: d58b7598c9113e8c702112a79af7cbf0
+    - shelf: PleaseLookHereFlora
+      config: PleaseLookHere Flora Space
+      id: 71f953b89d88e0753cf35efafd1e1408
+    - shelf: PleaseLookHereFlora
+      config: PleaseLookHere Flora Time
+      id: 406fbe6b69aee6330a6ded0282c70add
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -33932,6 +34016,18 @@ MonoBehaviour:
     Description: "Most hawks dine alone. These ones bring the family and somebody has to flush. Each element is its own plant."
   - Species: StumpWithAnOwner
     Description: "By day the stump is a little taller than it should be. By night it has opinions about moths. Each element is its own plant."
+  - Species: SmellsLovely
+    Description: "The mouse has a new opinion about cats. It came from outside. Each element is its own plant."
+  - Species: LeadsItToWater
+    Description: "The cricket hates water. The passenger was very persuasive. Each element is its own plant."
+  - Species: FullOfGuests
+    Description: "They moved in as eggs and ate at home. Now they are moving out. Each element is its own plant."
+  - Species: LedByTheFeeler
+    Description: "It could walk away. It has simply stopped wanting to. Each element is its own plant."
+  - Species: NotItsIdea
+    Description: "It climbed up here, bit down and stayed. Nobody asked the ant. Each element is its own plant."
+  - Species: PleaseLookHere
+    Description: "The snail would rather sit in the shade. Something else is doing the waving. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
