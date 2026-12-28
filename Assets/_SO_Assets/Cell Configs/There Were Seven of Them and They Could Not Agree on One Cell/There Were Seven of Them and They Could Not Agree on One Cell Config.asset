@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Seven of Them and They Could Not Agree on One Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Seven of Them and They Could Not Agree on One
+  Description: There is a bird over there that has got seven colours on it. It has got a green face and a turquoise front and a red back, it is as if they had been doing up a house. And there were seven of them had come to choose one. That was all it was. It had come down from the top, they had said, it is costing a fortune, could you not all just pick the one. And they had sat there in a ring. And the first one had said, blue. And there was a coldness. And they had been there three days. And there was a sparrow, he had come to do the tea. And he was brown. And he had gone round with the biscuits. And he had not said anything. And somebody had said, well, what do you think, you are not involved. And he had looked at the lot of them. And he had thought about his road. And he had said, if it was me. He had said, I would not go and lose any. And he had gone red, it was the only time that he had ever been a colour. And they had all looked at him. And there was a bit of a rustle. And there was one gave him a green one, off of her cheek. And then they had all been at it. And they had written back to the top. They had said, we have looked into it very carefully, and we shall be needing eight. Fly in between two of them, under a wing, over a tail, round the core, and have a biscuit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 60554ffa3df991aca180d3f5d47f9a2c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 69fa06c4450a455158a8e0c70c04a071, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 23271200
+    RestlessExitVolume: 23268000
+    FrenzyEnterVolume: 23320600
+    FrenzyExitVolume: 23311000

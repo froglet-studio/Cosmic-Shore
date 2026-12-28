@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Pulled a Plough All Week and She Had Never Sat Down Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 82c3ef5362f7fa7dd24a55ee57578562, type: 2}
+  - {fileID: 11400000, guid: c2b0a06a44cb5d990c2ea58116a89a21, type: 2}
+  - {fileID: 11400000, guid: ef8a6156e32b724b93cf3e956df1c2b7, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 5167fbbaa04b0ad79efde677288e5b0f, type: 2}
+  - {fileID: 11400000, guid: aac47b5e033a3d6b0e74469df2c76901, type: 2}
+  - {fileID: 11400000, guid: 9ca373c4c361e6b6e61c2e52ee52f143, type: 2}
+  - {fileID: 11400000, guid: a4f494c2ed6a49b99a6ec4e1f461115a, type: 2}
+  - {fileID: 11400000, guid: 502e2f04fbf11d7eb9f7620d44bd4c44, type: 2}
+  - {fileID: 11400000, guid: 9cc5ff939cd62bf1969cb95b1b0f1690, type: 2}

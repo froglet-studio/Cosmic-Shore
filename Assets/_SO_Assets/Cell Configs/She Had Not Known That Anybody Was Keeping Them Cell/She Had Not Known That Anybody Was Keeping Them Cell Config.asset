@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Not Known That Anybody Was Keeping Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Not Known That Anybody Was Keeping Them
+  Description: He does it with his back legs. He is on his hands, he can not see where he is going, he is looking at the sky. And every so often he gets up on the top of it and he turns round once, like somebody at a bus stop. And he looks at the stars. And there is the big long bright one. And he gets down, and he goes, this way. And it was very hot and it was a long way, and there was a hill. And there was an elephant come behind him, and she had been walking since it was light, and she had gone very red. And she had said, excuse me. She had said, I think that is one of mine. And he had come round the side of it. And he had wiped his hands. And he had said, is it. He had said, it is beautiful. He had said, my wife is going to cry. And the elephant had not known where to look. And nobody had ever. And she had said, I have got others. And he had said, have you. And he had sat down. And he had said, how do you do it. And she had said, well, it is mainly grass. And they had gone up the hill the two of them, and she had just put her foot at the back of it, on the steep bit. And they had both of them had their faces turned up. And there was the whole lot of it, right over, from the one side to the other. Fly in under his feet, over the top of the ball, along the Milky Way, round the core, and this way.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 21f3dc1328597999c493f0fa7461880f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8b6fc9dbfb89e5770ba278e1497a1274, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 12300
+    FrenzyExit: 11700
+    RestlessEnterVolume: 15725200
+    RestlessExitVolume: 15722000
+    FrenzyEnterVolume: 15773600
+    FrenzyExitVolume: 15764000

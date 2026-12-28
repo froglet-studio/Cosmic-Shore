@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Pulled a Plough All Week and She Had Never Sat Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Pulled a Plough All Week and She Had Never Sat Down
+  Description: It is a very slow river. You could walk it quicker. And there is a man with a pole, and he does not push it, he just lets it know. And there was an ox. And she had worked for his father. And he had come down to the field on the Sunday, and he had said, get on. And she had thought that there was something wants moving. And she had got on and it had gone down a bit, it had thought about it. And it had come up. And there was a chair on it. And she had looked at the chair. And he had said, that is you. And she had stood by it for about a mile. And then she had sat down in it. And it was a mistake, the knees, but she had done it. And there were hills go by like people in a queue. And there was all of the rice, both sides, and it was in rows and she had known every one of them. And she had never seen it from the front. And it was so green. And there was a small girl on the bank and she had waved. And the ox had looked behind her. And then she had put her foot up, she had given it a bit of a wag. And the lamp was lit. And he had said, do you want to go back now. And she had said, is there any more of it. And he had said, it goes to the sea. Fly in along the bamboos, under the parasol, past the lamp, round the core, and let it know.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ec89581045501e0a158a64ddb153970, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fb5cab331e54b9e52544d05807400b8b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 44311200
+    RestlessExitVolume: 44308000
+    FrenzyEnterVolume: 44360600
+    FrenzyExitVolume: 44351000

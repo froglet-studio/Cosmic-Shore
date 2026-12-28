@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Had Ever Asked Her Before, She Had Always Just Come Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Had Ever Asked Her Before, She Had Always Just Come
+  Description: It is made of willow and it creaks. And you open it and there is everybody in their place, there are the plates in a row and the cups by their necks, and there is a place for the salt. And there was a wasp. And she had been to a lot of picnics. And it had always been the same, she had come over to say hello and they had all got up. They had gone running about with a newspaper. And she had thought that it was a dance. And there was a small envelope and it was on her step. And it said, to the wasp. And it said two o clock. And she had read it to the others, nobody had believed her. And she had washed her face. And she had got there, and there was a rug, and there was a boy and he was nine. And there was a plate on its own at the edge with a bit of jam on it. And there was a name on it. And she had stood there with the card. And he had said, I told them if you had your own you would not have to shout. And she had sat down. And, oh. She had not known what to do with her legs. And he had shown her the plates. And there was a whole afternoon went by, and it was clouds mostly. And an aunt had said, is that not a wasp. And he had said, she is with me. Fly in under the lid, past the plates, over the cups, round the core, and say who you are with.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3db25a2a792cb9255436d83fb2311257, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ebbd898084548c5b68ac83ec97ba6f24, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 67818200
+    RestlessExitVolume: 67815000
+    FrenzyEnterVolume: 67868600
+    FrenzyExitVolume: 67859000

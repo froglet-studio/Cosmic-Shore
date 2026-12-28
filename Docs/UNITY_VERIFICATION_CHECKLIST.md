@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, He Was Only Going Across, but He Had Packed for a Year to She Pulled a Plough All Week and She Had Never Sat Down (2026-12-27, `claude/forest-cells-217`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{leafboatwood,walnutboatwood,wengewood,hamperwood,toucanetwood,tanagerwood,tigeroakwood,dungbeetlewood,sapelewood,obechewood,beetreewood,bambooraftwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Was Only Going Across, but He Had Packed for a Year: in over the side, under the sail, along the great rib, round the core, and look for land.
+- [ ] If It Goes to the Other Side Then You Are Going Away: in over the side, between the folds, round the wick, round the core, and go across.
+- [ ] It Took Until the Thursday and There Was a Bird in It: in between two teeth, up to the handle, through the sun, round the core, and start from the bottom.
+- [ ] Nobody Had Ever Asked Her Before, She Had Always Just Come: in under the lid, past the plates, over the cups, round the core, and say who you are with.
+- [ ] He Made It to Measure and She Did Not Mention the Bill: in at the door, along the bill, round behind her, round the core, and mind the egg.
+- [ ] There Were Seven of Them and They Could Not Agree on One: in between two of them, under a wing, over a tail, round the core, and have a biscuit.
+- [ ] It Had Been in There All the Time, They Just Cut It Wrong: in along a stripe, over the cheek, past an eye, round the core, and look at your arm.
+- [ ] She Had Not Known That Anybody Was Keeping Them: in under his feet, over the top of the ball, along the Milky Way, round the core, and this way.
+- [ ] He Was the Only One There Who Had Not Had to Dress: in along the ribbon, over the fold, through the knot, round the core, and hold still.
+- [ ] She Had One Line and She Had Been Saying It in the Bath: in over a cloud, behind the next, past the ropes, round the core, and say it.
+- [ ] She Said She Would Have to Bring Her Husband to See It: in at the door, up between two combs, out at the knot hole, round the core, and wipe your finger.
+- [ ] She Pulled a Plough All Week and She Had Never Sat Down: in along the bamboos, under the parasol, past the lamp, round the core, and let it know.
+
 ## 🔴 Twelve forests, They Had Put It Up Without One Word and That Is Not Usual to One for You and One for Me and He Thought It Was a Game (2026-12-27, `claude/forest-cells-216`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{tentcaterpillarwood,treecricketwood,scarfjointwood,punkahwood,bookendwood,birdseyewood,santolwood,kissinggatewood,rudderwood,chaletwood,witchladderwood,seeddrillwood}.py`.

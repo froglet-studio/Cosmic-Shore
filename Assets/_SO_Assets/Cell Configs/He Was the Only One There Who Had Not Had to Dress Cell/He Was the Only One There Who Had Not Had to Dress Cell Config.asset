@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was the Only One There Who Had Not Had to Dress Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was the Only One There Who Had Not Had to Dress
+  Description: There was a card and it said black tie. And they had all got one except for him, he had looked at himself in the ice, he had thought, I am all right. And he had gone. And it was up a lot of stairs and there was a man on the door. And the man had looked at him and he had looked behind him. And he had said, and your tie, sir. And the penguin had looked down. And it was all just him. And there was a queue. And there was an old carpenter behind, he was only there about the banisters. And he had got a bit of sapele in his bag. And he had said, hold still. And it had gone, zip, zip. And it was a bow tie, and it was wood, and there was a ribbon in the grain of it, it went gold on the one side and then you moved and it went gold on the other. And he had blown on it. And he had put it on him. And they had gone up them stairs, and there were six hundred people in there in black. And they had all been talking. And it had got to be so that you could hear the ice in the glasses. And there was a lady with a crown, and she had come all the way over the floor. And she had said, who made that. And he had said, he is on the stairs, Mam. He is doing your banisters. Fly in along the ribbon, over the fold, through the knot, round the core, and hold still.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 99ec22e7fb8892703b427ee6de5920cf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9493dc50a8fb9f41b7981f015b7b1b64, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 34665200
+    RestlessExitVolume: 34662000
+    FrenzyEnterVolume: 34713600
+    FrenzyExitVolume: 34704000

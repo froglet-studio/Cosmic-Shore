@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Been in There All the Time, They Just Cut It Wrong Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Been in There All the Time, They Just Cut It Wrong
+  Description: If you cut it the one way then it is a plank. And if you cut it straight through the middle, from the bark to the heart, then there are these gold bits, they go across it, they shine. And they call that tiger. And there was a man and he had not known that. And he had cut it, he was only wanting a shelf. And he had turned it over. And he had sat down on the floor. And it had looked at him. And it had blinked, there was sawdust. And he had said, how long have you been in there. And it had said, three hundred years. It had said, you were all very noisy in the war. And there was a kitten in that shop, it was an orange one, it was nobody in particular. And it had come round the corner with a bit of wool on. And it had seen that. And it had stopped, and it had got a tail like a bottle brush. And they had looked at each other for a very long time. And the kitten had gone and looked at itself in the glue pot. And it had looked at its own arm. And there was a stripe on it. And it went out of there on its tiptoes. And there was a dog lived over the way who was not nice. And it was only the once. It had stood there and it had said, do you know who I am. Fly in along a stripe, over the cheek, past an eye, round the core, and look at your arm.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 46b264aee69ccece719429ddede91009, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 59b243358f78b3ed18a16c4c2009814b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 22151200
+    RestlessExitVolume: 22148000
+    FrenzyEnterVolume: 22200600
+    FrenzyExitVolume: 22191000

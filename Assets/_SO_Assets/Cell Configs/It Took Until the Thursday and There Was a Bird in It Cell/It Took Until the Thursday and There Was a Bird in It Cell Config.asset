@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Took Until the Thursday and There Was a Bird in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Took Until the Thursday and There Was a Bird in It
+  Description: It is nearly black and there is a brown line in it and then it is black again. And you have to be careful of it because the splinters go bad. And there was a man who knew all that and he had made her a comb out of it, and it took him the winter, and it had got a sun on the handle. And there was a lion and he had come to the same hairdresser. And he had never let anybody. He had said, just the ends. And she had got him in the chair, and she had looked at the back of it. And she had put her other comb down and she had got out that one. And she had started at the bottom, she was very kind about it. And there was a shoe. And there was a lot of a hedge. And there was a letter, he had wondered where that was. And it was the Wednesday, and she had said, I am coming to a knot. And there was a noise, and it was a small bird, and it had got its glasses on. It had said, do you mind, I am reading. And they had all three of them kept still. And she had gone round it. And it was the Thursday when she had got to the top. And he had looked in the glass, and it stood out all round him like the sun coming up. And there was one bit at the side that she had left. And you could hear a page turn. Fly in between two teeth, up to the handle, through the sun, round the core, and start from the bottom.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 47d8acd5b472d31a548c345ad644329e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3d16138bc1e3d991c39f45b04690e60e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 34621200
+    RestlessExitVolume: 34618000
+    FrenzyEnterVolume: 34669600
+    FrenzyExitVolume: 34660000

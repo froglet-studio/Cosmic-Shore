@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Had One Line and She Had Been Saying It in the Bath Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: b985b692d484d94ce2a4a1b1da871cfc, type: 2}
+  - {fileID: 11400000, guid: 6304609a6ec1c840b8caeaf5bd872951, type: 2}
+  - {fileID: 11400000, guid: efdb8fb21bee95e8b3a97d6601d8c523, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: e1d63ab4c2cbf3def8e554b3580497ce, type: 2}
+  - {fileID: 11400000, guid: 3e48170e6705767c82d8df7623ecdcce, type: 2}
+  - {fileID: 11400000, guid: a07f842c5c937f4a30c0a79d3e8ce8fb, type: 2}
+  - {fileID: 11400000, guid: f09d0a5e48d1309ea72fa5242556c92b, type: 2}
+  - {fileID: 11400000, guid: 5759248b7aac7452fb456e983f3de4ba, type: 2}
+  - {fileID: 11400000, guid: bfaea70b2d36ac0da847dc9079ed0cae, type: 2}

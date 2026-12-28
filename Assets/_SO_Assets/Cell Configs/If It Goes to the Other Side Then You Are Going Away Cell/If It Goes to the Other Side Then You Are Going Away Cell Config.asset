@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If It Goes to the Other Side Then You Are Going Away Cell Config
+  m_EditorClassIdentifier:
+  CellName: If It Goes to the Other Side Then You Are Going Away
+  Description: They do it on the Christmas Eve in that house. You have half a walnut each, and you do a bit of wax and you stand a candle in it, a little one off a cake. And there is a bowl. And you all put yours in at the edge, and you put the big light out. And if yours goes over then you are going away. And if yours stops by somebody then you will marry them, that was how they had got Uncle Karel. And there was a girl who had a letter in her pocket. And she had not told them. And they had all got round it with their chins on the edge. And they had gone out, there were seven of them, all lit up. And hers had stopped by her mother. And nobody had said anything. And it had stopped there, it was only touching. And there was a carp, he was for the next day, he was meant to be in the bath. And he had come up very slow. And he had got a look at the letter through her pocket, he had seen the stamp. And he had put his nose to it. He had only given it a bit of a push. And it had gone out by itself over all that dark, a long way. And her mother had watched it. And she had said, well. She had said, you will want your good coat. And they had let the carp go, in the river, with his tie on. Fly in over the side, between the folds, round the wick, round the core, and go across.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5ef0bac1616ee10ac4841490df4ccdf5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2c03753d26c0c2a90c5ec2d60a08abc8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 41713200
+    RestlessExitVolume: 41710000
+    FrenzyEnterVolume: 41761600
+    FrenzyExitVolume: 41752000

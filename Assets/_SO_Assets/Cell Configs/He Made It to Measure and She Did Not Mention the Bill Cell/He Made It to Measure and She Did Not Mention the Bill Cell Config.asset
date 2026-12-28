@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Made It to Measure and She Did Not Mention the Bill Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Made It to Measure and She Did Not Mention the Bill
+  Description: She had said that it was for one. And he had said, any particular height. And she had said, no, just the ordinary. And he had not looked up, he was writing it down. And he had made it, and it was a lovely hole, it was as round as a plate. And she had got in. And there was a noise like somebody putting up a deck chair in a cupboard. And there was a yellow bit came out of the front, and it had stopped there. And he had been called back. And he had stood there on the branch with his pencil. And he had said, and has that always been there. And she had said, since I was a girl. And he had said, it is only that you did not put it on the form. And she can lay it down her back. She puts her tail up over the top of it, like a lady with an umbrella, and she goes to about the size of an orange. But there was an egg now. And where do you put an egg. And he had gone home and he had had his tea and he had not eaten it. And he had come back with a lamp. And he had cut her a bit of a groove, all the way up the one wall, and it is just the shape of it. It had gone in like a violin. And she had shut her eyes. And there were some small ones at the bottom, that he had done in case. Fly in at the door, along the bill, round behind her, round the core, and mind the egg.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 00b01c7b2ffc25f42c9bcac594d7a099, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 712b97f191725dc9174fa216955f66d3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 49999200
+    RestlessExitVolume: 49996000
+    FrenzyEnterVolume: 50048600
+    FrenzyExitVolume: 50039000
