@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Hard to Get a Deckchair, The Rest of Them Are Still in Bed, He Has Had It Since Friday, That Was the Gate Shutting, It Will Not Come Out in the Wash, He Did Say Help Yourselves (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Hard to Get a Deckchair, The Rest of Them Are Still in Bed, He Has Had It Since Friday, That Was the Gate Shutting, It Will Not Come Out in the Wash, He Did Say Help Yourselves". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Hard to Get a Deckchair**: Through the crowd with your hand up, and round the back for a sit down.
+2. **The Rest of Them Are Still in Bed**: Along the rope, hand over hand, and round the captain's.
+3. **He Has Had It Since Friday**: Down past the mint, once round the ten bob, and out through the hole.
+4. **That Was the Gate Shutting**: Through the gap, sideways, and keep your hat in your hand.
+5. **It Will Not Come Out in the Wash**: Up the arm, round the heart, and mind the buttons.
+6. **He Did Say Help Yourselves**: Round the pie, in at the slice, and have a look at the saucer.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 They Have Heard About Her Hip, He Only Told One Person, They Will Definitely Look at It in the Spring, They Would Like a Bit More Room, It Is Still Runny in the Middle, It Is Very High up There (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Have Heard About Her Hip, He Only Told One Person, They Will Definitely Look at It in the Spring, They Would Like a Bit More Room, It Is Still Runny in the Middle, It Is Very High up There". Never run in Unity. Toy Box, Cell Selector.

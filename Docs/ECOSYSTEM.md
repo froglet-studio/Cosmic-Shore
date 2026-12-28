@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Hard to Get a Deckchair, The Rest of Them Are Still in Bed, He Has Had It Since Friday, That Was the Gate Shutting, It Will Not Come Out in the Wash, He Did Say Help Yourselves** (2026-12-25), six cells:
+
+- **It Is Hard to Get a Deckchair**: Always look on the bright side. This is the bright side. Everybody is here, there are eleven thousand of them, and they have all got their hand up over their eyes and nobody can see a thing. Round the back there is one man on his own in the shade with a book and he is having a lovely time.
+- **The Rest of Them Are Still in Bed**: They called for all hands on deck. And here they all are, about two hundred, left and right. They are ever so good. They are doing the ropes. Two of them are having a game of cards. The rest of everybody is still down below in bed, wondering what is wrong with the blankets.
+- **He Has Had It Since Friday**: His money is burning a hole in his pocket. He has only had it since Friday. It has gone through the lining, and it has gone through the leg, and there it is, going down through the road. He is stood over it with one hand in, and he says, well, I will have to buy something now.
+- **That Was the Gate Shutting**: He got through by the skin of his teeth. It is a very thin gap, between two big gates, and they have been closing since breakfast. There is a hat on this side of it. There is a man on the other side being asked if he had a nice hat.
+- **It Will Not Come Out in the Wash**: He wears his heart on his sleeve. It is a big one, it goes like a drum, and the whole arm goes with it. Nobody can pour him a tea. Every time she comes in the buttons go off, ping, ping, right across the road, and she says, are you hot.
+- **He Did Say Help Yourselves**: That is the lion's share. It is a pie the size of a hill, and that is him sat behind it with a napkin on. The rest of it is over there on a saucer. There are thirty-one of them round the saucer. He did say help yourselves, but he said it with his mouth full.
+
 **They Have Heard About Her Hip, He Only Told One Person, They Will Definitely Look at It in the Spring, They Would Like a Bit More Room, It Is Still Runny in the Middle, It Is Very High up There** (2026-12-25), six cells:
 
 - **They Have Heard About Her Hip**: The walls have got ears. Hundreds, all the way up. They have heard about her hip. They have heard about the other thing. They used to like it, but it has been forty years, and in the night they have started putting little bits of cotton wool in, one ear at a time.
