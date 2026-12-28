@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Both Said Tuesday, That Wants a Shelf, It Was About a Spoon, It Has Not Seen That One, Nobody Is Saying Anything, That Is Just Tuesday Afternoon** (2026-12-25), six cells:
+
+- **They Both Said Tuesday**: Those two are on the same wavelength. It is that one, it is a long orange one, and they are sat on it with their feet dangling. There are hundreds going past, all wiggling, and people on every one of them, waving. Those two have both just said Tuesday at the same time, and they have both said oh.
+- **That Wants a Shelf**: They say that the biggest room in the world is the room for improvement. This is it. It is enormous, and it has got one chair in it. Four hundred people have been in to measure up. Every one of them has stood in the middle and said, do you know what I would do.
+- **It Was About a Spoon**: It is a storm and it is a bad one. There are waves over the lighthouse. The lifeboat has gone out. All round the edge there is a white wall with a blue flower on it, and a long way up in the sky there is somebody going, ooh, it is too hot.
+- **It Has Not Seen That One**: He has drawn a line in the sand. He did it with a stick. He is stood behind it with his arms folded. It goes the whole way round the world, and the sea has come right up to it, all of the sea, and it has stopped, and it is having a look.
+- **Nobody Is Saying Anything**: A chain is only as strong as its weakest link. That is him, there, he has got a plaster on. It goes right round, that chain, and it has got a ship on one end. They have all been told not to look at him. He says he feels fine. He has gone a bit long.
+- **That Is Just Tuesday Afternoon**: Time hangs heavy here. It is all on hooks. That big one is Tuesday afternoon, and there are eleven men under it with a beam. The wet Sundays are over the stairs. There is one Friday night, it is right at the back, and it has gone up to the ceiling on its own.
+
 **It Was a Fish at the Bottom, It Has Got a Better Shoe On, Budge Up a Bit, They Are Lovely Curtains, He Has Got One Foot in Each, It Is Still on the Other Side** (2026-12-25), six cells:
 
 - **It Was a Fish at the Bottom**: It is a tall story. On the ground floor it is a fish. By the tenth it is a bigger fish, there is a storm by the twentieth. He is up at the top with a trowel. There is a lift, and people keep getting in it at the bottom and saying, and then what.

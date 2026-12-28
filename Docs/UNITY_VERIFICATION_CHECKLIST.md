@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Both Said Tuesday, That Wants a Shelf, It Was About a Spoon, It Has Not Seen That One, Nobody Is Saying Anything, That Is Just Tuesday Afternoon (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Both Said Tuesday, That Wants a Shelf, It Was About a Spoon, It Has Not Seen That One, Nobody Is Saying Anything, That Is Just Tuesday Afternoon". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Both Said Tuesday**: In between the waves, along the orange one, and past the two of them.
+2. **That Wants a Shelf**: Round the walls, through the hatch, and sit in the chair.
+3. **It Was About a Spoon**: In low over the sea, round the lighthouse, and out by the spoon.
+4. **It Has Not Seen That One**: Along the line, under the edge of it, and round to look it in the eye.
+5. **Nobody Is Saying Anything**: Through the links, and do not touch that one.
+6. **That Is Just Tuesday Afternoon**: In between the afternoons, and mind the Sundays.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Was a Fish at the Bottom, It Has Got a Better Shoe On, Budge Up a Bit, They Are Lovely Curtains, He Has Got One Foot in Each, It Is Still on the Other Side (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Was a Fish at the Bottom, It Has Got a Better Shoe On, Budge Up a Bit, They Are Lovely Curtains, He Has Got One Foot in Each, It Is Still on the Other Side". Never run in Unity. Toy Box, Cell Selector.
