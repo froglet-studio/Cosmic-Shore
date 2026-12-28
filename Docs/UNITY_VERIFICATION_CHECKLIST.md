@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Holds On to the Side, Please Use the Other Horizon, Put It Back On, You Will Catch Your Death, It Does Not Know It Is Doing It, Does This One Make Me Look Like a Dog, Who Left That There (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Holds On to the Side, Please Use the Other Horizon, Put It Back On, You Will Catch Your Death, It Does Not Know It Is Doing It, Does This One Make Me Look Like a Dog, Who Left That There". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Holds On to the Side**: Down the stair behind the canoes, and wait your turn
+2. **Please Use the Other Horizon**: Over the sea and in at the back door, if it's a delivery
+3. **Put It Back On, You Will Catch Your Death**: Over the vest, and down round the bit that's come off
+4. **It Does Not Know It Is Doing It**: Along the five lines, under every note, and out through the gap
+5. **Does This One Make Me Look Like a Dog**: Round the dog, in at the mirror, and over the heap
+6. **Who Left That There**: Over the dent, past the parasols, and round the back of whoever that is
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Will Not Say Aah, There Is Always One Missing, It Is On Till Ten, It Does Not Say Anything About Snow, It Breaks Every Morning, And No Getting Up (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Will Not Say Aah, There Is Always One Missing, It Is On Till Ten, It Does Not Say Anything About Snow, It Breaks Every Morning, And No Getting Up". Never run in Unity. Toy Box, Cell Selector.

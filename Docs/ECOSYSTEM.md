@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Holds On to the Side, Please Use the Other Horizon, Put It Back On, You Will Catch Your Death, It Does Not Know It Is Doing It, Does This One Make Me Look Like a Dog, Who Left That There** (2026-12-25), six cells:
+
+- **It Holds On to the Side**: It's a waterfall. It's frightened of heights. It goes down backwards, a step at a time, with its eyes shut, and there's canoes stuck behind it all the way to the lake.
+- **Please Use the Other Horizon**: It's a little door. It's right at the back where the sky comes down. There's a mat, and there's a bottle of milk, and you can hear somebody's got the wireless on in there.
+- **Put It Back On, You Will Catch Your Death**: It's only the top. It's got it over its arm. There's climbers on it who'd very nearly got there, and there's sheep looking.
+- **It Does Not Know It Is Doing It**: It's only the one note. It's been doing it for a billion years. They've all moved up a bit, and there's a gap round it, and it thinks they're being kind.
+- **Does This One Make Me Look Like a Dog**: It's been in there an hour. It's done a sheep and a ship and somebody's uncle. There's a heap of them on the floor, and the assistant says it's very nice, that one.
+- **Who Left That There**: It used to have a top. Something's sat on it. There's a dent, and it's warm. They've put a cafe on it and nobody mentions it.
+
 **It Will Not Say Aah, There Is Always One Missing, It Is On Till Ten, It Does Not Say Anything About Snow, It Breaks Every Morning, And No Getting Up** (2026-12-25), six cells:
 
 - **It Will Not Say Aah**: It's the front of a row of houses and it's all icicles. There's a man with a mirror on a stick. One of them's a milk one.
