@@ -31837,6 +31837,90 @@ MonoBehaviour:
     - shelf: WearsItsRibsFlora
       config: WearsItsRibs Flora Time
       id: cb09d47fc7e85ebd74e724d12a8bc0cf
+  - Name: NothingToImprove
+    configs:
+    - shelf: NothingToImproveFlora
+      config: NothingToImprove Flora Charge
+      id: 9bb3c066685053a58ad229f6536c042e
+    - shelf: NothingToImproveFlora
+      config: NothingToImprove Flora Mass
+      id: eb980e431e1bf94d58711a12a294fcde
+    - shelf: NothingToImproveFlora
+      config: NothingToImprove Flora Space
+      id: 82e74d9360a639e0f07ead1c79d8f642
+    - shelf: NothingToImproveFlora
+      config: NothingToImprove Flora Time
+      id: 6b797f4130bbf31fcb21892f32a71bd6
+  - Name: NoKeel
+    configs:
+    - shelf: NoKeelFlora
+      config: NoKeel Flora Charge
+      id: 5a69cd05dbaa6c467c81fa6da354bda7
+    - shelf: NoKeelFlora
+      config: NoKeel Flora Mass
+      id: bf208430262a3a388eec82c96b279bd0
+    - shelf: NoKeelFlora
+      config: NoKeel Flora Space
+      id: 3a37137be960adcf50fadb6cecb657bb
+    - shelf: NoKeelFlora
+      config: NoKeel Flora Time
+      id: d15334a3ae0dae15d5e90363fbc13ce5
+  - Name: FourOars
+    configs:
+    - shelf: FourOarsFlora
+      config: FourOars Flora Charge
+      id: ae02e57ea0d573fbd9136dc20f353ba8
+    - shelf: FourOarsFlora
+      config: FourOars Flora Mass
+      id: be4a164b5cd49f50def560e5293fe540
+    - shelf: FourOarsFlora
+      config: FourOars Flora Space
+      id: a528102498a0ac08a6d665f02f75e4a3
+    - shelf: FourOarsFlora
+      config: FourOars Flora Time
+      id: 1e34593dfe9ff5fdf296528813ecb580
+  - Name: HangsByItsBones
+    configs:
+    - shelf: HangsByItsBonesFlora
+      config: HangsByItsBones Flora Charge
+      id: aacbcc523e3b813586cc160b94536a61
+    - shelf: HangsByItsBonesFlora
+      config: HangsByItsBones Flora Mass
+      id: f01461c329ce20aa57a5542d12798dd4
+    - shelf: HangsByItsBonesFlora
+      config: HangsByItsBones Flora Space
+      id: 44510768dcc38384d48fd05a1e051c3f
+    - shelf: HangsByItsBonesFlora
+      config: HangsByItsBones Flora Time
+      id: 9c6015ac02ddf61057f7ed3347415538
+  - Name: PlatesAndSpikes
+    configs:
+    - shelf: PlatesAndSpikesFlora
+      config: PlatesAndSpikes Flora Charge
+      id: 454e59650b345604777ff0656ef7a969
+    - shelf: PlatesAndSpikesFlora
+      config: PlatesAndSpikes Flora Mass
+      id: 0ba73c39998298efb31bbe64c048e343
+    - shelf: PlatesAndSpikesFlora
+      config: PlatesAndSpikes Flora Space
+      id: d68e6231b5b75d51b4e1b87905cf16b5
+    - shelf: PlatesAndSpikesFlora
+      config: PlatesAndSpikes Flora Time
+      id: 425445c470fead254cb250214599b67b
+  - Name: ThreeHorns
+    configs:
+    - shelf: ThreeHornsFlora
+      config: ThreeHorns Flora Charge
+      id: f3c5ed6fb31f211245e4043ca2bd926f
+    - shelf: ThreeHornsFlora
+      config: ThreeHorns Flora Mass
+      id: f23cbdf0abf4ea249ac55c0f0828db07
+    - shelf: ThreeHornsFlora
+      config: ThreeHorns Flora Space
+      id: b4b0e75708a7541eaa663a5e662bfde3
+    - shelf: ThreeHornsFlora
+      config: ThreeHorns Flora Time
+      id: 0959a0527527230b5f9e57f4f97acaf7
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -36444,6 +36528,18 @@ MonoBehaviour:
     Description: "It walks on five. It only hops on two. Each element is its own plant."
   - Species: WearsItsRibs
     Description: "It cannot come out. It was never in there; it is the there. Each element is its own plant."
+  - Species: NothingToImprove
+    Description: "Drawn once, two hundred million years ago, and hardly corrected since. Each element is its own plant."
+  - Species: NoKeel
+    Description: "It gave up the sky and three toes, and got the plain. Each element is its own plant."
+  - Species: FourOars
+    Description: "Its lunch saw the head arrive, and had time to think it was alone. Each element is its own plant."
+  - Species: HangsByItsBones
+    Description: "It does not hold on. Letting go is what takes the effort. Each element is its own plant."
+  - Species: PlatesAndSpikes
+    Description: "The thinking was done at one end and the talking at the other. Each element is its own plant."
+  - Species: ThreeHorns
+    Description: "It ate ferns, and nobody ever asked it to stop. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

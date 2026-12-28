@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: FourOarsFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 1e34593dfe9ff5fdf296528813ecb580, type: 2}
+  - {fileID: 11400000, guid: a528102498a0ac08a6d665f02f75e4a3, type: 2}
+  - {fileID: 11400000, guid: ae02e57ea0d573fbd9136dc20f353ba8, type: 2}
+  - {fileID: 11400000, guid: be4a164b5cd49f50def560e5293fe540, type: 2}

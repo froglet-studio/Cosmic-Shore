@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 NothingToImprove, NoKeel, HangsByItsBones, ThreeHorns, FourOars, PlatesAndSpikes (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NothingToImprove**: does the long toothed skull read from above?
+2. **NoKeel**: ostrich, or some other tall bird?
+3. **HangsByItsBones**: do the hooked claws read over the branch?
+4. **ThreeHorns**: do the horns, the frill and the beak read?
+5. **FourOars**: do the four paddles read as rows of small bones?
+6. **PlatesAndSpikes**: do the plates read as standing up from the back?
+
 ## 🔴 FoldedToGo, OnlySeven, WearsItsRibs, KneesAndAll, TwoFingers, ThirdLeg (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

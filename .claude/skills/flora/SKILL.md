@@ -1359,6 +1359,9 @@ Each of these was wrong in the first picture and right after the change named.
 * The best skeletons carry a surprise the living animal hides: seven bones in a giraffe's neck, a penguin's knees, a turtle whose shell is its ribs.
 * A thin outline of the living animal round its bones (width 2.4, set behind) says who it is when the bones alone would not.
 * An animal with wide limbs reads from above (frog, turtle, crocodile); one with a neck or a tail reads from the side.
+* Helpers for bones, in sloth, triceratops and later figure modules: `backbone(f, pts, w0, w1, step, spike)` strings beads along a line and returns their places, `ribs(f, spine, first, n, long, wide)` hangs a cage from them.
+* A limb bone needs an oblong at each joint a little wider than the bone; without it a bent leg reads as one bent stick.
+* A skull needs its eye hole at radius 5 or more and `deep` 3 or less, or the far wall fills it.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
