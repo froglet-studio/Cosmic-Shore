@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Went In When It Was Only a Bud, Two Pounds and Eleven Ounces and It Is Cross, It Does It When It Is Nearly Dinner Time, It Has Asked If There Is Any More of It, It Is Going to Do It Again in a Minute, They Had Been Told to Keep a Hundred Yards Off, There Is Somebody in There and They Want to Come Out, She Would Not Look at Any of the Others, It Has Had to Be Told Twice Not to Blow, It Is a Matter of Getting the Right Stone (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Went In When It Was Only a Bud**: does it read as a frog, and do you see the rose?
+2. **Two Pounds and Eleven Ounces and It Is Cross**: does it read as a lion cub, and do you see the scales?
+3. **It Does It When It Is Nearly Dinner Time**: does it read as an otter on its back, and do you see the stones in the air?
+4. **It Has Asked If There Is Any More of It**: does it read as an elephant, and do you see the snow?
+5. **It Is Going to Do It Again in a Minute**: does it read as a panda, and do you see the rocking horse?
+6. **They Had Been Told to Keep a Hundred Yards Off**: does it read as a whale, and do you see the canoe on its back?
+7. **There Is Somebody in There and They Want to Come Out**: does it read as a cat, and do you see the paper coming out?
+8. **She Would Not Look at Any of the Others**: do they read as a crane and a man, and do you see that they are dancing?
+9. **It Has Had to Be Told Twice Not to Blow**: does it read as a walrus, and do you see the cake?
+10. **It Is a Matter of Getting the Right Stone**: does it read as a vulture, and do you see the stone?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Gets On at the Same Place Every Day, He Said He Would Do the Top on Thursday, They Have Done Very Well With What There Is, It Has Had Eleven Missed Calls, There Was Not a Window There Before, It Has Seen Him Do It a Hundred Times, It Only Goes Off When They All Breathe In, They Can Go Up but They Can Not Come Down, She Counted the Feet and There Were Too Many, It Has Got the Half Past Ten (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

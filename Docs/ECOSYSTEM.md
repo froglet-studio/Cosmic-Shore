@@ -18431,6 +18431,21 @@ And ten more, from an octopus riding a shark to a warthog and its mongooses:
 
 They ask for open blue water, a farmyard, a canal behind some shops, a cold harbour, a kitchen with a hole in the wall, a hill farm, a roof in the snow, a farmhouse by a road, a bedroom under a net, and dry grass.
 
+And ten more, from a tree frog in a rose to a vulture with a stone:
+
+- **It Went In When It Was Only a Bud**: a tree frog in a rose, behind the core, with an arm down each side.
+- **Two Pounds and Eleven Ounces and It Is Cross**: a lion cub on the kitchen scales, and the core's in the bowl with it.
+- **It Does It When It Is Nearly Dinner Time**: an otter on its back in a river, juggling, and the core's one of the stones.
+- **It Has Asked If There Is Any More of It**: a young elephant sat in the snow with its legs round the core, which is its first snowball.
+- **It Is Going to Do It Again in a Minute**: a panda on a rocking horse, over the core, with an arm up.
+- **They Had Been Told to Keep a Hundred Yards Off**: a humpback whale over the core with a canoe and two people on its back.
+- **There Is Somebody in There and They Want to Come Out**: a cat on a printer, over the core, and the paper coming out in front.
+- **She Would Not Look at Any of the Others**: a crane and a man dancing, one each side of the core.
+- **It Has Had to Be Told Twice Not to Blow**: a walrus with its flippers up, and the core's its birthday cake.
+- **It Is a Matter of Getting the Right Stone**: a vulture with a stone in its beak, over the core, which is an ostrich's egg.
+
+They ask for a garden after rain, a kitchen, a slow river, a snowy yard, a playground, a cold flat sea, a back bedroom, a field at dawn, an aquarium pool, and dry open ground.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
