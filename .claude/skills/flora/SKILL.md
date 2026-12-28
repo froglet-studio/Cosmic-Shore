@@ -1362,6 +1362,9 @@ Each of these was wrong in the first picture and right after the change named.
 * Helpers for bones, in sloth, triceratops and later figure modules: `backbone(f, pts, w0, w1, step, spike)` strings beads along a line and returns their places, `ribs(f, spine, first, n, long, wide)` hangs a cage from them.
 * A limb bone needs an oblong at each joint a little wider than the bone; without it a bent leg reads as one bent stick.
 * A skull needs its eye hole at radius 5 or more and `deep` 3 or less, or the far wall fills it.
+* Outline ears (thin loops, no filling) on a skeleton tell hare from kangaroo; a skeleton has none, but nobody minded.
+* A gibbon drawn as bones is a person: leave the apes out of the hall of bones.
+* A tall figure on one leg needs its crystal in the open in front of it; inside the small body it cuts the only connection.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
