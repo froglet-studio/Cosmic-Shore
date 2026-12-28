@@ -33265,6 +33265,90 @@ MonoBehaviour:
     - shelf: NotEvenTiredFlora
       config: NotEvenTired Flora Time
       id: d7aaf3e107b6f22615f59d15107b1023
+  - Name: BusyDay
+    configs:
+    - shelf: BusyDayFlora
+      config: BusyDay Flora Charge
+      id: 11b2667598eb5106fecd475eab757d3f
+    - shelf: BusyDayFlora
+      config: BusyDay Flora Mass
+      id: a43d4d0bdd68d8ee66d9d33f14b4bd28
+    - shelf: BusyDayFlora
+      config: BusyDay Flora Space
+      id: 72e55d3543a947809028b17b0f00545c
+    - shelf: BusyDayFlora
+      config: BusyDay Flora Time
+      id: 410a7528883b3ae69a0a100c4e2c7d11
+  - Name: HowFarDown
+    configs:
+    - shelf: HowFarDownFlora
+      config: HowFarDown Flora Charge
+      id: 5602657d855023134aa88407ce364c93
+    - shelf: HowFarDownFlora
+      config: HowFarDown Flora Mass
+      id: e7b9f317e791725d8abf64d426b5f30b
+    - shelf: HowFarDownFlora
+      config: HowFarDown Flora Space
+      id: 97fab41c825289ac1b645ce1e120ddbc
+    - shelf: HowFarDownFlora
+      config: HowFarDown Flora Time
+      id: 42572fe30914821a1627cc00fe32d33e
+  - Name: HandsFull
+    configs:
+    - shelf: HandsFullFlora
+      config: HandsFull Flora Charge
+      id: 7a710f5068553e9823421b49bc5c57cd
+    - shelf: HandsFullFlora
+      config: HandsFull Flora Mass
+      id: 851f20fd6eb3f7ab3ca3868f0d205e40
+    - shelf: HandsFullFlora
+      config: HandsFull Flora Space
+      id: 508f9d269ac0a878ff63eed490252ba3
+    - shelf: HandsFullFlora
+      config: HandsFull Flora Time
+      id: 3b32240ec2f605d13724f995638127c2
+  - Name: NobodyHere
+    configs:
+    - shelf: NobodyHereFlora
+      config: NobodyHere Flora Charge
+      id: ca07913597a52b2b6e0e0e04dd9e44a5
+    - shelf: NobodyHereFlora
+      config: NobodyHere Flora Mass
+      id: 7078da7b46192b4b5965f7e07629e6b8
+    - shelf: NobodyHereFlora
+      config: NobodyHere Flora Space
+      id: b8e25e9f86e37918e3a3a0cd3a6d9574
+    - shelf: NobodyHereFlora
+      config: NobodyHere Flora Time
+      id: 59723bbdec2d8b9b412ebb9705056b3f
+  - Name: OnlyTwoToday
+    configs:
+    - shelf: OnlyTwoTodayFlora
+      config: OnlyTwoToday Flora Charge
+      id: c2f3049ab961e854e0d7cfed602e3d54
+    - shelf: OnlyTwoTodayFlora
+      config: OnlyTwoToday Flora Mass
+      id: 70715370d1be959b475cf979298e6454
+    - shelf: OnlyTwoTodayFlora
+      config: OnlyTwoToday Flora Space
+      id: 47f597659a59d5cac36bfbbd3e868528
+    - shelf: OnlyTwoTodayFlora
+      config: OnlyTwoToday Flora Time
+      id: b2b8ce4e0c38d91913ff35fb1de231d8
+  - Name: TopShelf
+    configs:
+    - shelf: TopShelfFlora
+      config: TopShelf Flora Charge
+      id: 8ff05eb8d316dc53b761c3480d357c77
+    - shelf: TopShelfFlora
+      config: TopShelf Flora Mass
+      id: d9c41108280c400adc72db91942e712a
+    - shelf: TopShelfFlora
+      config: TopShelf Flora Space
+      id: 3e3e9ac93f6b224a652d3bdcc292b87d
+    - shelf: TopShelfFlora
+      config: TopShelf Flora Time
+      id: 32dea44683c4f2f7d66fe565df447d63
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -38076,6 +38160,18 @@ MonoBehaviour:
     Description: "Everybody else went indoors. Each element is its own plant."
   - Species: NotEvenTired
     Description: "You will be next. Each element is its own plant."
+  - Species: BusyDay
+    Description: "Do not wake it. It has a long evening of this. Each element is its own plant."
+  - Species: HowFarDown
+    Description: "All of them are holding the same breath. Each element is its own plant."
+  - Species: HandsFull
+    Description: "Somebody else could get the door. Each element is its own plant."
+  - Species: NobodyHere
+    Description: "You did not see four animals. Each element is its own plant."
+  - Species: OnlyTwoToday
+    Description: "They have four. They are saving two. Each element is its own plant."
+  - Species: TopShelf
+    Description: "One of them read the question again. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

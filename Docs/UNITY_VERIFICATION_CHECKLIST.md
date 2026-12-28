@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 NobodyHere, OnlyTwoToday, HowFarDown, BusyDay, HandsFull, TopShelf (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NobodyHere**: is the clownfish a fish among the arms?
+2. **OnlyTwoToday**: lizard, or small dinosaur?
+3. **HowFarDown**: is each diver lower than the last?
+4. **BusyDay**: does the cat on the bough hang, not stand?
+5. **HandsFull**: is the squirrel a squirrel?
+6. **TopShelf**: is the goat in its tree?
+
 ## 🔴 NotEvenTired, OutgrewIt, GoneFishing, BringsItsOwnLight, BetterInACrowd, LovelyWeather (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
