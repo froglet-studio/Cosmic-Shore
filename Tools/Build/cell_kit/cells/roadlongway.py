@@ -484,7 +484,7 @@ def rest(w):
             d1 = W.unit((d * math.cos(a) + r * math.sin(a)) + f * 0.62 * e)
             q0 = d1 * (rise(d1) + 6)
             if clear_of(q0 + d1 * 50, 105):
-                hs(w, q0, d1, turned(d1, -f * e), (A, B, C)[k % 3], 30, 2 + k % 2, 1.0)
+                hs(w, q0, d1, turned(d1, -f * e), (A, B, C)[k % 3], (B, C, A)[k % 3], 2 + k % 2, 1.0)
     MM, Z0, Z1, PA, PB = 34, 0.55, 1.3, A, B
     skip = lambda q: abs(q @ f) < 0.60
 

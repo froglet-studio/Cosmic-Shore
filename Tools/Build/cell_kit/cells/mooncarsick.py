@@ -488,7 +488,7 @@ def rest(w):
             p9 = d1 * (rise(d1) + 6)
             g1 = turned(d1, f * e)
             if k % 2 == (e > 0):
-                hs(w, p9, d1, g1, (A, C, B)[k % 3], 30, 2 + k % 2, 1.0)
+                hs(w, p9, d1, g1, (A, C, B)[k % 3], (C, B, A)[k % 3], 2 + k % 2, 1.0)
             else:
                 person(w, p9, d1, turned(d1, d), (C, A, B)[k % 3], (B, W.BLUE, A)[k % 3], (0.4, 1.6), 1.3)
     MM, Z0, Z1, PA, PB = 30, 0.40, 1.40, C, B

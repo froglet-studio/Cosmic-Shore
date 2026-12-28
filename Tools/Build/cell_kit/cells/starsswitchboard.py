@@ -494,7 +494,7 @@ def rest(w):
             if k % 4 == 0:
                 person(w, p9, d1, turned(d1, AX), (A, C)[k % 8 == 0], W.BLUE, (0.4, 1.6), 1.3)
             else:
-                hs(w, p9, d1, turned(d1, AX), (A, B, C)[k % 3], 30, 2 + k % 2, 1.0)
+                hs(w, p9, d1, turned(d1, AX), (A, B, C)[k % 3], (B, C, A)[k % 3], 2 + k % 2, 1.0)
     MM, Z0, Z1, PA, PB = 24, 0.0, 0.9, B, C
     skip = lambda q: q @ AX > 0.35
 

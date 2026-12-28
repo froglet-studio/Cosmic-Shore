@@ -512,7 +512,7 @@ def rest(w):
         d1 = dr(1.32 + 0.24 * (k % 2), a)
         p9 = d1 * (rise(d1) + 8)
         if clear_of(p9 + d1 * 60, 95):
-            hs(w, p9 - d1 * 6, d1, turned(d1, f), (A, B)[k % 2], 34, 3, 0.8)
+            hs(w, p9 - d1 * 6, d1, turned(d1, f), (A, B)[k % 2], (B, C)[k % 2], 3, 0.8)
     MM, Z0, Z1, PA, PB = 24, -0.95, -0.2, A, B
     skip = lambda q: q @ AX > -0.1
 

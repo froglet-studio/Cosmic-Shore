@@ -470,7 +470,7 @@ def rest(w):
             continue
         g1 = turned(d1, gv)
         if k % 2:
-            hs(w, q0, d1, g1, (A, B, C)[k % 3], 26, 2, 0.95)
+            hs(w, q0, d1, g1, (A, B, C)[k % 3], (B, C, A)[k % 3], 2, 0.95)
         else:                                                     # they've got the FLAGS out
             rod(q0, q0 + d1 * 122, 8, (W.BLUE,), "flag")
             for i in range(3):

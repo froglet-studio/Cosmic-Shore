@@ -484,7 +484,7 @@ def rest(w):
         d1 = dr(1.35 + 0.30 * (k % 3), a)
         p9 = d1 * (rise(d1) + 6)
         if clear_of(p9 + d1 * 50, 110) and np.linalg.norm(p9 - b9) > 260:
-            hs(w, p9, d1, turned(d1, AX), (A, B, C)[k % 3], 30, 2 + k % 2, 1.0)
+            hs(w, p9, d1, turned(d1, AX), (A, B, C)[k % 3], (B, C, A)[k % 3], 2 + k % 2, 1.0)
     MM, Z0, Z1, PA, PB = 26, 0.0, 0.8, A, B
     skip = lambda q: q @ f > 0.35
 

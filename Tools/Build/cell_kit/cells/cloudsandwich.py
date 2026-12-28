@@ -519,7 +519,7 @@ def rest(w):
         p9 = d1 * (rise(d1) + 8)
         if clear_of(p9 + d1 * 60, 100):
             if k % 3 == 1:
-                hs(w, p9, d1, turned(d1, AX), (A, B, C)[(k // 3) % 3], 30, 2, 1.0)
+                hs(w, p9, d1, turned(d1, AX), (A, B, C)[(k // 3) % 3], (B, C, A)[(k // 3) % 3], 2, 1.0)
             else:
                 person(w, p9, d1, turned(d1, AX), (A, B, C)[k % 3], (C, W.BLUE, B)[k % 3], (0.4, 1.6), 1.3)
     MM, Z0, Z1, PA, PB = 26, -0.2, 0.6, C, B

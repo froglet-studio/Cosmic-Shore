@@ -474,7 +474,7 @@ def rest(w):
         q0 = d1 * (rise(d1) + 6)
         g1 = turned(d1, f)
         q1 = np.cross(g1, d1)
-        hs(w, q0, d1, g1, (A, B, C)[k % 3], 32, 2 + k % 2, 1.2)
+        hs(w, q0, d1, g1, (A, B, C)[k % 3], (B, C, A)[k % 3], 2 + k % 2, 1.2)
     for k in range(9):
         a = math.tau * (k + 0.5) / 9
         d1 = W.unit(f * 0.92 + (d * math.cos(a) + r * math.sin(a)) * 0.62)

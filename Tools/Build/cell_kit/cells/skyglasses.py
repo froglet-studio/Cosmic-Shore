@@ -442,7 +442,7 @@ def rest(w):
         side = 1 if k < 9 else -1
         d1 = W.unit(AX * 440 + r * x + f * (118 * side + 40))
         q0 = d1 * (rise(d1) + 6)
-        hs(w, q0, d1, turned(d1, -f * side), (A, C, B)[(k * 2) % 3], 30, 2 + (k * 7) % 3, 1.15)
+        hs(w, q0, d1, turned(d1, -f * side), (A, C, B)[(k * 2) % 3], (C, B, A)[(k * 2) % 3], 2 + (k * 7) % 3, 1.15)
     for i in range(-10, 11):                                      # that's the HIGH STREET
         for y in range(-1, 2):
             d1 = W.unit(AX * 440 + r * 41 * i + f * (40 + 38 * y))
@@ -473,7 +473,7 @@ def rest(w):
         q0 = d1 * (rise(d1) + 6)
         if clear_of(q0 + d1 * 50, 105):
             if k % 3:
-                hs(w, q0, d1, turned(d1, AX), (A, C, B)[k % 3], 30, 2 + k % 3, 1.0)
+                hs(w, q0, d1, turned(d1, AX), (A, C, B)[k % 3], (C, B, A)[k % 3], 2 + k % 3, 1.0)
             else:
                 person(w, q0, d1, turned(d1, AX), (C, B)[k % 2], (B, W.BLUE)[k % 2], (1.5, 0.4), 1.3)
     MM, Z0, Z1, PA, PB = 20, -0.8, 0.1, A, C
