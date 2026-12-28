@@ -17,7 +17,7 @@ SEED = 1938
 NAME = "A Major Thought of It and He Wrote to Everybody"
 DESCRIPTION = "There's a cattle grid. It's a hole in the road with bars on, so the cows won't. And hedgehogs fall down it. They go along of a night, trot trot trot, and they're not there. And there was a man, he was a major, and he looked down one and there was a hedgehog looking up. And he got it out. And he went home and he couldn't settle. So he wrote to the council. And he said, I want a ramp. It's a plank. It's about that long. And he wrote to all the councils. And he kept on till they'd done it, so there's a plank in every one of them now. And they go up it. They don't know. They just think, oh, there's a plank. And they go home and they don't mention it."
 SUBJECT = "hedgehog ramp in a cattle grid, hedgehogs escaping from a pit, British Hedgehog Preservation Society"
-PARTS = {"nucleus": "Thatsafoul", "membrane": "Roots", "cytoplasm": ("Burr", "spikes"), "sky": "Laidthismorning"}
+PARTS = {"nucleus": "Thatsafoul", "membrane": "Nobodysawathing", "cytoplasm": ("Burr", "spikes"), "sky": "Laidthismorning"}
 ORIGIN = {
     "maker": "three living hedgehogs going up a plank",
     "today": "a major with a torch",

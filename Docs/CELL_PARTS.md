@@ -1208,6 +1208,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Justthelastbit | a beaver with one bite to go, and those who live upstairs | still | trees, bark, teeth, woods |
 | Couldyouturnitdown | a thermometer, and the penguins who have been up to see about it | still | cold, heat, deserts, ice |
 | Doorstomanual | an albatross who is taking passengers | still | birds, journeys, windows, queues |
+| Shutthedoorplease | a refrigerator with a family of penguins in it | still | ice, eggs, cheese, kitchens |
+| Mindthewetink | a fountain pen, and the blot that is getting up | still | paper, letters, paint, octopuses |
+| Eitherendofit | a cat fishing for a fish who is fishing for a cat | still | boats, lakes, harbours, nets |
+| Isthisoneanybodys | a pig in a cocktail glass, with everything else in it | still | baths, drinks, fruit, bubbles |
+| Lastonehome | a lamp-post, and the moths dancing round it | still | night, lamps, dancing, streets |
+| Onestickplease | a sheep on a stick, being sold as candyfloss | still | clouds, wool, fairs, fluff |
+| Whosearethose | somebody's drawers up the flagpole, and the parade | still | wind, washing, socks, hats |
+| Nobodysawathing | a cat burglar on the drainpipe, and eleven windows | still | cats, windows, walls, towns |
+| Idontknowhowitstaysup | a lady whose hair has bees | still | bees, flowers, coils, haircuts |
+| Nobodysneeze | a bear on one wheel on a wire, and all that is on his head | still | wheels, bridges, webs, balance |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |
@@ -1241,7 +1251,9 @@ winding up it), `lotus` (three cups of petals), `comets` (six, each going round 
 star), `ladder` (two ropes winding, and the rungs), `ripples` (a pond just disturbed), `bell` (a jellyfish), `shell` (a nautilus), `planet`
 (a ball with a flat ring), `propeller`, `heart` and `crown`. Those twenty-seven draw their motes 1.8 times
 the size (`SnowChanger.shardSize`; at the old size the figure was lost in the game), so give them to open cells: in a cell of
-broad walls the figure is hidden. The count of motes is the same
+broad walls the figure is hidden. From inside a cell the pilot feels a figure more than sees it (twelve flown, 2026-12-28): a bell is a
+dome overhead, ripples are sheets, a crown is a stream. So choose one for where it puts the motes, not for its name; drawn first as
+4,000 dots, a broad sheet or a thick rope still reads and a thin chain or a honeycomb does not. The count of motes is the same
 in each, and the emptiest place still gets some. The last twenty-three are written only for the motes some cell strews that way
 (every mote every way would be a thousand files), so after giving one to a cell run `cell_parts.py write` before `cell.py write`.
 

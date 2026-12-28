@@ -17,7 +17,7 @@ SEED = 1640
 NAME = "It Went On Being a Quarter to Three"
 DESCRIPTION = "It's August, it's getting dark, and they come in off the river, thousands of them, and they want somewhere to sit. And there's a hand. It's fourteen feet long, it's nearly flat, you couldn't ask for better. So one sits on it, and it shouts, and then there's one next to it, and they shove up. And the hand's going up, or it was. It's got to lift them now. There's a man on the bridge, he looks at his watch and he looks up. He gives his watch a shake. He's missed his train, or he hasn't. They were four and a half minutes out by the time anybody went up there. The whole country sets itself by that clock. There's ships. And there's a man leaning out of a little door in the four with a broom, and he can't reach, and he says, go on, hoppit. And they look at him. They all move along by one. It said on the wireless, it said the time will be a little late tonight."
 SUBJECT = "Living starlings roosting on the hands of the clock of Big Ben and stopping it in 1949."
-PARTS = {"nucleus": "Holdstillsir", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Holdstillsir", "membrane": "Lastonehome", "cytoplasm": ("Feather", "even"), "sky": "Twilight"}
 ORIGIN = {
     "maker": "living starlings, and somewhere flat",
     "today": "a man with a broom",

@@ -355,7 +355,7 @@ SHOTS = {
     "deck": look(at(LEAD - 0.015, 0.215, 835), at(LEAD + 0.01, 0.0, 762), 104, at(LEAD, 0.15)),
     "far": look(at(LEAD - 0.9, -0.55, 1150), at(LEAD - 0.1, 0.0, 600), 104, at(LEAD - 0.4)),
 }
-PARTS = {"nucleus": "Hats", "membrane": "Astride", "cytoplasm": ("Commuters", "even"), "sky": "Silentrunning"}
+PARTS = {"nucleus": "Hats", "membrane": "Whosearethose", "cytoplasm": ("Commuters", "even"), "sky": "Silentrunning"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
