@@ -234,7 +234,7 @@ SHOTS = {
     "taster": eye(stave(math.tau * 6 / N)[7], stave(math.tau * 6 / N)[16], 96),
     "rope": eye((-420, -600, -560), (330, -560, -810), 96),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Labyrinths", "cytoplasm": ("Crumbs", "streams"), "sky": "Witheverything"}
+PARTS = {"nucleus": "Bud", "membrane": "Longspoon", "cytoplasm": ("Crumbs", "streams"), "sky": "Witheverything"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.3},
     {"species": "Cocoa", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.3},

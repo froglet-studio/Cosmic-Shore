@@ -16,7 +16,7 @@ KEY = "seasquirt"
 SEED = 1143
 NAME = "It Used to Have a Brain"
 DESCRIPTION = "When it was small it had an eye and a tail and a brain, and went about looking for somewhere to live. It found this rock. It put its head down on it, and stuck, and had no further use for a brain, and ate it. It has been very comfortable since. Water comes in at the top and goes out at the side, and nothing else is expected of it. The core got in with the water. Go in at the big spout, down past the core through the slits, and out at the other."
-PARTS = {"nucleus": "SeedHead", "membrane": "Neurons", "cytoplasm": ("Spore", "streams"), "sky": "Backintheday"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Hundredstrokes", "cytoplasm": ("Spore", "streams"), "sky": "Backintheday"}
 ORIGIN = {
     "maker": "a living sea squirt on a harbour wall",
     "today": "a creature has a head at one end and goes about",

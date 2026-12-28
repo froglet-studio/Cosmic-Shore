@@ -16,7 +16,7 @@ KEY = "shoebill"
 SEED = 727
 NAME = "It Has All Day"
 DESCRIPTION = "A shoebill is standing among the papyrus with its bill over the core, waiting for it to move. The bill is as big as a clog and about as gentle. Fly along the pale edge of it to the hook at the end, up between the eyes, and round behind through the folded wings. It will not turn its head. It has seen you."
-PARTS = {"nucleus": "Armchair", "membrane": "Fishbones", "cytoplasm": ("Reedbed", "layers"), "sky": "Waders"}
+PARTS = {"nucleus": "Armchair", "membrane": "Astride", "cytoplasm": ("Reedbed", "layers"), "sky": "Waders"}
 ORIGIN = {
     "maker": "a living shoebill and a lungfish that is going to need some air",
     "today": "every hunter in the cell chases",

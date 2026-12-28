@@ -17,7 +17,7 @@ SEED = 1431
 NAME = "Nobody Has to Be on the End"
 DESCRIPTION = "Each one weighs the same as two sheets of paper, and it's four below. So they sit in a row on a twig, all pushed up together, like a string of small dumplings with sticks in. It's the ones on the end who get cold. So all night the end one gets up and flies over everybody and shoves in at the middle, and then there's a new end one, and it goes on like that until it's light and nobody's had any sleep. But look at this. It's a hoop. It's got no end. They can't believe it. The one who found it has been told how clever she is by thirteen people. They're all brothers and aunts, and if one's nest falls down it goes and helps with somebody else's. That's a feather. It took two thousand of those."
 SUBJECT = "Long-tailed tits (bushtits) roosting huddled in a ring on a branch."
-PARTS = {"nucleus": "Liontamer", "membrane": "Plumage", "cytoplasm": ("Snowday", "even"), "sky": "Snowfirs"}
+PARTS = {"nucleus": "Liontamer", "membrane": "Everyeye", "cytoplasm": ("Snowday", "even"), "sky": "Snowfirs"}
 ORIGIN = {
     "maker": "living long-tailed tits, a whole family of them",
     "today": "a row with no ends, so that everybody's in the middle",

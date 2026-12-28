@@ -888,6 +888,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Cactushotel | a hotel in a cactus | still | deserts, spines, windows, the sun |
 | Chairstack | somebody upside down on nine chairs | still | circuses, stacks, anything about to fall |
 | Sittinggiant | a giant who has sat down for a minute, and the village that moved in | still | hills, stone, moss, villages, waiting |
+| Twentymattresses | a princess on twenty mattresses, and the pea | still | beds, layers, stacks, bad nights |
+| Astride | a colossus with ships between its feet | still | statues, harbours, bridges, stone |
+| Northwind | the north wind blowing a town's washing away | still | storms, kites, leaves, breath |
+| Everyeye | a peacock with a picture in every eye | still | feathers, fans, eyes, gardens |
+| Ranuptheclock | a grandfather clock with mice up both sides | still | clocks, old houses, mice, cats |
+| Kingofthepond | a frog who is a king, and the court | still | ponds, reeds, swamps, crowns |
+| Longspoon | an ice cream with climbers roped to it | still | sweets, kitchens, snow, summits |
+| Slowtown | a snail with a town on its shell | still | spirals, shells, streets, gardens |
+| Hundredstrokes | a mermaid doing her hair while the ships wait | still | the sea, rocks, hair, scales |
+| Exactchange | a machine that sells animals, and the queue | still | stations, shelves, boxes, anything in rows |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

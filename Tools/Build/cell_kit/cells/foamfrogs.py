@@ -17,7 +17,7 @@ SEED = 1391
 NAME = "Keep Going, It Is Nearly Stiff"
 DESCRIPTION = "It hasn't rained since April. It rained today. They've all come to one branch, over what's going to be a pond, and she's got a cup of something out of herself and she is kicking it. She's got her back legs going like a whisk. The others have come to help, she didn't ask them, they just climbed on and started. It takes all night. If you stop it goes flat. By the morning it's as big as a football and it's gone hard outside, like a meringue, and there are a thousand eggs in the soft part. Four days later the bottom gives way and everybody falls out, into the pond, if there is one. You've got to get it over the pond. That's the thing to remember. One of them last year did it over a road."
 SUBJECT = "Grey foam nest tree frogs beating a foam nest over a pond."
-PARTS = {"nucleus": "Washer", "membrane": "Frogs", "cytoplasm": ("Croaking", "even"), "sky": "Attheplugend"}
+PARTS = {"nucleus": "Washer", "membrane": "Kingofthepond", "cytoplasm": ("Croaking", "even"), "sky": "Attheplugend"}
 ORIGIN = {
     "maker": "living tree frogs, and a branch that hangs over water",
     "today": "a soft thing that takes all night and a lot of feet",
