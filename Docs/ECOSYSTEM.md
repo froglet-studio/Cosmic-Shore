@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Can I Just Have the Kettle, That Is the Turning Up, It Was Only a Joke, It Said Two Hills and Some Milk, It Said Cold, They Are Having It Raised** (2026-12-25), six cells:
+
+- **Can I Just Have the Kettle**: It has got all the bells and whistles. There are four hundred bells. There is a man just for the whistles. It goes right up to the ceiling and it has got a flag that comes out. You cannot hear yourself think. And right in the middle, down there, that is it, that is what it is. It is a kettle. And she says does it come without.
+- **That Is the Turning Up**: Turning up is half the battle. So this half have turned up. They have got the flags, and the drums, and a very nice tent. There is nobody opposite. They have been stood here since nine. They have had a go at charging, and then they had to walk back. And there is a man come over the hill with a bicycle, and he says has it finished.
+- **It Was Only a Joke**: Somebody has pulled his leg. It was only a bit of fun. And it came. It went right round the bandstand. They have all had a go now, there are forty of them on the rope. He is sat there with his tea, and he says are you having me on. The other one is still the right length. It has got the same sock.
+- **It Said Two Hills and Some Milk**: They were ever so clear on the telephone. A valley, they said, with a mist in it. It has come with custard. It is right up to the church. It is still warm. The sheep have got a skin on. They have rung up, and he says is it lumpy, and she says that is not the point. And there is a rowing boat, and he has got a spoon.
+- **It Said Cold**: It has gone in with the hots. It has shrunk. The moon. It was that big, it is like a pea. She has got it on the line with a peg. The sea does not know what to do, it has gone up to have a look and it cannot see it. There is a wolf, and he has gone ow, and then he has gone oh. And they have got it by two corners, and they are pulling.
+- **They Are Having It Raised**: It is a very low sky here. You have got to mind your head. Everybody goes about like that. The church has got a kink in it. The birds walk. It has got scuffs on. There is a tall man, he has got his head through, he says it is lovely up here, there is a tea room. And they have got some jacks from the garage, and they are all going one, two, three.
+
 **And That Is the Collar, Going Round Again, It Has Lost a Contact Lens, You Have to Breathe In, They Said They Would Be Back by Six, It Comes Up a Bit Big** (2026-12-25), six cells:
 
 - **And That Is the Collar**: We do not get many of you round this neck of the woods. It is a very long neck. It goes up and up, there are trees all the way round it, and an owl. That is the collar. You can hear it swallow. There is a cottage about half way, and a lady says do not go any further, that is the chin, it has not been shaved since Sunday.

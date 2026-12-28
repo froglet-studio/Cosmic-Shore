@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Can I Just Have the Kettle, That Is the Turning Up, It Was Only a Joke, It Said Two Hills and Some Milk, It Said Cold, They Are Having It Raised (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Can I Just Have the Kettle, That Is the Turning Up, It Was Only a Joke, It Said Two Hills and Some Milk, It Said Cold, They Are Having It Raised". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Can I Just Have the Kettle**: Along the rails between the bells, then all the way down to the kettle
+2. **That Is the Turning Up**: Down the front of the half that came, then across to where the others are not
+3. **It Was Only a Joke**: From his knee along the whole of the leg to the shoe, and on down the rope
+4. **It Said Two Hills and Some Milk**: Down the pour from the jug, then along the valley under the sheep and round the church
+5. **It Said Cold**: Between the towels to what is left of the moon, then down to the sea that has come to look
+6. **They Are Having It Raised**: Along under the sky with your head down, and up through the hole for a cup of tea
+7. Frame rate in each with the plants grown.
+
 ## 🔴 And That Is the Collar, Going Round Again, It Has Lost a Contact Lens, You Have to Breathe In, They Said They Would Be Back by Six, It Comes Up a Bit Big (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "And That Is the Collar, Going Round Again, It Has Lost a Contact Lens, You Have to Breathe In, They Said They Would Be Back by Six, It Comes Up a Bit Big". Never run in Unity. Toy Box, Cell Selector.
