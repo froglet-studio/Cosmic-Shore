@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Does Not Smell of Anything Until the Curtain Goes Up to It Has Been Round the World by Way of the Bathroom Shelf (2026-12-27, `claude/forest-cells-161`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{dameswood,mockorangewood,escalloniawood,mignonettewood,sourwoodwood,deutziawood,alstroemeriawood,aubrietawood,astrantiawood,saxifragewood,harebellwood,inchplantwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Does Not Smell of Anything Until the Curtain Goes Up: in under the arch when it is nearly dark, up one side and down the other, and shout out.
+- [ ] It Was Doing the Voice When He Came Round the Corner: in between two of the petals, round through the yellow bits, and out past him with a straight face.
+- [ ] The Wind Did the Hedge and She Is Not Going to Pay for It: up the hedge from the low end to the high end, with the wind behind you, and wipe the sand off.
+- [ ] He Had Been Sent to Get Egypt and He Got Her a Plant: up the spike from the fat end, round and over, and put your nose in it.
+- [ ] The Honey Is the Best There Is and Do Not Lick the Tree: in under the boughs, through the bells, up round the trunk, and keep your tongue in.
+- [ ] It Was Called After His Lawyer and He Sent a Bill for It: in under the branches and up the middle and out over the top with the stars, and do sign for it.
+- [ ] They Were to Say Sorry and They Have Outlasted the Row: in between the stripes, round the core and out by the whiskers, and say that you are sorry anyway.
+- [ ] The Wall Has Got Its Duvet Hanging Out Over the Front: along the wall over the cushions, round to the far end, and do not wake it.
+- [ ] She Came in and There Was a Flower in the Same Collar: in between two of the points and round by the pins, and bow on the way out.
+- [ ] He Had Hit It Four Hundred Times and It Was the Plant: in through the crack, between the flowers, right round the inside, and shut it after you.
+- [ ] It Rings for the Hares and It Has Not Got a Sound in It: in at the mouth of it, round the clapper and out over the lip, and go and wash your hands.
+- [ ] It Has Been Round the World by Way of the Bathroom Shelf: up the stalk from corner to corner, and bring a bit back for the woman next door.
+
 ## 🔴 Twelve forests, It Means a Little Dragon and It Has Been Meaning to Say to Nobody Knows Who It Was and It Goes All Round the House (2026-12-27, `claude/forest-cells-160`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{tarragonwood,redcurrantwood,elderflowerwood,bougainvilleawood,lovagewood,mastictreewood,corianderwood,tamarackwood,nemesiawood,allspicewood,oleanderwood,turmericwood}.py`.
