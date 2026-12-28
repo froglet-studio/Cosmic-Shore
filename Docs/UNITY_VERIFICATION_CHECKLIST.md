@@ -5562,6 +5562,16 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 AllInARow, AnHourOld, UnderHerWing, HoldsOnBehind, ByTheScruff (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **AllInARow**: do the four ducklings read as ducklings one behind the other?
+2. **AnHourOld**: is the foal clear of its mother at the noses?
+3. **UnderHerWing**: do the chicks read as chicks from the side and from the end?
+4. **HoldsOnBehind**: does the ear stand off the head, and do tail and trunk meet?
+5. **ByTheScruff**: does the kitten read as a kitten, not as prey?
+
 ## 🔴 TheSeaGoesOut, LooksBackAtYou, FiveAtTheTable, PloughsByNight (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

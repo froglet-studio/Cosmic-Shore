@@ -27301,6 +27301,76 @@ MonoBehaviour:
     - shelf: LooksBackAtYouFlora
       config: LooksBackAtYou Flora Time
       id: 7c2c8d2008655b953de5f4a97de9d018
+  - Name: AllInARow
+    configs:
+    - shelf: AllInARowFlora
+      config: AllInARow Flora Charge
+      id: 62b92c512a23d3b98928951a0b74686f
+    - shelf: AllInARowFlora
+      config: AllInARow Flora Mass
+      id: bd431dab84e43ba91f00a23398e272fe
+    - shelf: AllInARowFlora
+      config: AllInARow Flora Space
+      id: 9f3566192d7e05172cf2f8d77a73cb4e
+    - shelf: AllInARowFlora
+      config: AllInARow Flora Time
+      id: 1fffafbe7713602fea4efa1f34700a1f
+  - Name: AnHourOld
+    configs:
+    - shelf: AnHourOldFlora
+      config: AnHourOld Flora Charge
+      id: 9fae623bbaf26766e8c0ba682affd399
+    - shelf: AnHourOldFlora
+      config: AnHourOld Flora Mass
+      id: 099c1f5eb4de65ecc55256ec5b94aa2b
+    - shelf: AnHourOldFlora
+      config: AnHourOld Flora Space
+      id: 725bdf3e843d2183af4baae09c215234
+    - shelf: AnHourOldFlora
+      config: AnHourOld Flora Time
+      id: fbb6fcd135f1fc70f384611cb4973085
+  - Name: UnderHerWing
+    configs:
+    - shelf: UnderHerWingFlora
+      config: UnderHerWing Flora Charge
+      id: b982b846afc169560c4b1461572da701
+    - shelf: UnderHerWingFlora
+      config: UnderHerWing Flora Mass
+      id: 97ab8fb74dda3b0d0bc59d9c30551b08
+    - shelf: UnderHerWingFlora
+      config: UnderHerWing Flora Space
+      id: 18ecd54f88f2ffcd7589f5f920b8059a
+    - shelf: UnderHerWingFlora
+      config: UnderHerWing Flora Time
+      id: 8bc221352c243534ee216209e6dd31c8
+  - Name: HoldsOnBehind
+    configs:
+    - shelf: HoldsOnBehindFlora
+      config: HoldsOnBehind Flora Charge
+      id: 5a2a9fc5d95dfbf2e6903739eeb9ae38
+    - shelf: HoldsOnBehindFlora
+      config: HoldsOnBehind Flora Mass
+      id: bac5ce8e9cfa8251114a17b91c3a500f
+    - shelf: HoldsOnBehindFlora
+      config: HoldsOnBehind Flora Space
+      id: bd816946bbf773f7db976ba8a57f8b61
+    - shelf: HoldsOnBehindFlora
+      config: HoldsOnBehind Flora Time
+      id: 2c45413b3f41910ec4464a30f4020a8f
+  - Name: ByTheScruff
+    configs:
+    - shelf: ByTheScruffFlora
+      config: ByTheScruff Flora Charge
+      id: aec72738cb1322f078552a211a123894
+    - shelf: ByTheScruffFlora
+      config: ByTheScruff Flora Mass
+      id: ef9f1559c3d7f55397b543a5f8048d6e
+    - shelf: ByTheScruffFlora
+      config: ByTheScruff Flora Space
+      id: 23595a58b3ee5cd62a42d7cf9704fbf8
+    - shelf: ByTheScruffFlora
+      config: ByTheScruff Flora Time
+      id: 9c131cd483b8179329cd74ab1073e39f
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -31260,6 +31330,16 @@ MonoBehaviour:
     Description: "Out at sea nobody spills their tea. Each element is its own plant."
   - Species: LooksBackAtYou
     Description: "The owl was never there. Each element is its own plant."
+  - Species: AllInARow
+    Description: "Nobody has ever been lost from the middle. Each element is its own plant."
+  - Species: AnHourOld
+    Description: "Standing by breakfast, running by lunch. Each element is its own plant."
+  - Species: UnderHerWing
+    Description: "Room for one more, always. Each element is its own plant."
+  - Species: HoldsOnBehind
+    Description: "It is a long way, but nobody has to know the way. Each element is its own plant."
+  - Species: ByTheScruff
+    Description: "Moving house, one at a time. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

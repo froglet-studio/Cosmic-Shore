@@ -1162,6 +1162,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **An eyespot is a ring, a dark gap and a bright middle in a round hole.**
 * **A row of small animals needs one part each that shows**: a curly tail on every piglet.
 * **A block of soil with tunnels cut right through, and one thing at the top** (a leaf going down) names the worm.
+* **A mother and her young are named at first sight**, even when the young one alone would not be: the pair explains it.
+* **Nose to nose needs a gap you can see.** Two heads that overlap are one lump.
+* **An ear on a tiled body must stand out at its back edge**, or it is part of the wall.
+* **Small animals in a row all face the same way and do not touch.** Beak to beak they were one shape.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
