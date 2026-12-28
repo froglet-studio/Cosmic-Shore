@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Said That It Was Not a Hat It Was a Head Lid Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Said That It Was Not a Hat It Was a Head Lid
+  Description: It is a hat shop and there are hats right up to the ceiling, top ones and flat ones and ones with three corners, and inside every one there is a little stamp. And there was a prime minister and he wanted some money, and he said, rich people have got lots of hats and poor people have got one, or they have got none. And so he put a tax on it. And if it was a cheap hat then it was threepence, and if it was a posh one it was two shillings. And there was a stamp on the lining. And if you had not got it, there was a fine. And if you made a pretend stamp then they hanged you, and there was a man, and they did. And so the hat people said, this is not a hat. It is a bonnet. It is a cap. It is a thing. And the government said, right, if it goes on your head it is a hat. And then he put a tax on gloves. And then he put one on the powder for your hair, and everybody stopped wearing a wig, and they cut it all off, and that was the end of wigs, and the people who made them were ever so sad. And a mouse lived in one of the hats, and it was the two shilling one. And it had got a stamp on its ceiling. And it was all paid for.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d559cb5380b42707b571f04dfceaee14, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e54d51767e95a24528e9bb39e28ff537, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 51012200
+    RestlessExitVolume: 51009000
+    FrenzyEnterVolume: 51058600
+    FrenzyExitVolume: 51049000

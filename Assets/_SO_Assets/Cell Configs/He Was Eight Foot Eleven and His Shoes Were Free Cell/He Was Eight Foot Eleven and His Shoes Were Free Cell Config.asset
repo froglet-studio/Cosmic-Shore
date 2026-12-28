@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Eight Foot Eleven and His Shoes Were Free Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Eight Foot Eleven and His Shoes Were Free
+  Description: It is a shoe and you could have a bath in it, and he had two. And there was a baby and he was an ordinary baby, and then he did not stop. And when he was eight he could carry his daddy up the stairs. And when he was in the scouts it was fourteen yards for his tent, no, for his shorts. And he had a desk, and they had to put it on blocks, and he could dust the top of the door with his nose. And he was ever so polite. And his voice was quiet. And a shoe shop said, we will give you your shoes, and they were as long as my arm, and he said thank you, and he went to eight hundred towns to say hello from the shop. And they took the seat out of the front of the car and he sat in the back and his feet were in the front. And people said, is it cold up there? And he laughed, every time, and he had heard it before. And he could not feel his feet very well, they were such a long way off, and that was not good. And he liked stamps, and he liked taking photographs. And they all looked down. And there is a statue in his town and it is the right size, and you can stand by it, and you come up to his pocket.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6903fdf2c47d0c96f9bdbd761acf98a1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 18b709bd5a37a49af5d8623465f66d6a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 59132200
+    RestlessExitVolume: 59129000
+    FrenzyEnterVolume: 59178600
+    FrenzyExitVolume: 59169000

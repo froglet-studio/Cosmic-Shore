@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Not Shout Wake Up, He Just Let Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Not Shout Wake Up, He Just Let Go
+  Description: It is a room and there is a rope across it, like a washing line, and there are people on it, and they are asleep. And they are all hanging over it by their arms. And it was a long time ago and it was London and it was so cold. And if you had a penny you could sit on a bench, but there was a man, and if you shut your eyes he said, oi. And if you had twopence then you got the rope. And if you had four, you got a box to lie in, and it was like a coffin, but you had a cover. And everybody was in a row, and there was a man with a big beard, and there was a boy, and there was a lady with a hat, and there was one who had a cat down his coat, and he did not say. And they snored, and it was all the same snore. And the rope went up and down when they did. And in the morning, it was five o'clock, there was a man called the valet, and that was a joke. And he did not say good morning. And he undid the rope. And they all went down on the floor, bump, like coats. And they got up and they went to look for some work. And the boy, he had been having such a good dream. And it was about a bed.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e9ab1f835268c6a2f8ddda9134b5996c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 941a3d50061d4cd9b26a90c04461b3c9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 62641200
+    RestlessExitVolume: 62638000
+    FrenzyEnterVolume: 62687600
+    FrenzyExitVolume: 62678000
