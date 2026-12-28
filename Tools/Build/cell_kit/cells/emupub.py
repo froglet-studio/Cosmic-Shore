@@ -17,7 +17,7 @@ SEED = 1981
 NAME = "They Are Barred and They Know They Are"
 DESCRIPTION = "Two emus stood at the bar in a pub, with their heads together over the core, and it's a pint. They're barred. It's a very little town, there's eighteen people in it and two emus. And they've learnt the stairs. So they come up the steps, and they come in, and they have everybody's chips. And one of them had a man's car keys. And it isn't the chips, he's said, the landlord. He's said, it's what they leave behind them on the carpet. So he's put a rope across, and he's put a notice up. And everybody's said, well, they can't read. And they've come up to the rope, and they've had a look at the notice, and they've gone round the back."
 SUBJECT = "Two emus, Carol and Kevin, banned from an outback hotel pub in Yaraka, Queensland, after learning to climb the stairs and stealing chips."
-PARTS = {"nucleus": "Justtheone", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Justtheone", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Alongwaydown"}
 ORIGIN = {
     "maker": "two living emus who are not allowed in",
     "today": "a landlord who has put a notice up",

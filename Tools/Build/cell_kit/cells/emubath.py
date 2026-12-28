@@ -17,7 +17,7 @@ SEED = 1940
 NAME = "It Is Not Theirs and They Have Left It On for It"
 DESCRIPTION = "There's a lady in Australia and it's thirty nine degrees, and she's put the sprinkler on. And she's gone in to do the potatoes. And she's looked out and there's an emu come through the fence. And it's stood in it. And it's gone, oh. And it's got down, it's folded itself up like a deck chair. And it's rolled over. It's as big as she is and it's got its legs in the air, it's kicking about. And it's got its neck out flat, going round after the water. And her husband's come home, and he's said, is that ours. And she's said, no. And he's gone to turn the tap off. And she's said, don't you dare. So they've had their tea stood at the window. It's gone eight o'clock and the lawn's a pond."
 SUBJECT = "emu lying down to bathe in a garden sprinkler on a lawn"
-PARTS = {"nucleus": "Auger", "membrane": "Fronds", "cytoplasm": ("Drop", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Auger", "membrane": "Fronds", "cytoplasm": ("Drop", "even"), "sky": "Alongwaydown"}
 ORIGIN = {
     "maker": "a living emu who came through the fence",
     "today": "a lady with some potatoes on",

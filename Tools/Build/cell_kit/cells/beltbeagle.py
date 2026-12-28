@@ -17,7 +17,7 @@ SEED = 1868
 NAME = "Whose Is the Blue One With the Sausage In"
 DESCRIPTION = "There's a beagle works at the airport. He's got a green coat on. And he goes up and down where the bags come out, and if you've got a sausage in, he sits down. That's all he does. He doesn't bark. He just sits down next to it and looks at you. And there's a woman come back from seeing her sister, and she's got a big blue case. And it's come round and he's sat down. And she's said, there's nothing in there. And he's looked at her. And the man's said, have you got any food. And she's said no. And he's put his chin on it. And it's going round, so he's going round with it. He's gone all the way round, past everybody, with his chin on it. And they've opened it up and there's a whole roast pig's head. It's true that, in Atlanta. She said she'd forgot. And he's got a biscuit. He'd rather have had the head."
 SUBJECT = "sniffer beagle at airport baggage reclaim, luggage carousel, a sausage in a suitcase"
-PARTS = {"nucleus": "Anythingtodeclare", "membrane": "Sitattheback", "cytoplasm": ("Bone", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Anythingtodeclare", "membrane": "Sitattheback", "cytoplasm": ("Bone", "even"), "sky": "Heknowstheway"}
 ORIGIN = {
     "maker": "a living beagle with a green coat on",
     "today": "a woman who said there was nothing in there",

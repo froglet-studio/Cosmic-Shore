@@ -17,7 +17,7 @@ SEED = 1907
 NAME = "It Changes at the Next One for the Buns"
 DESCRIPTION = "There's a pigeon on the train. It got on, it didn't flap, it waited for people to get off first. And it's stood there by the doors. And nobody's said anything. There's a man and he's looking at the map, and there's a woman and she's looking at her shoe. And they've gone past one and the doors have opened, and it's had a look and it's stopped where it is. It wasn't that one. And the next one, it's walked to the door before it's stopped. They've got a bun shop on the platform. And it's got off. And it's stood to one side for a pushchair. And the woman's said, well, it's got better manners than him. And they've all gone back to their feet."
 SUBJECT = "pigeon riding an underground train and getting off at its station"
-PARTS = {"nucleus": "Roomforonemore", "membrane": "Sitattheback", "cytoplasm": ("Feather", "even"), "sky": "Smoke"}
+PARTS = {"nucleus": "Roomforonemore", "membrane": "Sitattheback", "cytoplasm": ("Feather", "even"), "sky": "Laidthismorning"}
 ORIGIN = {
     "maker": "a living pigeon who knows which one it wants",
     "today": "a woman who is looking at her shoe",

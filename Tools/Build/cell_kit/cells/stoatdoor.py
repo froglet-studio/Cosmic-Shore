@@ -17,7 +17,7 @@ SEED = 1908
 NAME = "It Says It Is for the People Before"
 DESCRIPTION = "There's a postman and he's got a parcel, and he's gone up a path to a farm. And there's nobody in. And he's bent down to put the card through. And the flap's gone up. And there's a face. It's a stoat. It's come out, and there's more of it, and it's come out some more, it's right round the doorknob. And it's took the card off him. And it's had a read of it. And it's looked at him. And he's said, is there anybody in. And it's gone back in, all of it, it went for ages. And the flap's gone down. And then it's come up again a little bit. And there's the card. It's been signed for."
 SUBJECT = "stoat putting its head out of a letterbox to meet the postman"
-PARTS = {"nucleus": "Peel", "membrane": "Halfofhimishome", "cytoplasm": ("Splinter", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Halfofhimishome", "cytoplasm": ("Splinter", "even"), "sky": "Notinservice"}
 ORIGIN = {
     "maker": "a living stoat who has signed for it",
     "today": "a postman who only bent down",

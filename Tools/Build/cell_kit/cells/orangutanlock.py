@@ -17,7 +17,7 @@ SEED = 1934
 NAME = "It Has Been Locking Itself Back In Again After"
 DESCRIPTION = "There's a zoo in Nebraska and there's an orangutan sat in a tree, and it's outside. And they've put it back, and the keeper's said to the lad, you left that door. And the lad's said, I never. And the next day it's up the tree again. And he's nearly got the sack. So they've hid and they've watched. And it's come down to the door and it's had a look both ways. And it's got its lip and it's pulled it down, and there's a bit of wire in there. It's been in there all week. And it's done the lock in about four seconds. And they've took the wire off it. And there's a club for locksmiths, and they've sent it a certificate. And it's looked at the certificate. It's looked at the staple."
 SUBJECT = "orangutan picking a padlock with a wire, Fu Manchu the escaping ape at Omaha zoo, great ape escape artist"
-PARTS = {"nucleus": "Gears", "membrane": "Shewentupherself", "cytoplasm": ("Splinter", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Gears", "membrane": "Shewentupherself", "cytoplasm": ("Splinter", "even"), "sky": "Nobodyelsesturn"}
 ORIGIN = {
     "maker": "a living orangutan with a wire in its cheek",
     "today": "a keeper who has nearly got the sack",

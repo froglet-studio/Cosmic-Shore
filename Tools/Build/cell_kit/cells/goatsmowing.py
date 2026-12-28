@@ -17,7 +17,7 @@ SEED = 1845
 NAME = "They Do Not Stop for Leaves on the Line"
 DESCRIPTION = "The railway had a bank and nobody could cut it. It was too steep, and a lad had gone down it with his mower. So they've got some goats. You can hire them. There's a man comes with a trailer and you have thirty for a week. And they've let them out. And they've gone straight up it like it was a carpet, they've ate the brambles, they've ate the nettles, they've had a sign. And there's people on the seven fifteen all looking out of the window. And there's one of them looking back. And it's got a bit of something hung out of its mouth, and it's a glove. And they'd done it in four days. And the man's come back with the trailer, and there was thirty when he left them, and there's thirty one. And they've put in for overtime. And there's a new sign up, it says keep off the bank, and it's got a corner gone."
 SUBJECT = "goats hired to graze a steep railway embankment beside a passing train"
-PARTS = {"nucleus": "Gears", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Gears", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Betteruphere"}
 ORIGIN = {
     "maker": "four living goats who have had a sign",
     "today": "a man with a trailer, and the seven fifteen",

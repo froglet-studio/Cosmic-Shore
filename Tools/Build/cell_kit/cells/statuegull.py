@@ -17,7 +17,7 @@ SEED = 2013
 NAME = "He Won Something, but I Could Not Tell You What"
 DESCRIPTION = "A gull stood on a statue's head, and the core's the head. He's a duke. Or he's an admiral, he's got a hat under his arm. And he's been stood there since 1840, and he's got one hand out, and there's generally a chip in it. And there's a gull on him. There's always a gull on him. If you shoo it off there's another one comes. And they've put spikes on, and it's stood on the spikes. And there's a woman from the council comes with a ladder every March and does him with a brush. And she says it's the only time he ever gets touched."
 SUBJECT = "A herring gull standing on the head of a public statue."
-PARTS = {"nucleus": "Eyesopenplease", "membrane": "Shewentupherself", "cytoplasm": ("Feather", "even"), "sky": "Smoke"}
+PARTS = {"nucleus": "Eyesopenplease", "membrane": "Shewentupherself", "cytoplasm": ("Feather", "even"), "sky": "Saysitagain"}
 ORIGIN = {
     "maker": "a living gull who has found his place",
     "today": "a sculptor, a long time ago",

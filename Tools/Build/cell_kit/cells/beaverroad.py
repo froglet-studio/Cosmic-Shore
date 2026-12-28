@@ -17,7 +17,7 @@ SEED = 1962
 NAME = "It Could Hear It Trickling and It Had to Do Something"
 DESCRIPTION = "There's a road and there's a pipe goes under it, for the stream. And there's a beaver, and it's in bed. And it can hear something. It can hear water, going. And it can't have that. So it's got up. And it's found the hole and it's put a stick in it. And that's a bit better. So it's put another four hundred in. And in the morning there's no road. There's a lake with a sign sticking out. And they've sent a man, and he's took it all out, with a rake, it's took him all day. And he's gone home. And it's put it all back. So now they've played it a tape of water with the pipe somewhere else, and it's built one on the tape recorder. And the man comes Tuesdays. He's brought it a carrot."
 SUBJECT = "A North American beaver damming a road culvert at night because of the sound of running water, and flooding the road."
-PARTS = {"nucleus": "Allofyou", "membrane": "Roots", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Allofyou", "membrane": "Roots", "cytoplasm": ("Bubbles", "even"), "sky": "Donotletgo"}
 ORIGIN = {
     "maker": "a living beaver who couldn't sleep",
     "today": "a man with a rake",

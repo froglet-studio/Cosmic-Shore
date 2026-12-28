@@ -17,7 +17,7 @@ SEED = 2021
 NAME = "It Is Only the Last Foot and a Half It Cannot Do"
 DESCRIPTION = "A puffin that's landed on its face, with its feet in the air, all the way round the core. They can fly. They're very good at it, they do fifty mile an hour. And they can swim. It's just there's a bit in the middle. And it's come in off the sea with its wings going, and it's got the cliff, and it's put its feet down, and its feet have gone, and its face has got there first. And it's got a beak full of grass. And it's stayed there a minute, like it's looking for something. And all the others have seen. And they've all clapped, because Tuesday it was them."
 SUBJECT = "A puffin crash landing on its face on a clifftop."
-PARTS = {"nucleus": "Eyesopenplease", "membrane": "Roots", "cytoplasm": ("Feather", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Eyesopenplease", "membrane": "Roots", "cytoplasm": ("Feather", "even"), "sky": "Saysitagain"}
 ORIGIN = {
     "maker": "a living puffin who can do nearly all of it",
     "today": "some other puffins, watching",

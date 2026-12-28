@@ -17,7 +17,7 @@ SEED = 2007
 NAME = "I Do Not Think He Has Seen Us"
 DESCRIPTION = "A very big dog hiding behind a very small chair at the vet's, with the core on the seat. It's only for its nails. It was all right in the car. It had its head out. And then they've turned left at the garage, and it knows left at the garage. And it's come in backwards. And it's gone behind a chair. And there's dog all round this chair. And he's come out with the clipboard, he's looked at the chair, and he's said, is Tiny here. And she's looked at the dog and the dog's looked at the wall. And she's gone, he was here a minute ago."
 SUBJECT = "A great big dog hiding behind a small chair in a vet's waiting room."
-PARTS = {"nucleus": "Visitinghours", "membrane": "Halfofhimishome", "cytoplasm": ("Paw", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Visitinghours", "membrane": "Halfofhimishome", "cytoplasm": ("Paw", "even"), "sky": "Heknowstheway"}
 ORIGIN = {
     "maker": "a living dog who does not want to go in",
     "today": "a vet with a clipboard",

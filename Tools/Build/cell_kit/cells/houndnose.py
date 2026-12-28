@@ -17,7 +17,7 @@ SEED = 2019
 NAME = "It Goes All the Way Round and Then There He Is"
 DESCRIPTION = "A bloodhound with its nose down on somebody's footprints and its ears hanging down each side of the core. It's looking for a man called Terry. It's had a sniff of his sock. And it's off, it's gone over the bridge and through the allotments, and it doesn't look up, it can't look up, it's got a face like a dropped curtain. And it can tell what he had for his dinner, Tuesday. And it's come right round the church and up behind him. And it's stopped, because the smell's stopped. And he's said, have you lost something, mate. And its tail's gone."
 SUBJECT = "A bloodhound following a scent trail of footprints."
-PARTS = {"nucleus": "Inthirtyminutes", "membrane": "Halfofhimishome", "cytoplasm": ("Paw", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Inthirtyminutes", "membrane": "Halfofhimishome", "cytoplasm": ("Paw", "even"), "sky": "Heknowstheway"}
 ORIGIN = {
     "maker": "a living bloodhound who never looks up",
     "today": "a man called Terry",

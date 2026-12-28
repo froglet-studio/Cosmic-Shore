@@ -17,7 +17,7 @@ SEED = 1992
 NAME = "It Only Bent Down for a Drink"
 DESCRIPTION = "A horse sat in a bath in a field, with the core in its lap, and a farmer with a rope. It's an old bath, it's what they have their water in. And it's bent down for a drink, and a fly's gone in its ear, and it's sat down. And it's in. It's in like a cork. Its back legs are somewhere. And it's looked round to see who saw. And there's four other horses, and they've all gone and looked at a hedge. So the farmer's rung the fire brigade, and he's said, it's my horse, it's in the bath. And the lady's said, is the door locked. And it's got its elbows on the side now. It's thinking of having the hot on."
 SUBJECT = "A horse stuck on its back in an old cast iron bath tub used as a water trough in a field, freed by the fire brigade."
-PARTS = {"nucleus": "Splash", "membrane": "Fronds", "cytoplasm": ("Drop", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Splash", "membrane": "Fronds", "cytoplasm": ("Drop", "even"), "sky": "Tophalfopen"}
 ORIGIN = {
     "maker": "a living horse who has sat down in the bath",
     "today": "a farmer with a rope",

@@ -17,7 +17,7 @@ SEED = 1843
 NAME = "He Is Paid in Beans"
 DESCRIPTION = "There's a restaurant in Japan and they'd got a couple of monkeys. They were only pets. And one of them's been watching him. And he said, here you are then, for a joke, and he gave it a hot towel. And it's walked over and it's given it to a man. It's give him it properly, it's waited. And it's come back for another one. And that was it, it was on nights. And it does the towels and it brings you your beer. And it doesn't bring you the wrong beer. And they tip it in soya beans. And there was a couple came in and they were very rude, they clicked. And it's stood there. And it's brought it them. And it's gone back round the counter and it's sat down and folded its arms. And people come from all over, they've left the nice place across the road. And it only does two hours, that's the law. It's got a union."
 SUBJECT = "monkey working as a waiter in a Japanese restaurant, a macaque with a tray and hot towels"
-PARTS = {"nucleus": "Fromthetop", "membrane": "Fronds", "cytoplasm": ("Bubbles", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Fromthetop", "membrane": "Fronds", "cytoplasm": ("Bubbles", "even"), "sky": "Nobodyelsesturn"}
 ORIGIN = {
     "maker": "a living monkey who won't bring you the wrong beer",
     "today": "a couple who clicked",

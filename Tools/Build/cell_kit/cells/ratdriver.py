@@ -17,7 +17,7 @@ SEED = 1881
 NAME = "It Has Started Going the Long Way Round"
 DESCRIPTION = "There's a university in Virginia and they've taught the rats to drive. It's a big plastic jar on its side, with wheels on. And there's a bar across the front and if you get hold of the left it goes left. And there's a bit of breakfast cereal at the other end. So the rat gets in, and it's got hold of the bar, and it's gone. And it gets its cereal. And that was the experiment, they'd done it, they'd wrote it up. And then there's one of them comes out in the morning, and she's not got the cereal out yet, she's only got her coat off. And they're all stood at the side of the cage. And one's jumped up and down. And she's opened the door and it's run past her. It's got in the car. And it's had its engine going, and it's not going anywhere. And there's a short way to the cereal and there's a long way. And it's gone the long way."
 SUBJECT = "laboratory rats that were taught to drive a tiny car made of a plastic jar, steering with a copper bar for breakfast cereal"
-PARTS = {"nucleus": "Inthirtyminutes", "membrane": "Sitattheback", "cytoplasm": ("Ring", "even"), "sky": "Circuitboard"}
+PARTS = {"nucleus": "Inthirtyminutes", "membrane": "Sitattheback", "cytoplasm": ("Ring", "even"), "sky": "Notinservice"}
 ORIGIN = {
     "maker": "a living rat who was only supposed to want the cereal",
     "today": "a woman who has not got her coat off",

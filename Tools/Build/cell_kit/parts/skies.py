@@ -674,6 +674,17 @@ SKIES.update({
     "Hornsforeverything": {**OUT, "_StandKind": 261.0, "_StandCount": 7, "_StandTall": 0.82, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Firstprizeagain": {**OUT, "_StandKind": 262.0, "_StandCount": 7, "_StandTall": 0.72, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Notrealatall": {**OUT, "_StandKind": 263.0, "_StandCount": 7, "_StandTall": 0.74, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Tophalfopen": {**OUT, "_StandKind": 264.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Heknowstheway": {**OUT, "_StandKind": 265.0, "_StandCount": 6, "_StandTall": 0.74, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Everyothersunday": {**OUT, "_StandKind": 266.0, "_StandCount": 7, "_StandTall": 0.76, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Donotletgo": {**OUT, "_StandKind": 267.0, "_StandCount": 6, "_StandTall": 0.62, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Betteruphere": {**OUT, "_StandKind": 268.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Alongwaydown": {**OUT, "_StandKind": 269.0, "_StandCount": 6, "_StandTall": 0.80, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Notinservice": {**OUT, "_StandKind": 270.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Laidthismorning": {**OUT, "_StandKind": 271.0, "_StandCount": 7, "_StandTall": 0.78, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Saysitagain": {**OUT, "_StandKind": 272.0, "_StandCount": 7, "_StandTall": 0.82, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Nobodyelsesturn": {**OUT, "_StandKind": 273.0, "_StandCount": 6, "_StandTall": 0.80, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
 })
 
 

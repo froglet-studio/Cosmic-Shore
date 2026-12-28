@@ -17,7 +17,7 @@ SEED = 1873
 NAME = "The Bear Is Allowed an Hour"
 DESCRIPTION = "There's a place in Montana and they test the bins. You've made a bin and you think a bear can't get in it. So you send it to them. And they've got a bear. They put a load of fish in, and some peanut butter, and they do the lid up. And they let the bear out. And it's got sixty minutes. And it's had a look at it. It's sat on it. It's got it by the handles and it's bounced on it. And there's a feller with a clipboard behind a fence, and he's putting it all down. And the man who's made the bin's there. He's come all the way from Ohio. And he's saying it's a very good hinge. And the bear's rolled it over. And it's stopped. And it's thinking. And it's put one claw in. And it's gone click. Eleven minutes, that was. And they've sent him home with it, and they've wrote on the form, try and think more like a bear."
 SUBJECT = "grizzly bear testing a bear proof bin, bear resistant dustbin testing, man with a clipboard"
-PARTS = {"nucleus": "Justtheone", "membrane": "Veins", "cytoplasm": ("Fishbone", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Justtheone", "membrane": "Veins", "cytoplasm": ("Fishbone", "even"), "sky": "Everyothersunday"}
 ORIGIN = {
     "maker": "a living bear who has never failed one yet",
     "today": "a man from Ohio who is proud of the hinge",

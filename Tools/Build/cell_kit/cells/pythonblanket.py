@@ -17,7 +17,7 @@ SEED = 1899
 NAME = "It Is Still Warm From the Inside"
 DESCRIPTION = "There's a man in Idaho and he's got a python, it's twelve foot. And he keeps it warm. He's put an electric blanket in with it, it's a double. And he's gone in the morning, and there's no blanket. There's the plug. And there's a wire, and it goes across the floor, and it goes in the snake. And it's looking at him. It's square. It's got corners. And he's looked at the box on the wire, with the numbers, and he's not known whether to turn it off. So he's took it to the vet's, there's four of them carried it, and one of them was carrying the flex. And they've had it X-rayed, and there it is, all folded up. It must have took it six hours, they said. And they've got it out. And it's gone home, and it's had a look round its box. And he's got it a lamp."
 SUBJECT = "python that swallowed an electric blanket with the wire hanging out, Idaho vet X-ray"
-PARTS = {"nucleus": "Windings", "membrane": "Halfofhimishome", "cytoplasm": ("Spark", "even"), "sky": "Neighbour"}
+PARTS = {"nucleus": "Windings", "membrane": "Halfofhimishome", "cytoplasm": ("Spark", "even"), "sky": "Nobodyelsesturn"}
 ORIGIN = {
     "maker": "a living python who only wanted to keep it",
     "today": "a man who doesn't know whether to turn it off",

@@ -17,7 +17,7 @@ SEED = 1959
 NAME = "It Has Been Asked if There Is a Man in It"
 DESCRIPTION = "There's a zoo in China and there's a bear, and it's stood up. And it's got baggy trousers, it's got folds at the back, it looks like it's hired. And it's waving. And somebody's put it on the telephone and they've said, that's a man in a suit. And four million people have looked at it. And they've all said, look at its knees. So the zoo's had to put a notice out. And they wrote it as if it was off the bear. And it said, I'm a sun bear, I'm a small one, this is how I stand. And there was a queue right round to the car park. And they've stood there and they've all said, that's a man. And it's waved. And then it's got a tongue out as long as your arm and it's cleaned its own eyebrows with it. And nobody's said anything."
 SUBJECT = "A sun bear in a zoo standing on its hind legs, taken for a person in a costume."
-PARTS = {"nucleus": "Bigwednesday", "membrane": "Cilia", "cytoplasm": ("Star", "even"), "sky": "Aurora"}
+PARTS = {"nucleus": "Bigwednesday", "membrane": "Cilia", "cytoplasm": ("Star", "even"), "sky": "Everyothersunday"}
 ORIGIN = {
     "maker": "a living sun bear with nobody in it",
     "today": "a very long queue",

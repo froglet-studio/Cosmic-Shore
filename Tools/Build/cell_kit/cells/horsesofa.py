@@ -17,7 +17,7 @@ SEED = 1947
 NAME = "It Has Seen This One but It Likes the Dog in It"
 DESCRIPTION = "There's a lady and she's got a very small horse. And it was poorly when it was little so it came in the house. And it's not gone back out. It's got its own end of the sofa. And they have their tea and they put the television on. And it likes snooker, it likes watching it go across. And it likes the one with the dog in. And when the dog goes in the lake it looks behind the television to see if it's come out. And her sister's come round. And she's gone to sit down, and it's looked at her. And she's said, does it always look at people like that. And she's said, you're in its place. And she's got up. And it's a quarter to nine, and it's yawned, and it's turned round three times."
 SUBJECT = "miniature horse living indoors on a sofa watching television"
-PARTS = {"nucleus": "Zoetrope", "membrane": "Onemorechapter", "cytoplasm": ("Spark", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Zoetrope", "membrane": "Onemorechapter", "cytoplasm": ("Spark", "even"), "sky": "Tophalfopen"}
 ORIGIN = {
     "maker": "a living horse who came in when it was poorly",
     "today": "a lady and her sister",

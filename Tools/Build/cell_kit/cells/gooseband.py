@@ -17,7 +17,7 @@ SEED = 1887
 NAME = "They Have Stopped Trying to Get Round It"
 DESCRIPTION = "It's the carnival, and there's a band. And they've come round the corner by the church and there's a goose. It's in the road. And they can't stop, it's a march, you can't stop in the middle, the tubas would go into the back of the trombones. So they've slowed down. And the goose has had a look at them, and it's turned round, and it's gone off in front. With its neck out. And it's got feet on it like a policeman. And everybody on the pavement's clapped. They think it's with them. And they've tried to go past on the left, and it's gone left. And it's took them down the High Street, that's right, and it's took them past the bank. And it's turned down Mill Lane. That's not the way. And they've gone with it. And they've finished up at the pond. And they've played it all, stood in a ring, and it's got in."
 SUBJECT = "goose marching in front of a brass band on carnival day, big drum"
-PARTS = {"nucleus": "MusicBox", "membrane": "Isitstillthere", "cytoplasm": ("Feather", "even"), "sky": "Umbrellas"}
+PARTS = {"nucleus": "MusicBox", "membrane": "Isitstillthere", "cytoplasm": ("Feather", "even"), "sky": "Laidthismorning"}
 ORIGIN = {
     "maker": "a living goose who knows the way to the pond",
     "today": "a band that can't stop in the middle",

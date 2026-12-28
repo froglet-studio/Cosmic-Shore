@@ -17,7 +17,7 @@ SEED = 1865
 NAME = "It Was All Right Till It Rained"
 DESCRIPTION = "There was a zoo in Egypt and it hadn't got a zebra. And it said zebra on the board. So they've got a donkey. And there's a feller with some black paint, and he's done it one stripe at a time, and it's stood there. And he's done quite a good job. He's gone round the legs. And they've let people in. And there's a student come, and he's had his photo took with it. And he's looked at the photo when he's got home. And the ears are too big. And it's got a smudge on its face. And he's put it on the computer and he's asked a vet. And the vet's said a zebra's got a black nose. And the zoo said it was a zebra. They said, that's a zebra. And it had been warm, and it's started to run. It's all gone down its legs. And there's a little lad stood there and he's said, dad. And his dad's said, I know. And it's gone hee haw."
 SUBJECT = "donkey painted with black and white stripes to pass as a zebra in a zoo in Cairo, paint running"
-PARTS = {"nucleus": "Bigwednesday", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Bigwednesday", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Tophalfopen"}
 ORIGIN = {
     "maker": "a living donkey who is being very good about it",
     "today": "a feller with some black paint",

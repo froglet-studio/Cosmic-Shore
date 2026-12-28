@@ -17,7 +17,7 @@ SEED = 1894
 NAME = "The Other One Started It"
 DESCRIPTION = "There's a man and he's got a new car, he's had it a week. And he's parked it in the drive, and he's polished it. And next door but one there's peacocks. And there's one come up the drive with its tail down. And it's stopped. There's another one. It's in the door. And it's a big one. So it's put its tail up. And the other one's put his up. So it's had a go at it. It's gone, tock. And the other one's done it exactly the same time. And it's stood back. So has he. And it's gone round the back of the car to get him from behind, and he's not there. And it's come back and he is. And the man's come out in his dressing gown. There's forty-one little dents. And he's put a blanket over it. And the peacock's stood there. It's won. And it's gone next door, and they've got a greenhouse."
 SUBJECT = "peacock attacking its own reflection in a shiny car door"
-PARTS = {"nucleus": "Moire", "membrane": "Agoodlikeness", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Moire", "membrane": "Agoodlikeness", "cytoplasm": ("Feather", "even"), "sky": "Laidthismorning"}
 ORIGIN = {
     "maker": "a living peacock who has never lost yet",
     "today": "a man in his dressing gown with a blanket",

@@ -17,7 +17,7 @@ SEED = 1925
 NAME = "It Wants to Know What You Think About the Leaves"
 DESCRIPTION = "There's an elephant in Thailand and somebody's given it a brush. And it's got a big bit of paper and it's done a line, and it's gone all the way round. And it's stood back. And it's done a petal. And there's people, and they've stopped eating their sandwiches. And it's done another one, and it's stuck its tongue out a bit. It's done nine, and they're all the same, and it's blown on it. And a man's said, my daughter did art and she can't do that. And it's looked at him. And it's held the brush out. And he's come up in front of everybody, and he's done a leaf. And it's looked at the leaf. And it's very gently took the brush back off him."
 SUBJECT = "elephant holding a paintbrush in its trunk and painting a flower"
-PARTS = {"nucleus": "SeedHead", "membrane": "Isitstillthere", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Isitstillthere", "cytoplasm": ("Petal", "even"), "sky": "Alongwaydown"}
 ORIGIN = {
     "maker": "a living elephant who has been given a brush",
     "today": "a man whose daughter did art",

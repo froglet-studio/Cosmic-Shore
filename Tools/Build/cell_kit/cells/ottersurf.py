@@ -17,7 +17,7 @@ SEED = 1867
 NAME = "It Has Got a Better Board Than Him"
 DESCRIPTION = "There's an otter in Santa Cruz and she steals surfboards. She just comes up at the side. And you're sat there, waiting for a wave, and there's a face. And she's got her hands on it. And she gets on. And you've to get off, because it's the law, you can't touch them. So there's a feller treading water, and it's his best board, and there's an otter on it. And she's had a bite out of the end. And there's a wave come. And she's looked over her shoulder. And she's gone with it. She's gone all the way in to the beach, she's lay there with her feet out. And they were all cheering. He was cheering. And he's swam in after it, and she'd turned it round, and she'd gone back out for another one. They sent some people from the government with a boat and a net, and they've been out nine times. She's had two off them."
 SUBJECT = "sea otter that stole surfboards from surfers in Santa Cruz, lying on the board on a wave"
-PARTS = {"nucleus": "Onlylooking", "membrane": "Fronds", "cytoplasm": ("Bubbles", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Onlylooking", "membrane": "Fronds", "cytoplasm": ("Bubbles", "even"), "sky": "Donotletgo"}
 ORIGIN = {
     "maker": "a living otter who looked over her shoulder",
     "today": "a feller treading water",
