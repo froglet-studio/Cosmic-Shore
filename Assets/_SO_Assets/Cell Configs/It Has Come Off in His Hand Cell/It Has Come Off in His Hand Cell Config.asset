@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Come Off in His Hand Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Come Off in His Hand
+  Description: The core is the door handle. He only shut the door. He did not slam it, he would like to say that. And it came off in his hand. So he tried to put it back on, and then the door came off. He got hold of the door. And then the front of the house came forward a bit, quite slowly, like somebody who has thought of something. He has got his back against it. It is not heavy. But it was holding up the one next door, and that one was holding up the one after that, and it has gone all the way round. You can see in. They are all having their tea. They did look up, because there was a draught. There are twenty-one houses leaning on that man. His wife has come down the path, and she has had a look at him, and she has said, was that you?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c02ca24b48bd9056b3d14ff4d13ea1f0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f36ae57d99c4a4e599e83847ca689226, type: 3}
+  Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 168bab931197aa4a5f1b4b5b99b7629c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 842a0a1972336a585bd337dca2addff3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 307890200
+    RestlessExitVolume: 307887000
+    FrenzyEnterVolume: 307942600
+    FrenzyExitVolume: 307933000
