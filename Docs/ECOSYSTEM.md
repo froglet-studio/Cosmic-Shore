@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Was a Fish at the Bottom, It Has Got a Better Shoe On, Budge Up a Bit, They Are Lovely Curtains, He Has Got One Foot in Each, It Is Still on the Other Side** (2026-12-25), six cells:
+
+- **It Was a Fish at the Bottom**: It is a tall story. On the ground floor it is a fish. By the tenth it is a bigger fish, there is a storm by the twentieth. He is up at the top with a trowel. There is a lift, and people keep getting in it at the bottom and saying, and then what.
+- **It Has Got a Better Shoe On**: They got off on the wrong foot. It is enormous and it is the left. There are steps down the side of it by the little toe. The right foot is just over there, it has got a nice shoe on and a red carpet, and nobody has got off on that since it was built.
+- **Budge Up a Bit**: It is only a drop in the ocean. It has just gone in. All of the other drops have had to budge up, right round to the other side, and somebody in Peru has got a wet sock. It says it is very sorry. It says it was only looking for the sink.
+- **They Are Lovely Curtains**: There is an elephant in the room. Nobody has said anything. It has got its bottom against the piano. They have all moved up a bit on the sofa and somebody is handing a plate of sandwiches round it, and she says, are those new curtains.
+- **He Has Got One Foot in Each**: There is a very fine line. It goes all the way round. They have had to put cones by it. On this side it is brave, and on that side it is daft, and there is a man on a tea tray who would like to know which way he is facing.
+- **It Is Still on the Other Side**: He has burned his bridges. There were seven, and that is all of them going. It looks lovely with the light on the water. He is stood there with the matches, very pleased with himself, and he has put his hand up to his head, and it is on a peg on the other side.
+
 **Mind Your Head, It Is Ten Past Three, They Did Try Everything Else First, It Depends Who You Ask, Is That a Thumb, He Has Bought a Boat Now, The Loft Is Behind the Shed** (2026-12-25), six cells:
 
 - **Mind Your Head, It Is Ten Past Three**: Everybody has heard of the small hours. These are them. One o'clock comes up to about here. Three you have to go through sideways. There is a man in his pyjamas on his hands and knees, trying to get out at four, and the clock is all round him and it has got its elbows in.

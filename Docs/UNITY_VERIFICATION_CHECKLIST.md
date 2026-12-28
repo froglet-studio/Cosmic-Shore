@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Was a Fish at the Bottom, It Has Got a Better Shoe On, Budge Up a Bit, They Are Lovely Curtains, He Has Got One Foot in Each, It Is Still on the Other Side (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was a Fish at the Bottom, It Has Got a Better Shoe On, Budge Up a Bit, They Are Lovely Curtains, He Has Got One Foot in Each, It Is Still on the Other Side". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was a Fish at the Bottom**: In at the small fish, and up the middle until it is a whale.
+2. **It Has Got a Better Shoe On**: Over the toes, round the ankle, and down to see the other one.
+3. **Budge Up a Bit**: Under the drop, through the splash, and out over the rings.
+4. **They Are Lovely Curtains**: Round the elephant, past the sofas, and do not say anything.
+5. **He Has Got One Foot in Each**: Along the line with one wing on each side of it.
+6. **It Is Still on the Other Side**: Under all seven, and see if you can bring him his hat.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Mind Your Head, It Is Ten Past Three, They Did Try Everything Else First, It Depends Who You Ask, Is That a Thumb, He Has Bought a Boat Now, The Loft Is Behind the Shed (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Mind Your Head, It Is Ten Past Three, They Did Try Everything Else First, It Depends Who You Ask, Is That a Thumb, He Has Bought a Boat Now, The Loft Is Behind the Shed". Never run in Unity. Toy Box, Cell Selector.
