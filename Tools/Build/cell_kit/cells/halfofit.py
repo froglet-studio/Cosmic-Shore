@@ -134,7 +134,7 @@ SHOTS = {
     "under": eye(-UP * 640 + X * 420 + Z * 120, UP * 700 - X * 300, 108, up=Z),
     "back": eye(-Z * 1080 - UP * 260 + X * 200, UP * 180, 108),
 }
-PARTS = {"nucleus": "Frogking", "membrane": "Cathedralworks", "cytoplasm": ("Plankton", "streams"), "sky": "Didntfeelathing"}
+PARTS = {"nucleus": "Itwentineasilyenough", "membrane": "Cathedralworks", "cytoplasm": ("Plankton", "streams"), "sky": "Didntfeelathing"}
 FLORA = [
     {"species": "WaterHyacinth", "element": "Space", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "Clover", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

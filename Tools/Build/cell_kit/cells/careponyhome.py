@@ -17,7 +17,7 @@ SEED = 2043
 NAME = "She Had One Called Captain"
 DESCRIPTION = "A pony in the day room of a care home, with its chin over the core, and a lady in a chair. It comes on a Thursday. It comes up in the lift. It's got little shoes on, for the carpet. And it goes round, and they say hello, and somebody always wants to know who's going to clear up after it. And there's a lady by the window who doesn't say anything. She hasn't since Christmas. And it's gone over to her and it's put its chin down. And she's put her hand up. And she's said, you want your feet doing. She's said, who's had the reins on this one. She's not stopped since."
 SUBJECT = "A miniature horse therapy pony visiting residents in a care home, lady and pony"
-PARTS = {"nucleus": "Bud", "membrane": "Foam", "cytoplasm": ("Petal", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Holdstillmadam", "membrane": "Shewillneverguess", "cytoplasm": ("Petal", "even"), "sky": "Window"}
 ORIGIN = {
     "maker": "a living pony in little shoes",
     "today": "a lady by the window",

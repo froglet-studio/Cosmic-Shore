@@ -612,6 +612,66 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Mindthestep | a tortoise at his own front door in a dressing gown | tortoises, shells, homes, callers |
 | Leaveitwithme | a rhinoceros holding everybody's hats and coats | rhinos, horns, cloakrooms, evenings out |
 | Itfoldsout | two people on a camel watching the television | camels, humps, sofas, evenings in |
+| Thereisonepieceover | a platypus on the bench, and the two who have the drawing | odd animals, workshops, spare parts, puzzles |
+| Shewonitatthefair | a whale in a goldfish bowl, and the small girl who won it | whales, bowls, tight fits, fairs |
+| Straightdownhesaid | a zebra half way through being painted | stripes, paint, horses, unfinished work |
+| Blessyou | a dragon with a cold, and the knights who are standing well back | dragons, fires, weather, being unwell |
+| Itwassoupwhenhesetoff | a sloth with the soup, and the two who ordered it | slow things, bones, waiting, dinners |
+| Itwentineasilyenough | a snail moving house, and the men with the piano | shells, spirals, houses, heavy lifting |
+| Everythingisfreshtoday | a raccoon in a tall hat, serving from the dustbin | bins, raccoons, suppers, night |
+| Allofyouacross | a crocodile seeing the ducklings over the road | crocodiles, ducks, roads, crossings |
+| Twostepsback | a hippopotamus dancing, and the heron he has dipped | dances, birds, large animals being graceful |
+| Thisisnottheallotment | a mole who has come up on the moon | moons, moles, holes, gardens |
+| Holdstillsir | a knight who has rusted, and the tin opener | armour, metal, rain, being stuck |
+| Shehasawarmheart | a robot on one knee, and the toaster he has asked | machines, robots, kitchens, sweethearts |
+| Youarefeelingsleepy | a hen sending a fox to sleep with a watch on a chain | hens, foxes, clocks, tricks |
+| Andpointthetoe | a bull at the barre, and three mice doing the same | bulls, dances, balance, theatres |
+| Heisgoodatthis | a wolf blowing up the bouncy castle, and the pigs who have booked it | wolves, pigs, wind, castles |
+| Thismaytakesometime | two snails with lances, on their way to one another | shells, spirals, slow things, contests |
+| Itsaiddonotopen | a bear with his head in the jar, and everybody pulling | bears, honey, bees, being stuck |
+| Sixtyfoursixtyfive | a sheep in bed, counting people over a fence | sheep, beds, night, numbers |
+| Saysonesize | a hippopotamus in a hammock, and the two trees | large animals, palms, ropes, summer |
+| Hereisyourtrouble | a crocodile up out of the sink, and the plumber | water, pipes, teeth, surprises |
+| Nobodyaskedforanother | a ram with the bagpipes, and those at the front | sheep, horns, hills, music |
+| Heathasgonein | a tortoise with the chimney going, and his windows in | tortoises, shells, houses, smoke |
+| Onthecountofthree | an elephant on a sledge, with penguins on behind | snow, slopes, speed, elephants |
+| Anddonotbreathein | a porcupine helping the dressmaker, who wants another pin | spines, thorns, needles, cloth |
+| Andhold | an ant with a barbell, and three mice with the marks | ants, weights, carrying, small strong things |
+| Itonlygoesuptohere | a giraffe in a shower that was made for somebody else | rain, soap, long necks, queues |
+| Hislipsmoved | a frog with a ventriloquist on his knee | voices, mouths, frogs, keeping quiet |
+| Threeyearsrunning | a tortoise who has won it again, and the hare, who is third | races, firsts, hares, shells |
+| Hesqueaks | a duck in the bath with a rubber man | ponds, ducks, bubbles, baths |
+| Helikesit | a dog whose turn it is to throw the stick | dogs, sticks, walks, trees |
+| Hesstillinit | a bear who has been found in somebody's bed | bears, beds, honey, sleep |
+| Onehumportwo | a camel laid for tea | deserts, camels, tea, sand |
+| Hecandoverbs | a seal with a professor on his nose | seals, schools, balance, books |
+| Itisdeceptivelyspacious | a hermit crab being shown round a teapot | shells, houses, moving, tight fits |
+| Lefthandsideup | an elephant hanging a picture, and a mouse who says left a bit | walls, pictures, elephants, mice |
+| Dotheycomeinones | a flamingo who only wants the one shoe | legs, feet, long birds, shoes |
+| Halfasizeup | a crocodile trying on shoes, and the girl with the shoe horn | feet, shoes, scales, shops |
+| Splashanddash | a snail in for new tyres, and the mice who do it | snails, wheels, races, hurry |
+| Fourtowatch | a mole up out of the road with a drill, and the four it takes to watch him | moles, digging, roads, holes |
+| Justrestinghiseyes | a bearskin rug who is only lying down, and the tea on top of him | bears, rugs, naps, tea |
+| Bendattheknees | a hippopotamus in a wheelbarrow, and the hen whose turn it is | wheels, gardens, heavy things, hens |
+| Canyouseetheboard | a giraffe in the front row at school | long necks, schools, books, mice |
+| Holditverygently | a crab who has been given a balloon | crabs, balloons, claws, presents |
+| Furtherdown | a plumber who has gone into a pelican, as far as his belt | beaks, pipes, leaks, fish |
+| Hehasalabelon | a crocodile being taken on holiday by the handle | crocodiles, luggage, stations, journeys |
+| Thelightisnotgood | an elephant threading a needle | needles, threads, trunks, patience |
+| Morepretendtea | a gorilla at a dolls' tea party | apes, dolls, cups, being small |
+| Bestofthree | a fox and a hen arm-wrestling over a barrel | foxes, hens, contests, barrels |
+| Comebye | a sheep with a whistle, and three dogs in the pen | sheep, hills, fences, being told |
+| Thatwasout | a giraffe who is the umpire's chair, and two mice at tennis | long necks, nets, games, summer |
+| Paidinfull | a narwhal in accounts, with the paid bills on the spike | horns, paper, ice, offices |
+| Itwillnotpop | a hippopotamus going up on a bubble of gum | bubbles, heavy things, floating, pink things |
+| Alreadyprovided | a walrus who has brought his own chopsticks | tusks, noodles, bowls, dinners out |
+| Stillorsparkling | a camel with a tap in each hump | camels, deserts, water, thirst |
+| Keepquitestill | an elephant painting a mouse as large as life | trunks, paint, portraits, large and small |
+| Ithasbeensometime | a dodo at the lost property, who has come about an umbrella | lost things, birds, counters, long ago |
+| Hedoestricks | a monkey with a barrel organ, and a man on a string | monkeys, music, strings, streets |
+| Justoutforair | a goldfish in a walking suit, out with the cat | fish, bowls, cats, walks |
+| Holdmysandwich | an ant with the bar over his head, and a strong man sitting down | ants, weights, picnics, strength |
+| Holdstillmadam | a hedgehog standing in for the pin cushion | spines, thorns, needles, dressmaking |
 | Itislovelyout | a snowman in a deckchair with a tall drink | snow, ice, beaches, hot days |
 | Heisallours | a very big cuckoo in a small nest, and the two who feed it | nests, reeds, eggs, birds |
 | Whoiswalkingwho | one man being walked by eight dogs | dogs, parks, ropes, anything that pulls |
@@ -632,6 +692,12 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Butterflybush | a bush in flower, and its butterflies | gardens, flowers, moths |
 | Swifts | swifts round a church tower | towers, bells, summer |
 | Hareandtortoise | hares lapping tortoises | hares, anything slow, races |
+
+**Start with `cell_parts.py suggest <key>`** (three seconds, several keys with commas). With more than 1,600 parts nobody remembers
+them all, and a cell dressed from memory ends in the same few: on 2026-12-28, 441 of the 1,497 newest cells wore the plain
+Pinpricks sky, and 212 wore the same core, wall and sky as another. It reads the cell's name and the text at the top of its file,
+lists the cores, walls and skies whose lines share the most telling words, least worn first, and leaves out what the cell's own
+prisms hide. It only matches words, so look at the part before choosing it, and write the file's text about what is really there.
 
 **Where the middle is open, the nucleus is half the cell.** `cell_parts.py covered <key>` prints how much of the nucleus
 the cell's own prisms hide. Under 40% it is seen from everywhere: choose it with care and take a rare one. Over 65% only
@@ -1174,6 +1240,46 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Blowintothisend | a tuba, a mouse, and all that has come out of the other end | still | pipes, bands, wind, noise |
 | Goodevening | a shark who has called about the room, with flowers | still | sharks, teeth, doors, visitors |
 | Itpicksupeverything | a carpet sweeper that has had the cat, the bicycle and an aunt | still | dust, bags, brushes, tidy people |
+| Oneofeach | a polar bear with a cornet, who did not like to choose | still | bears, ice, scoops, seasides |
+| Mindthecandles | a walrus on the chandelier, and the dance underneath | still | tusks, candles, crystals, ballrooms |
+| Therightwayup | a bat with the paper, which he has got the right way up | still | bats, roosts, upside down things, evenings |
+| Isthatyours | a hippopotamus whose bath has come through the ceiling | still | water, bubbles, heavy things, falling |
+| Hehasnotsaid | a heron stood in the hall, and everybody's coats | still | long legs, patience, birds, hats |
+| Thirdonedown | a chest of drawers, with somebody in every one | still | boxes, burrows, holes, hidden things |
+| Topfloorfront | a stag whose antlers have been let as rooms | still | antlers, branches, trees, lodgings |
+| Justthelastbit | a beaver with one bite to go, and those who live upstairs | still | trees, bark, teeth, woods |
+| Couldyouturnitdown | a thermometer, and the penguins who have been up to see about it | still | cold, heat, deserts, ice |
+| Doorstomanual | an albatross who is taking passengers | still | birds, journeys, windows, queues |
+| Shutthedoorplease | a refrigerator with a family of penguins in it | still | ice, eggs, cheese, kitchens |
+| Mindthewetink | a fountain pen, and the blot that is getting up | still | paper, letters, paint, octopuses |
+| Eitherendofit | a cat fishing for a fish who is fishing for a cat | still | boats, lakes, harbours, nets |
+| Isthisoneanybodys | a pig in a cocktail glass, with everything else in it | still | baths, drinks, fruit, bubbles |
+| Lastonehome | a lamp-post, and the moths dancing round it | still | night, lamps, dancing, streets |
+| Onestickplease | a sheep on a stick, being sold as candyfloss | still | clouds, wool, fairs, fluff |
+| Whosearethose | somebody's drawers up the flagpole, and the parade | still | wind, washing, socks, hats |
+| Nobodysawathing | a cat burglar on the drainpipe, and eleven windows | still | cats, windows, walls, towns |
+| Idontknowhowitstaysup | a lady whose hair has bees | still | bees, flowers, coils, haircuts |
+| Nobodysneeze | a bear on one wheel on a wire, and all that is on his head | still | wheels, bridges, webs, balance |
+| Startagainfromthebottom | a giraffe who has done his shirt up one button out | still | long necks, buttons, spots, going out |
+| Ithasalwaysleaned | a leaning tower, and the tortoise it is leaning on | still | towers, ruins, shells, patience |
+| Fromthebottomplease | a tube of toothpaste, and two elephants with a difference of opinion | still | teeth, foam, tubes, marriages |
+| Goeswithanything | a very long dog who has gone round the hat stand | still | dogs, coils, hats, halls |
+| Isitmeantobethiscold | an elephant in the shower, and a mouse at the taps | still | rain, bubbles, waterfalls, elephants |
+| Tryingnotto | a dragon under a pepper mill, trying not to | still | dragons, smoke, volcanoes, spice |
+| Shehasntnoticed | a heron who is being the standard lamp | still | herons, lamps, evenings, knitting |
+| Itlikesthetune | a fireman playing to his hose, and the hose coming up out of its basket | still | snakes, coils, fire, water |
+| Toughone | a soldier with a nut that will not, and the squirrels on the lever | still | nuts, seeds, squirrels, teeth |
+| Missedabit | a whale stood on his tail, having his windows done | still | whales, towers, windows, tides |
+| Bothlacesatonce | a pair of boots, and the mice who are tying them to each other | still | boots, mice, knots, mornings |
+| Onelongone | a dog with one end of the sausages, and the butcher with the other | still | dogs, strings, loops, shops |
+| Pleasedonottouchhim | an electric eel up a pole, and the houses he is lighting | still | eels, sparks, lamps, wires |
+| Onlyasfarasthewall | a hen in a catapult, with her goggles on | still | birds, launches, targets, nerve |
+| Shewillneverguess | a giraffe, wrapped up as a present | still | presents, string, long necks, secrets |
+| Ohhesover | an elephant at the pole vault, on his way over | still | elephants, sport, height, bars |
+| Sheisnotdoingit | a cow sat on the moon with her arms folded, who is not going to jump it | still | moons, cows, nursery rhymes, nights |
+| Donotlookdown | a hippopotamus on the tightrope, and four people with a sheet | still | ropes, circuses, balance, height |
+| Thatisnotthebell | a monkey on a bough, and those who are ringing his tail | still | monkeys, tails, rain, doors |
+| Maybetheshallowend | a penguin on the high board, and the pool frozen over | still | ice, penguins, diving, winter |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |
@@ -1196,16 +1302,21 @@ Bubbles, Rain (a handful of long threads), Jelly (a small jellyfish), Tadpole, R
 Butterfly, Key, Coin, Spoon, Bolt, Boat (a folded paper boat), Diatom, Needles (pine), Krill, Salt (three cubes), Sherd (a piece of a pot), Bone,
 Shaving (a curl of wood), Copepod, Acorn, Sprig (the end of a fern),
 Fly, Eggshell, Tooth, Fishbone, Toadcap, Ladybird, Dragonfly, Trio (a water molecule), Umbrella, Envelope, Balloon, Teacup, Paw (a print), Scallop, Duckling, Gingerbread, Mitten, Brick, Pawn, Cherries, Pip, Amphora, Candle, Seahorse, Sock, Emmet (an ant), Tumbleweed, Pumpkin, Snowman, Moth, Ghost, Bulb (a light bulb), Froglet, Cog, Chilli, Die, Phage, Antibody, Corpuscle (a red blood cell), Skyrocket, Pencil, Mouse, Bat, Peg, Nail, Fishhook, Shoe (a horseshoe), Cork, Arrow, Quill, Popcorn, Clover, Rose, Shuttlecock, Carrot, Lantern, Firefly, Ticket, Icicle, Iceskate, Bauble, Handbell, Welly, Bucket, Anchor, Lilypad, Lifebelt, Bowler, Saturn, Crown, Bugle, Screw, Spanner, Mallet, Match, Ammonite, Trilobite, Barley, Toast, Apple, Banana, Heart, Thunderbolt, Specs, Bottle, Sandglass, Fork, Comet, Book, Suitcase, Locomotive, Crab, Doughnut, Cheese, Icecream, Strawberry, Pinecone, Snail, Spider, Caterpillar, Chair, Scissors, Reel, Sword, Shield, Scroll, Flask, Magnet, Telescope, Nest, Cactus, Ladder, and `Dust` for the shared one.
-Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs), and fifteen that draw one
+Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs), and twenty-seven that draw one
 figure across the whole cell: `rings` (three leaning hoops), `rays` (beams from the core), `braid` (one great plaited ring),
 `whorl` (two arms winding out, like a galaxy's), `disc` (a flat ring with gaps, like a planet's),
 `globes` (eight hollow balls), `funnel` (three ribbons winding up a throat that opens), `pillars` (a wood of columns),
 `knot` (one fat rope tied in a trefoil), `twine` (two ropes winding round each other), `fountain` (six jets rising and falling away),
 `arches` (four bows, like a rainbow's), `hourglass` (two cones of rings meeting at the core), `swell` (sheets rolling like a sea),
-`beads` (ten balls on a string round the core). Those fifteen draw their motes 1.8 times
+`beads` (ten balls on a string round the core), and the twelve whole things of `parts/figures.py`: `stairs` (a post with two flights
+winding up it), `lotus` (three cups of petals), `comets` (six, each going round its own way with a tail), `spikes` (twelve points, a glass
+star), `ladder` (two ropes winding, and the rungs), `ripples` (a pond just disturbed), `bell` (a jellyfish), `shell` (a nautilus), `planet`
+(a ball with a flat ring), `propeller`, `heart` and `crown`. Those twenty-seven draw their motes 1.8 times
 the size (`SnowChanger.shardSize`; at the old size the figure was lost in the game), so give them to open cells: in a cell of
-broad walls the figure is hidden. The count of motes is the same
-in each, and the emptiest place still gets some. The last eleven are written only for the motes some cell strews that way
+broad walls the figure is hidden. From inside a cell the pilot feels a figure more than sees it (twelve flown, 2026-12-28): a bell is a
+dome overhead, ripples are sheets, a crown is a stream. So choose one for where it puts the motes, not for its name; drawn first as
+4,000 dots, a broad sheet or a thick rope still reads and a thin chain or a honeycomb does not. The count of motes is the same
+in each, and the emptiest place still gets some. The last twenty-three are written only for the motes some cell strews that way
 (every mote every way would be a thousand files), so after giving one to a cell run `cell_parts.py write` before `cell.py write`.
 
 **Drawing a new layout.** Append it to `CytoplasmLayout` and to `shards.py` with the same numbers in both. Give it a hard edge
@@ -1213,6 +1324,9 @@ in each, and the emptiest place still gets some. The last eleven are written onl
 cell should be 0.05 or more, or the 48 tries run out and the rest falls as haze. A spider's web and the edges of a cage were
 drawn too thin for that and dropped. Seen in the game: `beads` and `hourglass` read best, `knot`, `twine` and `fountain` read as
 streams with a direction, `arches` and `swell` are the faintest.
+There are only some four thousand motes, so what reads is a few broad sheets or a rope a tenth of the cell thick (2026-12-28): a spring
+of twelve turns, a honeycomb, boxes within boxes and a band with one twist were all drawn and lost. Try a figure as four thousand dots from
+outside and from inside before writing any C#, and compare the two twins on the same twenty thousand places.
 
 **Two motes in one field.** A pair is named as a mote is, `"cytoplasm": ("Orchard", "streams")`. `SnowChanger.companion` is the
 second shard and `companionEvery` says how rare it is; the count, the places and the way they point do not change, and both
@@ -1982,6 +2096,56 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Shehasbeenreadysincesix | a peacock at the glass, and the hen, who has been ready since six | feathers, mirrors, hens, getting dressed |
 | Twittwoisfour | an owl with a blackboard, and three mice getting it all down | owls, mice, schools, numbers |
 | Notontheboilnow | a lobster in charge of the pan, and the cook, up on the table | lobsters, kitchens, claws, steam |
+| Itisagoodslide | a hippopotamus at the top of the slide, and those who were going to be next | playgrounds, slopes, heavy things, high places |
+| Madamorderedthefish | a penguin with a tray, and a seal who has ordered | penguins, seals, fish, dinners out |
+| Justbehindtheears | an elephant with the hose on, and somebody who brought an umbrella | elephants, water, rain, washing |
+| Itranatme | a ghost up on a chair, and the mouse | ghosts, mice, chairs, frights |
+| Andhowdidthatmakeyoufeel | a horse on the couch, and an owl who is writing it down | horses, owls, chairs, talking |
+| Donotlookround | two swans who have only just met, and a man in a boat looking the other way | swans, lakes, boats, sweethearts |
+| Shecomesdowneventually | a cow on the trampoline, and somebody who has come to do the milking | cows, jumping, milk, springs |
+| Andthenthemouse | an enormous turnip, and all of those who are pulling | roots, vegetables, gardens, pulling together |
+| Hehashadthecake | a tiger who came for tea, and the small girl who is pouring | tigers, cakes, tables, guests |
+| Atouchoffthetop | somebody in the chair, and a monkey with the scissors | monkeys, hair, barbers, chairs |
+| Allintogether | two mice with a rope, which is a snake, and a hen who is skipping | snakes, ropes, games, jumping |
+| Hehastakenhisshoesoff | an elephant on tiptoe, and a mouse who is asleep | beds, night, large quiet things, mice |
+| Justacheckup | a vampire at the dentist's | bats, teeth, fangs, chairs |
+| Rightoverleft | two giraffes who have got into a knot, and a sailor who is thinking | long necks, knots, ropes, vines |
+| Howmuchisthebigone | a hedgehog who would like a balloon, and the man who sells them, who has seen him | spines, thorns, balloons, fairs |
+| Ithastolookright | a bull at the ironing, with the cloth for tonight | cattle, cloth, horns, housework |
+| Fillherup | a snail at the pump, filling up | snails, shells, roads, spirals |
+| Nearlygotone | a machine with a claw, and a bear who has nearly got one | claws, bears, prizes, things in boxes |
+| Fortymorepages | somebody reading in the street, by the light of a fish | deep water, lamps, fish, books |
+| Hehasseenyou | a wolf up on a hill, howling at a street lamp, and the moon, which has seen | wolves, dogs, moons, hills |
+| Lastcollection | a crocodile who is standing in for the letterbox, and somebody with a letter | crocodiles, letters, teeth, parcels |
+| Itsaideverytenminutes | a whale at the bus stop, and an old lady who was there before him | whales, waiting, queues, being late |
+| Itisnotaboutsize | a tug of war between an elephant and a mouse, and the mouse has got it | elephants, mice, ropes, being small |
+| Itwilltakethetuba | a crocodile who is being the bridge, and the band going over | bridges, music, drums, dances |
+| Seehowyoulikeit | a butterfly with a net, and a man with nowhere to go | butterflies, moths, flowers, being caught |
+| Allinone | penguins stood up like skittles, and an armadillo who is on his way | balls, games, rolling, knocking things down |
+| Hecameoverfaint | a hippopotamus who came over faint, and the two mice with the stretcher | bones, beds, being unwell, being carried |
+| Hassomebodyseenit | an elephant who has sat down on it, and somebody who is asking if anyone has seen his hat | elephants, hats, things lost, questions |
+| Ifyouwouldntmind | a gorilla who is holding the wool, and a grandmother who is getting through it | wool, threads, apes, knitting |
+| Weleftonmonday | somebody taking a snail out for a walk, and not being hurried | snails, dogs, slow things, gardens |
+| Heonlynodded | a giraffe at the auction, who only nodded, and the vase he has bought | long necks, vases, towns, mistakes |
+| Thepoolisclosed | a hippopotamus on the diving board, and those who are getting out | water, pools, large things, jumping |
+| Therearepeoplewaiting | a rhinoceros outside a very small hut, and somebody in no hurry | horns, huts, waiting, moons |
+| Hewasupitatthetime | a snake who has swallowed a ladder, and the man who was up it | snakes, ladders, orchards, swallowing |
+| Fiveontheway | a hen on a motorcycle, and the eggs in the sidecar | eggs, wheels, roads, nests |
+| Theysaiditwasfair | the sack race, and the kangaroo, who was told that it would be fair | jumping, races, sacks, sports |
+| Itcountsasone | a duck in the egg and spoon race, and the egg, which has hatched | eggs, ducks, races, hatching |
+| Mindthepaintwork | a duck who has taken the liner in tow | ducks, ships, harbours, seas |
+| Justthechimneyplease | an elephant on the end of a crane, for knocking down one small house | cranes, ruins, elephants, building |
+| Maybejustholdhands | a hedgehog and a cactus on a bench, who would like to sit closer | spines, thorns, deserts, evenings |
+| Itistheonlysize | an elephant on a very small bicycle, and the mouse it belongs to | wheels, elephants, roads, borrowing |
+| Playsomethingsoft | a mouse at the piano, which is a crocodile | teeth, music, crocodiles, nerve |
+| Campsitewithaview | a camel with a tent pitched between her humps | deserts, tents, humps, journeys |
+| Afteryouandyou | an octopus on point duty, and a car each way | many arms, roads, crossings, rules |
+| Theyhadbeenasleep | two bats on the washing line, among the socks | bats, hanging things, washing, wind |
+| Notthesofathistime | a lion and his scratching post | lions, claws, manes, evenings in |
+| Andpullandpull | a bear rowing, and the salmon who is telling him when | rivers, boats, bears, fish |
+| Thatisthelastplate | a seal bringing in the washing up, all of it at once | plates, balance, seals, kitchens |
+| Itusedtobequiet | a frog on a lily leaf, with a motor on it | ponds, lilies, frogs, hurry |
+| Itisraininghere | a whale under an umbrella, who is making all of the rain | rain, whales, umbrellas, seas |
 | Blackboard | sums and drawings in chalk | puzzles, physics, chance |
 | Blueprint | a drawing office's sheet | inventions, bridges, machines, anything about to be built |
 | Circuitboard | tracks, pads and chips | computers, tape, telephones, rules that run by themselves |
@@ -2017,7 +2181,7 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A long chain of `else if` in a shader breaks without a word.** Each one is an `if` inside an `else`. With 86 outlines in one chain every sky from the
   78th on came out blank and washed over in the game, though it compiled and the offline pictures were right. The outlines now stand sixteen to a function
   (`standPart0` on); when the last is full, start another, 2026-12-27.
-- **A row along the horizon names the country.** Three hundred and fourteen outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
+- **A row along the horizon names the country.** Three hundred and sixty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
   a far one. An outline is read at once, from any distance, through prisms and a line wall, and says where the cell is without taking room from it. The best
   value of anything in the sky so far. To draw another, add its shape to the last `standPart` as distances to a few lines and ovals: ten lines, no new number,
   2026-12-27. Things a pilot could hold (a teapot, a chessman, a candle) read as well as trees do, and make the pilot small. Write a comparison and never `step()`:
@@ -2085,6 +2249,8 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
   beanstalk, the whole depth of the sea, a gorilla on a tower. It stands still and has one subject, so give it to a cell with open sky (`covered` under 60%).
 - **The tall pictures told soonest hold one big thing** a person can name, floor to roof (a kraken, an owl, a hand), with small people doing something to it. A busy
   scene with no big shape turns to texture. Between 60% and 78% `covered` it shows in part; over 78% it is lost. Never put a line wall in front of a line sky.
+  The same goes for a drawn horizon behind a tall drawn wall: both want the middle of the view, and the eye gets neither. Two cells flown both ways were each
+  better with a quiet sky behind the wall (2026-12-28). Keep the drawn horizon for a cell whose wall is open work (a net, ribs, rings).
 - **Look at a new part in the cells that hide it least**, in two of them. Cells chosen by story alone hid about a dozen walls of one set (2026-12-27).
 - **A thing cut open is the best tall picture**: flats with the front off, a mountain cut in half, a clock tower with one wall gone. Every room or shelf
   is a small scene, so the wall goes on giving from near as well as far. Leave the middle of a net or a web open for whoever lives there, and leave out
@@ -2139,6 +2305,9 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 - **Put one thing in the middle and send its company round it.** Bees and a hive, swifts and a church tower, vultures and a cactus: `parts/processions.py`, `parts/roundabouts.py`, `parts/callers.py`, `parts/fairground.py`, `parts/pastimes.py` and `parts/visitors.py`
   draws one figure, and `troop` stands a row of them on a circle, facing the way they go, tipped and banked, as one moving part. Two or three rows at
   different speeds and leans fill the ball; a single flat row leaves it a disc. 2026-12-27.
+- **Keep the head in the clear.** A rhinoceros was a barrel on legs until the people at its nose were moved to its tail: the head and the one thing that names the animal (a horn, a trunk, a neck) need
+  empty air round them from every side. Draw a new nucleus from three angles, a third of a turn apart, before it goes in, and move whoever stands before the head. One long straight thing pointing up reads as a cannon: open
+  the jaws, bend the neck, let the legs hang. 2026-12-28.
 - **Look at the whole set side by side now and then.** All 158 nuclei on four sheets took a minute, and four of the early ones (Masks, Moon, Clutch, Coral) stood out as
   tangles of lines. Drawn again as solid things (`parts/redrawn.py`), they changed 170 cells without touching one of them. 2026-12-27.
 - **Never leave a default on.** 237 landscapes came in with Peel at the middle and one of a few walls and skies, and 87 of those cells wore the same three

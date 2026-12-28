@@ -17,7 +17,7 @@ SEED = 1564
 NAME = "Somebody Is Lying on My Foot"
 DESCRIPTION = "There's a hole on a hill in Chile, and there's eight of them in it. They sing to each other, they've got fifteen different things to say, and it's mostly, is that you. And at night they get in and they lie down, and then somebody comes in late and lies on top of that. So the one underneath gets up and gets on top. It goes round. It's very warm in the middle and there's a draught on the outside, and by the morning everybody's had a go at both. Three of them have had babies, and they've put them all in together, and they feed whatever's nearest. Don't pull them by the tail, it comes off, it's got a little brush on the end and you'd be left holding it. Somebody's awake. It's got somebody's elbow in its ear. It's going to wait and see if it moves. It hasn't. It's saying, is that you."
 SUBJECT = "degus huddling asleep in a burrow, Octodon degus, communal nursing, Chile"
-PARTS = {"nucleus": "Phonebox", "membrane": "Bakehouse", "cytoplasm": ("Hibernation", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Phonebox", "membrane": "Nobodysneeze", "cytoplasm": ("Hibernation", "even"), "sky": "Hecameoverfaint"}
 ORIGIN = {
     "maker": "living degus, and one hole",
     "today": "somebody who came in late",

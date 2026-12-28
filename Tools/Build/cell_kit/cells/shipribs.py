@@ -783,7 +783,7 @@ SHOTS = {
     "crane": look(-F * 60 + UP * 660 - S * 420, S * 420 - F * 330 + UP * 760, 108, UP),
     "bilge": look(-F * 520 - UP * 520 - S * 200, F * 330 - UP * 700 + S * 160, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Woodgrain", "cytoplasm": ("Workbench", "clumps"), "sky": "Horizon"}
+PARTS = {"nucleus": "Peel", "membrane": "Woodgrain", "cytoplasm": ("Workbench", "clumps"), "sky": "Andpullandpull"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

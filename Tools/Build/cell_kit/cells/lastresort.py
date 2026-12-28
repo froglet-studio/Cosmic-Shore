@@ -769,7 +769,7 @@ SHOTS = {
     "hotel": look(F * 250 + UP * 770 + S * 170, -F * 330 + UP * 650 - S * 20, 92, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Geese", "cytoplasm": ("Seafront", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Geese", "cytoplasm": ("Seafront", "layers"), "sky": "Theysaiditwasfair"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

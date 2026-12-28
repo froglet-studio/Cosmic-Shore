@@ -17,7 +17,7 @@ SEED = 2093
 NAME = "It Has Lost the Top Octave but the Rest Is Hazelnuts"
 DESCRIPTION = "A squirrel sat in a grand piano that's full of nuts, and the core's the big one. The piano's in the church hall, and it's not been opened since Harvest Festival. And Mrs Tate's sat down to give them the note, and she's gone plonk. It wasn't a note. It was more like a drawer. So she's tried the next one, and that's plonk. And they've put the lid up. And there's four hundredweight of hazelnuts in there, and there's a squirrel sat on top of them with one in its hands. And it's looked at the choir. And there's a gap, at the back, by the pedals. And she's said right, well. We'll do it without."
 SUBJECT = "A red squirrel sitting in a grand piano that it has filled with hazelnuts"
-PARTS = {"nucleus": "SeedHead", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Ithasbeensometime", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Leadlight"}
 ORIGIN = {
     "maker": "a living red squirrel with a good winter planned",
     "today": "Mrs Tate, and four hundredweight of hazelnuts",

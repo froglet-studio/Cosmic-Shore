@@ -234,7 +234,7 @@ SHOTS = {
     "monkey": eye([500, -100, -1850], [180, -430, -760], 40),
     "street": eye([-1350, 250, -1350], [-300, -400, -200], 54),
 }
-PARTS = {"nucleus": "Gears", "membrane": "Festmasks", "cytoplasm": ("Note", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Gears", "membrane": "Festmasks", "cytoplasm": ("Note", "streams"), "sky": "Fromtheroof"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

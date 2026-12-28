@@ -562,7 +562,7 @@ SHOTS = {
     "dog": look(F * 860 + UP * 560 + S * 560, F * 330 + UP * 450 + S * 130, 88, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Drizzle", "cytoplasm": ("Puddle", "streams"), "sky": "Gauze"}
+PARTS = {"nucleus": "Peel", "membrane": "Goeswithanything", "cytoplasm": ("Puddle", "streams"), "sky": "Gauze"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

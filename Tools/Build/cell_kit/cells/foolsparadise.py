@@ -772,7 +772,7 @@ SHOTS = {
     "railway": look(-F * 420 + UP * 880 + S * 520, F * 60 + UP * 620, 96, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Orbits", "cytoplasm": ("Dig", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Peel", "membrane": "Onlyasfarasthewall", "cytoplasm": ("Dig", "even"), "sky": "Window"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

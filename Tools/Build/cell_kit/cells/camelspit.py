@@ -17,7 +17,7 @@ SEED = 2035
 NAME = "He Had Said Go On, Do Something"
 DESCRIPTION = "A camel that's just spat at a man with a camera, and the core's the spit. He'd said, go on, do something. It was only stood there. He'd done it from the front and he'd done it with his wife in it. And he said, it's not doing anything. And there was a boy with it who said, sir. And he said, no, go on, make it do a face. And the boy's said, sir, he is doing the face. And it's gone very quiet, and its cheeks have gone out. It's the best photograph he's ever took. You can't see a thing on it."
 SUBJECT = "A camel spitting at a tourist with a camera by the pyramids."
-PARTS = {"nucleus": "Splash", "membrane": "Cilia", "cytoplasm": ("Drop", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Stillorsparkling", "membrane": "Cilia", "cytoplasm": ("Drop", "even"), "sky": "Campsitewithaview"}
 ORIGIN = {
     "maker": "a living camel who was asked",
     "today": "a man on his holidays with a camera",

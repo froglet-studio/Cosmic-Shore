@@ -245,7 +245,7 @@ SHOTS = {
     "needle": eye([1500, -100, -1000], [500, -120, 0], 48),
     "window": eye([-150, -380, -1650], [-60, -680, -560], 46),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Planets", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Planets", "cytoplasm": ("Star", "even"), "sky": "Bothways"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

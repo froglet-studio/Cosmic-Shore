@@ -17,7 +17,7 @@ SEED = 2077
 NAME = "It Was Only Going to Be in the House for One Night"
 DESCRIPTION = "A lamb in somebody's jumper, stood in front of the stove, and the core's the fire. They'd found it behind the wall. It wasn't moving. They put it in the bottom oven with the door open, that's what you do. And he's cut the sleeves off his good jumper. It was only going to be for the one night. And it's had a bottle, it's had another bottle, and it's stood up. And it's been round the kitchen. It goes tick tick tick on the lino. It's met the dog. And that was March. It's four stone now, and it knows how the fridge works. And it's still got the jumper on, and nobody'll say anything."
 SUBJECT = "An orphan pet lamb in a knitted jumper by a kitchen stove."
-PARTS = {"nucleus": "Splash", "membrane": "Foam", "cytoplasm": ("Ash", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Splash", "membrane": "Sheisnotdoingit", "cytoplasm": ("Ash", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living lamb who's much better now",
     "today": "a jumper with the sleeves cut off, and a dog",

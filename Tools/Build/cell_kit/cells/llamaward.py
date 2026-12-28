@@ -17,7 +17,7 @@ SEED = 1646
 NAME = "He Does Tuesdays and Thursdays"
 DESCRIPTION = "There's an old gentleman in the end bed, he hasn't said anything since August. They've tried the choir. And the lift opens and there's a llama. He's got a bandana on, he's got a badge with his photo. He comes down the ward and he's got soft feet, he doesn't slip, he says hello to everybody on the left and then he says hello to everybody on the right. The sister says, visiting's at two. She says it to the llama. And he gets to the end bed and he stops, and he puts his neck out, right over, over all the tubes, he doesn't touch one of them. And he breathes on him. That's how they say hello. It's grass, mostly. And the old gentleman's looking at him. They've both got the same sort of a face. And it goes on for a bit. And he says, are you the new doctor. He says it quite loud. He's had a farm, it turned out, he'd had sheep. He talked till supper. The llama went to sleep standing up."
 SUBJECT = "A living therapy llama visiting a patient in a hospital ward."
-PARTS = {"nucleus": "Fourposter", "membrane": "Underthebed", "cytoplasm": ("Highpasture", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Onehumportwo", "membrane": "Underthebed", "cytoplasm": ("Highpasture", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living llama, and visiting time",
     "today": "an old gentleman in the end bed",

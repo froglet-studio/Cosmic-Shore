@@ -17,7 +17,7 @@ SEED = 2069
 NAME = "She Would Not Look at Any of the Others"
 DESCRIPTION = "A crane and a man dancing, one each side of the core. She was brought up by hand. She never cared for cranes. They'd put a very nice one in with her and she'd walked off. And there weren't fifty of them left in the world. So he's gone and lived in a shed. He's walked with her, and he's dug worms with her, and he's got up at five, and he's danced. You bow. And you jump, and you put your arms out, and you throw a bit of grass up. And he's fifty and he's got a bad knee. And she's gone up on her toes. And there was an egg. There was one egg, and it was all right."
 SUBJECT = "George Archibald dancing with Tex, a hand-reared whooping crane imprinted on humans, to bring her to lay an egg."
-PARTS = {"nucleus": "Swings", "membrane": "Fronds", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Hedoestricks", "membrane": "Fronds", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living crane who has made up her mind",
     "today": "a man with a bad knee",

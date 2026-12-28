@@ -246,7 +246,7 @@ SHOTS = {
     "buckle": eye([-900, -300, -1200], [-380, -330, -250], 44),
     "egg": eye([-250, -350, -1700], [-120, -640, -600], 44),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Signals", "cytoplasm": ("Grain", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Druse", "membrane": "Signals", "cytoplasm": ("Grain", "streams"), "sky": "Maybejustholdhands"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

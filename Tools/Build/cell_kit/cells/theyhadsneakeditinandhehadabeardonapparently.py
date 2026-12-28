@@ -242,7 +242,7 @@ SHOTS = {
     "men": eye([-100, -200, -1850], [0, -340, -640], 48),
     "sleigh": eye([450, 1000, -1650], [120, 820, -230], 56),
 }
-PARTS = {"nucleus": "Bells", "membrane": "Planets", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Bells", "membrane": "Planets", "cytoplasm": ("Star", "even"), "sky": "Joeys"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

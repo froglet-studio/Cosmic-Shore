@@ -237,7 +237,7 @@ SHOTS = {
     "horse": eye([350, -250, -1950], [-20, -560, -620], 42),
     "soldiers": eye([1050, 250, -1500], [150, -560, -100], 56),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Signals", "cytoplasm": ("Drop", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Fourtowatch", "membrane": "Isitmeantobethiscold", "cytoplasm": ("Drop", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

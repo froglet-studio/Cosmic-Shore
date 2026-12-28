@@ -17,7 +17,7 @@ SEED = 2096
 NAME = "He Has Asked It Nicely and He Has Asked It With an Oar"
 DESCRIPTION = "Looking straight down on a rowing boat with a grey seal asleep in it, all the way round, and the core's where he sits. He's only been up for his flask. And it's got in. It's a twelve foot boat, and it's an eight foot seal, and it's gone round it like the crust round a pie. It's got its flippers on its chest. It's snoring. It smells like the back of a shop. He's asked it nicely and he's asked it with an oar. And it opened one eye, and it moved up, it did move up. It moved up about an inch. And the tide's going. So he's sat down on the jetty with his feet over, and he's given it a sandwich."
 SUBJECT = "A grey seal asleep in a fisherman's rowing boat, seen from above"
-PARTS = {"nucleus": "Meander", "membrane": "Foam", "cytoplasm": ("Ring", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Meander", "membrane": "Foam", "cytoplasm": ("Ring", "even"), "sky": "Andpullandpull"}
 ORIGIN = {
     "maker": "a living grey seal who got there first",
     "today": "a man with a flask, on the end of a jetty",

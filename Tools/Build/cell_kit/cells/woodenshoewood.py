@@ -286,7 +286,7 @@ SHOTS = {
     "above": {"pos": P(200, 880, 600).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(480, -420, 900).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Stitches", "cytoplasm": ("Shaving", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Halfasizeup", "membrane": "Bothlacesatonce", "cytoplasm": ("Shaving", "even"), "sky": "Pencil"}
 FLORA = [
     {"species": "Iris", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.45},
     {"species": "Reed", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.45},

@@ -778,7 +778,7 @@ SHOTS = {
     "pillar": look(UP * 590 + S * 60 + F * 60, UP * 960 + S * 420 + F * 330, 110, F),
     "aisle": look(S * 520 + UP * 330 - F * 420, S * 640 + UP * 420 + F * 460, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Drizzle", "cytoplasm": ("Puddle", "layers"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Peel", "membrane": "Drizzle", "cytoplasm": ("Puddle", "layers"), "sky": "Itisraininghere"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

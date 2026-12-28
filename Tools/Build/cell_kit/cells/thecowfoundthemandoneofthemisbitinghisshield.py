@@ -239,7 +239,7 @@ SHOTS = {
     "cow": eye([-900, -200, -1700], [-470, -500, -440], 48),
     "men": eye([800, 100, -1700], [300, -580, -500], 52),
 }
-PARTS = {"nucleus": "Dice", "membrane": "Compasses", "cytoplasm": ("Grain", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Dice", "membrane": "Compasses", "cytoplasm": ("Grain", "streams"), "sky": "Campsitewithaview"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

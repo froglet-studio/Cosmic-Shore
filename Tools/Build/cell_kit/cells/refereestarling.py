@@ -17,7 +17,7 @@ SEED = 2076
 NAME = "That Is the Third Time and Nobody Has Touched Him"
 DESCRIPTION = "A starling sat on the crossbar, and the core's the ball. It can do a car alarm. It can do next door's phone and a man called Keith coughing. And it's been here every Sunday since August, and it's learned the other one. And it's nil nil, and he's clean through, there's only the goalie. And it's gone peep. And everybody's stopped. And the goalie's sat down. And the referee's looking at his whistle, it's in his pocket. He's said I didn't, and they've said you did. And they've started up, and it's gone peep. And there's a big man lying on the floor holding his knee. He heard it, and he thought he'd better."
 SUBJECT = "A common starling mimicking a referee's whistle and stopping a football match."
-PARTS = {"nucleus": "Kusudama", "membrane": "Geese", "cytoplasm": ("Barb", "even"), "sky": "Tulips"}
+PARTS = {"nucleus": "Comebye", "membrane": "Geese", "cytoplasm": ("Barb", "even"), "sky": "Tulips"}
 ORIGIN = {
     "maker": "a living starling with a good ear",
     "today": "twenty-two men, all stood still",

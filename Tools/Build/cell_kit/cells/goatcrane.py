@@ -17,7 +17,7 @@ SEED = 1939
 NAME = "It Has Done the Stairs and It Wanted the Next Bit"
 DESCRIPTION = "There's a building site and there's a crane, and it's a hundred and ninety foot. And they've come back from their dinner and the driver's looked up. And he's said, what's that. And it's a goat. It's stood right out on the end of the arm. It's done the stairs. It's done the ladder, and there's no stairs after that, there's just a bit about as wide as your foot. And it likes that. And there's something on the hook, and it was going to go on the roof, and it's not going anywhere now. So they've sent for a man. And he's got to the top and he's held on to everything. And he's held a biscuit out. And it's come along the arm, trip trap, and it's had the biscuit. And it's gone back down past him."
 SUBJECT = "goat standing on the jib of a tower crane at a building site"
-PARTS = {"nucleus": "Inthirtyminutes", "membrane": "Shewentupherself", "cytoplasm": ("Samara", "even"), "sky": "Betteruphere"}
+PARTS = {"nucleus": "Inthirtyminutes", "membrane": "Shewentupherself", "cytoplasm": ("Samara", "stairs"), "sky": "Betteruphere"}
 ORIGIN = {
     "maker": "a living goat who likes a narrow bit",
     "today": "a man holding on to everything",

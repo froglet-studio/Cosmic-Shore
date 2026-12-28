@@ -219,7 +219,7 @@ SHOTS = {
     "casey": eye([-1060, -80, -1060], [-460, -360, 0], 76),
     "crowd": eye([420, 460, -1240], [0, -40, 200], 88),
 }
-PARTS = {"nucleus": "Satellites", "membrane": "Bunting", "cytoplasm": ("Popcorn", "even"), "sky": "Theyallwenthome"}
+PARTS = {"nucleus": "Itsaiddonotopen", "membrane": "Bunting", "cytoplasm": ("Popcorn", "even"), "sky": "Theyallwenthome"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

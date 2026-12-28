@@ -236,7 +236,7 @@ SHOTS = {
     "gardener": eye([-250, -300, -1950], [-40, -480, -740], 44),
     "umbrella": eye([-1550, -100, -750], [-700, -450, 150], 46),
 }
-PARTS = {"nucleus": "Fruitbowl", "membrane": "Kites", "cytoplasm": ("Leaf", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Ithasbeensometime", "membrane": "Isitmeantobethiscold", "cytoplasm": ("Leaf", "even"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

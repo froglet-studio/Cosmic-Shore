@@ -9,7 +9,7 @@ import math
 
 import numpy as np
 
-from . import mesh as M
+from . import figures, mesh as M
 from . import curios as CU
 from . import flotsam as FL
 from . import latecomers as LC
@@ -848,8 +848,8 @@ PAIRS = {"Orchard": ("Petal", "Bee", 6), "Oakfall": ("Leaf", "Acorn", 5), "Pinew
 
 LAYOUTS = {"even": 0, "streams": 1, "layers": 2, "clumps": 3, "rings": 4, "rays": 5, "braid": 6, "whorl": 7,
            "disc": 8, "globes": 9, "funnel": 10, "pillars": 11, "knot": 12, "twine": 13, "fountain": 14, "arches": 15,
-           "hourglass": 16, "swell": 17, "beads": 18}
-WORN_ONLY = ("disc", "globes", "funnel", "pillars", "knot", "twine", "fountain", "arches", "hourglass", "swell", "beads")   # a prefab is written only for the motes some cell strews so: every mote every way is a thousand files
+           "hourglass": 16, "swell": 17, "beads": 18, **{name: 19 + i for i, name in enumerate(figures.FIGURES)}}
+WORN_ONLY = ("disc", "globes", "funnel", "pillars", "knot", "twine", "fountain", "arches", "hourglass", "swell", "beads", *figures.FIGURES)   # a prefab is written only for the motes some cell strews so: every mote every way is a thousand files
 FIGURES = ("rings", "rays", "braid", "whorl", *WORN_ONLY)         # these draw one figure, which a haze between would hide
 KEEP = 0.04                                          # the share of the empty places that still gets motes
 KEEP_FIGURE = 0.025
@@ -947,6 +947,8 @@ def density(layout, p):
             off = turn - n * (math.pi / 5)
             q = np.sqrt((r * np.cos(off) - 0.66) ** 2 + (r * np.sin(off)) ** 2 + h * h)
             d = np.clip((0.10 + 0.07 * (np.abs(n) % 2) - q) / 0.02, 0, 1)
+    elif layout in figures.FIGURES:
+        d = figures.inside(layout, p, AXIS, ACROSS_A, ACROSS_B).astype(float)
     else:
         return np.ones(len(p))
     keep = KEEP_FIGURE if layout in FIGURES else KEEP

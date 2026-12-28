@@ -229,7 +229,7 @@ SHOTS = {
     "bench": eye([-60, -320, -1700], [-60, -560, -300], 58),
     "king": eye([700, 900, -1250], [0, 160, 0], 74),
 }
-PARTS = {"nucleus": "Heartbeat", "membrane": "Knotwork", "cytoplasm": ("Pip", "even"), "sky": "Attic"}
+PARTS = {"nucleus": "Fourtowatch", "membrane": "Knotwork", "cytoplasm": ("Pip", "even"), "sky": "Attic"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

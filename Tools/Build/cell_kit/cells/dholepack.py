@@ -17,7 +17,7 @@ SEED = 1436
 NAME = "Nobody Is in Charge of This"
 DESCRIPTION = "They're red dogs and they don't bark. They whistle. You're in a wood in the rain and you can hear somebody whistling for a dog, and it's the dog. There are five of them and nobody's the boss. If one wants to go this way it goes this way, and they see how many come. The puppies eat first and everybody else stands round and lets them, and there's always one who stays home to mind them and it takes turns. It's all very well run. They've chased a tiger up a tree. The tiger didn't tell anybody. They're only playing now, they've been going round for an hour, and it's got to the point where the one in front is the one who's last."
 SUBJECT = "A pack of dholes (Asian wild dogs) running and playing."
-PARTS = {"nucleus": "Goodboys", "membrane": "Colosseum", "cytoplasm": ("Tracks", "even"), "sky": "Saplings"}
+PARTS = {"nucleus": "Thisisnottheallotment", "membrane": "Colosseum", "cytoplasm": ("Tracks", "even"), "sky": "Saplings"}
 ORIGIN = {
     "maker": "living dholes in a pack that nobody leads",
     "today": "five animals who all think that they're following",

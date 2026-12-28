@@ -237,7 +237,7 @@ SHOTS = {
     "generals": eye([0, -300, -1750], [0, -540, -660], 50),
     "dog": eye([-500, -350, -1500], [-600, -540, -320], 46),
 }
-PARTS = {"nucleus": "Paddlesteamer", "membrane": "Kites", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Paddlesteamer", "membrane": "Kites", "cytoplasm": ("Star", "even"), "sky": "Theyhadbeenasleep"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

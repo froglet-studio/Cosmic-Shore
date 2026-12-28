@@ -225,7 +225,7 @@ SHOTS = {
     "hat": eye([460, 460, -1550], [0, 160, 0], 66),
     "king": eye([-900, -160, -1500], [-240, -340, -160], 68),
 }
-PARTS = {"nucleus": "Masks", "membrane": "Tracery", "cytoplasm": ("Petal", "even"), "sky": "Chapel"}
+PARTS = {"nucleus": "Stillorsparkling", "membrane": "Tracery", "cytoplasm": ("Petal", "even"), "sky": "Chapel"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

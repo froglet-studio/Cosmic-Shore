@@ -17,7 +17,7 @@ SEED = 1446
 NAME = "It Has Put the Bed in Its Tail"
 DESCRIPTION = "It's making the bed. It found some good straw, and it scratched it up into a heap with its back feet, and kicked it on to its tail, and rolled the tail up round it, and now it's hopping home with a bale of hay behind it like somebody who's caught their coat on a hedge. It's about as big as a rabbit and it's a kangaroo. It eats truffles. It's very good at truffles. It eats two hundred sorts, and it leaves the seeds of them all over the wood, and the trees can't manage without, they've never said so. For ninety years everybody thought that there weren't any left. Then two students who were after something else had one turn up in the trap, on the first of December, in the rain."
 SUBJECT = "A potoroo (bettong, rat-kangaroo) carrying nest straw in its tail."
-PARTS = {"nucleus": "Allthewayround", "membrane": "Toadstools", "cytoplasm": ("Toadwood", "even"), "sky": "Fairyring"}
+PARTS = {"nucleus": "Hesstillinit", "membrane": "Toadstools", "cytoplasm": ("Toadwood", "even"), "sky": "Fairyring"}
 ORIGIN = {
     "maker": "living potoroos, and truffles for them to find",
     "today": "a tail that carries the shopping",
