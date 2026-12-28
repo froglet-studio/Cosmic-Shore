@@ -1236,6 +1236,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Nobodysawathing | a cat burglar on the drainpipe, and eleven windows | still | cats, windows, walls, towns |
 | Idontknowhowitstaysup | a lady whose hair has bees | still | bees, flowers, coils, haircuts |
 | Nobodysneeze | a bear on one wheel on a wire, and all that is on his head | still | wheels, bridges, webs, balance |
+| Startagainfromthebottom | a giraffe who has done his shirt up one button out | still | long necks, buttons, spots, going out |
+| Ithasalwaysleaned | a leaning tower, and the tortoise it is leaning on | still | towers, ruins, shells, patience |
+| Fromthebottomplease | a tube of toothpaste, and two elephants with a difference of opinion | still | teeth, foam, tubes, marriages |
+| Goeswithanything | a very long dog who has gone round the hat stand | still | dogs, coils, hats, halls |
+| Isitmeantobethiscold | an elephant in the shower, and a mouse at the taps | still | rain, bubbles, waterfalls, elephants |
+| Tryingnotto | a dragon under a pepper mill, trying not to | still | dragons, smoke, volcanoes, spice |
+| Shehasntnoticed | a heron who is being the standard lamp | still | herons, lamps, evenings, knitting |
+| Itlikesthetune | a fireman playing to his hose, and the hose coming up out of its basket | still | snakes, coils, fire, water |
+| Toughone | a soldier with a nut that will not, and the squirrels on the lever | still | nuts, seeds, squirrels, teeth |
+| Missedabit | a whale stood on his tail, having his windows done | still | whales, towers, windows, tides |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

@@ -240,7 +240,7 @@ SHOTS = {
     "weasel": eye([550, -500, -1650], [420, -650, -450], 42),
     "horns": eye([600, 500, -1500], [0, -60, 0], 66),
 }
-PARTS = {"nucleus": "Fruitbowl", "membrane": "Chandeliers", "cytoplasm": ("Feather", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Fruitbowl", "membrane": "Missedabit", "cytoplasm": ("Feather", "even"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

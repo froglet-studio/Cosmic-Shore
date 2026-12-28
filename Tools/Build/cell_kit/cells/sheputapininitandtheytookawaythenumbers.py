@@ -240,7 +240,7 @@ SHOTS = {
     "bellows": eye([-700, 0, -1750], [-740, -200, -330], 44),
     "ship": eye([-200, 1000, -1650], [0, 780, 0], 50),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Festmasks", "cytoplasm": ("Spore", "even"), "sky": "Moai"}
+PARTS = {"nucleus": "Meander", "membrane": "Shehasntnoticed", "cytoplasm": ("Spore", "even"), "sky": "Moai"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

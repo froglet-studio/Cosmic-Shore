@@ -242,7 +242,7 @@ SHOTS = {
     "band": eye([350, 250, -1750], [0, -450, -480], 50),
     "promise": eye([-300, -350, -1950], [-100, -580, -740], 48),
 }
-PARTS = {"nucleus": "MusicBox", "membrane": "Chandeliers", "cytoplasm": ("Note", "even"), "sky": "Geysers"}
+PARTS = {"nucleus": "MusicBox", "membrane": "Tryingnotto", "cytoplasm": ("Note", "even"), "sky": "Geysers"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

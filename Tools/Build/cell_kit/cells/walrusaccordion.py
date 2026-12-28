@@ -17,7 +17,7 @@ SEED = 2101
 NAME = "It Only Knows the Slow One but It Knows All of It"
 DESCRIPTION = "A walrus with an accordion, pulled right out, going all the way round underneath the core. It's the harbour. It's a Sunday. There's a man who sits on the steps and plays, he's got a tin. And he's gone for a pie. And he's come back and it's got it on. It's got the straps on and everything. It's got its eyes shut. And it's pulled it out as far as it goes, and it's a very long way, it's got long arms for it, and it's pushed it in. And it was a tune. It was the slow one, it was the one his dad did. And there's people stopped. And he's not eaten his pie. And there's eleven pounds in the tin, and a fish."
 SUBJECT = "A walrus playing an accordion"
-PARTS = {"nucleus": "MusicBox", "membrane": "Foam", "cytoplasm": ("Ring", "even"), "sky": "Harbour"}
+PARTS = {"nucleus": "MusicBox", "membrane": "Ithasalwaysleaned", "cytoplasm": ("Ring", "even"), "sky": "Harbour"}
 ORIGIN = {
     "maker": "a living walrus with its eyes shut",
     "today": "a man who'd only gone for a pie",
