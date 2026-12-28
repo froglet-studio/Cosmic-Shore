@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Got Out So Many Times They Gave Him the Job Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Got Out So Many Times They Gave Him the Job
+  Description: It is a big coat and there are lots of people in it, and they are all him. Vidocq, in Paris. It was in 1811. He was a baker's boy, and he had pinched the till. And then he was in the army, and then he was not, and then he was in prison, and he got out. He got out dressed as a nun. He got out dressed as a policeman, and he held the door for the other ones. And they caught him and he got out, and they caught him and he got out, and he was so tired. And he went to the police, and he said look, I know all of them. I know where they live, and I know what they had for dinner. And they thought about it. And they gave him an office with four people in it, and they had all been in prison as well. And nobody would sit next to them. And he had a cupboard, and it had beards in it. He would go in the pub as an old man with a cough and he would come out with eleven people. He wrote everybody down on a card, how tall they were, and what their ears were like, and there were sixty thousand cards. And that was the first detective in the world. And after that he opened a shop, for it, so that you could have one of your own. And he always got a bit nervous near a nun.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aaf98852d32c5581ccfd82131e2112ca, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9077f280ccfb43506f824d3137e2c597, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 34320200
+    RestlessExitVolume: 34317000
+    FrenzyEnterVolume: 34366600
+    FrenzyExitVolume: 34357000
