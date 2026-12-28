@@ -1,0 +1,656 @@
+==== Cosmic Shore editor crash report ====
+written:        2026-12-27 17:37:39 (next editor launch after the abnormal exit)
+session:        20261227-205912821  (pid 10376, Unity 6000.3.17f1)
+started:        2026-12-27T20:59:12.821Z UTC
+last heartbeat: 2026-12-27T21:42:46.858Z UTC
+last state:     PlayMode
+main thread:    unresponsive for ~243s at the last heartbeat — likely a hang / freeze that was then killed
+hang dump:      C:\Users\gradi\source\repos\Cosmic-Shore\Logs\CrashDetector\HangDump-20261227-205912821.dmp — open in Visual Studio / WinDbg; the main thread's stack names the deadlock
+
+---- Captured errors (crash-detector journal) ----
+==== Cosmic Shore crash-detector journal ====
+session: 20261227-205912821
+started: 2026-12-27T20:59:12.821Z UTC
+unity:   6000.3.17f1
+pid:     10376
+Errors, exceptions and asserts land here as they happen; a background thread
+flushes after every entry so the tail survives a hard crash.
+
+[15:59:58.986] ---- main thread unresponsive ~45s — wrote hang dump: C:\Users\gradi\source\repos\Cosmic-Shore\Logs\CrashDetector\HangDump-20261227-205912821.dmp (open in Visual Studio or WinDbg; the main thread's stack names the deadlock) ----
+[16:31:31.887] ---- main thread stalled ~1939s and RECOVERED — slow, not hung ----
+[16:31:39.567] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ffecf8e4e2e (Unity) StackWalker::ShowCallstack
+        0x00007ffed111f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ffed111fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ffecf89587f (Unity) DebugStringToFile
+        0x00007ffecf751b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000001cbed00e36e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000001cbed00e173 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000001cbed00de2b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[16:31:39.974] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ffecf8e4e2e (Unity) StackWalker::ShowCallstack
+        0x00007ffed111f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ffed111fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ffecf89587f (Unity) DebugStringToFile
+        0x00007ffecf751b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000001cbed00e36e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000001cbed00e173 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000001cbed00de2b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[16:38:28.314] ---- entering play mode ----
+[16:38:39.641] ---- play mode running ----
+[16:38:40.143] ---- main thread stalled ~97s and RECOVERED — slow, not hung ----
+
+---- Tail of Unity's own log (Editor-prev.log) ----
+(...truncated...)
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'cc1061eb80af0758ebaf722f9fb8660d') in 0.0089665 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Four Backs and One Voice Cell/Four Backs and One Voice Willow Space Flora Config Data.asset using Guid(0192a6c2213fc7625e17d619193a0466) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'ceb1430b90d9e284c9bab06c8a943e97') in 0.0077016 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Badlands Cell/Badlands Marram Time Flora Config Data.asset using Guid(530e377e504c6d7b741e9909a8b04dc0) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '1be98baed2b8ff349246ff9ac4c80c1c') in 0.0083281 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/He Rings a Bell and You Bring Him the Scissors Cell/allofourknives.bytes using Guid(3ebea477cf23ed08e564efd8c816bc16) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'e314e4e6d5a5cd9edf5893cb42f476fc') in 0.0143524 seconds
+[Worker0]  -> (artifact id: '88151f4aceef2bfbf1c3b24e11168f5b') in 0.244044 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Just a Twig, Thank You Cell/stickinsect.bytes using Guid(17dd4fdcce95880cc0b4526b79f1440b) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2] Start importing Assets/_Prefabs/Environment/CellParts/Cytoplasm Leaf knot.prefab using Guid(83668348a3be897a833ff62d33f65c71) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'a6175c84be3e7f28c05eda93552c1138') in 0.0140878 seconds
+[Worker2]  -> (artifact id: 'ce131ff1aac82173dd0e175cec0aaef6') in 0.0575587 seconds
+[Worker0] Start importing Assets/_Models/Fauna/CassidaRound0_2Whip0.asset using Guid(6a22cb1794ded172f9652ec1cf469270) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '094cdfd02dab33571195dacaa8cfa3cc') in 0.0094903 seconds
+[remote] error: Init socket failed
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/It Went In With a Red Sock Cell/It Went In With a Red Sock Ivy Time Flora Config Data.asset using Guid(523c05b85e1ac009eb8c1fae2c8548a8) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/It Has Got About a Week Left in It Cell/It Has Got About a Week Left in It Cell Config.asset using Guid(4f9d62613430d92db9e388d9d3308ba5) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2]  -> (artifact id: '957487eb357bb3ab218de24a0f4b670f') in 0.010736 seconds
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '8a4a71d4668e67195d51bf723b976517') in 0.0099936 seconds
+Container Bootstrap (-506212848) disposed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:Log (object,UnityEngine.Object)
+Reflex.Logging.ReflexLogger:Log (object,Reflex.Logging.LogLevel,UnityEngine.Object) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Logging/ReflexLogger.cs:37)
+Reflex.Core.Container:Dispose () (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Core/Container.cs:63)
+Reflex.Injectors.UnityInjector:<AfterAssembliesLoaded>g__DisposeScene|4_1 (UnityEngine.SceneManagement.Scene) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Injectors/UnityInjector.cs:49)
+UnityEngine.SceneManagement.SceneManager:Internal_SceneUnloaded (UnityEngine.SceneManagement.Scene)
+
+(Filename: ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Core/Container.cs Line: 63)
+
+UnloadTime: 10.933900 ms
+Scene (Authentication) Bindings Installed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:Log (object,UnityEngine.Object)
+Reflex.Logging.ReflexLogger:Log (object,Reflex.Logging.LogLevel,UnityEngine.Object) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Logging/ReflexLogger.cs:37)
+Reflex.Injectors.UnityInjector/<>c__DisplayClass6_0:<CreateSceneContainer>b__0 (Reflex.Core.ContainerBuilder) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Injectors/UnityInjector.cs:99)
+Reflex.Core.Container:Scope (System.Action`1<Reflex.Core.ContainerBuilder>) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Core/Container.cs:69)
+Reflex.Injectors.UnityInjector:CreateSceneContainer (UnityEngine.SceneManagement.Scene,Reflex.Core.ContainerScope) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Injectors/UnityInjector.cs:94)
+Reflex.Injectors.UnityInjector:<AfterAssembliesLoaded>g__InjectScene|4_0 (UnityEngine.SceneManagement.Scene,Reflex.Core.ContainerScope) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Injectors/UnityInjector.cs:31)
+Reflex.Core.ContainerScope:Awake () (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Core/ContainerScope.cs:19)
+
+(Filename: ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Injectors/UnityInjector.cs Line: 99)
+
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Pull It and Let Go Cell/nightblind.bytes using Guid(e46ffbe90e43ee2f401a40341c69aa22) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/He Got In All Right Cell/He Got In All Right Thistledown Mass Flora Config Data.asset using Guid(9958fa1bf6b5990213eaba93dd0c88f2) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'df6fc59fb1ad53a68d6a40f1e531f1ac') in 0.0116412 seconds
+[Worker2]  -> (artifact id: '1a393938d63f5d9a8fcbf9b2c6746767') in 0.0189527 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Every Penny of It Cell/Every Penny of It Haircap Time Flora Config Data.asset using Guid(f04e88e618c3d2c40c307d42b8bb4626) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2] Start importing Assets/_Models/Fauna/BoneSnakeChargeHoop1_0Whip0.asset using Guid(c7f2015bb4e2bbd2ba0281da41f65272) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0]  -> (artifact id: '12a567278b8c26cd5acb8dde8ea9a3b2') in 0.009677 seconds
+[Worker2]  -> (artifact id: '0465bc7663c698d3da09297bf7a7eee1') in 0.0109276 seconds
+[Worker2] Start importing Assets/_Prefabs/Environment/CellParts/Cytoplasm Skull streams.prefab using Guid(753f6a1fb32f5d060b75c32881102cf0) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_Prefabs/Environment/CellParts/Membrane Paperdragon.prefab using Guid(5986d8d0aa69893bfe99e164f3fcbe20) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'c9f8571ce3bb75c59442a46071092085') in 0.0278457 seconds
+[Worker2]  -> (artifact id: 'de7419a5d5e03b7215a209059db7f1f4') in 0.0642057 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/It Looked Like Ground Cell/It Looked Like Ground Earthstar Mass Flora Config Data.asset using Guid(469ba006166d4f79c54bb2e98e98253d) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'ff265ed2320474c90711355064fb6601') in 0.0098564 seconds
+[Worker2] Start importing Assets/_Models/Fauna/MatamataChargeScute0_1Whip0.asset using Guid(d917aa355a4fc160cd11daacc098c742) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '4aab43bb9d7a8062f9c6c00fa650c648') in 0.008459 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Night Cactus Cell/Night Cactus Lantern Time Flora Config Data.asset using Guid(e2d9707a07e3d1aba8ae6310ee120657) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '236413cca7c9d564699abf9fbf46765d') in 0.0113582 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/It Looked Bigger on the Map Cell/It Looked Bigger on the Map Rose Charge Flora Config Data.asset using Guid(9ca5856921f1985731ebe93546de6209) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'd564be347ef374a5217dac588eb56b03') in 0.0103924 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/They Had Only Got One Old Man Cell/They Had Only Got One Old Man Horsetail Mass Flora Config Data.asset using Guid(80dffbfc2da3d982f935497eb46a1952) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'df9f12d8c1f231e1379c2ea7d76a557e') in 0.0080959 seconds
+[Worker2] Start importing Assets/_Models/Fauna/SpoonbillSpaceBody.asset using Guid(2dc38168ee6961ad65ef8de8ce2e4c71) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'c48a2e6a175cf08e97f252287c1cf73f') in 0.0103453 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/He Did It Six Hours a Day Cell/He Did It Six Hours a Day Frogspawn Mass Flora Config Data.asset using Guid(c6bbbaeb71d60114b2cb58069241bc06) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'c8d61eb2e0f8338f8463a181bedb8281') in 0.0095662 seconds
+[Worker2] Start importing Assets/_Models/Fauna/BothriolepisMassTailWhip0.asset using Guid(9759e2e04083eea7ba990fd82c979cda) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'd8b2300c3b880902ed10605868f7bcaf') in 0.0103427 seconds
+[Worker0] Start importing Assets/_Prefabs/Environment/CellParts/Cytoplasm Wateringcan rays.prefab using Guid(23a5cc669970ad0adbcba975f606dddb) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/It Just Keeps On Coming Cell/keepsoncoming.bytes using Guid(de425dcd2d434cdf60ff2a6c4bc92c87) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '218307011e09b9245f7340f9a12a4406') in 0.0146859 seconds
+[Worker0]  -> (artifact id: 'bbc7887a1ca29deb00f5419d2c4c7c36') in 0.0724375 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/They Said It Would Be Out by Friday Cell/They Said It Would Be Out by Friday SeaHolly Mass Flora Config Data.asset using Guid(6dbb8c540edcb515dcdde3e9abd544ef) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '665800fa666e74da31476455cc9a73f4') in 0.0082879 seconds
+[Worker0] Start importing Assets/_Prefabs/FloraAndFauna/BrusselsSproutFlora.prefab using Guid(af34951f4a5b6de86f51806187cc6bdf) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2] Start importing Assets/_Models/Fauna/CentipedeChargeStride1_0Whip0.asset using Guid(66b54fddef04a0e7874512776d5957d3) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'cc43b5a22f869c777ff095aba3ced902') in 0.0097232 seconds
+[Worker0]  -> (artifact id: 'd8227846f8ea936a6cb93c2bf882f10c') in 0.0660872 seconds
+Loaded scene 'Assets/_Scenes/Authentication.unity'
+	Deserialize:            337.518 ms
+	Integration:            690.548 ms
+	Integration of assets:  0.004 ms
+	Thread Wait Time:       2229.563 ms
+	Total Operation Time:   3257.634 ms
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Weeping Willows Cell/Weeping Willows GlowThreads Space Flora Config Data.asset using Guid(10cc1b2a7f0b7c62ba51a40e9cef2afd) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'f944b0e48b06e100a7667c2adc4ba87a') in 0.0087519 seconds
+[Worker0] Start importing Assets/_Graphics/Materials/Fauna/SwordBillSpaceSpindle.mat using Guid(0014d83ccdf0ccf57652c20e054218cc) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '84b9f2e3d122e88afe86f8ae96d673ab') in 0.0135422 seconds
+[Worker2] Start importing Assets/_Models/Fauna/KerygmachelaChargePetal0_4_0Whip0.asset using Guid(7cb107a571356ed1728774cb825b63c2) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '91150089524a01f4d8c0cd81c5561d0b') in 0.0088778 seconds
+[Worker0] Start importing Assets/_Prefabs/Spawnables/SpawnableAuthoredHeDidNotOwnaRuler.prefab using Guid(08b513708ce147804b3766681b5eafa3) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/It Tasted of Cheese and Then It Was Lovely Cell/It Tasted of Cheese and Then It Was Lovely SeaFan Time Flora Config Data.asset using Guid(ea29198c7d804a586363d89a88d58124) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '0caa96c16e980c32d6f3885781cccf0e') in 0.0086738 seconds
+[Worker0]  -> (artifact id: '2254fc273678d16862e861a7e8b54014') in 0.0485848 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/It Could Also Fly Cell/It Could Also Fly Cycad Mass Flora Config Data.asset using Guid(d867f9b3932096c2c458bfae3cc8dafb) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/It Is Done on This Side Cell/It Is Done on This Side SeaHolly Mass Flora Config Data.asset using Guid(a4ea2c8422c437c4c921544115e7ef07) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2]  -> (artifact id: '45856479a5ce931f3f9ad91eed124567') in 0.0092855 seconds
+[Worker0]  -> (artifact id: '639db9dc73e71cbc099d627a552baaf3') in 0.0089304 seconds
+[Worker2] Start importing Assets/_Models/Fauna/AlucitaPlume0_7Whip0.asset using Guid(0d61523c21c7c4d96749db78575a4d3f) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] Start importing Assets/_Models/Fauna/DeinotheriumMask0_1Whip0.asset using Guid(e7f62b3024c0f1b2dc275a193cd4fb47) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '3350254e13acb15ba64ff3591b049a6a') in 0.0100927 seconds
+[Worker2]  -> (artifact id: '121c643e58ed25ba22c642c24a8c8bbb') in 0.0112209 seconds
+[Worker2] Start importing Assets/_Models/Fauna/LonghornSpaceJoint0_1Whip0.asset using Guid(3234becf192f441ead2790a9a90dce82) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] Start importing Assets/_Prefabs/Environment/CellParts/Cytoplasm Leapyear even.prefab using Guid(94599a8b666c6fe03d9c74be4d83dc12) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] (ScriptedImporter)
+[Worker2]  -> (artifact id: '8ade72d2615a0c2089e2e70aace08621') in 0.0078443 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Somebody Forgot to Let It in for the Night Cell/Somebody Forgot to Let It in for the Night Protea Mass Flora Config Data.asset using Guid(4b7e3b3f3e2f16aae3ed0204f4261944) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'f388110fa27f366994149e4a7cbb75d8') in 0.0697431 seconds
+[Worker2]  -> (artifact id: '6c05488cd687e6d04d78cee7c9a6c03e') in 0.0086823 seconds
+Unloading 477 unused Assets / (242.5 KB). Loaded Objects now: 56858.
+Memory consumption went from 1.52 GB to 1.52 GB.
+Total: 84.690300 ms (FindLiveObjects: 4.030500 ms CreateObjectMapping: 2.488600 ms MarkObjects: 77.410500 ms  DeleteObjects: 0.759800 ms)
+
+[Worker2] Start importing Assets/_Models/Fauna/PerlaSpaceVane0Whip0.asset using Guid(8b86a8a9020df7257cc0e8c99b30f02f) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/He Had Been Told That It Would Only Stop Her Flying Cell/itwasthegypsywhogaveittohim.bytes using Guid(66166d97e162497011f1f8c2ce88772e) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2]  -> (artifact id: '31b5ea8fb0aa488a2df464bb2a01ff83') in 0.0093116 seconds
+[Worker0]  -> (artifact id: '0c4ef81b00a111864cf87eb8427673cc') in 0.0188071 seconds
+[Worker2] Start importing Assets/_Models/Fauna/AmargasaurusLamp0Whip0.asset using Guid(14b282e691ed670f7b61dbe8f183451e) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'f4f512d393c34d1379293c8c76e5b96a') in 0.0113884 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/It Was Dry When They Made It Cell/It Was Dry When They Made It PassionFlower Space Flora Config Data.asset using Guid(d7b6f44e194139edeb2f40b7b69e0eb8) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'ccbac9c48e4cb6ccc1befbc9734c77bc') in 0.0093484 seconds
+Worker ready: AssetImportWorker3 3
+[Worker2] Start importing Assets/_Models/Fauna/ChelmonChargeBody.asset using Guid(60a28375361f91699abc91e8751168a7) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '488df17b842e304c1f8f8772cf5bf29b') in 0.0109389 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Everybody Had the Same Idea Cell/Everybody Had the Same Idea SeaFan Mass Flora Config Data.asset using Guid(5865e1a7360fdd86fd6f712982d151b6) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'f6c69296ba8b5b873d93db48f4a5afd9') in 0.0087901 seconds
+[Worker2] Start importing Assets/_Models/Fauna/HenodusChargeCourse0_2Whip0.asset using Guid(1466ef87c86f54924137341d85f9583d) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '098f328fed9362977dc261ad87c4ebd2') in 0.008097 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Please Hang Up Your Hat Cell using Guid(b01876c5f621c55b4c90457b9c7e5f87) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '5ceecacfd8f6f7a0bfb79585d98ad2ed') in 0.0075387 seconds
+[Worker2] Start importing Assets/_Models/Fauna/CrabStrider12Whip0.asset using Guid(d3b6830b4ba91dd6438239caa7d81b5d) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'd010c90eba4ed01aec621a25d517ec42') in 0.008377 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/It Is Right Behind It Cell using Guid(e099d366042cbaf695e478cf5d835248) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '709961e9b1c86d02c86919dc55654cee') in 0.0097268 seconds
+[Worker2] Start importing Assets/_Prefabs/Environment/CellParts/Cytoplasm Bulb streams.prefab using Guid(1733c446af273815873d61a033432211) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_Prefabs/Environment/CellParts/Cytoplasm Webbing clumps.prefab using Guid(4af0c091505360a2811380451c5e747c) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'cb7be5aa378966862b9165eb07264f6b') in 0.0535092 seconds
+[Worker0]  -> (artifact id: 'efd808cc41ee1b0494a0bf01f811c319') in 0.0568093 seconds
+[Worker2] Start importing Assets/_Prefabs/FloraAndFauna/HarlequinMass.prefab using Guid(47a7ff51134357fe7ff86eb228205223) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Nobody Is Going to Tell Janet Cell/flowerstall.bytes using Guid(76b1ffb19a7e1ffdf346498645f3bc07) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '76a89c9b4d63cea725e6be0473c8aaeb') in 0.0144009 seconds
+[Worker0] Start importing Assets/_Models/Fauna/DickinsoniaBar1_12Whip0.asset using Guid(e036dd0a4fdf6c981bcafb7e644cf4c6) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '4653c9c2cbbe7fe682e651c6db28b7db') in 0.0094082 seconds
+[Worker2]  -> (artifact id: '8743293ac7393772c465f71305f6df7b') in 0.1239369 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Have a Look First Cell/Have a Look First Cell Spawn Profile.asset using Guid(6209ed66843a7e21a36b727ade1de8f0) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '4dacbf4330228576861e4ac2365ae459') in 0.0087281 seconds
+[Worker2] Start importing Assets/_Prefabs/FloraAndFauna/HopperCharge.prefab using Guid(ac91454cf4f57a1ed9f077d34de09b08) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_Models/Fauna/SquidMassTentacle0Whip0.asset using Guid(223972f0739845d3de4dc187d4b8aa22) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'bd09a0e59183059b526597d83073b6f5') in 0.0098011 seconds
+[Worker0] Start importing Assets/_Models/Fauna/TernFork1Whip0.asset using Guid(6a44ca2d51825ed2711426013e4e3e38) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'e84c877e3049de026321203feb91e0ac') in 0.009648 seconds
+[Worker2]  -> (artifact id: 'aa97d891ad769fca5211d27f7fa3b65c') in 0.1342822 seconds
+[Worker0] Start importing Assets/_SO_Assets/Lifeforms/Crayfish Fauna Time.asset using Guid(55c5f0e4895dcab524b62becdbbfbdee) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '39b116ddc041c04bb3b75e57666aedc5') in 0.0099608 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Bait Ball Cell/Bait Ball BeardLichen Space Flora Config Data.asset using Guid(4110e47d24764f41cee0da9488be6e09) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '37e116117b602fcd6088dc71f874ef26') in 0.007906 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/They Think They Know the Handle Cell/They Think They Know the Handle Cell Spawn Profile.asset using Guid(45862619d4d53b9f47e6c535e62f480b) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '31bec3c5572dce9ef17abd9c5682195d') in 0.0090306 seconds
+[Worker2] Start importing Assets/_Prefabs/Spawnables/SpawnableAuthoredThePolicemanGottheMost.prefab using Guid(0d713bf0bd213fd9618d2ee24a83657d) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_Models/Fauna/FulgoraMassHoop1_1Whip0.asset using Guid(9fa22eaae0ca589b587bbd8840dbdf0c) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '8573e6ff42c691bd9fbd9478622028db') in 0.0078285 seconds
+[Worker2]  -> (artifact id: '47d9c922fb8d5e491075c1dd17424ece') in 0.0490431 seconds
+[Worker0] Start importing Assets/_Models/Fauna/IsopodPlate0_1Whip0.asset using Guid(cf79d06a21e2c957371af747a722d5b8) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'cca1f3e0c0b9b9f85908aaab6f13ec61') in 0.0088911 seconds
+[Worker2] Start importing Assets/_Prefabs/Environment/CellParts/Cytoplasm Hummingbird braid.prefab using Guid(5e2e3b455641a53dfe04927fb7e977cf) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/It Is Always on Two Cell/It Is Always on Two Poppy Time Flora Config Data.asset using Guid(e5ede6f080469d70e6c4bed5163439c7) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2]  -> (artifact id: '5d140a54e390b5a716c5dbdde037b679') in 0.0565484 seconds
+[Worker0]  -> (artifact id: '57cbdc657c9d05c49fd85467f62e6c20') in 0.0087516 seconds
+[Worker2] Start importing Assets/_Models/Fauna/MoleCricketSpaceShield1Whip0.asset using Guid(69ced1d8dfbc5e86340ffe4f7e593fc9) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '917d42dd9030f91cd95bcd4648d41d7f') in 0.0141665 seconds
+[Worker2] Start importing Assets/_Prefabs/Spawnables/SpawnableAuthoredTheyRememberedItforAboutaDay.prefab using Guid(33b92b335af4c120d0b795305cd84a9a) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/They Do Everything Like That Cell using Guid(42da18a52847ef9f9f7675efebc48c4d) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '52f1fee4ca269f2cd712d49126d43534') in 0.0107049 seconds
+[Worker2]  -> (artifact id: 'a92123994df1c7087210be085a902475') in 0.0533118 seconds
+[Worker0] Start importing Assets/_Prefabs/Environment/CellParts/Cytoplasm Studio layers.prefab using Guid(e31d1e9484b048f2448abe932b12d2b4) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2] Start importing Assets/_Models/Fauna/OryxSpaceHorn0Whip0.asset using Guid(95144b8300d201fa940582eada1f9573) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '2c09b80d9933f3ef068ddbd0f8fb8abe') in 0.0088087 seconds
+[Worker0]  -> (artifact id: '7d607aef685bbe5a043a64f80fcfa419') in 0.0553968 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Everybody Knows How This Ends Cell/Everybody Knows How This Ends StarMoss Space Flora Config Data.asset using Guid(b7134b6d58befd0ba1c3c0de1e230f2e) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '39d331e494ee34d7bac4286e3f34619e') in 0.0086774 seconds
+[Worker0] Start importing Assets/_Graphics/Materials/Fauna/ZebraSpaceSpindle.mat using Guid(2c69d7918fb4c080ebf281f26d475ac2) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '2a3d3932d5ae392995a49bf225fc4641') in 0.0144087 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Nobody Will Go to the Cat's Window Cell using Guid(843505fac5ada0f81f0fac37fab0b1af) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'e3d5930eeb015b9cfa50f7c673cef4d6') in 0.0079052 seconds
+[Worker0] Start importing Assets/_Models/Fauna/TyrannosaurusChargeTooth0_3Whip0.asset using Guid(398c82ab9a785819644507de50119c0e) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '173a77d7606b84aafb2bb4d20203e861') in 0.0096603 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/It Has Kept to Its Lane All the Way Cell/It Has Kept to Its Lane All the Way Clover Space Flora Config Data.asset using Guid(c925a4e208520a574147e20f9cd1acd1) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'b593c8fcfd878285f2507dc8b0c4bf0d') in 0.0120502 seconds
+[Worker0] Start importing Assets/_Graphics/Materials/Fauna/HelostomaChargeSpindle.mat using Guid(dd56cd1cccb40902d795e25879ece33f) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/She Is Standing Right Next to Him Cell/She Is Standing Right Next to Him Fuchsia Charge Flora Config Data.asset using Guid(d5f2debc596533df0237e6d7deb2fd7b) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0]  -> (artifact id: '4797ac0fa99954684ea2fd0ff8605ccd') in 0.0169925 seconds
+[Worker2]  -> (artifact id: 'eb123b9363edd286b2f93fa9ecdf513d') in 0.0082468 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/It Said That It Did Not Know Him Cell/It Said That It Did Not Know Him Horsetail Mass Flora Config Data.asset using Guid(38fe947761f08d4ff23e204d219d1746) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Nobody Has Died Cell/Nobody Has Died Haircap Space Flora Config Data.asset using Guid(8a22aafd8364904aafd8e3f6e8363812) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0]  -> (artifact id: '1f2b119ae52a4792e8d97c9dda63765b') in 0.0089594 seconds
+[Worker2]  -> (artifact id: 'c6c753bdd0398221208152530e3b674b') in 0.0094518 seconds
+[Worker0] Start importing Assets/_SO_Assets/Lifeforms/Snowdrop Flora Mass.asset using Guid(68e74f0eaad1fb975ab278a141b7fd14) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Second Breakfast Cell/Second Breakfast Fiddlehead Space Flora Config Data.asset using Guid(ace9190b40dc9c3d1164b4eafafc6a6e) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'f01dc3a1babb9470ceccb44325e5954f') in 0.0086486 seconds
+[Worker2]  -> (artifact id: '5f5fa6b35d3e18981eb9e51cb69c2a33') in 0.0087141 seconds
+[Worker0] Start importing Assets/_Prefabs/Environment/CellParts/Cytoplasm Amphora rays.prefab using Guid(bfe150d4a507d8d09b4fa389718b1756) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Nobody Has Ever Been Ready for Twelve Cell/readyfortwelve.bytes using Guid(36a4f6c6dac477011db04b10fbc1e22c) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '0545a4c977a939f6a7eb21e2d0c9a8b0') in 0.0135695 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/It Has Got Six Legs Cell/sixlegs.bytes using Guid(3712d04f10feb35b1269c425d8a77d57) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '0147ec53fdc066458ac86f25b48846b6') in 0.0124518 seconds
+[Worker2] Start importing Assets/_Models/Fauna/PhoenicopterusHem0_1Whip1.asset using Guid(b95359266b78e7d0ea50a5f222f2be27) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'c6671955d5b6faf5105824c98d8bb41b') in 0.0094318 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/It Is Only Nine Feet to the Bin Cell/It Is Only Nine Feet to the Bin Cell Config.asset using Guid(7fccf9e3f842af319e4e10ec9d1e7f84) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '244aae5f11449f4d4c10fdce45d284ef') in 0.0078752 seconds
+[Worker2] Start importing Assets/_Graphics/Materials/Fauna/BeetleMassSpindle.mat using Guid(1b8c46df5716afaa8e3094a6baf0f256) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '63ba801cbda6ad85b1d966dbd8eb41dd') in 0.0126856 seconds
+[Worker2] Start importing Assets/_SO_Assets/Lifeforms/Ichneumon Fauna Space.asset using Guid(c807e7abb4e59de808a5232c9b82e964) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0]  -> (artifact id: '74a0fe7b9f1a45b5ce665fe8825cf00e') in 0.2944913 seconds
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '97b135550bbc267dd59882d3f0c749d4') in 0.0083635 seconds
+[Worker0] Start importing Assets/_Prefabs/Environment/CellParts/Shard Trio.prefab using Guid(b01a0ff28e8a7bb9a852403f029cf5a9) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/It Is a Machine for Making Toast Cold Cell/It Is a Machine for Making Toast Cold Horsetail Mass Flora Config Data.asset using Guid(d561c8359afe6933c299581d3a7939cd) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0]  -> (artifact id: '291d48e2b8c53716a216d5754196d9a0') in 0.0100656 seconds
+[Worker2]  -> (artifact id: '35a753967c4d410124862917e794147c') in 0.0092474 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/People Had Been Saying It for Years Cell/People Had Been Saying It for Years Clover Mass Flora Config Data.asset using Guid(981890325dd8567d11c7b0484232314f) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/All Ears and No Eyes to Speak Of Cell/All Ears and No Eyes to Speak Of Thistle Time Flora Config Data.asset using Guid(e659c5639909669a7e08d444aea37865) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'f850ac318ce14aa1c59ff6a0fad0104e') in 0.0106044 seconds
+[Worker2]  -> (artifact id: 'e11fa24cbbac6259e5cba7d97458dfaa') in 0.0095894 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Basket Star Cell/Basket Star Coral Time Flora Config Data.asset using Guid(6cdbab8f38a593d17bfe646bd6a1ef4a) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2] Start importing Assets/_Prefabs/Spawnables/SpawnableAuthoredWhereverItStops.prefab using Guid(2ac8219666b5d2d3a5b2b08db5e071c8) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'db0c36710af1e2f529f4411b0376dfa8') in 0.0084598 seconds
+[Worker2]  -> (artifact id: '97d9d2235ee8f1e39cdba12c1d5098cc') in 0.0482254 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/By Half Past Three the Bottom Had Gone Soft Cell/By Half Past Three the Bottom Had Gone Soft Bladderwrack Charge Flora Config Data.asset using Guid(db93c7583c7d6e3e87722689f531cc35) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'ce0f7d42f3dc650f0ffc8408ab31df0b') in 0.0096236 seconds
+[Worker2] Start importing Assets/_Models/Fauna/GeckoChargeBody.asset using Guid(7b04036fc92e4e73562cfac6fbc8a3dd) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'd3d4f2e9b759b7889881070267ef29f3') in 0.0076709 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Do Not Tap on the Glass Cell/Do Not Tap on the Glass Anemone Charge Flora Config Data.asset using Guid(5c54bc293ef4c9143e9b4b7435c3c3fd) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'd211eed0fbf05a63532b3c05123ba169') in 0.0092263 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/It Is Hung from Up There by a Chain Cell/It Is Hung from Up There by a Chain Cell Config.asset using Guid(04ac79f041d0f91aa1ace306543e1a17) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '81b616b16826e919fe09fcde1d83f95b') in 0.0091675 seconds
+[Worker0] Start importing Assets/_Graphics/Materials/Fauna/WeevilSpaceSpindle.mat using Guid(edf6f3f3f55fc89fcc82cbad97e655b1) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'f8d3eb892f37217d8d8a0bbebc693c9f') in 0.0144852 seconds
+[Worker2] Start importing Assets/_Models/Fauna/FulgoraSpaceHoop0_2Whip0.asset using Guid(29d01cdb2e8377efe92c816ee30870d9) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '7555ad958c671b29c479f0109703cf5c') in 0.0078567 seconds
+[Worker0] Start importing Assets/_Models/Fauna/YetiCrabFurB0_0Whip0.asset using Guid(d0c011ace0b7dd67e9577335fe3ad739) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'a76b6f75c24fa326fe12dc33abe6f987') in 0.0083951 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Somebody Has Rung the Police Cell/Somebody Has Rung the Police Ivy Time Flora Config Data.asset using Guid(32cddd5569cdbdfa84846ad3896ad428) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'b65cb6232f762884624ea04eeaeec4ed') in 0.0088126 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/You Can Still Read the Walls If You Have Time Cell/You Can Still Read the Walls If You Have Time TreeFern Space Flora Config Data.asset using Guid(55947743cb8400abe17d1ea4856dc6f8) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '018fee46e2481c2c7238501813de4f87') in 0.0088082 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Every Family Has Four Cell/Every Family Has Four Rose Charge Flora Config Data.asset using Guid(33ca28a87117dc52674c47d520e84fda) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'da57bd3ad8541ac01e8aab6dac6066e4') in 0.0084268 seconds
+[Worker0] Start importing Assets/_Prefabs/Spawnables/SpawnableAuthoredItIsCatching.prefab using Guid(33e0111eed65ea025792634b21368b15) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/There Was a Paddle and They Let Go of the Bits in Between Cell/fingersleft.bytes using Guid(656eff63f2b65bdeec483020cf65289e) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'ab4f947ea41ef1256335082e98fe6cd3') in 0.0143602 seconds
+[Worker0]  -> (artifact id: '955ecdf9632a1b394ccd48f74592e496') in 0.0541856 seconds
+[Worker2] Start importing Assets/_Prefabs/Spawnables/SpawnableAuthoredHeHadtoDoItwithHerShoe.prefab using Guid(60f354a6812a1cbbbb992d5056964de8) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_Models/Fauna/MantisShrimpSpacePlate0_1Whip0.asset using Guid(5f22e585d0c8790842e7ae95e38af3a4) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '39836b225d6f13a8defec403feea3ffd') in 0.0079777 seconds
+[Worker2]  -> (artifact id: '4af400c0a0c558d52f80ec2a688b95f3') in 0.0487549 seconds
+[Worker0] Start importing Assets/_Prefabs/Spawnables/SpawnableAuthoredItDoesThatWhenItIsStroked.prefab using Guid(06d241d696fc434b671eb2bb94da6239) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/You Can Hear It Growing Cell/You Can Hear It Growing Fiddlehead Charge Flora Config Data.asset using Guid(1db8bb2675a4540913994f42cfd2478c) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '55efd4c129a7f46fa4259bb020d495cd') in 0.0081917 seconds
+[Worker0]  -> (artifact id: '80999e7fcf04a5e33f4b6dda2ff0aec9') in 0.0471959 seconds
+[Worker2] Start importing Assets/_Models/Fauna/KerygmachelaPetal0_0_0Whip0.asset using Guid(3405285901d282718dc90dc2a1e7e341) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_Models/Fauna/RaccoonChargeRing1_3Whip0.asset using Guid(7b49e2558e65a887ec6c2541729b8e1d) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2]  -> (artifact id: '2c5c3e0cce3ce32318b598f3e305f581') in 0.0121477 seconds
+[Worker0]  -> (artifact id: '4a2cb7acf3332fd595b1816d03b55f3d') in 0.0124343 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/It Told All the Others Cell using Guid(19453e64805c6a6a55b876cc0ef7b0b3) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/He Has Lost the Instructions Cell/He Has Lost the Instructions Rose Charge Flora Config Data.asset using Guid(ce6ca1d04ee403c4fae362df8d78fd85) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'ea570d50d5a3d88d28bdd189425c34cb') in 0.0086931 seconds
+[Worker0]  -> (artifact id: 'd4e321f50ea28cd5ad2aa301f1d1aa58') in 0.0108165 seconds
+[Worker2] Start importing Assets/_Models/Fauna/ChlamyphorusLappet0_0Whip0.asset using Guid(73041e39ac3229eca7905e84101e5539) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_SO_Assets/Lifeforms/Leopard Fauna Space.asset using Guid(7a91cc3a128679fae2c5818a289d9b57) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2]  -> (artifact id: '31dc85a1c710705dc765958f8bef9fe8') in 0.0093155 seconds
+[Worker0]  -> (artifact id: '0500f4b99f3e898091ee4844e5f14eda') in 0.0097701 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Somebody Is About to Put Their Foot in It Cell/Somebody Is About to Put Their Foot in It Salvinia Mass Flora Config Data.asset using Guid(26a8a252d3b858cc6a52b33d2b5a6cbf) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_Graphics/Materials/Fauna/FireflyChargeSpindle.mat using Guid(8d2e4f3d2394d395069c36574610a254) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2]  -> (artifact id: '594a8cae7fc1ceb114e056cb9c4d427f') in 0.0104985 seconds
+[Worker0]  -> (artifact id: '83a7aa200885d4b28a30c99bb19db438') in 0.0169595 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Ball of Yarn Cell/Ball of Yarn AirPlant Time Flora Config Data.asset using Guid(25c55cb5e05724b4676cd8d8fef3300f) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '5c0cd21fcb72dfd99ee66d7631689fad') in 0.008765 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Put Me Down, I Have Changed My Mind Cell/Put Me Down, I Have Changed My Mind Cell Config.asset using Guid(59d79e6d79bec03374b720c0a40988ed) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '9c3a9cc13b857c37330541aa42eb33b5') in 0.0101299 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/All of the Trees Were Lying Down and Pointing Cell/All of the Trees Were Lying Down and Pointing Birch Charge Flora Config Data.asset using Guid(7a8ec485d503dc0dc7a5a328f3c54591) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Pollen Grove Cell/Pollen Grove Gentian Charge Flora Config Data.asset using Guid(d5eb1ae20bf35b2e9d296c60066fd96a) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2]  -> (artifact id: '230110f079dc446885e75432ad961fed') in 0.0095033 seconds
+[Worker0]  -> (artifact id: '8e5c43be25b197588263efcef528d13c') in 0.0106313 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/The Lamp Cell using Guid(7f7c64875c7e97406757368e206e80e5) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '9262b5ada27fd227571fdcc09513b796') in 0.009033 seconds
+[Worker0] Start importing Assets/_Models/Fauna/AixSpaceSail0_0Whip0.asset using Guid(402f5fa7a51f821d0ace322548a87716) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'b08a88d11834fa57c9cb44ab33b3848c') in 0.0080571 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/It Depends What You Mean by Now Cell/It Depends What You Mean by Now Mistletoe Space Flora Config Data.asset using Guid(21cbfb63b4ce88cd8f22850e2e98fb30) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_Models/Fauna/ArmadilloChargeBand00Whip0.asset using Guid(775bd211f0fdaec82bf036cae5041f21) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2]  -> (artifact id: '2cd17d542d6a595977c2250cad71bb57') in 0.0113658 seconds
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'b4d332492c320f177213eb613258bfd6') in 0.0094753 seconds
+[Worker2] Start importing Assets/_Models/Fauna/DryocopusChargeFluke0_1Whip0.asset using Guid(8ce2b0ca606580c021a4c27ba7de9287) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_Models/Fauna/LamprisMassFluke0Whip0.asset using Guid(2dc4daeca8b61c3531f0514b5df4ce96) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2]  -> (artifact id: '837294d1f3f22af4c6ffeb2359fd29b6') in 0.0092684 seconds
+[Worker0]  -> (artifact id: '7662b5132e1c6c740eb47845210dd2e3') in 0.0093728 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/He Saw It First Cell/He Saw It First Cell Spawn Profile.asset using Guid(62f79cfece803cb3de03d8bfbff28d6e) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Do Not Tread on Their Feet Cell/tuckedinuntilmarch.bytes using Guid(a5babcdd8a7d7537f847bde7fbc65be8) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2]  -> (artifact id: '11331590839f97d5f948a5cc3531c625') in 0.0090112 seconds
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '5bb2cb01f043302a99f7b7a1077bd7db') in 0.0150781 seconds
+[Worker2] Start importing Assets/_Prefabs/Spawnables/SpawnableAuthoredTheLittleOneWantsAnotherVerse.prefab using Guid(0966b97c60c0c3f216928187cc4bf022) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Good for Tall Glasses Cell/Good for Tall Glasses Haircap Time Flora Config Data.asset using Guid(596099c57fc1713a0de5afa19085cbf2) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '863b2ce2e3f0f1caef88378969aca4c5') in 0.0084257 seconds
+[Worker2]  -> (artifact id: '942df7a91d13fadfee7ada4c970524a2') in 0.0648775 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/They Have Run Out of Flying Cell/They Have Run Out of Flying Honesty Mass Flora Config Data.asset using Guid(4cb0c9ccf9e7b86751fbc09c8316efab) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '434829482d2044d3c2e2410c325f24c0') in 0.0117193 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Pull Cell/Pull Cell Spawn Profile.asset using Guid(a0515b3048adf56ffbabd0fb9f7c3cec) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'a4d579d707bcebcca77131a9a18e20aa') in 0.011743 seconds
+[Worker0] Start importing Assets/_Models/Fauna/KoiChargeFlank1Whip0.asset using Guid(6f4e46702490168e3748af4115e88e04) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'ab1773d02a07851182f9ede0a831c079') in 0.00885 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/No Hurry on My Account Cell/No Hurry on My Account CenturyPlant Charge Flora Config Data.asset using Guid(8c81ce32e2e9404f6a0a922df225b5ad) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/He Has Put Five Thousand of Them Somewhere Cell/He Has Put Five Thousand of Them Somewhere Crocus Time Flora Config Data.asset using Guid(443266bfcaa1c0524f43d2621d9361b8) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2]  -> (artifact id: '0ceaa4f7d2c1835b236b5beb8f230602') in 0.0105243 seconds
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '24533dcc2ec3264b5632d55172c0452f') in 0.0107457 seconds
+[Worker2] Start importing Assets/_Prefabs/Spawnables/SpawnableAuthoredAndAnotherOneInside.prefab using Guid(57a5e6ea48a0ac7544b5fa119419a769) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Right Up to the Neck Cell/Right Up to the Neck Cell Spawn Profile.asset using Guid(b84b60b3379408de443c8212f82902bd) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '48c59d46583478a30c8adca0492b1d45') in 0.0096369 seconds
+[Worker2]  -> (artifact id: '3f13bccee566897cadfbd963b9b5727f') in 0.048317 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Mind the Third One From the Top Cell/Mind the Third One From the Top Cell Config.asset using Guid(0d2f0418d37ebc142022f953efa055cf) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'da05e501a35e73fa317e3a00486cb93d') in 0.0090504 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/It Can Not Spell Either Cell/It Can Not Spell Either JoshuaTree Time Flora Config Data.asset using Guid(c9aca80aa7346033d1642ef575259409) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '62b712d23731ddf048eebdcf38096680') in 0.0089146 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Something on Its Mind Cell/cordycepsant.bytes using Guid(82633745f83331066fc8624f43f46560) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'c1920f20fce91e6a5e6c169f56f9fc6d') in 0.0087897 seconds
+[Worker2] Start importing Assets/_Graphics/Skyboxes/CellParts/Sky Eclipse.mat using Guid(1d9779a41414bb70d17fd1c0b98853b4) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '4dcd6745af52933e17c6e16b28481e6f') in 0.0140766 seconds
+[Worker0] Start importing Assets/_Models/Fauna/SunbitternSpacePlume0_4Whip0.asset using Guid(9750fc66c6000866c6a2d95feff7ab6a) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'b8f516382f6d914b120c5efdd830091f') in 0.0081183 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/He Has Got a Crab in His Ear Cell/He Has Got a Crab in His Ear Ivy Time Flora Config Data.asset using Guid(ea7f14e91ae8e68f8ff6603376f5d519) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'bc64df5c6552388f60140a6a1fdfff11') in 0.0085603 seconds
+[Worker0] Start importing Assets/_Models/Fauna/GrasshopperSide0Whip0.asset using Guid(5f51e67603ee9bd64f2c44800f38e26b) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '13ab1bd5d12d4f830bf23cae3edc0ca0') in 0.0096972 seconds
+[Worker2] Start importing Assets/_Models/Fauna/ZeusChargeBlade00Whip0.asset using Guid(b619299663be5a3028a3eb5096a0b4b6) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '1c687544a387835f212300e5a02ebd2f') in 0.0083368 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/He Said That It Was Quite Warm Cell/He Said That It Was Quite Warm StarMoss Space Flora Config Data.asset using Guid(c8178862a168316074f8721de814b19a) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'e0ac3e281637ae9a0e6d865a0aef2485') in 0.0091239 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/He Said the Water Was Quite Nice Cell/He Said the Water Was Quite Nice StarMoss Space Flora Config Data.asset using Guid(ce31d8c87b1cff30831981cf4b9d736a) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '5aec776840e8a552829132e6615e4b31') in 0.0087447 seconds
+[Worker0] Start importing Assets/_Prefabs/Environment/CellParts/Cytoplasm Skyrocket streams.prefab using Guid(be51bb21763a3c57dab3744b799cf33b) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Can You See Now Cell/Can You See Now Ivy Time Flora Config Data.asset using Guid(4f053809fca326bb046dad7a76cfd9f8) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'f407b3d19749814f4623e448231fd200') in 0.009295 seconds
+[Worker0]  -> (artifact id: 'af8dd4fced8a96c87cf3e4518e511c4e') in 0.0727654 seconds
+[Worker2] Start importing Assets/_Graphics/Materials/Fauna/ChlamydoselachusMassSpindle.mat using Guid(43c94ccfe596b509afde0fb6e7196130) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '74c7f0c29c5847c62a96692929a8164d') in 0.0142401 seconds
+[Worker0] Start importing Assets/_Models/Fauna/SturgeonChargeScute0_3Whip0.asset using Guid(a3da3bd4e738141a2fc0e2fec27875ae) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '2220f37b3bdb17428d4ae515d8278959') in 0.0095351 seconds
+[Worker2] Start importing Assets/_Models/Fauna/OwlMassBar1_1Whip0.asset using Guid(4b644bbd2629338860d5ba74e984228d) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '0ba2958d023f646e182f49c71aac3854') in 0.0080912 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/It Keeps Going Out Cell/It Keeps Going Out Ivy Charge Flora Config Data.asset using Guid(158e2228a6dd84e33101e3c61a20cdb5) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '3c601d48b6f5f16bf938c3b621ad4da1') in 0.0078112 seconds
+[Worker2] Start importing Assets/_Models/Fauna/MammuthusChargeHair0_9Whip0.asset using Guid(46f078a18e948d4506f482551da23358) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '76d0a6e1f256baa8988933128482308d') in 0.0080405 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/He Said You Get Used to the Cat Cell/He Said You Get Used to the Cat StarMoss Space Flora Config Data.asset using Guid(941bd7bd0ae5368f12f1e4e16674ec46) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'c8b80a7782f1dda0e93ebe536ec444a1') in 0.0086326 seconds
+[Worker2] Start importing Assets/_SO_Assets/Lifeforms/Arrow Fauna Mass.asset using Guid(223c4f5d9bba318d9a841bf607c2884b) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '007e569662d18b2511062efce02f0abd') in 0.009274 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/It Had Plans for Tomorrow Cell/It Had Plans for Tomorrow Haircap Charge Flora Config Data.asset using Guid(237bb26c1b11f7abf9cbf5262df2bae1) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '8e810cd6ad226a0b30ef0945a27c45a9') in 0.0104363 seconds
+[Worker2] Start importing Assets/_SO_Assets/Lifeforms/AngelTrumpet Flora Mass.asset using Guid(3caff7e84ce87181840e910041fb3f81) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'c6b22ec1de1869017447a3779ba85225') in 0.0101531 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Tank Plants Cell/Tank Plants MossBeard Space Flora Config Data.asset using Guid(ae587482c04942def12865266006a28e) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'd88b52e02de5dd4338c0f518a4cc613b') in 0.00944 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/You Have to Lie Down in the Boat Cell/liedown.bytes using Guid(5eb23b4c200c6f922524b3e5fe4e7704) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '35c3cc6c26e3b87b83176f893cfc2b0e') in 0.0096161 seconds
+[Worker0] Start importing Assets/_Models/Fauna/HornWeaverSpaceHorn0Whip0.asset using Guid(ab2b32e4080000262a156dc0dab9b492) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '6e5708b1e7bac8cc2ba966d29cbe9dcd') in 0.0083265 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/It Is the One With the Holes Cell/It Is the One With the Holes SeaHolly Time Flora Config Data.asset using Guid(3a3f99eb5816d17b94a8dc0f78105508) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '4a175ae3aa1a1342cf02d03e1faf2cc8') in 0.0098229 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Room for One Cell/Room for One Diatom Charge Flora Config Data.asset using Guid(3f58eea8afa185e3275ec8b210c2d080) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'cb4a987bcec19519e0532d1d26cb0a90') in 0.009952 seconds
+[Worker2] Start importing Assets/_Prefabs/Environment/CellParts/Cytoplasm Helicopter layers.prefab using Guid(3090dc901ed5bfb0b566f1b3ed3a13ad) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/He Has Pressed It as Well Cell/He Has Pressed It as Well Ivy Time Flora Config Data.asset using Guid(91e06f717cb47bec662caf70ef42b19d) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '273cf45c37b81dc2be5b4de7d25d3c63') in 0.0109519 seconds
+[Worker2]  -> (artifact id: '41541298912ed9162a50e07771bf34ad') in 0.0532147 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Wherever It Stops Cell/Wherever It Stops Cell Spawn Profile.asset using Guid(fcf0131ad50fd584c965ff422762674a) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '9c14c8cb81e774bb6007077159437ffd') in 0.0116421 seconds
+[Worker2] Start importing Assets/_Prefabs/FloraAndFauna/Seahorse.prefab using Guid(7e498e4aebb98c63678f9ab9fc5197fd) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/Free Cheese Cell/Free Cheese Cell Spawn Profile.asset using Guid(cc13c736135efc392bcb563881afe1bc) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '746e818cd59986e7b8c12ed81039be90') in 0.0083523 seconds
+[Worker0] Start importing Assets/_Prefabs/Environment/CellParts/Cytoplasm Tadpole rings.prefab using Guid(e3c1e2414b1ed4d7ef3d5e2f58d07e67) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'e5753df2f8000bbd58c0cb8e423616ee') in 0.0526345 seconds
+[Worker2]  -> (artifact id: '39614f75c28a57bad5983b75a841ff29') in 0.1814508 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/I Have Sent My Man Four Times Cell using Guid(9620600698d222c825aa2b99b95cdbbb) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'b82a14830fdbf4f05d33632606fe0817') in 0.0102702 seconds
+[Worker2] Start importing Assets/_Models/Fauna/GharialChargeFore0Whip0.asset using Guid(2d36ede73ea3cab3ae8731fd6c8ac7c0) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '5a5cb66ef578ba3f240ede9d279e846e') in 0.0106913 seconds
+[Worker0] Start importing Assets/_SO_Assets/Lifeforms/Cattail Flora Space.asset using Guid(45c1e441a7693e02d9800220c5a01794) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '69da226217cc76bf5d8859e066f516b3') in 0.0086973 seconds
+[Worker2] Start importing Assets/_Models/Fauna/RotiferHair0_7Whip0.asset using Guid(a69c5444fc3f84c95828a9bb24e1623c) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'eca7cb241444dcd2ff5ca2f6f691aadd') in 0.0096504 seconds
+[Worker0] Start importing Assets/_Prefabs/Environment/CellParts/Cytoplasm Octopus clumps.prefab using Guid(e05cba15ace3870eb0d5e09f7fd680fd) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Who Is Leading This Cell/whoisleading.bytes using Guid(b08c9fdfbe891c01580acb742f59a7e8) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '0b4bd51de08a49b6a708bdb71c79ae54') in 0.0153171 seconds
+[Worker0]  -> (artifact id: '229084b2196be83bfe9a43710b2a24d7') in 0.0601787 seconds
+[Worker2] Start importing Assets/_Models/Fauna/GerrothoraxChargeHind0Whip0.asset using Guid(4d5766254937b77aef32f005cd6efc34) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'e472b1468d7a5d38842a1ee2c90a0188') in 0.0085631 seconds
+[Worker0] Start importing Assets/_Models/CellParts/Nucleus Divingbell Part 2 Mesh.asset using Guid(47695b6c7a9d4ce0acb36a5355c56461) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'be6f9461b3e3a30bcdcd5bbbfed4de21') in 0.0107951 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/There Is No Rule About It Cell/There Is No Rule About It Lavender Mass Flora Config Data.asset using Guid(69b7c94214fe16cb8cdc911a64cb14b1) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '1d17c956f57906d7e6c1199cc93ffc6f') in 0.0090382 seconds
+[Worker0] Start importing Assets/_Graphics/Materials/Fauna/JaponensisChargeSpindle.mat using Guid(f0435514cc98381167190f00acea584f) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: 'a711219f31c132d071518f2c60e7ce13') in 0.0166489 seconds
+[Worker2] Start importing Assets/_Models/Fauna/KrillMassBody.asset using Guid(79711aaf7132d554f9e263ac43e6354b) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: 'aa3ec5b6355b358302ce1f37d0c8c788') in 0.0099655 seconds
+[Worker0] Start importing Assets/_SO_Assets/Cell Configs/It Is Never Coming Down Cell/It Is Never Coming Down Cell Config.asset using Guid(a81ded56331a916a0ae01497c89e4ecb) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker0] (ScriptedImporter)
+[Worker0]  -> (artifact id: '60e50a475ba88e4c44dd6a1738ab44be') in 0.0081379 seconds
+[Worker2] Start importing Assets/_SO_Assets/Cell Configs/Tell It That I Said So Cell/Tell It That I Said So Cell Spawn Profile.asset using Guid(71fc89e1ac04a0792ca1a6bdf063ece2) Importer(2089858483,797179f86c6e516b54ff30bda720a719) 
+[Worker2] (ScriptedImporter)
+[Worker2]  -> (artifact id: '9c612f78fb295ec878c6db40d8798602') in 0.0087953 seconds
+[INFO ] [relay] log Client disconnected - blocking and caching for recovery
+[WARN ] [relay] connection.lost clientId=null
+[WARN ] [relay] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[INFO ] [relay] log Auto-shutdown timer started due to client disconnection
+[INFO ] [relay] log Auto-shutdown timer fired after 180s inactivity, shutting down: Dedicated client disconnected
+[INFO ] [relay] log Shutdown: Initiating graceful shutdown: Dedicated client disconnected
+
