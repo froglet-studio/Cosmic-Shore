@@ -17,7 +17,7 @@ SEED = 1615
 NAME = "Somebody Has Had the Toast"
 DESCRIPTION = "It's a big old house with ivy on. You've come down, you've got your cardigan on, there's marmalade. And the window's open. And there's a head comes in. It isn't like a head on television, it's as long as your arm, it's got eyelashes. It comes straight past you. It's got a tongue about a foot and a half long and it's blue and it goes round the toast rack. And then there's one comes in the other window, on the other side. So they're both of them there over the marmalade, they're looking at each other. Nobody's saying anything. There's a lady from Norwich and she's still got hold of her spoon. They've got twelve of them live here, they only come for breakfast, they're off by nine. They're very polite, really. They don't touch the bacon. And then they go, they go backwards, one of them knocks its horns on the top of the window. It does that every morning. And there's a bit of dribble on the butter, and you've got something to tell people."
 SUBJECT = "Two living Rothschild's giraffes putting their heads through the breakfast room windows of a manor hotel in Nairobi."
-PARTS = {"nucleus": "Balconyscene", "membrane": "Dollshouse", "cytoplasm": ("Grain", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Balconyscene", "membrane": "Setittofour", "cytoplasm": ("Grain", "even"), "sky": "Window"}
 ORIGIN = {
     "maker": "living giraffes, and a toast rack",
     "today": "a lady from Norwich",

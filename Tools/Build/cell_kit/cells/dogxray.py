@@ -17,7 +17,7 @@ SEED = 1804
 NAME = "They Have Only Found the Half"
 DESCRIPTION = "There was a dog in Oregon and he was off his food, which wasn't like him. He's a Great Dane. And they've took him to the vet's, and she's had a feel, and she's done him an X-ray. And she's put it up on the light, and she's had to get somebody. You couldn't see dog. It was just socks. And they've opened him up and she's got hold of one end and she's pulled. And she's pulled. And there's one gone in the tray, and there's another one, there's a nice blue one. It was forty-three and a half. And they've laid them all out on a table to dry. And there were none of them that matched. So he'd not had a pair, he'd gone round and had one of each. And the lady said well, that's where they are then. She'd been blaming the machine."
 SUBJECT = "a Great Dane that ate forty three socks, seen on an X-ray"
-PARTS = {"nucleus": "Onlyahat", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Onlyahat", "membrane": "Justtheonebiscuit", "cytoplasm": ("Bubbles", "even"), "sky": "Lattice"}
 ORIGIN = {
     "maker": "a living dog who had been off his food",
     "today": "a vet who had to get somebody",

@@ -38,9 +38,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, borders as BD, ribbons as RB, murals as ML, storeys as SO, cutaways as CA, crosssections as XS, insides as IN, outsides as OT, whereabouts as WA, premises as PZ, excursions as EU, destinations as DE, daysout as DY, farafield as FA, bigpictures as BP, talltales as TA, tallorders as TO, farfetched as FF, oversized as OV, extralarge as XL, outsize as OS, fulllength as FL, headroom as HR, fullstretch as FS, overhead as OD, skyhigh as SY, tallstorey as TY, standingroom as SR, outings as OU  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, borders as BD, ribbons as RB, murals as ML, storeys as SO, cutaways as CA, crosssections as XS, insides as IN, outsides as OT, whereabouts as WA, premises as PZ, excursions as EU, destinations as DE, daysout as DY, farafield as FA, bigpictures as BP, talltales as TA, tallorders as TO, farfetched as FF, oversized as OV, extralarge as XL, outsize as OS, fulllength as FL, headroom as HR, fullstretch as FS, overhead as OD, skyhigh as SY, tallstorey as TY, standingroom as SR, highandlow as HL, outings as OU  # noqa: E402
 
-MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES, **BD.BORDERS, **RB.RIBBONS, **ML.MURALS, **SO.STOREYS, **CA.CUTAWAYS, **XS.CROSSSECTIONS, **IN.INSIDES, **OT.OUTSIDES, **WA.WHEREABOUTS, **PZ.PREMISES, **EU.EXCURSIONS, **DE.DESTINATIONS, **DY.DAYSOUT, **FA.FARAFIELD, **BP.BIGPICTURES, **TA.TALLTALES, **TO.TALLORDERS, **FF.FARFETCHED, **OV.OVERSIZED, **XL.EXTRALARGE, **OS.OUTSIZE, **FL.FULLLENGTH, **HR.HEADROOM, **FS.FULLSTRETCH, **OD.OVERHEAD, **SY.SKYHIGH, **TY.TALLSTOREY, **SR.STANDINGROOM})
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES, **BD.BORDERS, **RB.RIBBONS, **ML.MURALS, **SO.STOREYS, **CA.CUTAWAYS, **XS.CROSSSECTIONS, **IN.INSIDES, **OT.OUTSIDES, **WA.WHEREABOUTS, **PZ.PREMISES, **EU.EXCURSIONS, **DE.DESTINATIONS, **DY.DAYSOUT, **FA.FARAFIELD, **BP.BIGPICTURES, **TA.TALLTALES, **TO.TALLORDERS, **FF.FARFETCHED, **OV.OVERSIZED, **XL.EXTRALARGE, **OS.OUTSIZE, **FL.FULLLENGTH, **HR.HEADROOM, **FS.FULLSTRETCH, **OD.OVERHEAD, **SY.SKYHIGH, **TY.TALLSTOREY, **SR.STANDINGROOM, **HL.HIGHANDLOW})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -1581,6 +1581,16 @@ ABOUT = {
     "Halfofhimishome": "a dog as long as four flights of stairs",
     "Straightfromthesheep": "a sheep knitting a jumper off her own back",
     "Dontclapyet": "a hippopotamus on a wire with a parasol",
+    "Justtheonebiscuit": "a dog on top of the furniture after one biscuit",
+    "Setittofour": "a toaster that has sent it past the moon",
+    "Notsomuchmustard": "a sandwich from the floor to the roof",
+    "Withastraw": "an anteater at a very tall milk shake",
+    "Mindthecarpet": "a rhinoceros on a pogo stick",
+    "Giveitabang": "a bottle upside down that will not, and those who are helping",
+    "Thebottomline": "an owl having its eyes tested",
+    "Shutitquickly": "a wardrobe that has been opened, and who was in it",
+    "Makeawish": "a tortoise on a birthday cake with a hundred and fifty candles",
+    "Itwasbyatree": "a squirrel with a map on which it is by a tree",
     "Observatory": "an observatory with its dome open and its wall off",
     "Museum": "a museum after closing, when the mummy goes for a walk",
     "Reefwall": "the wall of a reef, with somebody in every hole",
@@ -2555,7 +2565,7 @@ QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Br
          "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
-         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, *BD.BORDERS, *RB.RIBBONS, *ML.MURALS, *SO.STOREYS, *CA.CUTAWAYS, *XS.CROSSSECTIONS, *IN.INSIDES, *OT.OUTSIDES, *WA.WHEREABOUTS, *PZ.PREMISES, *EU.EXCURSIONS, *DE.DESTINATIONS, *DY.DAYSOUT, *FA.FARAFIELD, *BP.BIGPICTURES, *TA.TALLTALES, *TO.TALLORDERS, *FF.FARFETCHED, *OV.OVERSIZED, *XL.EXTRALARGE, *OS.OUTSIZE, *FL.FULLLENGTH, *HR.HEADROOM, *FS.FULLSTRETCH, *OD.OVERHEAD, *SY.SKYHIGH, *TY.TALLSTOREY, *SR.STANDINGROOM, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, *BD.BORDERS, *RB.RIBBONS, *ML.MURALS, *SO.STOREYS, *CA.CUTAWAYS, *XS.CROSSSECTIONS, *IN.INSIDES, *OT.OUTSIDES, *WA.WHEREABOUTS, *PZ.PREMISES, *EU.EXCURSIONS, *DE.DESTINATIONS, *DY.DAYSOUT, *FA.FARAFIELD, *BP.BIGPICTURES, *TA.TALLTALES, *TO.TALLORDERS, *FF.FARFETCHED, *OV.OVERSIZED, *XL.EXTRALARGE, *OS.OUTSIZE, *FL.FULLLENGTH, *HR.HEADROOM, *FS.FULLSTRETCH, *OD.OVERHEAD, *SY.SKYHIGH, *TY.TALLSTOREY, *SR.STANDINGROOM, *HL.HIGHANDLOW, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
 PICTURES = (QUIET & set(MB.MEMBRANES)) - {"Veins", "Knitting", "Crazing", "Stitches", "Woodgrain", "Netting"}    # walls drawn a step lighter; these six cover too much for it
 CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
 

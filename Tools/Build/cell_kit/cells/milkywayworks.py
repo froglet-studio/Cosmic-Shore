@@ -474,7 +474,7 @@ SHOTS = {
     "up": look(M(HOLE + 0.02, 230, -150)[0], M(HOLE - 0.12, 60, 20)[0], 108, M(HOLE, 0)[1]),
     "works": look(M(HOLE + 0.58, 60, 170)[0], M(HOLE - 0.05, 20, 30)[0], 106, M(HOLE + 0.2, 0)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Rails", "cytoplasm": ("Midnight", "streams"), "sky": "Didyouhearthat"}
+PARTS = {"nucleus": "Peel", "membrane": "Withastraw", "cytoplasm": ("Midnight", "streams"), "sky": "Didyouhearthat"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

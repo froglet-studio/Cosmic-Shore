@@ -503,7 +503,7 @@ SHOTS = {
     "band": look(lane(2.62, 10, 130)[0], lane(1.7, 0, 90)[0], 104, lane(2.3)[1]),
     "far": look(-F * 760 + S * 760 + UP * 560, UP * 280, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "PaperChains", "cytoplasm": ("Kitchen", "streams"), "sky": "Whichnumber"}
+PARTS = {"nucleus": "Peel", "membrane": "Mindthecarpet", "cytoplasm": ("Kitchen", "streams"), "sky": "Whichnumber"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

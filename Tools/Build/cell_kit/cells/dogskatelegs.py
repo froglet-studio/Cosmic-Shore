@@ -17,7 +17,7 @@ SEED = 1827
 NAME = "He Does His Own Steering"
 DESCRIPTION = "There's a bulldog in Peru and they've got him a skateboard. And bulldogs don't go far, as a rule, they do the end of the road and have a sit down. But he's got on it, and he's pushed off with his back foot, and he's away. He leans. And they wanted to put him in the record book, so they've got thirty people stood in a line with their legs apart. And he's looked at it. And he's gone through the lot. And he's steering. You want to see his face, he's got his cheeks blowing back. And the thirtieth one was a policeman. And he's come out the other end and he's not stopped, he's gone on down to the front and had a look at the sea. And he had a paddle. And he came back the same way, and some of them were still stood there. He did them again."
 SUBJECT = "Otto, a skateboarding bulldog going through a human tunnel of legs in Lima"
-PARTS = {"nucleus": "Andtheyreoff", "membrane": "Veins", "cytoplasm": ("Spark", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Andtheyreoff", "membrane": "Justtheonebiscuit", "cytoplasm": ("Spark", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "a living bulldog who leans",
     "today": "thirty people with their legs apart",

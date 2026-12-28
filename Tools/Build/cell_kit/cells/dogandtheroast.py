@@ -246,7 +246,7 @@ SHOTS = {
     "other dog": eye([160, -480, -1080], [260, -740, -620], 78),
     "fire": eye([760, 260, -860], [-160, -240, 420], 104),
 }
-PARTS = {"nucleus": "Yourmove", "membrane": "Flames", "cytoplasm": ("Fanfare", "even"), "sky": "Nearlycalm"}
+PARTS = {"nucleus": "Yourmove", "membrane": "Justtheonebiscuit", "cytoplasm": ("Fanfare", "even"), "sky": "Nearlycalm"}
 FLORA = [
     {"species": "Cholla", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},

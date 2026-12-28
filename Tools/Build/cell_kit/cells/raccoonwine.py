@@ -17,7 +17,7 @@ SEED = 1722
 NAME = "He Had Started on the Bottom Shelf"
 DESCRIPTION = "He's come in to open up, he's got his keys. And there's glass everywhere. There's bottles all over the floor. And he's thought, we've been robbed. And there's nothing gone. The till's all right. It's just the one shelf, it's the bottom one, and it goes along, there's whisky, and there's rum, and there's the one that's like peanut butter. And he's followed it. It goes round the corner, it's all wet, there's little hands. And there's a raccoon. It's flat out on the floor by the toilet, face up. It's got its arms out. It'd come in through the ceiling. And he's rung the lady and she's come with a box, and she's said, is it breathing, and it's snored. And they've let it sleep it off. It had a bit of a head. They let it go on the Sunday, and it wouldn't look at anybody."
 SUBJECT = "A drunk raccoon asleep on its back on the floor of a liquor store after drinking the bottles"
-PARTS = {"nucleus": "Overdue", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Trench"}
+PARTS = {"nucleus": "Overdue", "membrane": "Justtheonebiscuit", "cytoplasm": ("Drop", "even"), "sky": "Trench"}
 ORIGIN = {
     "maker": "a living raccoon who is not well",
     "today": "a man with his keys",

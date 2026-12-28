@@ -1076,6 +1076,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Halfofhimishome | a dog as long as four flights of stairs | still | dogs, snakes, stairs, doors |
 | Straightfromthesheep | a sheep knitting a jumper off her own back | still | sheep, goats, wool, washing |
 | Dontclapyet | a hippopotamus on a wire with a parasol | still | bridges, balance, heavy things up high |
+| Justtheonebiscuit | a dog on top of the furniture after one biscuit | still | dogs, shelves, things out of reach |
+| Setittofour | a toaster that has sent it past the moon | still | breakfast, the moon, rockets, kitchens |
+| Notsomuchmustard | a sandwich from the floor to the roof | still | picnics, lunch, layers |
+| Withastraw | an anteater at a very tall milk shake | still | noses, milk, ice cream, ants |
+| Mindthecarpet | a rhinoceros on a pogo stick | still | springs, jumps, neighbours, heavy things |
+| Giveitabang | a bottle upside down that will not, and those who are helping | still | bottles, corks, lids, waiting |
+| Thebottomline | an owl having its eyes tested | still | reading, spectacles, letters, owls |
+| Shutitquickly | a wardrobe that has been opened, and who was in it | still | coats, doors, cupboards, bears |
+| Makeawish | a tortoise on a birthday cake with a hundred and fifty candles | still | birthdays, cake, candles, great age |
+| Itwasbyatree | a squirrel with a map on which it is by a tree | still | squirrels, nuts, digging, maps, lost things |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

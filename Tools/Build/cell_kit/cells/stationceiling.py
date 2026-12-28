@@ -516,7 +516,7 @@ SHOTS = {
     "between": look(at_(0.86, 60, 190)[0], UP * 740, 112, UP),
     "stairs": look(UP * (R + 60) + F * 130 - S * 60, UP * 900, 112, F),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Trellis", "cytoplasm": ("Pockets", "layers"), "sky": "Veil"}
+PARTS = {"nucleus": "Peel", "membrane": "Mindthecarpet", "cytoplasm": ("Pockets", "layers"), "sky": "Veil"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
