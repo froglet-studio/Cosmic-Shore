@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Came Round by the Path Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Came Round by the Path
+  Description: The core is the flask. It is a tartan one. There are six of them on the rope. They have been eleven days on the north side, and they have had to sleep in a bag on a nail, and Mr Vickers has lost an eyebrow. Nobody has ever done it. They have got a flag. He got one hand over the top this morning, and then he got his chin over, and there was a pair of shoes. They were quite sensible shoes. She has got a folding chair. She comes up most days, she said, if it is dry. It is only the path, you get it by the car park. And she has asked how many of them there are, because she has only got the one cup. And there is a lady coming up behind her with a pram.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 93864a45af71e6b691f9cfd0c6e14cce, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 38cbaa711900c92dae84d53bd5425e69, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6e08b0dbe868bb23e12efd60c75ba35f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 304053200
+    RestlessExitVolume: 304050000
+    FrenzyEnterVolume: 304104600
+    FrenzyExitVolume: 304095000

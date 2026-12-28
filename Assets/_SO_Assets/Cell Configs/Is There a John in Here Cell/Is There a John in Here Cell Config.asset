@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is There a John in Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is There a John in Here
+  Description: The core is the badge. It was John's idea. He had met another one on a train, and they got on ever so well, and he thought that there might be a few more. So he put a card in a window. There are two hundred and sixty of them. They have all got a badge on, and a cup of tea, and it was going very nicely, and they had got as far as the minutes. And the lady who does the tea put her head round the door. She said that there was a car with its lights on, and she said, is there a John in here. And they have all stood up. She has said no, the tall one. She has said the one with the hat. And right at the back there is a man called Keith, who only came in to get warm, and he has not stood up, and they are all looking at him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d9fad907af1e3ab435b4c0be85a5e106, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3668dac9ded7bb4768f60ae1d8fe0f1e, type: 3}
+  Sky: {fileID: 2100000, guid: 1caae5a01ceb5e0a3f50c60b503131aa, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7ba282b290fd43c2de6df510fd650fe5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9f601b3b2516a3c7d5023b005017f06d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 16300
+    RestlessExit: 16100
+    FrenzyEnter: 29800
+    FrenzyExit: 29200
+    RestlessEnterVolume: 341295200
+    RestlessExitVolume: 341292000
+    FrenzyEnterVolume: 341355600
+    FrenzyExitVolume: 341346000
