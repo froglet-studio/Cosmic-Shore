@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Last One Sat There and Everybody Said No You Have It Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Last One Sat There and Everybody Said No You Have It
+  Description: There was a poplar and it was cut up for sticks. And it was a hundred and seventy of them were in it, and they were two and two and stuck together at the top. And you pull them and they go crack. And there was a table with a round cloth, and there were eleven round it. And there had been a fish. And there was one left in the dish, it was sat there in its steam in a sort of a skirt. And somebody said, you have it. And they had said, no, you have it. And an aunt had said she could not. She said that she would burst. And it was turned round so that it was in front of the uncle, and he had turned it round so it was in front of the grandmother. And it had gone round like that four times. And it was not getting any hotter. And there was a boy who had a lot to say about it and he was looked at. And there were two sticks came up from under the table. They were quite low down. And they were held the wrong way and one of them was a pencil. And it had gone up and it had wobbled and it was over the soup. And nobody had breathed. And it had gone down out of sight. And there was a small noise of somebody who has burnt their mouth and does not mind. And the grandmother had said, well, that is that then. Fly in along the sticks, through the steam, round the core, and no, you have it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1c09644401e47008eac57a35ab45fad4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 16af47fbd08058bef4e4c56a040646ae, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 58398200
+    RestlessExitVolume: 58395000
+    FrenzyEnterVolume: 58446600
+    FrenzyExitVolume: 58437000

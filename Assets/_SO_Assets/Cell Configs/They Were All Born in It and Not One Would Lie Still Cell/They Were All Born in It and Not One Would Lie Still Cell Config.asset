@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were All Born in It and Not One Would Lie Still Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were All Born in It and Not One Would Lie Still
+  Description: There was a bed and it was built in the room, and it had never been out because it would not go through the door. And it had four posts and they were as thick as your leg, and there was a man had cut a vine going up. And there was a roof and there were curtains. And a king had slept in it, or somebody had said that he had. And there was one born in it in a snow storm, and there was one that they had to fetch the vicar to. And they had all of them jumped on it. And it was a boat, and there was a crocodile and he lived down the end. And there was a man who was brought back from a long way off and they had put him in it. And he had looked up at the roof of it, there was a bird cut there in the wood where only the person lying down would see it. And he had known that bird since he was born. He had said, there you are. And there was thunder. And there was one had come in, and then there was one come in with a rabbit, and there was the dog. And that was seven. And there was a hand had come up over the edge, and nobody had said a word. And they had all of them breathed in. And there was just room. Fly in through the curtains, up to the bird, round the core, and budge up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9c71cafb3f558458a313c3b057b8f675, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2c1f8990bd80ae430eba90322afcab24, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 49794200
+    RestlessExitVolume: 49791000
+    FrenzyEnterVolume: 49840600
+    FrenzyExitVolume: 49831000

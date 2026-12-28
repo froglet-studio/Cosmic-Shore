@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Every Stone on the Beach Was Trying to Get to Norfolk Cell Config
+  m_EditorClassIdentifier:
+  CellName: Every Stone on the Beach Was Trying to Get to Norfolk
+  Description: There was a beach and it was all stones, and it was leaving. It was going along a bit at a time, every wave took it up at a slant and it put it down a bit to the side. And there was a town that had it, and the next town had it in the end. And they had put in walls. They were oak and they had bolts in them as big as a fist, and they went down into the water and there was weed. And it had stopped. It had heaped up all on the one side as high as your head, and on the other side you could jump off. And you could hear it at night. It was all the stones saying, is this it. And there was a stone and it had a hole in. And it had come from the cliff at the far end and it was a thousand years it had been going. And a small girl had it, and she had put it on a string. And she went home on the train with it round her neck. And she lived in Norfolk. And it was by her bed. And it had looked round. And there was no noise. And it was a good while before it had said anything, it was about eleven at night. It had said, well. And there is a wall and there are all of the others. And they are nearly over the top. Fly in between the walls, along the stones, round the core, and is this it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3213cb67325897ff42168a229ba02e6d, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ed0b20d4468be065f4fbb21db733c38, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f42082da424d263243edc8dbb384bd9b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 52561200
+    RestlessExitVolume: 52558000
+    FrenzyEnterVolume: 52608600
+    FrenzyExitVolume: 52599000

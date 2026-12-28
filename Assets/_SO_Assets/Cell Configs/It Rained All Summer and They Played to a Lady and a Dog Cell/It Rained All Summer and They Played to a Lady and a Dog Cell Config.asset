@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Rained All Summer and They Played to a Lady and a Dog Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Rained All Summer and They Played to a Lady and a Dog
+  Description: There was a park and there was a bandstand and it was all iron lace and wood, and somebody had painted it five colours. And there were twelve men who had come from the pit. And they had red coats and there was coal in their necks. And it was on a Sunday at three. And it had rained. And there were two hundred chairs put out and there was one lady, and she had an umbrella, and she had a small dog. And the man with the stick had looked at the chairs, and he had looked at them. And he had put up his collar. And they did the overture. And it was coming off of the roof like a bead curtain. And they did the selection. And she had clapped, and it is not loud, with gloves. And it was every Sunday it was like that, and it was June and it was July. And the dog knew all of the bits. He got up for the march. And it was the last one in September. And she was not there. And they had sat there with their hats on the floor, and nobody had liked to start. And there was a dog had come over the grass and he was pulling, and he had a lady on the other end with a stick. And she had sat down. And the sun came out. And nobody took any notice of it. Fly in between the legs, up to the roof, round the core, and three o clock on Sunday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8ef1224d0cd0c2b976b5f20c3a77a47c, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: acd13a1fcd99caecf0d5a9cbb4c7e08e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8b6f88f3e2246f6f1fc4cf0548af559e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 67668200
+    RestlessExitVolume: 67665000
+    FrenzyEnterVolume: 67715600
+    FrenzyExitVolume: 67706000

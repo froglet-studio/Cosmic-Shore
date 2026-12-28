@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Motto Was in Latin and It Said Mind Your Head Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Motto Was in Latin and It Said Mind Your Head
+  Description: There was a man who had done something for a king. It was at a river, and he had held the horse. And the king had said, what do you want, and he had said a shield. And he was asked what he would like on it. And he had only ever had the one wood. So it was acorns, and there were four of them. And there had to be something to hold it up at each side and he was asked, and he had said a squirrel. He had said a badger. And they had cut it in oak and it was as big as a door, and it had gone up over the fire. And there was a bit of a ribbon under it for the words. And he could not think of any. And there was a beam there, and he was a tall man. And there were his sons and there were the sons of them, and they had lost it at cards and they had won it back, and there was one was a bishop. And they had all of them had that bump. And there was a roof came in. And the badger had been carrying most of it, if you look at his arms. And there is a man on a step ladder. He has got a bulb in his teeth. And he was reading it. He had never read it, it was just always there. And he had stood up. Fly in under the ribbon, up by the badger, round the core, and mind your head.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 49bbf4ba7fad548ffe23c1fd8006a1dc, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7e880be82309708941fab80d123ec840, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fd5f2918d7169b00ccc0a05f796ff81c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 7300
+    FrenzyExit: 6700
+    RestlessEnterVolume: 45290200
+    RestlessExitVolume: 45287000
+    FrenzyEnterVolume: 45336600
+    FrenzyExitVolume: 45327000

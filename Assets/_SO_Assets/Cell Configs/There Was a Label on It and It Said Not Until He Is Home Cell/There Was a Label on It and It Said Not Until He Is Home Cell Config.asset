@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Label on It and It Said Not Until He Is Home Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Label on It and It Said Not Until He Is Home
+  Description: There was a cellar and it was down eleven steps, and there was a rack and it was full of bottles and they were all lying on their sides. And you were not to wake them. And there was a man had put them all in himself and he had wrote on them. And there was one for the wedding, and there was one that said, for when it is raining. And there was one at the end. And it said, not until he comes home. And there was a spider who had started on it that same week. And she had done it all over in white, and then it was her daughter. And there was a butler and he would come down with a candle, and he would do the ones on the top. And he did not dust that one. And there was a war and there was another war. And there were some people came to stay who drank it all, and they were not asked. And he had put a coal sack in front of it. And it was forty one years. And there was a knock and there was a man at the kitchen door. And he was old and he had a paper bag. And he had said, I am a bit late. And the butler had looked at him, and he had gone down the eleven steps. And there was a sort of a small noise when he had picked it up. That was the last of the web. It had gone to vinegar. And they had drunk every drop. Fly in between the bottles, round by the steps, round the core, and I am a bit late.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e5beb17c4f1f84b81ac3ecc264436e15, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1c7833f03e4332d8de05763598a15d3e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 25614200
+    RestlessExitVolume: 25611000
+    FrenzyEnterVolume: 25661600
+    FrenzyExitVolume: 25652000

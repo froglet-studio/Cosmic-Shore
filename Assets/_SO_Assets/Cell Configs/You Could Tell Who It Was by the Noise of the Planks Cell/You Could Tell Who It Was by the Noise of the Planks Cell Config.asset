@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Could Tell Who It Was by the Noise of the Planks Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Could Tell Who It Was by the Noise of the Planks
+  Description: There was a lake and they had gone out in it with trees, and they had stood them up in the mud and leaned on them. And it was four hundred trees. And they had put a floor on it and there was a house on the floor. And there was a walk out to it and it was one plank wide with a bend in it, and that was so you would have to know. And there was a fire in the middle on a stone, and everybody was all round it, and there were the cows as well. And you could hear it. It was the water under the bed. And if somebody dropped a spoon then it had gone, and there were nine hundred years of spoons. And there was an old man could not see and he sat by the door. And he would say, that is your aunt. And it was. He did it by the boards. And there was a night in the winter and there was somebody on the walk, and it was a long way out and it was slow. And they had all of them stopped with their dinner. And he had put his head on one side. And he did not know it. And it had come round the bend. It had known about the bend. And he had stood up, and his chair had gone over. And he said, she has got a bad foot now but that is her. And they had put some more on the fire. Fly in along the planks, mind the bend, round the core, and say who it is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 653603614f9c8fff236e427194557a14, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 24ab2b9df787cd452decd03b1131bb00, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 52647200
+    RestlessExitVolume: 52644000
+    FrenzyEnterVolume: 52695600
+    FrenzyExitVolume: 52686000

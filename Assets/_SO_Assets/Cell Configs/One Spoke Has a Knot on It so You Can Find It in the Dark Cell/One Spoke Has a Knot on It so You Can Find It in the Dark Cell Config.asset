@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Spoke Has a Knot on It so You Can Find It in the Dark Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Spoke Has a Knot on It so You Can Find It in the Dark
+  Description: There was a wheel and it was as high as a man, and it was teak and it had brass let in. And there were ten handles and they were all of them as smooth as an egg. And there was one that had a bit of string worked round it in a knot. And that is the king one. If that is on the top then you are going straight on. And there was a night with no moon, and there was no light since the light had gone over the side with the shed that it was in. And there was a boy had it because the man was hurt. And he could not see his hands. And it kicked. It had took him right off his feet, he went up over the top and he came down on the other side, and he had still got hold of it. And there was all that wood and water going by in the black. And he had put his hand along. And there was one, and it was smooth, and there was one. And there was the knot. And it was a bit wet and it was where it was. And he had hung on to that. And somebody had shouted out of the dark, how is she heading. And he had said, straight on. And there was a bit of grey came up. And there were all of them on the deck in a heap, and they had looked at him. And it was a Tuesday and there was a gull. Fly in between the spokes, round with the rim, round the core, and feel for the knot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4ab909f2b53a1438c0a57f77d4bef51c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 587ac7f10ff073b7aef2c5a44717d9cd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 7700
+    FrenzyExit: 7100
+    RestlessEnterVolume: 32291200
+    RestlessExitVolume: 32288000
+    FrenzyEnterVolume: 32339600
+    FrenzyExitVolume: 32330000

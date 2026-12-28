@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Were All Born in It and Not One Would Lie Still to The Devil Came to the Back Door and Went Home in Hooks (2026-12-27, `claude/forest-cells-197`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{fourposterwood,bandstandwood,crannogwood,groynewood,howdahwood,hornbookwood,shipswheelwood,winerackwood,chopstickwood,haywagonwood,coatofarmswood,avenswood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Were All Born in It and Not One Would Lie Still: in through the curtains, up to the bird, round the core, and budge up.
+- [ ] It Rained All Summer and They Played to a Lady and a Dog: in between the legs, up to the roof, round the core, and three o clock on Sunday.
+- [ ] You Could Tell Who It Was by the Noise of the Planks: in along the planks, mind the bend, round the core, and say who it is.
+- [ ] Every Stone on the Beach Was Trying to Get to Norfolk: in between the walls, along the stones, round the core, and is this it.
+- [ ] The King Said Left and the Elephant Knew a Better Road: in under the elephant, up by the trunk, round the core, and she knows a better road.
+- [ ] He Hit It With A to F and He Ran All the Way to L: in by the handle, along the letters, round the core, and what is that.
+- [ ] One Spoke Has a Knot on It so You Can Find It in the Dark: in between the spokes, round with the rim, round the core, and feel for the knot.
+- [ ] There Was a Label on It and It Said Not Until He Is Home: in between the bottles, round by the steps, round the core, and I am a bit late.
+- [ ] The Last One Sat There and Everybody Said No You Have It: in along the sticks, through the steam, round the core, and no, you have it.
+- [ ] They Got It All in and There Was Somebody Asleep on Top: in at the back, up through the hay, round the core, and mind the dog.
+- [ ] The Motto Was in Latin and It Said Mind Your Head: in under the ribbon, up by the badger, round the core, and mind your head.
+- [ ] The Devil Came to the Back Door and Went Home in Hooks: in between the hooks, down to the ball, round the core, and look at your socks.
+
 ## 🔴 Twelve forests, They Pushed It All the Way and It Was a Foot Too Short to The Sign Said No Swinging and He Had Written It Himself (2026-12-27, `claude/forest-cells-196`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{siegetowerwood,xylothequewood,bushbabywood,lutewood,harpsichordwood,bassoonwood,yokewood,helleborinewood,quillwortwood,rattlewood,bullroarerwood,wingnutwood}.py`.

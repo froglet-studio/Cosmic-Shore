@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Got It All in and There Was Somebody Asleep on Top Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Got It All in and There Was Somebody Asleep on Top
+  Description: There was a field and it was down, and it was dry, and there was a cloud. It was only the one and it was over the church. And they had all come. And there was the wagon and it was elm and ash, it was made by the same man who did the coffins, and it was blue. And they had pitched it up, and there was one on the top who made the corners. And it went up as high as a house. And you could hear the cloud. And there was the vicar had took his collar off, and there was a lady had come in her good shoes. And there was a dog had got a rabbit to look for and it had gone in at the one side and it had not come out. And they had got the last bit on. And there was one drop. It was as big as a penny. And they had run. And it had gone in under the roof with the sky coming down behind it like a cart of coal. And they had all stood there in the door and laughed. And somebody said, who made the corners. And they had looked up. And he was on top with his arms out, and he had gone past the owl. And he had hay in his mouth. And they had left him. And there was a wag in the hay. It was about half way down. Fly in at the back, up through the hay, round the core, and mind the dog.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1d82ab8ad591c351bdfb44f6d92ed2bd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 83a8e0baac91f76f06e3e45eeeba08d5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 41150200
+    RestlessExitVolume: 41147000
+    FrenzyEnterVolume: 41197600
+    FrenzyExitVolume: 41188000

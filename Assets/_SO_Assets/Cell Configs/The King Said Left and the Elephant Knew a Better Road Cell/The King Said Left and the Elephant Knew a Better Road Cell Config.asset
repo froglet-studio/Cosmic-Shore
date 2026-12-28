@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The King Said Left and the Elephant Knew a Better Road Cell Config
+  m_EditorClassIdentifier:
+  CellName: The King Said Left and the Elephant Knew a Better Road
+  Description: There was an elephant and they had put a house on her. And it was teak and it was gold and it had a roof with a point. And there were six men to lift it on, and they had done up a strap, and she had breathed in while they did it. And there was a king got in up a ladder. And there was a band, and there was a road and it had petals on it. And he had said, left. And she went right. And there was a man behind her ears with his toes, and he had said to her, please. And she had gone along by the river. And there were ladies washing and there was a king going by over the wall. And they had looked at him, and he had looked at them. And he had not been down there before. There was a woman had a baby on a step and there was a place where the bridge was gone. And she had stopped, and she stopped there a good while. She had put her ears out. And he had seen all of it, there was nowhere else to look. And the strap had come round, since she had breathed out. And the house had gone over on the one side. And he was holding on to a curtain. And it was there for him to see, the wrong way up. And he said, who did you say was in charge of the bridge. Fly in under the elephant, up by the trunk, round the core, and she knows a better road.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fedcb88c21b75408352c01172a56cf75, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1cb5d0a8420b904922dba3d5b463e2ec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 25440200
+    RestlessExitVolume: 25437000
+    FrenzyEnterVolume: 25487600
+    FrenzyExitVolume: 25478000
