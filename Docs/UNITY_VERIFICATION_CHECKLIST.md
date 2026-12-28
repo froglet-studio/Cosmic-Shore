@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, He Could Hear Water Going Somewhere and He Got Up Again to Nothing Happened and Nothing Happened and Then It Did (2026-12-27, `claude/forest-cells-176`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{beaverlodgewood,drunkenforestwood,clapperwood,marimbawood,maracawood,shadoofwood,panpipeswood,lychgatewood,corduroywood,choppingboardwood,picnicwood,churnwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Could Hear Water Going Somewhere and He Got Up Again: in at the front, round the core, over the shelf, and out along the dam.
+- [ ] They Had Not Had a Drop and It Was the Ground That Went: in between the trunks, over the ice, round the core, and walk in a straight line.
+- [ ] Scene One Take Forty and the Tree Has Forgotten Its Line: in through the jaws, round the core, under the lights, and quiet please.
+- [ ] It Takes Three People and They Have to Get On: in at the low end, along the bars, round the core, and off at the top.
+- [ ] It Was Full of What It Had Been Going to Say: in by the cut, in with the seeds, round the core, and mind her feet.
+- [ ] The Stone Did All the Work and Nobody Ever Said So: in under the pole, round the bucket, past the stone, and say thank you.
+- [ ] They Had Been Reeds and the Wind Knew All of Them by Name: in over the ends, along the row, down a long one, round the core, and breathe out.
+- [ ] There Was a Wedding and a Funeral and Only the One Roof: in from the lane, under the oak, round the core, and out on the other side.
+- [ ] It Was All Lumps and It Was Over a Thing With No Bottom: in along the logs, round, and round again, over the soft bit, and hold on to your hat.
+- [ ] She Said It Was the Onion and the Board Said Nothing: in under the knife, round the rings, over the loaf, round the core, and blow your nose.
+- [ ] Somebody Heavy Got Up and It Was All in the Ants: in along the bench, over the cloth, round the jelly, and do not get up.
+- [ ] Nothing Happened and Nothing Happened and Then It Did: in at the side, down past the stick, round the butter, and keep kicking.
+
 ## 🔴 Twelve forests, The Bishop Was Only Going to Put His Hand on It to She Shouted Contact and It Went Over Once and Coughed (2026-12-27, `claude/forest-cells-175`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{banisterwood,jackplanewood,crosscutwood,dovetailwood,acorncupwood,crowsnestwood,toyarkwood,gavelwood,gildedwood,waterclockwood,dugoutwood,propellerwood}.py`.

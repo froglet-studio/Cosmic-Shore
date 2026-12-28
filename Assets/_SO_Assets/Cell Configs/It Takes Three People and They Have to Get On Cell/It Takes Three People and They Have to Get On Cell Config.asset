@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Takes Three People and They Have to Get On Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Takes Three People and They Have to Get On
+  Description: It was rosewood, and it had been hit by lightning. That was why he had taken it. It was already dead, and he had knocked on it with his finger, and it had said, yes? And he cut it in bars. And he hung them up on a string and he knocked on every one. And if it was flat he took a bit off the end, and if it was sharp he took a bit off the middle. And he went round to his neighbours for gourds. And each of them got a gourd that was the size of what it had to say. And there was a big one, and it said, doom, and you had it in your stomach. And there was a little one no longer than a hand, and it could only say, tink. And the three of them stood along it. There was the grandmother, down at the low end. She had not talked to her sister since the wedding. And there was the sister. And there was a boy in between, he had to do the tune, he had to keep getting under their arms. And they did not look at each other. And the grandmother went, doom. And the sister went, dink a dink. And he was in the middle of it, and it was going through him from both sides. And it was all one tree. And round about the fourth time, one of them laughed. Nobody saw which. Fly in at the low end, along the bars, round the core, and off at the top.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ae8030c2f9f769369ff53ac39428040, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 61c9ff2e3e15132159fd8093dddfd10c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 22026200
+    RestlessExitVolume: 22023000
+    FrenzyEnterVolume: 22073600
+    FrenzyExitVolume: 22064000
