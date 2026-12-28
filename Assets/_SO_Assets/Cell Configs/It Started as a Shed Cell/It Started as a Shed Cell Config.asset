@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Started as a Shed Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Started as a Shed
+  Description: The core is the end of the watering can. He only wanted somewhere to put the mower. So he built a shed, and there was a bit of wood left over, and it seemed a shame. The second one was for the wood. And then you want somewhere to keep the paint, and somewhere to sit while it dries. There are two hundred and six of them now, on top of each other, and there is a small railway for the tea. One of them is just string. He has got an upstairs one for best. He came down here for a bit of peace and quiet, and there is a waiting list. His wife has got the house, she says it is lovely. And he still can not find the mower. It is in the first one. It is behind everything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3db8ed26e66dea41dd171b7fbf6f6d96, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c1fef4264ee5b3cfadeb56428ae74afa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: eaef5dc545a81c2415a1fae38a3ec899, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 98a1ccfbc8c3c65dd36ef6a972d41dc7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a3c4f7064e3e0f9a72c3d241790ac0c5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 344227200
+    RestlessExitVolume: 344224000
+    FrenzyEnterVolume: 344280600
+    FrenzyExitVolume: 344271000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Two of the Pages Were Stuck Together Cell Config
+  m_EditorClassIdentifier:
+  CellName: Two of the Pages Were Stuck Together
+  Description: The core is the heel. It is a lovely heel, everybody says so. It was a pattern out of a magazine, and it was for a sock, and she does what it says. And two of the pages were stuck together, it was jam. So it is a sock as far as the instep, and then it is a tent for four. It has got a groundsheet and a flap. There are some people in it, they saw that it was up and they thought that it was the site. They are very happy. They have asked where the taps are. And then it turns over, and it is a cosy for a pot. It is her nephew's birthday. He has got one foot in it already and he has said that it is just what he wanted. He is a very nice boy. He is hopping. She has started the other one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f2b151ee3bbf91d49abfcf13d811dd2d, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3c41f2f8eb4a0868c799ea6c067a283b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 91c26f5993e55670f643b815143f4aaf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 326438200
+    RestlessExitVolume: 326435000
+    FrenzyEnterVolume: 326491600
+    FrenzyExitVolume: 326482000

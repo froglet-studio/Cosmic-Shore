@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Threw a Small Bit of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Threw a Small Bit of It
+  Description: The core is the bottom of the tree. He threw a stick for the dog, it was only a small one, and she was gone for quite a time. And she has brought it back. She has brought the rest of it as well. It has got the roots on, and there is some of the field on the roots. There are nine rooks up at the other end, and a man called Clive, who was half way through a branch. She has put it down at his feet, and she has gone back a bit, and she is wagging. She is a very good dog. There are the others over there, look. She has brought a lamp post, and a gate, and an oar, and the far end of a pier. He has said that it was a lovely fetch. She is looking at the tree, and she is looking at him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9b8df3cc2e80842fc214eac52075c10c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fd35a9fe795c240ddf3e466dfdada8b7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c3b08bb0fcef248401aa2fd7688281c9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 320671200
+    RestlessExitVolume: 320668000
+    FrenzyEnterVolume: 320728600
+    FrenzyExitVolume: 320719000

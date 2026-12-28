@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Come to Give It Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Come to Give It Back
+  Description: The core is the helmet. He will get to that. It was a very good party. He can remember the first bit, and he can remember somebody singing, and then he woke up, and there was a lamp post in the bed. So he has got up ever so early. He has got it under his arm, and he is on his toes, and it is a long one, and every time that he turns to see if there is anybody coming it goes along all of the dustbins. There are sixteen lamp posts in the street and a hole. He has only got to put it in the hole and go home. They are all at the window. They have been there since the first bin. Nobody has said a word. And the policeman is stood by the hole with nothing on his head, and he has got his hand out for the other thing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 657be29cd4a692624859e8cfd35c81dd, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2cf76921cab4308a5b798af1190848f5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e1bd2c672427002ac4284408a46cb2d1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13000
+    RestlessExit: 12800
+    FrenzyEnter: 25500
+    FrenzyExit: 24900
+    RestlessEnterVolume: 325813200
+    RestlessExitVolume: 325810000
+    FrenzyEnterVolume: 325873600
+    FrenzyExitVolume: 325864000

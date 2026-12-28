@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has All Gone Down Your End Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has All Gone Down Your End
+  Description: The core is the full stop. It came off at about a quarter past two. The banner was for the town, it is two hundred and six years old. They wanted somebody to hold each end, and Leonard said that he would, and Leonard is seven foot. And on the other end there is Dot. Nobody thought. It was all right as far as the bank. Then the T went, and it took the O with it. It has all gone down her end, there are nineteen letters and a picture of the bridge, and she has got her knees bent. She will not let go. Leonard is having a lovely time, he says that it does not weigh a thing. They have asked him to stoop. He thinks that they said stop, so he has stopped.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 417ffd1a3002c0349a75010044ccd80b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59cd606cff93e2e7fa89cf65357010b6, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 712368ac7cfe3ca12b5ec8f0c16abe82, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 09300661c44fbc8e96c112f9c3e4ad9c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 311713200
+    RestlessExitVolume: 311710000
+    FrenzyEnterVolume: 311768600
+    FrenzyExitVolume: 311759000

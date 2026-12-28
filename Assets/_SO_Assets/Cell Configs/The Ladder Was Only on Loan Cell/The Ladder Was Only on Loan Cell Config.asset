@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Ladder Was Only on Loan Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Ladder Was Only on Loan
+  Description: The core is the cake. They have let it down to him on a rope. It is a very nice cake. He is called Mr Orchard, and he is stood at the bottom with his hat in his hands. He said that he did not like to ask. It is only that he has got some gutters to do. He lent it to them for the afternoon, that was in his grandfather's time, they wanted to have a look at the view. And then somebody took a chair up. They took up a church, a bit at a time. There are nine hundred people up there now, and a duck pond, and the only thing that there has ever been to get up on is his. They have asked him if he would like to come up and talk about it. He has, and now he can see what they mean.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 191c10d861ca2d9843d72cae198ff6e4, type: 3}
+  Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 051867ebc8111469ebdbcd338183581e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 97f878a1d57b82403a394927b1d775e7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 351503200
+    RestlessExitVolume: 351500000
+    FrenzyEnterVolume: 351556600
+    FrenzyExitVolume: 351547000

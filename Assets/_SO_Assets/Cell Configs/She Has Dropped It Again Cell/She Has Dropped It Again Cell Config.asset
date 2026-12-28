@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Dropped It Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Dropped It Again
+  Description: The core is the bowl. It is on its way down. She is eleven months old and she is as tall as a church, and she is getting on very well with it. The spoon was at ten past eight. It went in the duck pond. They have got a crane for the spoon, and there is a man called Pritchard who has done nothing else since March. He gets it up as far as the tray, and he wipes it, and she looks at him, and she holds it out over the side, and she looks at him again. She is not being naughty. She only wants to know if it still goes down. So far it has done, every time. They have all gone and stood under the table. And her mother has just called through to ask if she would like some peas.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 57f069a11df952902a01568c1aefc666, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 33e0dcb460d9b675b2606968bf3d0e31, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 23600
+    FrenzyExit: 23000
+    RestlessEnterVolume: 339562200
+    RestlessExitVolume: 339559000
+    FrenzyEnterVolume: 339616600
+    FrenzyExitVolume: 339607000

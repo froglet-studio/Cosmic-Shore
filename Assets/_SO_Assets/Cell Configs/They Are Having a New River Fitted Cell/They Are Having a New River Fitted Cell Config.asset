@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Having a New River Fitted Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Having a New River Fitted
+  Description: The core is the duck. She has been told that it will be about an hour. The old one had gone thin in the middle and you could see the stones through it. So two men have come with a van. They have rolled up the old river and tied it with string and stood it against the mill, and they found eleven boots under it and a pram, and one of the boots was his. The new one is half down. It came up a bit wide by the church, so he is going round with the knife. The fish are in the bath. The ducks are stood in a line where it goes, and they will not be moved. Is it staying that colour, says the lady at the mill. It will flatten out, he says. You want to walk on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c2376d16e762980cef53ea04e0d5c77, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ae0d0e2e5dbb8a99974f30eb0579534e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a3d81addfb245d436993e57880e0bc14, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 274215200
+    RestlessExitVolume: 274212000
+    FrenzyEnterVolume: 274276600
+    FrenzyExitVolume: 274267000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Not Liked to Say That He Can Not Read Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Not Liked to Say That He Can Not Read
+  Description: The core is the basket. George is in it. He is the look out, and he has been up there for eleven years, and he is ever so good at it. He shouts down if there is any weather. It is a long way to shout back up. So they had a whip round, and they got some paint, and everybody did a bit of it on their own roof. It took them most of June. And George looked over the side, and he waved, and he shouted down that it was lovely. He has told his mother about it. He says that they have all done a different pattern, and that he likes the round ones best. There is a new bit now, lower down. It has been there since Tuesday. They can not understand why he has not said anything about the dog.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 09a57da9f84a080d8dd64e2760d0ac60, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7eadc23ecc2638bb116a4334dbd0b09d, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f8f282673d751c422284b734e76492b1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 01145f03b1291b0b458e3f9138edc93d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 331380200
+    RestlessExitVolume: 331377000
+    FrenzyEnterVolume: 331435600
+    FrenzyExitVolume: 331426000

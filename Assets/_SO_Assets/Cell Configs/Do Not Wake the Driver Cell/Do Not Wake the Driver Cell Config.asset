@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Wake the Driver Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Wake the Driver
+  Description: The core is the front of the engine. The driver has dropped off. He has had a very long week, he has got twins. It slowed down and it stopped, in between two places, and a lady in the first carriage went along to see, and she came back with her finger on her lips. So they have all got out. They have taken their shoes off. There are a hundred and forty of them, and they are pushing it home. Nobody has said a word for nine miles. There was a man with a cough, and they have put him in the guard's van with a blanket over his head. All of the signals have gone green, very slowly, so as not to click. He will wake up at his own front door, and he will think that he did it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 019803b1f6a9b8bd1822db4b81f5a7ab, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e156e3691224213c729889e78392ce22, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2e2bd4cc11086527343120a6ec6dd61a, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 083fbbc3e86b6108cdbcc8f3119c525d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c03388111f9b930f43fdfc9295d79e35, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 300306200
+    RestlessExitVolume: 300303000
+    FrenzyEnterVolume: 300358600
+    FrenzyExitVolume: 300349000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Used What He Had in the Van Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Used What He Had in the Van
+  Description: The core is the hot tap. She only wanted the tap doing. And he is a very good plumber, and he had run out of pipe, and it was Thursday, and on Thursdays he has got band practice. So he used what he had in the van. And it does not drip. But if you turn on the hot it is a march. The bath goes in and out when it fills. If somebody pulls the chain next door you get the first line of a hymn, and then you have to wait for the tank. She has had people round. The vicar went up to wash his hands and he was gone for forty minutes. And he has only left the one tool behind, and it is a cornet, and he will want it for Sunday, and it is holding up the sink.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 9f961114f734a94b134f5561c2270b58, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ec9110aca31331030641219d3dc0f92d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9ad4f35af04e7be74bece02e1ee3ee35, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 296715200
+    RestlessExitVolume: 296712000
+    FrenzyEnterVolume: 296775600
+    FrenzyExitVolume: 296766000

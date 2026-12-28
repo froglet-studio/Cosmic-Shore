@@ -65,6 +65,91 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Eighty more caves, from He Is Looking for the Gap in the Curtain to He Has Come to Give It Back (2026-12-28)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what the core is, can you fly right round between the core and the walls, and are the plants and creatures alive?
+
+- [ ] **He Is Looking for the Gap in the Curtain**: a very large lump in a red curtain
+- [ ] **What He Said Will Not Go through the Door**: a very large speech balloon full of writing, stuck in a doorway
+- [ ] **It Is Always in the Next Street**: a very large scoop of strawberry ice cream in a cone, with a flake in it
+- [ ] **They Have Put It Back the Wrong Way Up**: a very large round stone with coloured bands from the middle of a mountain
+- [ ] **They Bought the Bed First**: a very large brass knob on a bed post
+- [ ] **They Are Only Up to 1931**: a very large trifle in a glass bowl
+- [ ] **It Has Got His Name on It**: a very large round parcel in brown paper with string and a label
+- [ ] **He Nodded Off with His Foot on It**: a very large sheep, asleep, with a white line painted over her
+- [ ] **A Gull Has Just Sat on the Bonnet**: a very large round rock with a road over the top of it and a car balanced on it
+- [ ] **Her Legs Went Home on the Number Six**: the end of a very large round magic box with stars on it and two empty holes for feet
+- [ ] **Everybody Got Out to Push**: a very large round hill with fields and a chapel on it
+- [ ] **Two of the Pages Were Stuck Together**: the round heel of a very large knitted sock
+- [ ] **It Did Say to Bring a Plate**: the end of a very large sausage roll
+- [ ] **He Was Looking out of the Window**: a very large tea cup, too full, on a round table
+- [ ] **You Turn Left at the Cow**: a very large round cow with patches
+- [ ] **He Only Threw a Small Bit of It**: the round root ball of a very large tree
+- [ ] **She Has Packed Just in Case**: a very large round case with straps on it, much too full
+- [ ] **They Heard That It Was a Rescue Party**: a very large balloon on a string
+- [ ] **They Are Just Coming Across with the Glass**: a very large round pane of glass being carried across a road
+- [ ] **It Was Cheaper to Go Round**: a very large round tree
+- [ ] **She Is Doing Underneath**: a very large round tin of floor polish
+- [ ] **He Has Come Up in the Wrong Place**: a very large round copper diving helmet
+- [ ] **They Are Holding the Boat for Him**: a very large round life belt on the side of a ferry
+- [ ] **He Has Papered over the Door**: the end of a very large roll of wall paper
+- [ ] **They Have Only Had a Small Extension**: a very large round front door with a knocker
+- [ ] **Nobody Thought about the Crane**: a very large round hook block in stripes, with a hook on it
+- [ ] **It Is Just Getting to the Good Bit**: a very large round loudspeaker
+- [ ] **The Milkman Has Met Himself**: a very large round clock at ten past six
+- [ ] **It Has Come Down in the Wrong Field**: a very large round cricket ball with stitches round it
+- [ ] **He Has Been in There Since the Matinee**: a very large round lock seen from the inside
+- [ ] **They Are Having a New River Fitted**: a very large round duck's head
+- [ ] **They Have Never Actually Met**: a very large round red cloth with spots and a knot on it
+- [ ] **Somebody Has Turned It Up**: a very large round stone pineapple
+- [ ] **It Started as a Shed**: the very large round end of a watering can, with holes in it
+- [ ] **The Ladder Is in the Shed**: a very large round piece of wood with SHED on it, on the end of a key
+- [ ] **You Can Have It Back in July**: a very large round football
+- [ ] **The Wind Has Changed**: the very large round head of a small boy pulling a face
+- [ ] **He Has Moved His Bed a Bit Nearer**: a very large round hot water bottle
+- [ ] **He Has Let It Go a Bit**: the very large round head of a man with his eyes on a bowl of soup
+- [ ] **They Only Asked Them in for a Minute**: a very large round wreath on a front door
+- [ ] **It Is Better If You Stand on Your Head**: a very large round picture of a lady with a hat, hung upside down
+- [ ] **He Used What He Had in the Van**: a very large round hot tap
+- [ ] **It Is Not My Turn**: a very large round key for winding
+- [ ] **They Have Got Somebody Else's Bags**: a very large round beach ball in stripes
+- [ ] **The Band Has Split Up and There Is Only One of Him**: a very large round drum in two colours with a crack down the middle
+- [ ] **It Has All Gone Down Your End**: a very large round full stop, made out of cloth
+- [ ] **They Have Painted the View on the Gas Tank**: a very large round gas tank with a sunset painted on it
+- [ ] **Has Everybody Finished With This Page**: a very large round page of a newspaper with a picture of a duck on it
+- [ ] **The Hand Rail Goes a Bit Faster Than the Stairs**: a very large round sign with a picture of a person who is holding a hand rail
+- [ ] **You Have to Go Over There to Read It**: a very large round sign with very small writing on it
+- [ ] **He Has Met Everybody Now**: a very large round bath with a man in it
+- [ ] **Can You Just Stand on This While I Get a Nail**: the toe of a very large round boot
+- [ ] **They Are Taking the Valley In a Bit**: a very large round pin cushion with pins in it
+- [ ] **It Was Only to Keep the Letters Together**: a very large round ball of rubber bands
+- [ ] **It Has Gone Round the Other Side**: a very large round whale with its eyes open
+- [ ] **Do Not Touch the Rope**: a very large round knot in a very old rope
+- [ ] **It Is Only Until He Is Bigger**: a very large round ball of wool with two needles through it
+- [ ] **He Said to Meet Under the Clock**: a very large round bunch of flowers
+- [ ] **He Is Only Having a Look Underneath**: a very large round glass marble with a twist in it
+- [ ] **It Says Hop So They Hop**: a very large round letter S
+- [ ] **It Was Only Where He Put His Cup Down**: a very large round stamp with a tick on it
+- [ ] **Do Not Wake the Driver**: the very large round front of a railway engine
+- [ ] **Which One Is It That Hurts**: the very large round head of an octopus in a bed
+- [ ] **The Ladder Was Only on Loan**: a very large round cake on a rope
+- [ ] **She Has Dropped It Again**: a very large bowl upside down with porridge coming out of it
+- [ ] **They Have Only Got the One Chair**: a very large round patchwork cushion with a fringe
+- [ ] **He Has Not Liked to Say That He Can Not Read**: a very large basket on a pole with a man in the top of it
+- [ ] **There Is One Pea and It Is in the Middle**: a very large green pea
+- [ ] **They Are Only Up There for the Breeze**: a very large round lamp under a fan
+- [ ] **There Is a Hole in the Bag**: a very large bag of sugar with a hole in it
+- [ ] **He Has Come Back for His Stick**: a very large round rock that is held up by one walking stick
+- [ ] **Only the Dog Is In**: the very large round head of a dog with a key in his mouth
+- [ ] **That One Was a Bishop**: the very large round head of a stone king
+- [ ] **It Came Off at the Gravy**: a very large round soup bowl with a lid on it
+- [ ] **She Came Round by the Path**: a very large round tartan flask with a cup on the top
+- [ ] **It Will Only Go Up**: a very large round button with an arrow on it that points up
+- [ ] **Somebody Has Eaten the Second Floor**: a very large round striped mint
+- [ ] **Is There a John in Here**: a very large round name badge that says JOHN
+- [ ] **They Have Got the Legs Next Door**: the very large round head of a giant on a pillow
+- [ ] **He Has Come to Give It Back**: a very large round policeman's helmet
+
 ### 🔴 Ninety-six more caves, from Somebody Has Put a Towel On It to He Threw It Up and It Has Not Come Down (2026-12-28)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what the core is, can you fly right round between the core and the walls, and are the plants and creatures alive?

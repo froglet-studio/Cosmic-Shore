@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Only Go Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Only Go Up
+  Description: The core is the button. It is the only one that there is. They had a lift put in, and there were two floors, and it was very smooth. And it got to the second floor, and it did not stop. So they ran up in front of it and they put in a third. It has been going since breakfast. There are nine men with hammers, and they are only just ahead. They have had to be a bit quick about it. The fifth has not got any walls, and the seventh is somebody's shed. There are eleven people in it. They all came out for a pair of gloves. They have had their sandwiches. And they have just gone up past the ninth, ever so slowly, all looking straight in front, and there was a man in there in the bath, and he took his hat off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: de7c78804bbf26182d1320685fb8f8f1, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50376c52a85817bbe2a99ec1317dd4a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 974555cd5d617cc12591496de4857385, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 16900
+    FrenzyExit: 16300
+    RestlessEnterVolume: 323304200
+    RestlessExitVolume: 323301000
+    FrenzyEnterVolume: 323367600
+    FrenzyExitVolume: 323358000

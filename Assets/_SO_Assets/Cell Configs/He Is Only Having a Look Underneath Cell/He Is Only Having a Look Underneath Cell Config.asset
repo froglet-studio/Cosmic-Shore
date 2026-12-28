@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Only Having a Look Underneath Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Only Having a Look Underneath
+  Description: The core is the marble. He has lost it. He is quite a big boy. He has looked behind the hills, and he has had the lake out, and somebody said to him, have you looked underneath. So he has picked up the corner. He is being very careful, he has got it between his finger and his thumb. It all went down to the one end. The cows went first. Mrs Abney was in the middle of icing something. The pond has gone in at the post office. And from here you can see what is under the town, there is a comb, and forty pence, and a good deal of fluff, and somebody's keys. He has not seen the marble yet. It is behind him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9ca607c34ab69abe2f50f86c18468205, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4bc269ed9659a35f8c4eafacc71360e5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: df09c67b841a32d6ae85009d80ecc04a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 326939200
+    RestlessExitVolume: 326936000
+    FrenzyEnterVolume: 326994600
+    FrenzyExitVolume: 326985000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That One Was a Bishop Cell Config
+  m_EditorClassIdentifier:
+  CellName: That One Was a Bishop
+  Description: The core is the one that was left over. They had all of the saints down for a wash. There are sixty six of them, and it was the heads that took the time, so they did the heads on their own, in a bath. And then it came on to rain, and it was Friday, and they put them back on a bit quick. There is a man down there now with a list. That one was a bishop, and he is a goose. And that is a horse, and he has got a very kind face, he has got a hat on. People have been coming up from the village. They have never had so many. They have all got one that they like. And there is only the one head that has not got anybody, and it is a king, it is a very good one, and he has been round and counted twice, and there are sixty six.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 07fb15012143c5fd987c032b922aea61, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 760fcac2752f02780cecddd34d364078, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c68f3f6a405e8119b464d2f7b1eda154, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 25300
+    FrenzyExit: 24700
+    RestlessEnterVolume: 344430200
+    RestlessExitVolume: 344427000
+    FrenzyEnterVolume: 344490600
+    FrenzyExitVolume: 344481000

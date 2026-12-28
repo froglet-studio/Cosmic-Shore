@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Only Up to 1931 Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Only Up to 1931
+  Description: The core is the trifle. Nobody has liked to start it. He said, that reminds me, and that was at ten past seven. He is ninety three and he puts everything in. At about eight the door went, and it was the station master from Crewe. He had been standing out there since the bit about the ticket, and he was cold. So they got him a chair. Then there was a camel. There has been a diver, he has kept his helmet on, and two sailors who owe him some money, and a very wet dog. They have all sat down, and they have had a roll. The lady that he did not marry has just come in. They have put her next to the one that he did. They are getting on very well, they are both looking at him. He has gone back to the bit about the camel. The camel says that it was not like that at all.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deeb31c205de14f443b39515387ede69, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cc7030d5a3c347bc2bf185706d52435a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1333dc3cad5bb52719e3a4fc36ea8249, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8b586639b2ddd77dc75ddafb14a48c05, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 589f372e9ce1d800446881589adbb676, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 309872200
+    RestlessExitVolume: 309869000
+    FrenzyEnterVolume: 309934600
+    FrenzyExitVolume: 309925000

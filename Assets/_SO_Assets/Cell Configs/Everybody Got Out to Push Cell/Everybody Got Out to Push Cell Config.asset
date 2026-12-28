@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Got Out to Push Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Got Out to Push
+  Description: The core is the hill. The bus stopped half way up it, and the driver asked if somebody would get out and give it a push. They are a very helpful lot. They all got out, and he got out as well, to show them where. And it went. It has been round four times now. It is stopping at all the stops. There were some people waiting at the chapel, and they got on, and they say that he is the best driver they have ever had, he does not talk. The rest of them are running after it. There is the lady with the hens, and the choir, and a man with a wardrobe. They have been running since ten o'clock and they can hear it, it is just round the next bend. They are not looking behind them. It has hooted twice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 679cd0c02455a89d1edc883c2a17fcf1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e156e3691224213c729889e78392ce22, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: dfcbe34ad6d7c0597e3797dcb45ae3a0, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 96dd8c4f0c698cde967cd095356e7ec9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f65ef4075aba87489ceb3bf94f9eb022, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 24100
+    FrenzyExit: 23500
+    RestlessEnterVolume: 353131200
+    RestlessExitVolume: 353128000
+    FrenzyEnterVolume: 353185600
+    FrenzyExitVolume: 353176000

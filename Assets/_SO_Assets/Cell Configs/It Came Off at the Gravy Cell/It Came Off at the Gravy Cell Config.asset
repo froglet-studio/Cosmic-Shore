@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came Off at the Gravy Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came Off at the Gravy
+  Description: The core is the soup. It is in the big one with the lid. There are thirty of them for dinner, and it is a long way to pass anything, so Grandad has put his railway round it. It comes out of the kitchen at one, and it stops for a minute at everybody. You take what you want, and you put your hand up, and he blows the whistle. The sprouts have been round twice. It is a very good timetable, and it has never once been late. And then Uncle Frank put his elbow down on the line, by the gravy, and it was the express. Nobody is hurt. There is a potato in the salt. Grandad has got the little crane out, and he has put a flag down at both ends, and he says that there will be a bus as far as the custard.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e156e3691224213c729889e78392ce22, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f05188e25c1879c0e23ac0ef2df1e4d0, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1e42175f69023828fa0059bf6b58a6c9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0ed6ec4182dc7a91ecfd52b97f17451f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 24400
+    FrenzyExit: 23800
+    RestlessEnterVolume: 331866200
+    RestlessExitVolume: 331863000
+    FrenzyEnterVolume: 331920600
+    FrenzyExitVolume: 331911000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Got the Legs Next Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Got the Legs Next Door
+  Description: The core is his head. He thought that he would fit. That was on the Monday. He came through as far as his third button, and that was that, he will not go on and he will not go back, and they have tried butter. So they have made the best of it. This village has got the top half. They have done him a pillow, and there are four men who turn over his book, and he is ever so good with the little ones, they slide down his arm. And the village on the other side has got the legs. They have written to say that they do not think it is fair. He kicks when it gets to a sad bit. And there was another letter this morning. It says that they have had a talk about it, and they have been thinking about it, and has anybody at your end tried tickling him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e9e2499d7e6a82e0dcfa2e3bf7542902, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 044576719f429f69fecec78a441ce03d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dc7bf05cb9dc593aa0629440c102a98c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 316874200
+    RestlessExitVolume: 316871000
+    FrenzyEnterVolume: 316928600
+    FrenzyExitVolume: 316919000

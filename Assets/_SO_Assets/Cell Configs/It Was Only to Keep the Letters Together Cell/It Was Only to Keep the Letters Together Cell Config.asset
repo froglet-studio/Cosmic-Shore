@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only to Keep the Letters Together Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only to Keep the Letters Together
+  Description: The core is the rubber bands. Mr Hallam does the post. There is a rubber band round every lot of letters, and it is a waste to drop them, so he put them on a ball. That was forty years ago. He kept it on his desk, and then he kept it on the floor, and then they took the desk out. And on Monday it rolled off the step. It is only a small step. It has done the bank, and the school, and it did the church twice. Nothing is broken, it has just gone down a bit, they are all a good deal shorter. It is very soft. Mr Hallam is running behind it. He would like everybody to know that the letters may be late, because there is nothing round them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fa35aadc914e82bf47438f0b4c6a9f1d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a51406609b467b05fbfe1345e5d96c9d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 327068200
+    RestlessExitVolume: 327065000
+    FrenzyEnterVolume: 327123600
+    FrenzyExitVolume: 327114000
