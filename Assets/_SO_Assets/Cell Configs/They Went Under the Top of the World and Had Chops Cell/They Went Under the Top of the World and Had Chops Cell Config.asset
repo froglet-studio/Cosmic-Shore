@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Went Under the Top of the World and Had Chops Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Went Under the Top of the World and Had Chops
+  Description: There was a man, and he had an idea about going underneath. And everybody else had gone over the top of it with dogs, and it had not been very nice. And he got a boat that the navy was going to throw away, and it was one dollar. And he gave it a sort of moustache on the front, and a sledge on its back, upside down, so that it could slide along under the ice like a fly on the ceiling. And it had a drill to go up through with, so you could put your head out. And they had a grandson of the man who made it up to come and smash the bottle, and he smashed it, and there was only ice in it. And off they went. And there were twenty of them, and it dripped. And it was so cold inside that it dripped and then it stopped dripping. And everything that could fall off had fallen off. And they got to the edge of it, and they looked, and it was all green. And they said, you know we have not got any rudders. And he said, we will just go under a little way. And there was a noise, and nobody in the whole world had heard it before, and it was ice, going along your roof. And they had an organ, and nobody played it. And they came back, and they had only been under a bit. And they gave her a decent funeral, in a fjord. And it was twenty seven years, and one did it, and it had a juke box.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1f4e1e8574876bd6f199e3555ad375b3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4ad79106d75a74a16df084d6e324389e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 48951200
+    RestlessExitVolume: 48948000
+    FrenzyEnterVolume: 48997600
+    FrenzyExitVolume: 48988000
