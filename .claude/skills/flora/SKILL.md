@@ -1157,6 +1157,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **A shot thing is a cloud of small drops, widest at the far end, and the target keeps its mouth shut.** A few tiles into an open mouth were a tongue.
 * **A small animal beside a big one is still a filled outline.** Two bars and a V were tweezers.
 * **A holes list for `shape` is circles** `(x, y, r)`: a row of them cuts a mouth or a gill.
+* **Fill the cut face of a wave.** An outline alone was a horse's neck.
+* **An eyespot is a ring, a dark gap and a bright middle in a round hole.**
+* **A row of small animals needs one part each that shows**: a curly tail on every piglet.
+* **A block of soil with tunnels cut right through, and one thing at the top** (a leaf going down) names the worm.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

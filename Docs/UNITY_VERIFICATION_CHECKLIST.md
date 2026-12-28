@@ -5562,6 +5562,15 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 TheSeaGoesOut, LooksBackAtYou, FiveAtTheTable, PloughsByNight (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TheSeaGoesOut**: does the wave read as a wave, and does the arrow show?
+2. **LooksBackAtYou**: do the two eyes show against the sky?
+3. **FiveAtTheTable**: can the five piglets be told apart?
+4. **PloughsByNight**: do the tunnels show dark through the cut soil?
+
 ## 🔴 WaitsAtTheHole, HotAnswer, TeethBrushed, TellsTheWay, NeckAndNeck (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

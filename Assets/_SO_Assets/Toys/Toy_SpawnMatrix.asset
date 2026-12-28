@@ -27329,6 +27329,62 @@ MonoBehaviour:
     - shelf: NeckAndNeckFlora
       config: NeckAndNeck Flora Time
       id: 56fd17a0b16eff48ba008875585723e2
+  - Name: FiveAtTheTable
+    configs:
+    - shelf: FiveAtTheTableFlora
+      config: FiveAtTheTable Flora Charge
+      id: 07ba8f02e3439f3ce6ef70dd341d5239
+    - shelf: FiveAtTheTableFlora
+      config: FiveAtTheTable Flora Mass
+      id: 800fc65397c66940708a28e0388dde39
+    - shelf: FiveAtTheTableFlora
+      config: FiveAtTheTable Flora Space
+      id: ca57a0a8e54c5908b99de14146ba4c8d
+    - shelf: FiveAtTheTableFlora
+      config: FiveAtTheTable Flora Time
+      id: 23f6191a34cc23ac4c4fa3ff84f14505
+  - Name: PloughsByNight
+    configs:
+    - shelf: PloughsByNightFlora
+      config: PloughsByNight Flora Charge
+      id: f478c08afc9d18f98c8446bb1295a86c
+    - shelf: PloughsByNightFlora
+      config: PloughsByNight Flora Mass
+      id: 45b9bdd3af9c63e221041e8fc3c1f79e
+    - shelf: PloughsByNightFlora
+      config: PloughsByNight Flora Space
+      id: e2e8eb3d7c854ab901adec43b826e809
+    - shelf: PloughsByNightFlora
+      config: PloughsByNight Flora Time
+      id: 9332a8babbea03e7967ea2a730f5f8b3
+  - Name: TheSeaGoesOut
+    configs:
+    - shelf: TheSeaGoesOutFlora
+      config: TheSeaGoesOut Flora Charge
+      id: 8bbc811bfc1102d35c5b14e4576aa259
+    - shelf: TheSeaGoesOutFlora
+      config: TheSeaGoesOut Flora Mass
+      id: 4d921c4e77718cf2f853fdbe70c66b20
+    - shelf: TheSeaGoesOutFlora
+      config: TheSeaGoesOut Flora Space
+      id: d35a11d7a0f392b5878cb5fb158c130f
+    - shelf: TheSeaGoesOutFlora
+      config: TheSeaGoesOut Flora Time
+      id: e8b3d35d3c962ba01322e2e932dc5012
+  - Name: LooksBackAtYou
+    configs:
+    - shelf: LooksBackAtYouFlora
+      config: LooksBackAtYou Flora Charge
+      id: 93e79ffb3aa8cb0c50bf05b650902414
+    - shelf: LooksBackAtYouFlora
+      config: LooksBackAtYou Flora Mass
+      id: 86b8bdb7dcd36a4975ad453fcd707614
+    - shelf: LooksBackAtYouFlora
+      config: LooksBackAtYou Flora Space
+      id: bf3b8fa84f36d4a0bf8ce7036ffc97b9
+    - shelf: LooksBackAtYouFlora
+      config: LooksBackAtYou Flora Time
+      id: 7c2c8d2008655b953de5f4a97de9d018
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -31292,6 +31348,14 @@ MonoBehaviour:
     Description: "Up means towards the sun. Each element is its own plant."
   - Species: NeckAndNeck
     Description: "Nobody ducks at that height. Each element is its own plant."
+  - Species: FiveAtTheTable
+    Description: "Every one of them always sits in the same place. Each element is its own plant."
+  - Species: PloughsByNight
+    Description: "The oldest plough there is. Each element is its own plant."
+  - Species: TheSeaGoesOut
+    Description: "Out at sea nobody spills their tea. Each element is its own plant."
+  - Species: LooksBackAtYou
+    Description: "The owl was never there. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
