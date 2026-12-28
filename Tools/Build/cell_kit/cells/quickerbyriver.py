@@ -392,7 +392,7 @@ SHOTS = {
     "steps": look(course(1.05, -80, 150), course(1.45, 90, 50), 104, course(1.2, 0, 0)),
     "far": look(-F * 820 + S * 460 + UP * 560, UP * 100, 104, UP),
 }
-PARTS = {"nucleus": "Luggage", "membrane": "Fishbones", "cytoplasm": ("Commuters", "streams"), "sky": "Downtown"}
+PARTS = {"nucleus": "Luggage", "membrane": "Fishbones", "cytoplasm": ("Commuters", "streams"), "sky": "Nearlythrough"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -333,7 +333,7 @@ SHOTS = {
     "reel": look(ring(A1 + 0.75)[0] * 900 + UP * 210, ring(A1 + 0.20)[0] * 690, 104, UP),
     "far": look(-S1 * 300 + UP * 1080 - S2 * 200, UP * 0, 104, S1),
 }
-PARTS = {"nucleus": "Bells", "membrane": "Girders", "cytoplasm": ("Firstline", "layers"), "sky": "Millchimneys"}
+PARTS = {"nucleus": "Bells", "membrane": "Girders", "cytoplasm": ("Firstline", "layers"), "sky": "Homewiththeshopping"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
