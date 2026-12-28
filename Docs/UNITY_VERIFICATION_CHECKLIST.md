@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Pushed It All the Way and It Was a Foot Too Short to The Sign Said No Swinging and He Had Written It Himself (2026-12-27, `claude/forest-cells-196`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{siegetowerwood,xylothequewood,bushbabywood,lutewood,harpsichordwood,bassoonwood,yokewood,helleborinewood,quillwortwood,rattlewood,bullroarerwood,wingnutwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Pushed It All the Way and It Was a Foot Too Short: in at the bottom, up by the ladders, out along the tongue, round the core, and mind the gap.
+- [ ] The Book on the Willow Had Come out in Leaf by the Window: in along the shelves, over the open one, round the core, and shut your eyes.
+- [ ] It Was All Eyes and It Had Never Seen One of You Before: in between the eyes, round the one ear, round the core, and was that you.
+- [ ] The String Went in the Good Bit and She Sang It Instead: in over the ribs, up along the neck, round the core, and lean in.
+- [ ] Sixty One Crow Feathers and One of Them Was a Goose: in over the keys, along the wires, under the lid, round the core, and mind the F.
+- [ ] He Had Always Been the Grandfather and Tonight He Was Not: in at the reed, down the one side and round the bottom, up by the bell, round the core, and pom.
+- [ ] Nobody Had Told Them Which of Them Was on the Left: in under the beam, through the one bow, round the core, and walk on.
+- [ ] The Wasps Went in Straight and They Came Out by the Hedge: in between the petals, down to the cup, round the core, and he is quite all right.
+- [ ] Its Grandfather Was a Hundred Feet High and It Never Said: in down through the quills, over the floors, round the core, and it does not like to say.
+- [ ] It Was for Crows and Then for Gas and Then for the Cup: in past the tongue, round with the cog, round the core, and once only.
+- [ ] She Swung It Twice and Something Very Big Said What Is It: in under the string, round with the wood, round the core, and go on then.
+- [ ] The Sign Said No Swinging and He Had Written It Himself: in between the chains, swing round, round the core, and he will be locking the gate.
+
 ## 🔴 Twelve forests, She Had Rocked It Eleven Miles and Never Left the Porch to The Hen Took Command at Four and She Kept It for a Month (2026-12-27, `claude/forest-cells-195`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{rockingchairwood,bandboxwood,cricketbatwood,birdbathwood,moschatelwood,butterburwood,twaybladewood,chervilwood,oxlipwood,dutchelmwood,clapboardwood,flotsamwood}.py`.

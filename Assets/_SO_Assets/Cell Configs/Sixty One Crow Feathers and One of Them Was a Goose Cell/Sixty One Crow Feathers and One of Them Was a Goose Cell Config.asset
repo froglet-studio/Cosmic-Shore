@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Sixty One Crow Feathers and One of Them Was a Goose Cell Config
+  m_EditorClassIdentifier:
+  CellName: Sixty One Crow Feathers and One of Them Was a Goose
+  Description: There was a box like a wing and it had legs, and there was a picture inside the lid with a river. And there was a wire for every note. And it was not hammers. There was a little stick stood under each one, and it had got the end of a feather in it, from a crow, and it came up and it plucked. And it could only do it the one way. It did not matter how cross you were, it was all the same loud. And there was a girl that they sat down at it on a cushion. And she was very cross. And she had come down on it with both hands. And it had said, plink. And there was one of them that went twang. And a man had come with a bag. And he had took them out one by one and he had laid them in a row on the carpet. And they were crow and crow and crow. And there was a grey one. And the lady said, well, take it out. And he had it in his hand. And the girl was under the box in among the legs, and she had said, no. She had said that one is me. And he had looked at her, and he had looked at the lady. And he had put a drop of oil on it. And it is in there. It is the F. You will hear it, it is a bit wide and it honks. Fly in over the keys, along the wires, under the lid, round the core, and mind the F.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 05a17d3cf993273b8a66942b97bcd945, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 91a1e193f73532da570d37121016944b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 22073200
+    RestlessExitVolume: 22070000
+    FrenzyEnterVolume: 22119600
+    FrenzyExitVolume: 22110000
