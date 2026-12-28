@@ -8775,6 +8775,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 You Can Hear the Boats Going Over, Do You Want the End Piece, It Is Uphill Both Ways, The Fluffy Ones Are on Two, This Is Half, Yours Is the Next One Up, Mind Your Heads (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Can Hear the Boats Going Over, Do You Want the End Piece, It Is Uphill Both Ways, The Fluffy Ones Are on Two, This Is Half, Yours Is the Next One Up, Mind Your Heads". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Can Hear the Boats Going Over**: Down through the washing, out between the legs, and up over the bank
+2. **Do You Want the End Piece**: Down one gap and back up the next, minding the planks
+3. **It Is Uphill Both Ways**: Up the inside lane from the bottom and off the top
+4. **The Fluffy Ones Are on Two**: Once round each floor, and up by the moving stairs
+5. **This Is Half, Yours Is the Next One Up**: Up the stairs from the thin one to the full one
+6. **Mind Your Heads**: Along the fold, then up one page and down the other
+7. Frame rate in each with the plants grown.
+
 ## 🔴 They Are Very Quiet Up There, It Is Gone Eight, Mind the Edge, It Is Only a Table, I Know It Is in Here Somewhere, It Has Got a Little One in It, Did We Not Just Pass Us (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Are Very Quiet Up There, It Is Gone Eight, Mind the Edge, It Is Only a Table, I Know It Is in Here Somewhere, It Has Got a Little One in It, Did We Not Just Pass Us". Never run in Unity. Toy Box, Cell Selector.

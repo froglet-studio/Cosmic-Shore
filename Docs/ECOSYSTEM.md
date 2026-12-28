@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**You Can Hear the Boats Going Over, Do You Want the End Piece, It Is Uphill Both Ways, The Fluffy Ones Are on Two, This Is Half, Yours Is the Next One Up, Mind Your Heads** (2026-12-25), six cells:
+
+- **You Can Hear the Boats Going Over**: A lake up on thirty thin stilts with grass round it and boats out, and a dry street underneath with the washing on the line.
+- **Do You Want the End Piece**: A country cut into seven slices like a loaf, with a crust, planks over the gaps, and one house that has been shared between two of them.
+- **It Is Uphill Both Ways**: The sea going three times round the core and up, one lane for the ships that are going up and one for those that are coming down, with a cafe half way.
+- **The Fluffy Ones Are on Two**: Three floors of clouds for sale round the inside of the sky, with balconies, moving stairs, rain in the basement, and him on a bench with the bags.
+- **This Is Half, Yours Is the Next One Up**: One staircase three times round the inside of the night, with a landing for every moon from the thinnest to the full one.
+- **Mind Your Heads**: A valley that opens and shuts like a book: a town on each page, a church each side that will just miss the other, and the river in the fold.
+
 **They Are Very Quiet Up There, It Is Gone Eight, Mind the Edge, It Is Only a Table, I Know It Is in Here Somewhere, It Has Got a Little One in It, Did We Not Just Pass Us** (2026-12-25), six cells:
 
 - **They Are Very Quiet Up There**: A second country hangs over this one the other way up, with its houses pointing down and a river across it. They let down baskets, and somebody puts eggs in.
