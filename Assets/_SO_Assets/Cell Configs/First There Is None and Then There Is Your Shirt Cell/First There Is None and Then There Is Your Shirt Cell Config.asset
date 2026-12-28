@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: First There Is None and Then There Is Your Shirt Cell Config
+  m_EditorClassIdentifier:
+  CellName: First There Is None and Then There Is Your Shirt
+  Description: It is upside down and it is a bottle, and you want some, and it will not. And you look up it. And there it is, all red, and it is looking at you. And it is not stuck. It is thinking. Because it is a runny thing and it is a stiff thing, and it can only be one of them at once, and it has to be pushed before it will be the other one. And your dad says, give it here. And he hits it on the bottom. And nothing. And he hits it again. And nothing. And there is a number on the neck, it is fifty seven, and somebody's auntie says that you have got to hit it on the number. And your brother says, use a knife. And your grandad says that in the war you had to ask it nicely. And everybody is looking at it. And the chips are getting cold. And then it goes, GLOP. And it was all of it. And it is on the chips, and it is over the chips, and it is on the cloth, and it is coming over the edge of the plate as slowly as anything, and there is a pea on top, and it is riding. And it is on Dad's shirt. And it is on the ceiling, and nobody knows how. And they measured it, some people did, and it goes slower than a tortoise. And it still got everybody. And there is none left for Mum.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5799843666c3b549a14f5301edb7d588, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1721e8f94ae32cf6edb8e88355e239bf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 67293200
+    RestlessExitVolume: 67290000
+    FrenzyEnterVolume: 67339600
+    FrenzyExitVolume: 67330000

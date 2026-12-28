@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had a Party on the Beach and You Had to Swap Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had a Party on the Beach and You Had to Swap
+  Description: There was a ship and there was a storm, and some boxes went over the side, and they were as big as a lorry. And they were full of trainers. And they were not tied together. And there were sixty thousand. And they float, and the bottom is up, and there is a crab in one. And they went off all on their own, all over the sea, like they were late. And in the winter they started to come. And there was one on a beach, and there was one on the next beach. And they were all right, you only had to put them through the wash. And people had got one. And so there was a party, and everybody brought what they had, and you had to go round saying, left, nine, left, nine, blue. And there was a man who had made forty pairs and he was very pleased with himself, and he sold them. And there was a man who does the sea for a job. And he said, this is the best thing that has ever happened. Because nobody will let you throw sixty thousand of anything in on purpose. And he knew where they had gone in and he knew where they had got out, and so he could draw where the sea goes. And the left ones went one way and the right ones went another way. It is the shape. And there is one still out there. And it has been round twice. And it has got a good sole.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ac95c9ff284158343b1dfe5e602c4ac8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 751dc28ce29134ae134cbb5341506c9a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 45490200
+    RestlessExitVolume: 45487000
+    FrenzyEnterVolume: 45536600
+    FrenzyExitVolume: 45527000
