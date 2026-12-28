@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: AlwaysTheSameSideFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 201f38edcdedc851ad3cff9169b14550, type: 2}
+  - {fileID: 11400000, guid: 571969ee1900e6db211bb016635800ff, type: 2}
+  - {fileID: 11400000, guid: 6ee5c0b95c7ee825c8ff2ca219515992, type: 2}
+  - {fileID: 11400000, guid: 7af75ed2a700551e75c2efba38aab6a4, type: 2}

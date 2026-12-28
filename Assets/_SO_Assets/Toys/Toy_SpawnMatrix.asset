@@ -34861,6 +34861,90 @@ MonoBehaviour:
     - shelf: GoodAsNewNearlyFlora
       config: GoodAsNewNearly Flora Time
       id: 0d937ce66d41791f826490a86bbf2630
+  - Name: SummerPutBy
+    configs:
+    - shelf: SummerPutByFlora
+      config: SummerPutBy Flora Charge
+      id: b35eb7a652cbf90d53c6a72b25311a67
+    - shelf: SummerPutByFlora
+      config: SummerPutBy Flora Mass
+      id: 576f357cc49db1b4299d6dfb842d0cdf
+    - shelf: SummerPutByFlora
+      config: SummerPutBy Flora Space
+      id: f78c23d39dedddf2f142fd83a34c6039
+    - shelf: SummerPutByFlora
+      config: SummerPutBy Flora Time
+      id: d7253fb082c6c691d08074473556135e
+  - Name: AlwaysTheSameSide
+    configs:
+    - shelf: AlwaysTheSameSideFlora
+      config: AlwaysTheSameSide Flora Charge
+      id: 7af75ed2a700551e75c2efba38aab6a4
+    - shelf: AlwaysTheSameSideFlora
+      config: AlwaysTheSameSide Flora Mass
+      id: 6ee5c0b95c7ee825c8ff2ca219515992
+    - shelf: AlwaysTheSameSideFlora
+      config: AlwaysTheSameSide Flora Space
+      id: 201f38edcdedc851ad3cff9169b14550
+    - shelf: AlwaysTheSameSideFlora
+      config: AlwaysTheSameSide Flora Time
+      id: 571969ee1900e6db211bb016635800ff
+  - Name: BringYourOwnHammer
+    configs:
+    - shelf: BringYourOwnHammerFlora
+      config: BringYourOwnHammer Flora Charge
+      id: 90fb275e61ca0758a7b94284f509f826
+    - shelf: BringYourOwnHammerFlora
+      config: BringYourOwnHammer Flora Mass
+      id: 4f8f6be1828af8f0bb58411ada7aeca6
+    - shelf: BringYourOwnHammerFlora
+      config: BringYourOwnHammer Flora Space
+      id: 6f550db8e8565b0d161ddb15989b1c3c
+    - shelf: BringYourOwnHammerFlora
+      config: BringYourOwnHammer Flora Time
+      id: 9dc543ae0a884750b2bd16fceda26b3a
+  - Name: AllTheLeavesAtTheTop
+    configs:
+    - shelf: AllTheLeavesAtTheTopFlora
+      config: AllTheLeavesAtTheTop Flora Charge
+      id: dff0369b5e3bf1f5432e2d958d77acfb
+    - shelf: AllTheLeavesAtTheTopFlora
+      config: AllTheLeavesAtTheTop Flora Mass
+      id: 379c1385e1eaa6c89521a7661b95b40f
+    - shelf: AllTheLeavesAtTheTopFlora
+      config: AllTheLeavesAtTheTop Flora Space
+      id: 2050160ab4b4b816ae22ae56056541a7
+    - shelf: AllTheLeavesAtTheTopFlora
+      config: AllTheLeavesAtTheTop Flora Time
+      id: e05fd26c6dbc5b7d9cb8af4f2ce7b509
+  - Name: NobodyIsLate
+    configs:
+    - shelf: NobodyIsLateFlora
+      config: NobodyIsLate Flora Charge
+      id: 5d9d83bd1b9cf18f18acd25745b3be6a
+    - shelf: NobodyIsLateFlora
+      config: NobodyIsLate Flora Mass
+      id: ef99e7b856a2aa9d3351e2780a6ac02e
+    - shelf: NobodyIsLateFlora
+      config: NobodyIsLate Flora Space
+      id: bbaf8c62369370aa1e8a3c050b2f9088
+    - shelf: NobodyIsLateFlora
+      config: NobodyIsLate Flora Time
+      id: 24dc45ec12a1ffa114a5c006207750ef
+  - Name: RollsUpTheShutters
+    configs:
+    - shelf: RollsUpTheShuttersFlora
+      config: RollsUpTheShutters Flora Charge
+      id: 9ecf0f3418976d82965d30c585ed0525
+    - shelf: RollsUpTheShuttersFlora
+      config: RollsUpTheShutters Flora Mass
+      id: edc1a0e131afa7535fb79a0bad1092dd
+    - shelf: RollsUpTheShuttersFlora
+      config: RollsUpTheShutters Flora Space
+      id: a5a002565e9acad73cbbc682bdca781b
+    - shelf: RollsUpTheShuttersFlora
+      config: RollsUpTheShutters Flora Time
+      id: b026c7dfbba07e198e98ac7114490dc1
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -39900,6 +39984,18 @@ MonoBehaviour:
     Description: "The lights go off on the way down, and the residents bring their own. Each element is its own plant."
   - Species: GoodAsNewNearly
     Description: "Do not pick at it. Everybody picks at it. Each element is its own plant."
+  - Species: SummerPutBy
+    Description: "Three hundred million years of saving, and we had it out in an afternoon. Each element is its own plant."
+  - Species: AlwaysTheSameSide
+    Description: "It has never once turned round, and it knows we have noticed. Each element is its own plant."
+  - Species: BringYourOwnHammer
+    Description: "One of them is a bean and hopes nobody asks. Each element is its own plant."
+  - Species: AllTheLeavesAtTheTop
+    Description: "None of them is a tree, whatever they tell you. Each element is its own plant."
+  - Species: NobodyIsLate
+    Description: "They set off this morning. Do not wait up. Each element is its own plant."
+  - Species: RollsUpTheShutters
+    Description: "It worked for three hundred million years. Then it did not. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

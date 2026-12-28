@@ -1464,6 +1464,9 @@ Each of these was wrong in the first picture and right after the change named.
 * A long blunt snout on an ape is a bear: keep the lips within a third of the head.
 * A river from its spring to the sea reads as a map from above, never as a hillside.
 * A slab of skin needs its layers and a vessel with cells in it, or the panel is a tank.
+* An animal rolling up is any animal: show it once from above with its own outline, then the side views.
+* The dark seas of the moon are thinly tiled, not empty; empty ones read as a hole.
+* Four of one kind of tree are told apart by their trunks before their leaves.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
