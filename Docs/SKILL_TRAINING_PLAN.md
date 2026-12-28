@@ -459,6 +459,7 @@ and "again" every month so a repeat is seen.
 | elemental loop | PLAYBOOK §7 item 3: the per-attacker petal ledger (SILENCE §6) | **built 2026-11-23, PR open**: `PetalLedger` credits strips, steals and danger burns to the pilot who caused them, once, on the victim's owner (a client forwards to the server); readable as `IRoundStats.PetalsTaken` and `ScoringMetric.PetalsTaken` (13); the trainer's fitness hook is left to the AI lane (occupied, Yash). EditMode tests plus harness T12 (passes here, negative control fails); not yet run in the editor |
 | elemental loop | step 1 fun pass driven by a card: Honeyguide Time (Slip Line) | **built 2026-11-16, PR open**: the Rivals floor raised from Garrett's recorded race (race line clear of the rails, Regatta steering, throttle floor; a ride's landing no longer un-counts a ring), measured in `slip_line_ai_sim.py`; waits on Garrett flying I1 again and answering the card |
 | elemental loop | step 1 fun pass driven by a card: Goby Time (Perch Run), two cards that disagree | **built 2026-11-30, PR open**: Will's yes (11-23) and Shombith's no (11-26, weakest Verb) read with their flights: Will never pressed the dart (the Goby still cruised; it stopped flying on 11-24), Shombith's presses did nothing 26 times in 82 (15 let go during the cooldown, 11 into a block at the nose, his first race all five on his own start pad). On the vessel: the press is kept through the cooldown (`GobyDartPress`), a walled line draws its reach ring round the hull, the Goby's own pads never stop its dart (`PERCH_RUN.md` 4.4). Not compiled here (no .NET SDK). PLAYBOOK §7 item 3 struck (landed b09bb299). How a yes and a no on one rung count is Garrett's (PLAYBOOK §9.6); waits on Shombith and Will flying it again |
+| elemental loop | Caleb's fun cards recorded (weekly check 2026-12-14) | **recorded 2026-12-14, PR open**: `fun_cards.py apply --dry-run` found four step-1 sign-offs by Caleb; two recorded with `elemental_loop.py set` (Scarab Charge, Undertow I2, 12-08; Serpent Charge, Serpent Hood I1, 12-01); 2026-12-21 a third, Sparrow Time (Breakwater I2, 12-11). Two held for Garrett: Manta Time (Redline I1, 12-03) would overwrite the 11-18 redesign flag (step 1 `redo`), and Stoat Time (Slingshot I4, 12-03) has Yash's later 'almost' (12-10) on the same rung |
 
 ## 7. What each step taught (append; newest last)
 
@@ -548,6 +549,13 @@ and "again" every month so a repeat is seen.
   round 8 had answered "cheap" with a body of parts, a faceted flame and a plume tube; the one thing still flat in time
   was the one-frame vanish at the burst. The plume tube became the shared wake, so the next trail round starts from
   code that already shipped.
+
+- **2026-12-14, Caleb's fun cards.** (1) **`fun_cards.py apply` is all or nothing**: it would have written all four
+  sign-offs, including one that overwrites a `redo` the owner set on purpose (Manta Time, the 11-18 redesign flag), so the
+  clean ones were recorded one by one with `elemental_loop.py set` and the same evidence line. A card that lands on a
+  step marked `redo` should be a warning for the person, like a later 'no' already is. (2) **Two people on one rung is a
+  call, not a sum**: Caleb's 'yes' and Yash's later 'almost' on Stoat Slingshot I4 both count under the tool's rule
+  (latest per person), so the tool would sign it off; whether one 'almost' holds it back is the owner's to decide.
 
 ## 8. Appendix A: the skills, hand-audited (2026-11-07)
 
