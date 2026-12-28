@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 InThreePieces, CountThemTwice, TooBigForItsBoots, NotReallyWeeds, DifferentSizeOfCrate, ThoughtItWouldCatchOn (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **InThreePieces**: is it an ant in pieces, or three animals?
+2. **CountThemTwice**: can the legs be counted?
+3. **TooBigForItsBoots**: does it grow from step to step?
+4. **NotReallyWeeds**: are they seaweeds, or garden plants?
+5. **DifferentSizeOfCrate**: is the smallest egg seen at all?
+6. **ThoughtItWouldCatchOn**: can the five eyes be counted?
+
 ## 🔴 FourBouquets, SomeAssemblyRequired, SteersFromTheBack, WeAllHaveABackbone, SeedsInside, FourWaysToBeACoral (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

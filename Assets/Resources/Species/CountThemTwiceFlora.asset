@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: CountThemTwiceFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 1f5bc64e430b5138ddec4419f8b460c2, type: 2}
+  - {fileID: 11400000, guid: a5ce42f728ef4ffa21ba4dd0edbdb6b7, type: 2}
+  - {fileID: 11400000, guid: a66254b85986d6692617c3ea1bf20f31, type: 2}
+  - {fileID: 11400000, guid: e4e8c1a7d89254f0deb4be7227596509, type: 2}

@@ -1419,6 +1419,8 @@ Each of these was wrong in the first picture and right after the change named.
 * Peas, pips and other round things are flat filled discs with a dark gap between them, never balls of loose tiles.
 * A pattern that winds (a brain coral, a maze) is drawn as rows of # and . in the code: curves break into loose tiles.
 * at() returns a point already turned to the camera: to use it again as x, y take p @ RIGHT and p @ UP, or the part lands in the wrong place.
+* Before a new set, compare it with every set already drawn AND waiting, by its description: a second set of four beetles was drawn and thrown away.
+* Things compared by size stand on one line, the biggest first, and the smallest still needs eight prisms or it is dust.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

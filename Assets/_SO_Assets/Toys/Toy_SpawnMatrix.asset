@@ -33685,6 +33685,90 @@ MonoBehaviour:
     - shelf: SeedsInsideFlora
       config: SeedsInside Flora Time
       id: c3fbb8d69b3653fb507cac1361b52830
+  - Name: ThoughtItWouldCatchOn
+    configs:
+    - shelf: ThoughtItWouldCatchOnFlora
+      config: ThoughtItWouldCatchOn Flora Charge
+      id: a64244ccb17b4b0a32ea71130cae1d2e
+    - shelf: ThoughtItWouldCatchOnFlora
+      config: ThoughtItWouldCatchOn Flora Mass
+      id: 2fe6270016912d8f6a52a3d3e2ddba38
+    - shelf: ThoughtItWouldCatchOnFlora
+      config: ThoughtItWouldCatchOn Flora Space
+      id: e8b47767a0c5493fc7206867156cd39b
+    - shelf: ThoughtItWouldCatchOnFlora
+      config: ThoughtItWouldCatchOn Flora Time
+      id: 7d85c5fce3cd6eeded815da47fb2adda
+  - Name: DifferentSizeOfCrate
+    configs:
+    - shelf: DifferentSizeOfCrateFlora
+      config: DifferentSizeOfCrate Flora Charge
+      id: ee9c3c554432037c622246ba230879d5
+    - shelf: DifferentSizeOfCrateFlora
+      config: DifferentSizeOfCrate Flora Mass
+      id: 4a97c548d70d80f6f899e92e00e0386f
+    - shelf: DifferentSizeOfCrateFlora
+      config: DifferentSizeOfCrate Flora Space
+      id: 5a6431849109b1218cda8e96f79bf745
+    - shelf: DifferentSizeOfCrateFlora
+      config: DifferentSizeOfCrate Flora Time
+      id: ed55233aa7d72555365223a797226173
+  - Name: CountThemTwice
+    configs:
+    - shelf: CountThemTwiceFlora
+      config: CountThemTwice Flora Charge
+      id: 1f5bc64e430b5138ddec4419f8b460c2
+    - shelf: CountThemTwiceFlora
+      config: CountThemTwice Flora Mass
+      id: a5ce42f728ef4ffa21ba4dd0edbdb6b7
+    - shelf: CountThemTwiceFlora
+      config: CountThemTwice Flora Space
+      id: e4e8c1a7d89254f0deb4be7227596509
+    - shelf: CountThemTwiceFlora
+      config: CountThemTwice Flora Time
+      id: a66254b85986d6692617c3ea1bf20f31
+  - Name: TooBigForItsBoots
+    configs:
+    - shelf: TooBigForItsBootsFlora
+      config: TooBigForItsBoots Flora Charge
+      id: 46d89565bfcc3a70db50f1ac73872cf4
+    - shelf: TooBigForItsBootsFlora
+      config: TooBigForItsBoots Flora Mass
+      id: 0f2f14f160d36dece64a580e97c04deb
+    - shelf: TooBigForItsBootsFlora
+      config: TooBigForItsBoots Flora Space
+      id: 6ea90bef332959f8cdbfc56d57e98306
+    - shelf: TooBigForItsBootsFlora
+      config: TooBigForItsBoots Flora Time
+      id: 8758be904740625d45491298d663016a
+  - Name: NotReallyWeeds
+    configs:
+    - shelf: NotReallyWeedsFlora
+      config: NotReallyWeeds Flora Charge
+      id: 3a232dc4f45df55b3e37f9fb0355339a
+    - shelf: NotReallyWeedsFlora
+      config: NotReallyWeeds Flora Mass
+      id: e585e08159bc5c884a21364cf91635cf
+    - shelf: NotReallyWeedsFlora
+      config: NotReallyWeeds Flora Space
+      id: ab2bb47d373c0a5da71ee5486ecc4e23
+    - shelf: NotReallyWeedsFlora
+      config: NotReallyWeeds Flora Time
+      id: 277959fc2820612dc75f515ed8546f63
+  - Name: InThreePieces
+    configs:
+    - shelf: InThreePiecesFlora
+      config: InThreePieces Flora Charge
+      id: 2260028935f28e11e92ecd24a118cf64
+    - shelf: InThreePiecesFlora
+      config: InThreePieces Flora Mass
+      id: 4d1c24f9c813ab2c771da45b92725c4d
+    - shelf: InThreePiecesFlora
+      config: InThreePieces Flora Space
+      id: d5c7d698ab5d9093bd441f74ff903b9f
+    - shelf: InThreePiecesFlora
+      config: InThreePieces Flora Time
+      id: 228b351033423b5948efc4417b52b8ff
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -38556,6 +38640,18 @@ MonoBehaviour:
     Description: "There is always one piece left over. Each element is its own plant."
   - Species: SeedsInside
     Description: "Three of them get called fruit at dinner. Each element is its own plant."
+  - Species: ThoughtItWouldCatchOn
+    Description: "Five eyes and a hose. Each element is its own plant."
+  - Species: DifferentSizeOfCrate
+    Description: "The omelettes vary. Each element is its own plant."
+  - Species: CountThemTwice
+    Description: "Nobody has finished the last one. Each element is its own plant."
+  - Species: TooBigForItsBoots
+    Description: "Wings are on back order. Each element is its own plant."
+  - Species: NotReallyWeeds
+    Description: "Do not call them that to their faces. Each element is its own plant."
+  - Species: InThreePieces
+    Description: "All the legs are in the middle box. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
