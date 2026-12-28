@@ -48747,3 +48747,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **There Were Nine of Them and They Each Had a Different Song**: does the cheese read, with its headphones?
 31. **There Was a Crease in It and They Had to Go Back Up**: does the iron on the mountain read?
 32. **You Are Allowed to Turn Over but You Must Not Sit Up**: does the tree read, with the beds under it?
+
+## 🔴 Thirty-two more small worlds: a museum of dog collars to a throne with lions on (2026-12-28, `claude/small-worlds-79`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **It Has Got Spikes On and It Is Not Because He Was Naughty**: does the collar read?
+2. **Everybody Has Got One and Nobody Knows Where It Is**: do the covers read?
+3. **He Threw Them in the Hot Fat and Then They Had Holes In**: does the cup of noodles read?
+4. **There Is a Lasagne in Here and It Is From the Toothpaste**: do the flops read?
+5. **She Only Went to Answer the Phone and It Was a Long One**: does the glass of burnt juice read?
+6. **He Has Got a Fluffy Suit On and He Gets Out When It Is Hot**: does the bed read?
+7. **She Has Got Her Eyes Shut and She Says Seven and a Half**: do the hands read as fingers?
+8. **He Has Got a Clipboard and His Trunks On and He Is Working**: does the slide read as one slide?
+9. **He Does Not Know How He Knows and He Is Never Wrong**: do the chicks read?
+10. **And Then He Has a Biscuit and It Is Not That Sort of One**: does the spoon read?
+11. **He Did It in Two Minutes and He Got a Cup Full of Lettuce**: does the snail have a head?
+12. **You Can Have One and You Have to Put One Back**: does the phone box read?
+13. **He Pointed at Where It Was Going to Go and It Went There**: does the pinball table read?
+14. **The Cows Were Very Cross and They Had a Man in a Hat**: does the tub read?
+15. **It Is Because You Might Eat the Little Man by Mistake**: does the egg read?
+16. **I Did Not Take It It Was Following Me and It Is Different**: does the ice cream read?
+17. **There Are Nine Hundred of Them and They Have All Stopped**: do the eyes and teeth read?
+18. **He Did His Suit and Then the Car and Then He Did the Loo**: do the buttons read?
+19. **You Must Not Bang Into Her or It Will Play**: does the piano read?
+20. **He Had Glue in His Pocket and a Moose on the Stairs**: does the nose read?
+21. **He Was the King and Nobody Liked to Say That Is Enough**: do the buns read?
+22. **Look at All the Clocks and They Have Still Got It On**: does the clock face read?
+23. **He Had a Flag and Some Money and a Song and Not a Town**: does the banknote read?
+24. **It Was the First of April and Nobody Looked at the Date**: does the burger read?
+25. **Do Not Sneeze in the Library or We Have Not Got One**: does the book read?
+26. **He Had Been Bitten a Lot and He Said It Was His Own Fault**: does the snake read, with its fangs?
+27. **It Went Up on the Roof and Nobody Could Ever Get It Off**: does the bulging tin read?
+28. **You Hold Your Breath and You Go Down and You Get a Goal**: does the game read as under water?
+29. **And They All Went Home and They Rang Somebody Up**: do the two halves read as a heart?
+30. **One of Them Picked It Up and He Put It in the Net Himself**: does the elephant read?
+31. **There Is a Hat in It and a Joke and Nobody Laughs at It**: does the cracker read?
+32. **You Kneel Down and You Whisper It and It Goes Up His Arm**: do the lions read?

@@ -224,3 +224,8 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A giant may stand over the core with one leg each side** (`theyputstrawdowntheirtrousersandtheykicked`): the legs frame the first view, the core hangs between the knees, and there is nothing in front of it to clear away.
 - **Test drafts one at a time while a long check runs.** The draft folder is shared: one file with a syntax error stops every other cell's check until it is mended.
 - **Features on a face need another team than what is behind them** (`shewasthebridesmaidanditwasherjobandshedidnotknowher`, in the batch after this one): gold eyes on gold hair were drawn and could not be seen; the same eyes on ruby hair read from far away.
+- **A whole face as a mask round the core reads at once**, and it is in the picture from where a pilot starts; a head behind or above the core is not. Lay plates about 48 across
+  and 24 thick in rings from radius 450 to about 850, in the plane of the core, coming towards the pilot in the middle (300 in front) and falling back to about 100 at the rim.
+  The core is the nose, the mouth or a mark on the forehead. Eyes are discs of radius 120 to 145, about 400 to 500 to each side and 300 up. Markings are blocks of colour chosen by
+  x and y, never stripes plate by plate. What surrounds the face (a hoop, a hedge) goes level with it or in front, or it disappears behind. A long face works in rows of its own width.
+  Found by the animal cells (tigerhoop.py, horsehedge.py); the same cow drawn 300 behind the core could not be read at all.
