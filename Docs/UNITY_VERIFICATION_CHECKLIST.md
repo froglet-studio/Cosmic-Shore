@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, He Had Carved It Where Only the One Person Would Ever Sit to It Was a Horse and It Had Never Been Asked to Go Anywhere (2026-12-27, `claude/forest-cells-187`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{misericordwood,wallstreetwood,smokehousewood,puntwood,stockadewood,secretpanelwood,gatelegwood,breadnutwood,orriswood,mugwortwood,sweetcicelywood,sawhorsewood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Had Carved It Where Only the One Person Would Ever Sit: in along the stalls, under the seats, round the core, and keep your face straight.
+- [ ] They Did It Under a Tree and the Tree Never Saw a Penny: in under the boughs, between the buttons, round the core, and sell.
+- [ ] They Would Not Let It Be a Fire So It Took It Out on a Ham: in at the door, between the hams, round the core, and mind your eyes.
+- [ ] He Had to Choose Between the Boat and the Pole: in under the willows, over the boat, round the core, and let go of the pole.
+- [ ] They Had Been Told to Hold It but Nobody Said Until When: in at the gate, along the points, round the core, and say who goes there.
+- [ ] She Leaned On It With a Tray and There Was a Man in There: in at the door, along the squares, round the core, and knock.
+- [ ] From Under There You Could Tell Exactly Who Liked Who: in under the flap, between the legs, round the core, and pass it down.
+- [ ] The Corn Failed and Nobody Liked to Mention the Tree: in up the steps, under the tree, round the core, and mind your head.
+- [ ] They Put It in a Drawer for Five Years and Then It Smelt: in at the bottom drawer, up the wall, round the core, and have a sniff.
+- [ ] He Had Put It in His Boots and in His Pillow on One Night: in along the road, over the bed, round the core, and follow the boots.
+- [ ] They Did the Floor With It and Evensong Went Down the Hill: in down the aisle, under the lace, round the core, and hold on to a sister.
+- [ ] It Was a Horse and It Had Never Been Asked to Go Anywhere: in under the plank, between the legs, round the core, and giddy up.
+
 ## 🔴 Twelve forests, There Was a City in the Trees and They Were After the Gum to A Snake Had Come to See It and They Both Said How Alike (2026-12-27, `claude/forest-cells-186`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{chiclewood,guaranawood,auriculawood,backgammonwood,rolltopwood,ouijawood,cribbagewood,woodwaspwood,noniwood,dollypegwood,tonkawood,snakebarkwood}.py`.

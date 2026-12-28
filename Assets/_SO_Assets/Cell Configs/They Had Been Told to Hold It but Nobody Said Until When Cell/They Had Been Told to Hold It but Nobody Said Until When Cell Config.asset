@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Been Told to Hold It but Nobody Said Until When Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Been Told to Hold It but Nobody Said Until When
+  Description: There was a hill and they had been told to hold it. There were eleven of them. And they had cut the trees down and put a point on them like a pencil and stood them up again. And that was the wall. And there was a gate, there was a man to say who goes there. And he had said it on the first day and he got no answer. And they had waited. And there was a year went by and nobody had come to take it off them. They had polished it. They had a drill at six. And there was the second year, and one of the trees had put a leaf out. And the captain had looked at that. He said, is that allowed. And it was nine years, and it was a wood again with a door in it. And there was a bird in the captain's hat. And there was somebody on the path. And the sentry had dropped his soup. He said, who goes there. He had been saving it. And it was a small old lady with a basket. And she said, it is only me. And he did not know what came after that. They had all come to the wall in their boots with their hands shaking. And she had looked up at it. She said, are you still doing that. She said, it was over by the Thursday. And there was a long quiet. And the captain had put his head over. He said, who won. Fly in at the gate, along the points, round the core, and say who goes there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 93428c39474e4a957d7b50970f8ebe02, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 20f966ef2b0acfa5ef7ceaa7299f848a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 35912200
+    RestlessExitVolume: 35909000
+    FrenzyEnterVolume: 35960600
+    FrenzyExitVolume: 35951000

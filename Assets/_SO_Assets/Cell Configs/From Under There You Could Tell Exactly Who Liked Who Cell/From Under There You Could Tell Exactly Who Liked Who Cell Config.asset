@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: From Under There You Could Tell Exactly Who Liked Who Cell Config
+  m_EditorClassIdentifier:
+  CellName: From Under There You Could Tell Exactly Who Liked Who
+  Description: There was a table and it had a lot of legs. It had its own, and there were two that swung out like a gate, and then on a Sunday there were everybody's. And there was a dog lived under it. And it was a whole country. It had a roof. And there was weather, and it was mostly crumbs. And he knew them all by their feet. There was grandad, he had one lace. And there was the aunt, she had her shoes off. And up on the top they were saying how nice it was. And down there there was a foot had gone over and it had stood on another foot. It was on purpose. And there were two hands had come down and they had got hold of each other, and up there the one of them said, pass the salt. And he had looked away. He was a gentleman. And there was a sprout came down, very slow, from the boy. And he did not like sprouts. And he had ate it. They had an arrangement. And there was an evening and there was only one pair of feet. And there was no weather. And they had folded the gate in and the flap was down. And he had gone and he put his chin on the shoe with one lace. And there was a hand came down. It had a bit of ham in it. It was the best bit. Nobody had said anything. Fly in under the flap, between the legs, round the core, and pass it down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 51fdf60f332e3d261d781be077bcfd6e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5eafe88b65e2cd4985adf77d64668220, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 36023200
+    RestlessExitVolume: 36020000
+    FrenzyEnterVolume: 36070600
+    FrenzyExitVolume: 36061000
