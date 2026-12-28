@@ -281,7 +281,8 @@ Legendary, 300 s matches (or to the target), one match a rung, strikes a seat a 
 | **aiRunOutArrive 120, 3 seeds** | | | | | | 0.62 | **0.818** | | | swing 0.451 |
 | walk: aiLeadSeconds 1.6 | 1 | 0.86 | 2.21 | 4.42 | 3.29 | 2.69 | 3.122 | 2.38 | 4 of 4 |  |
 | walk: aiLeadSeconds 1.6 | 2 | 0.71 | 1.57 | 1.95 | 2.50 | 1.68 | 2.036 | 1.25 | 4 of 4 |  |
-| **walk: aiLeadSeconds 1.6, 2 seeds** | | | | | | 2.19 | **2.579** | | | swing 1.086 |
+| walk: aiLeadSeconds 1.6 | 3 | 1.69 | 6.96 | 2.71 | 1.74 | 3.28 | 4.120 | 2.40 | 4 of 4 |  |
+| **walk: aiLeadSeconds 1.6, 3 seeds** | | | | | | 2.55 | **3.093** | | | swing 2.084 |
 | walk: aiLeadSeconds 2.0 | 1 | 1.03 | 2.69 | 4.63 | 1.56 | 2.48 | 2.995 | 1.65 | 4 of 4 |  |
 | walk: aiLeadSeconds 1.2 + aiRunOutDistance 300 | 1 | 0.85 | 8.64 | 3.91 | 1.51 | 3.73 | 4.152 | 2.94 | 4 of 4 |  |
 | walk: aiLeadSeconds 1.2 + aiRunOutArrive 120 | 1 | 1.35 | 1.23 | 2.62 | 1.64 | 1.71 | 2.326 | 0.91 | 4 of 4 |  |
