@@ -68,7 +68,7 @@ def face_(w, c, f, k, part, C, NOSE, long=5, wide=1.0):
     s = W.unit(np.cross(Y, f)); u = np.cross(f, s); w.part = part + " head"; ball(w, c, (s, u, f), (100 * k * wide, 98 * k, 112 * k), int(100 * k ** 1.3), (32 * k ** 0.4, 18, 32 * k ** 0.4), lambda i, d: W.BLUE if i % 9 == 0 else C)
     w.part = part + " nose"; w.rod([hold(c + f * (112 * k + 6 + 23 * i) - u * (10 + 4 * i) * k, 474, 1140) for i in range(long)], 66 * k * wide + 6, 56 * k + 6, 22, lambda i, *_: NOSE if i == long - 1 else W.BLUE if i % 3 == 2 else C, taper=lambda t: 1.15 - 0.45 * t)
     for m in (-1, 1):
-        e = c + (W.unit(s * m * 0.78 + u * 0.35 + f * 0.55) * [106 * wide, 106, 116] if False else W.unit(s * m * 0.78 + u * 0.35 + f * 0.55) * 110) * k; o = W.unit(e - c); w.part = part + " eye"; w.plate(hold(e, 474, 1145), o, u, (38 * k + 6, 22, 38 * k + 6), NOSE); w.plate(hold(e + o * 22, 474, 1145), o, u, (17, 17, 17), W.BLUE)
+        e = c + W.unit(s * m * 0.78 + u * 0.35 + f * 0.55) * 110 * k; o = W.unit(e - c); w.part = part + " eye"; w.plate(hold(e, 474, 1145), o, u, (38 * k + 6, 22, 38 * k + 6), NOSE); w.plate(hold(e + o * 22, 474, 1145), o, u, (17, 17, 17), W.BLUE)
     return s, u
 
 
@@ -298,8 +298,8 @@ def bank(w):
 
 
 def pig(w):
-    c = at(-280, 665, 230); lump(w, c, X, Y, Z, (250, 118, 120), 210, 46, lambda i, d: W.BLUE if d[1] < -0.6 else PIG, "body", 80)
-    H = at(60, 640, 330); f = W.unit(at(0.45, -0.75, 0.6)); s, u = hd(w, H, f, (112, 108, 112), 100, (34, 80, 34), lambda i, d: PIG)
+    c = at(-280, 624, 60); lump(w, c, X, Y, Z, (250, 118, 120), 210, 46, lambda i, d: W.BLUE if d[1] < -0.6 else PIG, "body", 80)
+    H = at(70, 610, 170); f = W.unit(at(0.45, -0.75, 0.6)); s, u = hd(w, H, f, (112, 108, 112), 100, (34, 80, 34), lambda i, d: PIG)
     for m in (-1, 1):
         eye_(w, H + s * m * 74 + u * 36 + f * 66, W.unit(f * 0.4 + s * m + u * 0.3), u, 38, CHINA)
         for k in range(4):
@@ -307,11 +307,11 @@ def pig(w):
     for t in range(3):
         for i in range(7):
             a = i / 7 * math.tau; d = s * math.cos(a) + u * math.sin(a); w.part = "snout"; w.plate(H + f * (112 + 32 * t) + d * 42, d, f, (36, 40, 30), PIG if t < 2 else COIN)
-    for x, z in ((-450, 290), (-360, 170), (-160, 290), (-90, 170)):
+    for x, z in ((-450, 130), (-360, 20), (-160, 130), (-90, 20)):
         for k in range(3):
-            w.part = "leg"; w.plate(at(x, 555 - 34 * k, z), Z, Y, (56, 60, 32), PIG)
+            w.part = "leg"; w.plate(at(x, 522 - 34 * k, z), Z, Y, (56, 60, 32), PIG)
     for k in range(12):
-        b = 0.7 * k; w.part = "tail"; p = at(-540 - 7 * k + 34 * math.cos(b), 690 + 34 * math.sin(b), 230); w.plate(p, Z, at(-math.sin(b), math.cos(b), 0), (20, 40, 24), PIG)
+        b = 0.7 * k; w.part = "tail"; p = at(-540 - 7 * k + 34 * math.cos(b), 650 + 34 * math.sin(b), 60); w.plate(p, Z, at(-math.sin(b), math.cos(b), 0), (20, 40, 24), PIG)
 
 
 def build(w):

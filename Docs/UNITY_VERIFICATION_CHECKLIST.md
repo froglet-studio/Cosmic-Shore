@@ -5302,7 +5302,7 @@ Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
 3. **It Has Never Gone So Fast and It Is Every Other One**: does it read as the bottom of a boot, and do you see the snail and its shell?
 4. **They Are Both Saying It Is the Other One's Turn to Pull**: does it read as a bow on a parcel, and do you find both the snakes' heads?
 5. **She Asked for a Pony and She Has Not Said a Word Since**: does it read as a stocking, and do you see the kitten's face at the toe?
-6. **It Is the Quietest One They Have Ever Had**: does it read as a piggy bank, and do you see the real pig on its back? From the start place only its legs are in view.
+6. **It Is the Quietest One They Have Ever Had**: does it read as a piggy bank, and do you see the real pig on its back?
 7. In each: does the round start with every pilot in clear air, with one pilot and with nine?
 
 ## 🔴 It Did Not Know That It Knew That One, He Is Only Doing It Till They Find the Proper One, It Goes Round and It Gets a Look at Everything Twice, There Were Nine in the Bag and He Had Paid for Eight, Nobody Has Hit It Yet and They Have Stopped Trying To, There Has Been a King All Along and He Goes Sideways, They All Thought It Was Part of It and They Clapped, He Can Tell It Is Friday Because It Changes Hands (2026-12-25)
