@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Going Round Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: Going Round Again
+  Description: They said is there room to swing a cat. So they have built one. It is a very big room, it is round. The cat is on a swing. It is a lovely swing, it has got a cushion. She goes right out over the town and back again. She has got a hat on. And there is a queue, and they are all cats, and one of them has brought sandwiches.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4348f823b02aa4aac0bcb7afc319c330, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: efeb14ec6d1e118d61c398360a814b26, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 09fb6593bb61a890ca138e8e23a38b68, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12600
+    RestlessExit: 12400
+    FrenzyEnter: 24600
+    FrenzyExit: 24000
+    RestlessEnterVolume: 104162200
+    RestlessExitVolume: 104159000
+    FrenzyEnterVolume: 104216600
+    FrenzyExitVolume: 104207000
