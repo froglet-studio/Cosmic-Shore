@@ -26167,6 +26167,76 @@ MonoBehaviour:
     - shelf: FoldsIntoAnArrowFlora
       config: FoldsIntoAnArrow Flora Time
       id: 4ec4c3cf24477b8f0386f914f11a7cde
+  - Name: LooksImpossible
+    configs:
+    - shelf: LooksImpossibleFlora
+      config: LooksImpossible Flora Charge
+      id: b1f6f783fcc00a8a8bce8046c5f56f05
+    - shelf: LooksImpossibleFlora
+      config: LooksImpossible Flora Mass
+      id: a9cba7a1eed7e92db7bd2e4752411299
+    - shelf: LooksImpossibleFlora
+      config: LooksImpossible Flora Space
+      id: 3ac2c839af8107b7c2210ec9f49c7c41
+    - shelf: LooksImpossibleFlora
+      config: LooksImpossible Flora Time
+      id: ec2127ac132eb94d83bf10616a80c48b
+  - Name: PaysWithItsTail
+    configs:
+    - shelf: PaysWithItsTailFlora
+      config: PaysWithItsTail Flora Charge
+      id: 6eb7cec4565d01aed1f9fb023f6f0478
+    - shelf: PaysWithItsTailFlora
+      config: PaysWithItsTail Flora Mass
+      id: 2138052cb1f60eff3b07194b3e71d15e
+    - shelf: PaysWithItsTailFlora
+      config: PaysWithItsTail Flora Space
+      id: 84abf5f4f3b5626e6639ad817356901d
+    - shelf: PaysWithItsTailFlora
+      config: PaysWithItsTail Flora Time
+      id: df3f26e1c84986e913bd13aca98f1e41
+  - Name: DropByDrop
+    configs:
+    - shelf: DropByDropFlora
+      config: DropByDrop Flora Charge
+      id: ff1e7a2e0c2d7e4ec9cef18ccee7587a
+    - shelf: DropByDropFlora
+      config: DropByDrop Flora Mass
+      id: f4d60ee197bd2c7836a9042dd22583c1
+    - shelf: DropByDropFlora
+      config: DropByDrop Flora Space
+      id: 969cc38c1384de68cf36243dbbdc2e33
+    - shelf: DropByDropFlora
+      config: DropByDrop Flora Time
+      id: fa1046f9cb84b6bf92f41e80cd173b66
+  - Name: KeepsASpare
+    configs:
+    - shelf: KeepsASpareFlora
+      config: KeepsASpare Flora Charge
+      id: 9ab7860b9189edd61b3e36dd97e2cb79
+    - shelf: KeepsASpareFlora
+      config: KeepsASpare Flora Mass
+      id: 1755ad398d610bdebb1e78479e264013
+    - shelf: KeepsASpareFlora
+      config: KeepsASpare Flora Space
+      id: c338b046b2a77a11af3c0c4bd6a5ba81
+    - shelf: KeepsASpareFlora
+      config: KeepsASpare Flora Time
+      id: 210c1be42b2465b0945fd3e62ce74cba
+  - Name: ForNoReason
+    configs:
+    - shelf: ForNoReasonFlora
+      config: ForNoReason Flora Charge
+      id: 72bfa1d3586e8264593f3ff895cebae0
+    - shelf: ForNoReasonFlora
+      config: ForNoReason Flora Mass
+      id: 63993c2fd1ca06708bf358ee10887bba
+    - shelf: ForNoReasonFlora
+      config: ForNoReason Flora Space
+      id: 5f05b1e0200a43c87676669617b6ce86
+    - shelf: ForNoReasonFlora
+      config: ForNoReason Flora Time
+      id: 9ebd6c8601087fd4037d94865f50fb03
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -29964,6 +30034,16 @@ MonoBehaviour:
     Description: "He has carried it all year for eleven seconds of this. Each element is its own plant."
   - Species: FoldsIntoAnArrow
     Description: "It stops being a bird about halfway down. Each element is its own plant."
+  - Species: LooksImpossible
+    Description: "It did not measure first. Each element is its own plant."
+  - Species: PaysWithItsTail
+    Description: "The bill came, and it left the exact amount on the table. Each element is its own plant."
+  - Species: DropByDrop
+    Description: "They have been introduced for nine thousand years and are about to shake hands. Each element is its own plant."
+  - Species: KeepsASpare
+    Description: "It counts to five, and if it gets four it waits. Each element is its own plant."
+  - Species: ForNoReason
+    Description: "Forty tons of it, and nobody knows why. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

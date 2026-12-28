@@ -5562,6 +5562,16 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 DropByDrop, KeepsASpare, ForNoReason, LooksImpossible, PaysWithItsTail (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **DropByDrop**: can you fly between the pillars, floor to roof?
+2. **KeepsASpare**: can you tell the bitten arm from the new bud?
+3. **ForNoReason**: do the whales look like whales from the game's distance?
+4. **LooksImpossible**: in the middle picture, is it jaws round an egg, or one big ball?
+5. **PaysWithItsTail**: does the loose tail look like a tail?
+
 ## 🔴 ClosesTheDoor, TwiceTheSize, OneLongBreath, LiftsTheCurtain, FoldsIntoAnArrow (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
