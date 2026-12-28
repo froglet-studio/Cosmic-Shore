@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Were Not Talking and It Was All Going on Underneath to There Were Two Thousand Sticks and She Ate the Rest (2026-12-27, `claude/forest-cells-177`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{woodwidewebwood,acornlarderwood,petrifiedwood,epiphytewood,besomwood,rootnodulewood,hornwortwood,longhousewood,looseatwood,stilewood,blockprintwood,lollystickwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Were Not Talking and It Was All Going on Underneath: in down a root, along a thread, through the oldest of them, and pass it on.
+- [ ] There Were Fifty Thousand Holes and It Did Not Fit One: in at the split, up the holes, round the core, and see if it fits.
+- [ ] It Took Two Hundred Million Years and It Got Every Ring: in between the rounds, along the log, round the core, and do not take any home.
+- [ ] None of Them Had Ever Touched the Ground or Paid Any Rent: in along the bough, in and out of the cups, round the core, and wipe your feet.
+- [ ] She Came off at the Corner and the Cat Had to Steer: in through the twigs, along the pole, round the corner, and hold on.
+- [ ] He Had Grown Beans All His Life and Never Looked Under: in down the main one, along the side roots, round the bean, and breathe in.
+- [ ] It Was the First Thing That Ever Stood up out Here: in over the frills, up between the horns, round the drop, and stand up straight.
+- [ ] It Was Dark by Three and He Had Got to the Bear: in under the dragon, up the hall, round the fire, and do not tell them how it ends.
+- [ ] It Was the Best Seat in the House and Nobody Said So: in over the lid, down through the middle, round the core, and there is somebody waiting.
+- [ ] She Had Watched Hundreds Get Over and None Come Back: in over the step, round the core, along the hedge, and shut nothing.
+- [ ] He Did It Nine Thousand Times and One of Them Was Crooked: in under the block, along the cloth, round the flower, and put it next to the last one.
+- [ ] There Were Two Thousand Sticks and She Ate the Rest: in at the door, up the stairs, round the light, and read the joke.
+
 ## 🔴 Twelve forests, He Could Hear Water Going Somewhere and He Got Up Again to Nothing Happened and Nothing Happened and Then It Did (2026-12-27, `claude/forest-cells-176`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{beaverlodgewood,drunkenforestwood,clapperwood,marimbawood,maracawood,shadoofwood,panpipeswood,lychgatewood,corduroywood,choppingboardwood,picnicwood,churnwood}.py`.

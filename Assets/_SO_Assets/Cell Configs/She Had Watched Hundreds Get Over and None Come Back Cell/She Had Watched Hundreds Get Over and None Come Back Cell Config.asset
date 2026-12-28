@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Watched Hundreds Get Over and None Come Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Watched Hundreds Get Over and None Come Back
+  Description: They came along by the wall, and they got to it, and they always did the same thing. They stopped. They put one hand on the post, and they had a look at the other side. And they went up, and there was a bit at the top where they had got one leg in each field. And then they were gone. And she had seen it. She had seen a man do it with a dog under his arm. She had seen two of them, and he went first, and he turned round and he held out his hand to her, and she did not need it, and she took it. And they were a long time on the top. And the post had been an ash. It had had a lot of hands on it. It had gone as smooth as an egg, and it knew a good deal about people from the way that they held on. And there was an old one, she came by on a Wednesday, and she had got two sticks. And she stood there. And she put them over first. And she took hold. And it took her four goes. It was not pretty. And she sat on the top with her hair coming down, and she said to the cow, well, I am not dead, then. And the cow thought about that. And she went up to the post. And she put her chin on it, just where they did. It was warm. And she could see right over. It was another field. Fly in over the step, round the core, along the hedge, and shut nothing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9361378b73b47b56595fd48bc2750f19, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 39f876b13174712b98cb0177c32aeb1a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7700
+    FrenzyExit: 7100
+    RestlessEnterVolume: 36475200
+    RestlessExitVolume: 36472000
+    FrenzyEnterVolume: 36522600
+    FrenzyExitVolume: 36513000

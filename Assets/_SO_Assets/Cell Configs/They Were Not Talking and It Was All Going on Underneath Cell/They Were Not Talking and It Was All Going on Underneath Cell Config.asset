@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Not Talking and It Was All Going on Underneath Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Not Talking and It Was All Going on Underneath
+  Description: You would have thought that they did not know each other. They stood there with their hands by their sides. There was a beech, and there was a fir, and they had not said good morning in a hundred years. And you want to look underneath. There was a birch who had had it in the full sun all day and he had got too much, and he put it down. He did not say who it was for. And it went along. It went under the path, it went round a stone and somebody dog. And it came up, and there was a very little one, she was in the dark, she had only got four leaves. She had been going to give up at the weekend. And she had it, and it was sweet, and she said, who is that, and nobody would say. They were all looking at the sky. And there was an old one that had got a beetle, she was not going to see the spring. And she knew that. And she got it all together, everything that she had in the house. And she sent it. It went out in every way at once. And they all had a bit, there was enough for four hundred. And there was the fir. She had hers, and she stood there. And the beech said, ever so low, it was more of a creak. She said, are you all right, love? Fly in down a root, along a thread, through the oldest of them, and pass it on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eaa2c9074010ceef08d6d9054f340e0e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2140881ebd668dbf29dfbe4bb756b572, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 7100
+    FrenzyExit: 6500
+    RestlessEnterVolume: 16926200
+    RestlessExitVolume: 16923000
+    FrenzyEnterVolume: 16973600
+    FrenzyExitVolume: 16964000

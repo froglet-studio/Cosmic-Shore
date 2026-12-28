@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Took Two Hundred Million Years and It Got Every Ring Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Took Two Hundred Million Years and It Got Every Ring
+  Description: It had been going to be a bad day anyway. It had come down in the flood, and there it was on its side in the mud, and there was a mountain going off. And it had thought, well, I shall just go to bits. That is what you do. There are beetles for it. And there was not a beetle. It was all shut in. And there was the water, and it had got something in it. It was very small, it was hardly there. And it came to the first bit, it was a wall about as wide as nothing. And it looked at it for a long time. And it said, do not worry, I have got that. And it put a bit of itself exactly there. And it went on to the next one. It did the year with the fire. It did the wet one. It did the place where something had sat and scratched its back. And the wood went. It went very quietly, a crumb at a time, and it could see that it was all being written down. And it was so careful. It did not get tired, and it did not leave out the dull ones. And there was all of time went by, there were elephants, there were some people. And it was lying in the sun in the desert and it was red and yellow and green. And somebody put a hand on it. She said, look, you can see where there was a twig. Fly in between the rounds, along the log, round the core, and do not take any home.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 07fb15012143c5fd987c032b922aea61, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1d25348f040229aec1dbe0def1c8fe3d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7303066f452bbdeff3fda96ddc5d9692, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 66946200
+    RestlessExitVolume: 66943000
+    FrenzyEnterVolume: 66993600
+    FrenzyExitVolume: 66984000
