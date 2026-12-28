@@ -30745,6 +30745,90 @@ MonoBehaviour:
     - shelf: CarriesTheLarderHomeFlora
       config: CarriesTheLarderHome Flora Time
       id: 6a1ff982d16e84ec7a52eb9546b98876
+  - Name: HeardAMileOff
+    configs:
+    - shelf: HeardAMileOffFlora
+      config: HeardAMileOff Flora Charge
+      id: c93c938bb239092e924d8e453a184894
+    - shelf: HeardAMileOffFlora
+      config: HeardAMileOff Flora Mass
+      id: 1b837cfa727cf366cfb99f6084dedcdd
+    - shelf: HeardAMileOffFlora
+      config: HeardAMileOff Flora Space
+      id: f12951bf9b2ee6bc140c2fe1ab6e5a47
+    - shelf: HeardAMileOffFlora
+      config: HeardAMileOff Flora Time
+      id: 327e65303b32cc7cec8ff56f96501088
+  - Name: OneEachSide
+    configs:
+    - shelf: OneEachSideFlora
+      config: OneEachSide Flora Charge
+      id: 93f87ac9fb103ca2fd53e6c4423a1d20
+    - shelf: OneEachSideFlora
+      config: OneEachSide Flora Mass
+      id: 32522839330186f5c37de653e525948d
+    - shelf: OneEachSideFlora
+      config: OneEachSide Flora Space
+      id: 301be53a524b6443c775cf35698d96e1
+    - shelf: OneEachSideFlora
+      config: OneEachSide Flora Time
+      id: 16ee6d6f2a5c14cd8a6ee00a8dfa4f06
+  - Name: SoundsLikeRain
+    configs:
+    - shelf: SoundsLikeRainFlora
+      config: SoundsLikeRain Flora Charge
+      id: 4c4fc0c648546676f3fb17b84f33d18e
+    - shelf: SoundsLikeRainFlora
+      config: SoundsLikeRain Flora Mass
+      id: 7dc5c8548d78d31d84bfe53c41d34a37
+    - shelf: SoundsLikeRainFlora
+      config: SoundsLikeRain Flora Space
+      id: 551b76b5c4e62ec5cddc73a278196431
+    - shelf: SoundsLikeRainFlora
+      config: SoundsLikeRain Flora Time
+      id: 2159a666146ad0953f039681d85fcda5
+  - Name: LiesDownForIt
+    configs:
+    - shelf: LiesDownForItFlora
+      config: LiesDownForIt Flora Charge
+      id: 51d2bef8966a38516118c73f55278173
+    - shelf: LiesDownForItFlora
+      config: LiesDownForIt Flora Mass
+      id: 413b64b4f370a354f54a19790c8b0f48
+    - shelf: LiesDownForItFlora
+      config: LiesDownForIt Flora Space
+      id: bac207a57f8cc4b606c9a541c6e02f58
+    - shelf: LiesDownForItFlora
+      config: LiesDownForIt Flora Time
+      id: 8d682704100e5189eb0e4cf59e8fe82d
+  - Name: CracksTheWhip
+    configs:
+    - shelf: CracksTheWhipFlora
+      config: CracksTheWhip Flora Charge
+      id: 3ca06ced7ed618dc1a4cdc05e2169b33
+    - shelf: CracksTheWhipFlora
+      config: CracksTheWhip Flora Mass
+      id: 72c7f62b34a90ab4dcc001590d7b53b8
+    - shelf: CracksTheWhipFlora
+      config: CracksTheWhip Flora Space
+      id: 3a1f399f9ec3e3de225e831314bc24fc
+    - shelf: CracksTheWhipFlora
+      config: CracksTheWhip Flora Time
+      id: 06f5a2d4673dd8be2f1c170c7f0dcc20
+  - Name: SaltyTears
+    configs:
+    - shelf: SaltyTearsFlora
+      config: SaltyTears Flora Charge
+      id: 8050338d61924c3847995429c41a44ff
+    - shelf: SaltyTearsFlora
+      config: SaltyTears Flora Mass
+      id: f9918ffb5b8d1b4391a552e4d68f2ceb
+    - shelf: SaltyTearsFlora
+      config: SaltyTears Flora Space
+      id: b5896ccdf694dfcafc07284c3a6a7e59
+    - shelf: SaltyTearsFlora
+      config: SaltyTears Flora Time
+      id: 0bcf0bd141802e72d3975148d5ec07a1
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -35196,6 +35280,18 @@ MonoBehaviour:
     Description: "Ten minutes, all together, like somebody's lost standing stones. Then breakfast. Each element is its own plant."
   - Species: CarriesTheLarderHome
     Description: "The spider is not dead. That is the point. Each element is its own plant."
+  - Species: HeardAMileOff
+    Description: "It says how big he is, so that nobody has to find out. Each element is its own plant."
+  - Species: OneEachSide
+    Description: "They shook heads on it first. Each element is its own plant."
+  - Species: SoundsLikeRain
+    Description: "They come up to see the rain. It is not raining. Each element is its own plant."
+  - Species: LiesDownForIt
+    Description: "It takes a good deal of trust, on both sides. Each element is its own plant."
+  - Species: CracksTheWhip
+    Description: "All that tail, and none of it for show. Each element is its own plant."
+  - Species: SaltyTears
+    Description: "The river has no salt in it. She has plenty. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

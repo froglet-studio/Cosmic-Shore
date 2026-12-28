@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 CracksTheWhip, SaltyTears, OneEachSide, SoundsLikeRain, HeardAMileOff, LiesDownForIt (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **CracksTheWhip**: does the long arch read as the shark's own tail?
+2. **SaltyTears**: is the turtle's eye seen, with the tongues reaching it?
+3. **OneEachSide**: does the moray's head show inside the crooked hole?
+4. **SoundsLikeRain**: do the worms read as worms, not roots?
+5. **HeardAMileOff**: does the raised arm look joined at the elbow?
+6. **LiesDownForIt**: are the mongooses told apart from the warthog's back?
+
 ## 🔴 UnderTheUmbrella, HoldsTheRoofDown, NobodyGetsThrough, NotAMinnow, StandsUpToSleep, CarriesTheLarderHome (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
