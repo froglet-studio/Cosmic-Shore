@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, Eight Minutes From the Sun and Straight Into a Sandwich to They Were All Facing the Same Way for the First Time (2026-12-27, `claude/forest-cells-194`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{chloroplastwood,pollentubewood,driftwoodwood,cambiumwood,newelwood,trugwood,narrowboatwood,galleonwood,hockeystickwood,saniclewood,alexanderswood,logyardwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Eight Minutes From the Sun and Straight Into a Sandwich: in at the skin, down between the pancakes, round the core, and can I take that.
+- [ ] He Was a Grain of Dust and He Dug for a Day and a Night: in at the top, down the long passage, round the core, and knock.
+- [ ] It Had Been a Tree and a Raft and an Island and a Stag: in at the root, up through the arms, round the core, and it is a whale from this side.
+- [ ] One for the Inside and One for the Outside and No Thanks: in between the wood and the bark, all the way round, round the core, and one for the inside.
+- [ ] Every Night for Nineteen Years It Had Come off in His Hand: in at the bottom step, round and up, round the core, and mind the knob.
+- [ ] There Was a Hole in It the Exact Size of a Rabbit: in under the handle, along the boards, round the core, and leave a radish.
+- [ ] They Walked It Through on the Walls With Their Boots: in at the hole, along over the roses, round the core, and sing.
+- [ ] It Sank in Front of Everybody and There Was a Band: in at a gun port, up between the ribs, round the core, and stop running.
+- [ ] The Pond Had Held Its Breath for Them Since December: in over the ice, round with the skates, round the core, and next goal wins.
+- [ ] The Surgeon Came to Ask It to Stop and He Had a Cough: in over the leaves, up between the little balls, round the core, and how is it now.
+- [ ] You Could Walk to Rome and Never Once Be Without Soup: in under the umbrella, up through the spokes, round the core, and pass the salt.
+- [ ] They Were All Facing the Same Way for the First Time: in between the heaps, along the rings, round the core, and which one is you.
+
 ## 🔴 Twelve forests, They Had Been Behind It Since It Was Built and Had Views to It Would Be Down Directly and It Had Said That on Monday (2026-12-27, `claude/forest-cells-193`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{wainscotwood,parquetwood,samovarwood,capercailliewood,longhornwood,hawfinchwood,coatiwood,fossawood,binturongwood,slowwormwood,treesnakewood,cuscuswood}.py`.

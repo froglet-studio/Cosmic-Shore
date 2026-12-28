@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Eight Minutes From the Sun and Straight Into a Sandwich Cell Config
+  m_EditorClassIdentifier:
+  CellName: Eight Minutes From the Sun and Straight Into a Sandwich
+  Description: There was a bit of light and it had come from the sun, it was eight minutes. And it had come through a gap in a cloud and it had missed a pigeon. And it had gone into a leaf. And there was a green place in there like a room full of pancakes, they were in stacks right up to the roof, and there were bridges from the one to the other. And there was somebody with a hat on. And he had said, can I take that. And it had been let go of. And it had gone tumbling down from one to the next one to the next, and there was a wheel at the bottom and it had gone round. And there was water come in at the side, and they had pulled that to bits. And they had wanted the one half, and the other half they had just let it out of the window. And that was the air. And you are doing that now. And there was a bit of sugar at the end of it about as big as nothing. And they had put it with the others. And it had gone down the stalk. It was a plum by the August. And there was a girl who had it, up a ladder. And she was warm. She had thought that it was the plum. And there was a bit of light gone out of her. It was going back up to have a look. Fly in at the skin, down between the pancakes, round the core, and can I take that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5fe26b2ffa5e2b5066cd704280d8bf34, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cf31c67d10113d0f78e8e01fa3cf22f4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 7300
+    FrenzyExit: 6700
+    RestlessEnterVolume: 18902200
+    RestlessExitVolume: 18899000
+    FrenzyEnterVolume: 18948600
+    FrenzyExitVolume: 18939000
