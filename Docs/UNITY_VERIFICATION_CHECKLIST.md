@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 FoldedToGo, OnlySeven, WearsItsRibs, KneesAndAll, TwoFingers, ThirdLeg (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FoldedToGo**: do the folded back legs read as a frog about to jump?
+2. **OnlySeven**: can you count the seven bones in the neck?
+3. **WearsItsRibs**: does the shell read as ribs grown broad?
+4. **KneesAndAll**: do the long neck and the knee show inside the outline?
+5. **TwoFingers**: do the small arm and the great skull both read?
+6. **ThirdLeg**: does the tail read as a prop?
+
 ## 🔴 EqualSlices, TheShorterWay, WhereTheNoseWas, AllTheWayDown, TwoHundredRibs, ItsOwnHand (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

@@ -31753,6 +31753,90 @@ MonoBehaviour:
     - shelf: TwoHundredRibsFlora
       config: TwoHundredRibs Flora Time
       id: 8211b428df67f2f8414d1c52b17cd62d
+  - Name: FoldedToGo
+    configs:
+    - shelf: FoldedToGoFlora
+      config: FoldedToGo Flora Charge
+      id: b964503ba1ec304661b80e0e1ec2f33f
+    - shelf: FoldedToGoFlora
+      config: FoldedToGo Flora Mass
+      id: 720fa848cc5b0ca7090d384392454729
+    - shelf: FoldedToGoFlora
+      config: FoldedToGo Flora Space
+      id: e7ddc3ab30f9a8707d1b40dec36ed6e5
+    - shelf: FoldedToGoFlora
+      config: FoldedToGo Flora Time
+      id: 6d8720313c2fb5c23c630ed2f5defc2e
+  - Name: OnlySeven
+    configs:
+    - shelf: OnlySevenFlora
+      config: OnlySeven Flora Charge
+      id: cb3d6ddbf3c363d1b0e06327121c7f22
+    - shelf: OnlySevenFlora
+      config: OnlySeven Flora Mass
+      id: 099bfc1d0e65b56144ede69315420a42
+    - shelf: OnlySevenFlora
+      config: OnlySeven Flora Space
+      id: bc3a8ad31725fbf9c18b767e6a2c3d83
+    - shelf: OnlySevenFlora
+      config: OnlySeven Flora Time
+      id: c0d0c7d5a6e3ffccd3fc51e9a5f5f6ab
+  - Name: KneesAndAll
+    configs:
+    - shelf: KneesAndAllFlora
+      config: KneesAndAll Flora Charge
+      id: 733542e4da710a28c64344236446eba6
+    - shelf: KneesAndAllFlora
+      config: KneesAndAll Flora Mass
+      id: c76418739ee57a3f124c1df258568354
+    - shelf: KneesAndAllFlora
+      config: KneesAndAll Flora Space
+      id: c434f5e73a6de70a92b0d792835531fc
+    - shelf: KneesAndAllFlora
+      config: KneesAndAll Flora Time
+      id: fd1827873b98a027f0445026b9772dd9
+  - Name: TwoFingers
+    configs:
+    - shelf: TwoFingersFlora
+      config: TwoFingers Flora Charge
+      id: 746ba28a3101313120b3381371909f85
+    - shelf: TwoFingersFlora
+      config: TwoFingers Flora Mass
+      id: ec8af4ce5abd6c061df56751c32e85d4
+    - shelf: TwoFingersFlora
+      config: TwoFingers Flora Space
+      id: b39ecebe726637918ffe7bdc06845b09
+    - shelf: TwoFingersFlora
+      config: TwoFingers Flora Time
+      id: 586fb9e9c495a38fa8b1d06104fd9c83
+  - Name: ThirdLeg
+    configs:
+    - shelf: ThirdLegFlora
+      config: ThirdLeg Flora Charge
+      id: 1bdc11b2989e7b3132de8d1dbc02b0ee
+    - shelf: ThirdLegFlora
+      config: ThirdLeg Flora Mass
+      id: 30a4b381dfc2fb0d1fda8b37c83caf07
+    - shelf: ThirdLegFlora
+      config: ThirdLeg Flora Space
+      id: b6909e5199d2d81078ca38075a03224e
+    - shelf: ThirdLegFlora
+      config: ThirdLeg Flora Time
+      id: 1e5c673c54b0f69ea32ee95b94ea17b6
+  - Name: WearsItsRibs
+    configs:
+    - shelf: WearsItsRibsFlora
+      config: WearsItsRibs Flora Charge
+      id: c38c3f0e0f917a5a0bab59bb9d5d9fcd
+    - shelf: WearsItsRibsFlora
+      config: WearsItsRibs Flora Mass
+      id: 6be66392a36d01ddcac3c7bbf5db8b88
+    - shelf: WearsItsRibsFlora
+      config: WearsItsRibs Flora Space
+      id: 7382d7cab7c5e6c1523b90955d232539
+    - shelf: WearsItsRibsFlora
+      config: WearsItsRibs Flora Time
+      id: cb09d47fc7e85ebd74e724d12a8bc0cf
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -36348,6 +36432,18 @@ MonoBehaviour:
     Description: "The grain is dust, the road is a hundred times its length, and it starts at once. Each element is its own plant."
   - Species: TwoHundredRibs
     Description: "It kept every bone that repeats and gave up all the others. Each element is its own plant."
+  - Species: FoldedToGo
+    Description: "Everything it did not need for the jump, it left off. Each element is its own plant."
+  - Species: OnlySeven
+    Description: "The same number as a mouse. Nobody added any; they were only asked to stretch. Each element is its own plant."
+  - Species: KneesAndAll
+    Description: "It is not short in the leg. It is sitting down, for life, on its feet. Each element is its own plant."
+  - Species: TwoFingers
+    Description: "Nobody ever told it about the arms and lived. Each element is its own plant."
+  - Species: ThirdLeg
+    Description: "It walks on five. It only hops on two. Each element is its own plant."
+  - Species: WearsItsRibs
+    Description: "It cannot come out. It was never in there; it is the there. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

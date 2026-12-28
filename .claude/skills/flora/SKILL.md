@@ -1356,6 +1356,9 @@ Each of these was wrong in the first picture and right after the change named.
 * BONES read better than anything drawn so far: a skeleton is already made of separate tiles, so every judge named every one at the first guess. One bone is one row of tiles, joints are a square or an orb.
 * A backbone is a chain along a smooth curve, and each bead carries its own pair of ribs swept back; the sweep shows which way the animal faces.
 * Move the crystal BESIDE the body (shift the whole figure by its half width) when it would cut the backbone in two.
+* The best skeletons carry a surprise the living animal hides: seven bones in a giraffe's neck, a penguin's knees, a turtle whose shell is its ribs.
+* A thin outline of the living animal round its bones (width 2.4, set behind) says who it is when the bones alone would not.
+* An animal with wide limbs reads from above (frog, turtle, crocodile); one with a neck or a tail reads from the side.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
