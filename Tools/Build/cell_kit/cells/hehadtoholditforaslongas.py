@@ -233,9 +233,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Padlocks", "membrane": "Compasses", "cytoplasm": ("Upsidedownday", "even"), "sky": "Aquarium"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "CobraLily", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.7},
+    {"species": "Padina", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.48},
+    {"species": "MushroomCoral", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.28},
+    {"species": "Elkhorn", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Kitten", "Mass", 2), ("Moth", "Space", 3), ("Crab", "Mass", 3), ("Lantern", "Charge", 4))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Haliclystus", "Space", 4), ("FanWorm", "Mass", 4), ("Centrocercus", "Charge", 4), ("Chimaera", "Time", 4), ("BoxJelly", "Charge", 4))]
 HIVES = []

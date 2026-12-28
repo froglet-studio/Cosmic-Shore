@@ -228,9 +228,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Candles", "membrane": "Symphony", "cytoplasm": ("Note", "even"), "sky": "Bonfires"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "KangarooPaw", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "SpiderLily", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
+    {"species": "TorchLily", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "BirdOfParadise", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.8},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Lantern", "Charge", 4), ("Moth", "Space", 5), ("Kitten", "Mass", 3))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Owl", "Space", 2), ("Opisthocomus", "Mass", 4), ("Parasaurolophus", "Charge", 2), ("Kangaroo", "Time", 2), ("Corythosaurus", "Time", 2))]
 HIVES = []
