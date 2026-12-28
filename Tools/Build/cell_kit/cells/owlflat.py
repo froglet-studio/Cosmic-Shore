@@ -17,7 +17,7 @@ SEED = 1726
 NAME = "He Would Like to Know What You Are Watching"
 DESCRIPTION = "It's New York, and there's an owl got out of the zoo. Somebody's cut the wire. And he's been in there all his life, he's twelve, he's had his dinner on a plate, and he's never flown further than from there to there. And they've said, he'll not last the week. And he's in the park. He's taught himself. He's having rats. And people have stopped on their way home, just to look up at him. And then he's found the windows. He'll land on your air conditioner. It's the fourteenth floor, you've got your slippers on. And there's these two eyes, they're like oranges. He'd look at you and he'd look at the telly and he'd look at you. He was a year out. There's people never spoken to their neighbours, and they'd ring them up. They'd say, he's on mine. Quick. Bring your tea."
 SUBJECT = "Flaco the Eurasian eagle owl, escaped from the zoo in New York, looking in through an apartment window"
-PARTS = {"nucleus": "Goodboy", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Betterorworse", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a living eagle owl who has taught himself",
     "today": "somebody in their slippers",

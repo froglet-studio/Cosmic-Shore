@@ -17,7 +17,7 @@ SEED = 1542
 NAME = "It Is Full on the Underneath Too"
 DESCRIPTION = "It weighs the same as two ten pence pieces. It's come from Norway. It came over the sea at night with nothing underneath it, and it's got to a garden in Kettering, and there's a net bag on a hook. And it knows. It goes straight on and hangs off the bottom by one foot with its head down, and it's in. There's another one next to it and they have a row. They do it with their wings, they open them up and lean over and look enormous, both of them, and neither one lets go of the peanut. There was a blue tit here. It had this bag all last winter, it knows the people. It's on the washing line now. There's nine of them on there, and there's more in the alder, and it's red, the bag, it's always red bags that they like, and nobody's got to the bottom of that."
 SUBJECT = "Siskins hanging upside down on a net bag of peanuts, a bird feeder."
-PARTS = {"nucleus": "Theysaidwhen", "membrane": "Fishingvillage", "cytoplasm": ("Acorn", "even"), "sky": "Anglers"}
+PARTS = {"nucleus": "Itisanutroast", "membrane": "Fishingvillage", "cytoplasm": ("Acorn", "even"), "sky": "Anglers"}
 ORIGIN = {
     "maker": "living siskins, and somebody who puts nuts out",
     "today": "somebody who came a long way for this",

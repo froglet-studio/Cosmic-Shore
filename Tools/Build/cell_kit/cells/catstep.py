@@ -17,7 +17,7 @@ SEED = 1651
 NAME = "He Has Seen Six of Them Off"
 DESCRIPTION = "There's a door. Everybody knows the door. There's always about forty people stood opposite in the rain with cameras, and something's happened, somebody's resigned. They've got the lectern out. And it opens. And they all go click click click click, and it's the cat. He'd like to go out. He's had a look at it, and it's raining, and he's sat down on the step. So nobody can shut the door. He was from a dogs' home. He was got in for the rats, there'd been one went past behind somebody on the news. He's on the books, he's got a title. He's had, I think it's three. And there's six of them come up that step, waving, with their husbands and their wives, and there's six of them gone back down it with a box. He doesn't get up. There's a policeman who does the knocker for him. And there was a president's car, it was as long as a bus, it had all the flags on. And he'd gone to sleep underneath it."
 SUBJECT = "A living tabby cat, Larry, chief mouser, sitting on the front step of 10 Downing Street."
-PARTS = {"nucleus": "Weathervane", "membrane": "Thereismoreofhim", "cytoplasm": ("Rain", "even"), "sky": "Inorderoftail"}
+PARTS = {"nucleus": "Itfits", "membrane": "Thereismoreofhim", "cytoplasm": ("Rain", "even"), "sky": "Inorderoftail"}
 ORIGIN = {
     "maker": "a living tabby cat, and a job going",
     "today": "a policeman who does the knocker",

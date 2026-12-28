@@ -576,6 +576,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Anyminutenow | a sloth in the starting blocks, and a starter who has nodded off | races, waiting, sleep, slow things |
 | Movealongplease | a koala on the underground, round the pole | trains, holding on, crowds, trees |
 | Itsuitsyou | a skunk at the scent counter, trying them all | flowers, scent, shops, dressing up |
+| Itfits | a tiger in the cardboard box, and its very good bed | cats, boxes, tight places, stripes |
+| Andtheotherseven | an octopus being measured for a suit | arms, sleeves, cloth, many legs |
+| Betterorworse | an owl at the optician's, with a mouse going along the third line | eyes, owls, reading, looking hard |
+| Halfanhourround | a swan out in a boat the shape of a gentleman | lakes, boats, long necks, hire by the hour |
+| Isthistheone | a magpie in a nest of silver, still looking | nests, treasure, spoons, things kept |
+| Itisnotintherules | a swordfish at the fencing club | fish, swords, contests, rules |
+| Itkeepstherainoff | somebody using a jellyfish for an umbrella | rain, umbrellas, jellyfish, shelter |
+| Foramortgage | a goose on a golden egg, and the bank with a chair | eggs, geese, gold, sitting still |
+| Onewilldoit | a frog in a crown, and a princess with a cloth to her mouth | frogs, crowns, ponds, queues |
+| Nobodybreatheout | a whale in a sardine tin, and five sardines being good about it | whales, tins, fish, no room |
+| Onceroundtheblock | a dog in a flat cap taking six people for their walk | dogs, streets, lamp-posts, being pulled along |
+| Itisanutroast | a turkey who has done the dinner himself | kitchens, nuts, birds, being asked to supper |
 | Itislovelyout | a snowman in a deckchair with a tall drink | snow, ice, beaches, hot days |
 | Heisallours | a very big cuckoo in a small nest, and the two who feed it | nests, reeds, eggs, birds |
 | Whoiswalkingwho | one man being walked by eight dogs | dogs, parks, ropes, anything that pulls |

@@ -17,7 +17,7 @@ SEED = 1743
 NAME = "It Has Not Made Any Difference to Him"
 DESCRIPTION = "There's a farmer, it's Colorado, and it's chicken for tea, because her mother's coming. And he's gone out and he's done it. And the chicken's got up. It's had a shake, and it's gone off across the yard, and it's having a peck at the ground. Well, it's having a go. And he's thought, it'll stop in a minute. And in the morning it's asleep with its neck under its wing. So he's not got the heart. He's given it a drink with a little dropper. And it's put weight on. It's been on tour. It's been to New York, it's been in all the magazines, it was a quarter to have a look. And it went on eighteen months, he was called Mike. And they've a day for him, every May, in the town. There's a run. And her mother had a sandwich."
 SUBJECT = "Mike the headless chicken, a Wyandotte rooster in Fruita, Colorado who lived eighteen months and was shown at fairs"
-PARTS = {"nucleus": "Gyroid", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Thelastoneup"}
+PARTS = {"nucleus": "Foramortgage", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Thelastoneup"}
 ORIGIN = {
     "maker": "a living cockerel called Mike",
     "today": "a farmer with a dropper",
