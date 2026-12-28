@@ -29975,6 +29975,90 @@ MonoBehaviour:
     - shelf: TheNicestOneFlora
       config: TheNicestOne Flora Time
       id: 6169a3576ff63a9f1875287b9c11b45d
+  - Name: NeverLetsGo
+    configs:
+    - shelf: NeverLetsGoFlora
+      config: NeverLetsGo Flora Charge
+      id: 2d6444d240d52982bd288b2a69d708c7
+    - shelf: NeverLetsGoFlora
+      config: NeverLetsGo Flora Mass
+      id: d68016cd84656b3acde73393ed0434be
+    - shelf: NeverLetsGoFlora
+      config: NeverLetsGo Flora Space
+      id: 935be8ba918e0cd43c1fe284ab9afd97
+    - shelf: NeverLetsGoFlora
+      config: NeverLetsGo Flora Time
+      id: 6c2e687f83a3517075e69d766c72a532
+  - Name: OneItForgot
+    configs:
+    - shelf: OneItForgotFlora
+      config: OneItForgot Flora Charge
+      id: 79bb97917840e9e672222dffe839c7e9
+    - shelf: OneItForgotFlora
+      config: OneItForgot Flora Mass
+      id: 0f554a37a9fd101b6d111ba05420d3eb
+    - shelf: OneItForgotFlora
+      config: OneItForgot Flora Space
+      id: f9a0de2e48d9c782c42a9f4e27e988ce
+    - shelf: OneItForgotFlora
+      config: OneItForgot Flora Time
+      id: 73792815d0fef2198a50b9575047de0c
+  - Name: TheRoofShines
+    configs:
+    - shelf: TheRoofShinesFlora
+      config: TheRoofShines Flora Charge
+      id: 078827aa3b39798b404a740407fd6b6c
+    - shelf: TheRoofShinesFlora
+      config: TheRoofShines Flora Mass
+      id: 935ddc8d1b8fc42c8e40ced58f83cbb5
+    - shelf: TheRoofShinesFlora
+      config: TheRoofShines Flora Space
+      id: df6a300f8503c019a2019271bdaca5b5
+    - shelf: TheRoofShinesFlora
+      config: TheRoofShines Flora Time
+      id: 2b530ca2b165844aee7342778bdfeed2
+  - Name: MapOverhead
+    configs:
+    - shelf: MapOverheadFlora
+      config: MapOverhead Flora Charge
+      id: 6fef3ad0e880572b5d0b2715946c9494
+    - shelf: MapOverheadFlora
+      config: MapOverhead Flora Mass
+      id: 4ac5686954432cefa2364120d151f039
+    - shelf: MapOverheadFlora
+      config: MapOverhead Flora Space
+      id: 1dad2a531eed25c60f26a5cd2970c144
+    - shelf: MapOverheadFlora
+      config: MapOverhead Flora Time
+      id: fbb5f9e176334632e2501824c481a91b
+  - Name: WrongEndAgain
+    configs:
+    - shelf: WrongEndAgainFlora
+      config: WrongEndAgain Flora Charge
+      id: 2ffd8b593f8948233ffc6a4e62b09e9e
+    - shelf: WrongEndAgainFlora
+      config: WrongEndAgain Flora Mass
+      id: 551420eb43ec217e4f287567297dabef
+    - shelf: WrongEndAgainFlora
+      config: WrongEndAgain Flora Space
+      id: af64b9484c3576c40b1e5b04a99fa881
+    - shelf: WrongEndAgainFlora
+      config: WrongEndAgain Flora Time
+      id: 635c68b63296c4f7bf6a53520782660e
+  - Name: LivingHat
+    configs:
+    - shelf: LivingHatFlora
+      config: LivingHat Flora Charge
+      id: dae6513eb3837d291bbba5328af9b2c3
+    - shelf: LivingHatFlora
+      config: LivingHat Flora Mass
+      id: 173c949b59aa653db546ef0746d65418
+    - shelf: LivingHatFlora
+      config: LivingHat Flora Space
+      id: 69c5365ab508dfddb5b9e1787525641e
+    - shelf: LivingHatFlora
+      config: LivingHat Flora Time
+      id: 0a8f348bf9c3f684da98fa22b7524776
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -34316,6 +34400,18 @@ MonoBehaviour:
     Description: "They have not touched the seal. They have only moved the floor. Each element is its own plant."
   - Species: TheNicestOne
     Description: "It looked at a great many. This was the nicest one. Each element is its own plant."
+  - Species: NeverLetsGo
+    Description: "He found her in the dark, once. He was not going to risk it twice. Each element is its own plant."
+  - Species: OneItForgot
+    Description: "It hid a hundred and remembered ninety-nine. That is how you plant a wood. Each element is its own plant."
+  - Species: TheRoofShines
+    Description: "It looked like the night sky, so the midge flew up to it. Each element is its own plant."
+  - Species: MapOverhead
+    Description: "It has never looked at a star. It only knows that if the river bends, it is going the wrong way. Each element is its own plant."
+  - Species: WrongEndAgain
+    Description: "It heard the tails twisting and it was quite sure. It was very nearly right. Each element is its own plant."
+  - Species: LivingHat
+    Description: "It cut the hat to measure. The hat has gone on growing. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

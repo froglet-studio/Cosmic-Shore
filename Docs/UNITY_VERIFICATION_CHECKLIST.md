@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 WrongEndAgain, NeverLetsGo, MapOverhead, TheRoofShines, OneItForgot, LivingHat (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WrongEndAgain**: does the moth's long tail end in the bat's mouth, with the body well out of reach?
+2. **NeverLetsGo**: does the tiny male look joined to the big anglerfish's belly, and not like prey swimming by?
+3. **MapOverhead**: does the slanting band read as the Milky Way over the beetle, or as a branch?
+4. **TheRoofShines**: do the beaded threads hang from the cave roof, with the midge rising from the ripples?
+5. **OneItForgot**: from left to right, is it the squirrel, the winter, and the young oak?
+6. **LivingHat**: does the dome with holes read as a sponge that the crab is holding on?
+
 ## 🔴 AllTogetherNow, EveryOneForItself, TheNicestOne, SomethingWrapped, MindTheRiver, EveryoneFacesHer (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

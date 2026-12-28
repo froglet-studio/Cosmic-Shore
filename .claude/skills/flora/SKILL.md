@@ -1294,6 +1294,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **A turtle's shell is three rows of plates, not stripes**: striped, eight hatchlings were bees; with a middle row and a row on each side they were turtles.
 * **Put a narrow waist at the crystal**: an insect seen from above has a gap there anyway, so the crystal's empty room costs nothing.
 * **Honeybees round a hornet are a queen's court to everybody**, so it became one.
+* A tail or a branch drawn as a chain of blocks breaks into lumps; a closed outline (`shape`) reads as one thing (a squirrel's tail).
+* An animal's eyes and patches vanish on a body 20 deep, because it bulges: draw the body 9 deep and set the eyes in front.
+* A scene in three pictures along one cut strip of ground (autumn, winter, spring) is read left to right without help.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
