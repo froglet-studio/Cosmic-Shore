@@ -56,6 +56,26 @@ edits what the hunter believes (the ladders), never its throttle. The Rhino's ot
 lead (it rams from behind rather than swinging ahead) and a longer overshoot (a gore is a ram through the rival).
 Silenced hunters refuel at the clearings' crystals. Nothing presses Rush.
 
+## The throttle hunter (2026-12-28): confirm
+
+<!-- bullrush-throttle:begin -->
+**Confirm, 300 s matches or to the gore target (5), four Rhinos 2v2** (gores a seat a minute, petals taken a seat a
+minute in brackets; composite = mean of the four rungs plus half the worst). "Full throttle (control)" is this build
+with `aiGovernsThrottle` off in memory: the hunter as it shipped. In progress: seeds 1-3 are in; the fresh seeds and the levels are flying.
+
+| AI | seeds | I1 | I2 | I3 | I4 | gores by second 30 / after | matches ended at the target | composite, per seed | composite, mean |
+|---|---|---|---|---|---|---|---|---|---|
+| throttle hunter | 1, 2, 3 | 0.58 (0.02) | 0.51 (0.28) | 0.58 (0.53) | 0.74 (0.55) | 20 / 63 | 10 of 12, median 188 s | 0.57 / 0.92 / 0.74 | 0.74 |
+
+**The levels, I2 and I4, seeds 1 and 2:**
+
+| level | I2 gores a seat a minute (petals) | I4 | mean | gores by 30 s / after | ended |
+|---|---|---|---|---|---|
+| Legendary | 0.66 (0.37) | 0.78 (0.64) | 0.72 | 8 / 22 | 4 of 4, median 181 s |
+
+12 matches scored so far.
+<!-- bullrush-throttle:end -->
+
 ## Why the AI stops goring (2026-12-28, diagnosis): the hull is pinned at 1400 u/s, and the hunter cannot slow it
 
 Yash's session, branch `claude/ai-bullrush-hunter-1228`, AI plan step `charge-arcade`. **Nothing in the game was
