@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Another One from the King Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Another One from the King
+  Description: The core is the stamp. He is a bit out of the way up there, and he does like to get something. It comes about once a week. It is always in the same sort of an envelope, it is tin, it has got a flap on the front. And it knocks, and it shouts. He puts his glasses on and he opens it ever so carefully along the top with a knife. And there is a man in it. There is always a man in it. He has looked for a letter, he has shaken a few. He thinks that it must be an advertisement. He keeps the shields, he has got them up, he thinks that they are what it says on the back. So he folds it all in again, and he does up the buckles, and he licks a stamp and puts it in the middle of the helmet, and he writes on it, thank you, but not today. And the king has had forty one of them back. He gets them with his breakfast. He is a stubborn man. And there is one called Percival who has been nine times, he says that it is the only outing he gets. He has started to bring things. There was a jar of pickle. And last week he came up the path, and he stood there on the step, and he did not shout, he held out his hand, and there was a letter in it. It just said, how are you keeping. The dragon had to go and sit down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0fba7b0fbf2e13e700ed2b4dd79dadfc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 49775ad6e629a95e5846a54961921316, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14600
+    RestlessExit: 14400
+    FrenzyEnter: 25600
+    FrenzyExit: 25000
+    RestlessEnterVolume: 174055200
+    RestlessExitVolume: 174052000
+    FrenzyEnterVolume: 174110600
+    FrenzyExitVolume: 174101000
