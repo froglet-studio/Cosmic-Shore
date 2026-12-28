@@ -17,7 +17,7 @@ SEED = 1700
 NAME = "He Ran on a Platform of Cans"
 DESCRIPTION = "It's a very small town, it's in Texas, it's mostly a shop. And there's a man wants to be mayor, and he's not from there. And they've said, well, if he can be mayor, the goat can be mayor. So they've had a vote. It's Clay Henry. He lives outside the shop in a pen, and people bring him a beer. He doesn't need a glass. He gets hold of it by the neck and he tips it up, glug glug glug, and he puts the empty down with the other empties. And he's got in. He got in by miles. And he's done all right. He's not put anything up. He's not shut anything. You go and see him about your drains, and he looks at you, sideways, and he has a think, and you feel better. The other man's still in the shop, most days, going on about it. And after him his lad was mayor. And after him, his lad. You can say what you like about it but they've never had a scandal. They had one. It was over a cabbage."
 SUBJECT = "A goat that was elected mayor of a town, a beer-drinking billy goat wearing a mayor's chain with a medal, horns and beard, bottles and cans round it"
-PARTS = {"nucleus": "Nowopen", "membrane": "Onemorespoonful", "cytoplasm": ("Star", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Nowopen", "membrane": "Heiscomingdown", "cytoplasm": ("Star", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living goat, and a man who was only making a point",
     "today": "the man who came second",

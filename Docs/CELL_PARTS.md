@@ -1120,6 +1120,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Hehasgotthebottom | the rope trick, and a goat with the end of the rope | still | ropes, goats, tricks, knots |
 | Whatkeptyou | a mountain with a goat already at the top of it, knitting | still | mountains, cliffs, climbs, goats |
 | Itisallhers | a magpie's nest, with a bicycle in it | still | nests, treasure, spoons, lost things |
+| Youmissedthecorner | a giraffe doing the windows without a ladder | still | windows, long necks, streets, washing |
+| Heisnothim | a bear most of the way down a chimney | still | bears, chimneys, roofs, tight places |
+| Onetallgentleman | three foxes in one long coat, buying one ticket | still | foxes, coats, hats, being let in |
+| Itiscoming | a carrot with a good many rabbits on the end of it | still | roots, rabbits, moles, pulling |
+| Alittleoffthetop | a poodle having her hair done, and the ladder for it | still | hair, brushes, barbers, dogs |
+| Hewashesyoudry | a raccoon at the washing-up, and a pile up to the roof | still | plates, bubbles, cups, things that may fall |
+| Heiscomingdown | a goat who has eaten most of the ladder, and the man on the rest | still | goats, ladders, painters, climbing |
+| Itwaslikethat | a cat and the whole of a roll of paper | still | cats, paper, rolls, who did it |
+| Thelastcleanone | a ghost having its hem let down | still | ghosts, sheets, washing, moths, night |
+| Heisstandingin | a firefly standing in for a lighthouse | still | lamps, lighthouses, moths, ships |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

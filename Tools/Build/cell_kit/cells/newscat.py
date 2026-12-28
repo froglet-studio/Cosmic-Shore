@@ -17,7 +17,7 @@ SEED = 1783
 NAME = "There Is a Large Area of Something Coming In From the Left"
 DESCRIPTION = "There's a man doing the weather, and he's stood in front of the map, and he's got his hand out, he's doing the rain. And there's a cat come on. It lives in the studio, it's not supposed to. And it's walked on at Ireland, it's come across with its tail up, and it's gone right in front of Wales. And he's seen it. He's not stopped, he's a professional. He's said, and there's something moving in from the west. And it's got to the sun, and it's stood over it, and it's had a stretch. It's looked at everybody. There's four million people having their tea. And he's gone, well, that'll be tomorrow, then. And it's gone off at Norfolk. They had more letters about that than they did about the hurricane. He's asked if it could do Thursdays."
 SUBJECT = "a cat walking across a television weather map during a live forecast"
-PARTS = {"nucleus": "Onesmallstep", "membrane": "Cilia", "cytoplasm": ("Drop", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Onesmallstep", "membrane": "Itwaslikethat", "cytoplasm": ("Drop", "even"), "sky": "Vigil"}
 ORIGIN = {
     "maker": "a living cat who is not supposed to be in the studio",
     "today": "a man who is a professional",

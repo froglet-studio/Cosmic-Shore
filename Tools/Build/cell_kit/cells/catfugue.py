@@ -17,7 +17,7 @@ SEED = 1652
 NAME = "He Has Decided to Keep That Bit"
 DESCRIPTION = "There's a man, he's got a harpsichord, he's got a cat called Pulcinella. And she goes along it. She isn't going anywhere, she's getting from the one end to the other, and it's plink, plonk, plank, and then there's one that's nowhere near. And he shouts at her. And he's in the next room with his dinner, and he hears it. G, B flat, E flat. F sharp. Well, nobody'd do that. You'd have to be a cat. And he's put his fork down. He says, do that again. She won't, of course. She's having a wash on the top octave. So he's written it down before it goes, and he's looked at it, and it's a dreadful tune, it goes up like somebody on a broken stair. And he's thought, I wonder. He was up all night. He's got it going against itself, he's got it upside down. It's the best one he ever wrote, everybody has to learn it. They say it isn't true. She got the skin off the chicken."
 SUBJECT = "A living cat walking along the keys of a harpsichord, Scarlatti's Cat's Fugue."
-PARTS = {"nucleus": "Itfits", "membrane": "Witchhouse", "cytoplasm": ("Concerto", "streams"), "sky": "Harpists"}
+PARTS = {"nucleus": "Itfits", "membrane": "Itwaslikethat", "cytoplasm": ("Concerto", "streams"), "sky": "Harpists"}
 ORIGIN = {
     "maker": "a living cat, and somebody with a pencil handy",
     "today": "a man with his dinner",

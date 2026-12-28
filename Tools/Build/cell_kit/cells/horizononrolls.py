@@ -447,7 +447,7 @@ SHOTS = {
     "mountain": look(F * 880 + S * 80 + UP * 260, W.unit(UP * 0.12 + F * 0.93 + S * 0.35) * 560, 104, UP),
     "down": look(G(60, 430, -60), G(-60, 0, 20), 106, F),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Workbench", "clumps"), "sky": "Thatsnotoneofus"}
+PARTS = {"nucleus": "Peel", "membrane": "Itwaslikethat", "cytoplasm": ("Workbench", "clumps"), "sky": "Thatsnotoneofus"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

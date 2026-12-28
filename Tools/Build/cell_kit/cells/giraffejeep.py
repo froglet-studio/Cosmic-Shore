@@ -17,7 +17,7 @@ SEED = 1784
 NAME = "Do Not Wind the Window Up"
 DESCRIPTION = "There's a park you can drive round and it says on the board to keep your windows shut. And there's a man, he's got a lettuce. And he's got the top off. And there's a giraffe come over, and it's looked at the lettuce, it's a long way down. And it's put its head in. And it's a big head. You don't see how big it is, it's normally up there. It's as long as your arm. And it's got a tongue on it, it's purple, it's gone all round the dashboard. It's had the lettuce. It's had the map. And she's said, wind the window up, and he's said, I can't, it's in. And it's looked at the baby. And the baby's looked at it, and put its hand on its nose. So they sat there. They were very good. It went when it was ready, and it took the air freshener with it."
 SUBJECT = "a giraffe putting its head into an open safari jeep for lettuce"
-PARTS = {"nucleus": "Rowsixtytwo", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Rowsixtytwo", "membrane": "Youmissedthecorner", "cytoplasm": ("Leaf", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living giraffe who was after the lettuce",
     "today": "a man with the top off his jeep",

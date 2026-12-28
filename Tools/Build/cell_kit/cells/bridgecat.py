@@ -493,7 +493,7 @@ SHOTS = {
     "tail": look(P(-520, -330, 430), P(-160, 0, 290), 106, UP),
     "asleep": look(P(330, 640, 90), P(0, 560, -240), 108, W.unit(UP + S)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Pawprints", "cytoplasm": ("Pond", "streams"), "sky": "Inorderoftail"}
+PARTS = {"nucleus": "Peel", "membrane": "Itwaslikethat", "cytoplasm": ("Pond", "streams"), "sky": "Inorderoftail"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

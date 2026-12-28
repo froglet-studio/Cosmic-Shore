@@ -17,7 +17,7 @@ SEED = 1686
 NAME = "She Said the Cat Did It"
 DESCRIPTION = "She can talk, with her hands. She's got about a thousand words. And it's her birthday, and they've said what do you want, and she's said, cat. So they've got her a toy one. Well. She didn't speak to them. So they've brought three kittens round in a box, and she's had a look at all of them, and blown in their faces, and she's picked that one, and she's called it All Ball. She carries it about. She puts it on her back like it's a baby gorilla and it falls off. She'd never hurt it. It bites her. She says it's a bad cat, it bites, and then she has it back. And one day they've been out, and they've come in, and the sink's off the wall. It's a steel one. It's been bolted. And there's her, and there's the kitten. And they've said, who did that. And she's looked at them, and she's looked at the kitten, and she's gone, cat did it. With her hands. She'd got the tap in one of them."
 SUBJECT = "Koko the western lowland gorilla who learned sign language, her pet kitten All Ball, and the sink she tore off the wall and blamed on the cat."
-PARTS = {"nucleus": "Bud", "membrane": "Fronds", "cytoplasm": ("Petal", "even"), "sky": "Afteryounow"}
+PARTS = {"nucleus": "Bud", "membrane": "Itwaslikethat", "cytoplasm": ("Petal", "even"), "sky": "Afteryounow"}
 ORIGIN = {
     "maker": "a living gorilla, a kitten, and somebody who taught her to sign",
     "today": "somebody asking who did that",
