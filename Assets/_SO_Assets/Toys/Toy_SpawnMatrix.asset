@@ -34693,6 +34693,90 @@ MonoBehaviour:
     - shelf: NotJustABitFlora
       config: NotJustABit Flora Time
       id: 530eb28827aeb5b0a0557a8d3974a4a0
+  - Name: NoTailsAtThisTable
+    configs:
+    - shelf: NoTailsAtThisTableFlora
+      config: NoTailsAtThisTable Flora Charge
+      id: fc1ab64ce785ed45767baef5331f7e9a
+    - shelf: NoTailsAtThisTableFlora
+      config: NoTailsAtThisTable Flora Mass
+      id: 4dc95b714164be25e70a161d27d2e553
+    - shelf: NoTailsAtThisTableFlora
+      config: NoTailsAtThisTable Flora Space
+      id: b0c49537831ceb472f2fe44a9e77d028
+    - shelf: NoTailsAtThisTableFlora
+      config: NoTailsAtThisTable Flora Time
+      id: 7fcb4d7897207e981090e3cf7163f43e
+  - Name: LeansOnPurpose
+    configs:
+    - shelf: LeansOnPurposeFlora
+      config: LeansOnPurpose Flora Charge
+      id: 0b0d3c7eed6e52f76dae0ec7f4477e39
+    - shelf: LeansOnPurposeFlora
+      config: LeansOnPurpose Flora Mass
+      id: 2ce6cc848f13427108288f17304a5bbe
+    - shelf: LeansOnPurposeFlora
+      config: LeansOnPurpose Flora Space
+      id: 651bcafc48a5340aa75ef29fa978a9b8
+    - shelf: LeansOnPurposeFlora
+      config: LeansOnPurpose Flora Time
+      id: 491343085c47219ff2319d107e2a3cf6
+  - Name: NineThousandSuppers
+    configs:
+    - shelf: NineThousandSuppersFlora
+      config: NineThousandSuppers Flora Charge
+      id: ea732ac9c6c1a493b91705864c227a65
+    - shelf: NineThousandSuppersFlora
+      config: NineThousandSuppers Flora Mass
+      id: 12429a82a3dc5cacbed5b0193f4245c2
+    - shelf: NineThousandSuppersFlora
+      config: NineThousandSuppers Flora Space
+      id: 3ac92e64db8a62110635c6e1086f61e0
+    - shelf: NineThousandSuppersFlora
+      config: NineThousandSuppers Flora Time
+      id: 9859271391057700aeb8c10baeb28ba8
+  - Name: OneOfThemIsDinner
+    configs:
+    - shelf: OneOfThemIsDinnerFlora
+      config: OneOfThemIsDinner Flora Charge
+      id: 4ddf52d209c42b487eb4807eb05a93d4
+    - shelf: OneOfThemIsDinnerFlora
+      config: OneOfThemIsDinner Flora Mass
+      id: 7570deb8704e0a055b5ec8052588cfea
+    - shelf: OneOfThemIsDinnerFlora
+      config: OneOfThemIsDinner Flora Space
+      id: d4199ecdf0918eae52ce1cc8ff1071a9
+    - shelf: OneOfThemIsDinnerFlora
+      config: OneOfThemIsDinner Flora Time
+      id: 58e6e4c294141262295d6ff6a8ec1f59
+  - Name: BorrowsYourKitchen
+    configs:
+    - shelf: BorrowsYourKitchenFlora
+      config: BorrowsYourKitchen Flora Charge
+      id: f99d7859f171c0a6523b5511bd8ae3b7
+    - shelf: BorrowsYourKitchenFlora
+      config: BorrowsYourKitchen Flora Mass
+      id: 19aaf09faf07ec34f07ac3c01ed9f19a
+    - shelf: BorrowsYourKitchenFlora
+      config: BorrowsYourKitchen Flora Space
+      id: 17c3d88c4e8935edcabfa8bb8cbc0029
+    - shelf: BorrowsYourKitchenFlora
+      config: BorrowsYourKitchen Flora Time
+      id: 2b36eac8425b26bdf5a45783ab04f762
+  - Name: ChasedByTheHunter
+    configs:
+    - shelf: ChasedByTheHunterFlora
+      config: ChasedByTheHunter Flora Charge
+      id: 6c3b3cd0a412c7aa8da0e865cf9e6693
+    - shelf: ChasedByTheHunterFlora
+      config: ChasedByTheHunter Flora Mass
+      id: 20ffb30ea2e4fb3c2e9e581e51d97b5e
+    - shelf: ChasedByTheHunterFlora
+      config: ChasedByTheHunter Flora Space
+      id: ba3bfbb482455332a133372c2fe8872f
+    - shelf: ChasedByTheHunterFlora
+      config: ChasedByTheHunter Flora Time
+      id: 4ad7664ab91716e05765a8ebb2f1947a
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -39708,6 +39792,18 @@ MonoBehaviour:
     Description: "The neighbours sting, which keeps the rent down. Each element is its own plant."
   - Species: NotJustABit
     Description: "It said nothing for two years and then it said everything at once. Each element is its own plant."
+  - Species: NoTailsAtThisTable
+    Description: "There is a fifth, and it draws the pictures. Each element is its own plant."
+  - Species: LeansOnPurpose
+    Description: "No eyes, no legs, and it still knows where the window is. Each element is its own plant."
+  - Species: NineThousandSuppers
+    Description: "Somebody saw the first one and thought: dinner, eventually. Each element is its own plant."
+  - Species: OneOfThemIsDinner
+    Description: "Invite all four and you will only need three chairs. Each element is its own plant."
+  - Species: BorrowsYourKitchen
+    Description: "One guest, no luggage, and half an hour later a hundred of him. Each element is its own plant."
+  - Species: ChasedByTheHunter
+    Description: "It comes up as Orion goes down. They have not spoken since. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

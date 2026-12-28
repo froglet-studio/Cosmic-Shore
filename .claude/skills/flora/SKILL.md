@@ -1459,6 +1459,9 @@ Each of these was wrong in the first picture and right after the change named.
 * A cut-open tooth or bone with a wide empty room needs the crystal's clear distance raised (lit clear=16), or its own first limbs are cleared away and everything is out of reach.
 * Loose blocks under a neck are read as a stand; end a head at its outline.
 * A bear standing up needs two ears and a blunt nose, or it is a mole.
+* A sun straight in line with a stem is a flower. Put it to one side, with three arrows across the gap.
+* A star map reads at once when its brightest stars are twice as big and the lines stop short of them.
+* A long blunt snout on an ape is a bear: keep the lips within a third of the head.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
