@@ -288,8 +288,9 @@ for intensity, (place, plants, creatures) in PLACES.items():
     cell = renamed(cell, cname)
     cell = re.sub(r"^  CellName: .*$", f"  CellName: Skim Race - {place}", cell, count=1, flags=re.M)
     cell = re.sub(r"^  Description: .*$",
-                  f"  Description: Skim Race at intensity {intensity}, {place}: the race cell's own plants and creatures"
-                  f" round the track", cell, count=1, flags=re.M)
+                  # In quotes, as Unity writes a string that holds ": ": bare, it is not YAML.
+                  f"  Description: 'Skim Race at intensity {intensity}, {place}: the race cell''s own plants and creatures"
+                  f" round the track'", cell, count=1, flags=re.M)
     # The cell kit's parts: kelp wall, minnow motes in streams, the murk sky.
     old_membrane = f"  MembranePrefab: {{fileID: 346633111830028674, guid: {EXISTING['CapsuleMembrane']},\n    type: 3}}\n"
     old_cytoplasm = f"  CytoplasmPrefab: {{fileID: 639495419069806261, guid: {EXISTING['StandardCytoplasm']},\n    type: 3}}\n"
