@@ -46557,3 +46557,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **He Had to Go Round the World in a Helmet and Get Married**: does the helmet read, with the core as the face?
 31. **He Drove It Up the Mountain and It Took Him Five Days**: do the winding road and the car read?
 32. **It Is a Car and They Drove It In the Sea and Kept Going**: does the car look as if it floats?
+
+## 🔴 Thirty-two more small worlds: war pigs to Jingle Bells in space (2026-12-28, `claude/small-worlds-72`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **They Were as Big as a House and They Did Not Like the Pigs**: do the elephants read?
+2. **He Wrote a Poem About His Cat in the Back of His Homework**: can you find the cat?
+3. **He Went on the Bus and He Got Them All Out of the Pub**: do the big dog and the bus read?
+4. **You Asked Him Which Tree It Was and He Put His Paw On It**: can you find the paw on the tree?
+5. **He Got Off to Stretch His Legs and Got Back On with a Bear**: does the bear read?
+6. **They All Went to See Him and He Was Asleep Under the Water**: does the hippopotamus look as if it is under the water?
+7. **He Went for a Walk Round the Zoo and Looked at the Others**: does the orangutan read?
+8. **They Stayed Up to See Who Kept on Putting the Light Out**: does the octopus read?
+9. **He Left His Book Open for One Night and He Knew Who It Was**: do the pointing hands read?
+10. **He Wiped the King and Everybody Wanted to Be Him**: is the joke clear, and is it one we want?
+11. **A Thousand Miles in a Thousand Hours and He Got Thinner**: does the walk go round the core?
+12. **There Were Twenty-Five of Them in It and Then It Rang**: does the box read, and the people in it?
+13. **It Is a Race and You Have Got to Be in Bed**: does it read as a bed that is being raced?
+14. **He Was Only a Shoemaker but He Had Got the Coat**: does the coat with nobody in it read?
+15. **He Had to Pay His Tax and So He Wrote It on the Cow**: does the writing on the cow read?
+16. **There Was Somebody in the Wall and He Knew All the Buses**: can you find Gef?
+17. **The Doctor Wanted to Look Down and He Knew a Man**: does it read as looking down a throat?
+18. **He Drank It and He Put It Out Again and Everybody Clapped**: does the face read?
+19. **He Walked About with Our Tea on His Head and Rang a Bell**: do the tray and the bell read?
+20. **The Pigeon Took a Picture and You Can See His Wings In It**: do the lens and the wings read?
+21. **It Was a Farthing and He Took You Home in the Dark**: does the torch read?
+22. **He Wanted It Up by Christmas and It Fell Down Again After**: does the tower look as if it is coming down?
+23. **He Had a Little Trumpet and He Blew It When It Was Going**: do the chimney and the fire at the bottom read?
+24. **He Was a King and He Was a Pig Man and He Jumped Off**: can you find the wings?
+25. **It Is a Whole Country and It Has Only Got Two Legs**: does it read as a fort in the sea?
+26. **One of Them Said Miaow and Then They All Did**: does the big face look like a nun with whiskers?
+27. **He Found a Shoe and It Was Older Than the King**: does the big shoe read?
+28. **She Had All the Money in New York and Had Cold Porridge**: does the great dress read?
+29. **The Prince Was Naughty and So the Other Boy Got It**: is the sad joke clear?
+30. **They Were at War for a Hundred Years and Nobody Said**: do the two arms read as a handshake?
+31. **They Got All of It Through a Hole as Big as a Dinner Plate**: does the piano read?
+32. **They Had Got Bells and Nobody Had Looked in Their Pockets**: do the two men in the capsule read?
