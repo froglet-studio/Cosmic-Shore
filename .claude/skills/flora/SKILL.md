@@ -1097,6 +1097,8 @@ Each of these was wrong in the first picture and right after the change named.
 * **What people need in each picture is the ONE thing that changed.** Keep everything else in the four pictures the same: four starfish, one arm.
 * **Things left behind tell the story**: the crushed shell beside the snake, the tail still jumping behind the gecko, the crown of spray after the whale.
 * **Close every open end.** A stump, a snout or a star's middle left hollow reads as a crater or a vase.
+* **A peak in a hollow needs building by itself.** A bump in the ground's own height vanishes: stand a separate cone in the middle, and cut the block through the crater's centre.
+* **An animal in four poses: write it once with an angle for every limb** (back, thigh, shin, foot, tail, arms). The poses then cost one line each, and the likeness holds from one to the next.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

@@ -26237,6 +26237,62 @@ MonoBehaviour:
     - shelf: ForNoReasonFlora
       config: ForNoReason Flora Time
       id: 9ebd6c8601087fd4037d94865f50fb03
+  - Name: SpringHeeled
+    configs:
+    - shelf: SpringHeeledFlora
+      config: SpringHeeled Flora Charge
+      id: b7dffc714e56e1687817dcd80f262823
+    - shelf: SpringHeeledFlora
+      config: SpringHeeled Flora Mass
+      id: f3ef2c94ef4400ff25b05cea117ed1de
+    - shelf: SpringHeeledFlora
+      config: SpringHeeled Flora Space
+      id: 12bbb929362057d88e83b941356416ed
+    - shelf: SpringHeeledFlora
+      config: SpringHeeled Flora Time
+      id: a9d38d1b9fb52eb879ecf85489683973
+  - Name: NotASound
+    configs:
+    - shelf: NotASoundFlora
+      config: NotASound Flora Charge
+      id: d81f14ab8219ae4acaa97478d6949bd8
+    - shelf: NotASoundFlora
+      config: NotASound Flora Mass
+      id: c22365d00843227c466cf4ac3c011df0
+    - shelf: NotASoundFlora
+      config: NotASound Flora Space
+      id: 9fbe312068ec5c27bc9ab039b5ecc3f1
+    - shelf: NotASoundFlora
+      config: NotASound Flora Time
+      id: 2cdbe01a144a82ef25dc3c2e38a6fa01
+  - Name: SuddenGuest
+    configs:
+    - shelf: SuddenGuestFlora
+      config: SuddenGuest Flora Charge
+      id: fc58ef559a0e9f22d3a42d1a817ae552
+    - shelf: SuddenGuestFlora
+      config: SuddenGuest Flora Mass
+      id: c454cc0537c1bda1dbaa5458573078bc
+    - shelf: SuddenGuestFlora
+      config: SuddenGuest Flora Space
+      id: 9c2cd29fd208baf999c37f310e062da4
+    - shelf: SuddenGuestFlora
+      config: SuddenGuest Flora Time
+      id: 6139f676a66762b4e4ce811930072f6a
+  - Name: FingerDown
+    configs:
+    - shelf: FingerDownFlora
+      config: FingerDown Flora Charge
+      id: 703614d098865a0134276111a28e2fbe
+    - shelf: FingerDownFlora
+      config: FingerDown Flora Mass
+      id: 494f3351bf829081c19fed5d451e97ca
+    - shelf: FingerDownFlora
+      config: FingerDown Flora Space
+      id: 635e6d66b65930ee8093812f37d68e82
+    - shelf: FingerDownFlora
+      config: FingerDown Flora Time
+      id: 0e3749f11553f6166127885f29cce5c2
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -30044,6 +30100,14 @@ MonoBehaviour:
     Description: "It counts to five, and if it gets four it waits. Each element is its own plant."
   - Species: ForNoReason
     Description: "Forty tons of it, and nobody knows why. Each element is its own plant."
+  - Species: SpringHeeled
+    Description: "The faster it goes, the less it costs, and it has told nobody how. Each element is its own plant."
+  - Species: NotASound
+    Description: "The mouse heard nothing, and was listening. Each element is its own plant."
+  - Species: SuddenGuest
+    Description: "It stayed one second and they named the place after it. Each element is its own plant."
+  - Species: FingerDown
+    Description: "The sky puts one finger on the map. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
