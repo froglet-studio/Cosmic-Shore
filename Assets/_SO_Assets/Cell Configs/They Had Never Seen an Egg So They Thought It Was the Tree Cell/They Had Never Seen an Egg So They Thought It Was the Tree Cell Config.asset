@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Never Seen an Egg So They Thought It Was the Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Never Seen an Egg So They Thought It Was the Tree
+  Description: It is a tree and there are some geese on it, and they are not sitting on it. Barnacle geese. It was in about 1187, and a man called Gerald went to Ireland, and he wrote down everything that people told him. And there were geese that came in the winter, black and white, thousands of them, and then they went. And nobody had ever seen a nest. And nobody had ever seen an egg. They went to Greenland for that and they did not say. And on the beach there was some wood that had come in from the sea, and there were things stuck on it, on long necks, with a shell, and there was a sort of a feathery bit hanging out. And there you are then. They grew on a tree. It hung over the water, and the shells opened, and there was a foot, and then there was a beak, and then they let go. If they fell in the sea they were a goose and if they fell on the grass they were not. And it was very handy, because there were days when you were not allowed to have meat. And it was not meat, was it. It was a sort of a fruit. And the Pope had to write a letter about it. He said that it did look a lot like a goose.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 90baa8d031f27fab7a88b9e44c805a0b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d8cba7452ef85c8730d760bad2475bc6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 19332200
+    RestlessExitVolume: 19329000
+    FrenzyEnterVolume: 19378600
+    FrenzyExitVolume: 19369000
