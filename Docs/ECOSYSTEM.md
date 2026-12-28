@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Anything I Should Know About, I Hope That We Are Not Too Loud, It Is Trying Not To, You Have Got Loads of Room That End, It Is Only Going in Up to the Fence, You Are Number Four in the Queue** (2026-12-25), six cells:
+
+- **Anything I Should Know About**: It is ten to six. One's got its coat on and the other's got its coat off. There's a list. There's an owl it couldn't get to go in.
+- **I Hope That We Are Not Too Loud**: He's been on his own for nine years. There's another one come up on the left, it's the same, it's got one tree. They've brought him a coconut.
+- **It Is Trying Not To**: Somebody has shouted hello. It's gone all quiet. You can see it's going red. It's got both hands over its mouth, and it's been eleven days.
+- **You Have Got Loads of Room That End**: It's a very long rainbow, and it's a small gap. There's a man waving it back with both arms. It has touched the church. It says it can't see out of the back.
+- **It Is Only Going in Up to the Fence**: It has tested it with one foot. It's put the lake on, and it's gone all steamy. The sheep are going to have to go round the back, and it's got a duck.
+- **You Are Number Four in the Queue**: It's got the phone under its chin. It's been there since the ice went. They play it a tune. It only wants to ask whose the flag is.
+
 **How Long Has It Been Like That, No, No, I Insist, Lift Your Feet, Yours Is in the Oven, Ooh, They Are Like Ice, Sit Down, Love** (2026-12-25), six cells:
 
 - **How Long Has It Been Like That**: It's up on the couch. The doctor's having a feel of it. It's only when it rains, and has it been lifting anything, and there's a barge says ooh, careful.

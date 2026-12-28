@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Anything I Should Know About, I Hope That We Are Not Too Loud, It Is Trying Not To, You Have Got Loads of Room That End, It Is Only Going in Up to the Fence, You Are Number Four in the Queue (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Anything I Should Know About, I Hope That We Are Not Too Loud, It Is Trying Not To, You Have Got Loads of Room That End, It Is Only Going in Up to the Fence, You Are Number Four in the Queue". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Anything I Should Know About**: In at the gate, between the two of them, and out through the join
+2. **I Hope That We Are Not Too Loud**: Round one tree, over the gap, and round the other
+3. **It Is Trying Not To**: Up the river, past the hello, and round behind its elbows
+4. **You Have Got Loads of Room That End**: Under the rainbow, over the bonnets, and mind the church
+5. **It Is Only Going in Up to the Fence**: Under the taps, through the steam, and round after the sheep
+6. **You Are Number Four in the Queue**: Along the curly bit to the phone, and back by its ear
+7. Frame rate in each with the plants grown.
+
 ## 🔴 How Long Has It Been Like That, No, No, I Insist, Lift Your Feet, Yours Is in the Oven, Ooh, They Are Like Ice, Sit Down, Love (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "How Long Has It Been Like That, No, No, I Insist, Lift Your Feet, Yours Is in the Oven, Ooh, They Are Like Ice, Sit Down, Love". Never run in Unity. Toy Box, Cell Selector.
