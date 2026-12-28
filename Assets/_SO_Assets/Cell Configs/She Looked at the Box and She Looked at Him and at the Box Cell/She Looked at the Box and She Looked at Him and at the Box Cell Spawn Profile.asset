@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Looked at the Box and She Looked at Him and at the Box Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 85b5b01b5ebcd2cbbf6ded200e29a3ed, type: 2}
+  - {fileID: 11400000, guid: f49e858659f5572efeebead2ff29c95b, type: 2}
+  - {fileID: 11400000, guid: 99501dc1000959705b12ffd0e946dcea, type: 2}
+  - {fileID: 11400000, guid: 7d0b7d00f445363f37af565722e091a9, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 2e4a64358dd62c89cc6a123083a0083b, type: 2}
+  - {fileID: 11400000, guid: ba4eed96f52468822a5ce9eff54b60c8, type: 2}
+  - {fileID: 11400000, guid: eb47640bf86cd72abbe50bddbf4e9468, type: 2}
+  - {fileID: 11400000, guid: e419e7039b32d252e6251344c249823b, type: 2}
+  - {fileID: 11400000, guid: 5536a6234f21829d08b4560ecb0a14d4, type: 2}

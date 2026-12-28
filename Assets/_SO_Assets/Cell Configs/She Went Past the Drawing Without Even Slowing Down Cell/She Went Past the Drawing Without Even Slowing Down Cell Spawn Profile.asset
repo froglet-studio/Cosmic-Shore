@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Went Past the Drawing Without Even Slowing Down Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: e0dd4eb98d9c507a9e696f28fdebdc9c, type: 2}
+  - {fileID: 11400000, guid: 1eeaf0a389c1d9482eb3c5a91697d350, type: 2}
+  - {fileID: 11400000, guid: a7ec56f0d4b929cf2d0b0ecf1cf6fa41, type: 2}
+  - {fileID: 11400000, guid: c92f7a531f01b937d039b000adc17dcf, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 347cb115ed746b0538ef7b7e348befb9, type: 2}
+  - {fileID: 11400000, guid: ae8ac355f4405f41c1dadf8cc671e8ff, type: 2}
+  - {fileID: 11400000, guid: c5f526127448c8e8961ccbb8a35e7927, type: 2}
+  - {fileID: 11400000, guid: 2ba861240d5a7f4411ea2985da3b1aa5, type: 2}
+  - {fileID: 11400000, guid: 355728831d162d7117aa4bdf96c61bd4, type: 2}

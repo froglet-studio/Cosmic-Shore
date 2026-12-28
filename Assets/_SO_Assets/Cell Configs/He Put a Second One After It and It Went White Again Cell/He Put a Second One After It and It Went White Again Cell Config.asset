@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Put a Second One After It and It Went White Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Put a Second One After It and It Went White Again
+  Description: And there was a plague, and so he had to go home from college to his mother's. And he had got a bit of glass from the fair, with three sides, and it was a toy. And he shut himself up in the bedroom, and he shut the shutters, and it was as black as a cupboard. And he made a hole. It was only as big as a pea. And the sun came in at the hole like a stick, all white. And he held the glass in it. And it went across the room and it opened out! And on the far wall it was red, and then it was orange, and there was yellow and green and blue, and a purple one that you could hardly see. And it was as long as a person lying down. And everybody said, it is the glass that puts the colours in. And so he got another one, and he put it upside down, and he sent them all through that. And they went in as colours and they came out white. And so they were in there all the time! And they are in everything. And his mother called up that it was dinner. And he said, in a minute, and it was dark when he said it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d432acbad09b99ea0958a0015e64381e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6e613d32d260def4dbee8aa638dc8ad5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 73810200
+    RestlessExitVolume: 73807000
+    FrenzyEnterVolume: 73870600
+    FrenzyExitVolume: 73861000

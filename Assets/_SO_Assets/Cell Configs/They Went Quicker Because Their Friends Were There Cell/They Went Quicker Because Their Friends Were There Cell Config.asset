@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Went Quicker Because Their Friends Were There Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Went Quicker Because Their Friends Were There
+  Description: And there was a professor and he had seen that people on bicycles go quicker when there is somebody looking. And he thought, is that because they are people. And so he got some cockroaches. And he made a race track and it was a tube, and there was a lamp at one end and a dark box at the other end, and they do not like a lamp. And he said go. And he had a stop watch. And then he made a grandstand! He made it out of little clear boxes, all the way up both sides, and he put a cockroach in every box. And they had got a very good view. And he did the race again. And she ran past all of them, and she was quicker. She was seconds quicker. And nobody had cheered, they had only sat there with their feelers up. And then he made a hard one with a corner in it. And they watched her, and she went the wrong way, and she got into a muddle. And that is just what I am like at the piano. And they went home in a tin. And they were all talking about it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d8b8c40a8f4b39e7e8108cf492c4baa5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 486a62c49bdbc5d7f9195d6357a774c4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 15200
+    FrenzyExit: 14600
+    RestlessEnterVolume: 30660200
+    RestlessExitVolume: 30657000
+    FrenzyEnterVolume: 30724600
+    FrenzyExitVolume: 30715000

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Water Knew and It Went Up the Sides Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 44af9c92fbd7e41f9449a0733eff5a8a, type: 2}
+  - {fileID: 11400000, guid: 11775f0d9ec5129e3b876b72af8d1721, type: 2}
+  - {fileID: 11400000, guid: 78a1cab78125d7ee8b5187d68e48d7ed, type: 2}
+  - {fileID: 11400000, guid: 090c59c9dd759ccc8c922a8abc09c8d3, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 2b835bdf18dbddf27afe0a4bee2767da, type: 2}
+  - {fileID: 11400000, guid: 57be8d06fd090f8e6a8f58e4058c966d, type: 2}
+  - {fileID: 11400000, guid: d017192d67cca7d2aa32d3d013211d75, type: 2}
+  - {fileID: 11400000, guid: 54d26cff56716a8a316ac5cfcf67c0ec, type: 2}
+  - {fileID: 11400000, guid: b5eada6b7aac988fc7f26de515f4ab99, type: 2}

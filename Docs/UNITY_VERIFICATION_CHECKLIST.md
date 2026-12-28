@@ -48895,3 +48895,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **He Was Six and All the Clever Men Had Gone Quiet**: does the elephant read on the boat?
 31. **He Was Still at School and He Hit the Door**: does the cup read?
 32. **They Had Sent Two Ships and a Helicopter**: do the fish read?
+
+## 🔴 Thirty-two more small worlds: a pigeon who beat the internet to a penguin on a treadmill (2026-12-28, `claude/small-worlds-83`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Had Only Got to Four and She Was Already Home**: does the pigeon read?
+2. **There Were Only Two Ounces Gone**: do the balls and the beam read?
+3. **The Raw One Went Round Twice and Lay Down**: does the top read?
+4. **She Was in There for Ten Hours and She Had a Nap**: does the carrot read?
+5. **There Was One Who Would Not Get Off the Bottom**: do the shapes read?
+6. **He Did It for a Shilling and He Wanted to Do It Again**: does the boy read on his ropes?
+7. **He Kept It in His Walking Stick Just in Case**: does the flat patch read?
+8. **She Went Past the Drawing Without Even Slowing Down**: does the face read?
+9. **They Have to Do It in the Dark or the Others Will Wake Up**: do the bottles read?
+10. **And Then One of Them Wanted to Come In**: does the fox read?
+11. **She Had Only Come Out That Morning**: does the moth read?
+12. **They Only Had the One Bit of Cardboard**: does the bird read against the sky?
+13. **A Very Important Man Had Said That They Could Not**: does the blue square stand out?
+14. **He Put a Second One After It and It Went White Again**: do the prism and the colours read?
+15. **He Got a Bit of Shrimp and He Did It Again**: do the face and the fish read?
+16. **She Looked at the Box and She Looked at Him and at the Box**: does the goat face read?
+17. **They Went Quicker Because Their Friends Were There**: does the grandstand read?
+18. **It Is Called the Rapunzel Number and It Is a Real One**: does the ponytail read, with its bow?
+19. **She Has Been Told Off About It for Three Hundred Years**: does the magpie read?
+20. **He Got Up and He Turned Round and He Bent Over**: does the penguin read, with the lines round it?
+21. **You Cannot Tell When She Is Going to Get Up**: does the cow read, with the men on the gate?
+22. **You Do Not Need the One on the Wall**: do the dial and the cricket read?
+23. **Even the Baby Looked at the Right One**: do the round one and the spiky one read?
+24. **He Did Not Know Which One Was His**: do the hands read inside the mirror?
+25. **She Did It in the Corridor and They Had to Open the Doors**: does the roll read, with the loose end?
+26. **They Turned the Crunch Up and They Were Fresh Again**: do the headphones read?
+27. **She Blew Her Nose and They Had Been Waiting for It**: do the whale and the helicopter read?
+28. **He Walked All Round the Room and It Never Touched Him**: does the feather read above the ball?
+29. **The Water Knew and It Went Up the Sides**: does the bucket read, cut in half?
+30. **It Was Just the Same and It Took a Week to Get It Off**: do the two halves of the bath read?
+31. **They Have Agreed On It Before They Are Even Born**: does the egg read, with its crack?
+32. **She Was Fat and She Leaned Back**: does the running machine read?

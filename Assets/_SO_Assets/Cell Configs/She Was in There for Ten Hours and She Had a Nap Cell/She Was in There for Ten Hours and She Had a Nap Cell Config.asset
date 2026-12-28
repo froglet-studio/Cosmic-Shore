@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was in There for Ten Hours and She Had a Nap Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was in There for Ten Hours and She Had a Nap
+  Description: And they wanted to know if you are a fire. And so they got a guinea pig, because she was the right size. And they made a bucket, and inside it there was another bucket, and inside that there was a basket. And they put ice in, all the way round, and they put ice round that so that the room could not help. And they put her in the basket with a carrot. And they put the lid on, and that had ice on it as well. And there was a tap at the bottom. And they sat down and they waited. And there was a drip. And then there was another one. And that was her! She was melting it, and she was not even trying. And it was ten hours. And they weighed the puddle and it was thirteen ounces. And then they did it with a bit of coal, and it was the same sort of puddle. And so he stood up and he said, breathing is burning, only slowly and with no smoke. And they got her out and she was as warm as a bun. And she had eaten the carrot and she had started on the basket.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5c1fbf55e7144fdabc5c86b0a02f4837, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 53c118d3243244770a2978231a5fc7e9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 46117200
+    RestlessExitVolume: 46114000
+    FrenzyEnterVolume: 46170600
+    FrenzyExitVolume: 46161000

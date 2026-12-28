@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Water Knew and It Went Up the Sides Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Water Knew and It Went Up the Sides
+  Description: And he got a bucket and he filled it with water and he hung it up on a long rope. And he turned it round and round till the rope was as tight as a plait. And he held it still. And the water was flat. And then he let go! And the bucket went round, but the water did not, not yet, it had not noticed. And it was still flat. And then it did notice. And it went round as well, and it went hollow in the middle and it climbed up the sides. And now they were both going round together and neither of them was going past the other. And so how does it know? That is what he wanted to know. If there was only a bucket and there was nobody else, no trees and no stars and not even him, would it still go up the sides. And he thought about it for all of his life. And he said yes. And then two hundred years later somebody said no, it is the stars, they are holding on to it. And nobody has ever been able to take the stars away to see. And the cow came and drank it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ebf0f2d461281e219502b3c9d05befdf, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6dfc7d1b253eef82d4180a86998aa524, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cf1fdc6d1da9a5208a9048c2d91c749d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 33140200
+    RestlessExitVolume: 33137000
+    FrenzyEnterVolume: 33190600
+    FrenzyExitVolume: 33181000

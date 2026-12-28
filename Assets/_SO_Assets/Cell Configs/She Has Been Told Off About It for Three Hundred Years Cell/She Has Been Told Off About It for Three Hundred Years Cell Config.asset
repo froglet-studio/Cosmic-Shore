@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Been Told Off About It for Three Hundred Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Been Told Off About It for Three Hundred Years
+  Description: And everybody says that she is a thief. And there is an opera about it, and there is a spoon in it and somebody nearly gets hanged. And so some people wanted to be fair to her. And they went out in the field and they put down two heaps. And one heap was all shiny things, there were screws and there were rings and a bit of silver paper. And the other heap was the same things, and they had been painted blue so that they were dull. And there was a pile of nuts in the middle. And they hid behind a hedge. And she came down, and she walked round it with her hands behind her back. And she looked at the shiny ones. And she jumped! She did not like them one bit. And she stretched out her neck as long as it would go, so that her feet were still over there, and she got a nut. And she ate it, and she kept one eye on the ring. And she did it sixty four times and she only picked up a ring two times, and she threw it down. And so it was not her. And nobody has said sorry. And I do not know who has got the spoon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6059d58c077dbd16f8d3962754981d2c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ddeaeef446891b8e9361d8f9ef64e76c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 44999200
+    RestlessExitVolume: 44996000
+    FrenzyEnterVolume: 45050600
+    FrenzyExitVolume: 45041000

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Was in There for Ten Hours and She Had a Nap Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: fcb8ec3fd3bc9a5b2efa8ec71d1f0459, type: 2}
+  - {fileID: 11400000, guid: e630663b47feef70e400a8d03f323756, type: 2}
+  - {fileID: 11400000, guid: ebfd5038a50d810ad4b87088c19c40b4, type: 2}
+  - {fileID: 11400000, guid: 430951a00a3201d99a18ebfd53523655, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 78d911e72625eed35d46a1bea6fd29f9, type: 2}
+  - {fileID: 11400000, guid: f95c21a531ab94ed87cd64d81dd3e90f, type: 2}
+  - {fileID: 11400000, guid: ee12fdc1193fba4c63829961b20cbf71, type: 2}
+  - {fileID: 11400000, guid: 32953a6c58a269fe7d5235bda52be305, type: 2}
+  - {fileID: 11400000, guid: b64a59feb1fa23941f4b487cd79a9c9d, type: 2}
