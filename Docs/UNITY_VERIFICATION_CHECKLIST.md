@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Was Told That It Would Grow into It and It Did Not Stop to He Was the Champion of the Back Step and He Still Has It (2026-12-27, `claude/forest-cells-167`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{tomatillowood,soursopwood,kumquatwood,curryleafwood,kolawood,lovespoonwood,cloudberrywood,harakekewood,foxtaillilywood,silverweedwood,phloxwood,loquatwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Was Told That It Would Grow into It and It Did Not Stop: in where it has split, round between the fruit and the paper, and out at the top.
+- [ ] It Has Been Called Sour to Its Face for Three Centuries: in over the spines, the way that they are combed, and in between the wedges, and round the core.
+- [ ] She Has Come to See How You Have Grown and to Tell You: in between the fruit, round the trunk and the core, and out by the bow, and stand up straight.
+- [ ] It Was in There the Whole Time and It Was Put on the Side: round the rim from bowl to bowl, and in along the branch, and leave a clean plate.
+- [ ] You Have to Eat It All and Then You Are One of the Family: in between two of the lobes, round the core, and out between another two, and keep chewing.
+- [ ] He Carved Her a Spoon and She Asked Where the Fork Was: in through the heart, round the core, and down past the twist and the cage to the bowl.
+- [ ] She Knows a Place and She Has Never Told Anybody Where: in between the beads, round the core, and out across the bog from lamp to lamp, and tell nobody.
+- [ ] You May Take the Grandparents but You Must Leave the Child: up between the leaves, round the core, and look in the basket, and be quiet.
+- [ ] He Has Lit the Blue Paper and It Will Not Be Until June: up them one after another, round the core with the stars, and stand well back.
+- [ ] It Was in His Boot All the Way to Here and It Has Got Off: in at the top past the laces, round the core, and out by the hole in the toe, in step.
+- [ ] He Has Got One Penny and It Has Got to Be the Right One: in along a stripe, round the eye and the core, and out along another, and take all the time that you like.
+- [ ] He Was the Champion of the Back Step and He Still Has It: in round the pips, between them and the core, and out over the wall, and count the yards.
+
 ## 🔴 Twelve forests, They Did All of the Work and Somebody Else Blows down It to It Has a Very Good Head on Its Shoulders and Nothing Else (2026-12-27, `claude/forest-cells-166`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{didgeridoowood,lightgapwood,barberrywood,gentianwood,lupinwood,rosehipwood,willowherbwood,kowhaiwood,torchgingerwood,cowparsleywood,vervainwood,quillajawood}.py`.

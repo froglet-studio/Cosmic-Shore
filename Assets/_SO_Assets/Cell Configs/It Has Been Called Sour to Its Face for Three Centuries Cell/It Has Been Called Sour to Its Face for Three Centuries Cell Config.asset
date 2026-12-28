@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Called Sour to Its Face for Three Centuries Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Called Sour to Its Face for Three Centuries
+  Description: It was one man, that was all it was. He had got off a boat, he had a cold, and he had had it for his breakfast with a radish. And he wrote it down. And that was it, it was in the book. And it had been called that every day since, at every market. And it was not. It was like a pineapple and a strawberry having a sit down together, and somebody had put cream on it. And it had got spikes on by that time. You would. And they were not even sharp, they bent. And there was a small boy with a fever, up the hill. And his grandmother went down in the dark. And she cut it, and it did not say anything. It thought, here we go. And she squeezed it in a jug with some sugar and a bit of nutmeg. And he had two sips. And he opened his eyes. And he said, what is that. And his grandmother looked at the jug. She was eighty, and she had known it all of her life, and she had never told anybody a lie. And she said, it is sweet. She said it out loud. And there was one spine near the top that had been standing up since sixteen ninety four, and it lay down. Fly in over the spines, the way that they are combed, and in between the wedges, and round the core.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 242134c736f9445243e51c0e33e6a41c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5209f950fd7d65faaf34b721f67a4ca9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 29593200
+    RestlessExitVolume: 29590000
+    FrenzyEnterVolume: 29641600
+    FrenzyExitVolume: 29632000
