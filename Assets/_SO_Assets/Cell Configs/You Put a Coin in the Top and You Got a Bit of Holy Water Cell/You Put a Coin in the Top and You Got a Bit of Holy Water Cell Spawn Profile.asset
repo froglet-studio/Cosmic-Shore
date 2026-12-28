@@ -19,8 +19,10 @@ MonoBehaviour:
   FloraPopulationScale: 1
   FloraPlantBudgetScale: 1
   SupportedFloras:
-  - {fileID: 11400000, guid: 9f3551c1341f733de7832f0ec8bdf548, type: 2}
-  - {fileID: 11400000, guid: f00011197508939e18509dfa5e84eb5a, type: 2}
+  - {fileID: 11400000, guid: 241720aa095876af6322cb8eaeda26e6, type: 2}
+  - {fileID: 11400000, guid: dd6eac61b763fd0eb87051ca12fcbdbd, type: 2}
+  - {fileID: 11400000, guid: 706efe53fb3d969c8245e34681c4f77b, type: 2}
+  - {fileID: 11400000, guid: 473bd4bfb7fda44737e14155f6afaa6d, type: 2}
   FaunaExcludeLocalDomain: 0
   InitialFaunaSpawnWaitTime: 6
   FaunaSpawnVolumeThreshold: 1
@@ -35,5 +37,8 @@ MonoBehaviour:
   PredatorSpawnPointCount: 0
   PredatorSpawnRadius: 0
   SupportedFaunas:
-  - {fileID: 11400000, guid: 921ab84d0b9552f98f5a7a622dbacc91, type: 2}
-  - {fileID: 11400000, guid: 46cfceae6283186e5c6092b7c6e4a692, type: 2}
+  - {fileID: 11400000, guid: 0419dd3465efc554c5e7f04081a07e83, type: 2}
+  - {fileID: 11400000, guid: 6da4a05ef82227131d4fc267391069bc, type: 2}
+  - {fileID: 11400000, guid: 4283d9be621909b7b30b059d2f051438, type: 2}
+  - {fileID: 11400000, guid: 2edd4b0c2d65c406182b13a2cf616024, type: 2}
+  - {fileID: 11400000, guid: 350bc3245c7c68caef1b084ee1e0a3e6, type: 2}
